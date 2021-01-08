@@ -1,7 +1,8 @@
 ### [Home](../wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
-* [ProSnippets](ProSnippets)  
+<!--* [ProSnippets](ProSnippets)  -->
+* [ProSnippets (_ja)](ProSnippets)  
 
 ### Developing with ArcGIS Pro
 
@@ -9,12 +10,14 @@
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
-* [ProSnippets](ProSnippets)  
+<!--* [ProSnippets](ProSnippets)  -->
+* [ProSnippets (_ja)](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
-* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
+<!--* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)-->
+* [ProConcepts: Migrating to ArcGIS Pro (_ja)](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 
 --------------------------
@@ -34,8 +37,10 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
-* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
-* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+<!--* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)-->
+<!--* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)-->
+* [ProGuide: Installation and Upgrade (_ja)](ProGuide-Installation-and-Upgrade)
+* [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
@@ -256,4 +261,4 @@
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [FAQ](FAQ)
-* [Dev Summit Tech Sessions](tech-sessions)
+* [Dev Summit Tech Sessions (_ja)](tech-sessions)
