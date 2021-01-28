@@ -13,7 +13,7 @@ Visual Studio:         2017, 2019
 <!--The following ProSnippets are available:  -->
 以下のProSnippets が利用可能です。  
 
-**ProSnippets by topic**  
+**トピック別の ProSnippets**<!--ProSnippets by topic-->  
 * [ProSnippets for Framework](#framework-snippets)
 * [ProSnippets for CoreHost](#corehost-snippets)
 * [ProSnippets for Content](#content-snippets)

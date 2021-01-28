@@ -12,8 +12,7 @@
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic 
-
+#### In this topic <!--トピック--> 
  * [概要](#概要)
  * [カスタマイズ パターン](#カスタマイズ-パターン)
    * [アドイン パターン](#アドイン-パターン)
@@ -26,11 +25,11 @@
    * [スタイル](#スタイル)
  * [ArcGIS Pro への移行](#arcgis-pro-への移行)
    * [ArcGIS Pro SDKの習得](#arcgis-pro-sdkの習得)
-   * [User Feedback](#user-feedback)
-   * [The ArcGIS Marketplace](#the-arcgis-marketplace)
+   * [ユーザー フィードバック](#ユーザー-フィードバック)
+   * [ArcGIS Marketplace](#arcgis-marketplace)
 
 
-## 概要 <!--Overview-->
+## 概要<!--Overview-->
 <!--This document covers common, high-level approaches for migrating traditional desktop customizations for developers and managers who are new to the ArcGIS Pro SDK and are approaching initial strategy, architecture and application design decisions.-->
 このドキュメントでは、ArcGIS Pro SDK を初めて使用し、初期戦略, アーキテクチャ, およびアプリケーション設計の決定に取りかかる開発者や管理者のために、従来のデスクトップのカスタマイズを移行するための一般的なハイレベルなアプローチについて説明しています。
 
@@ -47,16 +46,16 @@ ArcGIS Pro SDK は、ArcGIS Pro の新しいリリースごとにリリースさ
 
 * **Learning the ArcGIS Pro SDK** – Tips and resources for learning the Pro SDK, with suggestions on the key concepts to focus on when getting started.-->
 
-* **Customization Patterns** – ArcGIS Pro をカスタマイズするための一般的なパターン。 アドイン や ソリューション構成 を使用するタイミングなど、アプローチや考慮すべき点が含まれています。
+* **カスタマイズ パターン** – ArcGIS Pro をカスタマイズするための一般的なパターン。 アドイン や ソリューション構成 を使用するタイミングなど、アプローチや考慮すべき点が含まれています。
 
-* **Programming Patterns** – WPF、MVVM、非同期プログラミングなど、Pro SDKでプログラミングする際に使用する主なパターンを紹介します。
+* **プログラミング パターン** – WPF、MVVM、非同期プログラミングなど、Pro SDKでプログラミングする際に使用する主なパターンを紹介します。
 
-* **Learning ArcGIS Pro** – カスタマイズ作業には、Pro とその新しい機能を十分に理解しておくことが不可欠であるため、ArcGIS Pro を学習するための ティップス や リソース を紹介しています。
+* **ArcGIS Pro の習得** – カスタマイズ作業には、Pro とその新しい機能を十分に理解しておくことが不可欠であるため、ArcGIS Pro を学習するための ティップス や リソース を紹介しています。
 
-* **Learning the ArcGIS Pro SDK** – 始める際に注目すべきキーコンセプトを提案している、Pro SDK を学習するための ティップス や リソース を紹介しています。
+* **ArcGIS Pro SDKの習得** – 始める際に注目すべきキーコンセプトを提案している、Pro SDK を学習するための ティップス や リソース を紹介しています。
 
 
-## カスタマイズ パターン <!--Customization Patterns-->
+## カスタマイズ パターン<!--Customization Patterns-->
 
 <!--When approaching ArcGIS Pro customization, it’s helpful to consider the level of extensibility you need.  The following are three approaches to extending ArcGIS Pro, listed from lowest to highest complexity:-->
 ArcGIS Pro のカスタマイズに取りかかる際には、必要な拡張性のレベルを考慮すると役に立ちます。 以下に、ArcGIS Pro を拡張するための 3 つのアプローチを、難易度の低いものから高いものまで順に示します。
@@ -87,7 +86,7 @@ ArcGIS Pro のカスタマイズに取りかかる際には、必要な拡張性
 <!--Still, when you require new Pro tools which involve interaction with maps, scenes, etc. and go beyond basic configuration and automation, or require customizing the Pro UI, this is when you will need to consider developing an add-in using the Pro SDK.  Developing an add-in with the SDK can be an excellent choice for accuracy and productivity.  Also, when you want to consistently refine or streamline the Pro UI, and provide new, unique and time-saving capabilities, this is where an add-in can be very beneficial. -->
 それでも、マップやシーンなどとの対話的な操作を伴う新しいPro ツールが必要で、基本的な設定や自動化を超えている場合や、Pro UI のカスタマイズが必要な場合は、Pro SDK を使用したアドイン の開発を検討する必要があります。SDK を使用してアドイン を開発することは、精度と生産性の面で優れた選択となります。また、Pro UI を一貫して改良または合理化し、新しくユニークで時間を節約できる機能を提供したい場合にも、アドイン は非常に有益なものとなります。  
 
-### アドイン パターン <!--Add-in Patterns-->
+### アドイン パターン<!--Add-in Patterns-->
 
 <!--There are three customization patterns for Pro add-ins:-->
 Pro アドインのカスタマイズ パターンは3つあります。
@@ -129,7 +128,7 @@ Pro アドインのカスタマイズ パターンは3つあります。
 
 ![Pro Solution Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Migrating-to-ArcGIS-Pro/ArcGIS%20Pro%20SDK%20-%20Solution%20configuration.jpg)
 
-### アドイン と 構成 の比較 <!--Add-ins and Configurations compared-->
+### アドイン と 構成 の比較<!--Add-ins and Configurations compared-->
 
 <!--The following is a brief comparison of the capabilities of add-ins and configurations:-->
 アドインや設定の機能を簡単に比較すると以下のようになります。
@@ -168,7 +167,7 @@ Pro アドインのカスタマイズ パターンは3つあります。
 <!--This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.-->
 これは、既存のアドインの機能を強化するために、あるいはアドインのセットにまたがって機能を段階的にリリースするために、複数のアドインを使用してソリューションを実装する方法についての話題が出てきます。 これについては、[ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) のドキュメントで説明されています。
 
-### ライセンスの実装 <!--Implementing Licensing-->
+### ライセンスの実装<!--Implementing Licensing-->
 
 <!--The two main approaches for implementing licensing on your add-ins and solution configurations include:-->
 アドイン や ソリューション構成 にライセンスを実装するための主なアプローチとしては、以下の2つがあります。
@@ -193,12 +192,12 @@ ArcGIS Pro アドインを使用して ArcMap のカスタマイズをパッケ�
 新しいProアドインを有効にするために、このライセンスアプローチを取り入れて活用することができるかもしれません。
 
 
-## プログラミング パターン <!--Programming Patterns-->
+## プログラミング パターン<!--Programming Patterns-->
 
 <!--This section will provide general information on some of the key programming patterns which developers use in writing Pro add-ins.-->
 このセクションでは、開発者がPro アドインを書く際に使用する主要なプログラミング パターンについて一般的な情報を提供します。
 
-### WPF と MVVM <!--WPF and MVVM-->
+### WPF と MVVM<!--WPF and MVVM-->
 
 <!--The ArcGIS Pro SDK is built on Microsoft .NET.  Development is performed within the Microsoft Visual Studio Integrated Development Environment (IDE).  Within Visual Studio, developers create Desktop applications using [Windows Presentation Foundation (WPF)](https://www.visualstudio.com/vs/wpf/) which provides key capabilities for modern desktop application development.-->
 ArcGIS Pro SDK は Microsoft .NET 上に構築されています。開発は、Microsoft Visual Studio 統合開発環境 (IDE) で行います。Visual Studio 内では、開発者は、最新のデスクトップ アプリケーション開発のための主要な機能を提供する [Windows Presentation Foundation (WPF)](https://www.visualstudio.com/vs/wpf/) を使用してデスクトップ アプリケーションを作成します。
@@ -210,7 +209,7 @@ Pro SDK は、MVVM (Model-View-ViewModel) と同様に WPF を活用していま
 MVVMは、XAMLベースの開発でよく使われるデザインパターンで、アドインのUIコンポーネントをデータ および ビジネスロジック コンポーネントから分離します。Pro SDK では MVVM を使用して、カスタム ペイン、ドックペイン、ダイアログ、プロパティシート、および埋め込みコントロールを実装します。ArcGIS Pro SDK のアイテム テンプレートは、MVVM パターンに必要なボイラープレートコードの多くを生成します。この [Microsoft document](https://msdn.microsoft.com/en-us/library/hh848246.aspx) には、MVVM を使用することで、アプリケーションのテストやメンテナンスが容易になり、コードの再利用機会が向上することが説明されています。MVVM パターンに関する他の良い情報源はウェブ上にあり、[ProConcept Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)のドキュメントは、SDK のための重要な考慮事項をいくつか提供しています。
 
 
-### デスクトップ アプリケーション マークアップ言語, DAML <!--Desktop Application Markup Language, DAML-->
+### デスクトップ アプリケーション マークアップ言語, DAML<!--Desktop Application Markup Language, DAML-->
 
 <!--Desktop Application Markup Language (DAML) is introduced and discussed in depth in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) document. DAML is defined in an add-in project's Config.daml file. It is used to declare the buttons, tools, menus, dockpanes, tabs, etc. that your add-in contains and will be used to customize the Pro UI.  Their implementation lives in separate "code-behind" files that are automatically added in to the project by the Pro SDK item templates.-->
 デスクトップ アプリケーション マークアップ言語（DAML）については、[ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) のドキュメントで詳しく紹介されています。DAML はアドインプロジェクトの Config.daml ファイルで定義されます。これは、アドイン に含まれるボタン、ツール、メニュー、ドックペイン、タブなどを宣言するために使用され、Pro UI をカスタマイズするために使用されます。これらの実装は、Pro SDK アイテム テンプレートによってプロジェクトに自動的に追加される別個の「コードバインディング」ファイルにあります。
@@ -218,7 +217,7 @@ MVVMは、XAMLベースの開発でよく使われるデザインパターンで
 <!--With the Config.daml, you can also develop contextual behavior in the Pro UI using States and Conditions.  These are introduced in their own section in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) document, and there is a walk-through provided in the [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).-->
 Config.daml を使用すると、State と Conditions を使用して Pro UI のコンテキスト動作を開発することもできます。これらについては、[ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) のドキュメントで独自のセクションで紹介されており、[ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions) でウォークスルーが提供されています。
 
-### 非同期プログラミング <!--Asynchronous Programming-->
+### 非同期プログラミング<!--Asynchronous Programming-->
 
 <!--One of the key features of the Pro SDK is asynchronous development.  This pattern is still new for many GIS developers.  It’s an important place to get started in learning the capabilities of Pro, and how you can keep the UI responsive, building a great user experience.-->
 Pro SDK の主な機能の1つに非同期開発があります。 このパターンは、多くのGIS開発者にとってまだ新しいものです。 これは、Pro の機能を学ぶ上で、どのようにして応答性の高いUIを維持し、優れたユーザーエクスペリエンスを構築するかを学ぶ上で重要な箇所です。
@@ -231,7 +230,7 @@ Pro SDK の主な機能の1つに非同期開発があります。 このパタ�
 <!--Microsoft also has a number of resources including [this article](https://docs.microsoft.com/en-us/dotnet/csharp/async) on asynchronous programming. -->
 Microsoftには、非同期プログラミングに関する [this article](https://docs.microsoft.com/en-us/dotnet/csharp/async) などのリソースがあります。 
 
-### スタイル <!--Styling-->
+### スタイル<!--Styling-->
 
 <!--The Pro SDK provides a number of styles, brushes, and colors that you can use in your custom UIs. Use the ArcGIS Pro SDK styles on your WPF UI elements to the greatest extent possible to have your add-ins blend in with Pro.  Pro styles will automatically flip to the correct color scheme whenever the corresponding light or dark theme of Pro is changed. The resources listed below provide specifics to consider on styling the main WPF controls with Pro styles in a custom UI:-->
 Pro SDK には、カスタム UI で使用できる多数のスタイル、ブラシ、およびカラーが用意されています。アドインが Pro に溶け込むように、可能な限り WPF UI 要素に ArcGIS Pro SDK のスタイルを使用してください。Pro の対応するライトまたはダークのテーマを変更すると、Pro スタイルは自動的に正しい配色に切り替わります。以下のリソースでは、カスタム UI でメインの WPF コントロールを Pro スタイルでスタイリングする際に考慮すべき詳細を説明しています。
@@ -255,7 +254,7 @@ Pro SDK には、カスタム UI で使用できる多数のスタイル、ブ�
 
 * [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – このコミュニティ サンプルでは、ライトとダークの両方のテーマをサポートするようにスタイリングされたカスタム Pro ユーザー コントロールを備えたドックペインを提供しています。
 
-## ArcGIS Pro への移行 <!--Transitioning to ArcGIS Pro-->
+## ArcGIS Pro への移行<!--Transitioning to ArcGIS Pro-->
 
 <!--As you begin to plan your migration, you'll want to consider how you can take advantage of the capabilities in Pro that can enhance your existing solution (e.g., Tasks, 3D scenes).  You should also think about how you might address workflows with core, out-of-the-box functionality where needed.  For example, consider how your users will interact with Pro and how the contextual ribbon UI will change the way in which your UIs need to be implemented. Make sure you have a solid understanding of the Pro application before getting too far into the design of your add-in.-->
 移行の計画を立てる際には、既存のソリューション（タスク、3Dシーンなど）を強化できるProの機能をどのように活用するかを検討する必要があります。また、必要に応じて、すぐに使えるコア機能を使ってワークフローにどのように対応するかを考える必要があります。例えば、ユーザーがPro とどのように対話的に操作するか、コンテキスト リボンUI によってUI の実装方法がどのように変わるかを検討します。アドインの設計に踏み込む前に、Pro アプリケーションをしっかりと理解しておきましょう。
@@ -287,7 +286,7 @@ Pro SDK には、カスタム UI で使用できる多数のスタイル、ブ�
 * [**Esri Press**](http://esripress.esri.com/display/index.cfm) – Find books on learning ArcGIS Pro
 
 
-### ArcGIS Pro SDKの習得 <!--Learning the ArcGIS Pro SDK-->
+### ArcGIS Pro SDKの習得<!--Learning the ArcGIS Pro SDK-->
 
 <!--When migrating customizations from ArcObjects, your ArcObjects code will need to be rewritten to use the Pro SDK. Here are some general tips for getting started in learning the Pro SDK and your first programming efforts:-->
 ArcObjects からカスタマイズを移行する場合、ArcObjects コードは、Pro SDK を使用するために書き換える必要があります。ここでは、Pro SDK の学習を開始する際の一般的なヒントと、最初のプログラミング作業について説明します。
@@ -364,16 +363,15 @@ ArcObjects からカスタマイズを移行する場合、ArcObjects コード�
 <!--If you’re in need of an ArcGIS Pro trial to get started, you can register for a [free trial here](http://www.esri.com/en/arcgis/products/arcgis-pro/trial).-->
 ArcGIS Pro のトライアルが必要な場合は、[free trial here](http://www.esri.com/en/arcgis/products/arcgis-pro/trial) で登録してから始めることができます。
 
-### User Feedback
+### ユーザー フィードバック<!--User Feedback-->
 
 <!--An important opportunity for providing your feedback is after you have conducted a significant prototyping effort with the Pro SDK.  Like many of our SDKs, the ArcGIS Pro Team is growing the Pro SDK based upon your input on needs and requirements. Please send your feedback in a post via the [ArcGIS Pro SDK Group on GeoNet](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk).  You can also contact your Esri account manager to share your feedback.-->
 フィードバックを提供する重要な機会は、Pro SDK で重要なプロトタイピングを実施した後です。 多くの SDK と同様に、ArcGIS Pro チームでは、ニーズや要件に関するお客様からのご意見に基づいて Pro SDK の開発を進めています。フィードバックは、[ArcGIS Pro SDK Group on GeoNet](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) を介して投稿してください。 また、Esri のアカウント マネージャに連絡してフィードバックを共有することもできます。
 
-### The ArcGIS Marketplace
+### ArcGIS Marketplace<!--The ArcGIS Marketplace-->
 
 <!--A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.-->
-ArcGIS ソリューションを検索できる [ArcGIS Marketplace](https://marketplace.arcgis.com/) についての最後のメモ。 
-このサイトでは、[ArcGIS Pro アドイン](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn) のリスト、および [プロバイダになる](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) とリストの作成に関する役立つ情報が提供されるようになりました。Esri パートナーで、Pro アドインを ArcGIS Marketplace に掲載することに興味がある場合は、Esri パートナー マネージャに連絡して詳細を確認してください。
+ArcGIS ソリューションを検索できる [ArcGIS Marketplace](https://marketplace.arcgis.com/) にでは、[ArcGIS Pro アドイン](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn) のリスト、および [プロバイダーになる](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) 等に関する役立つ情報が提供されるようになりました。Esri パートナーで、Pro アドインを ArcGIS Marketplace に掲載することに興味がある場合は、Esri パートナー マネージャに連絡して詳細を確認してください。
 
 
 
