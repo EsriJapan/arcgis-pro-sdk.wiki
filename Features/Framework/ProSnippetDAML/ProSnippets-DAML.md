@@ -1,7 +1,7 @@
 
-All ProSnippets listed here are also used by the following sample code:
-[DAML sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DAML)
-
+<!-- All ProSnippets listed here are also used by the following sample code:
+[DAML sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DAML) -->
+ここにリストされているすべての ProSnippets は、次のサンプルコードでも使用されています。:[DAML sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DAML)
   
 ```
 Language:              C#  
@@ -17,7 +17,7 @@ Visual Studio:         2017, 2019
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ## DAML  
-### Panes: Reset Panes
+### ペイン: ペインのリセット
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/ResetPanes.png" width="40%">
 
@@ -30,11 +30,12 @@ Visual Studio:         2017, 2019
 </DockPaneSets>
 ```
   
-### Button: Removing a core button from the ribbon
+### ボタン: リボンからコアボタンを削除
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/DeleteCoreButton.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -46,11 +47,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Button: Insert new button into an existing group on the ribbon
+### ボタン: リボン上の既存のグループに新しいボタンを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewButtonCoreGroup.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -62,11 +64,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new button to the Layer context menu
+### メニュー: レイヤーのコンテキスト メニューに新しいボタンを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewMenuItemInContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -79,11 +82,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new Menu to the Map Container context menu 
+### メニュー:マップ コンテナのコンテキスト メニューに新しいメニューを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContainerContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -96,11 +100,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new button to the 2D Map context menu 
+### メニュー: 2D マップのコンテキスト メニューに新しいボタンを挿入 
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/2DMapContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -113,11 +118,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new button to the Scene context menu 
+### メニュー: シーンのコンテキスト メニューに新しいボタンを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -130,11 +136,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new button to the Map Content context menu 
+### メニュー: マップ コンテンツのコンテキスト メニューに新しいボタンを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContentContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -147,11 +154,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Insert a new button to the Scene Content context menu 
+### メニュー: シーン コンテンツのコンテキストメニューに新しいボタンを挿入 
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContentContextMenu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -164,11 +172,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Menu: Inserts a new button to the context menu for a group layer. 
+### メニュー: グループ レイヤーのコンテキスト メニューに新しいボタンを挿入 
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Group-layer-context-menu.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -180,11 +189,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Gallery:Inserts a new button to the Add Data gallery, which can be seen from the Add Data split button. 
+### ギャラリー:データの追加ギャラリーに新しいボタンを挿入、データの追加の分割ボタンから確認が可能
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -196,11 +206,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Subgroup: Insert and delete subgroups within a group. 
+### サブグループ: グループ内のサブグループを挿入、削除 
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-subgroup-in-group.png" width="40%">
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -213,11 +224,12 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Subgroup: Insert and delete within a subgroup 
+### サブグループ: サブグループ内の挿入、削除
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-within-subgroup.png" width="40%"> 
   
-Note: "updateModule" tag should be within the "modules" tag
+<!-- Note: "updateModule" tag should be within the "modules" tag -->
+注：「updateModule」タグは「modules」タグ内にある必要があります。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -230,11 +242,12 @@ Note: "updateModule" tag should be within the "modules" tag
   </updateModule>
 ```
   
-### Backstage tab: Delete Pro's tabs and insert your own tab
+### バックステージ タブ: Pro のタブを削除し、独自のタブを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/BackstageDeleteExistingTabsInsertNewTabs.png" width="40%">
   
-Note: The "backstage" tag comes after the closing "modules" tag
+<!-- Note: The "backstage" tag comes after the closing "modules" tag -->
+注：「backstage」タグは「modules」タグをを閉じた後に付けられます。
 
 ```xml
 <backstage>
@@ -249,11 +262,12 @@ Note: The "backstage" tag comes after the closing "modules" tag
 </backstage>
 ```
   
-### PropertySheet: Insert Property Page into the Options Dialog Property sheet
+### プロパティシート: オプション ダイアログのプロパティシートにプロパティページを挿入
   
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetOptionsDialog.png" width="40%">
   
-Note: The "propertySheets" tag comes after the closing "modules" tag.
+<!-- Note: The "propertySheets" tag comes after the closing "modules" tag. -->
+注：「propertySheets」タグは「modules」タグをを閉じた後に付けられます。
 
 ```xml
 <propertySheets>
