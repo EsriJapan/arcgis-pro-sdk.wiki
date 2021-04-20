@@ -100,10 +100,10 @@ Pro アドインのカスタマイズ パターンは3つあります。
 
 * ソリューション構成 (.proConfigX ファイル) – 従来のアドイン機能に加え、カスタムブランディング、UI、ユーザーエクスペリエンスのための、追加のスタートアップ機能を提供します。
 
-* Plugin データソース (.esriPlugin) - 開発者に（サポートされていない）カスタムデータソースをラップして、Proで使用できるようにする特殊なアドイン のパターンを提供します。詳細については、[ProConcepts Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) と [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) を参照してください。
+* Plugin データソース (.esriPlugin) - 開発者に（サポートされていない）カスタムデータソースをラップして、Proで使用できるようにする特殊なアドイン のパターンを提供します。詳細については、[ProConcepts Geodatabase](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) と [ProGuide Plugin Datasource](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) を参照してください。
 
 <!--The development of traditional add-ins are discussed in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) document, which introduces foundational concepts for new developers.-->
-従来のアドインの開発については、新規開発者のための基礎的な概念が [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) のドキュメントで説明されています。
+従来のアドインの開発については、新規開発者のための基礎的な概念が [ProConcepts Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework) のドキュメントで説明されています。
 
 <!--Solution Configurations are discussed in detail in the [ProConcepts Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) document, and provide:-->
 ソリューション構成については、[ProConcepts Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) のドキュメントで詳しく説明されており、次が提供されています。
@@ -165,7 +165,7 @@ Pro アドインのカスタマイズ パターンは3つあります。
 1つのPro セッションにつき 1つのソリューション構成 しか使用できませんが、同じPro セッションには複数のアドインを含めることができます。 これにより、Pro セッション内でより柔軟な拡張性のオプションを提供することができます。また、ソリューション構成 では、アドインの読み込み順序を定義できるため、Pro UI 内でアドインがどのように使用され、どのように表示されるかを制御することができます。  
 
 <!--This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.-->
-これは、既存のアドインの機能を強化するために、あるいはアドインのセットにまたがって機能を段階的にリリースするために、複数のアドインを使用してソリューションを実装する方法についての話題が出てきます。 これについては、[ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) のドキュメントで説明されています。
+これは、既存のアドインの機能を強化するために、あるいはアドインのセットにまたがって機能を段階的にリリースするために、複数のアドインを使用してソリューションを実装する方法についての話題が出てきます。 これについては、[ProConcepts Advanced Topics](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) のドキュメントで説明されています。
 
 ### ライセンスの実装<!--Implementing Licensing-->
 
@@ -184,7 +184,7 @@ ArcGIS Pro 専用のアドイン ライセンス手順を作成する場合は�
      * Resources:  [ProGuide: License Your Add-In](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
 * Solution Configuration:  Use the [OnValidateLicense](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14872.html) method of the [ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) class-->
 * アドイン:  [IExtensionConfig](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10297.html) インターフェイスを使用
-     * リソース:  [ProGuide: License Your Add-In](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in) と [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
+     * リソース:  [ProGuide: License Your Add-In](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in) と [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
 * ソリューション構成:  [ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) クラスの [OnValidateLicense](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14872.html) メソッドを使用
 
 <!--If you plan to package and deploy your ArcMap customization with your ArcGIS Pro add-in, and you have already developed a licensing approach for your ArcMap customization, it may be possible to incorporate and leverage this licensing approach for the enabling of your new Pro add-in.-->
@@ -206,16 +206,16 @@ ArcGIS Pro SDK は Microsoft .NET 上に構築されています。開発は、M
 Pro SDK は、MVVM (Model-View-ViewModel) と同様に WPF を活用しています。これらのパターンは、Pro SDK のドキュメントやサンプルで実装されているのを確認できます。
 
 <!--MVVM is a popular design pattern for XAML-based development and separates the UI components of your add-in from the data and business logic components.  The Pro SDK uses MVVM to implement custom panes, dockpanes, dialogs, property sheets, and embedded controls. The ArcGIS Pro SDK item templates generate much of the required boiler plate code for the MVVM pattern.  A good introduction is provided in this [Microsoft document](https://msdn.microsoft.com/en-us/library/hh848246.aspx), which describes how MVVM makes applications easier to test, maintain, and improves code re-use opportunities.  There are other good sources of information on the MVVM pattern on the web, and the [ProConcept Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) doc provides some important considerations for the SDK.-->
-MVVMは、XAMLベースの開発でよく使われるデザインパターンで、アドインのUIコンポーネントをデータ および ビジネスロジック コンポーネントから分離します。Pro SDK では MVVM を使用して、カスタム ペイン、ドックペイン、ダイアログ、プロパティシート、および埋め込みコントロールを実装します。ArcGIS Pro SDK のアイテム テンプレートは、MVVM パターンに必要なボイラープレートコードの多くを生成します。この [Microsoft document](https://msdn.microsoft.com/en-us/library/hh848246.aspx) には、MVVM を使用することで、アプリケーションのテストやメンテナンスが容易になり、コードの再利用機会が向上することが説明されています。MVVM パターンに関する他の良い情報源はウェブ上にあり、[ProConcept Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)のドキュメントは、SDK のための重要な考慮事項をいくつか提供しています。
+MVVMは、XAMLベースの開発でよく使われるデザインパターンで、アドインのUIコンポーネントをデータ および ビジネスロジック コンポーネントから分離します。Pro SDK では MVVM を使用して、カスタム ペイン、ドックペイン、ダイアログ、プロパティシート、および埋め込みコントロールを実装します。ArcGIS Pro SDK のアイテム テンプレートは、MVVM パターンに必要なボイラープレートコードの多くを生成します。この [Microsoft document](https://msdn.microsoft.com/en-us/library/hh848246.aspx) には、MVVM を使用することで、アプリケーションのテストやメンテナンスが容易になり、コードの再利用機会が向上することが説明されています。MVVM パターンに関する他の良い情報源はウェブ上にあり、[ProConcept Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework)のドキュメントは、SDK のための重要な考慮事項をいくつか提供しています。
 
 
 ### デスクトップ アプリケーション マークアップ言語, DAML<!--Desktop Application Markup Language, DAML-->
 
 <!--Desktop Application Markup Language (DAML) is introduced and discussed in depth in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) document. DAML is defined in an add-in project's Config.daml file. It is used to declare the buttons, tools, menus, dockpanes, tabs, etc. that your add-in contains and will be used to customize the Pro UI.  Their implementation lives in separate "code-behind" files that are automatically added in to the project by the Pro SDK item templates.-->
-デスクトップ アプリケーション マークアップ言語（DAML）については、[ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) のドキュメントで詳しく紹介されています。DAML はアドインプロジェクトの Config.daml ファイルで定義されます。これは、アドイン に含まれるボタン、ツール、メニュー、ドックペイン、タブなどを宣言するために使用され、Pro UI をカスタマイズするために使用されます。これらの実装は、Pro SDK アイテム テンプレートによってプロジェクトに自動的に追加される別個の「コードバインディング」ファイルにあります。
+デスクトップ アプリケーション マークアップ言語（DAML）については、[ProConcepts Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) のドキュメントで詳しく紹介されています。DAML はアドインプロジェクトの Config.daml ファイルで定義されます。これは、アドイン に含まれるボタン、ツール、メニュー、ドックペイン、タブなどを宣言するために使用され、Pro UI をカスタマイズするために使用されます。これらの実装は、Pro SDK アイテム テンプレートによってプロジェクトに自動的に追加される別個の「コードバインディング」ファイルにあります。
 
 <!--With the Config.daml, you can also develop contextual behavior in the Pro UI using States and Conditions.  These are introduced in their own section in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) document, and there is a walk-through provided in the [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).-->
-Config.daml を使用すると、State と Conditions を使用して Pro UI のコンテキスト動作を開発することもできます。これらについては、[ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) のドキュメントで独自のセクションで紹介されており、[ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions) でウォークスルーが提供されています。
+Config.daml を使用すると、State と Conditions を使用して Pro UI のコンテキスト動作を開発することもできます。これらについては、[ProConcepts Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) のドキュメントで独自のセクションで紹介されており、[ProGuide Code Your Own States and Conditions](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions) でウォークスルーが提供されています。
 
 ### 非同期プログラミング<!--Asynchronous Programming-->
 
@@ -223,7 +223,7 @@ Config.daml を使用すると、State と Conditions を使用して Pro UI の
 Pro SDK の主な機能の1つに非同期開発があります。 このパターンは、多くのGIS開発者にとってまだ新しいものです。 これは、Pro の機能を学ぶ上で、どのようにして応答性の高いUIを維持し、優れたユーザーエクスペリエンスを構築するかを学ぶ上で重要な箇所です。
 
 <!--The best resource is the [Working with Multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) section of the ProConcepts Framework document.  It is important to become familiar with using the [QueuedTask class](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#using-queuedtask). Most of your custom code will be executed using QueuedTask and will run in the background on Pro's Main CIM Thread (MCT), also called the background/worker thread. Functionality executed using QueuedTask is "queued" and executed _sequentially_ (but still in the background leaving the UI responsive). Whatever is being executed on the QueuedTask must complete before anything else on the QueuedTask can be executed. In other words, your functionality will execute asynchronously _but_ in a predictable, sequential, order which is crucial when coding multi-step workflows.-->
-最良のリソースは、ProConcepts Framework ドキュメントの [Working with Multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) のセクションです。[QueuedTask class](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#using-queuedtask) の使用に慣れておくことが重要です。
+最良のリソースは、ProConcepts Framework ドキュメントの [Working with Multithreading in ArcGIS Pro](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) のセクションです。[QueuedTask class](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework#using-queuedtask) の使用に慣れておくことが重要です。
 カスタム コードのほとんどは QueuedTask を使用して実行され、バックグラウンド / ワーカー スレッドとも呼ばれる Pro のメイン CIM スレッド (MCT) 上でバックグラウンドで実行されます。QueuedTask を使用して実行される機能は、「キューイング」され、_sequentially_ (ただし、バックグラウンドでは UI が応答性を維持したまま) で実行されます。QueuedTask上で実行されているものは何であれ、QueuedTask上の他の何かを実行する前に完了しなければなりません。言い換えれば、機能は非同期的に実行されますが、予測可能なシーケンシャルな順序で実行されます。
 
 
@@ -244,13 +244,13 @@ Pro SDK には、カスタム UI で使用できる多数のスタイル、ブ�
 * [ProGuide – Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – This ProGuide provides a walk-through of custom styling to support both light and dark themes.
 
 * [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.-->
-* [ProGuide Style Guide](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-style-guide) – このProGuide では、異なるWPF UI コントロールのそれぞれのスタイリングに関する考慮事項を説明しています。
+* [ProGuide Style Guide](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-style-guide) – このProGuide では、異なるWPF UI コントロールのそれぞれのスタイリングに関する考慮事項を説明しています。
 
 * [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) – このページでは、Esri XAML ブラシの一覧を表示します。
 
 * [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) – このページでは、 Esri XAML カラーの一覧を表示します。
 
-* [ProGuide – Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – このProGuide では、ライトとダークの両方のテーマをサポートするカスタムスタイリングのウォークスルーを提供しています。
+* [ProGuide – Applying Custom Styles](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – このProGuide では、ライトとダークの両方のテーマをサポートするカスタムスタイリングのウォークスルーを提供しています。
 
 * [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – このコミュニティ サンプルでは、ライトとダークの両方のテーマをサポートするようにスタイリングされたカスタム Pro ユーザー コントロールを備えたドックペインを提供しています。
 
@@ -306,7 +306,7 @@ ArcObjects からカスタマイズを移行する場合、ArcObjects コード�
 
  * あなたのUI は、Windows Forms ではなく、WPF とXAML を使って書かれます。慣れるべき主要なパターンはMVVM です。
 
- * Pro SDKは非同期APIです。これは多くのデスクトップ開発者にとっては初めてのことでしょう。Microsoftの [documentation on asynchronous programming](https://docs.microsoft.com/en-us/dotnet/csharp/async) や Pro SDKの [use of QueuedTask](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#using-queuedtask) を参照してください。
+ * Pro SDKは非同期APIです。これは多くのデスクトップ開発者にとっては初めてのことでしょう。Microsoftの [documentation on asynchronous programming](https://docs.microsoft.com/en-us/dotnet/csharp/async) や Pro SDKの [use of QueuedTask](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework#using-queuedtask) を参照してください。
 
  * Pro SDK community samples を活用してベストプラクティスを確認し、必要に応じてコードを統合します。
 
@@ -337,15 +337,15 @@ ArcObjects からカスタマイズを移行する場合、ArcObjects コード�
 * [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – Instructor-led training is available in the 3-day Esri course "Extending ArcGIS Pro with Add-Ins".
 
 * [**Blog posts**](https://www.esri.com/arcgis-blog/?s=#ArcGIS+Pro&products=arcgis-pro-net) – The ArcGIS Blog and GeoNet group above contain helpful updates and resource links.-->
-* [**Pro SDK Documentation**](https://github.com/esri/arcgis-pro-sdk/wiki) - これは、あなたが現在ご覧になっているサイトです。目次(TOC)を参照して、多くの ProConcept および ProGuide の基礎となるドキュメント、コードスニペット、リソースリンクを参照してください
+* [**Pro SDK Documentation**](https://github.com/EsriJapan/arcgis-pro-sdk/wiki) - これは、あなたが現在ご覧になっているサイトです。目次(TOC)を参照して、多くの ProConcept および ProGuide の基礎となるドキュメント、コードスニペット、リソースリンクを参照してください
 
 * [**Pro SDK Tutorials**](https://developers.arcgis.com/labs/?product=Pro-SDK&topic=any) - Pro SDK のチュートリアルでは、コードサンプルを使ってアドインの構築を始めるための簡単なウォークスルー形式を提供しています。
 
 * [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – サンプルは、フレームワーク、コンテンツ、編集、ジオデータベース、地図探索など、Pro の機能領域ごとに分類されています。また、サンプルで使用するための[sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) もダウンロードしてください。サンプルを使い始める際の参考になるガイドがあります [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples)。
 
-* [**Pro SDK Snippets**](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets) – これはPro の機能領域でもあるコードスニペット（現在のgithub wikiでは）の完全なリストです。
+* [**Pro SDK Snippets**](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets) – これはPro の機能領域でもあるコードスニペット（現在のgithub wikiでは）の完全なリストです。
 
-* [**FAQ**](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ) – “Migration from 10x” を必ず確認してください。
+* [**FAQ**](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/FAQ) – “Migration from 10x” を必ず確認してください。
 
 * [**GeoNet ArcGIS Pro SDK Group**](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) – ここは、GeoNet の Pro SDK 開発者コミュニティスペースです。 以前の投稿から質問に対する回答を検索したり、ご自身の質問をここに投稿したりすることができます。
 

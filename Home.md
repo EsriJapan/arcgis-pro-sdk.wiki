@@ -91,7 +91,7 @@ _**CefSharp**_
 ArcGIS Pro SDK for .NET は、以下のいずれかのオプションを使用してダウンロードし、インストールすることができます:
 
 <!--Read the [ProGuide: Installation and Upgrade](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.-->
-詳細なインストール方法は、[ProGuide: Installation and Upgrade (_ja)](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) をご参照ください。
+詳細なインストール方法は、[ProGuide: Installation and Upgrade](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) をご参照ください。
 
 
 ## ArcGIS Pro SDK for .NET コンポーネント<!--ArcGIS Pro SDK for .NET components-->
@@ -210,7 +210,7 @@ ArcGIS Pro Framework では、2 つの仮想関数によるドラッグ & ドロ
 [Basic Map Tool sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
 [Map Tool with OverlayControl Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)-->
 ポップアップ などの UI をカスタム マップツール に追加するには、埋め込み可能なコントロール テンプレートを使用して下さい。マップツール をアクティブにすると、もし存在する場合、関連した埋め込み可能なコントロールがアクティブなマップ ビュー上に表示されます。マップツール が非アクティブになると、埋め込み可能なコントロールは非表示になります。
-[ProGuide: Using Embeddable Controls](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
+[ProGuide: Using Embeddable Controls](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
 [Basic Map Tool sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
 [Map Tool with OverlayControl Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)
 
@@ -220,7 +220,7 @@ ArcGIS Pro Framework では、2 つの仮想関数によるドラッグ & ドロ
 [ImpersonateMapPane Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)-->
 マップ TOC コンテンツ コントロール (カスタム コンテンツ コントロールではなく) を "使用" したい場合は、マップ ペインを "偽装" する必要があります。
 マップ ペイン の偽装でカスタム ペイン を実装するのに必要なコードを生成するには、このテンプレート を実行します。  
-[ProGuide: Map Pane Impersonation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
+[ProGuide: Map Pane Impersonation](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
 [ImpersonateMapPane Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)
 
 #### ArcGIS Pro SDK for .NET ユーティリティ<!--ArcGIS Pro SDK for .NET utilities-->
@@ -245,12 +245,12 @@ Pro Generate DAML Ids utility | ArcGIS Pro Desktop Application Markup Language (
 ## Getting Started
 
 <!--See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.-->
-ArcGIS Pro のリボンに表示されるボタンの作成方法は、[ProGuide: Build your first add-in (_ja)](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) をご参照ください。
+ArcGIS Pro のリボンに表示されるボタンの作成方法は、[ProGuide: Build your first add-in](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) をご参照ください。
 
 ## ProSnippets
 
 <!--ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets).-->
-ProSnippets はArcGIS Pro アドインにすばやく挿入できるコード スニペットです。利用可能なスニペットの一覧は[List of available ProSnippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) にあります。
+ProSnippets はArcGIS Pro アドインにすばやく挿入できるコード スニペットです。利用可能なスニペットの一覧は[List of available ProSnippets](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets) にあります。
 
 ## ArcGIS Pro API
 
@@ -371,7 +371,9 @@ ArcGIS Pro Extensions NuGet は、次の環境のみで動作します:
 * Visual StudioでのNuGet パッケージ管理形式は `PackageReference` でなければなりません。  
 * Pro 2.5 の時点では、.Net のターゲット フレームワークは 4.8 に設定する必要があります。これは、2.5 より前のアドイン プロジェクトにNuget を追加する場合に重要です。
 
-[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+<!--[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)-->
+
+[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 ## リリースノート<!--Release notes-->  
 
@@ -450,6 +452,7 @@ ArcGIS Pro API の変更点の詳細については [What's new for developers a
 <!--Updates to the SDK Resources include, but are not limited to:-->
 SDK リソースのアップデート には、以下のものが含まれますが、これらに限定されるものではありません:
 
+<!--
 * [ProConcepts: Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
 * [ProConcepts: Distributing Add-Ins Online](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Distributing-Add-Ins-Online)
 * [ProConcepts: Asynchronous Programming in ArcGIS Pro](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
@@ -458,9 +461,17 @@ SDK リソースのアップデート には、以下のものが含まれます
 * [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
 * [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
 * [ProConcepts: Reports](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)
-<!-- * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
+* The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
 * The API Changes section of the [What’s New for Developers 2.7](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page. -->
-* [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) と [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) に新しいサンプルとスニペットが追加
+* [ProConcepts: Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework)
+* [ProConcepts: Distributing Add-Ins Online](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Distributing-Add-Ins-Online)
+* [ProConcepts: Asynchronous Programming in ArcGIS Pro](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
+* [ProSnippets: GraphicsLayers](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets-GraphicsLayers)
+* [ProConcepts GraphicsLayers](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-GraphicsLayers)
+* [ProConcepts: Editing](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Editing)
+* [ProConcepts: Map Authoring](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
+* [ProConcepts: Reports](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) と [Snippets](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets) に新しいサンプルとスニペットが追加
 * [What’s New for Developers 2.7](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) ページの「API Changes」のセクション
 
 ## 過去バージョン<!--Previous versions-->
@@ -483,8 +494,12 @@ SDK リソースのアップデート には、以下のものが含まれます
 * [API Reference online](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
+<!--
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
+-->
+* [ArcGIS Pro DAML ID Reference](http://github.com/EsriJapan/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
+* [FAQ](http://github.com/EsriJapan/arcgis-pro-sdk/wiki/FAQ)
 * [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.7.0.26828)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">

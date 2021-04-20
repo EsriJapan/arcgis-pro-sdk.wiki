@@ -59,8 +59,8 @@ NugetのArcGIS Proアセンブリをアドインまたは構成プロジェク�
 
 ![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 
-<!--This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the Nuget assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the Nuget assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default Nuget behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.-->
-これは、以下のインストール手順のステップ4でも説明されています。デフォルトのパッケージ管理形式として `PackageReference` を使用すると、個々のアセンブリに `Copy Local=False` が直接設定されている場合と同じ、Nugetアセンブリのセマンティクスが模倣されます。Nuget アセンブリのコピーをローカル アドインの Visual Studio プロジェクトと Pro アセンブリ キャッシュにコピーすることは**望ましくありません**。つまり、パッケージ管理形式が `Packages.config` に設定されている場合のデフォルトのNuget動作である `Copy Local=True` セマンティクスです。Pro API アセンブリ リファレンスと Copy Local の詳細については [ArcGIS Pro Assembly references in your project](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) を参照してください。
+<!--This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the Nuget assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the Nuget assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default Nuget behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.-->
+これは、以下のインストール手順のステップ4でも説明されています。デフォルトのパッケージ管理形式として `PackageReference` を使用すると、個々のアセンブリに `Copy Local=False` が直接設定されている場合と同じ、Nugetアセンブリのセマンティクスが模倣されます。Nuget アセンブリのコピーをローカル アドインの Visual Studio プロジェクトと Pro アセンブリ キャッシュにコピーすることは**望ましくありません**。つまり、パッケージ管理形式が `Packages.config` に設定されている場合のデフォルトのNuget動作である `Copy Local=True` セマンティクスです。Pro API アセンブリ リファレンスと Copy Local の詳細については [ArcGIS Pro Assembly references in your project](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) を参照してください。
 
 <!--### Install instructions -->
 ### インストール手順
@@ -193,8 +193,8 @@ ArcGIS Pro Extensions NuGet は、ArcGIS Pro のアドインと構成**のみ**�
 <!--1. Build your project.-->
 8. プロジェクトをビルドします。
 
-<!--Note: to maintain consistent Add-in desktop versioning you should change the `desktopVersion` in your add-in Config.daml to **2.4**. Consult [ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) for details.-->
-注：一貫したアドイン デスクトップ バージョン管理を維持するには、アドイン Config.daml の `desktopVersion` を**2.4** に変更する必要があります。詳細については、[ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) を参照してください。
+<!--Note: to maintain consistent Add-in desktop versioning you should change the `desktopVersion` in your add-in Config.daml to **2.4**. Consult [ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) for details.-->
+注：一貫したアドイン デスクトップ バージョン管理を維持するには、アドイン Config.daml の `desktopVersion` を**2.4** に変更する必要があります。詳細については、[ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) を参照してください。
 
 <!--&#42;To use the Pro 2.5 Nuget or better you must also change your add-in project .Net Target Framework to **4.8**.-->
 &#42;Pro 2.5 Nuget 以降を使用するには、アドイン プロジェクトの .Net ターゲット フレームワークを **4.8** に変更する必要もあります。

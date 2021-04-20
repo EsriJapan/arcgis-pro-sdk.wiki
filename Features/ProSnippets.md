@@ -11,9 +11,9 @@ Visual Studio:         2017, 2019
 ```
 
 <!--The following ProSnippets are available:  -->
-以下のProSnippets が利用可能です。  
+以下の Pro スニペットが利用可能です。  
 
-**トピック別の ProSnippets**<!--ProSnippets by topic-->  
+**トピック別の Pro スニペット**<!--ProSnippets by topic-->  
 * [ProSnippets for Framework](#framework-snippets)
 * [ProSnippets for CoreHost](#corehost-snippets)
 * [ProSnippets for Content](#content-snippets)
@@ -34,7 +34,8 @@ Visual Studio:         2017, 2019
 * [ProSnippets for Workflow Manager](#workflowmanager-snippets)
 
 
-### Framework Snippets
+<!--### Framework Snippets  -->
+### フレームワーク スニペット
 * [Subscribe and unsubscribe to events when the dockpane is visible or hidden](ProSnippets-Framework#how-to-subscribe-and-unsubscribe-to-events-when-the-dockpane-is-visible-or-hidden)<br>
 * [Execute a command](ProSnippets-Framework#execute-a-command)<br>
 * [Set the current tool](ProSnippets-Framework#set-the-current-tool)<br>
@@ -69,8 +70,8 @@ Visual Studio:         2017, 2019
 * [Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>
 * [Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
  
-### Content Snippets
-
+<!--### Content Snippets-->
+### コンテンツ スニペット
 #### [Project](ProSnippets-Content#project)
 
 * [New project](ProSnippets-Content#new-project)<br>
@@ -144,11 +145,12 @@ Visual Studio:         2017, 2019
 * [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
 * [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
  
-### CoreHost Snippets
+<!--### CoreHost Snippets-->
+### CoreHost スニペット
 * [Initializing Core Host](ProSnippets-CoreHost#initializing-core-host)<br>
  
-### Editing Snippets
-
+<!--### Editing Snippets-->
+### 編集スニペット
 #### [Edit Operation Methods](ProSnippets-Editing#edit-operation-methods)
 
 * [Edit Operation Create Features](ProSnippets-Editing#edit-operation-create-features)<br>
@@ -246,7 +248,8 @@ Visual Studio:         2017, 2019
 * [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
  
-### Geodatabase Snippets
+<!--### Geodatabase Snippets-->
+### ジオデータベース スニペット
 
 #### [Geodatabases and Datastores](ProSnippets-Geodatabase#geodatabases-and-datastores)
 
@@ -340,16 +343,19 @@ Visual Studio:         2017, 2019
 * [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
 * [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
  
-#### Geodatabase-etTopology Snippets
-* [OpenTopologyAndProcessDefinition](ProSnippets-etTopology#opentopologyandprocessdefinition)<br>
-* [GetTopologyRules](ProSnippets-etTopology#gettopologyrules)<br>
-* [ValidateTopology](ProSnippets-etTopology#validatetopology)<br>
-* [GetTopologyErrors](ProSnippets-etTopology#gettopologyerrors)<br>
-* [MarkAndUnmarkAsErrors](ProSnippets-etTopology#markandunmarkaserrors)<br>
-* [ExploreTopologyGraph](ProSnippets-etTopology#exploretopologygraph)<br>
-* [FindClosestElement](ProSnippets-etTopology#findclosestelement)<br>
+<!--#### Geodatabase-Topology Snippets-->
+#### ジオデータベース-トポロジー スニペット
+
+* [OpenTopologyAndProcessDefinition](ProSnippets-Topology#opentopologyandprocessdefinition)<br>
+* [GetTopologyRules](ProSnippets-Topology#gettopologyrules)<br>
+* [ValidateTopology](ProSnippets-Topology#validatetopology)<br>
+* [GetTopologyErrors](ProSnippets-Topology#gettopologyerrors)<br>
+* [MarkAndUnmarkAsErrors](ProSnippets-Topology#markandunmarkaserrors)<br>
+* [ExploreTopologyGraph](ProSnippets-Topology#exploretopologygraph)<br>
+* [FindClosestElement](ProSnippets-Topology#findclosestelement)<br>
  
-### Geometry Snippets
+<!--### Geometry Snippets-->
+### ジオメトリ スニペット
 
 #### [SpatialReference](ProSnippets-Geometry#spatialreference)
 
@@ -525,7 +531,8 @@ Visual Studio:         2017, 2019
 * [AreaUnit - How many Square meters in various units](ProSnippets-Geometry#areaunit---how-many-square-meters-in-various-units)<br>
 * [AreaUnit - Create an AreaUnit](ProSnippets-Geometry#areaunit---create-an-areaunit)<br>
  
-#### Geometry-GeometryEngine Snippets
+<!--#### Geometry-GeometryEngine Snippets-->
+#### ジオメトリ-ジオメトリエンジン スニペット
 
 #### [GeometryEngine functions](ProSnippets-GeometryEngine#geometryengine-functions)
 
@@ -621,7 +628,9 @@ Visual Studio:         2017, 2019
 * [Union many Polygons](ProSnippets-GeometryEngine#union-many-polygons)<br>
 * [MapPoints, Polylines, Polygons within Polygon](ProSnippets-GeometryEngine#mappoints-polylines-polygons-within-polygon)<br>
  
-### Geoprocessing Snippets
+<!--### Geoprocessing Snippets-->
+### ジオプロセシング スニペット
+
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
 * [Open a script tool dialog in Geoprocessing pane](ProSnippets-Geoprocessing#open-a-script-tool-dialog-in-geoprocessing-pane)<br>
@@ -632,7 +641,8 @@ Visual Studio:         2017, 2019
 * [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
 * [Pass parameter with multiple or complex input values](ProSnippets-Geoprocessing#how-to-pass-parameter-with-multiple-or-complex-input-values)<br>
  
-### GraphicsLayers Snippets
+<!--### GraphicsLayers Snippets-->
+### グラフィックス レイヤー スニペット
 * [Create GraphicsLayer](ProSnippets-GraphicsLayers#create-graphicslayer)<br>
 * [Accessing GraphicsLayer](ProSnippets-GraphicsLayers#accessing-graphicslayer)<br>
 * [Copy Graphic elements](ProSnippets-GraphicsLayers#copy-graphic-elements)<br>
@@ -671,7 +681,8 @@ Visual Studio:         2017, 2019
 * [Move Graphic Elements](ProSnippets-GraphicsLayers#move-graphic-elements)<br>
 * [Modify symbology of a Graphic Element](ProSnippets-GraphicsLayers#modify-symbology-of-a-graphic-element)<br>
  
-### Layouts Snippets
+<!--### Layouts Snippets-->
+### レイアウト スニペット
 
 #### [Layout Project Items](ProSnippets-Layouts#layout-project-items)
 
@@ -769,7 +780,8 @@ Visual Studio:         2017, 2019
 * [Export a map series to single PDF](ProSnippets-Layouts#export-a-map-series-to-single-pdf)<br>
 * [Export a map series to individual TIFF files](ProSnippets-Layouts#export-a-map-series-to-individual-tiff-files)<br>
  
-#### Layouts-Reports Snippets
+<!--#### Layouts-Reports Snippets-->
+#### レイアウト-レポート スニペット
 
 #### [Report Project Items](ProSnippets-Reports#report-project-items)
 
@@ -808,7 +820,8 @@ Visual Studio:         2017, 2019
 * [Zoom to](ProSnippets-Reports#zoom-to)<br>
 * [Zoom to page width](ProSnippets-Reports#zoom-to-page-width)<br>
  
-### MapAuthoring Snippets
+<!--### MapAuthoring Snippets-->
+マップ オーサリング スニペット
 
 #### [Maps](ProSnippets-MapAuthoring#maps)
 
@@ -1011,7 +1024,9 @@ Visual Studio:         2017, 2019
 * [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
 * [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
  
-#### MapAuthoring-Annotation Snippets
+<!--#### MapAuthoring-Annotation Snippets-->
+#### マップ オーサリング-アノテーション スニペット
+
 * [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)<br>
 * [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
 * [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
@@ -1020,7 +1035,9 @@ Visual Studio:         2017, 2019
 * [Get the Outline Geometry for an Annotation](ProSnippets-Annotation#get-the-outline-geometry-for-an-annotation)<br>
 * [Get the Mask Geometry for an Annotation](ProSnippets-Annotation#get-the-mask-geometry-for-an-annotation)<br>
  
-#### MapAuthoring-Labeling Snippets
+<!--#### MapAuthoring-Labeling Snippets-->
+#### マップ オーサリング-ラベリング スニペット
+
 * [Get the active map's labeling engine - Maplex or Standard labeling engine](ProSnippets-Labeling#get-the-active-maps-labeling-engine---maplex-or-standard-labeling-engine)<br>
 * [Change the active map's labeling engine from Standard to Maplex or vice versa](ProSnippets-Labeling#change-the-active-maps-labeling-engine-from-standard-to-maplex-or-vice-versa)<br>
 * [Apply text symbol to a feature layer](ProSnippets-Labeling#apply-text-symbol-to-a-feature-layer)<br>
@@ -1034,7 +1051,8 @@ Visual Studio:         2017, 2019
 * [Spread labels across Polygon geometry](ProSnippets-Labeling#spread-labels-across-polygon-geometry)<br>
 * [Modify label's Leader Line Anchor point properties (Polygon geometry)](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties-polygon-geometry)<br>
  
-#### MapAuthoring-VoxelLayers Snippets
+<!--#### MapAuthoring-VoxelLayers Snippets-->
+#### マップ オーサリング-ボクセル レイヤー スニペット
 
 #### [Create Voxel Layer](ProSnippets-VoxelLayers#create-voxel-layer)
 
@@ -1112,7 +1130,8 @@ Visual Studio:         2017, 2019
 * [Unlock a Locked Section](ProSnippets-VoxelLayers#unlock-a-locked-section)<br>
 * [Delete a Locked Section](ProSnippets-VoxelLayers#delete-a-locked-section)<br>
  
-### MapExploration Snippets
+<!--### MapExploration Snippets-->
+### マップ操作 スニペット
 
 #### [Maps](ProSnippets-MapExploration#maps)
 
@@ -1174,7 +1193,9 @@ Visual Studio:         2017, 2019
 * [Create a tool to identify the features that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-features-that-intersect-the-sketch-geometry)<br>
 * [Change the cursor of a Tool](ProSnippets-MapExploration#change-the-cursor-of-a-tool)<br>
  
-### Sharing Snippets
+<!--### Sharing Snippets-->
+### 共有スニペット
+
 * [ArcGISPortalManager: Get the Current Active Portal](ProSnippets-Sharing#arcgisportalmanager-get-the-current-active-portal)<br>
 * [ArcGISPortalManager: Get a list of all your Portals](ProSnippets-Sharing#arcgisportalmanager-get-a-list-of-all-your-portals)<br>
 * [ArcGISPortalManager: Add a portal to the list of portals](ProSnippets-Sharing#arcgisportalmanager-add-a-portal-to-the-list-of-portals)<br>
@@ -1194,7 +1215,8 @@ Visual Studio:         2017, 2019
 * [EsriHttpClient: Get a Web Map for the Current User and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-web-map-for-the-current-user-and-add-it-to-pro)<br>
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
  
-### UtilityNetwork Snippets
+<!--### UtilityNetwork Snippets-->
+### ユーティリティ ネットワーク スニペット
 
 #### [Obtaining Utility Networks](ProSnippets-UtilityNetwork#obtaining-utility-networks)
 
@@ -1236,7 +1258,8 @@ Visual Studio:         2017, 2019
 * [Change the Layout of a Network Diagram](ProSnippets-UtilityNetwork#change-the-layout-of-a-network-diagram)<br>
 * [Open a diagram window from a Network Diagram](ProSnippets-UtilityNetwork#open-a-diagram-window-from-a-network-diagram)<br>
  
-### ParcelFabric Snippets
+<!--### ParcelFabric Snippets-->
+### パーセル ファブリック スニペット
 * [Get the active record](ProSnippets-ParcelFabric#get-the-active-record)<br>
 * [Set the active record](ProSnippets-ParcelFabric#set-the-active-record)<br>
 * [Create a new record](ProSnippets-ParcelFabric#create-a-new-record)<br>
@@ -1251,7 +1274,9 @@ Visual Studio:         2017, 2019
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
  
-### Raster Snippets
+<!--### Raster Snippets-->
+### ラスター スニペット
+
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
 * [Open raster dataset in a geodatabase.](ProSnippets-Raster#open-raster-dataset-in-a-geodatabase)<br>
 * [Get the raster dataset definition from a raster dataset.](ProSnippets-Raster#get-the-raster-dataset-definition-from-a-raster-dataset)<br>
@@ -1261,7 +1286,8 @@ Visual Studio:         2017, 2019
 * [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>
 * [Calculate Raster statistics](ProSnippets-Raster#calculate-raster-statistics)<br>
  
-### SceneLayers Snippets
+<!--### SceneLayers Snippets-->
+### シーン レイヤー スニペット
 * [Create a Scene Layer](ProSnippets-SceneLayers#create-a-scene-layer)<br>
 
 #### [Building Discipline Scene Layer](ProSnippets-SceneLayers#building-discipline-scene-layer)
@@ -1324,7 +1350,8 @@ Visual Studio:         2017, 2019
 * [Edit the Renderer to Scale Size](ProSnippets-SceneLayers#edit-the-renderer-to-scale-size)<br>
 * [Edit Density settings](ProSnippets-SceneLayers#edit-density-settings)<br>
  
-### StreamLayers Snippets
+<!--### StreamLayers Snippets-->
+### ストリーム レイヤー スニペット
 
 #### [Create Stream Layer](ProSnippets-StreamLayers#create-stream-layer)
 
@@ -1373,7 +1400,9 @@ Visual Studio:         2017, 2019
 * [Search Existing Data and Subscribe for Streaming Data](ProSnippets-StreamLayers#search-existing-data-and-subscribe-for-streaming-data)<br>
 * [Search And Subscribe With Cancellation](ProSnippets-StreamLayers#search-and-subscribe-with-cancellation)<br>
  
-### Tasks Snippets
+<!--### Tasks Snippets-->
+### タスク スニペット
+
 * [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
 * [Open a Task File - .esriTasks file](ProSnippets-Tasks#open-a-task-file---esritasks-file)<br>
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
@@ -1384,7 +1413,9 @@ Visual Studio:         2017, 2019
 * [Open a specific Task in a Task File - .esriTasks file](ProSnippets-Tasks#open-a-specific-task-in-a-task-file---esritasks-file)<br>
 * [Subscribe to Task Events](ProSnippets-Tasks#subscribe-to-task-events)<br>
  
-### WorkflowManager Snippets
+<!--### WorkflowManager Snippets-->
+### Workflow Manager スニペット
+
 * [Get managers objects](ProSnippets-WorkflowManager#how-to-get-managers-objects)<br>
 * [Get groups](ProSnippets-WorkflowManager#how-to-get-groups)<br>
 * [Get users](ProSnippets-WorkflowManager#how-to-get-users)<br>

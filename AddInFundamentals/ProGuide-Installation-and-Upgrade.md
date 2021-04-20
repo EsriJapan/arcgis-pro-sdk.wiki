@@ -71,7 +71,7 @@ ArcGIS Pro SDK for .NET をインストールするには、以下の手順を�
 注: インストール後、[拡張機能の管理 (Visual Studio 2019)] または [拡張機能と更新 (Visual Studio 2017)] ダイアログ ボックスを使用して、ArcGIS Pro SDK for .NET パッケージの有効化、無効化、更新、またはアンインストールを行うことができます。
 
 <!--See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.   -->
-ArcGIS Pro をカスタマイズして拡張するためのアドインの作成方法については [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) を参照してください。  
+ArcGIS Pro をカスタマイズして拡張するためのアドインの作成方法については [ProGuide: Build your first add-in](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) を参照してください。  
 
 ## ArcGIS Pro SDK for .NET のアップグレード<!--Upgrade ArcGIS Pro SDK for .NET-->
 

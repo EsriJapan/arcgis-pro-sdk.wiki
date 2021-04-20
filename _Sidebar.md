@@ -15,7 +15,8 @@
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
-* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
+<!--* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)-->
+* [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 <!--* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)-->
 * [ProConcepts: Migrating to ArcGIS Pro (_ja)](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
@@ -24,10 +25,16 @@
 
 ### Framework
 
+<!--
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProSnippets: DAML](ProSnippets-DAML)
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProConcepts: Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
+-->
+* [ProSnippets: Framework (_ja)](ProSnippets-Framework)
+* [ProSnippets: DAML (_ja)](ProSnippets-DAML)
+* [ProConcepts: Framework (_ja)](ProConcepts-Framework)
+* [ProConcepts: Asynchronous Programming in ArcGIS Pro (_ja)](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
@@ -43,13 +50,16 @@
 * [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
-* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
-
+<!--* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)-->
+* [ProGuide: Diagnosing ArcGIS Pro Add-ins (_ja)](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
  
 &nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
-
+<!--
 * [ProConcepts: Configurations](ProConcepts-Configurations)
 * [ProGuide: Configurations](ProGuide-Configurations)
+-->
+* [ProConcepts: Configurations (_ja)](ProConcepts-Configurations)
+* [ProGuide: Configurations (_ja)](ProGuide-Configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -261,4 +271,5 @@
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [FAQ](FAQ)
+<!--* [Dev Summit Tech Sessions](tech-sessions)-->
 * [Dev Summit Tech Sessions (_ja)](tech-sessions)

@@ -21,7 +21,7 @@ ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイ
 1. 組織のブランディングのための管理された構成の使用
 1. 構成を使用してユーザーインターフェイスと機能をカスタマイズする
 
-詳細については、[ProConcepts: Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) を参照してください。
+詳細については、[ProConcepts: Configurations](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Configurations) を参照してください。
 
 <!--#### In this ProGuide-->
 #### このProGuideでは以下を紹介します。
