@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -66,7 +66,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td></td><td>Name: Check Syntax...<br/>ID: esri_geoprocessing_checkPythonToolboxSyntax</td></tr>
 <tr><td></td><td>Name: Clear Run Log<br/>ID: esri_geoprocessing_ClearLogs</td></tr>
 <tr><td></td><td>Name: Clear History<br/>ID: esri_geoprocessing_clearToolHistory</td></tr>
-<tr><td></td><td>Name: Copy Python command<br/>ID: esri_geoprocessing_copy_snippetHistory</td></tr>
+<tr><td></td><td>Name: Copy Python Command<br/>ID: esri_geoprocessing_copy_snippetHistory</td></tr>
 <tr><td></td><td>Name: Customize...<br/>ID: esri_geoprocessing_CustomizeGalleryButton</td></tr>
 <tr><td></td><td>Name: Decrypt...<br/>ID: esri_geoprocessing_decryptPyt</td></tr>
 <tr><td><span title="esri_geoprocessing_DeleteSchedule"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Delete Schedule<br/>ID: esri_geoprocessing_DeleteSchedule</td></tr>
@@ -163,20 +163,20 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_modelbuilder_cutConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_modelbuilder_cutConnectionButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_cutElementButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td><td>Name: Cut<br/>ID: esri_modelbuilder_cutElementButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_cutElementsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut32.png"></span></td><td>Name: Cut<br/>ID: esri_modelbuilder_cutElementsButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelbuilder_deleteIntermediateDataActualButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete Intermediate Data<br/>ID: esri_modelbuilder_deleteIntermediateDataActualButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td></td><td>Name: Delete Intermediate Data<br/>ID: esri_modelBuilder_DeleteIntermediateDataOffButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelBuilder_DeleteIntermediateDataOnButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark16.png"></span></td><td>Name: Delete Intermediate Data<br/>ID: esri_modelBuilder_DeleteIntermediateDataOnButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_deleteIntermediateDataActualButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Intermediate<br/>ID: esri_modelbuilder_deleteIntermediateDataActualButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td></td><td>Name: Intermediate Data<br/>ID: esri_modelBuilder_DeleteIntermediateDataOffButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelBuilder_DeleteIntermediateDataOnButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark16.png"></span></td><td>Name: Intermediate Data<br/>ID: esri_modelBuilder_DeleteIntermediateDataOnButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_dissolveGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderUngroup32.png"></span></td><td>Name: UnGroup<br/>ID: esri_modelbuilder_dissolveGroup<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Edit...<br/>ID: esri_modelbuilder_editProcessToolButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelBuilder_editToolProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_modelBuilder_editToolProperties</td></tr>
 <tr><td></td><td>Name: Messages...<br/>ID: esri_modelbuilder_elementMessagesButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_environmentsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingEnvironmentSettings32.png"></span></td><td>Name: Environments<br/>ID: esri_modelbuilder_environmentsButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>Name: Export<br/>ID: esri_modelbuilder_exportFromModelButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td><td>Name: Export<br/>ID: esri_modelbuilder_exportFromModelButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_exportGroupToModel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td><td>Name: Save as Model<br/>ID: esri_modelbuilder_exportGroupToModel<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_exportImageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel32.png"></span></td><td>Name: Export To Graphic<br/>ID: esri_modelbuilder_exportImageButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Export Report<br/>ID: esri_modelbuilder_exportReportButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_exportScriptButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>Name: Export To Python File<br/>ID: esri_modelbuilder_exportScriptButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelbuilder_fitToWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFullExtent32.png"></span></td><td>Name: Fit To Window<br/>ID: esri_modelbuilder_fitToWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_fitToWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFullExtent32.png"></span></td><td>Name: Fit to Window<br/>ID: esri_modelbuilder_fitToWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_getFieldValueButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddModelOnlyTools32.png"></span></td><td>Name: Get Field Value<br/>ID: esri_modelbuilder_getFieldValueButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_groupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderGroup32.png"></span></td><td>Name: Group<br/>ID: esri_modelbuilder_groupButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Collapse All Groups<br/>ID: esri_modelbuilder_groupCollapseAll<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
@@ -235,11 +235,12 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_modelbuilder_runProcessButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td><td>Name: Run<br/>ID: esri_modelbuilder_runProcessButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_saveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save As<br/>ID: esri_modelbuilder_saveAsButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_saveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>Name: Save<br/>ID: esri_modelbuilder_saveButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_saveModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>Name: Save<br/>ID: esri_modelbuilder_saveModelButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td><td>Name: Select All<br/>ID: esri_modelbuilder_selectAllButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectAllGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td><td>Name: Select All<br/>ID: esri_modelbuilder_selectAllGroupButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderSelect16.png"></span></td><td>Name: Select<br/>ID: esri_modelbuilder_selectButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddModelOnlyTools32.png"></span></td><td>Name: Select Data<br/>ID: esri_modelbuilder_selectDataButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelbuilder_SentModelToPythonWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Send To Python window<br/>ID: esri_modelbuilder_SentModelToPythonWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_SentModelToPythonWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Send To Python Window<br/>ID: esri_modelbuilder_SentModelToPythonWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Spline<br/>ID: esri_modelbuilder_splineLinkTypeButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_stopButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddStop32.png"></span></td><td>Name: Stop<br/>ID: esri_modelbuilder_stopButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_ungroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderUngroup32.png"></span></td><td>Name: UnGroup<br/>ID: esri_modelbuilder_ungroupButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
@@ -248,6 +249,9 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_modelbuilder_zoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td><td>Name: Zoom in<br/>ID: esri_modelbuilder_zoomInButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_zoomOutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomOut_B_16.png"></span></td><td>Name: Zoom out<br/>ID: esri_modelbuilder_zoomOutButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Python<br/>ID: esri_pnotebook_AddOpenNewNotebook</td></tr>
+<tr><td></td><td>Name: Export To HTML File<br/>ID: esri_pnotebook_exportToHTMLFile</td></tr>
+<tr><td><span title="esri_pnotebook_exportToPython"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>Name: Export<br/>ID: esri_pnotebook_exportToPython</td></tr>
+<tr><td><span title="esri_pnotebook_exportToPythonFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>Name: Export To Python File<br/>ID: esri_pnotebook_exportToPythonFile</td></tr>
 <tr><td></td><td>Name: Interrupt Kernel<br/>ID: esri_pnotebook_Interrupt</td></tr>
 <tr><td></td><td>Name: New<br/>ID: esri_pnotebook_New<br/>Condition: esri_geoprocessing_proNotebookPane</td></tr>
 <tr><td><span title="esri_pnotebook_Save"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>Name: Save<br/>ID: esri_pnotebook_Save</td></tr>
@@ -356,6 +360,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td>Name: Data Engineering Functions<br/>ID: esri_geoprocessing_dataEngineeringDockPaneFunction<br/>Condition: esri_geoprocessing_anyDataEngineeringPane</td></tr>
 <tr><td>Name: Python<br/>ID: esri_geoprocessing_pythonWindow</td></tr>
 <tr><td>Name: Geoprocessing<br/>ID: esri_geoprocessing_toolBoxes</td></tr>
 </table>
@@ -535,6 +540,8 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td>Name: Python<br/>ID: esri_geoprocessing_PythonSplitButton</td></tr>
 <tr><td>Name: Search Tools<br/>ID: esri_geoprocessing_toolsSplitButton</td></tr>
 <tr><td>Name: Export<br/>ID: esri_modelbuilder_exportSplitButton</td></tr>
+<tr><td>Name: Export<br/>ID: esri_modelbuilder_saveSplitButton</td></tr>
+<tr><td>Name: Export<br/>ID: esri_pnotebook_Export</td></tr>
 </table>
 
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

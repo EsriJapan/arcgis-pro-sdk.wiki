@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -65,7 +65,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_attributeRulesView_saveRulesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save<br/>ID: esri_attributeRulesView_saveRulesButton<br/>Condition: esri_mapping_attributeRules_hasEditsCondition</td></tr>
 <tr><td><span title="esri_attributeRulesView_subtypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td><td>Name: Subtypes<br/>ID: esri_attributeRulesView_subtypesButton<br/>Condition: esri_mapping_attributeRulesPane</td></tr>
 <tr><td><span title="esri_bimCloudItemRefreshFromSourceMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td><td>Name: Refresh From Source<br/>ID: esri_bimCloudItemRefreshFromSourceMenuButton<br/>Condition: esri_mapping_openProjectState</td></tr>
-<tr><td><span title="esri_bimCloudItemRefreshFromSourceRibbonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td><td>Name: Refresh From Source<br/>ID: esri_bimCloudItemRefreshFromSourceRibbonButton<br/>Condition: esri_mapping_openProjectState</td></tr>
+<tr><td><span title="esri_bimCloudItemRefreshFromSourceRibbonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td><td>Name: Refresh From Source<br/>ID: esri_bimCloudItemRefreshFromSourceRibbonButton<br/>Condition: esri_mapping_openProjectState</td></tr>
 <tr><td></td><td>Name: Attribute Rules<br/>ID: esri_contingentvaluesview_attributeRulesButton<br/>Condition: esri_mapping_designview_canOpenAttributeRules</td></tr>
 <tr><td><span title="esri_contingentValuesView_commitButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save<br/>ID: esri_contingentValuesView_commitButton<br/>Condition: esri_mapping_contingentValues_hasEditsCondition</td></tr>
 <tr><td><span title="esri_contingentvaluesview_domainsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td><td>Name: Domains<br/>ID: esri_contingentvaluesview_domainsButton<br/>Condition: esri_mapping_contingentValuesPane</td></tr>
@@ -133,7 +133,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_bringForwardButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_Forward32.png"></span></td><td>Name: Bring Forward<br/>ID: esri_mapping_bringForwardButton</td></tr>
 <tr><td><span title="esri_mapping_bringToFrontButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_To_Front32.png"></span></td><td>Name: Bring To Front<br/>ID: esri_mapping_bringToFrontButton</td></tr>
 <tr><td><span title="esri_mapping_browseThumbnailButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport16.png"></span></td><td>Name: Import<br/>ID: esri_mapping_browseThumbnailButton<br/>Condition: esri_mapping_mapPane</td></tr>
-<tr><td><span title="esri_mapping_cameraPropertiesControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPictureSymbol32.png"></span></td><td>Name: Camera<br/>ID: esri_mapping_cameraPropertiesControl<br/>Condition: esri_mapping_pane_core</td></tr>
+<tr><td><span title="esri_mapping_cameraPropertiesControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPictureSymbol32.png"></span></td><td>Name: Camera<br/>ID: esri_mapping_cameraPropertiesControl</td></tr>
 <tr><td><span title="esri_mapping_changeTimeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionTime32.png"></span></td><td>Name: Change Moment<br/>ID: esri_mapping_changeTimeButton<br/>Condition: esri_mapping_dataSourceSelectedIsValidForChangeMomentCondition</td></tr>
 <tr><td><span title="esri_mapping_changeVersionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ChangeVersion32.png"></span></td><td>Name: Change Version<br/>ID: esri_mapping_changeVersionButton<br/>Condition: esri_mapping_dataSourceSelectedIsValidForChangeVersionCondition</td></tr>
 <tr><td><span title="esri_mapping_clearInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Clear All<br/>ID: esri_mapping_clearInteractiveAnalysisButton<br/>Condition: esri_mapping_ViewingMode3DCondition</td></tr>
@@ -193,10 +193,10 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_deleteInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_deleteInteractiveAnalysisButton</td></tr>
 <tr><td><span title="esri_mapping_deleteStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_deleteStyleItemButton</td></tr>
 <tr><td><span title="esri_mapping_depthPriorityButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_To_Front32.png"></span></td><td>Name: Depth Priority<br/>ID: esri_mapping_depthPriorityButton</td></tr>
-<tr><td><span title="esri_mapping_designPopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupPane32.png"></span></td><td>Name: Configure Pop-ups<br/>ID: esri_mapping_designPopupsButton<br/>Condition: esri_mapping_singleMapMemberSelectedCondition</td></tr>
+<tr><td><span title="esri_mapping_designPopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupPane32.png"></span></td><td>Name: Configure Pop-ups<br/>ID: esri_mapping_designPopupsButton<br/>Condition: esri_mapping_isPopDesignEnabledCondition</td></tr>
 <tr><td></td><td>Name: Enable Location<br/>ID: esri_mapping_deviceLocation_enableMyLocationButton<br/>Condition: esri_mapping_enableMyLocationEnabledCondition</td></tr>
 <tr><td></td><td>Name: Location Details<br/>ID: esri_mapping_deviceLocation_locationInfoButton<br/>Condition: esri_mapping_showLocationInfoEnabledCondition</td></tr>
-<tr><td></td><td>Name: Disable Modifications<br/>ID: esri_mapping_disableModificationsButton<br/>Condition: esri_mapping_canRemoveIntegratedMeshModification</td></tr>
+<tr><td></td><td>Name: Disable Modifications<br/>ID: esri_mapping_disableModificationsButton<br/>Condition: esri_mapping_canDisableIntegratedMeshModification</td></tr>
 <tr><td></td><td>Name: Disable Pop-ups<br/>ID: esri_mapping_disablePopupsButton</td></tr>
 <tr><td></td><td>Name: Display Bookmark Label<br/>ID: esri_mapping_displayBookmarkLabelInView<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_edgeSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingEdge32.png"></span></td><td>Name: Edge Snapping<br/>ID: esri_mapping_edgeSnappingButton<br/>Condition: esri_mapping_mapPane</td></tr>
@@ -206,11 +206,12 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Eye-Dome Lighting<br/>ID: esri_mapping_enableEyeDomeLightingButton<br/>Condition: esri_mapping_EDLEnabledCondition</td></tr>
 <tr><td></td><td>Name: Enable Lighting<br/>ID: esri_mapping_enableLightingButton</td></tr>
 <tr><td></td><td>Name: Locked Ranges<br/>ID: esri_mapping_enableLockedRangesButton</td></tr>
-<tr><td></td><td>Name: Enable Modifications<br/>ID: esri_mapping_enableModificationsButton<br/>Condition: esri_mapping_canRemoveIntegratedMeshModification</td></tr>
+<tr><td></td><td>Name: Enable Modifications<br/>ID: esri_mapping_enableModificationsButton<br/>Condition: esri_mapping_canEnableIntegratedMeshModification</td></tr>
 <tr><td><span title="esri_mapping_enablePopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td><td>Name: Enable Pop-ups<br/>ID: esri_mapping_enablePopupsButton</td></tr>
 <tr><td><span title="esri_mapping_enableRangeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange32.png"></span></td><td>Name: Active Range<br/>ID: esri_mapping_enableRangeButton<br/>Condition: esri_mapping_rangeEnabledCondition</td></tr>
 <tr><td><span title="esri_mapping_enableTimeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime32.png"></span></td><td>Name: Time<br/>ID: esri_mapping_enableTimeButton<br/>Condition: esri_mapping_timeEnabledCondition</td></tr>
 <tr><td><span title="esri_mapping_endSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingEnd32.png"></span></td><td>Name: End Snapping<br/>ID: esri_mapping_endSnappingButton<br/>Condition: esri_mapping_mapPane</td></tr>
+<tr><td><span title="esri_mapping_exitSwipeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Exit Swipe Mode<br/>ID: esri_mapping_exitSwipeButton</td></tr>
 <tr><td><span title="esri_mapping_exploreContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool32.png"></span></td><td>Name: Explore<br/>ID: esri_mapping_exploreContext<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td></td><td>Name: Export Bookmarks...<br/>ID: esri_mapping_exportBookmarksToFile<br/>Condition: esri_mapping_activeMapHasBookmarksCondition</td></tr>
 <tr><td><span title="esri_mapping_extrudedPathFeedbackButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimFeedbackExtruded32.png"></span></td><td>Name: Extruded Path and Keyframes<br/>ID: esri_mapping_extrudedPathFeedbackButton<br/>Condition: esri_mapping_mapPaneOrLayoutPane</td></tr>
@@ -224,18 +225,18 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Ground to Grid Corrections<br/>ID: esri_mapping_g2gOnButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_generalGeocodeTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator32.png"></span></td><td>Name: Geocode Table<br/>ID: esri_mapping_generalGeocodeTableButton</td></tr>
 <tr><td></td><td>Name: Refresh Filter Values<br/>ID: esri_mapping_generateSummaryStatisticsButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_CloseSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td><td>Name: Close Georeference<br/>ID: esri_mapping_georeference_CloseSessionButton</td></tr>
-<tr><td></td><td>Name: Elevate To Ground<br/>ID: esri_mapping_georeference_ElevateToGroundButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_LoadControlPointsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td><td>Name: Import<br/>ID: esri_mapping_georeference_LoadControlPointsButton</td></tr>
-<tr><td></td><td>Name: Move To Display<br/>ID: esri_mapping_georeference_MoveToDisplayButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_ResetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td><td>Name: Reset<br/>ID: esri_mapping_georeference_ResetButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_SaveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save As New<br/>ID: esri_mapping_georeference_SaveAsButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_SaveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>Name: Save<br/>ID: esri_mapping_georeference_SaveButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_SaveToWorkspaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save To Workspace<br/>ID: esri_mapping_georeference_SaveToWorkspaceButton</td></tr>
+<tr><td><span title="esri_mapping_georeference_CloseSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td><td>Name: Close Georeference<br/>ID: esri_mapping_georeference_CloseSessionButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td></td><td>Name: Elevate To Ground<br/>ID: esri_mapping_georeference_ElevateToGroundButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_LoadControlPointsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td><td>Name: Import<br/>ID: esri_mapping_georeference_LoadControlPointsButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td></td><td>Name: Move To Display<br/>ID: esri_mapping_georeference_MoveToDisplayButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_ResetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td><td>Name: Reset<br/>ID: esri_mapping_georeference_ResetButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_SaveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save As New<br/>ID: esri_mapping_georeference_SaveAsButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_SaveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>Name: Save<br/>ID: esri_mapping_georeference_SaveButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_SaveToWorkspaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>Name: Save To Workspace<br/>ID: esri_mapping_georeference_SaveToWorkspaceButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
 <tr><td><span title="esri_mapping_georeferenceing_StartSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CadGeoreferencing-32.png"></span></td><td>Name: Georeference<br/>ID: esri_mapping_georeferenceing_StartSessionButton</td></tr>
 <tr><td><span title="esri_mapping_GISServerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerGenericAdd32.png"></span></td><td>Name: GIS Server<br/>ID: esri_mapping_GISServerButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_mapping_globe3DViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGlobe32.png"></span></td><td>Name: Global<br/>ID: esri_mapping_globe3DViewButton<br/>Condition: esri_mapping_mapPane</td></tr>
-<tr><td><span title="esri_mapping_gotoXYControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoToXY32.png"></span></td><td>Name: Go To XY<br/>ID: esri_mapping_gotoXYControl<br/>Condition: esri_mapping_pane_core</td></tr>
+<tr><td><span title="esri_mapping_gotoXYControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoToXY32.png"></span></td><td>Name: Go To XY<br/>ID: esri_mapping_gotoXYControl</td></tr>
 <tr><td><span title="esri_mapping_gridOnButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingbackgroundgridtoggle32.png"></span></td><td>Name: Grid<br/>ID: esri_mapping_gridOnButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_groupSelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroup32.png"></span></td><td>Name: Group<br/>ID: esri_mapping_groupSelectedLayersButton<br/>Condition: esri_mapping_CanGroupSelectedLayersCondition</td></tr>
 <tr><td><span title="esri_mapping_guideSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingGuide16.png"></span></td><td>Name: Guide Snapping<br/>ID: esri_mapping_guideSnappingButton<br/>Condition: esri_mapping_layoutPane</td></tr>
@@ -278,6 +279,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Create Label Class...<br/>ID: esri_mapping_labelClassCreateButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
 <tr><td></td><td>Name: Create Label Classes From Symbology...<br/>ID: esri_mapping_labelClassCreateFromSymbologyButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
 <tr><td></td><td>Name: Create...<br/>ID: esri_mapping_labelClassCreateSelectedButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
+<tr><td></td><td>Name: Duplicate<br/>ID: esri_mapping_labelClassDuplicateSelectedButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassExpressionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingTabExpression16.png"></span></td><td>Name: Expression<br/>ID: esri_mapping_labelClassExpressionButton<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassPasteExpressionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>Name: Expression<br/>ID: esri_mapping_labelClassPasteExpressionButton</td></tr>
 <tr><td><span title="esri_mapping_labelClassPasteLabelClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>Name: All Properties<br/>ID: esri_mapping_labelClassPasteLabelClassButton</td></tr>
@@ -287,9 +289,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_labelClassPasteVisibilityRangeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>Name: Visibility Range<br/>ID: esri_mapping_labelClassPasteVisibilityRangeButton</td></tr>
 <tr><td><span title="esri_mapping_labelClassPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingManager32.png"></span></td><td>Name: Labeling Properties...<br/>ID: esri_mapping_labelClassPropertiesButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassRemoveAllButThisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>Name: Remove All But This<br/>ID: esri_mapping_labelClassRemoveAllButThisButton<br/>Condition: esri_mapping_singleLabelClassSelectedCondition</td></tr>
-<tr><td></td><td>Name: Remove Label Class<br/>ID: esri_mapping_labelClassRemoveButton<br/>Condition: esri_mapping_singleLabelClassSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassRemoveSelectedButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_labelClassRemoveSelectedButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
-<tr><td></td><td>Name: Rename Label Class...<br/>ID: esri_mapping_labelClassRenameButton<br/>Condition: esri_mapping_singleLabelClassSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassSQLQueryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQuery16.png"></span></td><td>Name: SQL Query<br/>ID: esri_mapping_labelClassSQLQueryButton<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelConvertLabelsToAnnoMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingConvertToAnnotation32.png"></span></td><td>Name: Convert Labels To Annotation...<br/>ID: esri_mapping_labelConvertLabelsToAnnoMenuButton<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
 <tr><td></td><td>Name: Convert Labels To Graphics...<br/>ID: esri_mapping_labelConvertLabelsToGraphicsMenuButton<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
@@ -313,7 +313,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_labelWeightRankingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingWeightRanking16.png"></span></td><td>Name: Weights...<br/>ID: esri_mapping_labelWeightRankingButton<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
 <tr><td><span title="esri_mapping_layerClearScalesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleClear32.png"></span></td><td>Name: Clear Limits<br/>ID: esri_mapping_layerClearScalesButton</td></tr>
 <tr><td><span title="esri_mapping_layerDisplayFilters"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Filter32.png"></span></td><td>Name: Display Filters<br/>ID: esri_mapping_layerDisplayFilters<br/>Condition: esri_mapping_FeatureLayerIn2DMapCondition</td></tr>
-<tr><td><span title="esri_mapping_layerFlickerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td><td>Name: Enable flicker for layer<br/>ID: esri_mapping_layerFlickerButton</td></tr>
+<tr><td><span title="esri_mapping_layerFlickerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td><td>Name: Flicker<br/>ID: esri_mapping_layerFlickerButton</td></tr>
 <tr><td><span title="esri_mapping_linearAppendTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimLinearTransition32.png"></span></td><td>Name: Linear<br/>ID: esri_mapping_linearAppendTransitionButton<br/>Condition: esri_mapping_mapPaneOrLayoutPane</td></tr>
 <tr><td><span title="esri_mapping_lineOfSightPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td><td>Name: Line of Sight Properties<br/>ID: esri_mapping_lineOfSightPropertiesButton</td></tr>
 <tr><td><span title="esri_mapping_localFeatureCacheClearCache"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch32.png"></span></td><td>Name: Clear Feature Cache<br/>ID: esri_mapping_localFeatureCacheClearCache<br/>Condition: esri_mapping_allOidTablesSelectedCondition</td></tr>
@@ -324,7 +324,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_location_zoomToLocationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomIn32.png"></span></td><td>Name: Zoom to Location<br/>ID: esri_mapping_location_zoomToLocationButton</td></tr>
 <tr><td><span title="esri_mapping_lockToSelectedRastersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLockYellow32.png"></span></td><td>Name: Lock To Selection<br/>ID: esri_mapping_lockToSelectedRastersButton</td></tr>
 <tr><td><span title="esri_mapping_makeOnlySelectableLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OnlySelectableLayer32.png"></span></td><td>Name: Make this the only selectable layer<br/>ID: esri_mapping_makeOnlySelectableLayerButton<br/>Condition: esri_mapping_singleBasicFeatureLayerSelectedCondition</td></tr>
-<tr><td><span title="esri_mapping_makeOnlySnappableLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OnlySnappableLayer32.png"></span></td><td>Name: Make this the only snappable layer<br/>ID: esri_mapping_makeOnlySnappableLayerButton<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
+<tr><td><span title="esri_mapping_makeOnlySnappableLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OnlySnappableLayer32.png"></span></td><td>Name: Make this the only snappable layer<br/>ID: esri_mapping_makeOnlySnappableLayerButton<br/>Condition: esri_mapping_singleSnappableLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_ManageStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CogWheel32.png"></span></td><td>Name: Manage<br/>ID: esri_mapping_ManageStyleButton</td></tr>
 <tr><td><span title="esri_mapping_map2DViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map32.png"></span></td><td>Name: Map<br/>ID: esri_mapping_map2DViewButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_mapContextMenuContainmentViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContainmentMap32.png"></span></td><td>Name: Open<br/>ID: esri_mapping_mapContextMenuContainmentViewButton</td></tr>
@@ -350,7 +350,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_moveCameraToInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomIn32.png"></span></td><td>Name: Zoom To<br/>ID: esri_mapping_moveCameraToInteractiveAnalysisButton</td></tr>
 <tr><td><span title="esri_mapping_moveToInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td><td>Name: Move to...<br/>ID: esri_mapping_moveToInteractiveAnalysisButton</td></tr>
 <tr><td><span title="esri_mapping_moveToKMLNode"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail32.png"></span></td><td>Name: Go to camera position<br/>ID: esri_mapping_moveToKMLNode</td></tr>
-<tr><td><span title="esri_mapping_navigationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NavControl32.png"></span></td><td>Name: Navigator<br/>ID: esri_mapping_navigationControl<br/>Condition: esri_mapping_pane_core</td></tr>
+<tr><td><span title="esri_mapping_navigationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NavControl32.png"></span></td><td>Name: Navigator<br/>ID: esri_mapping_navigationControl</td></tr>
 <tr><td><span title="esri_mapping_navigationOptionsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td><td>Name: Navigation Options<br/>ID: esri_mapping_navigationOptionsButton</td></tr>
 <tr><td><span title="esri_mapping_new2DGroupLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroupNew16.png"></span></td><td>Name: New Group Layer<br/>ID: esri_mapping_new2DGroupLayerButton</td></tr>
 <tr><td><span title="esri_mapping_new3DGroupLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroupNew16.png"></span></td><td>Name: New Group Layer<br/>ID: esri_mapping_new3DGroupLayerButton</td></tr>
@@ -358,8 +358,8 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_newColor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td><td>Name: Color<br/>ID: esri_mapping_newColor</td></tr>
 <tr><td><span title="esri_mapping_newColorScheme"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ColorRamp32.png"></span></td><td>Name: Color Scheme<br/>ID: esri_mapping_newColorScheme</td></tr>
 <tr><td></td><td>Name: Dimension Style<br/>ID: esri_mapping_newDimensionStyle</td></tr>
-<tr><td></td><td>Name: Add Elevation Source<br/>ID: esri_mapping_newElevationSourceButton</td></tr>
-<tr><td><span title="esri_mapping_newElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>Name: Add Elevation Surface<br/>ID: esri_mapping_newElevationSurfaceButton</td></tr>
+<tr><td></td><td>Name: Add Elevation Source<br/>ID: esri_mapping_newElevationSourceButton<br/>Condition: esri_mapping_ElevationSurfaceSelectedCondition</td></tr>
+<tr><td><span title="esri_mapping_newElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>Name: Add Elevation Surface<br/>ID: esri_mapping_newElevationSurfaceButton<br/>Condition: esri_mapping_canAddElevationSurfaceCondition</td></tr>
 <tr><td><span title="esri_mapping_newGraphicsLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGraphics32.png"></span></td><td>Name: Add Graphics Layer<br/>ID: esri_mapping_newGraphicsLayerButton<br/>Condition: esri_mapping_addGraphicsLayersCondition</td></tr>
 <tr><td><span title="esri_mapping_newGroupLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroupNew16.png"></span></td><td>Name: New Group Layer<br/>ID: esri_mapping_newGroupLayerButton<br/>Condition: esri_mapping_CanAddGroupLayerCondition</td></tr>
 <tr><td><span title="esri_mapping_newLineSymbol"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCurve32.png"></span></td><td>Name: Line Symbol<br/>ID: esri_mapping_newLineSymbol</td></tr>
@@ -417,18 +417,18 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_rasterViewTopUp"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageTopUp32.png"></span></td><td>Name: Up<br/>ID: esri_mapping_rasterViewTopUp</td></tr>
 <tr><td><span title="esri_mapping_refreshKMLLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KMLFileRefresh32.png"></span></td><td>Name: Refresh<br/>ID: esri_mapping_refreshKMLLayerButton</td></tr>
 <tr><td><span title="esri_mapping_removeBandCombinationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeBandCombinationButton</td></tr>
-<tr><td></td><td>Name: Remove<br/>ID: esri_mapping_RemoveElevationSourceButton</td></tr>
+<tr><td></td><td>Name: Remove<br/>ID: esri_mapping_RemoveElevationSourceButton<br/>Condition: esri_mapping_ElevationSourceSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_RemoveElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_RemoveElevationSurfaceButton<br/>Condition: esri_mapping_IsGroundSurfaceSelectedCondition</td></tr>
 <tr><td></td><td>Name: Remove Pop-up Source<br/>ID: esri_mapping_removePopupSourceButton</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedDataSourceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedDataSourceButton<br/>Condition: esri_mapping_canRemoveSelectedLayersCondition</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedLayersButton<br/>Condition: esri_mapping_canRemoveSelectedLayersCondition</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartLinkSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedLinkChartLinkSetsButton</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartNodeSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedLinkChartNodeSetsButton</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedLinkChartsButton</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartLinkSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_removeSelectedLinkChartLinkSetsButton</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartNodeSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_removeSelectedLinkChartNodeSetsButton</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_removeSelectedLinkChartsButton</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedStandaloneTablesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedStandaloneTablesButton<br/>Condition: esri_mapping_topLevelOnlyStandaloneTableSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedStandaloneVideosButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedStandaloneVideosButton</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedTimelineLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedTimelineLayersButton</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedTimelinesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_removeSelectedTimelinesButton</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedTimelineLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_removeSelectedTimelineLayersButton</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedTimelinesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_removeSelectedTimelinesButton</td></tr>
 <tr><td></td><td>Name: By Name<br/>ID: esri_mapping_reorderLayersByNameMenuButton</td></tr>
 <tr><td></td><td>Name: By Type<br/>ID: esri_mapping_reorderLayersByTypeMenuButton</td></tr>
 <tr><td><span title="esri_mapping_reselectPrimaryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReselectPrimaryRasters32.png"></span></td><td>Name: Deselect overviews<br/>ID: esri_mapping_reselectPrimaryButton</td></tr>
@@ -443,7 +443,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_selectContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td><td>Name: Select Features<br/>ID: esri_mapping_selectContext<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_selectedAnnotationSubLayerPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedAnnotationSubLayerPropertiesButton<br/>Condition: esri_mapping_onlyAnnotationSubLayersSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_selectedBinningLayerPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedBinningLayerPropertiesButton<br/>Condition: esri_mapping_singleBinningLayerSelectedCondition</td></tr>
-<tr><td><span title="esri_mapping_selectedElevationSourcePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedElevationSourcePropertiesButton</td></tr>
+<tr><td><span title="esri_mapping_selectedElevationSourcePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedElevationSourcePropertiesButton<br/>Condition: esri_mapping_ElevationSourceSelectedCondition</td></tr>
 <tr><td></td><td>Name: Attribute Rules<br/>ID: esri_mapping_selectedLayerAttributeRulesViewButton<br/>Condition: esri_mapping_selectionSupportsAttributeRulesView</td></tr>
 <tr><td></td><td>Name: Contingent Values<br/>ID: esri_mapping_selectedLayerContingentValuesViewButton<br/>Condition: esri_mapping_selectionSupportsContingentValues</td></tr>
 <tr><td><span title="esri_mapping_selectedLayerDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td><td>Name: Domains<br/>ID: esri_mapping_selectedLayerDomainsViewButton<br/>Condition: esri_mapping_selectionSupportsDesignViewDomains</td></tr>
@@ -452,9 +452,9 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_selectedLayerPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLayerPropertiesButton<br/>Condition: esri_mapping_layerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_selectedLayerSubtypesViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td><td>Name: Subtypes<br/>ID: esri_mapping_selectedLayerSubtypesViewButton<br/>Condition: esri_mapping_selectionSupportsDesignViewSubtypes</td></tr>
 <tr><td><span title="esri_mapping_selectedLayerSymbologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td><td>Name: Symbology<br/>ID: esri_mapping_selectedLayerSymbologyButton<br/>Condition: esri_mapping_LayersWithSymbologySelectedCondition</td></tr>
-<tr><td><span title="esri_mapping_selectedLinkChartLinkSetPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartLinkSetPropertiesButton<br/>Condition: esri_mapping_linkChartRelationshipSelectedCondition</td></tr>
-<tr><td><span title="esri_mapping_selectedLinkChartNodeSetPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartNodeSetPropertiesButton<br/>Condition: esri_mapping_linkChartEntitySelectedCondition</td></tr>
-<tr><td><span title="esri_mapping_selectedLinkChartPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartPropertiesButton<br/>Condition: esri_mapping_linkChartSelectedCondition</td></tr>
+<tr><td><span title="esri_mapping_selectedLinkChartLinkSetPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartLinkSetPropertiesButton</td></tr>
+<tr><td><span title="esri_mapping_selectedLinkChartNodeSetPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartNodeSetPropertiesButton</td></tr>
+<tr><td><span title="esri_mapping_selectedLinkChartPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedLinkChartPropertiesButton</td></tr>
 <tr><td><span title="esri_mapping_selectedTablePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedTablePropertiesButton<br/>Condition: esri_mapping_standaloneTableSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_selectedTimelineLayerPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedTimelineLayerPropertiesButton<br/>Condition: esri_mapping_timelineSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_selectedTimelinePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_mapping_selectedTimelinePropertiesButton<br/>Condition: esri_mapping_timelineSelectedCondition</td></tr>
@@ -524,15 +524,15 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Use Service Cache<br/>ID: esri_mapping_toggleImageServiceViewMode</td></tr>
 <tr><td></td><td>Name: Ungroup<br/>ID: esri_mapping_ungroupSelectedLayerButton<br/>Condition: esri_mapping_canUngroupLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_UpgradeStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade32.png"></span></td><td>Name: Upgrade<br/>ID: esri_mapping_UpgradeStyleButton</td></tr>
-<tr><td><span title="esri_mapping_versionViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager32.png"></span></td><td>Name: Manage Versions<br/>ID: esri_mapping_versionViewButton<br/>Condition: esri_mapping_itemSelectedIsVersionableCondition</td></tr>
+<tr><td><span title="esri_mapping_versionViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager32.png"></span></td><td>Name: Manage Versions<br/>ID: esri_mapping_versionViewButton<br/>Condition: esri_mapping_itemSelectedIsVersionManagerAvailableCondition</td></tr>
 <tr><td><span title="esri_mapping_vertexSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingVertex32.png"></span></td><td>Name: Vertex Snapping<br/>ID: esri_mapping_vertexSnappingButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_mapping_viewDomePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td><td>Name: View Dome Properties<br/>ID: esri_mapping_viewDomePropertiesButton</td></tr>
 <tr><td><span title="esri_mapping_viewshedPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td><td>Name: Viewshed Properties<br/>ID: esri_mapping_viewshedPropertiesButton</td></tr>
 <tr><td></td><td>Name: Turn Off<br/>ID: esri_mapping_visibilityOffSelectedLayersButton<br/>Condition: esri_mapping_CanTurnOffLayerVisibility</td></tr>
 <tr><td></td><td>Name: Turn On<br/>ID: esri_mapping_visibilityOnSelectedLayersButton<br/>Condition: esri_mapping_CanTurnOnLayerVisibility</td></tr>
-<tr><td><span title="esri_mapping_voxelDeleteSliceOrDynamicSectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_voxelDeleteSliceOrDynamicSectionButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Horizontal Section<br/>ID: esri_mapping_voxelDynamicSection_CreateHorizontalButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Vertical Section<br/>ID: esri_mapping_voxelDynamicSection_CreateVerticalButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
+<tr><td><span title="esri_mapping_voxelDeleteSliceOrDynamicSectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_mapping_voxelDeleteSliceOrDynamicSectionButton</td></tr>
+<tr><td></td><td>Name: Horizontal Section<br/>ID: esri_mapping_voxelDynamicSection_CreateHorizontalButton</td></tr>
+<tr><td></td><td>Name: Vertical Section<br/>ID: esri_mapping_voxelDynamicSection_CreateVerticalButton</td></tr>
 <tr><td></td><td>Name: Duplicate Section<br/>ID: esri_mapping_voxelDynamicSection_duplicateButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
 <tr><td><span title="esri_mapping_voxelDynamicSection_editButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchTool32.png"></span></td><td>Name: Edit<br/>ID: esri_mapping_voxelDynamicSection_editButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
 <tr><td><span title="esri_mapping_voxelDynamicSection_lockButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLockYellow32.png"></span></td><td>Name: Lock Section<br/>ID: esri_mapping_voxelDynamicSection_lockButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
@@ -546,14 +546,14 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Create Section<br/>ID: esri_mapping_voxelSectionsContainer_createButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
 <tr><td><span title="esri_mapping_voxelSectionsContainer_removeAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove All Sections<br/>ID: esri_mapping_voxelSectionsContainer_removeAllButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedCondition</td></tr>
 <tr><td></td><td>Name: Create Slice<br/>ID: esri_mapping_voxelSlice_createButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
-<tr><td></td><td>Name: Horizontal Slice<br/>ID: esri_mapping_voxelSlice_CreateHorizontalButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Vertical Slice<br/>ID: esri_mapping_voxelSlice_CreateVerticalButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
+<tr><td></td><td>Name: Horizontal Slice<br/>ID: esri_mapping_voxelSlice_CreateHorizontalButton</td></tr>
+<tr><td></td><td>Name: Vertical Slice<br/>ID: esri_mapping_voxelSlice_CreateVerticalButton</td></tr>
 <tr><td><span title="esri_mapping_voxelSlice_editButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchTool32.png"></span></td><td>Name: Edit<br/>ID: esri_mapping_voxelSlice_editButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
-<tr><td><span title="esri_mapping_voxelSlice_FlipButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRotateFlipHorizontal32.png"></span></td><td>Name: Flip<br/>ID: esri_mapping_voxelSlice_FlipButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Push or Pull<br/>ID: esri_mapping_voxelSlice_MoveButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Orient<br/>ID: esri_mapping_voxelSlice_OrientButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
+<tr><td><span title="esri_mapping_voxelSlice_FlipButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRotateFlipHorizontal32.png"></span></td><td>Name: Flip<br/>ID: esri_mapping_voxelSlice_FlipButton</td></tr>
+<tr><td></td><td>Name: Push or Pull<br/>ID: esri_mapping_voxelSlice_MoveButton</td></tr>
+<tr><td></td><td>Name: Orient<br/>ID: esri_mapping_voxelSlice_OrientButton</td></tr>
 <tr><td><span title="esri_mapping_voxelSlice_removeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_voxelSlice_removeButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedCondition</td></tr>
-<tr><td></td><td>Name: Tilt<br/>ID: esri_mapping_voxelSlice_TiltButton<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
+<tr><td></td><td>Name: Tilt<br/>ID: esri_mapping_voxelSlice_TiltButton</td></tr>
 <tr><td><span title="esri_mapping_voxelSliceContainer_removeAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove All Slices<br/>ID: esri_mapping_voxelSliceContainer_removeAllButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedCondition</td></tr>
 <tr><td></td><td>Name: Duplicate Section<br/>ID: esri_mapping_voxelStaticSection_duplicateButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedInLocalSceneCondition</td></tr>
 <tr><td><span title="esri_mapping_voxelStaticSection_removeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove<br/>ID: esri_mapping_voxelStaticSection_removeButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedCondition</td></tr>
@@ -562,8 +562,8 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_voxelStaticSectionContainer_removeAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove All Sections<br/>ID: esri_mapping_voxelStaticSectionContainer_removeAllButton<br/>Condition: esri_mapping_singleVoxelLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_zoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td><td>Name: Zoom Full Extent<br/>ID: esri_mapping_zoomFullButton</td></tr>
 <tr><td><span title="esri_mapping_zoomToCandidateLocation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>Name: Zoom To<br/>ID: esri_mapping_zoomToCandidateLocation</td></tr>
-<tr><td><span title="esri_mapping_ZoomToElevationSourceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td><td>Name: Zoom To Elevation Source<br/>ID: esri_mapping_ZoomToElevationSourceButton</td></tr>
-<tr><td><span title="esri_mapping_ZoomToElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td><td>Name: Zoom To Elevation Surface<br/>ID: esri_mapping_ZoomToElevationSurfaceButton</td></tr>
+<tr><td><span title="esri_mapping_ZoomToElevationSourceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td><td>Name: Zoom To Elevation Source<br/>ID: esri_mapping_ZoomToElevationSourceButton<br/>Condition: esri_mapping_ElevationSourceSelectedCondition</td></tr>
+<tr><td><span title="esri_mapping_ZoomToElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td><td>Name: Zoom To Elevation Surface<br/>ID: esri_mapping_ZoomToElevationSurfaceButton<br/>Condition: esri_mapping_ElevationSurfaceSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_zoomToLayerSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected32.png"></span></td><td>Name: Zoom To Selection<br/>ID: esri_mapping_zoomToLayerSelectionButton<br/>Condition: esri_mapping_selectionSupportedLayersSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_zoomToMakeVisibleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomToMakeVisible32.png"></span></td><td>Name: Zoom To Make Visible<br/>ID: esri_mapping_zoomToMakeVisibleButton</td></tr>
 <tr><td><span title="esri_mapping_zoomToSelectedKMLFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>Name: Zoom to node<br/>ID: esri_mapping_zoomToSelectedKMLFeatures</td></tr>
@@ -641,6 +641,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>ID: esri_mapping_currentRangeControl</td></tr>
 <tr><td></td><td>ID: esri_mapping_currentTimeControl</td></tr>
 <tr><td></td><td>Name: Download Map<br/>ID: esri_mapping_downloadMap<br/>Condition: esri_mapping_mapHasAtLeastOneSyncEnabledLayerCondition</td></tr>
+<tr><td><span title="esri_mapping_elevationSurface_ExcludeFromDraping"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerMasking32.png"></span></td><td>Name: Exclude From Integrated Mesh<br/>ID: esri_mapping_elevationSurface_ExcludeFromDraping</td></tr>
 <tr><td></td><td>Name: Drawing<br/>ID: esri_mapping_elevationSurfaceDrawing</td></tr>
 <tr><td></td><td>Name: Surface<br/>ID: esri_mapping_elevationSurfaceRibbon</td></tr>
 <tr><td></td><td>Name: Eye-Dome lighting<br/>ID: esri_mapping_EyeDomeLightingSliderControl<br/>Condition: esri_mapping_EDLEnabledCondition</td></tr>
@@ -651,7 +652,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Label Class<br/>ID: esri_mapping_labelClassNameComboBox<br/>Condition: esri_mapping_singleFeatureLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_mapping_labelClassOutBeyondComboBox"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td><td>Name: Out Beyond<br/>ID: esri_mapping_labelClassOutBeyondComboBox<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
 <tr><td></td><td>Name: Set color for current label class<br/>ID: esri_mapping_labelTextSymbolColorPicker<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
-<tr><td></td><td>Name: Font Settings<br/>ID: esri_mapping_labelTextSymbolVariableFontSettings<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
+<tr><td></td><td>Name: Variable Font Settings<br/>ID: esri_mapping_labelTextSymbolVariableFontSettings<br/>Condition: esri_mapping_labeledLayerSelectedCondition</td></tr>
 <tr><td></td><td>ID: esri_mapping_layerBlendModeComboBox</td></tr>
 <tr><td></td><td>Name: Brightness<br/>ID: esri_mapping_layerBrightness<br/>Condition: esri_mapping_allRasterLayersSelectedCondition</td></tr>
 <tr><td></td><td>Name: Contrast<br/>ID: esri_mapping_layerContrast<br/>Condition: esri_mapping_allRasterLayersSelectedCondition</td></tr>
@@ -675,18 +676,19 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>ID: esri_mapping_timeSnappingControl</td></tr>
 <tr><td></td><td>ID: esri_mapping_TimeStepControl</td></tr>
 <tr><td></td><td>ID: esri_mapping_timeZoneControl</td></tr>
-<tr><td></td><td>Name: Elevation<br/>ID: esri_mapping_voxelLayerElevation<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
-<tr><td></td><td>Name: Lighting<br/>ID: esri_mapping_voxelLayerLighting<br/>Condition: esri_license_AdvancedLicenseCondition</td></tr>
+<tr><td></td><td>Name: Elevation<br/>ID: esri_mapping_voxelLayerElevation</td></tr>
+<tr><td></td><td>Name: Lighting<br/>ID: esri_mapping_voxelLayerLighting</td></tr>
 </table>
 
 <h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td></td><td>Name: Enable Pop-ups<br/>ID: esri_mapping_enablePopupsMenu</td></tr>
+<tr><td></td><td>Name: Enable Pop-ups<br/>ID: esri_mapping_enablePopupsMenu<br/>Condition: esri_mapping_NoIntegratedMeshLayersSelectedConditionEx</td></tr>
 <tr><td></td><td>Name: Enable Modifications<br/>ID: esri_mapping_IM_Layer_modificationEnabledMenu</td></tr>
 <tr><td></td><td>Name: Depth Priority<br/>ID: esri_mapping_layerDepthPriorityDynamicMenu</td></tr>
 <tr><td></td><td>Name: Layer Visibility<br/>ID: esri_mapping_layerVisibilityDynamicMenu</td></tr>
+<tr><td></td><td>Name: BA ext<br/>ID: esri_mapping_locate_dynamic</td></tr>
 <tr><td></td><td>Name: Selectable Layers<br/>ID: esri_mapping_selectableLayersMenu</td></tr>
 <tr><td></td><td>Name: Change Basemap Layer Type<br/>ID: esri_mapping_setBasemapLayerTypeMenu</td></tr>
 <tr><td><span title="esri_mapping_updateBookmarksMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td><td>Name: Update<br/>ID: esri_mapping_updateBookmarksMenu</td></tr>
@@ -744,9 +746,9 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td><span title="esri_mapping_exploreTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool32.png"></span></td><td>Name: Explore<br/>ID: esri_mapping_exploreTool<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td></td><td>Name: Eyedropper<br/>ID: esri_mapping_eyedropperTool</td></tr>
 <tr><td><span title="esri_mapping_FlickerTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td><td>Name: Flicker<br/>ID: esri_mapping_FlickerTool</td></tr>
-<tr><td><span title="esri_mapping_georeference_MoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td><td>Name: Move<br/>ID: esri_mapping_georeference_MoveButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_RotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td><td>Name: Rotate<br/>ID: esri_mapping_georeference_RotateButton</td></tr>
-<tr><td><span title="esri_mapping_georeference_ScaleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingScaleTool32.png"></span></td><td>Name: Scale<br/>ID: esri_mapping_georeference_ScaleButton</td></tr>
+<tr><td><span title="esri_mapping_georeference_MoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td><td>Name: Move<br/>ID: esri_mapping_georeference_MoveButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_RotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td><td>Name: Rotate<br/>ID: esri_mapping_georeference_RotateButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
+<tr><td><span title="esri_mapping_georeference_ScaleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingScaleTool32.png"></span></td><td>Name: Scale<br/>ID: esri_mapping_georeference_ScaleButton<br/>Condition: esri_mapping_GeoreferenceCondition</td></tr>
 <tr><td><span title="esri_mapping_infographicTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupChartInfographic32.png"></span></td><td>Name: Infographics<br/>ID: esri_mapping_infographicTool<br/>Condition: esri_mapping_infographic_signedIn_condition</td></tr>
 <tr><td><span title="esri_mapping_layerSwipeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsSwipe32.png"></span></td><td>Name: Swipe<br/>ID: esri_mapping_layerSwipeTool<br/>Condition: esri_mapping_EnableSwipeCondition</td></tr>
 <tr><td></td><td>Name: Line of Sight<br/>ID: esri_mapping_lineOfSightTool<br/>Condition: esri_mapping_ViewingMode3DCondition</td></tr>
@@ -835,9 +837,12 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Enable map-basemap converter<br/>ID: esri_mapping_BasemapConvertCondition</td></tr>
 <tr><td>Name: Enable Basemap Gallery<br/>ID: esri_mapping_BasemapGalleryCondition</td></tr>
 <tr><td>ID: esri_mapping_buildingSceneLayersSelectedCondition</td></tr>
+<tr><td>ID: esri_mapping_canAddElevationSurfaceCondition</td></tr>
 <tr><td>Name: A map or a single group layer is selected<br/>ID: esri_mapping_CanAddGroupLayerCondition</td></tr>
 <tr><td>ID: esri_mapping_canAddIntegratedMeshModification</td></tr>
 <tr><td>Name: The selected layers can be copied<br/>ID: esri_mapping_canCopySelectedLayersCondition</td></tr>
+<tr><td>ID: esri_mapping_canDisableIntegratedMeshModification</td></tr>
+<tr><td>ID: esri_mapping_canEnableIntegratedMeshModification</td></tr>
 <tr><td>Name: The selected layers can be grouped<br/>ID: esri_mapping_CanGroupSelectedLayersCondition</td></tr>
 <tr><td>ID: esri_mapping_canRemoveIntegratedMeshModification</td></tr>
 <tr><td>Name: The selected layers can be removed<br/>ID: esri_mapping_canRemoveSelectedLayersCondition</td></tr>
@@ -851,6 +856,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Retire contingent value<br/>ID: esri_mapping_contingentValues_canRetireValuesCondition</td></tr>
 <tr><td>Name: Contingent values have valid edits<br/>ID: esri_mapping_contingentValues_hasEditsCondition</td></tr>
 <tr><td>Name: Data source supports viewing subtypes<br/>ID: esri_mapping_contingentValuesView_canOpenSubtypesCondition</td></tr>
+<tr><td>Name: A Layer that support custom request parameters is selected<br/>ID: esri_mapping_customParameterLayerSelectedCondition</td></tr>
 <tr><td>Name: A data layer is selected<br/>ID: esri_mapping_dataLayerSelectedCondition</td></tr>
 <tr><td>Name: A data source is versionable and selected<br/>ID: esri_mapping_dataSourceSelectedIsValidForChangeMomentCondition</td></tr>
 <tr><td>Name: A data source is versionable and selected<br/>ID: esri_mapping_dataSourceSelectedIsValidForChangeVersionCondition</td></tr>
@@ -865,14 +871,17 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Domains have been modified or deleted in the domains view.<br/>ID: esri_mapping_domainsView_hasEditsCondition</td></tr>
 <tr><td>Name: Domains are selected in the domains view for copy.<br/>ID: esri_mapping_domainsView_selectedCondition</td></tr>
 <tr><td>Name: An image service layer with table is selected<br/>ID: esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition</td></tr>
+<tr><td>Name: Edge Snapping<br/>ID: esri_mapping_EdgeSnapping</td></tr>
 <tr><td>Name: Datasources currently being edited<br/>ID: esri_mapping_editingDataSourcesCondition</td></tr>
 <tr><td>ID: esri_mapping_EDLEnabledCondition</td></tr>
+<tr><td>Name: Element Snapping<br/>ID: esri_mapping_ElementSnapping</td></tr>
 <tr><td>Name: An elevation source is selected<br/>ID: esri_mapping_ElevationSourceSelectedCondition</td></tr>
 <tr><td>Name: An elevation surface is selected<br/>ID: esri_mapping_ElevationSurfaceSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_EnableDrawingCondition</td></tr>
 <tr><td>ID: esri_mapping_enableMyLocationEnabledCondition</td></tr>
 <tr><td>ID: esri_mapping_EnableSwipeCondition</td></tr>
 <tr><td>ID: esri_mapping_EnableSymbologyCondition</td></tr>
+<tr><td>Name: End Snapping<br/>ID: esri_mapping_EndSnapping</td></tr>
 <tr><td>ID: esri_mapping_FaceCullingCondition</td></tr>
 <tr><td>ID: esri_mapping_FeatureLayerIn2DMapCondition</td></tr>
 <tr><td>Name: A feature layer is selected<br/>ID: esri_mapping_featureLayerSelectedCondition</td></tr>
@@ -890,23 +899,30 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Fields are selected in the fields view for Undo.<br/>ID: esri_mapping_fieldsView_redoCondition</td></tr>
 <tr><td>Name: Fields are selected in the fields view for copy.<br/>ID: esri_mapping_fieldsView_selectedCondition</td></tr>
 <tr><td>Name: Fields are selected in the fields view for Undo.<br/>ID: esri_mapping_fieldsView_undoCondition</td></tr>
+<tr><td>Name: The active map view has floor filtering enabled.<br/>ID: esri_mapping_floorEnabledCondition</td></tr>
 <tr><td>Name: Selected map has an active georeferencing edit session.<br/>ID: esri_mapping_GeoreferenceCondition</td></tr>
 <tr><td>ID: esri_mapping_graphicsLayersExistCondition</td></tr>
+<tr><td>Name: Guide Snapping<br/>ID: esri_mapping_GuideSnapping</td></tr>
 <tr><td>ID: esri_mapping_hasStandardLicenseAndItemSelectedIsVersionableCondition</td></tr>
 <tr><td>Name: An image service layer or a mosaic layer is selected<br/>ID: esri_mapping_imageServiceAndMosaicLayerSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_imageServiceLayerDownloadEnabledCondition</td></tr>
 <tr><td>Name: An image service layer is selected<br/>ID: esri_mapping_imageServiceLayerSelectedCondition</td></tr>
 <tr><td>Name: An image service layer with table is selected<br/>ID: esri_mapping_imageServiceLayerWithTableSelectedCondition</td></tr>
+<tr><td>Name: Indoor Map<br/>ID: esri_mapping_indoorLicenseCondition</td></tr>
 <tr><td>Name: The user is signed in to the AGOL portal.<br/>ID: esri_mapping_infographic_signedIn_condition</td></tr>
+<tr><td>Name: Intersection Snapping<br/>ID: esri_mapping_IntersectionSnapping</td></tr>
 <tr><td>Name: A valid group layer is selected<br/>ID: esri_mapping_inValidGroupLayerSelectedCondition</td></tr>
 <tr><td>Name: Feature Class is selected<br/>ID: esri_mapping_isFeatureClassSelectedCondition</td></tr>
 <tr><td>Name: The ground surface is selected<br/>ID: esri_mapping_IsGroundSurfaceSelectedCondition</td></tr>
+<tr><td>Name: Popup design is enabled<br/>ID: esri_mapping_isPopDesignEnabledCondition</td></tr>
 <tr><td>Name: Non feature service feature layer is selected<br/>ID: esri_mapping_isSelectedFeatureLayerValidForIndexesCondition</td></tr>
+<tr><td>Name: The layer floor property page can be shown.<br/>ID: esri_mapping_isSelectedLayerValidForFloorCondition</td></tr>
 <tr><td>Name: Non feature service table is selected<br/>ID: esri_mapping_isSelectedTableValidForIndexesCondition</td></tr>
 <tr><td>Name: ShapeField is selected<br/>ID: esri_mapping_isShapeFileSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_itemSelectedIsVersionableAndNoEditsAndNotBranchClientServerCondition</td></tr>
 <tr><td>ID: esri_mapping_itemSelectedIsVersionableAndNoEditsCondition</td></tr>
 <tr><td>ID: esri_mapping_itemSelectedIsVersionableCondition</td></tr>
+<tr><td>ID: esri_mapping_itemSelectedIsVersionManagerAvailableCondition</td></tr>
 <tr><td>Name: Selected Layer is not a Subtype layer and not a StreamLayer.<br/>ID: esri_mapping_JoinsAndRelatesEnabledCondition</td></tr>
 <tr><td>ID: esri_mapping_kmlLayersSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_labeledLayer2DCondition</td></tr>
@@ -942,6 +958,8 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: 2D Map<br/>ID: esri_mapping_mapViewingMode2DCondition</td></tr>
 <tr><td>Name: 3D Globe<br/>ID: esri_mapping_mapViewingMode3DGlobeCondition</td></tr>
 <tr><td>Name: 3D Scene<br/>ID: esri_mapping_mapViewingMode3DPerspectiveCondition</td></tr>
+<tr><td>Name: Margin Snapping<br/>ID: esri_mapping_MarginSnapping</td></tr>
+<tr><td>Name: Midpoint Snapping<br/>ID: esri_mapping_MidpointSnapping</td></tr>
 <tr><td>ID: esri_mapping_mixedLayersSelectedCondition</td></tr>
 <tr><td>Name: A mosaic image sub layer is selected<br/>ID: esri_mapping_mosaicImageSubLayerSelectedCondition</td></tr>
 <tr><td>Name: Multiple layers are selected<br/>ID: esri_mapping_multipleLayersSelectedCondition</td></tr>
@@ -949,8 +967,11 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: A network analyst layer is selected<br/>ID: esri_mapping_NALayerSelectedCondition</td></tr>
 <tr><td>Name: Selected raster layer uses a netcdf or multidimensional raster data source<br/>ID: esri_mapping_netcdfOrMdimRasterDataSourceSelectedCondition</td></tr>
 <tr><td>Name: Selected feature layer uses a netcdf data source<br/>ID: esri_mapping_netcdfStandardDataSourceSelectedCondition</td></tr>
+<tr><td>ID: esri_mapping_NoIntegratedMeshLayersSelectedCondition</td></tr>
+<tr><td>ID: esri_mapping_NoIntegratedMeshLayersSelectedConditionEx</td></tr>
 <tr><td>Name: Datasources currently being edited<br/>ID: esri_mapping_notEditingDataSourcesCondition</td></tr>
 <tr><td>ID: esri_mapping_notStereoMapViewPane</td></tr>
+<tr><td>Name: A OGCAPI Layer is selected<br/>ID: esri_mapping_OgcAPILayerSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_only2DFeatureLayersSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_only3DFeatureLayersSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_only3DObjectLayersOr3DPointLayersSelectedCondition</td></tr>
@@ -970,16 +991,19 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>ID: esri_mapping_onlyMosaicLayersSelectedCondition</td></tr>
 <tr><td>Name: Only point cloud layers are selected<br/>ID: esri_mapping_onlyPointCloudLayersSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_onlyRasterLayersSelectedCondition</td></tr>
+<tr><td>ID: esri_mapping_onlySmartIntegratedMeshLayersSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_onlyStreamLayersSelectedCondition</td></tr>
 <tr><td>Name: All Selected Layers are Subtype layers<br/>ID: esri_mapping_onlySubtypeGroupLayersSelectedCondition</td></tr>
 <tr><td>Name: Only standalone tables or feature layers selected.<br/>ID: esri_mapping_onlyTableLayersSelectedCondition</td></tr>
 <tr><td>Name: A project is open and Image Analyst license is available.<br/>ID: esri_mapping_openProjectAndHasIAELicCondition</td></tr>
 <tr><td>Name: A project is opened<br/>ID: esri_mapping_openProjectCondition</td></tr>
+<tr><td>Name: Page Snapping<br/>ID: esri_mapping_PageSnapping</td></tr>
 <tr><td>ID: esri_mapping_pane_core</td></tr>
 <tr><td>Name: An elevation source has been copied to the clipboard<br/>ID: esri_mapping_PasteElevationSourceSelectedCondition</td></tr>
 <tr><td>Name: An elevation surfaces has been copied to the clipboard<br/>ID: esri_mapping_PasteElevationSurfacesSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_pasteLayersIntoGroupCondition</td></tr>
 <tr><td>ID: esri_mapping_pasteLayersIntoMapCondition</td></tr>
+<tr><td>Name: Point Snapping<br/>ID: esri_mapping_PointSnapping</td></tr>
 <tr><td>Name: Enable Basemap Gallery for Preview<br/>ID: esri_mapping_PreviewBasemapGalleryCondition</td></tr>
 <tr><td>Name: Selected raster layer uses a query data source<br/>ID: esri_mapping_queryDataSourceSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_queryDefSupportedLayersSelectedCondition</td></tr>
@@ -1020,6 +1044,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>ID: esri_mapping_singleMdimMosaicLayerSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_singleMdimRasterLayerSelectedCondition</td></tr>
 <tr><td>Name: Exactly one point cloud layer is selected<br/>ID: esri_mapping_singlePointCloudLayerSelectedCondition</td></tr>
+<tr><td>ID: esri_mapping_singleSnappableLayerSelectedCondition</td></tr>
 <tr><td>Name: A single standalone table is selected<br/>ID: esri_mapping_singleStandaloneTableSelectedCondition</td></tr>
 <tr><td>Name: A single standalone table is selected<br/>ID: esri_mapping_singleStandaloneVideoSelectedCondition</td></tr>
 <tr><td>ID: esri_mapping_singleStreamLayerSupportTrackLinesSelectedCondition</td></tr>
@@ -1048,6 +1073,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: No subtype value layer is selected<br/>ID: esri_mapping_SubtypeValueLayerNotSelectedCondition</td></tr>
 <tr><td>Name: Parcel Fabric version supports parcel topology rules.<br/>ID: esri_mapping_SupportParcelTopologyRulesCondition</td></tr>
 <tr><td>Name: Show the symbology pane<br/>ID: esri_mapping_SymbologyPaneVisibleCondition</td></tr>
+<tr><td>Name: Tangent Snapping<br/>ID: esri_mapping_TangentSnapping</td></tr>
 <tr><td>Name: The active map view has time enabled.<br/>ID: esri_mapping_timeEnabledCondition</td></tr>
 <tr><td>Name: A feature layer or a standalone table is selected<br/>ID: esri_mapping_tocTableCondition</td></tr>
 <tr><td>Name: A standalone table is selected but not a sub-table of a layer<br/>ID: esri_mapping_topLevelOnlyStandaloneTableSelectedCondition</td></tr>
@@ -1060,6 +1086,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Version(s) have been selected in the versions view, and the license level is standard or higher<br/>ID: esri_mapping_versionsView_canRestoreCondition</td></tr>
 <tr><td>Name: Versions have been modified or deleted in the versions view<br/>ID: esri_mapping_versionsView_hasEditsCondition</td></tr>
 <tr><td>Name: Version(s) have been selected in the versions view<br/>ID: esri_mapping_versionsView_hasSelectionCondition</td></tr>
+<tr><td>Name: Vertex Snapping<br/>ID: esri_mapping_VertexSnapping</td></tr>
 <tr><td>Name: 3D Scene or Globe<br/>ID: esri_mapping_ViewingMode3DCondition</td></tr>
 <tr><td>Name: 3D Scene or Globe or Stereo<br/>ID: esri_mapping_ViewingMode3DOrStereoCondition</td></tr>
 <tr><td>ID: esri_mapping_voxelLayersSelectedCondition</td></tr>
@@ -1084,7 +1111,6 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Animation Timeline<br/>ID: esri_mapping_animationTimelineDockPane<br/>Condition: esri_mapping_mapPaneOrLayoutPane</td></tr>
 <tr><td>Name: Bookmarks<br/>ID: esri_mapping_bookmarksManagerDockPane<br/>Condition: esri_mapping_mapProjectItemCondition</td></tr>
 <tr><td>Name: Building Filter<br/>ID: esri_mapping_buildingSceneLayerObject3DRenderingFilterDockPane<br/>Condition: esri_mapping_mapPaneOrLayoutPane</td></tr>
-<tr><td>Name: Create Scene Layer Package<br/>ID: esri_mapping_createSceneLayerPackageDockPane</td></tr>
 <tr><td>Name: Device Location<br/>ID: esri_mapping_deviceLocationInfoDockPane<br/>Condition: esri_mapping_showLocationInfoEnabledCondition</td></tr>
 <tr><td>Name: Domain Usage<br/>ID: esri_mapping_domainsinuseDockPane</td></tr>
 <tr><td>Name: Feature Class Properties<br/>ID: esri_mapping_featureClassDockPane<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -1318,6 +1344,12 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Result order<br/>ID: esri_mapping_CompositeLocatorResultOrder</td></tr>
 <tr><td>Name: Coordinate Systems<br/>ID: esri_mapping_coordinateSystemPropertyPage</td></tr>
 <tr><td>Name: Extent<br/>ID: esri_mapping_customFullExtentMapPropertyPage</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
+<tr><td>Name: Custom Parameters<br/>ID: esri_mapping_customParametersPropertyPage<br/>Condition: esri_mapping_customParameterLayerSelectedCondition</td></tr>
 <tr><td>Name: Metadata<br/>ID: esri_mapping_descriptionPropertyPage</td></tr>
 <tr><td>Name: Metadata<br/>ID: esri_mapping_descriptionPropertyPage</td></tr>
 <tr><td>Name: Metadata<br/>ID: esri_mapping_descriptionPropertyPage</td></tr>
@@ -1393,6 +1425,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: General<br/>ID: esri_mapping_generalTimelinePropertyPage</td></tr>
 <tr><td>Name: Standard Heights<br/>ID: esri_mapping_heightListPropertyPage</td></tr>
 <tr><td>Name: Illumination<br/>ID: esri_mapping_illuminationPropertyPage</td></tr>
+<tr><td>Name: Indoor Layers<br/>ID: esri_mapping_indoorMapPropertyPage<br/>Condition: esri_mapping_indoorLicenseCondition</td></tr>
 <tr><td>Name: Joins<br/>ID: esri_mapping_joinsPropertyPage<br/>Condition: esri_mapping_subtypeValueLayerAndStreamServiceNotSelectedCondition</td></tr>
 <tr><td>Name: Joins<br/>ID: esri_mapping_joinsPropertyPage</td></tr>
 <tr><td>Name: Labels<br/>ID: esri_mapping_labelGeneralMultiMapPropertyPage<br/>Condition: esri_mapping_notStereoMapViewPane</td></tr>
@@ -1423,6 +1456,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Display<br/>ID: esri_mapping_layerDisplayPropertyPage</td></tr>
 <tr><td>Name: Display<br/>ID: esri_mapping_layerDisplayPropertyPage</td></tr>
 <tr><td>Name: Display<br/>ID: esri_mapping_layerDisplayPropertyPage</td></tr>
+<tr><td>Name: Display<br/>ID: esri_mapping_layerDisplayPropertyPage</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
@@ -1438,6 +1472,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_layerElevationPropertyPage<br/>Condition: esri_mapping_showLayerElevationCondition</td></tr>
+<tr><td>Name: Floors<br/>ID: esri_mapping_layerFloorsPage<br/>Condition: esri_mapping_isSelectedLayerValidForFloorCondition</td></tr>
 <tr><td>Name: Indexes<br/>ID: esri_mapping_layerIndexesPropertyPage<br/>Condition: esri_mapping_isSelectedFeatureLayerValidForIndexesCondition</td></tr>
 <tr><td>Name: Index<br/>ID: esri_mapping_layerIndexesPropertyPage</td></tr>
 <tr><td>Name: Display<br/>ID: esri_mapping_layerISDisplayPage<br/>Condition: esri_mapping_imageServiceLayerWithTableSelectedCondition</td></tr>
@@ -1511,6 +1546,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: General<br/>ID: esri_mapping_multiGeneralTimelinePropertyPage</td></tr>
 <tr><td>Name: General<br/>ID: esri_mapping_multiLayerPropertySheet</td></tr>
 <tr><td>Name: Travel Mode<br/>ID: esri_mapping_naLayerTravelModePropertyPage</td></tr>
+<tr><td>Name: OGC API Features<br/>ID: esri_mapping_ogcapiPropertyPage<br/>Condition: esri_mapping_OgcAPILayerSelectedCondition</td></tr>
 <tr><td>Name: Cache<br/>ID: esri_mapping_pointCloudLayerCachePropertyPage</td></tr>
 <tr><td>Name: Elevation<br/>ID: esri_mapping_pointCloudLayerElevationPropertyPage</td></tr>
 <tr><td>Name: Point Cloud Layer Filter<br/>ID: esri_mapping_pointCloudLayerFilterPropertyPage</td></tr>
@@ -1520,7 +1556,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Relates<br/>ID: esri_mapping_relatesPropertyPage<br/>Condition: esri_mapping_subtypeValueLayerAndStreamServiceNotSelectedCondition</td></tr>
 <tr><td>Name: Relates<br/>ID: esri_mapping_relatesPropertyPage<br/>Condition: esri_mapping_subtypeValueLayerAndStreamServiceNotSelectedCondition</td></tr>
 <tr><td>Name: Relates<br/>ID: esri_mapping_relatesPropertyPage</td></tr>
-<tr><td>Name: Relates<br/>ID: esri_mapping_relatesPropertyPage</td></tr>
+<tr><td>Name: Relates<br/>ID: esri_mapping_relatesPropertyPage<br/>Condition: esri_mapping_NoIntegratedMeshLayersSelectedCondition</td></tr>
 <tr><td>Name: Scale Format<br/>ID: esri_mapping_scaleFormatPropertyPage</td></tr>
 <tr><td>Name: Standard Scales<br/>ID: esri_mapping_scaleListPropertyPage</td></tr>
 <tr><td>Name: Source<br/>ID: esri_mapping_SourcePropertyPage</td></tr>
@@ -1647,6 +1683,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Selection<br/>ID: esri_mapping_selection3DContextMenu</td></tr>
 <tr><td></td><td>Name: Selection<br/>ID: esri_mapping_selectionSubMenu</td></tr>
 <tr><td></td><td>Name: Open service layer context menu<br/>ID: esri_mapping_serviceLayerContextMenu</td></tr>
+<tr><td></td><td>Name: Open layer context menu<br/>ID: esri_mapping_smartIntegratedMeshContextMenu</td></tr>
 <tr><td></td><td>Name: Selection<br/>ID: esri_mapping_standaloneTable_selectionSubMenu</td></tr>
 <tr><td></td><td>Name: Open standalone table context menu<br/>ID: esri_mapping_standaloneTableContextMenu</td></tr>
 <tr><td></td><td>Name: Open standalone video context menu<br/>ID: esri_mapping_standaloneVideoContextMenu</td></tr>
@@ -1659,6 +1696,7 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td></td><td>Name: Item<br/>ID: esri_mapping_StyleItemProjectItemContextMenu</td></tr>
 <tr><td></td><td>Name: Open subtype layer context menu<br/>ID: esri_mapping_subtypeGroupLayerContextMenu</td></tr>
 <tr><td></td><td>Name: Open subtype value layer context menu<br/>ID: esri_mapping_subtypeValueLayerContextMenu</td></tr>
+<tr><td></td><td>Name: Swipe<br/>ID: esri_mapping_swipeToolContextMenu</td></tr>
 <tr><td><span title="esri_mapping_syncViewExtentMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SyncExtent32.png"></span></td><td>Name: Link Views<br/>ID: esri_mapping_syncViewExtentMenu</td></tr>
 <tr><td><span title="esri_mapping_tablecandidate_menu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder32.png"></span></td><td>Name: Locate Candidate<br/>ID: esri_mapping_tablecandidate_menu</td></tr>
 <tr><td><span title="esri_mapping_tablecandidate_multiselection_menu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder32.png"></span></td><td>Name: Layer Multiselect Candidate<br/>ID: esri_mapping_tablecandidate_multiselection_menu</td></tr>
@@ -1931,6 +1969,8 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <tr><td>Name: Multidimensional<br/>ID: esri_mapping_rasterLayerMdimTab<br/>Condition: esri_mapping_singleMdimRasterLayerSelectedCondition</td></tr>
 <tr><td>Name: Appearance<br/>ID: esri_mapping_sceneLayerAppearanceTab<br/>Condition: esri_mapping_only3DObjectLayersOr3DPointLayersSelectedCondition</td></tr>
 <tr><td>Name: Data<br/>ID: esri_mapping_sceneLayerDataTab<br/>Condition: esri_mapping_only3DObjectLayersOr3DPointLayersSelectedCondition</td></tr>
+<tr><td>Name: Appearance<br/>ID: esri_mapping_smartIntegratedMeshLayerAppearanceTab<br/>Condition: esri_mapping_onlySmartIntegratedMeshLayersSelectedCondition</td></tr>
+<tr><td>Name: Data<br/>ID: esri_mapping_smartIntegratedMeshLayerDataTab<br/>Condition: esri_mapping_onlySmartIntegratedMeshLayersSelectedCondition</td></tr>
 <tr><td>Name: Appearance<br/>ID: esri_mapping_streamLayerAppearanceTab<br/>Condition: esri_mapping_onlyStreamLayersSelectedCondition</td></tr>
 <tr><td>Name: Data<br/>ID: esri_mapping_streamLayerDataTab<br/>Condition: esri_mapping_onlyStreamLayersSelectedCondition</td></tr>
 <tr><td>Name: Labeling<br/>ID: esri_mapping_streamLayerLabelingTab<br/>Condition: esri_mapping_onlyStreamLayersSelectedCondition</td></tr>

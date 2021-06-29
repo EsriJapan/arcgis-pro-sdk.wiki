@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -322,6 +322,29 @@ var defaultProjectPath = System.IO.Path.Combine(
 
 ```
   
+### Refresh an Item's Children
+```cs
+//var contentItem = ...
+//Check if the MCT is required for Refresh()
+if (contentItem.IsMainThreadRequired)
+      {
+  //QueuedTask.Run must be used if item.IsMainThreadRequired
+  //returns true
+  QueuedTask.Run(() => contentItem.Refresh());
+      }
+else
+      {
+  //if item.IsMainThreadRequired returns false, any
+  //thread can be used to invoke Refresh(), though
+  //BackgroundTask is preferred.
+  contentItem.Refresh();
+
+  //Or, via BackgroundTask
+  ArcGIS.Core.Threading.Tasks.BackgroundTask.Run(() =>
+    contentItem.Refresh(), ArcGIS.Core.Threading.Tasks.BackgroundProgressor.None);
+}
+```
+  
 ### Get Item Categories
 ```cs
 // Get the ItemCategories with which an item is associated
@@ -354,7 +377,7 @@ CreateProjectSettings ps = new CreateProjectSettings()
 var project = await Project.CreateAsync(ps);
 ```
   
-### Select project containers (for use with SelectItemAsync)
+### Select project containers - for use with SelectItemAsync
 ```cs
 //Use Project.Current.ProjectItemContainers
 var folderContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "FolderConnection");
@@ -417,6 +440,113 @@ projectWindow.SelectItemAsync(toolbox, true, true, foldersContainer);//optionall
 var mapItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "Map");
 //Map only occurs under "Maps" so the container need not be specified
 projectWindow.SelectItemAsync(mapItem, true, false, null);
+
+```
+  
+
+## Favorites
+
+### Add a Favorite - Folder
+```cs
+var itemFolder = ItemFactory.Instance.Create(@"d:\data");
+
+// is the folder item already a favorite?
+var fav = FavoritesManager.Current.GetFavorite(itemFolder);
+if (fav == null)
+{
+  if (FavoritesManager.Current.CanAddAsFavorite(itemFolder))
+  {
+    fav = FavoritesManager.Current.AddFavorite(itemFolder);
+  }
+}
+
+```
+  
+### Insert a Favorite - Geodatabase path
+```cs
+string gdbPath = "@C:\\myDataFolder\\myData.gdb";
+
+var itemGDB = ItemFactory.Instance.Create(gdbPath);
+
+// is the item already a favorite?
+var fav = FavoritesManager.Current.GetFavorite(itemGDB);
+// no; add it with IsAddedToAllNewProjects set to true
+if (fav != null)
+{
+  if (FavoritesManager.Current.CanAddAsFavorite(itemGDB))
+    FavoritesManager.Current.InsertFavorite(itemGDB, 1, true);
+}
+```
+  
+### Add a Favorite - Style project item
+```cs
+StyleProjectItem styleItem = Project.Current.GetItems<StyleProjectItem>().
+                        FirstOrDefault(style => (style.Name == "ArcGIS 3D"));
+
+if (FavoritesManager.Current.CanAddAsFavorite(styleItem))
+{
+  // add to favorites with IsAddedToAllNewProjects set to false
+  FavoritesManager.Current.AddFavorite(styleItem);
+}
+
+```
+  
+### Toggle the flag IsAddedToAllNewProjects for a favorite
+```cs
+var itemFolder = ItemFactory.Instance.Create(@"d:\data");
+
+// is the folder item already a favorite?
+var fav = FavoritesManager.Current.GetFavorite(itemFolder);
+if (fav != null)
+{
+  if (fav.IsAddedToAllNewProjects)
+    FavoritesManager.Current.ClearIsAddedToAllNewProjects(fav.Item);
+  else
+    FavoritesManager.Current.SetIsAddedToAllNewProjects(fav.Item);
+}
+```
+  
+### Get the set of favorites and iterate
+```cs
+var favorites = FavoritesManager.Current.GetFavorites();
+foreach (var favorite in favorites)
+{
+  bool isAddedToAllProjects = favorite.IsAddedToAllNewProjects;
+  // retrieve the underlying item of the favorite
+  Item item = favorite.Item;
+
+  // Item properties
+  var itemType = item.TypeID;
+  var path = item.Path;
+
+  // if it's a folder item
+  if (item is FolderConnectionProjectItem)
+  {
+  }
+  // if it's a goedatabase item
+  else if (item is GDBProjectItem)
+  {
+  }
+  // else 
+}
+
+```
+  
+### Remove All Favorites
+```cs
+var favorites = FavoritesManager.Current.GetFavorites();
+foreach (var favorite in favorites)
+  FavoritesManager.Current.RemoveFavorite(favorite.Item);
+
+```
+  
+### FavoritesChangedEvent
+```cs
+ArcGIS.Desktop.Core.Events.FavoritesChangedEvent.Subscribe((args) =>
+{
+  // favorites have changed
+  int count = FavoritesManager.Current.GetFavorites().Count;
+});
 
 ```
   

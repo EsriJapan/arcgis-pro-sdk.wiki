@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020  
-ArcGIS Pro:    2.7  
+Date:          3/29/2021  
+ArcGIS Pro:    2.8  
 Visual Studio: 2017, 2019
  ```
 
@@ -25,14 +25,17 @@ Visual Studio: 2017, 2019
  * [ItemFactory and AddItem](#itemfactory-and-additem)
  * [ItemFactory and Import](#itemfactory-and-import)
  * [Items and Factories](#items-and-factories)
+ * [Refresh items](#refresh-items)
  * [Getting Item Content](#getting-item-content)
    * [GetItems](#getitems)
    * [FindItem](#finditem)
+   * [Geodatabase Content](#geodatabase-content)
  * [Item Metadata](#item-metadata)
  * [Catalog Context](#catalog-context)
    * [Getting Selected Items](#getting-selected-items)
    * [Selecting Items](#selecting-items)
    * [ProjectWindowSelectedItemsChangedEvent](#projectwindowselecteditemschangedevent)
+ * [Favorites](#favorites)
  * [Browse Dialog Filters](#browse-dialog-filters)
    * [Composite Filters](#composite-filters)
    * [Customizing Filters By Type ID](#customizing-filters-by-type-id)
@@ -449,7 +452,33 @@ This is useful if you are adding layer files or feature classes (as standalone t
       });
 ```
 
-Of course, you can also use overloads on LayerFactory and StandaloneTableFactory that take the physical path ("Uri") to the content ~without~ creating an item first
+Of course, you can also use overloads on LayerFactory and StandaloneTableFactory that take the physical path ("Uri") to the content _without_ creating an item first
+
+### Refresh Items
+
+To refresh a parent item's child item collection, [item.Refresh()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72373.html) can be called. Usually this shouldn't be necessary, however certain items can get out of sync with their child item collection. For example, between the time when new child items may be added on disk external to Pro and the parent folder item updates its child item cache.
+
+When refreshing items, certain items can only be refreshed on the Main CIM Thread, MCT, via QueuedTask.Run whereas others can be refreshed on any thread, to include the UI. To determine if the MCT is required for an item refresh, [item.IsMainThreadRequired](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72554.html) should be called. If the property is set to **true** then `item.Refresh()` must be called within a `QueuedTask.Run()`. If `item.IsMainThreadRequired` is set to false, then any thread can be used though `BackgroundTask.Run()` is preferred over the UI:
+
+```cs
+  //var contentItem = ...
+  //Check if the MCT is required for Refresh()
+  if (contentItem.IsMainThreadRequired) {
+     //QueuedTask.Run must be used if item.IsMainThreadRequired
+     //returns true or a CalledOnWrongThreadException will be thrown.
+     QueuedTask.Run(() => contentItem.Refresh());
+  }
+  else {
+     //if item.IsMainThreadRequired returns false, any
+     //thread can be used to invoke Refresh(), though
+     //BackgroundTask is preferred.
+     contentItem.Refresh();
+
+     //Or, via BackgroundTask
+     ArcGIS.Core.Threading.Tasks.BackgroundTask.Run(() =>
+        contentItem.Refresh(), ArcGIS.Core.Threading.Tasks.BackgroundProgressor.None);
+  }
+```
 
 ### Getting Item Content
 
@@ -536,6 +565,162 @@ FindItems is useful when you already have a path or catalog path to an item on d
 ```
 
 If the item(s) is a project content item, it can be further cast to the relevant "ProjectItem" class (i.e. "project items" like map, style, layout, scene, toolbox, etc.) 
+
+### Geodatabase Content
+
+Assuming you have retrieved an item corresponding to geodatabase content, the next step is usually to access the underlying `ArcGIS.Core.Data` dataset it contains. A dataset can be one of: a feature dataset, a feature class, a table, or a relationship class. Items corresponding to geodatabase content are usually retrieved from the browse dialog when a user browses into a geodatabase and selects one of the geodatabase objects within it. Use the following general pattern to access the underlying dataset from the item:
+
+ 1. Access the path from the Item.Path property.
+ 2. Parse out the geodatabase connection path from the item path (this can be a path to a file gdb, sde file, or even folder).
+ 3. Instantiate the datasource pointed to by the connection path.
+ 4. Retrieve the dataset _named_ in the Item.Name property from the datasource.
+
+If you are starting _from_ a path (and **_not_** an item) it is actually more straightforward to create an Item from the path first and then follow the 4 step procedure above rather than parsing the path for both the datasource and dataset name directly (and attempting to skip creating an Item).
+
+This example illustrates retrieving a feature class from an item returned from the browse dialog:
+
+```cs
+
+ //using ArcGIS.Desktop.Catalog;
+ //using ArcGIS.Desktop.Core;
+ //using ArcGIS.Desktop.Framework.Threading.Tasks;
+ //using ArcGIS.Core.Data;
+
+ var openFc = new OpenItemDialog {
+   Title = "Select a Feature Class",
+   InitialLocation = @"C:\Data\GDB_data",
+   MultiSelect = false,
+   //filter for feature classes
+   BrowseFilter = BrowseProjectFilter.GetFilter(ArcGIS.Desktop.Catalog.ItemFilters.featureClasses_all)
+ };
+
+ //show the browse dialog
+ bool? ok = openFc.ShowDialog();
+			
+ if (!ok.HasValue || openFc.Items.Count() == 0)
+    return;//nothing selected
+
+ //retrieve the selected feature class
+ QueuedTask.Run(()=> {
+   var fc_item = openFc.Items.First();
+   //see below for the GDBItemHelper class
+   using (var fc = GDBItemHelper.GetDatasetFromItem(fc_item) as FeatureClass)) {
+      //do something with the fc
+      using (var rows = fc.Search()) {
+	 //etc
+      }
+   }
+   ...
+
+```
+
+This snippet shows the implementation of a GDBItemHelper class that can be used for extracting the path from a File GDB, Enterprise GDB, or Shapefile GDB item and instantiating its contained dataset:
+
+```cs
+ //using ArcGIS.Core.Data;
+ //
+ //GDBItemHelper utility class for retrieving datasets from File, Enterprise, or Shapefile GDB items
+ internal static class GDBItemHelper {
+ 
+   // Keywords
+   public const string FeatureClassKeyword = "Feature Class";
+   public const string FeatureDatasetKeyword = "Feature Dataset";
+   public const string TableKeyword = "Table";
+   public const string RelationshipClassKeyword = "Relationship Class";
+
+    //Must use QueuedTask
+   public static Dataset GetDatasetFromItem(Item item) {
+      //self-documenting...
+      if (!QueuedTask.OnWorker)
+         throw new ArcGIS.Core.CalledOnWrongThreadException();
+
+      //File
+      if (item.TypeID.StartsWith("fgdb_") || item.TypeID.EndsWith("_fgdb"))
+         return OpenDatasetForExtension(".gdb", item);
+      //Enterprise
+      if (item.TypeID.StartsWith("egdb_") || item.TypeID.EndsWith("_egdb"))
+         return OpenDatasetForExtension(".sde", item);
+      //Shape
+      if (item.TypeID.StartsWith("shapefile_"))
+         return OpenDatasetForExtension(".shp", item);
+      return null;
+   }
+
+   //use this flavor if you only have a path
+   public static Dataset GetDatasetFromPath(string path) {
+       //self-documenting...
+       if (!QueuedTask.OnWorker)
+          throw new ArcGIS.Core.CalledOnWrongThreadException();
+
+       //check the path is valid - File, Enterprise, Shape
+       int indexOfgdb = path.LastIndexOf(".gdb", StringComparison.InvariantCultureIgnoreCase);
+       if (indexOfgdb == -1)
+          indexOfgdb = path.LastIndexOf(".sde", StringComparison.InvariantCultureIgnoreCase);
+       if (indexOfgdb == -1)
+          indexOfgdb = path.LastIndexOf(".shp", StringComparison.InvariantCultureIgnoreCase);
+       if (indexOfgdb == -1)
+          return null;
+
+       //make the item
+       var item = ItemFactory.Instance.Create(path);
+       //retrieve the dataset
+       return GetDatasetFromItem(item);
+   }
+
+   private static Dataset OpenDatasetForExtension(string extension, Item item) {
+
+       int indexOfgdb = item.Path.LastIndexOf(extension,
+                                    StringComparison.InvariantCultureIgnoreCase);
+       if (indexOfgdb == -1)
+          return null;
+
+       string gdbPath = item.Path.Substring(0, indexOfgdb + extension.Length);
+
+       if (extension == ".sde") {
+          using (var geodatabase = new Geodatabase(
+                                      new DatabaseConnectionFile(new Uri(gdbPath)))) {
+            if (item.TypeKeywords.Contains(FeatureClassKeyword))
+              return geodatabase.OpenDataset<FeatureClass>(item.Name);
+
+            if (item.TypeKeywords.Contains(FeatureDatasetKeyword))
+              return geodatabase.OpenDataset<FeatureDataset>(item.Name);
+
+            if (item.TypeKeywords.Contains(TableKeyword))
+              return geodatabase.OpenDataset<Table>(item.Name);
+
+            if (item.TypeKeywords.Contains(RelationshipClassKeyword))
+              return geodatabase.OpenDataset<RelationshipClass>(item.Name);
+         }
+      }
+      else if (extension == ".gdb") {
+         using (var geodatabase = new Geodatabase(
+                                     new FileGeodatabaseConnectionPath(new Uri(gdbPath)))) {
+            if (item.TypeKeywords.Contains(FeatureClassKeyword))
+              return geodatabase.OpenDataset<FeatureClass>(item.Name);
+
+            if (item.TypeKeywords.Contains(FeatureDatasetKeyword))
+              return geodatabase.OpenDataset<FeatureDataset>(item.Name);
+
+            if (item.TypeKeywords.Contains(TableKeyword))
+              return geodatabase.OpenDataset<Table>(item.Name);
+
+            if (item.TypeKeywords.Contains(RelationshipClassKeyword))
+              return geodatabase.OpenDataset<RelationshipClass>(item.Name);
+         }
+      }
+      else if (extension == ".shp") {
+         var shapePath = System.IO.Path.GetDirectoryName(gdbPath);
+         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(																																 
+                                                        new Uri(shapePath), 
+                                                        FileSystemDatastoreType.Shapefile))) {
+           return shape.OpenDataset<FeatureClass>(item.Name);
+         }
+     }
+     return null;
+   }
+ }
+
+```
 
 ### Item Metadata
 
@@ -712,6 +897,101 @@ ArcGIS.Desktop.Core.Events.ProjectWindowSelectedItemsChangedEvent.Subscribe((arg
       });
     ...
 ```
+
+### Favorites
+
+Favorites is a collection of frequently used connections to folders, databases, toolboxes, servers, custom styles and statistical data collections. The [FavoritesManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15884.html) class allows developers to programmatically customize the favorites collection which are accessible in the UI via the Catalog pane or Catalog view. Any changes made to favorites are saved instantly when the change is made and is independent of project saving. 
+
+The following example shows how to add a folder to the favorites collection.  First create an item using the ItemFactory class. Use the `GetFavorite` method to verify the item is not already in the collection. This function returns a non-null [Favorite](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72347.html) object if the item can be found in the favorites collection.  If the favorite doesn't exist, the `CanAddAsFavorite` function should be used before adding the item to ensure that the item type is supported by the favorites collection. 
+
+```c#
+  var itemFolder = ItemFactory.Instance.Create(@"d:\data");
+
+  // is the folder item already a favorite?
+  Favorite fav = FavoritesManager.Current.GetFavorite(itemFolder);
+  if (fav == null)
+  {
+    if (FavoritesManager.Current.CanAddAsFavorite(itemFolder))
+    {
+      fav = FavoritesManager.Current.AddFavorite(itemFolder);
+    }
+  }
+```
+
+Just as within the ArcGIS Pro application, if your organization has an enterprise geodatabase, a GIS server, or a folder containing data used by all projects, you can add these items to your favorites **and** set them to be added automatically to all new projects you create. This behavior is controlled by the `addToAllNewProjects` parameter in the AddFavorite or InsertFavorite methods or by the `IsAddedToAllNewProjects` property on the Favorite class.
+
+Here's an example of adding a new favorite with the flag set.
+
+```c#
+  var itemFolder = ItemFactory.Instance.Create(@"d:\data");
+
+  // is the folder item already a favorite?
+  Favorite fav = FavoritesManager.Current.GetFavorite(itemFolder);
+  if (fav == null)
+  {
+    if (FavoritesManager.Current.CanAddAsFavorite(itemFolder))
+    {
+      fav = FavoritesManager.Current.AddFavorite(itemFolder, true);
+    }
+  }
+```
+
+And here's a code example showing the flag being toggled for an existing folder connection.
+
+```c#
+  var itemFolder = ItemFactory.Instance.Create(@"d:\data");
+
+  // is the folder item already a favorite?
+  Favorite fav = FavoritesManager.Current.GetFavorite(itemFolder);
+  if (fav != null)
+  {
+    // if it's already set to be added to all new projects
+    if (fav.IsAddedToAllNewProjects)
+      // clear the flag
+      FavoritesManager.Current.ClearIsAddedToAllNewProjects(fav.Item);
+    else
+      // set the flag
+      FavoritesManager.Current.SetIsAddedToAllNewProjects(fav.Item);
+  }
+```
+
+To retrieve the current set of favorites use the `GetFavorites` method.  This returns a readonly list of Favorite items. You can iterate through the favorites, examining each item one by one.  The `Item` property on the Favorite class gives access to the underlying item object.  Here's some sample code illustrating this. 
+
+```c#
+var favorites = FavoritesManager.Current.GetFavorites();
+foreach (var favorite in favorites)
+{
+  bool isAddedToAllProjects = favorite.IsAddedToAllNewProjects;
+  // retrieve the underlying item of the favorite
+  Item item = favorite.Item;
+
+  // Item properties
+  var itemType = item.TypeID;
+  var path = item.Path;
+
+  // if it's a folder item
+  if (item is FolderConnectionProjectItem)
+  {
+  }
+  // if it's a goedatabase item
+  else if (item is GDBProjectItem)
+  {
+  }
+  // else 
+}
+
+```
+
+Finally the `FavoritesChangedEvent` is fired every time the favorites collection is changed.  Addins interested in changes to the favorites collection should subscribe to this event.
+
+```c#
+ ArcGIS.Desktop.Core.Events.FavoritesChangedEvent.Subscribe((args) =>
+ {
+   // favorites have changed
+   int count = FavoritesManager.Current.GetFavorites().Count;
+ });
+```
+
 
 ### Browse Dialog Filters  
 

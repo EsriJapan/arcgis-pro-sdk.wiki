@@ -38,7 +38,7 @@ Report report =  reportProjItem?.GetReport();
 //Reference a report project item by name
 ReportProjectItem reportPrjItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(item => item.Name.Equals("MyReport"));
 
-//Get the report associated with the layout project item
+//Get the report associated with the report project item
 Report reportToOpen = await QueuedTask.Run(() => reportPrjItem.GetReport());
 
 //Create the new pane
@@ -57,7 +57,7 @@ if (reportPane == null)
 ReportView reportView = reportPane.ReportView;
 ```
   
-### Reference the active layout view
+### Reference the active report view
 ```cs
 //Confirm if the current, active view is a report view.  If it is, do something.
 ReportView activeReportView = ReportView.Active;

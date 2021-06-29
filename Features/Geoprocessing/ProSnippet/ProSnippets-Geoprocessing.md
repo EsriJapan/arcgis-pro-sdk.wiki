@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -86,7 +86,7 @@ var result2 = Geoprocessing.ExecuteToolAsync(tool_path, args, null, null, null, 
 ### Multi Ring Buffer
 ```cs
 //The data referenced in this snippet can be downloaded from the arcgis-pro-sdk-community-samples repo
-//https://github.com/Esri/arcgis-pro-sdk-community-samples
+//https://github.com/esri/arcgis-pro-sdk-community-samples
 protected async Task<string> CreateRings(EditingTemplate currentTemplate)
       {
   var valueArray = await QueuedTask.Run(() =>
@@ -106,7 +106,7 @@ protected async Task<string> CreateRings(EditingTemplate currentTemplate)
 ### Non-blocking execution of a Geoprocessing tool
 ```cs
 //The data referenced in this snippet can be downloaded from the arcgis-pro-sdk-community-samples repo
-//https://github.com/Esri/arcgis-pro-sdk-community-samples
+//https://github.com/esri/arcgis-pro-sdk-community-samples
 protected async Task<string> NonBlockingExecuteGP(EditingTemplate currentTemplate)
 {
   var valueArray = await QueuedTask.Run(() =>

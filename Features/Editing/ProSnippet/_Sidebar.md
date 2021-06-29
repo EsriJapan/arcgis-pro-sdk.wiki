@@ -66,11 +66,11 @@
 
 #### [Snapping](ProSnippets-Editing#snapping)
 
-* [Configure Snapping (Turn Snapping on or off)](ProSnippets-Editing#configure-snapping-turn-snapping-on-or-off)<br>
-* [Configure Snapping (Application SnapModes)](ProSnippets-Editing#configure-snapping-application-snapmodes)<br>
-* [Configure Snapping (Layer Snappability)](ProSnippets-Editing#configure-snapping-layer-snappability)<br>
-* [Configure Snapping (LayerSnapModes)](ProSnippets-Editing#configure-snapping-layersnapmodes)<br>
-* [Configure Snapping (Combined Example)](ProSnippets-Editing#configure-snapping-combined-example)<br>
+* [Configure Snapping - Turn Snapping on or off](ProSnippets-Editing#configure-snapping---turn-snapping-on-or-off)<br>
+* [Configure Snapping - Application SnapModes](ProSnippets-Editing#configure-snapping---application-snapmodes)<br>
+* [Configure Snapping - Layer Snappability](ProSnippets-Editing#configure-snapping---layer-snappability)<br>
+* [Configure Snapping - LayerSnapModes](ProSnippets-Editing#configure-snapping---layersnapmodes)<br>
+* [Configure Snapping - Combined Example](ProSnippets-Editing#configure-snapping---combined-example)<br>
 * [Snap Options](ProSnippets-Editing#snap-options)<br>
 
 #### [Undo / Redo](ProSnippets-Editing#undo--redo)
@@ -84,6 +84,7 @@
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
 * [Create Annotation Template](ProSnippets-Editing#create-annotation-template)<br>
+* [Active Template Changed](ProSnippets-Editing#active-template-changed)<br>
 
 #### [Annotation](ProSnippets-Editing#annotation)
 

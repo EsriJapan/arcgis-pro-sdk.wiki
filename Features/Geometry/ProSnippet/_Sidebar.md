@@ -73,6 +73,7 @@
 #### [Multipoint](ProSnippets-Geometry#multipoint)
 
 * [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
+* [Construct a Multipoint - using MultipointBuilderEx](ProSnippets-Geometry#construct-a-multipoint---using-multipointbuilderex)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint](ProSnippets-Geometry#retrieve-points-2d-coordinates-3d-coordinates-from-a-multipoint)<br>
 

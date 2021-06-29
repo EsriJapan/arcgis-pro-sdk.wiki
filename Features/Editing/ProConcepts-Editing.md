@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -37,6 +37,7 @@ Visual Studio: 2017, 2019
    * [Accessing Feature Templates](#accessing-feature-templates)
    * [Creating and Modifying Feature Templates](#creating-and-modifying-feature-templates)
    * [Removing Feature Templates](#removing-feature-templates)
+   * [Active Template Changed Event](#active-template-changed-event)
  * [Annotation Feature Editing](#annotation-feature-editing)
  * [Dimension Feature Editing](#dimension-feature-editing)
  * [Snapping](#snapping)
@@ -59,7 +60,7 @@ Visual Studio: 2017, 2019
   
 ## Editing in ArcGIS Pro ##
 
-The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
+The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
 ## Editing Controls
 
@@ -95,7 +96,7 @@ public CustomEditTool() {
 ```
 
 
-For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
+For more information on MapTools, see the [MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
 
 Sketch tools can also make use of the various [sketch events](#sketch-events) within their workflows.
 
@@ -237,8 +238,8 @@ Every add-in creates a module that you can add custom code to. In an editing con
 
 ### Enable and Disable Editing ###
 
-**New at 2.6**.
-Editing in the application at 2.6 can be enabled and disabled via the UI. For users this means _first_ checking on the "Enable and disable editing from the Edit tab" in the Session section of the Editing options on the Pro backstage.
+
+Editing in the application, starting at 2.6, can be enabled and disabled via the UI. For users this means _first_ checking on the "Enable and disable editing from the Edit tab" in the Session section of the Editing options on the Pro backstage.
 
 ![EnableAndDisableEditing](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-1.png "Enable and Disable editing")
 
@@ -401,7 +402,7 @@ In the third example, a dictionary is being used to set preliminary values for a
    }
 ```
 
-Refer to the [ProSnippets Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
+Refer to the [ProSnippets Editing](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
 ### Chaining Edit Operations ###
 
@@ -704,7 +705,7 @@ QueuedTask.Run(() =>
 
 ### Creating and Modifying Feature Templates ###
 
-Feature templates are automatically generated for editable layers when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created for a layer or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.  New at ArcGIS Pro 2.2 is an extension method allowing template creation without needing the CIM. The [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object. You can also easily assign the template name, description, tags, default tool and tool filter with the same call.
+Feature templates are automatically generated for editable layers when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created for a layer or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.  Since ArcGIS Pro 2.2, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) extension method facilitates template creation with a populated Inspector object. You can also easily assign the template name, description, tags, default tool and tool filter with the same call.
 
 The following example creates a new template for a layer from an existing template using the CIM:
 
@@ -790,6 +791,28 @@ QueuedTask.Run(() =>
 });
 ```
 
+### Active Template Changed Event ###
+Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEvent` to be notified when the active template is activated or deactivated.
+
+The `ActiveTemplateChangedEventArgs` event argument contains the incomming template and view (the template being activated and which view it is in), and the outgoing template and view (the template being deactivated and the view it is in). Note that the incoming and outgoing templates may be null when changing views that do not support templates such as the catalog, model builder and layout views.
+
+The following example activates a specific tool on a template whenever that template is activated:
+
+```cs
+//Template Activation Event
+ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEvent.Subscribe(OnActiveTemplateChanged);
+
+private async void OnActiveTemplateChanged(ActiveTemplateChangedEventArgs obj)
+{
+  //return if incoming template is null
+  if (obj.IncomingTemplate == null)
+    return;
+
+  //Activate two-point line tool for Freeway template in the Layers map
+  if (obj.IncomingTemplate.Name == "Freeway" && obj.IncomingMapView.Map.Name == "Layers")
+    await obj.IncomingTemplate.ActivateToolAsync("esri_editing_SketchTwoPointLineTool");
+}
+```
 
 ## Annotation Feature Editing ##
 

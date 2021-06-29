@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Labeling  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -78,7 +78,7 @@ featureLayer.SetLabelVisibility(true);
 featureLayer.SetLabelVisibility(true);
 ```
   
-### Modify the Placement/Position of labels (Point geometry)
+### Modify the Placement/Position of labels - Point geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -98,7 +98,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-### Modify the Placement/Position of labels (Line geometry)
+### Modify the Placement/Position of labels - Line geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -132,7 +132,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-### Modify the Placement/Position of labels (Polygon geometry)
+### Modify the Placement/Position of labels - Polygon geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -164,7 +164,7 @@ featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 featureLayer.SetLabelVisibility(true);
 ```
   
-### Modify Orientation of a label using the MaplexEngine (Points and Polygon geometry)
+### Modify Orientation of a label using the MaplexEngine - Points and Polygon geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -180,7 +180,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-### Modify Orientation of a label using the MaplexEngine (Line geometry)
+### Modify Orientation of a label using the MaplexEngine - Line geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -195,7 +195,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-### Modify label Rotation (Point geometry)
+### Modify label Rotation - Point geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -236,7 +236,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-### Modify label's Leader Line Anchor point properties (Polygon geometry)
+### Modify label's Leader Line Anchor point properties - Polygon geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition

@@ -31,6 +31,7 @@
 * [Get an Image Resource from the Current Assembly](ProSnippets-Framework#get-an-image-resource-from-the-current-assembly)<br>
 * [Prevent ArcGIS Pro from Closing](ProSnippets-Framework#prevent-arcgis-pro-from-closing)<br>
 * [Position an embeddable control inside a MapView](ProSnippets-Framework#how-to-position-an-embeddable-control-inside-a-mapview)<br>
+* [Suggested command options in CommandSearch when a tab is activated.](ProSnippets-Framework#suggested-command-options-in-commandsearch-when-a-tab-is-activated)<br>
 * [Start ArcGIS Pro from the command line](ProSnippets-Framework#start-arcgis-pro-from-the-command-line)<br>
 * [Get Command Line Arguments](ProSnippets-Framework#get-command-line-arguments)<br>
 * [Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>

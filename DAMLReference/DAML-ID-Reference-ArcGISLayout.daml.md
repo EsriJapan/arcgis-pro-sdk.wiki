@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -63,6 +63,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_alignTop"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignTop16.png"></span></td><td>Name: Align Top<br/>ID: esri_layouts_alignTop</td></tr>
 <tr><td></td><td>Name: Align to Page<br/>ID: esri_layouts_alignToPage</td></tr>
 <tr><td><span title="esri_layouts_andSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodSelect16.png"></span></td><td>Name: Select From Current Selection<br/>ID: esri_layouts_andSelectionButton<br/>Condition: esri_layouts_layoutPane</td></tr>
+<tr><td><span title="esri_layouts_aviationNorthArrowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: More...<br/>ID: esri_layouts_aviationNorthArrowStyleButton</td></tr>
 <tr><td><span title="esri_layouts_backgroundStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: More...<br/>ID: esri_layouts_backgroundStyleButton</td></tr>
 <tr><td><span title="esri_layouts_borderStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: More...<br/>ID: esri_layouts_borderStyleButton</td></tr>
 <tr><td><span title="esri_layouts_bringForward"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_Forward32.png"></span></td><td>Name: Bring Forward<br/>ID: esri_layouts_bringForward</td></tr>
@@ -191,6 +192,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_sendToBack"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Send_To_Back32.png"></span></td><td>Name: Send To Back<br/>ID: esri_layouts_sendToBack</td></tr>
 <tr><td></td><td>Name: Set as Default<br/>ID: esri_layouts_setDefaultSymbol<br/>Condition: esri_layouts_singleElementSelectedCondition</td></tr>
 <tr><td><span title="esri_layouts_shadowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: More...<br/>ID: esri_layouts_shadowStyleButton</td></tr>
+<tr><td><span title="esri_layouts_showAviationNorthArrowStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Format North Arrow<br/>ID: esri_layouts_showAviationNorthArrowStyleDockPaneButton</td></tr>
 <tr><td><span title="esri_layouts_showBackgroundStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Format Background<br/>ID: esri_layouts_showBackgroundStyleDockPaneButton</td></tr>
 <tr><td><span title="esri_layouts_showBorderStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Format Border<br/>ID: esri_layouts_showBorderStyleDockPaneButton</td></tr>
 <tr><td><span title="esri_layouts_showElementDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_layouts_showElementDockPaneButton</td></tr>
@@ -243,7 +245,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_reports_moveReportSectionElementDownButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueDownArrowLongTail32.png"></span></td><td>Name: Move Section Down<br/>ID: esri_reports_moveReportSectionElementDownButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_moveReportSectionElementUpButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueUpArrowLongTail32.png"></span></td><td>Name: Move Section Up<br/>ID: esri_reports_moveReportSectionElementUpButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_navigateContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td><td>Name: Navigate<br/>ID: esri_reports_navigateContext<br/>Condition: esri_layouts_condition</td></tr>
-<tr><td></td><td>Name: New Report<br/>ID: esri_reports_newLayerReport</td></tr>
+<tr><td></td><td>Name: New Report<br/>ID: esri_reports_newLayerReport<br/>Condition: esri_reports_validReportLayer</td></tr>
 <tr><td><span title="esri_reports_pageZoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutZoomWholePage16.png"></span></td><td>Name: Zoom to Page<br/>ID: esri_reports_pageZoomFullButton<br/>Condition: esri_layouts_condition</td></tr>
 <tr><td><span title="esri_reports_projectContainer_importReportFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport16.png"></span></td><td>Name: Import Report<br/>ID: esri_reports_projectContainer_importReportFile</td></tr>
 <tr><td></td><td>Name: New Report<br/>ID: esri_reports_projectContainer_NewReport</td></tr>
@@ -254,6 +256,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_reports_removeRelatedReportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove Related Report<br/>ID: esri_reports_removeRelatedReportButton</td></tr>
 <tr><td><span title="esri_reports_removeReportSupplementalPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove Page<br/>ID: esri_reports_removeReportSupplementalPageButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td></td><td>Name: Replace Page<br/>ID: esri_reports_replaceReportLayoutPageButton<br/>Condition: esri_reports_supplementalPageSectionActiveCondition</td></tr>
+<tr><td></td><td>Name: Include Page Numbers<br/>ID: esri_reports_reportPageIncludeNumbersButton<br/>Condition: esri_reports_supplementalPageSectionActiveCondition</td></tr>
 <tr><td><span title="esri_reports_reportPageSetupPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportPageSetupPropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_reportPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportPropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_reportRelatePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportRelatePropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
@@ -360,6 +363,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td></td><td>Name: Elevation Guide Bar<br/>ID: esri_layouts_newElevationGuideBarTool</td></tr>
 <tr><td><span title="esri_layouts_newEllipseParagraphTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipseText32.png"></span></td><td>Name: Ellipse Text<br/>ID: esri_layouts_newEllipseParagraphTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
 <tr><td><span title="esri_layouts_newEllipseTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td><td>Name: Ellipse<br/>ID: esri_layouts_newEllipseTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
+<tr><td></td><td>Name: Horizontal Cruising Altitude Diagram<br/>ID: esri_layouts_newHorizontalCruisingAltitudeDiagramTool</td></tr>
 <tr><td></td><td>Name: ICM Meter Reference Guide<br/>ID: esri_layouts_newICMMeterReferenceGuideTool</td></tr>
 <tr><td></td><td>Name: JOG Meter Reference Guide<br/>ID: esri_layouts_newJOGMeterReferenceGuideTool</td></tr>
 <tr><td><span title="esri_layouts_newLassoTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLasso32.png"></span></td><td>Name: Lasso<br/>ID: esri_layouts_newLassoTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
@@ -379,6 +383,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_newPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygon32.png"></span></td><td>Name: Polygon<br/>ID: esri_layouts_newPolygonTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
 <tr><td></td><td>Name: Additional Surrounds<br/>ID: esri_layouts_newProductionToolPlaceHolder</td></tr>
 <tr><td></td><td>Name: Terrain Obstacle Profile<br/>ID: esri_layouts_newProfileFrameTool</td></tr>
+<tr><td></td><td>Name: Quadrantal Cruising Altitude Diagram<br/>ID: esri_layouts_newQuadrantalCruisingAltitudeDiagramTool</td></tr>
 <tr><td><span title="esri_layouts_newRectangleParagraphTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangleText32.png"></span></td><td>Name: Rectangle Text<br/>ID: esri_layouts_newRectangleParagraphTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
 <tr><td><span title="esri_layouts_newRectangleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td><td>Name: Rectangle<br/>ID: esri_layouts_newRectangleTool<br/>Condition: esri_layouts_elementsTargetCondition</td></tr>
 <tr><td><span title="esri_layouts_newScaleBarTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBar32.png"></span></td><td>Name: Scale Bar<br/>ID: esri_layouts_newScaleBarTool<br/>Condition: esri_layouts_layoutPaneCondition</td></tr>
@@ -387,6 +392,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_newTableFrameTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen32.png"></span></td><td>Name: Table Frame<br/>ID: esri_layouts_newTableFrameTool</td></tr>
 <tr><td></td><td>Name: TLM Meter Reference Guide<br/>ID: esri_layouts_newTLMMeterReferenceGuideTool</td></tr>
 <tr><td></td><td>Name: U.S. National Grid Reference Box<br/>ID: esri_layouts_newUSNGMeterReferenceGuideTool</td></tr>
+<tr><td></td><td>Name: Vertical Cruising Altitude Diagram<br/>ID: esri_layouts_newVerticalCruisingAltitudeDiagramTool</td></tr>
 <tr><td><span title="esri_layouts_pageNavigateTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td><td>Name: Navigate<br/>ID: esri_layouts_pageNavigateTool</td></tr>
 <tr><td><span title="esri_layouts_pagePanTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPanTool16.png"></span></td><td>Name: Pan<br/>ID: esri_layouts_pagePanTool<br/>Condition: esri_layouts_condition</td></tr>
 <tr><td><span title="esri_layouts_reshapeMapFrameCircleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReshapeMapFrameCircle32.png"></span></td><td>Name: Circle<br/>ID: esri_layouts_reshapeMapFrameCircleTool<br/>Condition: esri_layouts_mapFrameDesignCondition</td></tr>
@@ -484,6 +490,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>ID: esri_reports_reportSourceConnectedCondition</td></tr>
 <tr><td>ID: esri_reports_showGeneralGroupFormatCondition</td></tr>
 <tr><td>ID: esri_reports_supplementalPageSectionActiveCondition</td></tr>
+<tr><td>ID: esri_reports_validReportLayer</td></tr>
 </table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -501,6 +508,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td></td><td>Name: North Arrow<br/>ID: esri_layouts_aviationNorthArrowStyleGalleryInLine</td></tr>
 <tr><td></td><td>Name: Background<br/>ID: esri_layouts_backgroundStyleGalleryInLine</td></tr>
 <tr><td></td><td>Name: Border<br/>ID: esri_layouts_borderStyleGalleryInLine</td></tr>
 <tr><td><span title="esri_layouts_dynamicTextGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td><td>Name: Dynamic Text<br/>ID: esri_layouts_dynamicTextGallery</td></tr>
@@ -548,6 +556,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 
 <tr><td></td><td>Name: Map<br/>ID: esri_layouts_activatedMapGroup</td></tr>
 <tr><td><span title="esri_layouts_arrangeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td><td>Name: Arrange<br/>ID: esri_layouts_arrangeGroup</td></tr>
+<tr><td><span title="esri_layouts_aviationNorthArrowFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_aviationNorthArrowFormatGroup<br/>Condition: esri_layouts_aviationNorthArrowCondition</td></tr>
 <tr><td><span title="esri_layouts_backgroundFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td><td>Name: Background<br/>ID: esri_layouts_backgroundFormatGroup<br/>Condition: esri_layouts_backgroundGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_borderFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td><td>Name: Border<br/>ID: esri_layouts_borderFormatGroup<br/>Condition: esri_layouts_borderGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Clipboard<br/>ID: esri_layouts_clipboardGroup</td></tr>
@@ -730,7 +739,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>Name: Layout Properties<br/>ID: esri_layouts_propertySheet</td></tr>
 <tr><td>Name: Report Document Properties<br/>ID: esri_reports_docPropertySheet</td></tr>
 <tr><td>Name: Report Properties<br/>ID: esri_reports_propertySheet</td></tr>
-<tr><td>Name: Report Relate Properties<br/>ID: esri_reports_relatePropertySheet</td></tr>
+<tr><td>Name: Related Report Properties<br/>ID: esri_reports_relatePropertySheet</td></tr>
 </table>
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
