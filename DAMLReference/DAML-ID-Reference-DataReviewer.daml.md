@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -59,6 +59,7 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 <tr><td><span title="esri_dataReviewer_batchJobAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>Name: Add To Project<br/>ID: esri_dataReviewer_batchJobAddToProjectButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_dataReviewer_CloseManageQuality"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td><td>Name: Close Manage Quality<br/>ID: esri_dataReviewer_CloseManageQuality</td></tr>
 <tr><td><span title="esri_dataReviewer_DeleteReviewerRules"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete<br/>ID: esri_dataReviewer_DeleteReviewerRules<br/>Condition: esri_dataReviewer_deleteRuleCondition</td></tr>
+<tr><td></td><td>ID: esri_dataReviewer_dummyButton</td></tr>
 <tr><td><span title="esri_dataReviewer_evalFeaturesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EvaluateFeatures32.png"></span></td><td>Name: Browse Features<br/>ID: esri_dataReviewer_evalFeaturesButton</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesFlash"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td><td>Name: Flash<br/>ID: esri_dataReviewer_EvalFeaturesFlash</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesPanTo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td><td>Name: Pan To<br/>ID: esri_dataReviewer_EvalFeaturesPanTo</td></tr>

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -23,11 +23,10 @@ Map map = MapView.Active.Map;
 ### Create a new map with a default basemap layer
 ```cs
 await QueuedTask.Run(() =>
-    {
-var map = MapFactory.Instance.CreateMap(mapName, basemap: Basemap.ProjectDefault);
-//TODO: use the map...
-
-    });
+{
+  var map = MapFactory.Instance.CreateMap(mapName, basemap: Basemap.ProjectDefault);
+  //TODO: use the map...
+});
 
 ```
   
@@ -134,6 +133,12 @@ var portalBaseMaps = await portal.GetBasemapsAsync();
 //use one of them...local or portal...
 //var map = MapView.Active.Map;
 //QueuedTask.Run(() => map?.SetBasemapLayers(portalBaseMaps[0]));
+
+```
+  
+### Save Map as MapX
+```cs
+map.SaveAsFile(@"C:\Data\MyMap.mapx");
 
 ```
   
@@ -303,6 +308,192 @@ QueuedTask.Run(() =>
           
 });
 
+```
+  
+
+## Offline Map
+
+### Check Map Has Sync-Enabled Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  var hasSyncEnabledContent = GenerateOfflineMap.Instance.GetCanGenerateReplicas(map);
+  if (hasSyncEnabledContent)
+          {
+    //TODO - use status...
+          }
+});
+```
+  
+### Generate Replicas for Sync-Enabled Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var extent = MapView.Active.Extent;
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Check map has sync-enabled content that can be taken offline
+  var hasSyncEnabledContent = GenerateOfflineMap.Instance.GetCanGenerateReplicas(map);
+  if (hasSyncEnabledContent)
+  {
+    //Generate Replicas and take the content offline
+    //sync-enabled content gets copied local into a SQLite DB
+    var gen_params = new GenerateReplicaParams()
+    {
+      Extent = extent, //SR of extent must match map SR
+
+      //DestinationFolder can be left blank, if specified,
+      //it must exist. Defaults to project offline maps location
+      DestinationFolder = @"C:\Data\Offline"
+    };
+    //Sync-enabled layer content will be resourced to point to the
+    //local replica content.
+    GenerateOfflineMap.Instance.GenerateReplicas(map, gen_params);
+
+  }
+});
+```
+  
+### Check Map Has Local Syncable Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Check map has local syncable content
+  var canSyncContent = GenerateOfflineMap.Instance.GetCanSynchronizeReplicas(map);
+  if (canSyncContent)
+  {
+    //TODO - use status
+  }
+});
+```
+  
+### Synchronize Replicas for Syncable Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Check map has local syncable content
+  var canSyncContent = GenerateOfflineMap.Instance.GetCanSynchronizeReplicas(map);
+  if (canSyncContent)
+  {
+    //Sync Replicas - changes since last sync are pushed to the
+    //parent replica. Parent changes are pulled to the client.
+    //Unsaved edits are _not_ sync'd. 
+    GenerateOfflineMap.Instance.SynchronizeReplicas(map);
+  }
+});
+```
+  
+### Remove Replicas for Syncable Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var extent = MapView.Active.Extent;
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Check map has local syncable content
+  //Either..
+  //var canSyncContent = GenerateOfflineMap.Instance.GetCanSynchronizeReplicas(map);
+  //Or...both accomplish the same thing...
+  var canRemove = GenerateOfflineMap.Instance.GetCanRemoveReplicas(map);
+  if (canRemove)
+  {
+    //Remove Replicas - any unsync'd changes are lost
+    //Call sync _first_ to push any outstanding changes if
+    //needed. Local syncable content is re-sourced
+    //to point to the service
+    GenerateOfflineMap.Instance.RemoveReplicas(map);
+  }
+});
+```
+  
+### Export Map Raster Tile Cache Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var extent = MapView.Active.Extent;
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Does the map have any exportable raster content?
+  var canExport = GenerateOfflineMap.Instance.GetCanExportRasterTileCache(map);
+  if (canExport)
+  {
+    //Check the available LOD scale ranges
+    var scales = GenerateOfflineMap.Instance.GetExportRasterTileCacheScales(map, extent);
+    //Pick the desired LOD scale
+    var max_scale = scales[scales.Count() / 2];
+
+    //Configure the export parameters
+    var export_params = new ExportTileCacheParams()
+    {
+      Extent = extent,//Use same extent as was used to retrieve scales
+      MaximumUserDefinedScale = max_scale
+      //DestinationFolder = .... (optional)
+    };
+    //If DestinationFolder is not set, output defaults to project
+    //offline maps location set in the project properties. If that is 
+    //not set, output defaults to the current project folder location.
+
+    //Do the export. Depending on the MaximumUserDefinedScale and the
+    //area of the extent requested, this can take minutes for tile packages
+    //over 1 GB or less if your network speed is slow...
+    GenerateOfflineMap.Instance.ExportRasterTileCache(map, export_params);
+  }
+});
+```
+  
+### Export Map Vector Tile Cache Content
+```cs
+//namespace ArcGIS.Desktop.Mapping.Offline
+var extent = MapView.Active.Extent;
+var map = MapView.Active.Map;
+
+//await if needed...
+QueuedTask.Run(() =>
+{
+  //Does the map have any exportable vector tile content?
+  var canExport = GenerateOfflineMap.Instance.GetCanExportVectorTileCache(map);
+  if (canExport)
+  {
+    //Check the available LOD scale ranges
+    var scales = GenerateOfflineMap.Instance.GetExportVectorTileCacheScales(map, extent);
+    //Pick the desired LOD scale
+    var max_scale = scales[scales.Count() / 2];
+
+    //Configure the export parameters
+    var export_params = new ExportTileCacheParams()
+    {
+      Extent = extent,//Use same extent as was used to retrieve scales
+      MaximumUserDefinedScale = max_scale,
+      DestinationFolder = @"C:\Data\Offline"
+    };
+    //If DestinationFolder is not set, output defaults to project
+    //offline maps location set in the project properties. If that is 
+    //not set, output defaults to the current project folder location.
+
+    //Do the export. Depending on the MaximumUserDefinedScale and the
+    //area of the extent requested, this can take minutes for tile packages
+    //over 1 GB or less if your network speed is slow...
+    GenerateOfflineMap.Instance.ExportVectorTileCache(map, export_params);
+  }
+});
 ```
   
 
@@ -635,13 +826,86 @@ await QueuedTask.Run(() =>
 ```
   
 
+## Basemap Layers
+
+### Update a map's basemap layer
+```cs
+aMap.SetBasemapLayers(Basemap.Gray);
+```
+  
+### Remove basemap layer from a map
+```cs
+aMap.SetBasemapLayers(Basemap.None);
+```
+  
+
 ## Working with Layers
 
+### Get a list of layers filtered by layer type from a map
+```cs
+List<FeatureLayer> featureLayerList = aMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().ToList();
+```
+  
+### Find a layer
+```cs
+//Finds layers by name and returns a read only list of Layers
+IReadOnlyList<Layer> layers = aMap.FindLayers("cities", true);
+
+//Finds a layer using a URI.
+//The Layer URI you pass in helps you search for a specific layer in a map
+var lyrFindLayer = MapView.Active.Map.FindLayer("CIMPATH=map/u_s__states__generalized_.xml");
+
+//This returns a collection of layers of the "name" specified. You can use any Linq expression to query the collection.  
+var lyrExists = MapView.Active.Map.GetLayersAsFlattenedList()
+                   .OfType<FeatureLayer>().Any(f => f.Name == "U.S. States (Generalized)");
+```
+  
+### Find a standalone table
+```cs
+IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
+```
+  
 ### Find a layer using partial name search
 ```cs
 Map map = MapView.Active.Map;
 IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.IndexOf(partialName, StringComparison.CurrentCultureIgnoreCase) >= 0);
 
+```
+  
+### Create a Lyrx file
+```cs
+LayerDocument layerDocument = new LayerDocument(layer);
+layerDocument.Save(@"c:\Data\MyLayerDocument.lyrx");
+```
+  
+### Count the features selected in a map
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+var noFeaturesSelected = lyr.SelectionCount;
+```
+  
+### Access the display field for a layer
+```cs
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // get the CIM definition from the layer
+  var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
+  // get the view of the source table underlying the layer
+  var cimDisplayTable = cimFeatureDefinition.FeatureTable;
+  // this field is used as the 'label' to represent the row
+  var displayField = cimDisplayTable.DisplayField;
+});
+```
+  
+### Enable labeling on a layer
+```cs
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // toggle the label visibility
+  featureLayer.SetLabelVisibility(!featureLayer.IsLabelVisible);
+});
 ```
   
 ### Move a layer in the 2D group to the 3D Group in a Local Scene
@@ -737,65 +1001,6 @@ MessageBox.Show(String.Format(
 
 ```
   
-### Update a map's basemap layer
-```cs
-aMap.SetBasemapLayers(Basemap.Gray);
-```
-  
-### Remove basemap layer from a map
-```cs
-aMap.SetBasemapLayers(Basemap.None);
-```
-  
-### Find a layer
-```cs
-//Finds layers by name and returns a read only list of Layers
-IReadOnlyList<Layer> layers = aMap.FindLayers("cities", true);
-
-//Finds a layer using a URI.
-//The Layer URI you pass in helps you search for a specific layer in a map
-var lyrFindLayer = MapView.Active.Map.FindLayer("CIMPATH=map/u_s__states__generalized_.xml");
-
-//This returns a collection of layers of the "name" specified. You can use any Linq expression to query the collection.  
-var lyrExists = MapView.Active.Map.GetLayersAsFlattenedList()
-                   .OfType<FeatureLayer>().Any(f => f.Name == "U.S. States (Generalized)");
-```
-  
-### Count the features selected in a map
-```cs
-var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-var noFeaturesSelected = lyr.SelectionCount;
-```
-  
-### Get a list of layers filtered by layer type from a map
-```cs
-List<FeatureLayer> featureLayerList = aMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().ToList();
-```
-  
-### Find a standalone table
-```cs
-IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
-```
-  
-### Retrieve the values of selected cell in the attribute table
-```cs
-if (FrameworkApplication.Panes.ActivePane is ITablePane tablePane)
-{
-  var mapMember = tablePane.MapMember;
-  var oid = tablePane.ActiveObjectID;
-  if (oid.HasValue && oid.Value != -1 && mapMember != null)
-  {
-    var activeField = tablePane.ActiveColumn;
-    return QueuedTask.Run<object>(() =>
-    {
-      // TODO: Use core objects to retrieve record and get value
-
-      return null;
-    });
-  }
-}
-```
-  
 ### Get the attribute rotation field of a layer
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
@@ -806,30 +1011,6 @@ QueuedTask.Run(() =>
   var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
   var rotationExpression = rotationInfoZ.ValueExpressionInfo.Expression; // this expression stores the field name  
       });
-```
-  
-### Enable labeling on a layer
-```cs
-var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-        // toggle the label visibility
-        featureLayer.SetLabelVisibility(!featureLayer.IsLabelVisible);
-});
-```
-  
-### Access the display field for a layer
-```cs
-var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-        // get the CIM definition from the layer
-        var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
-        // get the view of the source table underlying the layer
-        var cimDisplayTable = cimFeatureDefinition.FeatureTable;
-        // this field is used as the 'label' to represent the row
-        var displayField = cimDisplayTable.DisplayField;
-});
 ```
   
 ### Find connected attribute field for rotation
@@ -1009,6 +1190,40 @@ private static void ApplyDictionary()
 }
 
 
+```
+  
+
+## Attribute Table - ITablePane
+
+### Set zoom level for Attribute Table
+```cs
+if (FrameworkApplication.Panes.ActivePane is ITablePane tablePane)
+{
+  var currentZoomLevel = tablePane.ZoomLevel;
+
+  var newZoomLevel = currentZoomLevel + 50;
+  tablePane.SetZoomLevel(newZoomLevel);
+}
+
+```
+  
+### Retrieve the values of selected cell in the attribute table
+```cs
+if (FrameworkApplication.Panes.ActivePane is ITablePane tablePane)
+{
+  var mapMember = tablePane.MapMember;
+  var oid = tablePane.ActiveObjectID;
+  if (oid.HasValue && oid.Value != -1 && mapMember != null)
+  {
+    var activeField = tablePane.ActiveColumn;
+    return QueuedTask.Run<object>(() =>
+    {
+      // TODO: Use core objects to retrieve record and get value
+
+      return null;
+    });
+  }
+}
 ```
   
 
@@ -1620,7 +1835,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Update the sort order (mosaic method) on a mosaic layer
+### Update the sort order - mosaic method on a mosaic layer
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -1635,7 +1850,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Update the resolve overlap (mosaic operator) on a mosaic layer
+### Update the resolve overlap - mosaic operator on a mosaic layer
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -1761,7 +1976,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Update the sort order (mosaic method) on an image service layer
+### Update the sort order - mosaic method on an image service layer
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -1774,7 +1989,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Update the resolve overlap (mosaic operator) on an image service layer
+### Update the resolve overlap - mosaic operator on an image service layer
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -2336,7 +2551,7 @@ if (featureLayer.CanLookupSymbol())
 ```
   
 
-## Symbol search
+## Symbol Search
 
 ### How to search for a specific item in a style
 ```cs

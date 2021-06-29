@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          7/14/2020
-ArcGIS Pro:    2.7
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019  
 ```  
   
@@ -215,6 +215,9 @@ UtilityNetworkDefinition definition = utilityNetwork.GetDefinition();
 
 Most of the methods on this class are described in the sections that follow. Additional methods are detailed below:
 
+* `GetAssetGroupField()` returns the field name that stores the asset group of a row.
+* `GetAssetTypeField()` returns the field name that stores the asset type of a row.
+* `GetAssociationStatusField()` returns the field name of the association status field.
 * `GetAvailableCategories()` returns a list of the categories that have been set on the utility network using the Add Category geoprocessing tool. Categories are strings that serve as tags to identify asset types in a data model-independent fashion.
 * `GetSchemaVersion()` returns a string representation of the version of the utility network schema.
 * `GetServiceTerritoryEnvelope()` returns the extent of the utility network (that is, the extent of the service territory polygon, plus 10 percent).
@@ -275,6 +278,7 @@ Other subnetwork properties and methods on the `Tier` class are as follows:
 | GetEditModeForSubnetwork | Whether events are fired when updating subnetworks for this tier for a particular version type. Events control whether attribute rules fire. |
 | HasUpdateSubnetworkPolicy | Whether containers and structures are updated when updating subnetworks.|
 | IsDisjointSubnetworkSupported | A disjoint subnetwork contains at least one subnetwork controller that cannot be traversed from its other subnetwork controllers. If this property is false, and the subnetwork is disjointed, calling `Subnetwork.Update()` will result in an error. |
+| SubnetworkFieldName | The name of the field that stores the subnetwork name. |
 | TopologyType | The type of subnetworks that are supported. Valid values are `Radial`, and `Mesh`. |
 | TraceConfiguration | The [trace configuration](#trace-configuration) that was set by the Set Subnetwork Definition geoprocessing tool. |
 
@@ -809,6 +813,7 @@ The following table lists the basic properties in the TraceConfiguration object 
 
 | Property | Description |
 | -----------| ---------|
+| AllowIndeterminateFlow | Determines whether elements inside a loop are returned with subnetwork trace results. The default is true. |
 | IncludeContainers | Includes containers of trace results in the result set. `IncludeContainers` is recursive. If set to true, if a result element is inside a nested container, both containers are returned. The default is false. |
 | IncludeContent | Includes content of trace results in the result set. `IncludeContent` is recursive. If set to true, if a result element contains other elements that are themselves containers, the contents of the nested containers are also returned. The default is false. |
 | IncludeStructures | Includes structures with attachments that are trace results in the result set. The default is false.    |
@@ -1594,7 +1599,7 @@ This will cause the button to be enabled if a utility network is present in the 
 
 This old condition has been removed, and we recommend revisiting your code to make sure that it will continue to work with the new contract. If your code continues to use `esri_mapping_utilityNetworkLayerSelectedCondition`, your button will always be enabled with Pro 2.3 and later releases.
 
-For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Buttons).
+For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Buttons).
 
 ### Editor integration
 

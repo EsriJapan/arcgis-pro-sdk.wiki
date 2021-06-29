@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -138,4 +138,4 @@ ArcGISPro.exe "C:\Documents\Project1.aprx"
 
 ### Custom command line arguments  
 
-Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)
+Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)

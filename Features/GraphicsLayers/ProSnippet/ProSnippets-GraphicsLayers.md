@@ -4,8 +4,8 @@ Language:              C#
 Subject:               GraphicsLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -62,7 +62,7 @@ graphicsLayer.RemoveElements(graphicsLayer.GetSelectedElements());
 
 ## Create Graphic Elements
 
-### Graphic Element using CIMGraphic
+### Point Graphic Element using CIMGraphic
 ```cs
 var graphicsLayer = MapView.Active.Map.GetLayersAsFlattenedList()
   .OfType<ArcGIS.Desktop.Mapping.GraphicsLayer>().FirstOrDefault();
@@ -86,6 +86,79 @@ QueuedTask.Run(() =>
   };
   graphicsLayer.AddElement(graphic);
 });
+```
+  
+### Line Graphic Element using CIMGraphic
+```cs
+//On the QueuedTask
+//Place a line symbol using the extent's lower left and upper right corner.
+var extent = MapView.Active.Extent;
+//get the lower left corner of the extent
+var pointFromCoordinates = new Coordinate2D(extent.XMin, extent.YMin);
+//get the upper right corner of the extent
+var pointToCoordinates = new Coordinate2D(extent.XMax, extent.YMax);
+List<Coordinate2D> points = new List<Coordinate2D> { pointFromCoordinates, pointToCoordinates };
+//create the polyline
+var lineSegment = PolylineBuilder.CreatePolyline(points);
+
+//specify a symbol
+var line_symbol = SymbolFactory.Instance.ConstructLineSymbol(
+                      ColorFactory.Instance.GreenRGB);
+
+//create a CIMGraphic 
+var graphic = new CIMLineGraphic()
+{
+  Symbol = line_symbol.MakeSymbolReference(),
+  Line = lineSegment,
+};
+graphicsLayer.AddElement(graphic);
+```
+  
+### Polygon Graphic Element using CIMGraphic
+```cs
+//On the QueuedTask
+//Place a polygon symbol using the mapview extent geometry
+var extent = MapView.Active.Extent;
+//Contract the extent
+var polygonEnv = extent.Expand(-100000, -90000, false);
+//create a polygon using the envelope
+var polygon = PolygonBuilder.CreatePolygon(polygonEnv);
+
+//specify a symbol
+var poly_symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+                      ColorFactory.Instance.GreenRGB);
+
+//create a CIMGraphic 
+var graphic = new CIMPolygonGraphic()
+{
+  Symbol = poly_symbol.MakeSymbolReference(),
+  Polygon = polygon,
+};
+graphicsLayer.AddElement(graphic);
+```
+  
+### Multi-point Graphic Element using CIMGraphic
+```cs
+//On the QueuedTask
+//Place a multipoint graphic using the mapview extent geometry
+var extent = MapView.Active.Extent;
+//Contract the extent
+var polygonEnv = extent.Expand(-100000, -90000, false);
+//create a polygon using the envelope
+var polygon = PolygonBuilder.CreatePolygon(polygonEnv);
+//Create MultipPoints from the polygon
+var multiPoints = MultipointBuilder.CreateMultipoint(polygon);
+//specify a symbol
+var point_symbol = SymbolFactory.Instance.ConstructPointSymbol(
+                      ColorFactory.Instance.GreenRGB);
+
+//create a CIMGraphic 
+var graphic = new CIMMultipointGraphic
+{
+  Symbol = point_symbol.MakeSymbolReference(),
+  Multipoint = multiPoints
+};
+graphicsLayer.AddElement(graphic);
 ```
   
 ### Graphic Element using CIMSymbol

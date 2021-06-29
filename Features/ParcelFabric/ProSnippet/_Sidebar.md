@@ -14,5 +14,6 @@
 * [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
 * [Shrink parcels to seeds](ProSnippets-ParcelFabric#shrink-parcels-to-seeds)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
+* [Get parcel features](ProSnippets-ParcelFabric#get-parcel-features)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
 

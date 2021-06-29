@@ -41,12 +41,23 @@
 * [Gets all GeoprocessingProjectItems in a project:](ProSnippets-Content#gets-all-geoprocessingprojectitems-in-a-project)<br>
 * [Search project for a specific item](ProSnippets-Content#search-project-for-a-specific-item)<br>
 * [Get the Default Project Folder](ProSnippets-Content#get-the-default-project-folder)<br>
+* [Refresh an Item's Children](ProSnippets-Content#refresh-an-items-children)<br>
 * [Get Item Categories](ProSnippets-Content#get-item-categories)<br>
 * [Using Item Categories](ProSnippets-Content#using-item-categories)<br>
 * [Create Project with Template](ProSnippets-Content#create-project-with-template)<br>
-* [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
+* [Select project containers - for use with SelectItemAsync](ProSnippets-Content#select-project-containers---for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+
+#### [Favorites](ProSnippets-Content#favorites)
+
+* [Add a Favorite - Folder](ProSnippets-Content#add-a-favorite---folder)<br>
+* [Insert a Favorite - Geodatabase path](ProSnippets-Content#insert-a-favorite---geodatabase-path)<br>
+* [Add a Favorite - Style project item](ProSnippets-Content#add-a-favorite---style-project-item)<br>
+* [Toggle the flag IsAddedToAllNewProjects for a favorite](ProSnippets-Content#toggle-the-flag-isaddedtoallnewprojects-for-a-favorite)<br>
+* [Get the set of favorites and iterate](ProSnippets-Content#get-the-set-of-favorites-and-iterate)<br>
+* [Remove All Favorites](ProSnippets-Content#remove-all-favorites)<br>
+* [FavoritesChangedEvent](ProSnippets-Content#favoriteschangedevent)<br>
 
 #### [Metadata](ProSnippets-Content#metadata)
 

@@ -40,12 +40,12 @@
 * [Create Isosurface](ProSnippets-VoxelLayers#create-isosurface)<br>
 * [Change Value and Color on an Isosurface](ProSnippets-VoxelLayers#how-to-change-value-and-color-on-an-isosurface)<br>
 * [Change Isourface Color Back to Default](ProSnippets-VoxelLayers#change-isourface-color-back-to-default)<br>
-* [Delete Isosurface(s)](ProSnippets-VoxelLayers#delete-isosurfaces)<br>
+* [Delete Isosurface- s](ProSnippets-VoxelLayers#delete-isosurface--s)<br>
 
 #### [Slices](ProSnippets-VoxelLayers#slices)
 
 * [Get the Collection of Slices](ProSnippets-VoxelLayers#get-the-collection-of-slices)<br>
-* [Get a Slice(s)](ProSnippets-VoxelLayers#get-a-slices)<br>
+* [Get a Slice- s](ProSnippets-VoxelLayers#get-a-slice--s)<br>
 * [Get Selected Slice in TOC](ProSnippets-VoxelLayers#get-selected-slice-in-toc)<br>
 * [Get Voxel Layer for the Selected Slice in TOC](ProSnippets-VoxelLayers#get-voxel-layer-for-the-selected-slice-in-toc)<br>
 * [Create a Slice](ProSnippets-VoxelLayers#create-a-slice)<br>

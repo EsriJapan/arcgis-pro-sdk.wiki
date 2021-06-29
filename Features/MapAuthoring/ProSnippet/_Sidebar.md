@@ -15,6 +15,7 @@
 * [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
 * [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
 * [Get Basemaps](ProSnippets-MapAuthoring#get-basemaps)<br>
+* [Save Map as MapX](ProSnippets-MapAuthoring#save-map-as-mapx)<br>
 * [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
 * [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
 * [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
@@ -26,6 +27,16 @@
 * [Get the Available List of Map Elevation Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-elevation-units)<br>
 * [Format an Elevation Using the Current Map Elevation Unit](ProSnippets-MapAuthoring#format-an-elevation-using-the-current-map-elevation-unit)<br>
 * [Set the Elevation Unit for the Current Map](ProSnippets-MapAuthoring#set-the-elevation-unit-for-the-current-map)<br>
+
+#### [Offline Map](ProSnippets-MapAuthoring#offline-map)
+
+* [Check Map Has Sync-Enabled Content](ProSnippets-MapAuthoring#check-map-has-sync-enabled-content)<br>
+* [Generate Replicas for Sync-Enabled Content](ProSnippets-MapAuthoring#generate-replicas-for-sync-enabled-content)<br>
+* [Check Map Has Local Syncable Content](ProSnippets-MapAuthoring#check-map-has-local-syncable-content)<br>
+* [Synchronize Replicas for Syncable Content](ProSnippets-MapAuthoring#synchronize-replicas-for-syncable-content)<br>
+* [Remove Replicas for Syncable Content](ProSnippets-MapAuthoring#remove-replicas-for-syncable-content)<br>
+* [Export Map Raster Tile Cache Content](ProSnippets-MapAuthoring#export-map-raster-tile-cache-content)<br>
+* [Export Map Vector Tile Cache Content](ProSnippets-MapAuthoring#export-map-vector-tile-cache-content)<br>
 
 #### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
@@ -46,24 +57,27 @@
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
 
+#### [Basemap Layers](ProSnippets-MapAuthoring#basemap-layers)
+
+* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
+* [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
+
 #### [Working with Layers](ProSnippets-MapAuthoring#working-with-layers)
 
+* [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
+* [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
+* [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
 * [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
+* [Create a Lyrx file](ProSnippets-MapAuthoring#create-a-lyrx-file)<br>
+* [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
+* [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
+* [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
 * [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
-* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
-* [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
-* [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
-* [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
-* [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
-* [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
-* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
-* [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
-* [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
 * [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
 * [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
 * [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
@@ -71,6 +85,11 @@
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Create and apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-and-apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+
+#### [Attribute Table - ITablePane](ProSnippets-MapAuthoring#attribute-table---itablepane)
+
+* [Set zoom level for Attribute Table](ProSnippets-MapAuthoring#set-zoom-level-for-attribute-table)<br>
+* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
 
 #### [Metadata](ProSnippets-MapAuthoring#metadata)
 
@@ -116,8 +135,8 @@
 * [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
 * [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
 * [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
-* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
+* [Update the sort order - mosaic method on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-a-mosaic-layer)<br>
+* [Update the resolve overlap - mosaic operator on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-a-mosaic-layer)<br>
 
 #### [Image Service Layers](ProSnippets-MapAuthoring#image-service-layers)
 
@@ -128,8 +147,8 @@
 * [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
 * [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
 * [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
-* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+* [Update the sort order - mosaic method on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-an-image-service-layer)<br>
+* [Update the resolve overlap - mosaic operator on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-an-image-service-layer)<br>
 
 #### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
 
@@ -185,7 +204,7 @@
 * [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
 * [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
 
-#### [Symbol search](ProSnippets-MapAuthoring#symbol-search)
+#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
 
 * [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
 * [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
