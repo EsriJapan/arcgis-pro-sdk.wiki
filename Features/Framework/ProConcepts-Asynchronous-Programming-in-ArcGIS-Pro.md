@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/18/2020
-ArcGIS Pro:    2.7
+Date:          6/18/2020  
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
  ```
 
@@ -467,7 +467,7 @@ internal class SelectFeaturesButton : Button {
 <!-- On examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures, the EnvelopeBuilder property setters, and EnvelopeBuilder.ToGeometry method all require the use of the MCT and must be invoked within a QueuedTask.Run. Executing any one of them on the UI thread will throw a CalledOnWrongThreadException. -->
 コードを確認すると、開発者がアドインのコードを QueuedTask でラップするのを忘れていることがわかります。そのため、アドインは (誤って) UI スレッド上で ArcGIS Pro API のメソッドをすべて実行しようとしてしまい、これが例外発生の原因となっています。MapView.Active.SelectFeatures、EnvelopeBuilder の setter プロパティ、および EnvelopeBuilder.ToGeometry メソッドは、すべて MCT を使用する必要があり、QueuedTask.Run 内で呼び出す必要があります。これらのいずれかを UI スレッド上で実行すると、CalledOnWrongThreadException が発生します。
 
-To fix this oversight, the developer add-in developer changes his or her code to use a QueuedTask.Run for all methods that require it, wrapping each respective call in its own lambda:
+<!-- To fix this oversight, the developer add-in developer changes his or her code to use a QueuedTask.Run for all methods that require it, wrapping each respective call in its own lambda: -->
 この問題を解決するために、アドイン開発者は、QueuedTask.Run を必要とするすべてのメソッドに QueuedTask.Run を使用するようにコードを変更し、それぞれの呼び出しを独自のラムダでラップします:
 
 ```cs
