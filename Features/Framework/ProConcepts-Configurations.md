@@ -1,5 +1,7 @@
 ## 構成管理について
-<!-- An ArcGIS Pro configuration is similar to add-ins but offers additional ways to extend the application. It can help you design a version of ArcGIS Pro that more closely reflects your organization’s brand and workflows. -->
+<!-- 
+An ArcGIS Pro configuration is similar to add-ins but offers additional ways to extend the application. It can help you design a version of ArcGIS Pro that more closely reflects your organization’s brand and workflows. 
+-->
 ArcGIS Pro 構成管理はアドインに似ていますが、アプリケーションを拡張するための追加の方法を提供します。これにより、組織のブランドやワークフローをより厳密に反映したバージョンの ArcGIS Pro を設計するのに役立ちます。
 
 ```
@@ -7,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7  
+Date:          3/29/2021
+ArcGIS Pro:    2.8  
 Visual Studio: 2017, 2019
  ```
 
@@ -50,66 +52,107 @@ Visual Studio: 2017, 2019
 
 ## 概要
 
-<!-- Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are restricted to ArcGIS Pro UI enhancements primarily, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role.  -->
+<!--
+Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are restricted to ArcGIS Pro UI enhancements primarily, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role. 
+-->
 構成管理ではアドインよりも高レベルでのカスタマイズが可能です。アドインのカスタマイズは、主に ArcGIS Pro の UI の拡張に限定されますが、構成管理のカスタマイズはより詳細に行うことができます。構成管理により、アドインのセキュリティレベルを上げ、管理者以外が指定した既知のフォルダーを追加することができます。構成管理は、アドインよりも広範囲なカスタマイズが可能であり、DAML 実行時の変更（ログインしたユーザーの役割に基づく）も提供します。
 
-<!-- Only one configuration (i.e. solution) can be run per session of ArcGIS Pro though multiple configurations can be installed to an individual machine. This is different from add-ins where multiple add-ins can be both installed **_and_** loaded per session. -->
+<!--
+Only one configuration (i.e. solution) can be run per session of ArcGIS Pro though multiple configurations can be installed to an individual machine. This is different from add-ins where multiple add-ins can be both installed **_and_** loaded per session.
+-->
 個々のマシンに複数の構成管理をインストールすることはできますが、ArcGIS Pro のセッションごとに実行できる構成管理 (つまりソリューション) は 1 つのみです。これは、セッションごとに複数のアドインをインストールおよびロードできるアドインとは異なります。
 
-<!-- Some of the key things you can do with configurations include: -->
+<!--
+Some of the key things you can do with configurations include:
+-->
 構成管理でできることには次のようなものがあります。
-<!-- *	Make a custom splash screen and a custom start page -->
+<!--
+*	Make a custom splash screen and a custom start page
+-->
 *	カスタムスプラッシュスクリーンとカスタムスタートページの作成
-<!-- *	Change the application title and icon -->
+<!--
+*	Change the application title and icon
+-->
 *	アプリケーションのタイトルやアイコンの変更
-<!-- *	Rearrange or remove infrequently-used controls; insert new controls -->
+<!--
+*	Rearrange or remove infrequently-used controls; insert new controls
+-->
 * 使用頻度の低いコントロールの再配置や削除、新しいコントロールの挿入
-<!-- *	Inject logic during startup to check licensing or alter the user interface depending on user roles -->
+<!--
+*	Inject logic during startup to check licensing or alter the user interface depending on user roles
+-->
 *	起動時にロジックを挿入し、ユーザーの役割に応じてライセンスチェックやユーザーインターフェースの変更を行う
-<!-- *	Control which add-ins load -->
+<!--
+*	Control which add-ins load
+-->
 * アドインの読み込みを制御する
-<!-- *	Filter commands (command notification and the option to disable them ). -->
+<!--
+*	Filter commands (command notification and the option to disable them ).
+-->
 *	フィルターコマンド (コマンドの通知とそれを無効にするオプション)
 
-<!-- A configuration can also expose new functionality like modules, buttons, and dock panes, exactly like an add-in. -->
+<!--
+A configuration can also expose new functionality like modules, buttons, and dock panes, exactly like an add-in.
+-->
 構成管理は、アドインと同様に、モジュール、ボタン、ドックペインなどの新しい機能を公開することもできます。
 ## 構造
 
-<!-- A configuration is a zip archive file with extension .proConfigX and an internal structure identical to an add-in. It (and an add-in) is composed of a number of parts including:  -->
+<!--
+A configuration is a zip archive file with extension .proConfigX and an internal structure identical to an add-in. It (and an add-in) is composed of a number of parts including: 
+-->
 構成管理ファイルは zip アーカイブファイルで、拡張子は .proConfigX、内部構造はアドインと同じです。構成管理 (およびアドイン) は、次のようないくつかの部分で構成されます。
 
- <!-- * A DAML (Desktop Architecture Markup Language) file that describes the configuration as well as its customizations -->
+ <!--
+ * A DAML (Desktop Architecture Markup Language) file that describes the configuration as well as its customizations 
+ -->
  * 構成管理とそのカスタマイズ内容を記述した DAML (Desktop Architecture Markup Language) ファイル
- <!-- * Compiled code (for the configuration manager and its associated module) -->
+ <!-- 
+ * Compiled code (for the configuration manager and its associated module) 
+ -->
  * コンパイルされたコード (コンフィグレーション・マネージャーとその関連モジュール用)
- <!-- * Images -->
+ <!-- 
+ * Images 
+ -->
  * 画像
- <!-- * Resources -->
+ <!-- 
+ * Resources 
+ -->
  * リソース
- <!-- * Any 3rd party assemblies -->
+ <!-- 
+ * Any 3rd party assemblies 
+ -->
 * サードパーティのアセンブリ
 
 ## コンパイル
 
-<!-- The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration). -->
+<!-- 
+The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration). 
+-->
 ArcGIS Pro 構成管理プロジェクト テンプレートは、DAML、構成管理およびモジュール クラス ファイルを含む構成管理プロジェクトを生成します。プロジェクトをビルドして構成管理アーカイブファイル (例：ProConfiguration1.proConfigX) を生成し、デフォルトの既知のフォルダ (C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations) にインストールします。ほとんどの場合、構成管理の DAML は、アドインに使用される ArcGIS Pro SDK アイテム テンプレートと同じセットを使用して作成されます (たとえば、ボタン、マップ ツール、ドックパネルなどを構成管理に追加する場合など)。
 
 ![ManagedConfiguration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template2.png "Managed Configuration project template")
 
 ## 実行時
 
-<!-- Configurations are singletons. Although any number of configurations can be installed on a single system, **only one configuration can ever be active**. A configuration is activated by specifying it on the ArcGISPro.exe command line with the /config:{Configuration_name} command-line option. For example: `C:\ArcGIS\bin\ArcGISPro.exe /config:Acme` will start ArcGISPro with the Acme.proConfigX configuration active.  -->
+<!-- 
+Configurations are singletons. Although any number of configurations can be installed on a single system, **only one configuration can ever be active**. A configuration is activated by specifying it on the ArcGISPro.exe command line with the /config:{Configuration_name} command-line option. For example: `C:\ArcGIS\bin\ArcGISPro.exe /config:Acme` will start ArcGISPro with the Acme.proConfigX configuration active.  
+-->
 構成管理はシングルトンです。1 つのシステムにはいくつでも構成管理をインストールすることができますが、アクティブにできる構成管理は1つだけです。構成管理は、ArcGISPro.exe のコマンド ラインで /config:{構成管理名} コマンド ライン オプションを使用して指定することでアクティブになります。例：C:\ArcGIS\bin\ArcGISPro.exe /config:Acme とすると Acme.proConfigX の設定を有効にして ArcGISPro を起動します。
 
-<!-- Typically, you create a desktop short-cut per configuration you wish to run. Each shortcut contains the relevant /config:{Configuration_name} argument to make launching the different configurations trivial; this also allows you to easily jump between different configurations and the default application simply by starting Pro with a different desktop shortcut. -->
+<!-- 
+Typically, you create a desktop short-cut per configuration you wish to run. Each shortcut contains the relevant /config:{Configuration_name} argument to make launching the different configurations trivial; this also allows you to easily jump between different configurations and the default application simply by starting Pro with a different desktop shortcut. 
+-->
 通常、実行する構成管理ごとにデスクトップのショートカットを作成します。各ショートカットには、さまざまな構成管理の起動を簡単にするための関連する/config:{Configuration_name} 引数が含まれています。これにより、異なるデスクトップのショートカットで Pro を起動するだけで、異なる構成管理とデフォルトのアプリケーションを簡単に切り替えることができます。
 
-<!-- A configuration can also be specified in the registry. When the registry is used, the configuration named in the registry is _always_ run for every session of Pro. The registry overrides any configuration specified on the command line. Consult [ArcGIS Pro Registry Keys, ConfigurationName](ArcGIS-Pro-Registry-Keys#configurationname) and [ArcGIS Pro Registry Keys, Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders)  for more details. -->
+<!-- 
+A configuration can also be specified in the registry. When the registry is used, the configuration named in the registry is _always_ run for every session of Pro. The registry overrides any configuration specified on the command line. Consult [ArcGIS Pro Registry Keys, ConfigurationName](ArcGIS-Pro-Registry-Keys#configurationname) and [ArcGIS Pro Registry Keys, Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders)  for more details. 
+-->
 構成管理は、レジストリで指定することもできます。レジストリを使用すると、Pro のすべてのセッションでレジストリに指定された構成管理が常に実行されます。レジストリは、コマンドラインで指定された構成管理を上書きします。詳細は、[ArcGIS Pro Registry Keys, ConfigurationName](ArcGIS-Pro-Registry-Keys#configurationname) および [ArcGIS Pro Registry Keys, Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) を参照してください。
 
 ## インストール
 
-<!-- Configurations use the same installation pattern as add-ins. Double-click the .proConfigX file to run "RegisterAddin.exe". "RegisterAddin.exe" validates the configuration and copies it to the configurations' well-known folder: `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten. -->
+<!-- 
+Configurations use the same installation pattern as add-ins. Double-click the .proConfigX file to run "RegisterAddin.exe". "RegisterAddin.exe" validates the configuration and copies it to the configurations' well-known folder: `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten. -->
 構成管理は、アドインと同じインストールパターンです。.proConfigX ファイルをダブルクリックして "RegisterAddin.exe" を実行します。"RegisterAddin.exe" は、構成管理を検証し、構成管理が保存されているフォルダにコピーします。C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations.ユーザーは、先に進める前に、構成管理の作成者、説明、バージョン、デジタル署名の情報を確認する機会が与えられます。同じフォルダー (デフォルトフォルダーまたは既存のフォルダー) にインストールされている既存の構成管理と同じ名前の構成管理がある場合、既存の構成管理が上書きされます。
 
 
@@ -117,7 +160,9 @@ ArcGIS Pro 構成管理プロジェクト テンプレートは、DAML、構成�
 
 ## DAML スキーマ
 
-<!-- Configurations are declared in Config.daml within a `<Configuration ...></Configuration>` section specified as a child of the root `<ArcGIS ...></ArcGIS>` element. -->
+<!-- 
+Configurations are declared in Config.daml within a `<Configuration ...></Configuration>` section specified as a child of the root `<ArcGIS ...></ArcGIS>` element. 
+-->
 構成管理は Config.daml の中で、ルートの<ArcGIS ...></ArcGIS>要素の子として指定された<Configuration ...></Configuration>セクションの中で宣言されます。
 
 ```xml
@@ -169,8 +214,8 @@ DAML ごとに存在できる構成管理の要素は1つしかありません�
 デフォルト値：true
 <!-- Default value: true -->
 
-<!-- When set to false, the `checkForUpdatesAtStartup` attribute prevents ArcGIS Pro from checking for updates when the application starts. -->
-`checkForUpdatesAtStartup` 属性が false に設定されると、アプリケーションの起動時に ArcGIS Pro が更新をチェックしないようにないします。
+<!-- When set to false, the `checkForUpdatesAtStartup` attribute unchecks the "Check for updates at startup" check box in the ArcGIS Pro backstage About tab. -->
+`checkForUpdatesAtStartup` 属性が false に設定されると、ArcGIS Pro のバックステージにある [バージョン情報] タブの [起動時に更新を確認] チェック ボックスのチェックを外します。
 
 ### Configuration の子要素
 
@@ -626,8 +671,8 @@ QAT は図のようになります。
 <!-- This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed. -->
 このコールバックには、各 OnClick イベントの前に、コマンドとその親モジュールの DAML ID が渡されます。false を返すと、コマンドの実行が阻止されます (OnClick は実行されません)。
 
-<!-- Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample. -->
-注：アドインは、コマンドフィルターパターンの限定的な形式を実装することができます。[Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) のコミュニティサンプルを参照してください。
+<!-- Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample. -->
+注：アドインは、コマンドフィルターパターンの限定的な形式を実装することができます。[Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) のコミュニティサンプルを参照してください。
 
 ### アプリケーション イベントの登録
 
