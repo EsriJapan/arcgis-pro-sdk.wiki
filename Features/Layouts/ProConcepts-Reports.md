@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,6 +29,7 @@ Visual Studio: 2017, 2019
     * [Report element selection and navigation](#report-element-selection-and-navigation)	
  * [Report View class](#report-view-class)
     * [Activate a Report View](#activate-a-report-view)
+* [Report Events](#report-events)
 * [Export a report](#export-a-report)
 * [Related reports](#related-reports)
 * [Supplemental pages](#supplemental-pages)
@@ -356,7 +357,7 @@ To add summary statistics for a field to an _existing_ report, use [ReportElemen
   Statistic = FieldStatisticsFlag.Maximum
 };
 //Get the ReportFooter
-var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
 var reportFooter = mainReportSection1?.Elements.OfType<ReportFooter>().FirstOrDefault();
 //Create field statistics
 var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFooter, 
@@ -399,10 +400,10 @@ Summary statistics for a report are added to either the ReportFooter or the Repo
 
 
 ```C#
- //Get the "ReportSectionElement"
- //ReportSectionElement contains the ReportHeader, ReportPageHeader, ReportDetails,
+ //Get the "ReportSection"
+ //ReportSection contains the ReportHeader, ReportPageHeader, ReportDetails,
  //ReportPageFooter, ReportFooter sections.
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
 
  //Get the ReportHeader
  var reportHeader = mainReportSection?.Elements.OfType<ReportHeader>().FirstOrDefault();
@@ -410,7 +411,7 @@ Summary statistics for a report are added to either the ReportFooter or the Repo
  //Get the ReportHeader
  var reportPageHeader = mainReportSection?.Elements.OfType<ReportPageHeader>().FirstOrDefault();
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
 
  //Get the ReportPageFooter
@@ -444,11 +445,11 @@ Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pr
 	  Name = "POP1990",
 	};
  //Create a field element in the ReportDetails section
- //Get the "ReportSectionElement"					
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ //Get the "ReportSection"					
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
  if (mainReportSection == null) return;
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
  if (reportDetailsSection == null) return;
 
@@ -461,13 +462,20 @@ Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pr
 
 ### Report element selection and navigation
 
-All report elements are contained in a ReportSection. To select elements in the report, access the ReportSection that contains the element and use the following methods to manipulate its element selection:
+The Report and ReportView class has several methods for managing report element selection:  
 
- * [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30908.html)
- * [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30909.html)
- * [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30910.html)
- * [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30911.html)
- * [GetElementsAsFlattenedList](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30727.html).  
+ * [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72478.html)
+ * [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72484.html)
+ * [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72485.html)
+ * [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72488.html)
+ * [GetElementsAsFlattenedList](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72483.html)
+ * [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72481.html) 
+ * [FindElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72482.html)
+ * [DeleteElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72479.html) 
+ * [DeleteElements](https://prov.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72480.html)
+
+
+Alternatively, you can access report elements through the ReportSection that they are contained in. You can access the ReportSection that contains the element and use the available methods to manipulate its element selection.
 
 When either getting or setting the selection, a collection of one or more elements is used. 
 
@@ -476,17 +484,32 @@ When either getting or setting the selection, a collection of one or more elemen
     return;
  var report = ReportView.Active.Report;
 
+ //Get all elements in the active report.
+ var elements = report.GetElementsAsFlattenedList();
+ //Select these elements
+ report.SelectElements(elements);
+
+ //Clear the selection
+ report.ClearElementSelection();
+
+ //Find specific elements in the report based on their Name.
+ var reportElementsToFind = new List<string> { "ReportText1", "ReportText2" };
+ var textReportElements = report.FindElements(reportElementsToFind);
+      
+ //Delete elements
+ await QueuedTask.Run(() => report.DeleteElements(textReportElements));
+
  // Find a field graphic in the ReportDetails section and zoom to it.
- //Get the "ReportSectionElement"					
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ //Get the "ReportSection"					
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
  if (mainReportSection == null) return;
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
  if (reportDetailsSection == null) return;
    
- var elements = reportDetailsSection.GetElementsAsFlattenedList();
- reportDetailsSection.SelectElements(elements);
+ var elementsInReportDetails = reportDetailsSection.GetElementsAsFlattenedList();
+ reportDetailsSection.SelectElements(elementsInReportDetails);
 
  //Zoom to selection
  await QueuedTask.Run(() => reportView.ZoomToSelectedElements());
@@ -531,6 +554,17 @@ Assuming a report view is open, but not active, iterate through the pane collect
   ProApp.Panes.CreateReportPaneAsync(report);
 }
 ```
+
+## Report Events
+The [ArcGIS.Desktop.Reports.Events namespace](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72726.html) offers various selection and update events for reports. These events are listed in the table below.
+
+| Events                       | Description 						                                     | 
+| -----------------------------|---------------------------------------------------------------------------------------------| 
+|[ReportAddedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72729.html)             | Occurs when a Report is added to the project.				                     |
+|[ReportDataSourceChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72738.html)| Occurs when a property of the ReportDataSource changes for a Report or ReportRelateSection. |
+|[ReportPropertyChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72756.html)    | Occurs when a name or definition changes occur in a Report.    		             |
+|[ReportRemovedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72772.html)            | Occurs when a Report is removed.			                                     |
+|[ReportSectionChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72781.html)    | Occurs when different types of sections are added, removed, or reordered in the Report.     |
 
 ## Export a report
 
@@ -609,4 +643,4 @@ Supplemental pages are also by-ref. Any updates made to the underlying layouts w
 ## A complete working example
 
 A complete working example of creating a report from a data source and then modifying it to include new attribute fields is provided in this sample:
-[CreateReport](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)
+[CreateReport](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)

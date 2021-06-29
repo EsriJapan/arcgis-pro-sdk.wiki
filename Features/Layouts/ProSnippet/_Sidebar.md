@@ -37,7 +37,7 @@
 * [Create a dynamic text element](ProSnippets-Layouts#create-a-dynamic-text-element)<br>
 * [Create a table frame](ProSnippets-Layouts#create-a-table-frame)<br>
 
-#### [Layout Elements & Selection](ProSnippets-Layouts#layout-elements--selection)
+#### [Layout Elements  and  Selection](ProSnippets-Layouts#layout-elements--and--selection)
 
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
 * [Find layout elements](ProSnippets-Layouts#find-layout-elements)<br>

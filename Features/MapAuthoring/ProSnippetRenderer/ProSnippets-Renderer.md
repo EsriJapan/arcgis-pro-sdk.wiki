@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[Renderer sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
+[Renderer sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
 
   
 ```
@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -106,8 +106,6 @@ internal static Task BarChartRendererAsync()
               "HOTHRACE10"
         };
 
-    QueuedTask.Run(() =>
-    {
       BarChartRendererDefinition barChartRendererDefn = new BarChartRendererDefinition()
       {
         ChartFields = chartFields,
@@ -125,7 +123,6 @@ internal static Task BarChartRendererAsync()
 
       //Sets the renderer to the feature layer
       featureLayer.SetRenderer(barChartChartRenderer);
-    });
   });
 }
 ```
@@ -163,9 +160,7 @@ internal static Task StackedBarChartRendererAsync()
              "HBLACK10",
               "HOTHRACE10"
         };
-
-    QueuedTask.Run(() =>
-    {
+    
       StackedChartRendererDefinition barChartpieChartRendererDefn = new StackedChartRendererDefinition()
       {
         ChartFields = chartFields,
@@ -184,7 +179,6 @@ internal static Task StackedBarChartRendererAsync()
       //Sets the renderer to the feature layer
       featureLayer.SetRenderer(stackedBarChartChartRenderer);
     });
-  });
 }
 ```
   
@@ -505,7 +499,6 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
     {
         //Create a circle marker
         var lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.DashDotDot);
-        //();
 
         //Get the layer's current renderer
         CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
@@ -516,6 +509,35 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
         //Update the feature layer renderer
         featureLayer.SetRenderer(renderer);
     });
+}
+```
+  
+### Simple Renderer for a Line feature layer using a style from a StyleProjectItem.
+
+ Renders a Line feature layer using a style from a StyleProjectItem.
+ 
+ ![Simple Renderer Style item](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ 
+```cs
+internal static Task SimpleRendererLineFromStyeItem(FeatureLayer featureLayer)
+    {
+      //Get all styles in the project
+      var styleProjectItem2D = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+
+      return QueuedTask.Run(() => {
+        //Get a specific style in the project by name
+        var arrowLineSymbol = styleProjectItem2D.SearchSymbols(StyleItemType.LineSymbol, "Arrow Line 2 (Mid)")[0];
+        if (arrowLineSymbol == null) return;
+
+        //Get the layer's current renderer
+        var renderer = featureLayer?.GetRenderer() as CIMSimpleRenderer;
+
+        //Update the symbol of the current simple renderer
+        renderer.Symbol = arrowLineSymbol.Symbol.MakeSymbolReference();
+
+        //Update the feature layer renderer
+        featureLayer.SetRenderer(renderer);
+      });
 }
 ```
   

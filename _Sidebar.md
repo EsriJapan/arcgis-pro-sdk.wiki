@@ -1,7 +1,9 @@
 ### [Home](../wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
-<!--* [ProSnippets](ProSnippets)  -->
+<!--
+* [ProSnippets](ProSnippets)
+-->
 * [ProSnippets (_ja)](ProSnippets)  
 
 ### Developing with ArcGIS Pro
@@ -10,14 +12,20 @@
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
-<!--* [ProSnippets](ProSnippets)  -->
+<!--
+* [ProSnippets](ProSnippets)  
+-->
 * [ProSnippets (_ja)](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
-<!--* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)-->
+<!--
+* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
+-->
 * [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
-<!--* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)-->
+<!--
+* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
+-->
 * [ProConcepts: Migrating to ArcGIS Pro (_ja)](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 
@@ -41,19 +49,27 @@
 * [ProGuide: Reusing ArcGIS Pro Commands](ProGuide-Reusing-Pro-Commands)
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
+* [ProGuide: Command Search](ProGuide-Command-Search)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
-<!--* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)-->
-<!--* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)-->
+<!--
+* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
+* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+-->
 * [ProGuide: Installation and Upgrade (_ja)](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
-<!--* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)-->
+<!--
+* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
+-->
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins (_ja)](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
- 
+* [ProGuide: Regression Testing](ProGuide-Regression-Testing)
+
+
 &nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
+
 <!--
 * [ProConcepts: Configurations](ProConcepts-Configurations)
 * [ProGuide: Configurations](ProGuide-Configurations)
@@ -78,8 +94,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -87,7 +103,7 @@
 
 * [ProSnippets: Content](ProSnippets-content)
 * [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters)
-* [ProConcepts: Project Items](ProConcepts-Content-and-Items)
+* [ProConcepts: Project Content and Items](ProConcepts-Content-and-Items)
 * [ProConcepts: Custom Items](ProConcepts-Custom-Items)
 * [ProGuide: Custom Items](ProGuide-Custom-Items)
 * [ProGuide: Custom browse dialog filters](ProGuide-Custom-Browse-Dialog-Filters)
@@ -127,11 +143,10 @@
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
+* [ProConcepts: DDL](ProConcepts-DDL)
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
-
-&nbsp;&nbsp;&nbsp;&nbsp;**DDL**<img src="https://Esri.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
-* [ProConcepts: DDL](ProConcepts-DDL)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -181,6 +196,9 @@
 * [ProConcepts: Dimensions](ProConcepts-Dimensions)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**CIM**
+* [CIM Resources](CIM-Resources)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Graphics**
 * [ProSnippets: Graphics Layers](ProSnippets-GraphicsLayers)
@@ -250,7 +268,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -263,7 +281,7 @@
 
 ### Reference
 
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
@@ -271,5 +289,7 @@
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [FAQ](FAQ)
-<!--* [Dev Summit Tech Sessions](tech-sessions)-->
+<!--
+* [Dev Summit Tech Sessions](tech-sessions)
+-->
 * [Dev Summit Tech Sessions (_ja)](tech-sessions)

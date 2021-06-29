@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -45,7 +45,6 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_bimCloudItemAddToActiveMapButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>AddContent32.png</td></tr>
 <tr><td><span title="esri_bimCloudItemSaveManifestButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>GenericAdd16.png</td></tr>
 <tr><td><span title="esri_bimCloudItemSaveToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>GenericAdd16.png</td></tr>
-<tr><td><span title="esri_catalog_CreateSceneLayerPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SceneLayerPackage32.png"></span></td><td>SceneLayerPackage32.png</td></tr>
 <tr><td><span title="esri_CreateNewLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td><td>GeocodeAddressLocator16.png</td></tr>
 <tr><td><span title="esri_DatabasePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_DeleteItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>GenericDeleteRed16.png</td></tr>
@@ -62,8 +61,6 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_GDBAddParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>GenericAddGreen32.png</td></tr>
 <tr><td><span title="esri_GDBAlterDiagramTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>GenericProperties16.png</td></tr>
 <tr><td><span title="esri_GDBBuildNetworkDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NetworkAnalystNetworkBuildWrench32.png"></span></td><td>NetworkAnalystNetworkBuildWrench32.png</td></tr>
-<tr><td><span title="esri_GDBCreateAddressLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16.png</td></tr>
-<tr><td><span title="esri_GDBCreateCompositeAddressLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16.png</td></tr>
 <tr><td><span title="esri_GDBCreateDatabaseViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassEmpty16.png"></span></td><td>GeodatabaseFeatureClassEmpty16.png</td></tr>
 <tr><td><span title="esri_GDBCreateFeatureClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassPolygon16.png"></span></td><td>GeodatabaseFeatureClassPolygon16.png</td></tr>
 <tr><td><span title="esri_GDBCreateFeatureDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureDataset16.png"></span></td><td>GeodatabaseFeatureDataset16.png</td></tr>
@@ -95,6 +92,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_GDBRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>GenericDeleteBlack16.png</td></tr>
 <tr><td><span title="esri_GDBRemoveParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
 <tr><td><span title="esri_GDBShapeFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShapefileEmpty32.png"></span></td><td>ShapefileEmpty32.png</td></tr>
+<tr><td><span title="esri_GDBUpgradeParcelDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade32.png"></span></td><td>GenericUpgrade32.png</td></tr>
 <tr><td><span title="esri_geodatabase_addFolderConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAdd32.png"></span></td><td>FolderConnectionAdd32.png</td></tr>
 <tr><td><span title="esri_geodatabase_addFolderConnectionToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAddFavorites32.png"></span></td><td>FolderConnectionAddFavorites32.png</td></tr>
 <tr><td><span title="esri_geodatabase_addLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocatorAdd32.png"></span></td><td>GeocodeAddressLocatorAdd32.png</td></tr>
@@ -155,6 +153,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_projectItemSegmentationTargetGroupItemRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>GenericDeleteBlack16.png</td></tr>
 <tr><td><span title="esri_projectItemServerConnectionRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>GenericDeleteBlack16.png</td></tr>
 <tr><td><span title="esri_projectItemStatisticalDataCollectionRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>GenericDeleteBlack16.png</td></tr>
+<tr><td><span title="esri_projectItemVariableListItemRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>GenericDeleteBlack16.png</td></tr>
 <tr><td><span title="esri_projectItemViewMetadata"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td><td>MetadataDocument32.png</td></tr>
 <tr><td><span title="esri_removeFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove16.png"></span></td><td>FavoriteStarRemove16.png</td></tr>
 <tr><td><span title="esri_RenameItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td><td>GenericPencil32.png</td></tr>
@@ -224,6 +223,8 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_core_sortDate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
 <tr><td><span title="esri_core_sortKey"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
 <tr><td><span title="esri_core_sortName"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
+<tr><td><span title="esri_core_sortPath"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
+<tr><td><span title="esri_core_sortSize"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
 <tr><td><span title="esri_core_sortType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>SortCustom32.png</td></tr>
 <tr><td><span title="esri_core_syncPortalItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOnlineSync16.png"></span></td><td>GenericOnlineSync16.png</td></tr>
 <tr><td><span title="esri_core_undoButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td><td>EditUndo_B_32.png</td></tr>
@@ -376,7 +377,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_modelbuilder_dissolveGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderUngroup32.png"></span></td><td>ModelBuilderUngroup32.png</td></tr>
 <tr><td><span title="esri_modelBuilder_editToolProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_environmentsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingEnvironmentSettings32.png"></span></td><td>GeoprocessingEnvironmentSettings32.png</td></tr>
-<tr><td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>GeoprocessingScript32.png</td></tr>
+<tr><td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td><td>GenericExport32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_exportGroupToModel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td><td>ModelBuilderNewModel32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_exportImageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel32.png"></span></td><td>GeoprocessingModel32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_exportScriptButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>GeoprocessingScript32.png</td></tr>
@@ -418,6 +419,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_modelbuilder_runProcessButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td><td>GenericRun32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_saveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>EditingSaveEdits_B_32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_saveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>GenericSave32.png</td></tr>
+<tr><td><span title="esri_modelbuilder_saveModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>GenericSave32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_selectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td><td>SelectionSelectAll16.png</td></tr>
 <tr><td><span title="esri_modelbuilder_selectAllGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td><td>SelectionSelectAll16.png</td></tr>
 <tr><td><span title="esri_modelbuilder_selectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderSelect16.png"></span></td><td>ModelBuilderSelect16.png</td></tr>
@@ -429,6 +431,8 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_modelbuilder_validateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark32.png"></span></td><td>GenericCheckMark32.png</td></tr>
 <tr><td><span title="esri_modelbuilder_zoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td><td>ZoomFixedZoomIn_B_16.png</td></tr>
 <tr><td><span title="esri_modelbuilder_zoomOutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomOut_B_16.png"></span></td><td>ZoomFixedZoomOut_B_16.png</td></tr>
+<tr><td><span title="esri_pnotebook_exportToPython"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>GeoprocessingScript32.png</td></tr>
+<tr><td><span title="esri_pnotebook_exportToPythonFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td><td>GeoprocessingScript32.png</td></tr>
 <tr><td><span title="esri_pnotebook_Save"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>GenericSave32.png</td></tr>
 <tr><td><span title="esri_geoprocessing_insertMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolbox32.png"></span></td><td>GeoprocessingToolbox32.png</td></tr>
 <tr><td><span title="esri_geoprocessing_tableJoinsMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableJoins32.png"></span></td><td>TableJoins32.png</td></tr>
@@ -482,7 +486,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_attributeRulesView_saveRulesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>EditingSaveEdits_B_32.png</td></tr>
 <tr><td><span title="esri_attributeRulesView_subtypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td><td>TableSubtypesView32.png</td></tr>
 <tr><td><span title="esri_bimCloudItemRefreshFromSourceMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td><td>GenericRefresh16.png</td></tr>
-<tr><td><span title="esri_bimCloudItemRefreshFromSourceRibbonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td><td>GenericRefresh16.png</td></tr>
+<tr><td><span title="esri_bimCloudItemRefreshFromSourceRibbonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td><td>GenericRefresh32.png</td></tr>
 <tr><td><span title="esri_contingentValuesView_commitButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>EditingSaveEdits_B_32.png</td></tr>
 <tr><td><span title="esri_contingentvaluesview_domainsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td><td>TableDomainsView32.png</td></tr>
 <tr><td><span title="esri_contingentvaluesview_fieldsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td><td>TableFieldsView32.png</td></tr>
@@ -573,6 +577,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_mapping_enableRangeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange32.png"></span></td><td>MapRange32.png</td></tr>
 <tr><td><span title="esri_mapping_enableTimeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime32.png"></span></td><td>MapTime32.png</td></tr>
 <tr><td><span title="esri_mapping_endSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingEnd32.png"></span></td><td>SnappingEnd32.png</td></tr>
+<tr><td><span title="esri_mapping_exitSwipeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
 <tr><td><span title="esri_mapping_exploreContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool32.png"></span></td><td>3DNavigationTool32.png</td></tr>
 <tr><td><span title="esri_mapping_extrudedPathFeedbackButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimFeedbackExtruded32.png"></span></td><td>AnimFeedbackExtruded32.png</td></tr>
 <tr><td><span title="esri_mapping_filterByVariablesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterIScientificVariables32.png"></span></td><td>RasterIScientificVariables32.png</td></tr>
@@ -721,13 +726,13 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_mapping_RemoveElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>GenericDeleteRed16.png</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedDataSourceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>LayerTreeDelete32.png</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>LayerTreeDelete32.png</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartLinkSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartNodeSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedLinkChartsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartLinkSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartNodeSetsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedLinkChartsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedStandaloneTablesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
 <tr><td><span title="esri_mapping_removeSelectedStandaloneVideosButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedTimelineLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
-<tr><td><span title="esri_mapping_removeSelectedTimelinesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>GenericDeleteBlack32.png</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedTimelineLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
+<tr><td><span title="esri_mapping_removeSelectedTimelinesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32.png</td></tr>
 <tr><td><span title="esri_mapping_reselectPrimaryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReselectPrimaryRasters32.png"></span></td><td>ReselectPrimaryRasters32.png</td></tr>
 <tr><td><span title="esri_mapping_rotateToInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td><td>EditingRotateTool32.png</td></tr>
 <tr><td><span title="esri_mapping_saveToStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>EditingSaveEdits_B_32.png</td></tr>
@@ -887,6 +892,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_mapping_selectByPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectPolygonTool32.png"></span></td><td>SelectionSelectPolygonTool32.png</td></tr>
 <tr><td><span title="esri_mapping_selectByRectangleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td><td>SelectionSelectTool32.png</td></tr>
 <tr><td><span title="esri_mapping_selectByTraceTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTraceTool32.png"></span></td><td>SelectionSelectTraceTool32.png</td></tr>
+<tr><td><span title="esri_mapping_elevationSurface_ExcludeFromDraping"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerMasking32.png"></span></td><td>LayerMasking32.png</td></tr>
 <tr><td><span title="esri_mapping_labelClassInBeyondComboBox"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td><td>LayerScaleMax16.png</td></tr>
 <tr><td><span title="esri_mapping_labelClassOutBeyondComboBox"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td><td>LayerScaleMin16.png</td></tr>
 <tr><td><span title="esri_mapping_layerInBeyondComboBox"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td><td>LayerScaleMax16.png</td></tr>
@@ -1125,6 +1131,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_layouts_alignRight"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignRight16.png"></span></td><td>ElementAlignRight16.png</td></tr>
 <tr><td><span title="esri_layouts_alignTop"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignTop16.png"></span></td><td>ElementAlignTop16.png</td></tr>
 <tr><td><span title="esri_layouts_andSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodSelect16.png"></span></td><td>SelectionMethodSelect16.png</td></tr>
+<tr><td><span title="esri_layouts_aviationNorthArrowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_backgroundStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_borderStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_bringForward"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_Forward32.png"></span></td><td>Layer_Bring_Forward32.png</td></tr>
@@ -1215,6 +1222,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_layouts_sendBackward"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Send_Backward32.png"></span></td><td>Layer_Send_Backward32.png</td></tr>
 <tr><td><span title="esri_layouts_sendToBack"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Send_To_Back32.png"></span></td><td>Layer_Send_To_Back32.png</td></tr>
 <tr><td><span title="esri_layouts_shadowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
+<tr><td><span title="esri_layouts_showAviationNorthArrowStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_showBackgroundStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_showBorderStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
 <tr><td><span title="esri_layouts_showElementDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32.png</td></tr>
@@ -1318,6 +1326,7 @@ For example, the Pack URI for FavoriteStar16.png will be
 <tr><td><span title="esri_reports_newReportChartFrameTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/New_Chart32.png"></span></td><td>New_Chart32.png</td></tr>
 <tr><td><span title="esri_layouts_reshapeMapFrameSource_Existing"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectOpenState16.png"></span></td><td>ArcGISProjectOpenState16.png</td></tr>
 <tr><td><span title="esri_layouts_arrangeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td><td>ElementAlign32.png</td></tr>
+<tr><td><span title="esri_layouts_aviationNorthArrowFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>SymbolGroup16.png</td></tr>
 <tr><td><span title="esri_layouts_backgroundFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td><td>SymbolSymbolTab16.png</td></tr>
 <tr><td><span title="esri_layouts_borderFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td><td>SymbolSymbolTab16.png</td></tr>
 <tr><td><span title="esri_layouts_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>EditPaste16.png</td></tr>
@@ -1494,6 +1503,7 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_FinishSketch"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td><td>EditingSketchFinish32.png</td></tr>
 <tr><td><span title="esri_editing_FinishSketchPart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinishPart32.png"></span></td><td>EditingSketchFinishPart32.png</td></tr>
 <tr><td><span title="esri_editing_FollowFeatureOptionsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td><td>GenericOptions32.png</td></tr>
+<tr><td><span title="esri_editing_FollowFeatureOptionsShortcut"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td><td>GenericOptions32.png</td></tr>
 <tr><td><span title="esri_editing_GeneralizeCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGeneralize32.png"></span></td><td>EditingGeneralize32.png</td></tr>
 <tr><td><span title="esri_editing_geometryViewClearSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableClearSelection16.png"></span></td><td>TableClearSelection16.png</td></tr>
 <tr><td><span title="esri_editing_geometryViewSelectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td><td>TableSelectAll16.png</td></tr>
@@ -1735,6 +1745,8 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_GridSetOriginAndRotation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Editing_Background_Grid_Set_OriginRotation32.png"></span></td><td>Editing_Background_Grid_Set_OriginRotation32.png</td></tr>
 <tr><td><span title="esri_editing_GridSetRotation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td><td>EditingRotateTool32.png</td></tr>
 <tr><td><span title="esri_editing_InteractiveExplodeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td><td>EditingExplode32.png</td></tr>
+<tr><td><span title="esri_editing_KGEntityTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td><td>EditingPointTool32.png</td></tr>
+<tr><td><span title="esri_editing_KGRelationshipTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Editing2PointLineTool32.png"></span></td><td>Editing2PointLineTool32.png</td></tr>
 <tr><td><span title="esri_editing_LineIntersectionTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineIntersectionTool32.png"></span></td><td>EditingLineIntersectionTool32.png</td></tr>
 <tr><td><span title="esri_editing_ModifyEdgeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditTopologyVerticesTool32.png"></span></td><td>EditingEditTopologyVerticesTool32.png</td></tr>
 <tr><td><span title="esri_editing_ModifyFeatureImpl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditShape32.png"></span></td><td>EditingEditShape32.png</td></tr>
@@ -1806,6 +1818,7 @@ No Icons in this extensions
 <tr><td><span title="esri_ParcelGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td><td>EditingToolBarShow32.png</td></tr>
 <tr><td><span title="esri_ParcelQualityGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td><td>EditingToolBarShow32.png</td></tr>
 <tr><td><span title="esri_editing_tablePane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td><td>TableOpen16.png</td></tr>
+<tr><td><span title="esri_editing_tablePane_old"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td><td>TableOpen16.png</td></tr>
 <tr><td><span title="esri_editing_versionConflictsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionConflictsWindow16.png"></span></td><td>VersionConflictsWindow16.png</td></tr>
 <tr><td><span title="esri_editing_versionDifferencesPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionChanges16.png"></span></td><td>VersionChanges16.png</td></tr>
 </table>

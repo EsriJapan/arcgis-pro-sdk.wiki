@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -686,7 +686,7 @@ await QueuedTask.Run(() =>
 ```
   
 
-## Layout Elements & Selection
+## Layout Elements  and  Selection
 
 ### Find an element on a layout
 ```cs

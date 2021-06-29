@@ -3,8 +3,8 @@ Language:      C# 7.2
 Subject:       Plugin
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017
 ```
 
@@ -14,7 +14,7 @@ Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) setti
 
 **Prerequisite**
 
-Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
+Download the [community samples data sets](https://github.com/esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
 
 **Step 1**
 
@@ -238,6 +238,18 @@ This is the GetFields implementation from the SimplePointPlugin sample.
 
 Note: `PluginField.AliasName` cannot be left blank. If a column does not have an alias name then set the alias name to be the same as the column name.
 
+If the column has a length property in the underlying datastore, it can be assigned to the `PluginField.Length` property to set the field’s maximum number of characters.
+
+```cs
+var pluginField = new PluginField() {
+  Name = col.ColumnName,
+  AliasName = col.Caption,
+  FieldType = fieldType,
+  Length = col.ColumnLength
+}
+```
+
+By default, the maximum number of characters allowed for a text field is 255.
 
 **Step 6**
 

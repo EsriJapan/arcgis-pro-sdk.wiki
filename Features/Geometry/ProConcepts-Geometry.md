@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -274,7 +274,7 @@ There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/late
 ### Second generation builder classes
 Starting at ArcGIS Pro 2.5, a new generation of builder classes started to be introduced. These remove the requirement for the builder to be created on the MCT, meaning the second generation builders can be run on any thread. 
 
-Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  Builders following this pattern for the remaining geometry types will be added in subsequent releases. 
+Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72941.html), [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72904.html), [LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72834.html) and [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72805.html) classes were added at ArcGIS Pro 2.8.  The EllipticArcBuilderEx class will be added in a subsequent release. 
 
 
 ### Building a polygon from points

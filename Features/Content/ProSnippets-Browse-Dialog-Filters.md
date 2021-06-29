@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -181,6 +181,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Keyhole Markup Language Files (KML)<br/>ID: esri_browseDialogFilters_kml_filesOnly</td></tr>
 <tr><td>Name: Keyhole Markup Language Zipped Files (KMZ)<br/>ID: esri_browseDialogFilters_kmz_files</td></tr>
 <tr><td>Name: Knowledge Graph<br/>ID: esri_browseDialogFilters_knowledgeGraph</td></tr>
+<tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphServiceItem</td></tr>
 <tr><td>Name: LAS Datasets<br/>ID: esri_browseDialogFilters_las</td></tr>
 <tr><td>Name: LAS Files (LAS)<br/>ID: esri_browseDialogFilters_las_file</td></tr>
 <tr><td>Name: Layer Files and Packages (All Types)<br/>ID: esri_browseDialogFilters_layers_allFileTypes</td></tr>
@@ -214,6 +215,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Mosaic Datasets and Image Services<br/>ID: esri_browseDialogFilters_mosaics_imageServices</td></tr>
 <tr><td>Name: NetCDF File (NC)<br/>ID: esri_browseDialogFilters_netcdf</td></tr>
 <tr><td>Name: Wavefront Object File (OBJ)<br/>ID: esri_browseDialogFilters_obj_files</td></tr>
+<tr><td>Name: OGC API Server Connections<br/>ID: esri_browseDialogFilters_ogcapiFiles</td></tr>
 <tr><td>Name: Oriented Imagery Catalog<br/>ID: esri_browseDialogFilters_oics</td></tr>
 <tr><td>Name: Ortho Mapping Workspaces<br/>ID: esri_browseDialogFilters_OrthoMappingWorkspaces</td></tr>
 <tr><td>Name: OpenSceneGraph Binary File (OSGB)<br/>ID: esri_browseDialogFilters_osgb_files</td></tr>
@@ -241,6 +243,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Tile Packages (TPK, TPKX)<br/>ID: esri_browseDialogFilters_packages_tile</td></tr>
 <tr><td>Name: Vector Tile Packages (VTPK)<br/>ID: esri_browseDialogFilters_packages_vectorTile</td></tr>
 <tr><td>Name: Adobe Portable Document Format Files (PDF)<br/>ID: esri_browseDialogFilters_pdf_files</td></tr>
+<tr><td>Name: Point Cloud Training Datasets<br/>ID: esri_browseDialogFilters_pointCloudTrainingDataset</td></tr>
 <tr><td>Name: Coordinate System Files (PRJ)<br/>ID: esri_browseDialogFilters_prjFile</td></tr>
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates</td></tr>
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates_allonline</td></tr>

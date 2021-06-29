@@ -20,6 +20,7 @@
 * [Simple Renderer for a Polygon feature layer.](ProSnippets-Renderer#simple-renderer-for-a-polygon-feature-layer)<br>
 * [Simple Renderer for a Point feature layer.](ProSnippets-Renderer#simple-renderer-for-a-point-feature-layer)<br>
 * [Simple Renderer for a Line feature layer.](ProSnippets-Renderer#simple-renderer-for-a-line-feature-layer)<br>
+* [Simple Renderer for a Line feature layer using a style from a StyleProjectItem.](ProSnippets-Renderer#simple-renderer-for-a-line-feature-layer-using-a-style-from-a-styleprojectitem)<br>
 ## UniqueValueRenderers<br>
 * [Unique Value Renderer for a feature layer](ProSnippets-Renderer#unique-value-renderer-for-a-feature-layer)<br>
 

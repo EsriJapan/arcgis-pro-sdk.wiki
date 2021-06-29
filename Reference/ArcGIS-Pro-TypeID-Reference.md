@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 <table class="tg table table-bordered table-striped">
@@ -62,7 +62,6 @@ Visual Studio: 2017, 2019
 <tr><td>dataset_mgdb</td><td>Dataset, MGDB, Workspace, Container</td></tr>
 <tr><td>egdb_cadastral</td><td>EGDB, AddToMap, Container</td></tr>
 <tr><td>egdb_diagram_dataset</td><td>EGDB, Diagram, Dataset, DontBrowseFiles</td></tr>
-<tr><td>egdb_facility_network</td><td>EGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>egdb_fc_annotation</td><td>EGDB, Annotation, FeatureClass</td></tr>
 <tr><td>egdb_fc_dimension</td><td>EGDB, Dimension, FeatureClass</td></tr>
 <tr><td>egdb_fc_general</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
@@ -80,6 +79,7 @@ Visual Studio: 2017, 2019
 <tr><td>egdb_terrain</td><td>EGDB</td></tr>
 <tr><td>egdb_topology</td><td>EGDB, AddToMap</td></tr>
 <tr><td>egdb_trace_network</td><td>EGDB, Network, AddToMap</td></tr>
+<tr><td>egdb_utility_network</td><td>EGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>esri_browsePlaces_Computer</td><td></td></tr>
 <tr><td>esri_browsePlaces_Online_FeaturedItems</td><td></td></tr>
 <tr><td>esri_browsePlaces_Online_UserContent</td><td></td></tr>
@@ -89,7 +89,6 @@ Visual Studio: 2017, 2019
 <tr><td>excel_table</td><td>Table, AddToMap</td></tr>
 <tr><td>fgdb_cadastral</td><td>FGDB, AddToMap, Container</td></tr>
 <tr><td>fgdb_diagram_dataset</td><td>FGDB, Diagram, Dataset, DontBrowseFiles</td></tr>
-<tr><td>fgdb_facility_network</td><td>FGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>fgdb_fc_annotation</td><td>FGDB, Annotation, FeatureClass</td></tr>
 <tr><td>fgdb_fc_dimension</td><td>FGDB, Dimension, FeatureClass</td></tr>
 <tr><td>fgdb_fc_general</td><td>UnspecifiedGeometry, FGDB, FeatureClass, General, AddToMap</td></tr>
@@ -107,6 +106,7 @@ Visual Studio: 2017, 2019
 <tr><td>fgdb_terrain</td><td>FGDB</td></tr>
 <tr><td>fgdb_topology</td><td>FGDB, AddToMap</td></tr>
 <tr><td>fgdb_trace_network</td><td>FGDB, Network, AddToMap</td></tr>
+<tr><td>fgdb_utility_network</td><td>FGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>file_3ds</td><td>File</td></tr>
 <tr><td>file_aprx</td><td>File</td></tr>
 <tr><td>file_aptx</td><td>File</td></tr>
@@ -182,6 +182,7 @@ Visual Studio: 2017, 2019
 <tr><td>file_spk</td><td>File, Package</td></tr>
 <tr><td>file_style</td><td>File</td></tr>
 <tr><td>file_stylx</td><td>File</td></tr>
+<tr><td>file_sure</td><td>File</td></tr>
 <tr><td>file_svg</td><td>File</td></tr>
 <tr><td>file_swm</td><td>File</td></tr>
 <tr><td>file_tpk</td><td>File, Package</td></tr>
@@ -194,6 +195,7 @@ Visual Studio: 2017, 2019
 <tr><td>file_xslt</td><td>File</td></tr>
 <tr><td>file_zip</td><td>File</td></tr>
 <tr><td>folder_general</td><td>Workspace, Container</td></tr>
+<tr><td>folder_wellknownchild</td><td>Workspace, Container</td></tr>
 <tr><td>geoprocessing_gpk</td><td>Package</td></tr>
 <tr><td>geoprocessing_gpkx</td><td>Package</td></tr>
 <tr><td>huffModel_huffmodel</td><td>File</td></tr>
@@ -238,6 +240,8 @@ Visual Studio: 2017, 2019
 <tr><td>mgdb_fc_polygon</td><td>MGDB, Polygon, FeatureClass</td></tr>
 <tr><td>mgdb_relationship</td><td>MGDB, Relationship</td></tr>
 <tr><td>mgdb_table</td><td>MGDB, Table</td></tr>
+<tr><td>mgdb_trace_network</td><td>MGDB, Network, AddToMap</td></tr>
+<tr><td>mgdb_utility_network</td><td>MGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>mosaic_dataset_egdb</td><td>EGDB, Dataset, Mosaic</td></tr>
 <tr><td>mosaic_dataset_fgdb</td><td>FGDB, Dataset, Mosaic</td></tr>
 <tr><td>mosaic_dataset_general</td><td>General, Dataset, Mosaic</td></tr>
@@ -258,7 +262,10 @@ Visual Studio: 2017, 2019
 <tr><td>portal_kml</td><td>Portal, KML</td></tr>
 <tr><td>portal_kmz</td><td>Portal, KML</td></tr>
 <tr><td>portal_knowledge_graph</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_entity_type</td><td></td></tr>
 <tr><td>portal_knowledge_graph_folder</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_investigation</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_relationship_type</td><td></td></tr>
 <tr><td>portal_livingatlas</td><td>Portal</td></tr>
 <tr><td>portal_lpk</td><td>Portal, Layer, Package, AddToMap</td></tr>
 <tr><td>portal_lpk_schema</td><td>Portal, Layer, Package</td></tr>
@@ -507,6 +514,7 @@ Visual Studio: 2017, 2019
 <tr><td>schematic_dataset</td><td></td></tr>
 <tr><td>segmentationProfile_sgprofile</td><td>File</td></tr>
 <tr><td>serverConnection_ags</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
+<tr><td>serverConnection_ogcapi</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
 <tr><td>serverConnection_wcs</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
 <tr><td>serverConnection_wfs</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
 <tr><td>serverConnection_wms</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>

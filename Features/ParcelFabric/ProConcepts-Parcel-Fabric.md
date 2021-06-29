@@ -6,7 +6,7 @@ Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          10/01/2020
-ArcGIS Pro:    2.7
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019  
 ```  
   
@@ -50,6 +50,9 @@ Visual Studio: 2017, 2019
 * [Deleting parcels](#deleting-parcels)
 
 * [Using a parcel edit token](#using-a-parcel-edit-token)
+
+* [Querying parcels](#querying-parcels)
+  * [Get parcel features](#get-parcel-features)
 
 # Introduction
 ## Overview
@@ -123,7 +126,7 @@ When editing a parcel fabric there are two high-level conceptual workflow modes:
 2.	Quality driven workflows
 
 ## Record driven workflows and the Active Record
-Record driven workflows are those that update the legal parcel information and the parcel lineage; the parent parcel is retired when its child parcel(s) are created. This happens when entering data from a legal land record document such as a Deed, Subdivision Plan, Record of Survey, and so on. For example when an existing parcel gets subdivided into two portions the legal document that defines this land transaction is called the legal record. The original parent parcel is retired by that record and the two new parcels are created by that record. From the user workflow perspective this requires that the first step is to create the record in the fabric and then to set that new record as active.
+Record driven workflows are those that update the legal parcel information and the parcel lineage; the parent parcel is retired when its child parcel(s) are created. This happens when entering data from a legal land record document such as a Deed, Subdivision Plan, Record of Survey, and so on. For example, when an existing parcel gets subdivided into two portions the legal document that defines this land transaction is called the legal record. The original parent parcel is retired by that record and the two new parcels are created by that record. From the user workflow perspective this requires that the first step is to create the record in the fabric and then to set that new record as active.
 Here is code to do that:
 ```C#
 string errorMessage = await QueuedTask.Run( async () =>
@@ -169,7 +172,7 @@ The concept of a record being active is client specific. The server does not per
 ```C#
 var pRec = myParcelFabricLayer.GetActiveRecord();
 ```
-When the active record is set the edits that create new parcel features are tagged with this active record’s guid and edits like Merge, Divide, Build will apply the correct parcel edits and parcel lineage edits. In the following code note that there are no Parcel API function calls. However when this code is applied to features controlled by a fabric these enhanced parcel edits are applied if there is an active record.
+When the active record is set the edits that create new parcel features are tagged with this active record’s guid and edits like Merge, Divide, Build will apply the correct parcel edits and parcel lineage edits. In the following code note that there are no Parcel API function calls. However, when this code is applied to features controlled by a fabric these enhanced parcel edits are applied if there is an active record.
 When the active record is not set the edits are standard edits and from a parcel editing perspective are considered to be quality driven workflows.
 This code will Merge selected features:
 ```C#
@@ -271,7 +274,7 @@ Conceptually, seeds are the preliminary geometries for parcels. The seeds are us
 
 A seed is a row in the feature class table of a parcel type’s polygon feature class. 
 
-You can modify the attributes of the parcel seed or move it to a different closed loop lines. During the build operation the geometry of the seed is modified to become a topologically complete parcel that fills the space enclosed by the parcel lines.
+You can modify the attributes of the parcel seed or move it to a different closed loop of lines. During the build operation the geometry of the seed is modified to become a topologically complete parcel that fills the space enclosed by the parcel lines.
 
 The following code reduces an existing parcel back into a seed and, as part of the same edit operation, alters the original parcel name:
 
@@ -417,7 +420,8 @@ string errorMessage = await QueuedTask.Run( async () =>
       return "No point layer found.";
     var pointLyr = pointLyrEnum.FirstOrDefault();
     Dictionary<string, object> PointAttributes = new Dictionary<string, object>();
-    var newPoint = MapView.Active.Extent.Center;
+    //using center of the map extent as the new point for purposes of this example
+    var newPoint = MapView.Active.Extent.Center; 
     if (newPoint == null)
       return "";
     PointAttributes.Add("Name", "MyTestPoint");
@@ -491,7 +495,7 @@ editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, sourceParcelPolygonFea
 editOper.Execute();
 ```
 
-The last two parameters, `useSourceLineAttributes` and `useSourcePolygonAttributes` specify whether or not to copy across the values of extended attributes from the source features to the target features. The field mapping is done automtically based on name matching. The regular parcel fabric schema field values for attributes like direction and distance are always carried across regardless of how these last two parameters are set.
+The last two parameters, `useSourceLineAttributes` and `useSourcePolygonAttributes` specify whether or not to copy across the values of extended attributes from the source features to the target features. The field mapping is done automatically based on name matching. The regular parcel fabric schema field values for attributes like direction and distance are always carried across regardless of how these last two parameters are set.
 
 ## Create parcel seeds for closed loops of parcel lines
 
@@ -795,7 +799,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Change Parcel Type");
 ```
 ## Shrink parcels to seeds
-As part of a quality driven workflow, it is useful to be able to reduce existing built parcels back down to seeds so that geometry edits can be made on the bounding lines without requiring topology maintenance on the geometry if the polygon as well. The parcel seeds are then re-built after the line geometry edits are done. The Shrink To Seeds command is used to convert existing parcels into seeds. The API for this function is demonstrated here:
+As part of a quality driven workflow, it is useful to be able to reduce existing built parcels back down to seeds so that geometry edits can be made on the bounding lines without requiring topology maintenance on the geometry of the polygon as well. The parcel seeds are then re-built after the line geometry edits are done. The Shrink To Seeds command is used to convert existing parcels into seeds. The API for this function is demonstrated here:
 ```C#
 string errorMessage = await QueuedTask.Run( async () =>
 {
@@ -947,7 +951,7 @@ if ( editOperation2.Execute())
   return sReportResult;
 ```
 
-Note that not all the of the Parcel API functions will return both Modified as well as Created features in the returned ParcelEditToken. The following table lists each of the functions, and if it is possible for its parcel edit token to carry modified features, created features, or both.
+Note that not all of the Parcel API functions will return both Modified as well as Created features in the returned ParcelEditToken. The following table lists each of the functions, and if it is possible for its parcel edit token to carry modified features, created features, or both.
 
 | Parcel API Function Name                  | Supports created features?  | Supports modified features?  | 
 |-----------------------|---------------|---------------|
@@ -964,3 +968,113 @@ Note that not all the of the Parcel API functions will return both Modified as w
 | SetParcelHistoryRetired |  | ☑|
 | SetParcelHistoryCurrent |  | ☑|
 | ShrinkParcelsToSeeds|  | ☑|
+
+# Querying parcels
+Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. This command will select parcel boundary lines and points based on the selected parcel polygons. There is a code equivalent of this button, as demonstrated in the code snippet below.
+
+## Get parcel features
+The following code snippet is an example showing how to get back the lines and points from the selected polygons that belong to the parcel type called `tax`.
+
+```C#
+protected async override void OnClick()
+{
+  string sReportResult = "Polygon Information --" + Environment.NewLine;
+  string sParcelTypeName = "tax";
+  string errorMessage = await QueuedTask.Run(async () =>
+  {
+    var myParcelFabricLayer =
+      MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    //if there is no fabric in the map then bail
+    if (myParcelFabricLayer == null)
+      return "There is no fabric layer in the map.";
+
+    //first get the parcel type feature layer
+    var featSrcLyr = myParcelFabricLayer.GetParcelPolygonLayerByTypeName(sParcelTypeName).Result.FirstOrDefault();
+
+    if (featSrcLyr.SelectionCount == 0)
+      return "There is no selection on the " + sParcelTypeName + " layer.";
+
+    sReportResult += " Parcel Type: " + sParcelTypeName + Environment.NewLine;
+    sReportResult += " Poygons: " + featSrcLyr.SelectionCount + Environment.NewLine + Environment.NewLine;
+
+    try
+    {
+      // ------- get the selected parcels ---------
+      var ids = new List<long>((featSrcLyr as FeatureLayer).GetSelection().GetObjectIDs());
+      var myKVP = new KeyValuePair<MapMember, List<long>>(featSrcLyr, ids);
+      var sourceParcels = new List<KeyValuePair<MapMember, List<long>>> { myKVP };
+      //---------------------------------------------
+      ParcelFeatures parcFeatures =
+                      await myParcelFabricLayer.GetParcelFeatures(sourceParcels);
+      //since we know that we want to report on Tax lines only, and for this functionality 
+      // we can use any of the Tax line layer instances (if there happens to be more than one)
+      // we can get the first instance as follows
+      FeatureLayer myLineFeatureLyr =
+          myParcelFabricLayer.GetParcelLineLayerByTypeName(sParcelTypeName).Result.FirstOrDefault();
+      if (myLineFeatureLyr == null)
+        return sParcelTypeName + " line layer not found";
+
+      FeatureLayer myPointFeatureLyr =
+          myParcelFabricLayer.GetPointsLayerAsync().Result.FirstOrDefault();
+      if (myPointFeatureLyr == null)
+        return "fabric point layer not found";
+
+      var LineInfo = parcFeatures.Lines; //then get the line information from the parcel features object
+
+      //... and then do some work for each of the lines
+      int iRadiusAttributeCnt = 0;
+      int iDistanceAttributeCnt = 0;
+      sReportResult += "Line Information --";
+      foreach (KeyValuePair<string, List<long>> kvp in LineInfo)
+      {
+        if (kvp.Key.ToLower() != sParcelTypeName)
+          continue; // ignore any other lines from different parcel types
+
+        foreach (long oid in kvp.Value)
+        {
+          var insp = myLineFeatureLyr.Inspect(oid);
+          var dRadius = insp["RADIUS"];
+          var dDistance = insp["DISTANCE"];
+
+          if (dRadius != DBNull.Value)
+            iRadiusAttributeCnt++;
+          if (dDistance != DBNull.Value)
+            iDistanceAttributeCnt++;
+          //Polyline poly = (Polyline)insp["SHAPE"];
+        }
+        sReportResult += Environment.NewLine + " Distance attributes: " + iDistanceAttributeCnt.ToString();
+        sReportResult += Environment.NewLine + " Radius attributes: " +  iRadiusAttributeCnt.ToString();
+      }
+
+      var PointInfo = parcFeatures.Points; //get the point information from the parcel features object
+
+      //... and then do some work for each of the points
+      sReportResult += Environment.NewLine + Environment.NewLine + "Point Information --";
+      int iFixedPointCnt = 0;
+      int iNonFixedPointCnt = 0;
+      foreach (long oid in PointInfo)
+      {
+        var insp = myPointFeatureLyr.Inspect(oid);
+        var isFixed = insp["ISFIXED"];
+        if (isFixed == DBNull.Value || (int)isFixed == 0)
+          iNonFixedPointCnt++;
+        else
+          iFixedPointCnt++;
+        // var pt = insp["SHAPE"];
+
+      }
+      sReportResult += Environment.NewLine + " Fixed Points: " + iFixedPointCnt.ToString();
+      sReportResult += Environment.NewLine + " Non-Fixed Points: " + iNonFixedPointCnt.ToString();
+    }
+    catch (Exception ex)
+    {
+      return ex.Message;
+    }
+    return "";
+  });
+  if (!string.IsNullOrEmpty(errorMessage))
+    MessageBox.Show(errorMessage, "Get Parcel Features");
+  else
+    MessageBox.Show(sReportResult, "Get Parcel Features");
+}
+```

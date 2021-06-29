@@ -6,7 +6,7 @@ Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:         04/08/2020
-ArcGIS Pro:    2.7
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -18,6 +18,7 @@ Visual Studio: 2017, 2019
 * [Architecture](#architecture)<br>
   * [Resource Management](#resource-management)<br>
   * [Namespaces and Extension Methods](#namespaces-and-extension-methods)
+  * [Geodatabase Items](#geodatabase-items)
 * [Datastore](#datastore)<br>
   * [Geodatabase](#mygeodatabase)<br>
     * [QueryDef](#querydef) <br>
@@ -70,7 +71,6 @@ Visual Studio: 2017, 2019
   * [MCT exclusions](#mct-exclusions)
   * [Unique instancing](#unique-instancing)
   * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing)
-  * [Known issues](#known-issues)<br>
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -151,11 +151,15 @@ These steps allow these extension methods to appear as if they were regular meth
 
 These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
 
+### Geodatabase Items
+
+Within Pro, geodatabase content can be browsed or searched on disk either via folder connections, file paths, or the browse dialog. In all cases, browsing or searching for geodatabase content results in `ArcGIS.Desktop.Core.Items` being retrieved. To access the underlying geodatabase dataset from an Item, please refer to [ProConcepts Content and Items](ProConcepts-Content-and-Items#geodatabase-content)
+
 ## Datastore
 
 A [datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6968.html) is a container of spatial and non-spatial datasets, such as feature classes, raster datasets, and tables.
 
-In the ArcGIS.Core.Data API, [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6968.html) is an abstract class that represents any object that serves as a container for datasets. For example, [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7085.html) inherits from [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6968.html) and supports the file geodatabase, enterprise geodatabase as well as web geodatabase (i.e., [feature service](#feature-services)) Datastore types.
+In the ArcGIS.Core.Data API, [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6968.html) is an abstract class that represents any object that serves as a container for datasets. For example, [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7085.html) inherits from [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6968.html) and supports the file geodatabase, mobile geodatabase, enterprise geodatabase as well as [feature service](#feature-services) geodatabase Datastore types.
 
 >Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
 
@@ -167,12 +171,18 @@ Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of va
 
 In the ArcGIS.Core.Data API, the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
-File geodatabases, enterprise geodatabases and web geodatabases (i.e., [feature service](#feature-services)) can be opened using the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  
+File geodatabases, mobile geodatabases, enterprise geodatabases and [feature service](#feature-services) geodatabases can be opened using the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  
 
 To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) should be passed to the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14999.html) constructor as follows:
 
 ```cs
 Geodatabase fileGeodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
+```
+
+To open a mobile geodatabase, an instance of [MobileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72301.html) should be passed to the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72300.html) constructor as follows:
+
+```cs
+Geodatabase mobileGeodatabase = new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
 ```
 
 There are two ways to open an enterprise geodatabase, via an [SDE connection file](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6936.html) or a set of [connection properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14997.html):
@@ -888,6 +898,14 @@ The following are example statements:
 * 'Belmont' LIKE 'Belmont_' (evaluates to false)
 * 'Belmont' LIKE 'Bel_ont' (evaluates to true)
 
+When writing a where clause that tests for a Guid field, you should always format the Guid as follows:
+```
+'{" + guid.ToString().ToUpper() + "}'
+```
+
+The call to `ToUpper` is required because some databases store Guids as a native data type, and some use a capitalized string.
+
+
 ##### ObjectID Queries
 
 The `ObjectIDs` property on the QueryFilter class provides a shortcut for fetching a set of rows that correspond to a set of ObjectIDs.  Notably, some underlying database systems limit the number of values that can be specified within an SQL `in` clause.  This property works around this limitation by automatically breaking up the request into multiple requests,  as needed. The `ObjectIDs` property  can also be combined with a Where clause.
@@ -1138,8 +1156,8 @@ public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
 {
   using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
   {
-    Field countryField = featureClassDefinition.GetFields().First(x => x.Name.Equals("COUNTRY_NAME"));
-    Field cityNameField = featureClassDefinition.GetFields().First(x => x.Name.Equals("CITY_NAME"));
+    Field countryField = featureClassDefinition.GetFields().First(x => x.Name.Equals("COUNTRY_NAME", StringComparison.OrdinalIgnoreCase));
+    Field cityNameField = featureClassDefinition.GetFields().First(x => x.Name.Equals("CITY_NAME", StringComparison.OrdinalIgnoreCase));
 
     // Create SortDescription for Country field
     SortDescription countrySortDescription = new SortDescription(countryField);
@@ -1363,7 +1381,7 @@ deletedSupportStructures.Add(deletedSupportStructureObjectIDs);
 
 In both cases, the partial post will fail if the selections contain features that have not been changed in the version.  `Table.Differences` can be used to verify changed features, as described in the section above.
 
-Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later.  
+Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later, and is not currently supported with utility networks, parcel fabrics, or topology.
 
 ### Archiving and historical versions
 
@@ -1446,7 +1464,7 @@ The central class for dealing with attribute rules in the Pro SDK is the [`Attri
 
 There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
 
-Batch calculation and validation rules are currently only supported on branch-versioned feature service databases, but may be supported on other geodatabase types in the future.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26193.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic21910.html) method should be called before proceeding.
+Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26193.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic21910.html) method should be called before proceeding.
 
 #### Attribute Rule Evaluation
 
@@ -1463,7 +1481,7 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 
 ##### Using the Asynchronous Service
 
-When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing take too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
+When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
 
 The [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19961.html) enum, which has two values: `SynchronousService` and `AsynchronousService`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
 
@@ -1514,7 +1532,32 @@ geodatabase.ApplyEdits(() =>
 });
 ```
 
-As shown in the above example, the ApplyEdits method takes an Action delegate, which encapsulates all the edits that must be performed in a transaction. The transaction is commited only if there are no exceptions thrown during the execution of the Action delegate. If there is any unhandled exception thrown during the execution, all the edits made up to that point are rolled back, and the transaction is aborted.
+As shown in the above example, the `ApplyEdits` method takes an Action delegate, which encapsulates all the edits that must be performed in a transaction. The transaction is commited only if there are no exceptions thrown during the execution of the Action delegate. If there is any unhandled exception thrown during the execution, all the edits made up to that point are rolled back, and the transaction is aborted.
+
+Enterprise geodatabases automatically default to using versioned edit sessions.  If you wish to edit non-versioned data, you should use the `ApplyEdits` overload that takes an additional Boolean parameter to indicate that a non-versioned edit sessions should be used.
+
+```cs
+// The non-versioned edit of States feature class that participates in a composite relationship 
+geodatabase.ApplyEdits(() =>
+{
+  using (Table table = geodatabase.OpenDataset<FeatureClass>("States"))
+  {
+    using (RowCursor cursor = table.Search(queryFilter, false))
+    {
+      if (cursor.MoveNext())
+      {
+        using (Feature feature = (Feature)cursor.Current)
+        {
+          feature["Name"] = "CA";
+          feature.Store();
+        }
+      }
+    }
+  }
+}, false);
+```
+
+Mixing edits against both versioned and unversioned data is a single edit session is not recommended.
 
 The following are the differences between how [EditOperation.ExecuteAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9521.html) and [Geodatabase.ApplyEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7093.html) work:
 
@@ -1527,7 +1570,7 @@ It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. F
 
 #### Editing with Insert Cursors
 
-If a stand-alone CoreHost application is inserting a large number of rows, use the [InsertCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28809.html) class. This is guaranteed to perform at least as good as the technique shown above. Depending on the kind of feature class or table being used, it has the potential to be many times faster. Some examples of tables that do *not* perform faster are annotation and dimensioning feature classes, tables that partipate in composite relationships, and tables with attachments.
+If a stand-alone CoreHost application is inserting a large number of rows, use the [InsertCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28917.html) class. This is guaranteed to perform at least as good as the technique shown above. Depending on the kind of feature class or table being used, it has the potential to be many times faster. Some examples of tables that do *not* perform faster are annotation and dimensioning feature classes, tables that partipate in composite relationships, and tables with attachments.
 
 ```cs
 geodatabase.ApplyEdits(() =>
@@ -1602,6 +1645,3 @@ Although the `Row` and `Feature` classes have a `Handle` property, these values 
 
 There are times when you will wish to use the [Geoprocessing API](ProConcepts-Geoprocessing) with geodatabase objects.  For example, if you wish to perform a DDL (data definition language) operation with a datastore or dataset, you will need to use Geoprocessing. The [`Datastore.GetPath()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17393.html) and [`Dataset.GetPath()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28462.html) routines can be used to provide a path to these objects.
 
-### Known issues
-
-When you obtain an [ArcGIS.Core.Data.Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7702.html) reference from [FeatureLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11584.html), for datastores other than file geodatabases and enterprise geodatabases and for methods other than [Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7715.html) and [Select](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7716.html), there may be unexpected exceptions raised. In future releases, appropriate methods on the Table object for all the datastores will be supported.

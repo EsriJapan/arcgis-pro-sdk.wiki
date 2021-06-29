@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[TextSymbols sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TextSymbols)
+[TextSymbols sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TextSymbols)
 
   
 ```
@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -54,7 +54,7 @@ private static Task<CIMTextSymbol> CreateTextSymbolWithHaloAsync()
   
 ### Creates a simple line callout text symbol
 
- Creates a simple line callout text symbol.  The [CIMSimpleLineCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic2760.html) created is a dash-dot-dash line symbol with an offset of 10 from the geometry being labeled.
+ Creates a simple line callout text symbol.  The [CIMSimpleLineCallout](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic2760.html) created is a dash-dot-dash line symbol with an offset of 10 from the geometry being labeled.
  ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/line-callout.png "Line Callout text symbol")
  
 ```cs
@@ -81,7 +81,7 @@ private static Task<CIMTextSymbol> CreateSimpleLineCalloutAsync()
   
 ### Creates a balloon callout text symbol
 
- Creates a black banner balloon callout text symbol. The [CIMBalloonCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic487.html) created is a rectangular polygon with rounded corners.
+ Creates a black banner balloon callout text symbol. The [CIMBalloonCallout](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic487.html) created is a rectangular polygon with rounded corners.
  ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/banner-callout.png "Black banner text symbol")
  
 ```cs
@@ -116,7 +116,7 @@ private static Task<CIMTextSymbol> CreateBalloonCalloutAsync()
   
 ### Creates a point callout text symbol
 
- Creates a highway shield callout text symbol. The [CIMPointSymbolCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic4116.html) created is a highway shield point symbol from the ArcGIS 2D style.
+ Creates a highway shield callout text symbol. The [CIMPointSymbolCallout](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic4116.html) created is a highway shield point symbol from the ArcGIS 2D style.
  ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/highway-callout.png "Highway shield text symbol")
  
 ```cs
@@ -142,7 +142,7 @@ private static Task<CIMTextSymbol> CreatePointCallOutAsync()
   
 ### Creates a background callout text symbol
 
- Creates a solid fill background text symbol with an Accent bar and leader line.  The [CIMBackgroundCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic474.html) created has a solid fill aqua polygon, with a black dash-dot-dash leader line and a solid accent bar.
+ Creates a solid fill background text symbol with an Accent bar and leader line.  The [CIMBackgroundCallout](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic474.html) created has a solid fill aqua polygon, with a black dash-dot-dash leader line and a solid accent bar.
  ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling//background-callout.png "background callout symbol")
  
 ```cs

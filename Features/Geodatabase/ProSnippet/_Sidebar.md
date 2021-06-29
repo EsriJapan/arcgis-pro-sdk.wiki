@@ -45,7 +45,7 @@
 * [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
 * [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
 * [Evaluating a QueryDef on a INNER join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-inner-join)<br>
-* [Evaluating a QueryDef on a nested (INNER & OUTER) join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-nested-inner--outer-join)<br>
+* [Evaluating a QueryDef on a nested - INNER  and  OUTER join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-nested---inner--and--outer-join)<br>
 * [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
@@ -92,6 +92,20 @@
 * [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
 * [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>
 * [Deleting a Feature Class](ProSnippets-Geodatabase#deleting-a-feature-class)<br>
+* [Creating a memory Geodatabase](ProSnippets-Geodatabase#creating-a-memory-geodatabase)<br>
+* [Deleting a memory Geodatabase](ProSnippets-Geodatabase#deleting-a-memory-geodatabase)<br>
 * [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
 * [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
+* [Creating a Range domain](ProSnippets-Geodatabase#creating-a-range-domain)<br>
+* [Creating a CodedValue domain](ProSnippets-Geodatabase#creating-a-codedvalue-domain)<br>
+* [Creating a FeatureDataset](ProSnippets-Geodatabase#creating-a-featuredataset)<br>
+* [Deleting a FeatureDataset](ProSnippets-Geodatabase#deleting-a-featuredataset)<br>
+* [Renaming a FeatureDataset](ProSnippets-Geodatabase#renaming-a-featuredataset)<br>
+* [Creating a FeatureDataset with a FeatureClass in one operation](ProSnippets-Geodatabase#creating-a-featuredataset-with-a-featureclass-in-one-operation)<br>
+* [Creating a FeatureClass in existing FeatureDataset](ProSnippets-Geodatabase#creating-a-featureclass-in-existing-featuredataset)<br>
+* [Adding a FeatureClass to a FeatureDataset](ProSnippets-Geodatabase#adding-a-featureclass-to-a-featuredataset)<br>
+* [Renaming a Table](ProSnippets-Geodatabase#renaming-a-table)<br>
+* [Adding fields to a FeatureClass](ProSnippets-Geodatabase#adding-fields-to-a-featureclass)<br>
+* [Adding a Field that uses a domain](ProSnippets-Geodatabase#adding-a-field-that-uses-a-domain)<br>
+* [Removing fields from a Table](ProSnippets-Geodatabase#removing-fields-from-a-table)<br>
 

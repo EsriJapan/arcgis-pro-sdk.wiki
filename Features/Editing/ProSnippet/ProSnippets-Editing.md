@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -789,14 +789,14 @@ private void MyRowCreatedEvent(RowChangedEventArgs obj)
   var parentEditOp = obj.Operation;
 
   // set up some attributes
-  var attribues = new Dictionary<string, object> { };
-  attribues.Add("Layer", "Parcels");
-  attribues.Add("Description", "OID: " + obj.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
+  var attribs = new Dictionary<string, object> { };
+  attribs.Add("Layer", "Parcels");
+  attribs.Add("Description", "OID: " + obj.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
 
   //create a record in an audit table
   var sTable = MapView.Active.Map.FindStandaloneTables("EditHistory").First();
   var table = sTable.GetTable();
-  parentEditOp.Create(table, attribues);
+  parentEditOp.Create(table, attribs);
 }
 ```
   
@@ -1126,7 +1126,7 @@ internal class ConstructionTool1 : MapTool
 
 ## Snapping
 
-### Configure Snapping (Turn Snapping on or off)
+### Configure Snapping - Turn Snapping on or off
 ```cs
 //enable snapping
 ArcGIS.Desktop.Mapping.Snapping.IsEnabled = true;
@@ -1136,7 +1136,7 @@ ArcGIS.Desktop.Mapping.Snapping.IsEnabled = true;
 ArcGIS.Desktop.Mapping.Snapping.IsEnabled = false;
 ```
   
-### Configure Snapping (Application SnapModes)
+### Configure Snapping - Application SnapModes
 ```cs
 // set only Point and Edge snapping modes, clear everything else
 ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(SnapMode.Point, SnapMode.Edge); 
@@ -1161,7 +1161,7 @@ bool isOn = ArcGIS.Desktop.Mapping.Snapping.GetSnapMode(SnapMode.Vertex);
 
 ```
   
-### Configure Snapping (Layer Snappability)
+### Configure Snapping - Layer Snappability
 ```cs
 // is the layer snappable?
 bool isSnappable = fLayer.IsSnappable;
@@ -1190,7 +1190,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Configure Snapping (LayerSnapModes)
+### Configure Snapping - LayerSnapModes
 ```cs
 layerList = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>();
 
@@ -1260,7 +1260,7 @@ ArcGIS.Desktop.Mapping.Snapping.SetLayerSnapModes(layerList, false);
 
 ```
   
-### Configure Snapping (Combined Example)
+### Configure Snapping - Combined Example
 ```cs
 // interested in only snapping to the vertices of a specific layer of interest and not the vertices of other layers
 //  all other snapModes should be off.
@@ -1298,6 +1298,11 @@ snapOptions.SnapToSketchEnabled = true;
 snapOptions.XYTolerance = 100;
 snapOptions.ZToleranceEnabled = true;
 snapOptions.ZTolerance = 0.6;
+
+// snapTip
+snapOptions.ShowSnapTip = true;
+snapOptions.GeometricFeedbackColor = ColorFactory.Instance.RedRGB;
+
 ArcGIS.Desktop.Mapping.Snapping.SetOptions(myMap, snapOptions);
 
 ```
@@ -1519,6 +1524,22 @@ QueuedTask.Run(() =>
   var newTemplate = annoLayer.CreateTemplate("new anno template", "description", insp, defaultTool, tags, toolFilter);
 });
 
+```
+  
+### Active Template Changed
+```cs
+ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEvent.Subscribe(OnActiveTemplateChanged);
+
+async void OnActiveTemplateChanged(ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEventArgs args)
+{
+  // return if incoming template is null
+  if (args.IncomingTemplate == null)
+    return;
+
+  // Activate two-point line tool for Freeway template in the Layers map
+  if (args.IncomingTemplate.Name == "Freeway" && args.IncomingMapView.Map.Name == "Layers")
+    await args.IncomingTemplate.ActivateToolAsync("esri_editing_SketchTwoPointLineTool");
+}
 ```
   
 

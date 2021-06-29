@@ -8,8 +8,8 @@
 * [Gets all the reports in the current project](ProSnippets-Reports#gets-all-the-reports-in-the-current-project)<br>
 * [Get a specific report](ProSnippets-Reports#get-a-specific-report)<br>
 * [Open a Report project item in a new view](ProSnippets-Reports#open-a-report-project-item-in-a-new-view)<br>
-* [Activate a already open report view](ProSnippets-Reports#activate-a-already-open-report-view)<br>
-* [Reference the active layout view](ProSnippets-Reports#reference-the-active-layout-view)<br>
+* [Activate an already open report view](ProSnippets-Reports#activate-an-already-open-report-view)<br>
+* [Reference the active report view](ProSnippets-Reports#reference-the-active-report-view)<br>
 * [Refresh the report view](ProSnippets-Reports#refresh-the-report-view)<br>
 * [Zoom to whole page](ProSnippets-Reports#zoom-to-whole-page)<br>
 * [Zoom to specific location on Report view](ProSnippets-Reports#zoom-to-specific-location-on-report-view)<br>
@@ -36,10 +36,12 @@
 #### [Report Elements](ProSnippets-Reports#report-elements)
 
 * [Get various Report sections](ProSnippets-Reports#get-various-report-sections)<br>
-* [Select the fields in a report](ProSnippets-Reports#select-the-fields-in-a-report)<br>
-* [Select elements in the Report Page Footer](ProSnippets-Reports#select-elements-in-the-report-page-footer)<br>
-* [Get selected Fields](ProSnippets-Reports#get-selected-fields)<br>
+* [Select elements](ProSnippets-Reports#select-elements)<br>
+* [Select all elements](ProSnippets-Reports#select-all-elements)<br>
+* [Get selected elements](ProSnippets-Reports#get-selected-elements)<br>
 * [Zoom to selected elements](ProSnippets-Reports#zoom-to-selected-elements)<br>
 * [Clear element selection](ProSnippets-Reports#clear-element-selection)<br>
+* [Find specific elements in the report based on their Name.](ProSnippets-Reports#find-specific-elements-in-the-report-based-on-their-name)<br>
+* [Delete Elements](ProSnippets-Reports#delete-elements)<br>
 * [Create a new field in the report](ProSnippets-Reports#create-a-new-field-in-the-report)<br>
 

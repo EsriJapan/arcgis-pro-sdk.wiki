@@ -9,7 +9,10 @@
 
 #### [Create Graphic Elements](ProSnippets-GraphicsLayers#create-graphic-elements)
 
-* [Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#graphic-element-using-cimgraphic)<br>
+* [Point Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#point-graphic-element-using-cimgraphic)<br>
+* [Line Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#line-graphic-element-using-cimgraphic)<br>
+* [Polygon Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#polygon-graphic-element-using-cimgraphic)<br>
+* [Multi-point Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#multi-point-graphic-element-using-cimgraphic)<br>
 * [Graphic Element using CIMSymbol](ProSnippets-GraphicsLayers#graphic-element-using-cimsymbol)<br>
 * [Text Graphic Element](ProSnippets-GraphicsLayers#text-graphic-element)<br>
 * [Bulk Graphics creation](ProSnippets-GraphicsLayers#bulk-graphics-creation)<br>

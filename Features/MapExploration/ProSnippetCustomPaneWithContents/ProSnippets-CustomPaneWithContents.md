@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[CustomPaneWithContents sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/CustomPaneWithContents)
+[CustomPaneWithContents sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/CustomPaneWithContents)
 
   
 ```
@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Exploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/11/2020
-ArcGIS Pro:    2.7
+Date:          5/5/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -61,6 +61,8 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td><span title="esri_core_editPasteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>Name: Paste<br/>ID: esri_core_editPasteButton</td></tr>
 <tr><td><span title="esri_core_editPasteSpecialButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>Name: Paste Special<br/>ID: esri_core_editPasteSpecialButton</td></tr>
 <tr><td><span title="esri_core_exitApplicationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close16.png"></span></td><td>Name: Exit<br/>ID: esri_core_exitApplicationButton</td></tr>
+<tr><td></td><td>Name: Export<br/>ID: esri_core_exportContext</td></tr>
+<tr><td></td><td>Name: Group<br/>ID: esri_core_groupContext</td></tr>
 <tr><td></td><td>Name: Hide Pop-ups<br/>ID: esri_core_HideItemTooltips</td></tr>
 <tr><td><span title="esri_core_newFolderButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderNew32.png"></span></td><td>Name: Folder<br/>ID: esri_core_newFolderButton</td></tr>
 <tr><td><span title="esri_core_newProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectNew16.png"></span></td><td>Name: New<br/>ID: esri_core_newProjectButton</td></tr>
@@ -73,6 +75,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td><span title="esri_core_previewPrevExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td><td>Name: Previous Extent<br/>ID: esri_core_previewPrevExtentButton</td></tr>
 <tr><td><span title="esri_core_previewZoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td><td>Name: Zoom Full Extent<br/>ID: esri_core_previewZoomFullButton</td></tr>
 <tr><td><span title="esri_core_previewZoomToSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected16.png"></span></td><td>Name: Zoom To Selection<br/>ID: esri_core_previewZoomToSelectionButton<br/>Condition: esri_core_previewZoomToSelectionButton</td></tr>
+<tr><td></td><td>Name: Print<br/>ID: esri_core_printContext</td></tr>
 <tr><td></td><td>Name: Columns<br/>ID: esri_core_projectDetailsView<br/>Condition: esri_core_resourcesPane</td></tr>
 <tr><td><span title="esri_core_projectTilesView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewGallery32.png"></span></td><td>Name: Tiles<br/>ID: esri_core_projectTilesView<br/>Condition: esri_core_resourcesPane</td></tr>
 <tr><td><span title="esri_core_projectViewClearSort"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Default Sort<br/>ID: esri_core_projectViewClearSort<br/>Condition: esri_core_resourcesPane</td></tr>
@@ -96,9 +99,12 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td><span title="esri_core_sortDate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Date<br/>ID: esri_core_sortDate</td></tr>
 <tr><td><span title="esri_core_sortKey"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Key<br/>ID: esri_core_sortKey</td></tr>
 <tr><td><span title="esri_core_sortName"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Name<br/>ID: esri_core_sortName</td></tr>
+<tr><td><span title="esri_core_sortPath"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Path<br/>ID: esri_core_sortPath</td></tr>
+<tr><td><span title="esri_core_sortSize"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Size<br/>ID: esri_core_sortSize</td></tr>
 <tr><td><span title="esri_core_sortType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td><td>Name: Type<br/>ID: esri_core_sortType</td></tr>
 <tr><td><span title="esri_core_syncPortalItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOnlineSync16.png"></span></td><td>Name: Update<br/>ID: esri_core_syncPortalItemButton</td></tr>
 <tr><td><span title="esri_core_undoButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td><td>Name: Undo<br/>ID: esri_core_undoButton</td></tr>
+<tr><td></td><td>Name: Ungroup<br/>ID: esri_core_ungroupContext</td></tr>
 <tr><td><span title="esri_core_unlinkPortalItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOverlayLinked16.png"></span></td><td>Name: Unlink<br/>ID: esri_core_unlinkPortalItemButton</td></tr>
 <tr><td><span title="esri_itemInfoRefreshButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td><td>Name: Refresh<br/>ID: esri_itemInfoRefreshButton</td></tr>
 </table>
@@ -117,7 +123,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <table class="tg table table-bordered table-striped">
 
 <tr><td><span title="esri_core_CommandSearchControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: CommandSearch<br/>ID: esri_core_CommandSearchControl</td></tr>
-<tr><td><span title="esri_core_notificationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: test<br/>ID: esri_core_notificationControl</td></tr>
+<tr><td><span title="esri_core_notificationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>ID: esri_core_notificationControl</td></tr>
 <tr><td><span title="esri_core_redoHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_16.png"></span></td><td>Name: Redo<br/>ID: esri_core_redoHistory</td></tr>
 <tr><td><span title="esri_core_signOnControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: Not Signed In<br/>ID: esri_core_signOnControl</td></tr>
 <tr><td><span title="esri_core_undoHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_16.png"></span></td><td>Name: Undo<br/>ID: esri_core_undoHistory</td></tr>

@@ -142,10 +142,10 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
 
 #### Where can I find the wiki documentation for a previous release of the SDK?
-Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
+Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
 
 <!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
 <!--
@@ -187,7 +187,7 @@ In Visual Studio enable/disable auto-updates per extension in Tools -> Extension
 
 #### How do I revert back to an older version of ArcGIS Pro SDK?
 
-Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
+Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/esri/arcgis-pro-sdk/releases
 
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 
@@ -227,6 +227,16 @@ The ArcGIS Pro SDK for .NET is certified on Visual Studio 2017 and Visual Studio
 This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (December 2019), the latest version of C# using the .NET Framework, 4.8, available with Visual Studio 2019, is version 7.3. Note: C# 7.3 requires update 7 with Visual Studio 2017.
 
 ### Diagnosing Issues
+
+#### Why do I get this compiler warning about mismatched processor architecture when I build my existing add-ins with ArcGIS Pro 2.8 or higher?
+
+"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
+
+Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+
+#### Starting at ArcGIS Pro 2.8,  when opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
+
+Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543) for more information.
 
 #### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
 
