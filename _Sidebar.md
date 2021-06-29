@@ -78,10 +78,14 @@
 * [ProGuide: Configurations (_ja)](ProGuide-Configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
-
+<!--
 * [ProGuide: The Ribbon, Tabs and Groups](ProGuide-Ribbon-Tabs-and-Groups)
 * [ProGuide: Buttons](ProGuide-Buttons)
 * [ProGuide: Label Controls](ProGuide-Label-Controls)
+-->
+* [ProGuide: The Ribbon, Tabs and Groups (_ja)](ProGuide-Ribbon-Tabs-and-Groups)
+* [ProGuide: Buttons (_ja)](ProGuide-Buttons)
+* [ProGuide: Label Controls (_ja)](ProGuide-Label-Controls)
 * [ProGuide: Checkboxes](ProGuide-Checkboxes)
 * [ProGuide: Edit Boxes](ProGuide-Edit-Boxes)
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
