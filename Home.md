@@ -652,7 +652,7 @@ SDK リソースのアップデート には、以下のものが含まれます
 -->
 * [ProConcepts: Framework](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Framework)
 * [ProConcepts: Project Content and Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
-* [ProConcepts: DDL](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-DDL)
+* [ProConcepts: DDL](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-DDL)
 * [ProConcepts: Map Authoring](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
 * [ProConcepts: Reports](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Reports)
 * [ProConcepts: Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)

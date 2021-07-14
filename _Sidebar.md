@@ -146,8 +146,12 @@
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProSnippets: Topology](ProSnippets-Topology)
+<!--
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: DDL](ProConcepts-DDL)
+-->
+* [ProConcepts: Geodatabase (_ja)](ProConcepts-Geodatabase)
+* [ProConcepts: DDL (_ja)](ProConcepts-DDL)
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
 * [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
