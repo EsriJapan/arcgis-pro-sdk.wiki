@@ -172,7 +172,7 @@ DDL ルーチンは、同等のジオプロセシングツールと同じ理由�
 <!--
 Each `Create` method returns a `Token` object.  These tokens are used when you need to specify dependencies between DDL operations.  For example, the [`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) routine returns a [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html).  A developer could then create one or more feature classes, using [`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html).  The `FeatureDatasetDescription` would be created from the `FeatureDatasetToken`.  In this way, a single call to `SchemaBuilder.Build` could create two tables and a relationship class between them. See the [Feature Datasets](#feature-datasets) section below for a code example of this scenario.
 -->
-各 `Create` メソッドは `Token` オブジェクトを返します。これらのトークンは、DDL 操作間の依存関係を指定する必要がある場合に使用されます。例えば，[`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) ルーチンは [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html) を返します。開発者は、[Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html) を用いて、1つまたは複数のフィーチャクラスを作成することができます。`FeatureDatasetDescription` は `FeatureDatasetToken ` から生成されます。このようにして、`SchemaBuilder.Build` を1回呼び出すだけで、2つのテーブルとそれらの間のリレーションクラスを作成することができます。このシナリオのコード例については、以下の [フィーチャ データセット](#フィーチャ-データセット) セクションを参照してください。
+各 `Create` メソッドは `Token` オブジェクトを返します。これらのトークンは、DDL 操作間の依存関係を指定する必要がある場合に使用されます。例えば，[`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) ルーチンは [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html) を返します。開発者は、[`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html) を用いて、1つまたは複数のフィーチャクラスを作成することができます。`FeatureDatasetDescription` は `FeatureDatasetToken ` から生成されます。このようにして、`SchemaBuilder.Build` を1回呼び出すだけで、2つのテーブルとそれらの間のリレーションクラスを作成することができます。このシナリオのコード例については、以下の [フィーチャ データセット](#フィーチャ-データセット) セクションを参照してください。
 
 <!--
 ## Tables and Feature Classes
@@ -476,9 +476,9 @@ Existing feature classes can be added and removed from a feature dataset using [
 
 Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html).
 -->
-既存のフィーチャクラスをフィーチャ データセットに追加したり削除したりするには、それぞれ [AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40918.html) と [RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40933.html) を使います。
+既存のフィーチャクラスをフィーチャ データセットに追加したり削除したりするには、それぞれ [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40918.html) と [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40933.html) を使います。
 
-最後に、[SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) を使って、フィーチャ データセットの名前を変更することができます。
+最後に、[`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) を使って、フィーチャ データセットの名前を変更することができます。
 
 <!--
 ## Geodatabases
@@ -495,7 +495,7 @@ Creating and deleting file geodatabases follow a slightly different pattern than
 
 If a file geodatabase is in use, it cannot be deleted.  All geodatabase objects that refer to the file geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 -->
-ファイル ジオデータベースの作成と削除は、他の DDL 操作とは若干異なるパターンで行われます。ファイル ジオデータベースの作成と削除には、[CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) と [DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) という SchemaBuilder クラスの静的ルーチンが使用されます。両方のルーチンは、[FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) を引数として取ります。
+ファイル ジオデータベースの作成と削除は、他の DDL 操作とは若干異なるパターンで行われます。ファイル ジオデータベースの作成と削除には、[`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) と [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) という SchemaBuilder クラスの静的ルーチンが使用されます。両方のルーチンは、[`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) を引数として取ります。
 
 ファイル ジオデータベースが使用されている場合、それを削除することはできません。 ファイル ジオデータベース、またはその中のデータセットや行を参照するすべてのジオデータベース オブジェクトは、削除する前に破棄しなければなりません。
 
@@ -519,11 +519,11 @@ The code below shows an example of creating a memory geodatabase called "MyMemor
 -->
 ArcGIS Pro は、メモリ ジオデータベースの概念をサポートしています。多くの場合、メモリ ジオデータベースは、オンディスク フォーマットへの書き込みよりも大幅に高速です。メモリに書き込まれたデータは一時的なものであり、アプリケーションを閉じると削除されます。メモリ ジオデータベースはシステムの物理メモリに保存されており、大きなデータセットをワークスペースに書き込むと、システムのメモリが不足する可能性があります。
 
-> ジオプロセシングは [2種類のメモリ ジオデータベース]（https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm）をサポートしています。Pro SDK は、従来の  `in_memory` ワークスペースではなく、`memory` バリアントのみをサポートします。
+> ジオプロセシングは [2種類のメモリ ジオデータベース](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm) をサポートしています。Pro SDK は、従来の  `in_memory` ワークスペースではなく、`memory` バリアントのみをサポートします。
 
-メモリ ジオデータベースを作成するには、最初に [`MemoryConnectionProperties`]（https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html）オブジェクトを作成します。このクラスには2つのコンストラクターがあります。デフォルトのコンストラクターは、ジオプロセシングで使用されるのと同じ `memory` ジオデータベースへのポインタを返します。2番目のコンストラクターは文字列を取ります。「memory」を渡すと、ジオプロセシングの `memory` ワークスペースへのポインタも返されます。別の値を渡すと、指定した名前で一意のメモリ ジオデータベースが作成されます。（文字列の「in_memory」は、サポートされていない `in_memory` ワークスペースとの混同を避けるために、エラーを生成します。）
+メモリ ジオデータベースを作成するには、最初に [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html) オブジェクトを作成します。このクラスには2つのコンストラクターがあります。デフォルトのコンストラクターは、ジオプロセシングで使用されるのと同じ `memory` ジオデータベースへのポインタを返します。2番目のコンストラクターは文字列を取ります。「memory」を渡すと、ジオプロセシングの `memory` ワークスペースへのポインタも返されます。別の値を渡すと、指定した名前で一意のメモリ ジオデータベースが作成されます。（文字列の「in_memory」は、サポートされていない `in_memory` ワークスペースとの混同を避けるために、エラーを生成します。）
 
-`MemoryConnectionProperties` オブジェクトが作成されると、`SchemaBuilder` クラスの静的ルーチン [`CreateGeodatabase`]（https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72612 .html）および[`DeleteGeodatabase`]（https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72614.html）を使用して、メモリ ジオデータベースを作成および削除できます。
+`MemoryConnectionProperties` オブジェクトが作成されると、`SchemaBuilder` クラスの静的ルーチン [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72612.html) および [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72614.html) を使用して、メモリ ジオデータベースを作成および削除できます。
 
 ジオデータベースが作成された後、通常の DDL ルーチンを使用して、ジオデータベース内にテーブルとフィーチャクラスを作成できます。
 
