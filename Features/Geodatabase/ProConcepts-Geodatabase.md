@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:         04/08/2020
-ArcGIS Pro:    2.8
+Date:          09/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -36,6 +36,7 @@ Visual Studio: 2017, 2019
   * [Shapefile](#shapefile)<br>
     * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
     * [Field and index restrictions](#field-and-index-restrictions)
+  * [CAD Files](#cad-files)
 * [Working with feature data](#working-with-feature-data)<br>
   * [Datasets](#datasets)<br>
     * [Table](#table) <br>
@@ -93,6 +94,7 @@ Visual Studio: 2017, 2019
   * [シェープファイル](#シェープファイル)<br>
     * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
     * [フィールドとインデックスの制限](#フィールドとインデックスの制限)
+  * [CAD ファイル](#cad-ファイル)
 * [フィーチャデータの操作](#フィーチャ-データの操作)<br>
   * [データセット](#データセット)<br>
     * [テーブル](#テーブル) <br>
@@ -760,6 +762,38 @@ Additionally, field names are restricted to 10 characters, and, as previously me
 さらに、フィールド名は10文字に制限されており、前述のように、エイリアス名とモデル名はサポートされていません。
 
 <!--
+### CAD Files
+-->
+### CAD ファイル
+
+<!--
+The Pro SDK also supports CAD file workspaces, created from a directory containing CAD files.  CAD datasets are read-only, and are based on a single DXF, DWG or DGN file.  CAD files may be related to ancillary files for spatial references (PRJ) or coordinate transformations (WLD).  
+
+A CAD file workspace can be opened using the [FileSystemDatastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15342.html) constructor, which takes a [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15333.html) whose constructor is specified as [FileSystemDatastoreType.Cad](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15327.html):
+-->
+Pro SDK は、CAD ファイルを含むディレクトリから作成される CAD ファイル ワークスペースもサポートしています。 CAD データセットは読み取り専用で、単一の DXF、DWG、DGN ファイルをベースにしています。 CAD ファイルは、空間参照（PRJ）や座標変換（WLD）のための補助ファイルと関連している場合があります。 
+
+CAD ファイルのワークスペースは、[FileSystemDatastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15342.html) のコンストラクタで開くことができます。このコンストラクタは、コンストラクタで [FileSystemDatastoreType.Cad](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15327.html) が指定される [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15333.html) を受け取ります。
+
+```cs
+FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new Uri("path\\to\\CAD \\directory"), FileSystemDatastoreType.Cad);
+FileSystemDatastore cadDatastore = new FileSystemDatastore(connectionPath);
+```
+
+<!--
+The [OpenDataset&lt;T&gt;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15345.html) generic method can be used to open a a particular CAD file as a [`CadDataset`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73155.html).  _T_ must be _CadDataset_.  If T is any other types, an InvalidOperationException will be thrown. 
+
+CAD datasets are interpreted by default into POINTS, POLYLINES, POLYGON, MULTIPATCH and ANNOTATION feature classes based on their geometric type.  Feature attributes are assembled from select CAD entity properties into memory as a virtual table.  The source geometry may be included in more than one of the default feature classes. For example, all of the features in the POLYGONS feature class are also represented in the POLYLINES feature class.  In the case of AutoCAD files, the DWG file might contain explicit ArcGIS feature classes that were created with ArcGIS for AutoCAD or from data exported from ArcGIS Desktop.  In this case feature attributes are encoded from the original GIS feature attribute data, or GIS data added from ArcGIS for AutoCAD.
+
+Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15344.html), which returns a [`CadDatasetDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73165.html) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
+-->
+[OpenDataset&lt;T&gt;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15345.html) というジェネリックなメソッドを使うことで、特定の CAD ファイルを [`CadDataset`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73155.html) として開くことができます。_T_ は _CadDataset_ でなければなりません。もし T が他のタイプであると、InvalidOperationException がスローされます。
+
+CAD データセットは、デフォルトでは、ジオメトリ的なタイプに基づいて、POINTS、POLYLINES、POLYGON、MULTIPATCH、ANNOTATION の各フィーチャ クラスに解釈されます。 フィーチャの属性は、選択された CAD エンティティのプロパティから、仮想テーブルとしてメモリに組み立てられます。 ソースジオメトリは、複数のデフォルト フィーチャ クラスに含まれる場合があります。例えば、POLYGONS フィーチャ クラスに含まれる全てのフィーチャは、POLYLINES フィーチャ クラスにも表現されます。 AutoCAD ファイルの場合、DWG ファイルには、ArcGIS for AutoCAD で作成された、または ArcGIS Desktop からエクスポートされたデータから作成された明示的な ArcGIS フィーチャ クラスが含まれている場合があります。この場合、フィーチャ属性は、オリジナルの GIS フィーチャ属性データ、または ArcGIS for AutoCAD から追加された GIS データからエンコードされます。
+
+利用可能なフィーチャ クラスのリストを含む CAD データセットに関するメタデータは、[GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15344.html) を呼び出すことで取得でき、[`CadDatasetDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73165.html) オブジェクトが返されます。CAD ファイル内の個々のフィーチャークラスは、`CadDataset` の `OpenDataset` メソッドで開くことができます。
+
+<!--
 ## Working with feature data
 -->
 ## フィーチャ データの操作
@@ -1280,11 +1314,11 @@ using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClas
 <!--
 [Subtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) are a way to partition objects in a single table into groups with similar rules and behavior. Although subtypes share a common set of fields, each group can have its own attribute and relationship rules, as well as different default values at creation time. An example of this is parcels of land that are often divided into residential, commercial, and industrial subtypes. Subtypes are defined for a single table or feature class and cannot be shared.
 
-Subtypes for the table or feature class can be obtained via [TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html) and [TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html). Using the [GetSubtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7740.html) method returns a read-only list of [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) objects. Each [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) object provides access to the subtype code and the subtype name.
+Subtypes for the table or feature class can be obtained via [TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html) and [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html). Using the [GetSubtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7740.html) method returns a read-only list of [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) objects. Each [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) object provides access to the subtype code and the subtype name.
 -->
 [Subtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) は、単一のテーブル内のオブジェクトを、同様のルールと動作を持つグループに分割する方法です。サブタイプは共通のフィールドセットを共有しますが、各グループは独自の属性とリレーションシップルール、および作成時の異なるデフォルト値を持つことができます。この例は、住宅、商業、および工業用のサブタイプに分割されることが多い土地区画です。サブタイプは単一のテーブルまたはフィーチャクラスに対して定義されており、共有することはできません。
 
-テーブルまたはフィーチャクラスのサブタイプは、[TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html) および [TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html) を介して取得できます。[GetSubtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7740.html) メソッドを使用すると、[subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) オブジェクトの読み取り専用リストが返されます。各 [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) オブジェクトは、サブタイプコードとサブタイプ名へのアクセスを提供します。
+テーブルまたはフィーチャクラスのサブタイプは、[TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7722.html) および [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html) を介して取得できます。[GetSubtypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7740.html) メソッドを使用すると、[subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) オブジェクトの読み取り専用リストが返されます。各 [subtype](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7695.html) オブジェクトは、サブタイプコードとサブタイプ名へのアクセスを提供します。
 
 ```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))

@@ -14,8 +14,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021    
-ArcGIS Pro:    2.8
+Date:          9/28/2021    
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
  ```
 
@@ -80,9 +80,12 @@ Visual Studio: 2017, 2019
    * [Suggested commands](#suggested-commands)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
+  * [WebViewBrowser control](#webviewbrowser-control)
   * [ChromiumWebBrowser](#chromiumwebbrowser)
+      * [ChromiumWebBrowser has been deprecated at 2.9](#chromiumwebbrowser-deprecated-at-29)
     * [Custom Schemes](#custom-schemes)
   * [Circular animation](#circular-animation)
+    * [Info button](#info-button)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
   * [TabIndicator](#tabindicator)
@@ -178,9 +181,12 @@ Visual Studio: 2017, 2019
    * [コマンドのサジェスト](#コマンドのサジェスト)
 * [UI コントロール](#ui-コントロール)
   * [ハンバーガー ボタン](#ハンバーガー-ボタン)
+  * [WebViewBrowser コントロール](#webviewbrowser-コントロール)
   * [ChromiumWebBrowser](#chromiumwebbrowser)
+    * [ChromiumWebBrowser は 2.9 で非推奨になりました](#chromiumwebbrowser-29-での非推奨)
     * [カスタム スキーム](#カスタム-スキーム)
   * [円形アニメーション](#円形アニメーション)
+    * [Info ボタン](#info-ボタン)
   * [メッセージ ラベル](#メッセージ-ラベル)
   * [検索テキストボックス](#検索テキストボックス)
   * [TabIndicator](#tabindicator)
@@ -331,10 +337,10 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 ![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 <!--
-Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK Nuget. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
+Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 -->
 
-プラグイン自体の中では、Pro ArcGIS.Core APIのみにアクセスできます（Proアセンブリに関して）。`ArcGIS.Desktop.xxxxx` エクステンション API からクラスインスタンスにアクセスしようとすると、Proアプリケーションがクラッシュします。`ArcGIS.Desktop.xxxxx` エクステンション API dll参照をプラグインに追加して、Pro SDK Nugetを含めることはできません。プラグインにアクセスするには（たとえば、レイヤーを作成するため、プラグインから行を取得するためのクエリなど）、ArcGIS.Core.Data APIを介してプラグインをインスタンス化する別のPro アドインが必要です。このパターンを説明する完全に実装されたプラグインとアドインについては、[Simple Point Plugin](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) サンプルを参照してください。
+プラグイン自体の中では、Pro ArcGIS.Core APIのみにアクセスできます（Proアセンブリに関して）。`ArcGIS.Desktop.xxxxx` エクステンション API からクラスインスタンスにアクセスしようとすると、Proアプリケーションがクラッシュします。`ArcGIS.Desktop.xxxxx` エクステンション API dll参照をプラグインに追加して、Pro SDK NuGetを含めることはできません。プラグインにアクセスするには（たとえば、レイヤーを作成するため、プラグインから行を取得するためのクエリなど）、ArcGIS.Core.Data APIを介してプラグインをインスタンス化する別のPro アドインが必要です。このパターンを説明する完全に実装されたプラグインとアドインについては、[Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) サンプルを参照してください。
 
 <!--
 ## Display End user license agreement, EULA, with Addin installation  
@@ -1117,12 +1123,11 @@ A particular category may also allow participants in the category to provide cus
   ...
 ```
 <!--
-&#40;The complete example can be found in the [Editor Construction Tool With Options sample](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml)&#41;
+&#40;The complete example can be found in the [Editor Construction Tool With Options sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml)&#41;
 -->
-&#40;完全な例は [Editor Construction Tool With Options sample](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml) にあります&#41;
+&#40;完全な例は [Editor Construction Tool With Options sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml) にあります&#41;
 
 #### insertComponent
-
 <!--
 While commands use the `categoryRefID` attribute (basically most any DAML element that can be hosted on the ribbon is considered a command but the most common commands are buttons and tools), custom content that needs to register in a category uses an `<insertComponent ...>` element. 
 
@@ -1958,6 +1963,7 @@ The *IsEditable* and *IsReadOnly* attributes specify how the ComboBox behaves.
 コンボボックスを使用すると、ユーザーはドロップダウンリストから項目を選択するか、オプションでコントロールのテキストボックスに新しいテキストを入力できます。ComboBoxには通常、ComboBoxItemオブジェクトのコレクションが含まれますが、任意のタイプ（文字列や画像など）のオブジェクトのコレクションを含めることができます。
 
 *IsEditable*と*IsReadOnly*属性は、ComboBoxの動作を指定します。
+
 <!--
 <table>
 <tr>
@@ -3026,10 +3032,105 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 
 ![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
+<!--
+### WebViewBrowser control
+-->
+### WebViewBrowser コントロール
+
+<!--
+ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. WebViewBrowser is also the replacement control for any existing usages of `ChromiumWebBrowser` and the CefSharp browser in general. To use the control:  
+ * Add references to the following **ArcGIS Pro** Microsoft WebView2 assemblies (do not use the WebView2 NuGet):
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
+
+Set Copy Local = **false** on the assembly references. Note: Consult the WebView2 manifest in the Pro bin\WebView folder for the current WebView2 fixed version runtime in use by ArcGIS Pro.
+
+ * Add a reference to the Pro WebViewBrowser control in your add-in UI xaml where needed (eg on a dockpane):
+-->
+ArcGIS Pro の [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74182.html) コントロールは、Microsoft の WebView2 コントロールをベースにした薄いラッパーであり、アドインの UI で使用するために提供されます。また、WebViewBrowser は、既存の `ChromiumWebBrowser` や CefSharp のブラウザの代替コントロールでもあります。このコントロールを使用するには、以下のようにします。 
+ * 以下の **ArcGIS Pro** Microsoft WebView2 アセンブリへの参照を追加します (WebView2 NuGet は使用しないでください)。
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
+
+アセンブリ参照の Copy Local = **false** を設定します。注：ArcGIS Pro で使用されている現在の WebView2 固定バージョンのランタイムについては、Pro bin\WebView フォルダ内の WebView2 マニフェストを参照してください。
+
+* 必要に応じて、アドイン UI xaml に Pro WebViewBrowser コントロールへの参照を追加します（例：ドックペイン上）。
+
+```xml
+ <UserControl x:Class="..."
+   ...
+   xmlns:fwk="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+   ...>
+   <UserControl.Resources>...</UserControl.Resources>
+   <Grid>
+     <Border BorderBrush="Red" BorderThickness="2,2">
+       <fwk:WebViewBrowser Source="{Binding SourceUri, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+     </Border>
+   </Grid>
+ </UserControl>
+```
+<!--
+and in the code behind (View Model):
+-->
+そして、そのコードビハインド（View Model）
+
+```cs
+private const string StartUri = "https://www.esri.com";
+private Uri _sourceUri = new Uri(StartUri);
+/// <summary>
+/// SourceUri is used to interface with the WebViewBrowser control
+/// </summary>
+public Uri SourceUri
+{
+	get { return _sourceUri; }
+	set
+	{
+		SetProperty(ref _sourceUri, value, () => SourceUri);
+		if (_sourceUri.AbsoluteUri != _navInput)
+		{
+			_navInput = _sourceUri.AbsoluteUri;
+			NotifyPropertyChanged(() => NavInput);
+		}
+	}
+}
+
+private string _navInput = "https://www.esri.com";
+/// <summary>
+/// NavInput is used to provide a text input field for navigation in the UI
+/// </summary>
+public string NavInput
+{
+	get { return _navInput; }
+	set
+	{
+		SetProperty(ref _navInput, value, () => NavInput);
+	}
+}
+```
+
+<!--
+**Note:** User data such as cookies, permissions, and cached resources of the WebViewBrowser Control goes to the user's data folder. Each user data folder is unique to a user and is created automatically by Microsoft's WebView2. The user data folder for WebView2 usually goes to `\{LocalApplicationData}\{ProductName}\WebView`. WebView's user data folder in ArcGIS Pro, therefore, is typically found at `C:\Users\{UserName}\AppData\Local\ESRI\ArcGISPro\WebView` depending on the path of your respective `{LocalApplicationData}` folder.
+
+A sample using the WebViewBrowser Control can be found at [WebViewBrowser Control](../../arcgis-pro-sdk-community-samples/tree/master/Framework/WebViewBrowser).
+-->
+**注:** WebViewBrowser Control のクッキー、パーミッション、キャッシュされたリソースなどのユーザーデータは、ユーザーのデータ フォルダに入ります。各ユーザ データ フォルダはユーザに固有のもので、Microsoft の WebView2 によって自動的に作成されます。WebView2 のユーザー データ フォルダは、通常、`\{LocalApplicationData}\{ProductName}\WebView` になります。ArcGIS Pro における WebView のユーザー データのフォルダは、`C:Users\{UserName}\AppDataLocal\ArcGISPro\WebView` となります（`{LocalApplicationData}` フォルダのパスに依存します）。
+
+WebViewBrowser コントロールを使用したサンプルは、[WebViewBrowser コントロール](../../arcgis-pro-sdk-community-samples/tree/master/Framework/WebViewBrowser) にあります。
+
 ### ChromiumWebBrowser
+
+<!--
+#### ChromiumWebBrowser: Deprecated at 2.9
+-->
+#### ChromiumWebBrowser: 2.9 での非推奨
+<!--
+The ChromiumWebBrowser Control has been deprecated starting with ArcGIS Pro release 2.9.  Please use the [WebViewBrowser control](#webviewbrowser-control) instead.
+-->
+ChromiumWebBrowser コントロールは、ArcGIS Pro リリース 2.9 から非推奨となりました。 代わりに [WebViewBrowser コントロール](#webviewbrowser-control) を使用してください。
+
 <!--
 ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27858.html) control provides a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control for use on your add-in UIs. To use the control:
- * Add references to the following **ArcGIS Pro** CEF sharp assemblies (do not use the CefSharp.Wpf nuget):
+ * Add references to the following **ArcGIS Pro** CEF sharp assemblies (do not use the CefSharp.Wpf NuGet):
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Wpf.dll
@@ -3040,7 +3141,7 @@ Set Copy Local = **false** on the assembly references. Note: You can find the cu
 -->
 ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27858.html)  コントロールは、アドイン UI で使用するために、基盤となるChromium Embedded Framework、CEF、CefSharp WPF Web ブラウザー コントロールのラッパーを提供します。コントロールを使用するには：
 
- * 次の **ArcGIS Pro** CEF Sharp アセンブリへの参照を追加します（CefSharp.Wpf nugetは使用しないでください）。：
+ * 次の **ArcGIS Pro** CEF Sharp アセンブリへの参照を追加します（CefSharp.Wpf NuGetは使用しないでください）。：
    * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.dll
    * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.Core.dll
    * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.Wpf.dll
@@ -3072,7 +3173,7 @@ Visual Studio デザイナーは、ソリューションビルド構成を**x64*
 <!--
 You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown is handled automatically for you by the control. If you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on your CefSharp assembly references and make sure they are set to **false** on each CefSharp assembly.
 
-If`/enablediagnostics` is specified as a [command line argument](ProGuide-Command-line-switches-for-ArcGISPro.exe) when using the Pro ChromiumWebBrowser control, a debug log file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory.
+If `/enablediagnostics` is specified as a [command line argument](ProGuide-Command-line-switches-for-ArcGISPro.exe) when using the Pro ChromiumWebBrowser control, a debug log file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory.
 -->
 Pro ChromiumWebBrowserコントロールを使用する場合、CEFフレームワークを明示的に [初期化またはシャットダウン](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) する必要はありません。CEF Frameworkの初期化とシャットダウンは、コントロールによって自動的に処理されます。UIの`InitializeComponent()`呼び出し内から例外が発生した場合は、CefSharpアセンブリ参照の Copy Local 設定を確認し、各CefSharpアセンブリでそれらが**false**に設定されていることを確認してください。
 
@@ -3200,6 +3301,26 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ![CircularAnimation](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
 <!--
+### Info button
+-->
+### Info ボタン
+<!--
+The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74500.html) is a 'more information' button showing a simple tooltip. 
+-->
+[Info ボタン コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74500.html) は、シンプルなツールチップを表示する「詳細情報」ボタンです。
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:InfoButton Margin="5" Header="Max Scale" 
+                  Description="This is the maximum amount of detail available at that extent for vector tile layers"/>
+
+```
+
+![InfoButton](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
+
+
+
+<!--
 ### Message label
 -->
 ### メッセージ ラベル
@@ -3309,19 +3430,19 @@ The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-re
 <!--
 To better support high resolution monitors, ArcGIS Pro uses vector icon images (xaml) to display content on the ribbon as these scale much better than rasters. High resolution monitors will always use xaml icons, when available, whereas low resolution monitors “typically use” xaml icons when scaling is set at 125% or more. Add-in developers can also continue to use png (raster) images as icons in the UI Controls on the ArcGIS Pro ribbon as normal. 
 
-The following steps describe how to use vector xaml icons in your add-ins for the ribbon using a DAML `<button ...>` as the example. The complete example can be found in the [XAML-Icons sample.](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
+The following steps describe how to use vector xaml icons in your add-ins for the ribbon using a DAML `<button ...>` as the example. The complete example can be found in the [XAML-Icons sample.](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
 
-1.	Create your icons as vector based xaml icons – Example: EvilGenius16.xaml and EvilGenius32.xaml in the [XAML-Icons sample](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml). These are the icons you want to use on your custom button on ArcGIS Pro’s ribbon.  You will need 2 versions of the xaml icons to support ArcGIS Pro dark and light themes. 
+1.	Create your icons as vector based xaml icons – Example: EvilGenius16.xaml and EvilGenius32.xaml in the [XAML-Icons sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml). These are the icons you want to use on your custom button on ArcGIS Pro’s ribbon.  You will need 2 versions of the xaml icons to support ArcGIS Pro dark and light themes. 
 2.	Add your dark theme xaml icons to the DarkImages folder. Add your light theme xaml icons to the Images folder (An Add-In or Configuration project in Visual Studio contains both an Images and a DarkImages folder.)  You should add regular pngs as well to support lower resolution scenarios.
 3.	Set the Build Action property of these xaml files to be “AddInContent”.
 4.	In your project’s Config.daml, locate the button element.  Change the button element’s smallImage and largeImage attributes from the default set by the SDK template to your `Images\<YourVectorImage><16 or 32>.xaml` (note: reference your xaml icons in the _**Images**_ folder not the DarkImages folder - also note the use of a backslash `\` for the path separator).
 -->
 高解像度モニターをより適切にサポートするために、ラスターよりもはるかに優れたスケーリングを行うため、ArcGIS Proはベクター アイコン イメージ（xaml）を使用して、リボンにコンテンツを表示します。高解像度モニターは、使用可能な場合は常にxamlアイコンを使用しますが、低解像度モニターは、スケーリングが125％以上に設定されている場合、xamlアイコンを使用します。アドイン開発者は、通常どおり、ArcGIS ProリボンのUIコントロールのアイコンとしてpng（ラスター）画像を引き続き使用できます。
 
-次の手順では、例として DAML `<button ...>` を使用して、リボンのアドインでベクターxamlアイコンを使用する方法について説明します。完全な例は、 [XAML-Icons サンプル](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
+次の手順では、例として DAML `<button ...>` を使用して、リボンのアドインでベクターxamlアイコンを使用する方法について説明します。完全な例は、 [XAML-Icons サンプル](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
 にあります。
 
-1.	ベクターベースのxamlアイコンとしてアイコンを作成します。例：[XAML-Icons サンプル](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) の EvilGenius16.xaml と EvilGenius32.xaml。これらは、ArcGIS Proのリボンのカスタムボタンで使用するアイコンです。ArcGIS Proの暗色テーマと淡色テーマをサポートするには、2つのバージョンのxamlアイコンが必要です。
+1.	ベクターベースのxamlアイコンとしてアイコンを作成します。例：[XAML-Icons サンプル](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) の EvilGenius16.xaml と EvilGenius32.xaml。これらは、ArcGIS Proのリボンのカスタムボタンで使用するアイコンです。ArcGIS Proの暗色テーマと淡色テーマをサポートするには、2つのバージョンのxamlアイコンが必要です。
 2.	暗色テーマのxamlアイコンをDarkImagesフォルダーに追加します。淡色テーマのxamlアイコンをImagesフォルダーに追加します（Visual Studioのアドインまたは構成プロジェクトにはImagesフォルダーとDarkImagesフォルダーの両方が含まれます）。低解像度のシナリオをサポートするには、通常のpngも追加する必要があります。
 3.	これらのxamlファイルのビルド アクション プロパティを「AddInContent」に設定します。
 4.	プロジェクトのConfig.damlで、button要素を見つけます。ボタン要素のsmallImage属性とlargeImage属性をSDKテンプレートで設定されたデフォルトから `Images\<ベクター イメージ><16 または 32>.xaml` に変更します（注：DarkImagesフォルダーではなく _**Images**_ フォルダーのxamlアイコンを参照してください。パス区切り文字に `\` を使用していることにも注意してください）。
@@ -3450,7 +3571,7 @@ PublishAsyncメソッドは、すぐに処理する必要のないタスクを�
 <!--
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
 -->
-最小またはデフォルトサブスクリプションの場合、サブスクライバーは、イベント通知を受信する適切な署名を使用してコールバックメソッドを提供する必要があります。たとえば、**LayerSelectionChangedEvent**のハンドラーでは、次のようにメソッドが文字列パラメーターを受け取る必要があります。
+最小またはデフォルトサブスクリプションの場合、サブスクライバーは、イベント通知を受信する適切な署名を使用してコールバックメソッドを提供する必要があります。たとえば、**LayerSelectionChangedEvent** のハンドラーでは、次のようにメソッドが文字列パラメーターを受け取る必要があります。
 ```C#
   FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(
                                                                   OnLayerSelectionChanged);
@@ -3817,11 +3938,11 @@ In this example, a custom DropHandler is registered in the config.daml for excel
   </dropHandlers>
 ```
 <!--
-The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
+The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
-Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
+Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
 -->
-Excelデータのカスタムハンドラーの完全な実装は、Pro SDKの[ExcelDropHandler](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)サンプルにあります。
+Excelデータのカスタムハンドラーの完全な実装は、Pro SDKの[ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)サンプルにあります。
 
 注：Pro SDKは、Config.damlエントリを自動的に生成し、関連するDropHandlerBase実装をスタブ化するアイテムテンプレート [ArcGIS Pro ドロップ ハンドラー](https://github.com/Esrijapan/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88)を提供します。
 
@@ -3904,11 +4025,11 @@ and in the code behind:
 
 ```
 <!--
-The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
+The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
 Note: You can optionally change the drag adorner, which is a transparent image that shows a preview of the data being dragged, by setting the attached property *DragAdornerTemplate*.
 -->
-上に示したドラッグアンドドロップの完全なサンプルは、[DragAndDrop](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)からアクセスできます。
+上に示したドラッグアンドドロップの完全なサンプルは、[DragAndDrop](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)からアクセスできます。
 
 注：添付プロパティ*DragAdornerTemplate*を設定することにより、ドラッグされているデータのプレビューを表示する透明な画像であるドラッグ装飾をオプションで変更できます。
 ```xml
@@ -3953,7 +4074,8 @@ The Quick Access Toolbar (QAT) is a small, customizable toolbar that exposes a c
 -->
 クイックアクセスツールバー（QAT）は、アプリケーションによって指定された、またはユーザーによって選択されたコマンドのコレクションを公開する、小さくカスタマイズ可能なツールバーです。ツールバーはデフォルトでアプリケーションの左上隅に表示されますが、ユーザーはリボンの下に移動できます。QATには、ユーザーがツールバーのコマンドを非表示（または表示）できるプルダウンメニューもあります。
 
-![QAT1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
+![QAT1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")  
+
 <!--
 The QAT is modified interactively via the **Customize Quick Access Toolbar** QAT menu. Selecting "More Commands..." opens the Project Options property page from which you can select additional commands to be added to the QAT or remove existing ones.
 -->
@@ -4061,6 +4183,7 @@ Example contents of a log:
   </Event>
 </EventLog>
 ```
+
 <!--
 3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
 -->
@@ -4083,6 +4206,7 @@ Example contents of a log:
     public static void Write(EventType type, string information, string func, string code, uint elapsed, bool flush = false)
   }
 ```
+
 <!--
 In addition, three optional arguments can be written using overloads of the Write method.
 
