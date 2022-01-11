@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -13,7 +13,7 @@ This ProGuide demonstrates how to use the TableControl to display content from a
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project TableControl. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 
@@ -194,10 +194,15 @@ There are a predefined set of [TableControlCommands](https://pro.arcgis.com/en/p
 
 **Step 5**
 
-Our final button on the toolbar requires an implementation of the AddToMapCommand. Open the TableControlDockpaneViewModel.cs file and copy the following code. 
+Our final button on the toolbar requires an implementation of the AddToMapCommand. Open the Module1.cs file and add the following variable. 
 
 ```cs
-    private MapMember _selectedMapMember = null;
+    internal static MapMember SelectedMapMember = null;
+```
+
+Open the TableControlDockpaneViewModel.cs file and copy the following code. 
+
+```cs
     private ICommand _addToMapCommand = null;
     public ICommand AddToMapCommand
     {
@@ -215,14 +220,14 @@ Our final button on the toolbar requires an implementation of the AddToMapComman
             {
               // test if the selected Catalog item can create a layer
               if (LayerFactory.Instance.CanCreateLayerFrom(_selectedItem))
-                _selectedMapMember = LayerFactory.Instance.CreateLayer(_selectedItem, map);
+                Module1.SelectedMapMember = LayerFactory.Instance.CreateLayer(_selectedItem, map);
 
               // test if the selected Catalog item can create a table
               else if (StandaloneTableFactory.Instance.CanCreateStandaloneTableFrom(_selectedItem))
-                _selectedMapMember = StandaloneTableFactory.Instance.CreateStandaloneTable(_selectedItem, map);
+                Module1.SelectedMapMember = StandaloneTableFactory.Instance.CreateStandaloneTable(_selectedItem, map);
 
               else
-                _selectedMapMember = null;
+                Module1.SelectedMapMember = null;
             });
 
           });
@@ -232,7 +237,7 @@ Our final button on the toolbar requires an implementation of the AddToMapComman
     }
 ```
 
-This command uses the [LayerFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11795.html) and [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12275.html) static classes to check the selected Catalog item before adding it to the active map. 
+This command uses the [LayerFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11795.html) and [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12275.html) static classes to check the selected Catalog item before adding it to the active map.  The resulting mapMember is stored in the `Module1.SelectedMapMember` variable that we will use in a future step. 
 
 Debug the add-in and start ArcGIS Pro.  Open your previous project.  Return to the Catalog window and your data connection folder to populate the table with content. 
 
@@ -244,22 +249,25 @@ When finished, close Pro and return to Visual Studio.
 
 **Step 6**
 
-Our final step is to customize the row context menu.  The default row context menu for the TableControl provides one menu item to toggle the selection of the active row. We will also add the ability to zoom to the active row in the map.  
+The next step is to customize the row context menu.  The default row context menu for the TableControl provides one menu item to toggle the selection of the active row. We will also add the ability to zoom to the active row in the map.  
 
 First, define a resource for the context menu in the xaml file.  Open TableControlDockpane.xaml and add the following so the entire UserControl.Resources at the top of the file looks like this:
 
 ```xaml
-    <UserControl.Resources>
-      <ResourceDictionary>
-          <ResourceDictionary.MergedDictionaries>
-              <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
-          </ResourceDictionary.MergedDictionaries>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+          <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
 
-        <ContextMenu x:Key="MyRowContextMenu">
-          <MenuItem Header="Select/Unselect" 
+      <ContextMenu x:Key="MyRowContextMenu">
+        <MenuItem Header="Select/Unselect" 
                       Command="editing:TableControlCommands.ToggleRowSelection">
-          </MenuItem>
-        </ContextMenu>
+          <MenuItem.Icon>
+            <Image Source="{StaticResource TableSelectUnselect16}" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+          </MenuItem.Icon>
+        </MenuItem>
+      </ContextMenu>
     </ResourceDictionary>
   </UserControl.Resources>
 ```
@@ -333,13 +341,13 @@ Finally add the ZoomToRowCommand method.
           _zoomToRowCommand = new RelayCommand(() =>
           {
             // if we have some content, a map and our data is added to the map
-            if (_tableControl.TableContent != null && MapView.Active != null && _selectedMapMember != null)
+            if (_tableControl.TableContent != null && MapView.Active != null && Module1.SelectedMapMember is Layer)
             {
               // get the oid of the active row
               var oid = _tableControl.GetObjectIdAsync(_tableControl.ActiveRowIndex).Result;
               // load into an inspector to obtain the Shape
               var insp = new Inspector();
-              insp.LoadAsync(_selectedMapMember, oid).ContinueWith((t) =>
+              insp.LoadAsync(Module1.SelectedMapMember, oid).ContinueWith((t) =>
               {
                 // zoom
                 MapView.Active.ZoomToAsync(insp.Shape.Extent, new TimeSpan(0, 0, 0, 1));
@@ -351,7 +359,7 @@ Finally add the ZoomToRowCommand method.
       }
     }
 ```
-Use the **GetObjectIdAsync** method passing the **ActiveRowIndex** to retrieve the objectID of the active row. Load an Inspector object with this feature to obtain the Shape. Use the ZoomToAsync method on the active mapView to zoom to that extent. 
+This block of code uses the **GetObjectIdAsync** method passing the **ActiveRowIndex** to retrieve the objectID of the active row. Load an Inspector object with this objectID and the stored MapMember to obtain the Shape. Use the ZoomToAsync method on the active mapView to zoom to that extent. 
  
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Open the previous project.  Load data from the Community Samples Data.  Click the 'Add to Map' button for your data to be added to the active map.  When you right click on a row in the TableControl you should see the custom context menu.  Choose the 'Zoom to Row' option and the map will zoom to that record. 
 
@@ -369,5 +377,142 @@ Stop debugging and return to Visual Studio.
 - RowContextMenu, SelectedRowContextMenu and ColumnContextMenu are initially set to null and cannot be accessed.  Use the pattern illustrated in this guide for adding custom items to a context menu.  
 -->
 
+**Step 7**
 
+Return to the TableControlDockpane.xaml file. We will add one more button to the DockPanel to illustrate the **Find** functionality.  Add the following Button to the end of the DockPanel tag.
 
+```xaml
+      <Button Content="Find" Command="editing:TableControlCommands.Find"
+              CommandTarget="{Binding ElementName=tableControl}"
+              Style="{DynamicResource Esri_Button}"/>
+```
+
+The entire DockPanel tag should look like the following.
+
+```xaml
+    <DockPanel LastChildFill="False" Grid.Row="0">
+      <Button Content="Toggle Sel" Command="editing:TableControlCommands.SwitchSelection"
+              CommandTarget="{Binding ElementName=tableControl}"
+              Style="{DynamicResource Esri_Button}"/>
+
+      <Button Content="Select All" Command="editing:TableControlCommands.SelectAll"
+              CommandTarget="{Binding ElementName=tableControl}"
+              Style="{DynamicResource Esri_Button}"/>
+
+      <Button Content="Clear Sel" Command="editing:TableControlCommands.ClearSelection"
+              CommandTarget="{Binding ElementName=tableControl}"
+              Style="{DynamicResource Esri_Button}"/>
+
+      <Button Content="Test" Command="{Binding AddToMapCommand}"
+              Style="{DynamicResource Esri_Button}"/>
+
+      <Button Content="Find" Command="editing:TableControlCommands.Find"
+              CommandTarget="{Binding ElementName=tableControl}"
+              Style="{DynamicResource Esri_Button}"/>
+    </DockPanel>
+```
+
+Compile and debug the add-in.  Open the previous project and load data from the Community Samples Data.   Click the Find button and see the Find UI display.  Highlight a field header, type in the Find text field and click Enter to execute the Find functionality. 
+
+![tableControlFind](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/tableControl_Find.png "TableControl Find")
+
+**Step 8**
+
+Finally we will add a MapTool to illustrate the **GetRowIndex** and **BringIntoView** functionalities.   Right click on the solution and choose Add | New Item. Choose the ArcGIS Pro Add-Ins | ArcGIS Pro Map Tool and name the file IdentifyTool.cs.  
+
+Open the config.daml file and update the tool definition. Change the following
+* Change the tool caption to "Identify Tool""
+* Change the tool tooltip heading to "Identify Tool"" and the tooltip text to "Identify a feature" 
+
+```xml
+        <tool id="TableControl_IdentifyTool" caption="Identify Tool" className="IdentifyTool" loadOnClick="true" 
+                    smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+                    largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+                    condition="esri_mapping_mapPane">
+          <tooltip heading="Identify Tool">Identify a feature<disabledText /></tooltip>
+        </tool>
+```
+
+Open the IdentifyTool.cs file.  Add the following code to the OnSketchCompleteAsync method.
+
+```cs
+  protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
+  {
+    if (Module1.SelectedMapMember is BasicFeatureLayer layer)
+    {
+      // create a new spatial filter
+      //  to find features intersecting the sketch geometry
+      var filter = new SpatialQueryFilter();
+      filter.FilterGeometry = geometry;
+      filter.SpatialRelationship = SpatialRelationship.Intersects;
+
+      long oid = -1;
+      await QueuedTask.Run(() =>
+      {
+        // search the layer using the filter
+        //   finding the first objectId
+        using (var cursor = layer.Search(filter))
+        {
+          if (cursor.MoveNext())
+          {
+            using (var row = cursor.Current)
+            {
+              oid = row.GetObjectID();
+            }
+          }
+        }
+      });
+
+      // if an objectID was found
+      if (oid != -1)
+      {
+        // find the dockpane viewmodel
+        var vm = FrameworkApplication.DockPaneManager.Find("TableControl_TableControlDockpane") as TableControlDockpaneViewModel;
+        // call MoveTo
+        if (vm != null)
+          vm.MoveTo(oid);
+      }
+    }
+    return true;
+  }
+```
+
+When the sketch is completed, a new **SpatialQueryFilter** is created and defined to filter for geometries that Intersect with the sketch geometry. This spatial filter is used to **Search** the layer that exists in the Module1.SelectedMapMember variable. The objectID of the first row returned from the query is passed to the MoveTo method of the TableControlDockpaneViewModel which we will add next. 
+
+Open the TableControlDockpaneViewModel.cs file and insert the following code.
+
+```cs
+  internal Task MoveTo(long oid)  
+  {
+    if (oid == -1)
+      return Task.CompletedTask;
+
+    if (_tableControl == null)
+      return Task.CompletedTask;
+
+    // return task
+    return QueuedTask.Run(async () =>
+    {
+      // get the row index from the oid
+      //  use false to search entire table
+      var rowIndex = _tableControl.GetRowIndex(oid, false);
+      if (rowIndex != -1)
+      {
+        // scroll to it
+        await _tableControl.BringIntoView(rowIndex);
+ 
+        // clear any existing selection
+        _tableControl.ClearSelection();
+
+        // toggle selection state of the row (ie select it)
+        _tableControl.ToggleRowSelection();
+      }
+    });
+  }
+```
+
+In this method we translate the objectID into a row index using the **GetRowIndex** method. We pass a value of false in the second parameter to ensure that the entire table is searched to find the objectID.  The **BringIntoView** method is then called to scroll to that row and make it the active row. We also select the row in the table.  The feature will not automatically be selected in the map because the table control was loaded originally from the Catalog item, so any table selection will be independent of the map selection.
+
+Compile the solution and fix any errors that you find.  Debug the solution and open your previous project. Load data from the Community Samples Data into the table control and click the 'Add to Map' button to also have the data loaded in the map. Zoom into an area of the data.  Navigate to the add-in tab and click the Identify tool. Sketch a rectangle onto the map around one of the features and see the table control scroll to and activate the row containing that feature. The row will also be selected.  Experiment with different features to verify that the add-in is working as expected. 
+
+Stop debugging and return to Visual Studio.

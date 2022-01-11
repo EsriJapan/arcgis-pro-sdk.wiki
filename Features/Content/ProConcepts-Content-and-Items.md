@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021  
-ArcGIS Pro:    2.8  
+Date:          9/28/2021  
+ArcGIS Pro:    2.9  
 Visual Studio: 2017, 2019
  ```
 
@@ -17,6 +17,8 @@ Visual Studio: 2017, 2019
  * [Overview](#overview)
  * [Project Content](#project-content)
    * [Project Units](#project-units)
+ * [Application Options](#application-options)
+   * [Download Options](#downloadoptions)
  * [Portal Content](#portal-content)
    * [Portal Items](#portal-items)
    * [Portal Folders](#portal-folders)
@@ -220,6 +222,167 @@ Note that the DefaultsChangedHint will _always_ contain a list of _all_ UnitForm
  });
 
 ```
+### Application Options
+
+A subset of Pro application options are available via the `ArcGIS.Desktop.Core.ApplicationOptions` class. Available options in the API are organized via a series of "options" categories , or classes, accessed as static properties of ApplicationOptions which loosely correspond to the same organization (of options) on the Pro application "Options" dialog (accessed via the Pro backstage). At 2.9, the following options categories/classes are available:
+
+```cs
+
+///<summary>Available Pro application backstage options</summary>
+public static class ApplicationOptions {
+  ///<summary>Gets the available application general options</summary>
+  public static GeneralOptions GeneralOptions { get; }
+  ///<summary>Gets the application download options</summary>
+  public static DownloadOptions DownloadOptions { get; }
+  ///<summary>Gets the available application geoprocessing options</summary>
+  public static GeoprocessingOptions GeoprocessingOptions { get; }
+  ///<summary>Gets the application layout options</summary>
+  public static LayoutOptions LayoutOptions { get; }
+  ///<summary>Gets the application text and graphics elements options</summary>
+  public static TextAndGraphicsElementsOptions TextAndGraphicsElementsOptions { get; }
+  ///<summary>Gets the application editing options</summary>
+  public static EditingOptions EditingOptions { get; }
+  ///<summary>Gets the application versioning options</summary>
+  public static VersioningOptions VersioningOptions { get; }
+}
+
+```
+
+The pattern of usage is the same for each given option category/class and follows the same behavior implemented on the Pro options UI. The available, individual, application settings (in each option category), correspond to indivual "get" and "set" properties* which are accessed off their respective, parent static option category class (which are, in turn, accessed from `ApplicationOptions`). Any change to a given setting is applied immediately, without a separate commit or save action. Properties set via the api are not undoable. To revert a property back to its previous value, the add-in simply executes another "set" back to whichever is the desired value. Certain properties may also implement internal validation logic to ensure that the value being "applied" or "set" is valid for the given setting. In most cases, attempting to set an invalid property value will be ignored.
+
+&#42;In some cases, a "Get" and "Set" method, rather than a property, may be provided. This is especially true when a particular setting can only be accessed and manipulated via the Pro Main CIM Thread, MCT (which requires a `QueuedTask.Run`).
+
+In the following example, the add-in is accessing and setting `ApplicationOptions.GeneralOptions` for startup, geodatabase, and toolbox options:
+
+```cs
+  //access the current values
+  var startMode = ApplicationOptions.GeneralOptions.StartupOption;
+  var aprx_path = ApplicationOptions.GeneralOptions.StartupProjectPath;
+
+  var gdb_option = ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption;
+  var def_gdb = ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase;//can be null
+
+  var tbx_option = ApplicationOptions.GeneralOptions.DefaultToolboxOption;
+  var def_tbx = ApplicationOptions.GeneralOptions.CustomDefaultToolbox;//can be null
+
+  //Set the application to use a custom project, gdb, and toolbox
+  //In each case, the custom _path_ must be set _first_ before setting the "option"
+
+  ApplicationOptions.GeneralOptions.StartupProjectPath = @"E:\data\usa.aprx";//custom project path first
+  ApplicationOptions.GeneralOptions.StartupOption = StartProjectMode.WithDefaultProject;//option to use it second
+
+  ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase = @"E:\data\usa.gdb";//custom gdb path first
+  ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption = OptionSetting.UseCustom;//option to use it second
+
+  ApplicationOptions.GeneralOptions.CustomDefaultToolbox =  @"E:\data\usa.tbx";//custom toolbox path first
+  ApplicationOptions.GeneralOptions.DefaultToolboxOption = OptionSetting.UseCustom;//option to use it second
+
+  //To set the paths back to _null_ (the default), the options must be set _back_ to
+  //their default value _first_ (i.e. reverse of the order used to set the custom path
+  //in the first place)
+  ApplicationOptions.GeneralOptions.StartupOption = StartProjectMode.ShowStartPage;//set default option first
+  ApplicationOptions.GeneralOptions.StartupProjectPath = null;//path back to null second*
+  
+  ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption = OptionSetting.UseDefault;//set default option first
+  ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase = null;//path back to null second*
+  
+  ApplicationOptions.GeneralOptions.DefaultToolboxOption = OptionSetting.UseDefault;//set default option first
+  ApplicationOptions.GeneralOptions.CustomDefaultToolbox =  null;//path back to null second*
+
+  //nulling out the path isn't actually necessary to switch back to the default behavior. It is done really for
+  //completeness. If the option setting is set to use "default", then any custom path that may (still) be stored in 
+  //the companion project, gdb, toolbox path property will be ignored. However, the path(s) will be visible on the 
+  //General options UI.
+  
+```
+
+In this example, the add-in is accessing and setting `ApplicationOptions.TextAndGraphicsElementsOptions` for default font, default point, line, and polygon symbols:
+
+```cs
+ //Note: QueuedTask required...
+ QueuedTask.Run(()=> {
+
+   //First, access the existing defaults for font, point, line, poly
+   var def_font = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultFont();//returns a tuple
+   System.Diagnostics.Debug.WriteLine($"default font: {def_font.fontName}, {def_font.styleName}");
+ 
+   //Current symbol defaults
+   var ptSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPointSymbol();
+   var lineSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultLineSymbol();
+   var polySymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPolygonSymbol();
+   var textSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultTextSymbol();
+
+  //Now set some new defaults
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma");
+  //...or with a style as well
+  //ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma", "bold");
+
+  var ptSymbol2 = SymbolFactory.Instance.ConstructPointSymbol(
+                    ColorFactory.Instance.RedRGB, 14, SimpleMarkerStyle.Diamond);
+  var lineSymbol2 = SymbolFactory.Instance.ConstructLineSymbol(
+                      ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.Dash);
+  var polySymbol2 = SymbolFactory.Instance.ConstructPolygonSymbol(
+                      ColorFactory.Instance.RedRGB, SimpleFillStyle.DiagonalCross);
+  var textSymbol2 = SymbolFactory.Instance.ConstructTextSymbol(
+                      ColorFactory.Instance.RedRGB, 12);
+ 
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPointSymbol(ptSymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultLineSymbol(lineSymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPolygonSymbol(polySymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
+});
+```
+
+#### DownloadOptions
+
+Download options control where content being downloaded from online or staged for uploading to online is located. Download options also control the various different locations for unpacking Pro content and for writing ofline map content. Individual download option settings are organized into the same "groupings" of settings as are available on the Pro "Sharing and Download" options UI. In many cases, such "groupings" of settings are mutually exclusive meaning that settingone property "true" in the api will set the other "related" property/properties to false. This is consistent with the operation of the Pro options UI. 
+
+For example, take the Unpacking settings for "Other Packages and Files". There are three:
+
+![UnpackOtherOptions.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/UnpackOtherOptions.png)
+
+ * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
+ * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
+ * An "Unpack to the project's home folder" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation`.
+
+On the UI, toggling any of the three radio buttons for these settings "on" sets the other two to **_false_**. Note however, that if the "Unpack to this location" is set false, the path value is not cleared. The ApplicationOptions.DownloadOptions exhibits the same behavior. Setting either of AskForUnpackOtherLocation or UnpackOtherToProjectLocation to true does not clear the value from UnpackOtherLocation in the api but it will be ignored/overridden. To set the application download options to "Unpack to this location", either explicitly set a path value in UnpackOtherLocation or set both AskForUnpackOtherLocation and UnpackOtherToProjectLocation to false.
+
+```cs
+  //UnpackOther settings control unpacking of anything _other than_
+  //a ppkx or aptx. Options are mutually exclusive.
+
+  //Set ApplicationOptions.DownloadOptions.UnpackOtherLocation explicitly to
+  //toggle ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation and
+  //ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to false
+  //Note: default is typically <My Documents>\ArcGIS\Packages _not_ null.
+  //This is the same behavior as on the Pro UI.
+  ApplicationOptions.DownloadOptions.UnpackOtherLocation = @"D:\data\for_other";
+
+  //or...to use a location already stored in UnpackOtherLocation as the
+  //default without changing it, 
+  //set ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation and
+  //ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to false
+  //explicitly. This is equivalent to toggling "on" the 'Unpack to this location' setting.
+  if (!string.IsNullOrEmpty(ApplicationOptions.DownloadOptions.UnpackOtherLocation)) {
+    ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation = false;
+    ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation = false;
+  }
+
+  //Setting ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation to
+  //true overrides any UnpackOtherLocation value and sets 
+  //ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to false.
+  //This is the same behavior as on the Pro UI.
+  ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation = true;
+
+  //Setting ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to
+  //true overrides any UnpackOtherLocation value and sets 
+  //ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation to false.
+  //This is the same behavior as on the Pro UI.
+  ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation = true;
+
+```
+
+Unpacking and Offline Maps settings work in a similar fashion.
 
 ### Portal Content
 
@@ -568,7 +731,125 @@ If the item(s) is a project content item, it can be further cast to the relevant
 
 ### Geodatabase Content
 
-Assuming you have retrieved an item corresponding to geodatabase content, the next step is usually to access the underlying `ArcGIS.Core.Data` dataset it contains. A dataset can be one of: a feature dataset, a feature class, a table, or a relationship class. Items corresponding to geodatabase content are usually retrieved from the browse dialog when a user browses into a geodatabase and selects one of the geodatabase objects within it. Use the following general pattern to access the underlying dataset from the item:
+Assuming you have retrieved an item corresponding to geodatabase content, the next step is usually to access the underlying `ArcGIS.Core.Data` dataset it contains. Items corresponding to geodatabase content are usually retrieved from the browse dialog when a user browses into a geodatabase and selects one of the geodatabase objects within it or from an item selected in the Catalog window or pane.  There are many types of datasets, some examples are: a feature dataset, a feature class, a table, or a relationship class. The dataset types currently supported are defined by the ArcGIS.Core.Data enumeration [DatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6816.html) 
+
+A number of methods have been added to the ItemFactory class to facilitate retrieval of dataset and data definition.  These are [GetDatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73606.html), [GetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73605.html) and [GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73607.html).  There are also the corresponding [CanGetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73603.html) and [CanGetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73604.html) properties.
+
+First, lets examine how to retrieve the geodatabase content from an item chosen in the Browse dialog. 
+
+```cs
+  var openDlg = new OpenItemDialog
+  {
+    Title = "Select a Feature Class",
+    InitialLocation = @"C:\Data",
+    MultiSelect = false,
+    BrowseFilter = BrowseProjectFilter.GetFilter(ArcGIS.Desktop.Catalog.ItemFilters.geodatabaseItems_all)
+  };
+
+  //show the browse dialog
+  bool? ok = openDlg.ShowDialog();
+  if (!ok.HasValue || openDlg.Items.Count() == 0)
+    return;   //nothing selected
+
+  await QueuedTask.Run(() =>
+  {
+    // get the item
+    var item = openDlg.Items.First();
+
+    // see if the item has a dataset
+    if (ItemFactory.Instance.CanGetDataset(item))
+    {
+      // get it
+      using (var ds = ItemFactory.Instance.GetDataset(item))
+      {
+        // access some properties
+        var name = ds.GetName();
+        var path = ds.GetPath();
+
+        // if it's a featureclass
+        if (ds is ArcGIS.Core.Data.FeatureClass fc)
+        {
+          // create a layer 
+          var layer = LayerFactory.Instance.CreateFeatureLayer(fc, MapView.Active.Map, 0);
+ 
+          // continue
+        }
+      }
+    }
+  });
+```
+
+Next, lets retrieve the geodatabase content from a selection in the Catalog pane. In order to know when an item is selected in the Catalog pane, subscribe to the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19249.html).
+
+```cs
+
+  // subscribe to event
+  ProjectWindowSelectedItemsChangedEvent.Subscribe(async (ProjectWindowSelectedItemsChangedEventArgs args) =>
+  {
+    if (args.IProjectWindow.SelectionCount > 0)
+    {
+      // get the first selected item
+      var selectedItem = args.IProjectWindow.SelectedItems.First();
+
+      await QueuedTask.Run(() =>
+      {
+        // get the datasetType
+        var dataType = ItemFactory.Instance.GetDatasetType(selectedItem);
+
+        // get the dataset Defintion
+        if (ItemFactory.Instance.CanGetDefinition(selectedItem))
+        {
+          using (var def = ItemFactory.Instance.GetDefinition(selectedItem))
+          {
+            if (def is ArcGIS.Core.Data.FeatureClassDefinition fcDef)
+            {
+              var oidField = fcDef.GetObjectIDField();
+              var shapeField = fcDef.GetShapeField();
+              var shapeType = fcDef.GetShapeType();
+            }
+            else if (def is ArcGIS.Core.Data.Parcels.ParcelFabricDefinition pfDef)
+            {
+              string ver = pfDef.GetSchemaVersion();
+              bool enabled = pfDef.GetTopologyEnabled();
+            }
+
+            // etc
+          }
+        }
+
+        // get the dataset
+        if (ItemFactory.Instance.CanGetDataset(selectedItem))
+        {
+          using (var ds = ItemFactory.Instance.GetDataset(selectedItem))
+          {
+            if (ds is ArcGIS.Core.Data.FeatureDataset fds)
+            {
+              // open featureclasses within the feature dataset
+              // var fcPoint = fds.OpenDataset<FeatureClass>("Point");
+              // var fcPolyline = fds.OpenDataset<FeatureClass>("Polyline");
+            }
+            else if (ds is FeatureClass fc)
+            {
+              var name = fc.GetName() + "_copy";
+
+              // create
+              LayerFactory.Instance.CreateFeatureLayer(fc, MapView.Active.Map, 0, name);
+            }
+            else if (ds is Table table)
+            {
+              var name = table.GetName() + "_copy";
+
+              // create
+              StandaloneTableFactory.Instance.CreateStandaloneTable(table, MapView.Active.Map, name);
+            }
+          }
+        }
+      });
+    }
+  });
+```
+
+If you are using ArcGIS Pro 2.8 or previous, then accessing the underlying dataset from the item requires a different pattern
 
  1. Access the path from the Item.Path property.
  2. Parse out the geodatabase connection path from the item path (this can be a path to a file gdb, sde file, or even folder).
@@ -595,8 +876,7 @@ This example illustrates retrieving a feature class from an item returned from t
  };
 
  //show the browse dialog
- bool? ok = openFc.ShowDialog();
-			
+ bool? ok = openFc.ShowDialog();			
  if (!ok.HasValue || openFc.Items.Count() == 0)
     return;//nothing selected
 

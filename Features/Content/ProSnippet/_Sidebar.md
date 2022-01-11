@@ -28,6 +28,7 @@
 * [Gets a specific "MapProjectItem"](ProSnippets-Content#gets-a-specific-mapprojectitem)<br>
 * [Gets all the "StyleProjectItems"](ProSnippets-Content#gets-all-the-styleprojectitems)<br>
 * [Gets a specific "StyleProjectItem"](ProSnippets-Content#gets-a-specific-styleprojectitem)<br>
+* [Gets the "Favorites" StyleProjectItem](ProSnippets-Content#gets-the-favorites-styleprojectitem)<br>
 * [Gets all the "GDBProjectItems"](ProSnippets-Content#gets-all-the-gdbprojectitems)<br>
 * [Gets a specific "GDBProjectItem"](ProSnippets-Content#gets-a-specific-gdbprojectitem)<br>
 * [Gets all the "ServerConnectionProjectItem"](ProSnippets-Content#gets-all-the-serverconnectionprojectitem)<br>
@@ -49,6 +50,11 @@
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
 
+#### [Geodatabase Content](ProSnippets-Content#geodatabase-content)
+
+* [Geodatabase Content from Browse Dialog](ProSnippets-Content#geodatabase-content-from-browse-dialog)<br>
+* [Geodatabase Content from Catalog selection](ProSnippets-Content#geodatabase-content-from-catalog-selection)<br>
+
 #### [Favorites](ProSnippets-Content#favorites)
 
 * [Add a Favorite - Folder](ProSnippets-Content#add-a-favorite---folder)<br>
@@ -67,6 +73,7 @@
 * [Item: Check the metadata can be edited: CanEdit](ProSnippets-Content#item-check-the-metadata-can-be-edited-canedit)<br>
 * [Item: Updates metadata with the current properties of the item: Synchronize](ProSnippets-Content#item-updates-metadata-with-the-current-properties-of-the-item-synchronize)<br>
 * [Item: Copy metadata from the source item's metadata: CopyMetadataFromItem](ProSnippets-Content#item-copy-metadata-from-the-source-items-metadata-copymetadatafromitem)<br>
+* [Item: Delete certain content from the metadata of the current item: DeleteMetadataContent](ProSnippets-Content#item-delete-certain-content-from-the-metadata-of-the-current-item-deletemetadatacontent)<br>
 * [Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata---the-input-path-can-be-the-path-to-an-item-with-metadata-or-a-uri-to-a-xml-file-importmetadata)<br>
 * [Item: Updates metadata with the imported metadata: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata-importmetadata)<br>
 * [Item: export the metadata of the currently selected item: ExportMetadata](ProSnippets-Content#item-export-the-metadata-of-the-currently-selected-item-exportmetadata)<br>
@@ -86,4 +93,15 @@
 * [Set a Specific List of Unit Formats for the Current Project](ProSnippets-Content#set-a-specific-list-of-unit-formats-for-the-current-project)<br>
 * [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
 * [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
+
+#### [Application Options](ProSnippets-Content#application-options)
+
+* [Get GeneralOptions](ProSnippets-Content#get-generaloptions)<br>
+* [Set GeneralOptions to Use Custom Settings](ProSnippets-Content#set-generaloptions-to-use-custom-settings)<br>
+* [Set GeneralOptions to Use Defaults](ProSnippets-Content#set-generaloptions-to-use-defaults)<br>
+* [Get DownloadOptions](ProSnippets-Content#get-downloadoptions)<br>
+* [Set Staging Location for Sharing and Publishing](ProSnippets-Content#set-staging-location-for-sharing-and-publishing)<br>
+* [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
+* [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
+* [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
 

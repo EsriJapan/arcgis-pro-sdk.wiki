@@ -18,6 +18,8 @@
 * [Find the centroid of geometries](ProSnippets-GeometryEngine#find-the-centroid-of-geometries)<br>
 * [Clip a Polyline](ProSnippets-GeometryEngine#clip-a-polyline)<br>
 * [Clip a Polyline by a Polygon](ProSnippets-GeometryEngine#clip-a-polyline-by-a-polygon)<br>
+* [Construct a geodetic line with specified distance and azimuth](ProSnippets-GeometryEngine#construct-a-geodetic-line-with-specified-distance-and-azimuth)<br>
+* [Construct a geodetic line connecting points](ProSnippets-GeometryEngine#construct-a-geodetic-line-connecting-points)<br>
 * [Construct a Point at a distance and angle from an existing Point](ProSnippets-GeometryEngine#construct-a-point-at-a-distance-and-angle-from-an-existing-point)<br>
 * [Construct a Polygon from a set of Polylines](ProSnippets-GeometryEngine#construct-a-polygon-from-a-set-of-polylines)<br>
 * [Polygon contains MapPoints, Polylines, Polygons](ProSnippets-GeometryEngine#polygon-contains-mappoints-polylines-polygons)<br>
@@ -36,6 +38,7 @@
 * [Create a buffer polygon at the specified geodesic distance](ProSnippets-GeometryEngine#create-a-buffer-polygon-at-the-specified-geodesic-distance)<br>
 * [Determine geodesic distance between two Geometries](ProSnippets-GeometryEngine#determine-geodesic-distance-between-two-geometries)<br>
 * [GeodesicEllipse](ProSnippets-GeometryEngine#geodesicellipse)<br>
+* [Determine geodesic length of a line](ProSnippets-GeometryEngine#determine-geodesic-length-of-a-line)<br>
 * [GeodesicSector](ProSnippets-GeometryEngine#geodesicsector)<br>
 * [GeodeticDensifyByDeviation - polyline](ProSnippets-GeometryEngine#geodeticdensifybydeviation---polyline)<br>
 * [GeodeticDensifyByLength - polygon](ProSnippets-GeometryEngine#geodeticdensifybylength---polygon)<br>

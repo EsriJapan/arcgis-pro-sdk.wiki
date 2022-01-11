@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/5/2021
-ArcGIS Pro:    2.8
+Date:          10/29/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <table class="tg table table-bordered table-striped">
@@ -127,6 +127,7 @@ Visual Studio: 2017, 2019
 <tr><td>file_emf</td><td>File</td></tr>
 <tr><td>file_esriTask</td><td>File</td></tr>
 <tr><td>file_exe</td><td>File</td></tr>
+<tr><td>file_fbx</td><td>File</td></tr>
 <tr><td>file_fdp</td><td>File</td></tr>
 <tr><td>file_flt</td><td>File</td></tr>
 <tr><td>file_fmw</td><td>File</td></tr>
@@ -238,8 +239,10 @@ Visual Studio: 2017, 2019
 <tr><td>mgdb_fc_multipoint</td><td>MGDB, Point, Multipoint, FeatureClass</td></tr>
 <tr><td>mgdb_fc_point</td><td>MGDB, Point, FeatureClass</td></tr>
 <tr><td>mgdb_fc_polygon</td><td>MGDB, Polygon, FeatureClass</td></tr>
+<tr><td>mgdb_parcel_dataset</td><td>MGDB, Network, AddToMap, Container</td></tr>
 <tr><td>mgdb_relationship</td><td>MGDB, Relationship</td></tr>
 <tr><td>mgdb_table</td><td>MGDB, Table</td></tr>
+<tr><td>mgdb_topology</td><td>MGDB, AddToMap</td></tr>
 <tr><td>mgdb_trace_network</td><td>MGDB, Network, AddToMap</td></tr>
 <tr><td>mgdb_utility_network</td><td>MGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>mosaic_dataset_egdb</td><td>EGDB, Dataset, Mosaic</td></tr>
@@ -282,6 +285,7 @@ Visual Studio: 2017, 2019
 <tr><td>portal_oic</td><td>Portal</td></tr>
 <tr><td>portal_pagx</td><td>Portal</td></tr>
 <tr><td>portal_ppkx</td><td>Portal</td></tr>
+<tr><td>portal_pro_project</td><td>Portal</td></tr>
 <tr><td>portal_rft</td><td>Portal</td></tr>
 <tr><td>portal_rpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_rptx</td><td>Portal</td></tr>
@@ -361,6 +365,7 @@ Visual Studio: 2017, 2019
 <tr><td>portal_url_sceneservice_Point</td><td>Portal, SceneService, Point, Service, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_sceneservice_PointCloud</td><td>Portal, SceneService, Service, Point, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_sceneservice_Polygon</td><td>Portal, SceneService, Polygon, Service, DontBrowsePortal, Container</td></tr>
+<tr><td>portal_url_sceneservice_Voxel</td><td>Portal, SceneService, Service, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_spatiotemporal</td><td>Portal</td></tr>
 <tr><td>portal_url_spatiotemporal_hosted</td><td>Portal, Hosted</td></tr>
 <tr><td>portal_url_spatiotemporal_table</td><td>Portal, Table</td></tr>
@@ -478,6 +483,7 @@ Visual Studio: 2017, 2019
 <tr><td>raster_nitf_jn9</td><td>Raster</td></tr>
 <tr><td>raster_nitf_nsf</td><td>Raster</td></tr>
 <tr><td>raster_nitf_ntf</td><td>Raster</td></tr>
+<tr><td>raster_nitf_profile</td><td>Raster, NITF</td></tr>
 <tr><td>raster_nitf_tl1</td><td>Raster</td></tr>
 <tr><td>raster_nitf_tl2</td><td>Raster</td></tr>
 <tr><td>raster_nnsf</td><td>Raster</td></tr>
@@ -525,6 +531,7 @@ Visual Studio: 2017, 2019
 <tr><td>service_geodata</td><td>Service</td></tr>
 <tr><td>service_geometry</td><td>Service</td></tr>
 <tr><td>service_geoprocessing</td><td>Service, Container</td></tr>
+<tr><td>service_geoprocessing_task</td><td>Tool, Service</td></tr>
 <tr><td>service_globe</td><td>Service</td></tr>
 <tr><td>service_image</td><td>Service, Image, Container</td></tr>
 <tr><td>service_kml</td><td>Service</td></tr>
@@ -581,7 +588,9 @@ Visual Studio: 2017, 2019
 <tr><td>targetGroup_sgtargetgroup</td><td></td></tr>
 <tr><td>text_cam</td><td>Text</td></tr>
 <tr><td>text_csv</td><td>Text, AddToMap</td></tr>
+<tr><td>text_psv</td><td>Text, AddToMap</td></tr>
 <tr><td>text_tab</td><td>Text, AddToMap</td></tr>
+<tr><td>text_tsv</td><td>Text, AddToMap</td></tr>
 <tr><td>text_txt</td><td>Text, AddToMap</td></tr>
 <tr><td>tin_dataset</td><td></td></tr>
 <tr><td>tool</td><td>Tool</td></tr>

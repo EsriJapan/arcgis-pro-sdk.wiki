@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -15,7 +15,7 @@ This guide demonstrates how you can re-use existing ArcGIS Pro Commands in your 
 -	Reusing ArcGIS Pro Commands in MVVM
 -	Reusing ArcGIS Pro Commands in MVVM Code-Behind
 
-The [Reusing Po Commands](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ReusingProCommands) community sample implements those variations outlined in this ProGuide.
+The [Reusing Po Commands](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ReusingProCommands) community sample implements those variations outlined in this ProGuide.
 
 ##### In this topic
 * [Understanding the Command Pattern in .NET](#understanding-the-command-pattern-in-net)<br>
@@ -95,7 +95,7 @@ In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navi
 
 ### Reusing ArcGIS Pro Commands in your Add-in Ribbon UI in Code-Behind
 The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element's code-behind in your Add-in tab.  This capability allows you to create your own button images and/or supplement the 'reused' ArcGIS Pro command's code-behind.  You can use the ArcGIS Pro Framework’s **“GetPlugInWrapper”** method which be default returns and object that implements IPlugInWrapper, however, if that element is a command the returned objects will also implement the ICommand interface.  Once you get a hold of the ICommand interface you are then able to utilize the Command’s “Execute” and “CanExecute” functionality.
-Note: if you want to re-use the image of an existing ArcGIS Pro command you can use the guideline shows in this FAQ: [How do I use one of the ArcGIS Pro icons in my custom add-in?](https://github.com/esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-use-one-of-the-arcgis-pro-icons-in-my-custom-add-in)
+Note: if you want to re-use the image of an existing ArcGIS Pro command you can use the guideline shows in this FAQ: [How do I use one of the ArcGIS Pro icons in my custom add-in?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-use-one-of-the-arcgis-pro-icons-in-my-custom-add-in)
 
 In order to create a new tab on the Pro ribbon that contains the "Create Bookmark" command's code-behind with some custom functionality added on follow these steps:
 

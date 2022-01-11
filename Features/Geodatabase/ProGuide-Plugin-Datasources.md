@@ -3,8 +3,8 @@ Language:      C# 7.2
 Subject:       Plugin
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017
 ```
 
@@ -14,7 +14,7 @@ Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) setti
 
 **Prerequisite**
 
-Download the [community samples data sets](https://github.com/esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
+Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
 
 **Step 1**
 
@@ -369,7 +369,11 @@ Calling `OpenTable()` on the `PluginDatastore` results in a call to `OpenTable()
 ```
 
 **SimplePointPluginTest addin**  
-The SimplePointPlugin sample is paired with an addin project, SimplePointPluginTest (in the same SimplePointPlugin solution), that illustrates two different usage patterns for interacting with a plugin. There are two buttons: `TestCsv1.cs` and `TestCsv2.cs`: 
+The SimplePointPlugin sample is paired with a Module Add-in project, SimplePointPluginTest (in the same SimplePointPlugin solution).  
+  
+Note: Starting with release 2.8, if you add a Module Add-in project to a Visual Studio solution that already contains a Plug-in Datasource project a 'build all' action on the solution skips the Module Add-in during the build process.  To fix this issue, open the solution's 'Configuration Manager' dialog and check the build check box for the Module Add-in project.  
+  
+SimplePointPluginTest illustrates two different usage patterns for interacting with a plugin. There are two buttons: `TestCsv1.cs` and `TestCsv2.cs`: 
 
 **TestCsv1**  
 TestCsv1 illustrates interacting with the plugin exclusively via the `ArcGIS.Core.Data` api. The code retrieves a feature class from the the plugin data source, queries it for its `ArcGIS.Core.Data.FeatureClassDefinition` and queries it for its rows via `Table.Search()`. The returned row cursor is manipulated (same as any standard `ArcGIS.Core.Data.RowCursor`) to retrieve the selected rows. Set breakpoints in the addin and plugin to observe how the client and plugin interact.

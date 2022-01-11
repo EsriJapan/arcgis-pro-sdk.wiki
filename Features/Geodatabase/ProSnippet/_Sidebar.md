@@ -28,6 +28,7 @@
 * [Opening RelationshipClass between two Tables](ProSnippets-Geodatabase#opening-relationshipclass-between-two-tables)<br>
 * [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
 * [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
+* [Opening a CAD Datastore](ProSnippets-Geodatabase#opening-a-cad-datastore)<br>
 
 #### [Queries](ProSnippets-Geodatabase#queries)
 
@@ -76,6 +77,7 @@
 * [Creating a Relationship](ProSnippets-Geodatabase#creating-a-relationship)<br>
 * [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship)<br>
 * [Using an Insert Cursor](ProSnippets-Geodatabase#using-an-insert-cursor)<br>
+* [Creating a new Annotation Feature in an Annotation FeatureClass using a RowBuffer](ProSnippets-Geodatabase#creating-a-new-annotation-feature-in-an-annotation-featureclass-using-a-rowbuffer)<br>
 
 #### [Versioning](ProSnippets-Geodatabase#versioning)
 
@@ -96,6 +98,8 @@
 * [Deleting a memory Geodatabase](ProSnippets-Geodatabase#deleting-a-memory-geodatabase)<br>
 * [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
 * [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
+* [Creating a Mobile Geodatabase](ProSnippets-Geodatabase#creating-a-mobile-geodatabase)<br>
+* [Deleting a Mobile Geodatabase](ProSnippets-Geodatabase#deleting-a-mobile-geodatabase)<br>
 * [Creating a Range domain](ProSnippets-Geodatabase#creating-a-range-domain)<br>
 * [Creating a CodedValue domain](ProSnippets-Geodatabase#creating-a-codedvalue-domain)<br>
 * [Creating a FeatureDataset](ProSnippets-Geodatabase#creating-a-featuredataset)<br>
@@ -108,4 +112,7 @@
 * [Adding fields to a FeatureClass](ProSnippets-Geodatabase#adding-fields-to-a-featureclass)<br>
 * [Adding a Field that uses a domain](ProSnippets-Geodatabase#adding-a-field-that-uses-a-domain)<br>
 * [Removing fields from a Table](ProSnippets-Geodatabase#removing-fields-from-a-table)<br>
+* [Creating an annotation feature class](ProSnippets-Geodatabase#creating-an-annotation-feature-class)<br>
+* [Creating a feature-linked annotation feature class](ProSnippets-Geodatabase#creating-a-feature-linked-annotation-feature-class)<br>
+* [Creating an annotation feature class inside feature dataset](ProSnippets-Geodatabase#creating-an-annotation-feature-class-inside-feature-dataset)<br>
 

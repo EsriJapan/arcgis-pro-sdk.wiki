@@ -9,6 +9,7 @@
 * [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
 * [Create feature from a modified inspector](ProSnippets-Editing#create-feature-from-a-modified-inspector)<br>
 * [Create features from a CSV file](ProSnippets-Editing#create-features-from-a-csv-file)<br>
+* [Edit Operation Create row in a table using a table template](ProSnippets-Editing#edit-operation-create-row-in-a-table-using-a-table-template)<br>
 * [Edit Operation Clip Features](ProSnippets-Editing#edit-operation-clip-features)<br>
 * [Edit Operation Cut Features](ProSnippets-Editing#edit-operation-cut-features)<br>
 * [Edit Operation Delete Features](ProSnippets-Editing#edit-operation-delete-features)<br>
@@ -56,6 +57,12 @@
 * [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
 * [Read and Write blob fields with a row cursor in a callback](ProSnippets-Editing#read-and-write-blob-fields-with-a-row-cursor-in-a-callback)<br>
 
+#### [Accessing Raster Fields](ProSnippets-Editing#accessing-raster-fields)
+
+* [Write an image to a raster field](ProSnippets-Editing#write-an-image-to-a-raster-field)<br>
+* [Write a compressed image to a raster field](ProSnippets-Editing#write-a-compressed-image-to-a-raster-field)<br>
+* [Read from a raster field](ProSnippets-Editing#read-from-a-raster-field)<br>
+
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
@@ -63,6 +70,7 @@
 * [Listen to the before sketch completed event and modify the sketch](ProSnippets-Editing#listen-to-the-before-sketch-completed-event-and-modify-the-sketch)<br>
 * [Listen to the sketch completed event](ProSnippets-Editing#listen-to-the-sketch-completed-event)<br>
 * [Custom construction tool that fires sketch events](ProSnippets-Editing#custom-construction-tool-that-fires-sketch-events)<br>
+* [Customizing the Sketch Symbol of a Custom Sketch Tool](ProSnippets-Editing#customizing-the-sketch-symbol-of-a-custom-sketch-tool)<br>
 
 #### [Snapping](ProSnippets-Editing#snapping)
 
@@ -80,10 +88,14 @@
 #### [Edit Templates](ProSnippets-Editing#edit-templates)
 
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
+* [Find table templates belonging to a standalone table](ProSnippets-Editing#find-table-templates-belonging-to-a-standalone-table)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
+* [Create New Table Template using table.CreateTemplate](ProSnippets-Editing#create-new-table-template-using-tablecreatetemplate)<br>
+* [Update a Table Template](ProSnippets-Editing#update-a-table-template)<br>
 * [Create Annotation Template](ProSnippets-Editing#create-annotation-template)<br>
+* [Remove a table template](ProSnippets-Editing#remove-a-table-template)<br>
 * [Active Template Changed](ProSnippets-Editing#active-template-changed)<br>
 
 #### [Annotation](ProSnippets-Editing#annotation)
@@ -93,6 +105,20 @@
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
+
+#### [EditingOptions](ProSnippets-Editing#editingoptions)
+
+* [Get/Set Editing Options](ProSnippets-Editing#getset-editing-options)<br>
+* [Get Sketch Vertex Symbology Options](ProSnippets-Editing#get-sketch-vertex-symbology-options)<br>
+* [Get Sketch Segment Symbology Options](ProSnippets-Editing#get-sketch-segment-symbology-options)<br>
+* [Set Sketch Vertex Symbol Options](ProSnippets-Editing#set-sketch-vertex-symbol-options)<br>
+* [Set Sketch Segment Symbol Options](ProSnippets-Editing#set-sketch-segment-symbol-options)<br>
+* [Set Sketch Vertex Symbol Back to Default](ProSnippets-Editing#set-sketch-vertex-symbol-back-to-default)<br>
+* [Set Sketch Segment Symbol Back to Default](ProSnippets-Editing#set-sketch-segment-symbol-back-to-default)<br>
+
+#### [VersioningOptions](ProSnippets-Editing#versioningoptions)
+
+* [Get and Set Versioning Options](ProSnippets-Editing#get-and-set-versioning-options)<br>
 * [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)<br>
 * [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
 * [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>

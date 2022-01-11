@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -21,6 +21,7 @@ Visual Studio: 2017, 2019
      * [Sketch Tools](#sketch-tools)
      * [UseSelection](#useselection)
      * [Construction Tools](#construction-tools)
+     * [Table Construction Tools](#table-construction-tools)
    * [Modules](#modules)
    * [Enable and Disable Editing](#enable-and-disable-editing)
      * [Enable and Disable Editing via the API](#enable-and-disable-editing-via-the-api)
@@ -33,10 +34,10 @@ Visual Studio: 2017, 2019
    * [Layer Editability](#layer-editability)
  * [Feature Inspector and Working with Attributes](#feature-inspector-and-working-with-attributes)
      * [Editing Subtypes](#editing-subtypes)
- * [Feature Templates](#feature-templates)
-   * [Accessing Feature Templates](#accessing-feature-templates)
-   * [Creating and Modifying Feature Templates](#creating-and-modifying-feature-templates)
-   * [Removing Feature Templates](#removing-feature-templates)
+ * [Feature Templates and Table Templates](#feature-templates-and-table-templates)
+   * [Accessing Templates](#accessing-templates)
+   * [Creating and Modifying Templates](#creating-and-modifying-templates)
+   * [Removing Templates](#removing-templates)
    * [Active Template Changed Event](#active-template-changed-event)
  * [Annotation Feature Editing](#annotation-feature-editing)
  * [Dimension Feature Editing](#dimension-feature-editing)
@@ -57,10 +58,14 @@ Visual Studio: 2017, 2019
    * [Sketch Events](#sketch-events) 
    * [UI controls](#ui-controls)
      * [Geometry Vertices](#geometry-vertices)
+ * [Sketch Feedback and Sketch Symbology](#sketch-feedback-and-sketch-symbology)
+ * [Editing Options](#editing-options)
+   * [Sketch Symbology Options](#sketch-symbology-options)
+   * [Versioning Options](#versioning-options)
   
 ## Editing in ArcGIS Pro ##
 
-The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
+The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
 ## Editing Controls
 
@@ -68,13 +73,13 @@ The application framework can be customized to add your own commands, tools and 
 
 ### Commands ###
 
-Commands are usually buttons or menu items on the UI. Their functions typically work with a selected set, a whole layer, or by manipulating the editing environment in some way. Commands do not interact with the display, so if you need to draw a sketch, select features, or define an area, you need to write a tool instead. The Save, Discard, and Delete controls on the Edit tab are examples of edit commands.
+Commands are usually buttons or menu items on the UI. Their functions typically work with a selected set, a whole layer, or by manipulating the editing environment in some way. Commands do not interact with the display, so if you need to draw a sketch, select features, or define an area, you need to write a Tool instead. The Save, Discard, and Delete buttons on the Edit tab are examples of commands specific to the editing environment.
 
-You can use the ArcGIS Pro Button template in Visual Studio to create an edit command.
+You can use the ArcGIS Pro Button template in Visual Studio to create a command.
 
 ### Tools ###
 
-Tools allow you to interact with the display in some manner. They can be used to define areas, create a sketch, or select features for an edit operation. 
+Tools allow you to interact with the display in some manner. They can be used to define areas, create a sketch, or select features for an edit operation. They can be active or inactive. When a tool is active, it is THE tool that the user is interacting with.  Only one tool can be active in the application at a time.
 
 #### Sketch Tools ####
 
@@ -96,7 +101,7 @@ public CustomEditTool() {
 ```
 
 
-For more information on MapTools, see the [MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
+For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
 
 Sketch tools can also make use of the various [sketch events](#sketch-events) within their workflows.
 
@@ -228,9 +233,148 @@ internal class Module1 : Module {
 
 #### Construction Tools ####
 
-Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features within the template environment. Construction tools are sketch tools that define the type of edit template geometry they are associated with.
+Construction tools-such as the Point, Line, Polygon, and Circle tools—are used to create features within the template environment. Construction tools are sketch tools that define the type of edit template geometry they are associated with.
 
-You can use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool. Configure the categoryRefID tag in the config.daml file for your tool to set the type of geometry the tool will be associated with.
+You can use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool. Configure the `categoryRefID` tag in the config.daml file for your tool to set the type of geometry feature class the tool will be associated with.  Configure the `SketchType` property in the tool constructor to the correct geometry that you wish to sketch (rectangle, polygon, point, line etc).
+
+Here is the default implementation of a construction tool provided by the Visual Studio template. 
+
+```xml
+    <tool id="Sample_ConstructionTool_ConstructionTool1" categoryRefID="esri_editing_construction_point" 
+               caption="ConstructionTool 1" 
+               className="ConstructionTool1" loadOnClick="true" 
+               smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+               largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png">
+      <!--note: use esri_editing_construction_polyline,  esri_editing_construction_polygon for categoryRefID as needed-->
+      <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+      <content guid="ee73d46f-913f-42b6-b951-57e18622f183" />
+    </tool>
+```
+
+```cs
+  internal class ConstructionTool1 : MapTool
+  {
+    public ConstructionTool1()
+    {
+      IsSketchTool = true;
+      UseSnapping = true;
+      // Select the type of construction tool you wish to implement.  
+      // Make sure that the tool is correctly registered with the correct component category type in the daml 
+      SketchType = SketchGeometryType.Point;
+      // SketchType = SketchGeometryType.Line;
+      // SketchType = SketchGeometryType.Polygon;
+      //Gets or sets whether the sketch is for creating a feature and should use the CurrentTemplate.
+      UsesCurrentTemplate = true;
+      //Gets or sets whether the tool supports firing sketch events when the map sketch changes. 
+      //Default value is false.
+      FireSketchEvents = true;
+    }
+
+    /// <summary>
+    /// Called when the sketch finishes. This is where we will create the sketch operation and then execute it.
+    /// </summary>
+    /// <param name="geometry">The geometry created by the sketch.</param>
+    /// <returns>A Task returning a Boolean indicating if the sketch complete event was successfully handled.</returns>
+    protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+    {
+      if (CurrentTemplate == null || geometry == null)
+        return Task.FromResult(false);
+
+      // Create an edit operation
+      var createOperation = new EditOperation();
+      createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
+      createOperation.SelectNewFeatures = true;
+
+      // Queue feature creation
+      createOperation.Create(CurrentTemplate, geometry);
+
+      // Execute the operation
+      return createOperation.ExecuteAsync();
+    }
+  }
+```
+
+#### Table Construction Tools ####
+
+Table Construction Tools are a special type of construction tool used to create rows in a standalone table.  By definition, a table does not have a geometry field, so a table construction tool by default does not sketch feedback on the UI. It does however follow the tool pattern of being active or inactive and the construction tool pattern of being associated with a template type (specified by the categoryRefID attribute in the config.daml file).
+
+If you wish to build a custom tool to create a row in a standalone table, use the ArcGIS Pro Table Construction Tool template in Visual Studio.  The categoryRefID tag in the config.daml file defaults to the table category, and the constructor for the tool class has the IsSketchTool property set to false and the SketchType property set to None to reflect the default behavior of not sketching on the UI.
+
+Here is the default implementation of a table construction tool
+
+```xml
+    <tool id="Sample_ConstructionTool_TableConstructionTool1" categoryRefID="esri_editing_construction_table" 
+                caption="TableConstructionTool 1" 
+                className="TableConstructionTool1" loadOnClick="true" 
+                smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+                largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png">
+          <!--note: use esri_editing_construction_polyline,  esri_editing_construction_polygon for categoryRefID as needed-->
+      <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+      <content guid="8800805c-e704-4c72-97dc-fd54bd5cbd66" />
+    </tool>
+```
+
+```cs
+  class TableConstructionTool1 : MapTool
+  {
+    public TableConstructionTool1()
+    {
+      IsSketchTool = false;
+      // set the SketchType to None
+      SketchType = SketchGeometryType.None;
+      //Gets or sets whether the sketch is for creating a feature and should use the CurrentTemplate.
+      UsesCurrentTemplate = true;
+    }
+
+    /// <summary>
+    /// Called when the "Create" button is clicked. This is where we will create the edit operation and then execute it.
+    /// </summary>
+    /// <param name="geometry">The geometry created by the sketch - will be null because SketchType = SketchGeometryType.None</param>
+    /// <returns>A Task returning a Boolean indicating if the sketch complete event was successfully handled.</returns>
+    protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+    {
+      if (CurrentTemplate == null)
+        return Task.FromResult(false);
+
+      // geometry will be null
+
+      // Create an edit operation
+      var createOperation = new EditOperation();
+      createOperation.Name = string.Format("Create {0}", CurrentTemplate.StandaloneTable.Name);
+      createOperation.SelectNewFeatures = false;
+
+      // determine the number of rows to add
+      var numRows = this.CurrentTemplateRows;
+      for (int idx = 0; idx < numRows; idx++)
+        // Queue feature creation
+        createOperation.Create(CurrentTemplate, null);
+
+      // Execute the operation
+      return createOperation.ExecuteAsync();
+    }
+  }
+```
+
+Within the Create Features UI, a row can be created for a table template by clicking the "Create" button.  The active tool receives the OnSketchCompleteAsync callback with a null geometry parameter.  Table construction tools use an additional property `CurrentTemplateRows` to determine how many rows are to be created. The UI control connected to this property is visible on the ActiveTemplate pane for the table template. 
+
+Table construction tools can be modified to become sketching construction tools. For example, perhaps you wish to create a construction tool that will obtain certain attributes from features on the map and have them be populated in your table row.  In this case you would change the IsSketchTool property to true, modify the SketchType property to the appropriate geometry type and add the UseSnapping property (set to true) if you require snapping. 
+
+```cs
+    public TableConstructionTool1()
+    {
+      IsSketchTool = true;
+      // set the SketchType
+      SketchType = SketchGeometryType.Rectangle;
+      // sketch will snap to features
+      UseSnapping = true;
+      //Gets or sets whether the sketch is for creating a feature and should use the CurrentTemplate.
+      UsesCurrentTemplate = true;
+    }
+```
+
+The table construction tool now operates like a feature construction tool (ie it can sketch feedback on the UI and when the sketch is finished, the tool receives the OnSketchCompleteAsync callback with the geometry parameter populated with the sketch), and you can use the sketch geometry to obtain information from the map to populate the table rows.
+
+The [TableConstructionTool](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/TableConstructionTool) sample provides examples of table construction tools including two that are sketching construction tools. 
 
 ### Modules ###
 
@@ -402,7 +546,7 @@ In the third example, a dictionary is being used to set preliminary values for a
    }
 ```
 
-Refer to the [ProSnippets Editing](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
+Refer to the [ProSnippets Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
 ### Chaining Edit Operations ###
 
@@ -671,7 +815,7 @@ In this example a _set_ of features for a specified subtype are all loaded into 
 ```
 
 
-## Feature Templates ##
+## Feature Templates and Table Templates ##
 
 Feature templates are a central concept in the editing environment in ArcGIS Pro. Creating features using the editor relies on the use of feature templates.
 
@@ -679,7 +823,9 @@ Map authors create and manage feature templates with the Manage Templates pane, 
 
 Every feature template is associated with a feature layer. When a layer is persisted, as a layer file or in a project, the feature templates are stored as part of the layer's definition.
 
-### Accessing Feature Templates ###
+Standalone tables are used to create and maintain non-spatial data in a database. Each such table can have a number of templates that facilitate the creation of records in that table. You can modify default attribute values in the table templates so that when you create a new record using those templates, corresponding default attributes are automatically filled in the new row/record. Table templates are stored in the table's definition.
+
+### Accessing Templates ###
 
 The following example shows how to access feature templates and set the current template:
 
@@ -703,9 +849,26 @@ QueuedTask.Run(() =>
 });
 ```
 
-### Creating and Modifying Feature Templates ###
+The following example shows how to access table templates:
+
+```C#
+//Get the standalone table
+var table = MapView.Active.Map.GetStandaloneTablesAsFlattenedList().FirstOrDefault();
+
+QueuedTask.Run(() =>
+{
+  //Get all templates for a table 
+  var tableTemplates = table.GetTemplates();
+
+  //Find a table template by name
+  var ownerTemplate = table.GetTemplate("Owners");
+});
+```
+
+### Creating and Modifying Templates ###
 
 Feature templates are automatically generated for editable layers when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created for a layer or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.  Since ArcGIS Pro 2.2, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) extension method facilitates template creation with a populated Inspector object. You can also easily assign the template name, description, tags, default tool and tool filter with the same call.
+Table templates are also created and modified the same way through CIM classes. Pro 2.9 introduces the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73928.html) extension method for table templates that helps you create templates with default attribute values assigned to it.
 
 The following example creates a new template for a layer from an existing template using the CIM:
 
@@ -742,33 +905,70 @@ QueuedTask.Run(() =>
   featLayer.SetDefinition(layerDef);
 });
 ```
-This example creates a new template using the new extension method:
+
+The following example creates a new template for a table from an existing template using the CIM:
+
+```c#
+//Get owners table
+var authoritiesTable = MapView.Active.Map.FindStandaloneTables("Authorized persons").First();
+
+QueuedTask.Run(() =>
+{
+  //Find a table template by name
+  var ownerTemplate = authoritiesTable.GetTemplate("Owners");
+
+  //Get CIM table definition
+  var tableDef = authoritiesTable.GetDefinition();
+  //Get all templates on this table
+  var tableTemplates = tableDef.RowTemplates.ToList();
+  //Copy template to new temporary one
+  var tableTempDef = ownerTemplate.GetDefinition();
+
+  //Set template values
+  tableTempDef.Name = "Owners template copy";
+  tableTempDef.Description = "New table template description";
+  tableTempDef.WriteTags(new[] { "Tag1" });
+  tableTempDef.DefaultValues = new Dictionary<string, object>();
+  tableTempDef.DefaultValues.Add("Authorization Level", "1");
+
+  //Add the new template to the table template list
+  tableTemplates.Add(tableTempDef);
+  //Set the table definition templates from the list
+  tableDef.RowTemplates = tableTemplates.ToArray();
+  //Finally set the table definition
+  authoritiesTable.SetDefinition(tableDef);
+});
+```
+
+This example creates a new feature template using the extension method:
 
 ```cs
-   // must be executed on the MCT - wrap in a QueuedTask.Run
+   // Must be executed on the MCT - wrap in a QueuedTask.Run
 
-   // load the schema
+   // Load the schema
    insp = new Inspector();
    insp.LoadSchema(layer);
 
-   // set up the fields 
+   // Set up the fields 
    insp["FieldOne"] = value1;
    insp["FieldTwo"] = value2;
 
-   // set up tags
+   // Set up tags
    var tags = new[] { "tag1", "tag2" };
 
-   // set up default tool - use daml-id rather than guid
+   // Set up default tool - use daml-id rather than guid
    string defaultTool = "esri_editing_SketchCircleLineTool";
 
-   // create a new CIM template  - new extension method
+   // Create a new CIM template  - new extension method
    var newTemplate = layer.CreateTemplate("My new template", "sample description", insp, defaultTool, tags);
 
+   // You can create new table template using the new extension method the same way
+   //var newTableTemplate = table.CreateTemplate("New table template", "description", insp, tags: tags);
 ```
 
-### Removing Feature Templates ###
+### Removing Templates ###
 
-Templates can be removed from a layer by removing them from the list of templates on the layer definition. The layer definition is then set back on the layer.  
+Templates can be removed from a layer or table by removing them from the list of templates on the corresponding layer or table definition. The definition is then set back on the layer/table.
 
 The following example removes templates from a layer that matches a pattern:
 
@@ -1072,6 +1272,8 @@ Use the following tables to reference the participating EditOperationType for a 
 <tr><th>Dataset</th><th>GeodatabaseType</th><th>RegistrationType</th><th>Version</th><th>EditOperationType</th></tr>
 <tr><td>Shape file</td><td>FileSystem</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
 <tr><td>File GDB</td><td>LocalDatabase</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Mobile (.geodatabase)</td><td>LocalDatabase</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Memory GDB</td><td>Memory</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
 <tr><td>Enterprise (Versioned)</td><td>RemoteDatabase</td><td>Versioned</td><td>N/A</td><td>LONG</td></tr>
 <tr><td>Enterprise (Direct)</td><td>RemoteDatabase</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
 <tr><td>Feature Service (Hosted)*</td><td>Service</td><td>NonVersioned</td><td>N/A</td><td>LONG</td></tr>
@@ -1104,6 +1306,8 @@ Use the following tables to reference the participating EditOperationType for a 
 <tr><th>Dataset</th><th>Cancel Edit</th><th>Undo/Redo</th><th>Save/Discard</th><th>EditOperationType</th></tr>
 <tr><td>Shape file</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
 <tr><td>File GDB</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Mobile (.geodatabase)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Memory GDB</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
 <tr><td>Enterprise (Versioned)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
 <tr><td>Enterprise (Direct)</td><td>Yes</td><td>No</td><td>No</td><td>SHORT</td></tr>
 <tr><td>Feature Service (Hosted)*</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG*</td></tr>
@@ -1114,7 +1318,12 @@ Use the following tables to reference the participating EditOperationType for a 
 
 &#42;In ArcGIS Pro **2.5** non-versioned feature services **do** support an edit session with undo and redo capabilities. However, the `EditOperationType` still requires `SHORT` (rather than `LONG`). This is a known issue.
 
-Note: `PluginDatastore` is a new type introduced at Pro 2.3. Plugin data stores are **read-only**. They do not have a corresponding GeodatabaseType or EditOperationType.
+**Notes**  
+Memory GDB refers to a memory geodatabase created with a [MemoryConectionProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html) via the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72538.html) class or the keyword &quot;**memory**&quot; via [GP tools](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm).
+
+For SQLite, if the extension is “.sqlite” or “.gpkg” (geopackage), then the SQLite instance will exhibit pure database behavior, i.e., it doesn’t support geodatabase functionality. SQLite connections are created via the [SQLiteConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7689.html) as the connector to a [Database constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6919.html). Because the Database class is **_not_** derived from `Geodatabase`, it does not support a `GetGeodatabaseType()` method.  
+
+`PluginDatastore` is a new type introduced at Pro 2.3. Plugin data stores are **read-only**. They do not have a corresponding GeodatabaseType or EditOperationType.
 
 ### Edit Sessions ###
 
@@ -1608,3 +1817,386 @@ The SketchLayer property in the associated (dockpane) view model is defined as:
 ![geometryControlSketch](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
 
 A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
+
+## Sketch Feedback and Sketch Symbology ##
+
+The MapTool sketch feedback consists of vertices and segments. A vertex can be fixed or it can be the active or current vertex.  The default symbology for a fixed vertex is a hollow green square; whereas the default symbology for the current vertex is a hollow red square.  Similarly segments are either fixed or the active / current segment.  There is no difference in the symbology between fixed or current segments; all sketch segments have the default symbology of a black dash-dot line; commonly referred to as the ant-trail. All vertices and segments whether they are fixed or current comprise the sketch feedback. 
+
+![Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Normal.png)
+
+Within a custom MapTool, you can customize the sketch symbol using the `SketchSymbol` property. Typically you would set this in the OnToolActivateAsync method. Alternatively you could use the OnSketchModifiedAsync method if you wanted to make the modifications more dynamic (for example changing the sketch symbol's color based on the number of vertices in the sketch).
+
+Here's a code snippet for setting the SketchSymbol property in OnToolActivateAsync
+
+```cs
+    private CIMLineSymbol _lineSymbol = null;
+    protected override async Task OnToolActivateAsync(bool hasMapViewChanged)
+    {
+      if (_lineSymbol == null)
+      {
+        _lineSymbol = await Module1.CreateLineSymbolAsync();
+      }
+      this.SketchSymbol = _lineSymbol.MakeSymbolReference();
+    }
+```
+
+And the result. Note that you can still see the green and red vertex squares along with the dash-dot ant-trail line of the sketch feedback overlaying the sketch symbol.
+
+![Modified Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Modified.png)
+
+Starting with Pro 2.9, you can also change the symbology of the vertices and segments of the sketch feedback in your custom MapTool. There are 4 different types of vertices - unselected vertex, selected vertex, unselected current vertex, and selected current vertex.  For the purposes of sketching all vertices are unselected.  Selected vertices are only visible within the Edit Vertices tool. As previously mentioned the default vertex symbology whilst sketching is the green hollow square (unselected vertex) and the red hollow square (unselected current vertex).  The default symbology for vertices within the Edit Vertices tool is a green filled square (selected vertex) and a red filled square (selected current vertex).  The images below illustrate this; the first shows the unselected vertex symbology whilst sketching; the lower images show the selected vertex symbology within Edit Vertices. 
+
+![Sketch segment, unselected sketch vertex, & unselected current sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbologyExplanation.jpg)
+
+![Selected sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation2.jpg)
+![Selected current sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation3.jpg)
+
+You can modify the vertex and segment symbology of the sketch feedback using the following new methods:
+* [GetSketchVertexSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74177.html) - Gets the symbol for a vertex while sketching.
+* [SetSketchVertexSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74181.html)- Sets the symbol for a vertex while sketching.
+* [GetSketchSegmentSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74176.html)- Gets the default segment sketching symbol information.
+* [SetSketchSegmentSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74180.html)- Sets the segment sketching symbol information.
+* [ResetSketchVertexSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74179.html)- Sets the current sketch vertex symbols back to the options defined in the application settings.
+* [ResetSketchSegmentSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74178.html)- Sets the current sketch segment symbol back to the options defined in the application settings.
+
+Symbology set via these methods override the default symbology defined in the application settings.  Here's a code snippet showing how to customize the segment symbol of the sketch feedback.  In this example, the ant-trail becomes a blue dash-dot line of width 2.5.   Note it is not possible to change the segment symbol type. It continues to be constrained to be a dash-dot line. 
+
+```cs
+  protected override Task OnToolActivateAsync(bool active)
+  {
+    return QueuedTask.Run(() =>
+    {
+      var options = GetSketchSegmentSymbolOptions();
+
+      var blue = new CIMRGBColor();
+      blue.R = 0;
+      blue.G = 0;
+      blue.B = 255;
+      options.PrimaryColor = blue;
+      options.Width = 2.5;
+
+      SetSketchSegmentSymbolOptions(options);
+    });
+  }
+```
+
+![Modified Segment Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_SegmentOptions.png)
+
+A sample tool modifying sketch feedback can be found at [CustomToolSketchSymbology](../../arcgis-pro-sdk-community-samples/tree/master/Editing/CustomToolSketchSymbology).
+
+Of course, you can customize both the SketchSegment and the sketch feedback options at the same time.  Here's a combined example along with the output. You can see the red SketchSegment overlaid with the blue sketch feedback segment options.  The vertices are the cyan circle from the SketchSegment overlaid with the default red and green hollow squares of the sketch feedback vertex options. 
+
+```cs
+  private CIMLineSymbol _lineSymbol = null;
+  protected override async Task OnToolActivateAsync(bool hasMapViewChanged)
+  {
+    if (_lineSymbol == null)
+    {
+      _lineSymbol = await Module1.CreateLineSymbolAsync();
+    }
+    this.SketchSymbol = _lineSymbol.MakeSymbolReference();
+
+    await QueuedTask.Run(() =>
+    {
+      var options = GetSketchSegmentSymbolOptions();
+
+      var blue = new CIMRGBColor();
+      blue.R = 0;
+      blue.G = 0;
+      blue.B = 255;
+      options.PrimaryColor = blue;
+      options.Width = 2.5;
+
+      SetSketchSegmentSymbolOptions(options);
+    });
+  }
+```
+
+![Combined Segment Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Both.png)
+
+
+See the Sketch Symbology Options section for details on how to modify the sketch feedback vertex and segment application options for all tools rather than just for a custom tool. Note that any symbol modifications made in a custom tool will take precedence over those in the application options. 
+
+
+## Editing Options
+
+Editing options corresponding to the editing options on the Pro options UI are available in the api via the static `ApplicationOptions.EditingOptions` property - refer to [ProConcepts Content - ApplicationOptions](ProConcepts-Content-and-Items#application-options) for more information. The available options include:
+
+```cs
+//Gets and sets the application editing options.
+public class EditingOptions
+{
+  //Gets and sets whether the dialog to confirm deletes is displayed.
+  public bool ShowDeleteDialog { get; set; }
+  //Gets and sets the sketch behavior on a touch pad (click + drag vs click-drag-click)
+  public bool DragSketch { get; set; }
+  //Gets and sets whether dynamic constraints are displayed in the map
+  public bool ShowDynamicConstraints { get; set; }
+  //Gets and sets whether Deflection is the default direction constraint. Set to
+  //false for Absolute to be the default direction constraint.
+  public bool IsDeflectionDefaultDirectionConstraint { get; set; }
+  //Gets and sets whether Direction is the default constraint for input mode. Set
+  //to false for Distance to be the default constraint for input mode.
+  public bool IsDirectionDefaultInputConstraint { get; set; }
+  //Gets and sets whether the editing toolbar is visible.
+  public bool ShowEditingToolbar { get; set; }
+  //Gets and sets the editing toolbar position.
+  public ToolbarPosition ToolbarPosition { get; set; }
+  //Gets and sets the editing toolbar size.
+  public ToolbarSize ToolbarSize { get; set; }
+  //Gets and sets whether the Escape key is enabled as a shortcut to cancel the 
+  //active tool in Stereo maps.
+  public bool EnableStereoEscape { get; set; }
+  //Gets and sets whether the editing toolbar is magnified.
+  public bool MagnifyToolbar { get; set; }
+  //Gets and sets whether edits are to be automatically saved.
+  public bool AutomaticallySaveEdits { get; set; }
+  //Gets and sets whether edits are to be saved by time or operation when 
+  //ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true.
+  public bool AutoSaveByTime { get; set; }
+  //Gets and sets the time interval (in minutes) after which edits will be saved
+  //if ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true and 
+  //ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is true.
+  public int SaveEditsInterval { get; set; }
+  //Gets and sets the number of operations after which edits will be saved if 
+  //ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits
+  //is true and ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is false.
+  public int SaveEditsOperations { get; set; }
+  //Gets and sets whether edits are saved when saving project.
+  public bool SaveEditsOnProjectSave { get; set; }
+  //Gets and sets whether the dialog to confirm save edits is displayed.
+  public bool ShowSaveEditsDialog { get; set; }
+  //Gets and sets whether the dialog to confirm discard edits is displayed.
+  public bool ShowDiscardEditsDialog { get; set; }
+  //Gets and sets whether editing can be enabled and disabled from the Edit tab.
+  public bool EnableEditingFromEditTab { get; set; }
+  //Gets and sets whether the active editing tool is deactivated when saving or 
+  //discarding edits.
+  public bool DeactivateToolOnSaveOrDiscard { get; set; }
+  //Gets and sets whether newly added layers are editable by default.
+  public bool NewLayersEditable { get; set; }
+  //Gets and sets whether double-click is enabled as a shortcut for Finish when 
+  //sketching.
+  public bool FinishSketchOnDoubleClick { get; set; }
+  //Gets and sets whether vertex editing is allowed while sketching.
+  public bool AllowVertexEditingWhileSketching { get; set; }
+  //Gets and sets whether a warning is displayed when subtypes are changed.
+  public bool WarnOnSubtypeChange { get; set; }
+  //Gets and sets whether default values are initialized on a subtype change.
+  public bool InitializeDefaultValuesOnSubtypeChange { get; set; }
+  //Gets and sets the uncommitted attribute edits setting.
+  public UncommitedEditMode UncommitedAttributeEdits { get; set; }
+  //Gets and sets whether attribute validation is enforced.
+  public bool EnforceAttributeValidation { get; set; }
+  //Gets and sets whether topology is stretched proportionately when moving a 
+  //topology element.
+  public bool StretchTopology { get; set; }
+  //Gets and sets the uncommitted geometry edits setting.
+  public UncommitedEditMode UncommitedGeometryEdits { get; set; }
+  //Gets and sets if Move tool is to be activated after all paste operations.
+  public bool ActivateMoveAfterPaste { get; set; }
+  //Gets and sets whether feature symbology is displayed in the sketch.
+  public bool ShowFeatureSketchSymbology { get; set; }
+  //Gets and sets whether geometry is stretched proportionately when moving a vertex.
+  public bool StretchGeometry { get; set; }
+  //Determines if the segment sketch symbol can be set.
+
+
+  public bool CanSetSegmentSymbolOptions(SegmentSymbolOptions segmentSymbol);
+  //Determines if the vertex sketch symbol can be set.
+  public bool CanSetVertexSymbolOptions(VertexSymbolType symbolType, 
+                         VertexSymbolOptions vertexSymbol);
+
+  //Gets the default segment sketching symbol information. This method must be called
+  //on the MCT. Use QueuedTask.Run.
+  public SegmentSymbolOptions GetDefaultSegmentSymbolOptions();
+  //Gets the default symbol information for a vertex while sketching. This method
+  //must be called on the MCT. Use QueuedTask.Run.
+  public VertexSymbolOptions GetDefaultVertexSymbolOptions(VertexSymbolType symbolType);
+
+  //Gets the segment sketching symbol information. This method must be called on
+  //the MCT. Use QueuedTask.Run.
+  public SegmentSymbolOptions GetSegmentSymbolOptions();
+  //Gets the symbol for a vertex while sketching. This method must be called on the
+  //MCT. Use QueuedTask.Run.
+  public VertexSymbolOptions GetVertexSymbolOptions(VertexSymbolType symbolType);
+  //Sets the segment sketch symbol. This method must be called on the MCT. 
+  //Use QueuedTask.Run.
+  public void SetSegmentSymbolOptions(SegmentSymbolOptions segmentSymbol);
+  //Sets the symbol for a vertex while sketching. This method must be called on the
+  //MCT. Use QueuedTask.Run.
+  public void SetVertexSymbolOptions(VertexSymbolType symbolType, 
+                       VertexSymbolOptions vertexSymbol);
+}
+
+```
+
+Example:
+
+```cs
+  //toggle/switch option values
+  var options = ApplicationOptions.EditingOptions;
+
+  options.EnforceAttributeValidation = !options.EnforceAttributeValidation;
+  options.WarnOnSubtypeChange = !options.WarnOnSubtypeChange;
+  options.InitializeDefaultValuesOnSubtypeChange = !options.InitializeDefaultValuesOnSubtypeChange;
+  options.UncommitedAttributeEdits = (options.UncommitedAttributeEdits == UncommitedEditMode.AlwaysPrompt) ? 
+     UncommitedEditMode.Apply : UncommitedEditMode.AlwaysPrompt;
+
+  options.StretchGeometry = !options.StretchGeometry;
+  options.StretchTopology = !options.StretchTopology;
+  options.UncommitedGeometryEdits = (options.UncommitedGeometryEdits == UncommitedEditMode.AlwaysPrompt) ? 
+      UncommitedEditMode.Apply : UncommitedEditMode.AlwaysPrompt;
+
+  options.ActivateMoveAfterPaste = !options.ActivateMoveAfterPaste;
+  options.ShowFeatureSketchSymbology = !options.ShowFeatureSketchSymbology;
+  options.FinishSketchOnDoubleClick = !options.FinishSketchOnDoubleClick;
+  options.AllowVertexEditingWhileSketching = !options.AllowVertexEditingWhileSketching;
+  options.ShowDeleteDialog = !options.ShowDeleteDialog;
+  options.EnableStereoEscape = !options.EnableStereoEscape;
+  options.DragSketch = !options.DragSketch;
+  options.ShowDynamicConstraints = !options.ShowDynamicConstraints;
+  options.IsDeflectionDefaultDirectionConstraint = !options.IsDeflectionDefaultDirectionConstraint;
+  options.IsDirectionDefaultInputConstraint = !options.IsDirectionDefaultInputConstraint;
+  options.ShowEditingToolbar = !options.ShowEditingToolbar;
+  options.ToolbarPosition = (options.ToolbarPosition == ToolbarPosition.Bottom) ? 
+                                     ToolbarPosition.Right : ToolbarPosition.Bottom;
+  options.ToolbarSize = (options.ToolbarSize == ToolbarSize.Medium) ? ToolbarSize.Small : ToolbarSize.Medium;
+  options.MagnifyToolbar = !options.MagnifyToolbar;
+
+  options.EnableEditingFromEditTab = !options.EnableEditingFromEditTab;
+  options.AutomaticallySaveEdits = !options.AutomaticallySaveEdits;
+  options.AutoSaveByTime = !options.AutoSaveByTime;
+  options.SaveEditsInterval = (options.AutomaticallySaveEdits) ? 20 : 10;
+  options.SaveEditsOperations = (options.AutomaticallySaveEdits) ? 60 : 30;
+  options.SaveEditsOnProjectSave = !options.SaveEditsOnProjectSave;
+  options.ShowSaveEditsDialog = !options.ShowSaveEditsDialog;
+  options.ShowDiscardEditsDialog = !options.ShowDiscardEditsDialog;
+  options.DeactivateToolOnSaveOrDiscard = !options.DeactivateToolOnSaveOrDiscard;
+  options.NewLayersEditable = !options.NewLayersEditable;
+
+```
+
+### Sketch Symbology Options
+
+EditingOptions contains a number of option settings related to the sketch symbology. These require use of the Pro Main CIM Thread, MCT, and so are accessed and set via Get and Set _methods_ (which must be wrapped in a `QueuedTask.Run(...)`) rather than Get and Set _properties_. Symbology settings are also a little different from other settings in that they are constrained by what can represent a _valid_ symbology setting. Not all possible point and line combinations are valid for use on the sketch. Add-ins, therefore, can use the `CanSetVertexSymbolOptions(vertexOptions)` and `CanSetSegmentSymbolOptions(segmentOptions)` to determine if their symbology options are valid/can be used with sketch vertex and sketch segment symbology respectively. Additionally, to assist add-ins in returning to the default settings for vertex and segment sketch symbology, a `GetDefaultVertexSymbolOptions(vertexType)` and `GetDefaultSegmentSymbolOptions()` methods are provided. Examples follow:
+
+Retrieve the existing sketch symbology settings:
+
+```cs
+var options = ApplicationOptions.EditingOptions;
+
+//Must use QueuedTask
+QueuedTask.Run(() => {
+
+  //There are 4 vertex symbol settings - selected, unselected and the
+  //current vertex selected and unselected.
+  var reg_select = options.GetVertexSymbolOptions(VertexSymbolType.RegularSelected);
+  var reg_unsel = options.GetVertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  var curr_sel = options.GetVertexSymbolOptions(VertexSymbolType.CurrentSelected);
+  var curr_unsel = options.GetVertexSymbolOptions(VertexSymbolType.CurrentUnselected);
+
+  //to convert the options to a symbol use
+  //GetPointSymbol
+  var reg_sel_pt_symbol = reg_select.GetPointSymbol();
+  //ditto for reg_unsel, curr_sel, curr_unsel
+
+  //Segment symbol options
+  var seg_options = options.GetSegmentSymbolOptions();
+ 
+});
+
+```
+
+Set sketch symbol options:
+
+```cs
+var options = ApplicationOptions.EditingOptions;
+
+QueuedTask.Run(() => {
+  //change the regular unselected vertex symbol:
+  //default is a green, hollow, square, 5pts. Change to
+  //Blue outline diamond, 10 pts
+  var vertexSymbol = new VertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  vertexSymbol.OutlineColor = ColorFactory.Instance.BlueRGB;
+  vertexSymbol.MarkerType = VertexMarkerType.Diamond;
+  vertexSymbol.Size = 10;
+
+  //check are these changes valid?
+  if (options.CanSetVertexSymbolOptions(
+     VertexSymbolType.RegularUnselected, vertexSymbol)) {
+    //apply them - will throw for invalid choices
+    options.SetVertexSymbolOptions(VertexSymbolType.RegularUnselected, vertexSymbol);
+  }
+
+  //change the segment symbol primary color to green and
+  //width to 1 pt
+  var segSymbol = options.GetSegmentSymbolOptions();
+  segSymbol.PrimaryColor = ColorFactory.Instance.GreenRGB;
+  segSymbol.Width = 1;
+
+  //check are these changes valid?
+  if (options.CanSetSegmentSymbolOptions(segSymbol)) {
+    //apply them - will throw for invalid choices
+    options.SetSegmentSymbolOptions(segSymbol);
+  }
+
+```
+
+Set sketch options back to defaults:
+
+```cs
+var options = ApplicationOptions.EditingOptions;
+
+QueuedTask.Run(() => {
+  //set vertex reg unselected back to defaults...
+  //ditto for reg selected and current selected, unselected
+  var def_reg_unsel = 
+    options.GetDefaultVertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  //apply default
+  options.SetVertexSymbolOptions(
+    VertexSymbolType.RegularUnselected, def_reg_unsel);
+  
+  //set segment sketch back to default
+  var def_seg = options.GetDefaultSegmentSymbolOptions();
+  options.SetSegmentSymbolOptions(def_seg);
+});
+```
+
+### Versioning Options
+
+Versioning option settings control the conflict and conflict reconciliation behavior for an edit session involving versioned data. They are available via the static `ApplicationOptions.VersioningOptions` property. The VersioningOptions include:
+
+```cs
+//Gets and sets the application versioning options.
+public class VersioningOptions
+{
+  public VersioningOptions();
+  //Gets and sets the value defining how conflicts are flagged.
+  public ConflictDetectionType DefineConflicts { get; set; }
+  //Gets and sets the value defining how conflicts are resolved.
+  public ConflictResolutionType ConflictResolution { get; set; }
+  //Gets and sets the value indicating if a dialog is displayed during 
+  //the reconcile process.
+  public bool ShowReconcileDialog { get; set; }
+  //Gets and sets the value indicating if a dialog is displayed to review 
+  //conflicts.
+  public bool ShowConflictsDialog { get; set; }
+}
+
+```
+
+For example, this snippet toggles/changes the current versioning option values:
+
+```cs
+
+  var vOptions = ApplicationOptions.VersioningOptions;
+
+  vOptions.DefineConflicts = (vOptions.DefineConflicts == ConflictDetectionType.ByRow) ? 
+    ConflictDetectionType.ByColumn : ConflictDetectionType.ByRow;
+  vOptions.ConflictResolution = (vOptions.ConflictResolution == ConflictResolutionType.FavorEditVersion) ? 
+     ConflictResolutionType.FavorTargetVersion : ConflictResolutionType.FavorEditVersion;
+  vOptions.ShowConflictsDialog = !vOptions.ShowConflictsDialog;
+  vOptions.ShowReconcileDialog = !vOptions.ShowReconcileDialog;
+
+```

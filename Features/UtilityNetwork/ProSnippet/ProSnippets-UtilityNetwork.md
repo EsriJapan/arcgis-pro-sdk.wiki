@@ -4,8 +4,8 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -173,6 +173,54 @@ editOperation.Create(poleAttachment);
 editOperation.Execute();
 
 
+```
+  
+
+## Traverse Associations
+
+### Get traverse associations result from downward traversal
+```cs
+public static void GetTraverseAssociationsResultFromDownwardTraversal(UtilityNetwork utilityNetwork, IReadOnlyList<Element> startingElements)
+{
+  // Set downward traversal with maximum depth
+  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Descending);
+
+  // Get traverse associations result from the staring element up to maximum depth
+  TraverseAssociationsResult traverseAssociationsResult = utilityNetwork.TraverseAssociations(startingElements, traverseAssociationsDescription);
+
+  // Get associations participated in traversal
+  IReadOnlyList<Association> associations = traverseAssociationsResult.Associations;
+}
+```
+  
+### Get traverse associations result from upward traversal with depth limit
+```cs
+public static void GetTraverseAssociationsResultFromUpwardTraversalWithDepthLimit(UtilityNetwork utilityNetwork, IReadOnlyList<Element> startingElements)
+{
+  // List of fields whose values will be fetched as name-values pairs during association traversal operation
+  List<string> additionalFieldsToFetch = new List<string> { "ObjectId", "AssetName", "AssetGroup", "AssetType" };
+
+  // Set downward traversal with maximum depth level of 3 
+  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 3) { AdditionalFields = additionalFieldsToFetch };
+
+  // Get traverse associations result from the staring element up to depth level 3
+  TraverseAssociationsResult traverseAssociationsResult = utilityNetwork.TraverseAssociations(startingElements, traverseAssociationsDescription);
+
+  // List of associations participated in traversal
+  IReadOnlyList<Association> associations = traverseAssociationsResult.Associations;
+
+  // KeyValue mapping between involved elements and their field name-values 
+  IReadOnlyDictionary<Element, IReadOnlyList<AssociationElementFieldValue>> associationElementValuePairs = traverseAssociationsResult.AdditionalFieldValues;
+
+  foreach (KeyValuePair<Element, IReadOnlyList<AssociationElementFieldValue>> keyValuePair in associationElementValuePairs)
+  {
+    // Element 
+    Element element = keyValuePair.Key;
+
+    // List of field names and their values 
+    IReadOnlyList<AssociationElementFieldValue> elementFieldValues = keyValuePair.Value;
+  }
+}
 ```
   
 
@@ -392,6 +440,62 @@ FunctionOutput functionOutput = functionOutputResult.FunctionOutputs.First();
 
 // Extract the total load from the GlobalValue property
 double totalLoad = (double)functionOutput.Value;
+
+```
+  
+### Fetch a named trace configuration by name
+```cs
+private void GetNamedTraceConfigurationsByName(UtilityNetwork utilityNetwork, string configurationName)
+{
+  // Query to find named trace configurations
+  NamedTraceConfigurationQuery namedTraceConfigurationQuery = new NamedTraceConfigurationQuery { Names = new List<string> { configurationName } };
+
+  // Get the trace manager from the utility network
+  using (TraceManager traceManager = utilityNetwork.GetTraceManager())
+  {
+    // A set of named trace configurations specified by the named traced configuration query 
+    IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = traceManager.GetNamedTraceConfigurations(namedTraceConfigurationQuery);
+
+    foreach (NamedTraceConfiguration namedTraceConfiguration in namedTraceConfigurations)
+    {
+      // Use NamedTraceConfiguration's object
+    }
+  }
+}
+```
+  
+### Fetch named trace configurations from a utility network layer
+```cs
+private void GetNamedTraceConfigurationsFromUtilityNetworkLayer(UtilityNetworkLayer utilityNetworkLayer)
+{
+  // Get all named trace configurations in the utility network
+  IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = utilityNetworkLayer.GetNamedTraceConfigurations();
+
+  foreach (NamedTraceConfiguration namedTraceConfiguration in namedTraceConfigurations)
+  {
+    // Use NamedTraceConfiguration's object
+  }
+}
+
+```
+  
+### Trace a utility network using a named trace configuration
+```cs
+private void TraceUtilityNetworkUsingNamedTraceConfiguration(UtilityNetwork utilityNetwork, NamedTraceConfiguration namedTraceConfiguration, Element startElement)
+{
+  // Get the trace manager from the utility network
+  using (TraceManager traceManager = utilityNetwork.GetTraceManager())
+  {
+    // Get a tracer from the trace manager using the named trace configuration
+    Tracer upstreamTracer = traceManager.GetTracer(namedTraceConfiguration);
+    
+    // Trace argument holding the trace input parameters
+    TraceArgument upstreamTraceArgument = new TraceArgument(namedTraceConfiguration, new List<Element> {startElement});
+    
+    // Trace results 
+    IReadOnlyList<Result> upstreamTraceResults = upstreamTracer.Trace(upstreamTraceArgument);
+  }
+}
 
 ```
   

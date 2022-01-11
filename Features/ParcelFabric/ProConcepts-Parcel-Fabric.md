@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/01/2020
-ArcGIS Pro:    2.8
+Date:          07/07/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019  
 ```  
   
@@ -20,7 +20,11 @@ Visual Studio: 2017, 2019
   * [Namespaces](#namespaces)
   * [License level](#license-level)
 * [Parcel data model](#parcel-data-model)
-  * [Parcel layer](#parcel-layer)
+* [ParcelFabric class](#parcelfabric-class)
+  * [ParcelFabricDefinition class](#parcelfabricdefinition-class)
+  * [Topology](#topology)
+  * [ParcelTypeInfo](#parceltypeinfo)
+* [Parcel layer](#parcel-layer)
 * [Extension methods](#extension-methods)
 * [Parcel editing concepts](#parcel-editing-concepts)
   * [Record driven workflows and the Active Record](#record-driven-workflows-and-the-active-record) 
@@ -89,6 +93,75 @@ The parcel fabric is a controller dataset that handles a set of simple feature c
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
+# ParcelFabric class
+The `ParcelFabric` class provides an abstraction of the controller dataset. Methods on this class provide an entry point to the other areas of the parcel fabric API, including the topology, the system tables, the definition, and the parcel type information.
+
+As with other datasets in the geodatabase, a ParcelFabric object can be obtained by calling `Geodatabase.OpenDataset()`. 
+ParcelFabric objects can also be obtained from a table or feature class that are controlled by the parcel fabric by using `Table.GetControllerDatasets()`. 
+Note that a particular parcel feature will belong to both controller datasets, the topology as well as the parcel fabric.
+
+The `Geodatabase.OpenDataset()` routine takes the name of a dataset to open. When using feature services, the name of the dataset in the feature service workspace is typically obtained from the corresponding definition object.
+
+A ParcelFabric object can be obtained from a table as follows:
+
+```C#
+public static ParcelFabric GetParcelFabricFromTable(Table table)
+{
+  ParcelFabric parcelFabric = null;
+  if (table.IsControllerDatasetSupported())
+  {
+    // Tables can belong to multiple controller datasets, but at most one of them will be a parcel fabric
+    IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
+    foreach (Dataset controllerDataset in controllerDatasets)
+    {
+      if (controllerDataset is ParcelFabric)
+      {
+        parcelFabric = controllerDataset as ParcelFabric;
+      }
+      else
+      {
+        controllerDataset.Dispose();
+      }
+    }
+  }
+  return parcelFabric;
+}
+```
+
+Note that the parcel fabric controller dataset can also be obtained directly from the ParcelLayer as described in the section [Parcel layer.](#parcel-layer)
+
+The `IsSystemTableSupported()` method on the ParcelFabric class can be used to determine if the given system table exists (certain tables may not be available depending on the version of the parcel fabric schema). These tables are then available by using the `GetSystemTable()` method.
+
+That code is written as:
+```C#
+if (myParcelFabricDataset.IsSystemTableSupported(SystemTableType.AdjustmentPoints))
+  var adjPointTable = myParcelFabricDataset.GetSystemTable(SystemTableType.AdjustmentPoints);
+```
+
+## ParcelFabricDefinition class
+The ParcelFabricDefinition class provides metadata information about the parcel fabric. Get the schema version for the fabric as follows:
+```C#
+var pfDefinition = myParcelFabricDataset.GetDefinition();
+string msg = "Parcel Fabric Schema Version: " + pfDefinition.GetSchemaVersion();
+```
+
+## Topology
+You can determine if the parcel fabric's topology is enabled, and then get the topology controller dataset used with the parcel fabric as follows:
+```C#
+var pfDefinition = myParcelFabricDataset.GetDefinition();
+if (pfDefinition.GetTopologyEnabled())
+  Topology topoDS = myParcelFabricDataset.GetParcelTopology();
+```
+
+## ParcelTypeInfo
+The ParcelTypeInfo object returns the data related to the parcel types. The following code retrieves the type name, and the names of the line and polygon feature classes:
+```C#
+string msg = "Types\n\n";
+var typeInfo = myParcelFabricDataset.GetParcelTypeInfo();
+foreach (var info in typeInfo)
+  msg += "Name:" + info.Name + "\n  L:" + info.LineFeatureTable.GetName() + "\n  P:" + info.PolygonFeatureTable.GetName() + "\n\n";
+```
+
 # Parcel layer
 Only one parcel layer can be added to a map view. Attempting to add a second parcel layer to a map view through the user interface or through code is prevented by the system, and an error is returned. Hence there can be a reliable expectation that there will only be one fabric layer in the map view. Consequently the following line of code is reliable for accessing the parcel layer.
 
@@ -96,9 +169,14 @@ Only one parcel layer can be added to a map view. Attempting to add a second par
 var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 ```
 
-The parcel layer represents the controller for all the corresponding layers for points, connections, records, and the parcel types.
+The parcel fabric controller dataset can be obtained from the ParcelLayer as follows:
+```C#
+ParcelFabric parcelFabric = myParcelFabricLayer.GetParcelFabric();
+```
 
-You can test a layer to check if it is controlled by a fabric as follows:
+The feature layers for parcel fabric points, connections, records, and parcel types, can be tested for their source feature classes being controlled by a parcel fabric.
+
+You can check if a feature layer is controlled by a fabric as follows:
 
 ```C#
 // Check if a layer has a parcel fabric source

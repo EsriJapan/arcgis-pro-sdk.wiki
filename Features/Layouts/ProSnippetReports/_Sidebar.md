@@ -27,6 +27,7 @@
 * [Rename Report](ProSnippets-Reports#rename-report)<br>
 * [Modify the Report datasource](ProSnippets-Reports#modify-the-report-datasource)<br>
 * [Modify the report Page](ProSnippets-Reports#modify-the-report-page)<br>
+* [Add SubReport](ProSnippets-Reports#add-subreport)<br>
 
 #### [Report Design](ProSnippets-Reports#report-design)
 

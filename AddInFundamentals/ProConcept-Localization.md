@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -41,7 +41,7 @@ Write your UI in XAML and avoid creating UI in code. When you create your UI by 
 
 There are various ways to implement localization in WPF (see [Globalization and Localization in WPF – Some thoughts][2] for a detailed discussion on some of the methods). 
 
-However, since ArcGIS Pro add-ins are utilizing the MVVM (Model-View-ViewModel) pattern, the recommended method for localization is to use resource files with static references to the resource properties. Using the resource file methods means that both code and XAML need to reference a string property in your resource files using a code reference like Properties.Resources.[the string’s name] or a static XAML reference like {x:Static prop:Resources.[the string’s name]} with prop defined as ‘xmlns:prop="clr-namespace:Localization.Properties"’. A [Localization sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Localization) is also available.
+However, since ArcGIS Pro add-ins are utilizing the MVVM (Model-View-ViewModel) pattern, the recommended method for localization is to use resource files with static references to the resource properties. Using the resource file methods means that both code and XAML need to reference a string property in your resource files using a code reference like Properties.Resources.[the string’s name] or a static XAML reference like {x:Static prop:Resources.[the string’s name]} with prop defined as ‘xmlns:prop="clr-namespace:Localization.Properties"’. A [Localization sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Localization) is also available.
 
 ### Deployment of localized add-ins
 
@@ -51,3 +51,9 @@ If you deploy a globalized add-in that contains multiple languages, ArcGIS Pro u
 
   [1]: http://msdn.microsoft.com/en-us/library/ms788718(v=vs.110).aspx
   [2]: http://formatexception.com/2014/05/globalization-and-localization-in-wpf-some-thoughts/
+
+### Determining the current culture
+
+Add-ins needing to programmatically determine which locale/current culture Pro is running under can use `System.Globalization.CultureInfo.CurrentUICulture`
+
+More information can be found here: [https://community.esri.com/t5/arcgis-pro-sdk-questions/how-to-get-the-current-language-used-if-more-thant/td-p/1101455/jump-to/first-unread-message](https://community.esri.com/t5/arcgis-pro-sdk-questions/how-to-get-the-current-language-used-if-more-thant/td-p/1101455/jump-to/first-unread-message)

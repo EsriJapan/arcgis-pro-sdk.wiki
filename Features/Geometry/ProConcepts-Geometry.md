@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -50,7 +50,7 @@ Since geometries are immutable; meaning that you cannot change the instance of a
 
 When building geometries, there are typically two scenarios.  You know the entire state of the geometry up front (e.g. you have the x, y and z coordinates of the point you want to create, or you have the set of polylines to create a polygon) or you have a workflow that requires defining the geometry in a step-by-step process (e.g. you want to build a multi-part polygon). If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining the geometry in a step-by-step workflow, you must create an instance of the appropriate geometry builder class and use that to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
 
-Convenience methods can run on any thread, builder classes need to run on the MCT thread. 
+The static convenience methods can run on any thread, builder classes need to run on the MCT thread.   In addition, the builder classes should be wrapped in a "using" construct to ensure proper cleanup of resources. 
 
 Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8402.html) and the [MapPointBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8424.html).  Here are some examples of using both the convenience methods and the MapPointBuilder class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
 
@@ -213,7 +213,8 @@ As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the p
   // Builder constructors need to run on the MCT
   ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-      PolylineBuilder pb = new PolylineBuilder(list3D);
+    using (PolylineBuilder pb = new PolylineBuilder(list3D))
+    {
       // because the parameters are NOT the same geometry type as the builder
       // pb.HasZ, pb.HasM, pb.HasID default to false
 
@@ -230,6 +231,7 @@ As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the p
       // now the resulting polyline HasZ, HasM are true
       // pWithZM.HasZ = true
       // pWithZM.HasM = true
+    }
   });
 
   Polyline pClone = PolylineBuilder.CreatePolyline(pWithZM);
@@ -241,7 +243,8 @@ As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the p
   // Builder constructors need to run on the MCT
   ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-      PolylineBuilder pb = new PolylineBuilder(pWithZM);
+    using (PolylineBuilder pb = new PolylineBuilder(pWithZM))
+    {
       // because the parameter matches the geometry type of the builder
       // the attribute values are derived from the parameter
 
@@ -253,6 +256,7 @@ As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the p
       // p2.HasZ = true
       // p2.HasM = true
       // p2.HasID = false
+    }
   });
 ```
 
@@ -274,7 +278,68 @@ There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/late
 ### Second generation builder classes
 Starting at ArcGIS Pro 2.5, a new generation of builder classes started to be introduced. These remove the requirement for the builder to be created on the MCT, meaning the second generation builders can be run on any thread. 
 
-Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72941.html), [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72904.html), [LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72834.html) and [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72805.html) classes were added at ArcGIS Pro 2.8.  The EllipticArcBuilderEx class will be added in a subsequent release. 
+Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72941.html), [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72904.html), [LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72834.html) and [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72805.html) classes were added at ArcGIS Pro 2.8.  The [EllipticArcBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74410.html) class was added at ArcGIS Pro 2.9.  The remaining GeometryBagBuilderEx class will be added at a subsequent release. 
+
+Here's the earlier snippet using the second generation builders.
+
+```cs
+  List<MapPoint> list3D = new List<MapPoint>();
+  list3D.Add(MapPointBuilderEx.CreateMapPoint(1.0, 1.0, 1.0, 2.0));
+  list3D.Add(MapPointBuilderEx.CreateMapPoint(1.0, 2.0, 3.0, 6.0));
+  list3D.Add(MapPointBuilderEx.CreateMapPoint(2.0, 2.0, 1.0, 2.0));
+  list3D.Add(MapPointBuilderEx.CreateMapPoint(2.0, 1.0, 1.0, 2.0));
+
+  Polyline p = PolylineBuilderEx.CreatePolyline(list3D, AttributeFlags.HasZ | AttributeFlags.HasM);
+  // attributes are defined from the AttributeFlags parameter
+  // p.HasZ = true
+  // p.HasM = true
+  // p.HasID = false
+
+  Polyline pWithZM = null;
+
+  // BuilderEx constructors no longer to run on the MCT
+  PolylineBuilder pb = new PolylineBuilder(list3D);
+  // because the parameters are NOT the same geometry type as the builder
+  // pb.HasZ, pb.HasM, pb.HasID default to false
+
+  p = pb.ToGeometry();
+  // p.HasZ = false
+  // p.HasM = false
+
+  // if we want a polyline to have HasZ, HasM we need to set 
+  // the attribute on the builder explicitly
+  pb.HasZ = true;
+  pb.HasM = true;
+
+  pWithZM = pb.ToGeometry();
+  // now the resulting polyline HasZ, HasM are true
+  // pWithZM.HasZ = true
+  // pWithZM.HasM = true
+
+
+  Polyline pClone = PolylineBuilderEx.CreatePolyline(pWithZM);
+  // attributes are defined from the parameters
+  // pClone.HasZ = true
+  // pClone.HasM = true
+  // pClone.HasID = false
+
+  // BuilderEx constructors no longer need to run on the MCT
+  PolylineBuilder pb = new PolylineBuilder(pWithZM);
+  // because the parameter matches the geometry type of the builder
+  // the attribute values are derived from the parameter
+
+  // pb.HasZ = true
+  // pb.HasM = true
+  // pb.HasID = false
+
+  Polyline p2 = pb.ToGeometry();
+  // p2.HasZ = true
+  // p2.HasM = true
+  // p2.HasID = false
+
+```
+
+Note the additional parameter on the PolylineBuilderEx static convenience method used above, allowing you to explicitly set the AttributeFlags for the `HasZ`, `HasM`, `HasID` attributes.  This allows finer control in the attribute awareness of the resulting geometry.
 
 
 ### Building a polygon from points
@@ -336,7 +401,9 @@ var corner4Point = MapPointBuilder.CreateMapPoint(-13046161.693, 4036393.78, mer
 var points = new List<MapPoint>(){corner1Point, corner2Point, corner3Point, corner4Point};
 
 // use the builder to create the polygon container
-var polygonFromBuilder = new PolygonBuilder(points);
+using (var polygonFromBuilder = new PolygonBuilder(points))
+{
+}
 ```
 
 There are a couple of things to note. When using coordinates to build the polygon, it is assumed you will provide a spatial reference when calling `CreatePolygon`. When using map points for 

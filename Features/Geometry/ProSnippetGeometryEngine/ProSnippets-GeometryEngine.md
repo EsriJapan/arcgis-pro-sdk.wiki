@@ -4,8 +4,8 @@ Language:              C#
 Subject:               GeometryEngine  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -300,6 +300,31 @@ Polygon polygon = PolygonBuilder.CreatePolygon(list, SpatialReferences.WGS84);
 LineSegment crossingLine = LineBuilder.CreateLineSegment(MapPointBuilder.CreateMapPoint(0, 3), MapPointBuilder.CreateMapPoint(5.0, 3.0));
 Polyline p = PolylineBuilder.CreatePolyline(crossingLine);
 Geometry geometry = GeometryEngine.Instance.Clip(p, polygon.Extent);
+```
+  
+### Construct a geodetic line with specified distance and azimuth
+```cs
+var sr = SpatialReferenceBuilder.CreateSpatialReference(4326);
+var mapPoint = MapPointBuilderEx.CreateMapPoint(15, 60, sr);
+
+// calculate
+var polylineGeodetic = GeometryEngine.Instance.ConstructGeodeticLineFromDistance(GeodeticCurveType.Loxodrome, mapPoint, 5000000, 45, null, esriCurveDensifyMethod.ByLength, 300000);
+
+```
+  
+### Construct a geodetic line connecting points
+```cs
+var sr = SpatialReferenceBuilder.CreateSpatialReference(4326);
+
+var pt1 = MapPointBuilderEx.CreateMapPoint(60, 180, sr);
+var pt2 = MapPointBuilderEx.CreateMapPoint(60, 0, sr);
+
+// densify by length
+var gl = GeometryEngine.Instance.ConstructGeodeticLineFromPoints(GeodeticCurveType.Geodesic, pt1, pt2, null, esriCurveDensifyMethod.ByLength, -3.356);
+
+// densify by deviation
+gl = GeometryEngine.Instance.ConstructGeodeticLineFromPoints(GeodeticCurveType.Geodesic, pt1, pt2, null, esriCurveDensifyMethod.ByDeviation, -0.0026);
+
 ```
   
 ### Construct a Point at a distance and angle from an existing Point
@@ -986,6 +1011,10 @@ var polygon = PolygonBuilder.CreatePolygon(new[]
 var area = GeometryEngine.Instance.GeodesicArea(polygon);
 
 // area is close to 255032810857732.31
+
+area = GeometryEngine.Instance.GeodesicArea(polygon, AreaUnit.SquareKilometers);
+// area is close to 255032810.85953, 
+
 ```
   
 ### Create a buffer polygon at the specified geodesic distance
@@ -1001,6 +1030,9 @@ foreach (MapPoint p in points)
   double d = GeometryEngine.Instance.GeodesicDistance(pt, p);
   // d = 5 (+- delta)
 }
+
+// specify a unit for the distance
+outPolygon = GeometryEngine.Instance.GeodesicBuffer(pt, 5000, LinearUnit.Millimeters) as Polygon;
 
 // buffer of 0 distance produces an empty geometry
 Geometry g = GeometryEngine.Instance.GeodesicBuffer(pt, 0);
@@ -1034,6 +1066,11 @@ List<Geometry> manyGeometries = new List<Geometry>
 };
 
 outPolygon = GeometryEngine.Instance.GeodesicBuffer(manyGeometries, 20000) as Polygon;
+
+// specify unit types
+outPolygon = GeometryEngine.Instance.GeodesicBuffer(manyGeometries, 20, LinearUnit.Miles) as Polygon;
+
+
 ```
   
 ### Determine geodesic distance between two Geometries
@@ -1043,6 +1080,10 @@ var point2 = MapPointBuilder.CreateMapPoint(170, 45, SpatialReferences.WGS84);
 
 var distances_meters = GeometryEngine.Instance.GeodesicDistance(point1, point2);
 // distance is approximately 1572912.2066940258 in meters
+
+var distance_feet = GeometryEngine.Instance.GeodesicDistance(point1, point2, LinearUnit.Feet);
+// distance is approximately  5160473.11904786 in feet
+
 ```
   
 ### GeodesicEllipse
@@ -1062,6 +1103,26 @@ Geometry geometry = GeometryEngine.Instance.GeodesicEllipse(param, SpatialRefere
 Polyline polyline = geometry as Polyline;
 // polyline.PointCount = 801
 // polyline.PartCount = 1
+```
+  
+### Determine geodesic length of a line
+```cs
+var polyline = PolylineBuilder.CreatePolyline(new[]
+{
+    MapPointBuilder.CreateMapPoint(-10018754.1713946, 10018754.1713946),
+    MapPointBuilder.CreateMapPoint(10018754.1713946, 10018754.1713946)
+}, SpatialReferences.WebMercator);
+
+var length = GeometryEngine.Instance.GeodesicLength(polyline);
+// length is approx 5243784.5551844323 in meters
+
+length = GeometryEngine.Instance.GeodesicLength(polyline, LinearUnit.Miles);
+// length is approx 3258.33666089067 in miles
+
+var polyline2 = GeometryEngine.Instance.Project(polyline, SpatialReferences.WGS84);
+length = GeometryEngine.Instance.GeodesicLength(polyline2);
+// length is approx 5243784.55518443 in meters after projecting
+
 ```
   
 ### GeodesicSector
@@ -1174,6 +1235,21 @@ distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p1, p2, GeodeticCu
 // distance - 1339728.038837946
 // az12 - 326.22479262335418
 // az21 - 132.88558894347742
+
+
+
+MapPoint p3 = MapPointBuilder.CreateMapPoint(0, 0, sr);
+MapPoint p4 = MapPointBuilder.CreateMapPoint(1, 0, sr);
+
+distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p3, p4, GeodeticCurveType.Geodesic, out az12, out az21);
+// distance - 111319.49079327342
+// az12 - 90
+// az21 - 270
+
+distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p3, p4, GeodeticCurveType.Geodesic, LinearUnit.Miles, out az12, out az21);
+// distance - 69.1707247134693
+// az12 - 90
+// az21 - 270
 
 ```
   
@@ -2497,6 +2573,22 @@ area = GeometryEngine.Instance.ShapePreservingArea(polygon);
 
 polygon = PolygonBuilder.CreatePolygon(pts, SpatialReferences.WebMercator);
 area = GeometryEngine.Instance.ShapePreservingArea(polygon);
+
+
+polygon = PolygonBuilder.CreatePolygon(new[]
+{
+    MapPointBuilder.CreateMapPoint( -170, 45),
+    MapPointBuilder.CreateMapPoint( 170, 45),
+    MapPointBuilder.CreateMapPoint( 170, -45),
+    MapPointBuilder.CreateMapPoint( -170, -54)
+}, SpatialReferences.WGS84);
+
+var area_meters = GeometryEngine.Instance.ShapePreservingArea(polygon);// , AreaUnits.SquareMeters);
+var area_miles = GeometryEngine.Instance.ShapePreservingArea(polygon, AreaUnit.SquareMiles);
+
+// area_meters - 352556425383104.37
+// area_miles - 136122796.848425
+
 ```
   
 ### Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength
@@ -2522,6 +2614,22 @@ len = GeometryEngine.Instance.ShapePreservingLength(polyline);
 // polygon
 Polygon polygon = PolygonBuilder.CreatePolygon(pts, SpatialReferences.WGS84);
 len = GeometryEngine.Instance.ShapePreservingLength(polygon);
+
+
+
+polyline = PolylineBuilder.CreatePolyline(new[]
+{
+    MapPointBuilder.CreateMapPoint( -170, 0),
+    MapPointBuilder.CreateMapPoint( 170, 0)
+}, SpatialReferences.WGS84);
+
+
+var length_meters = GeometryEngine.Instance.ShapePreservingLength(polyline); // , LinearUnits.Meters);
+var length_miles = GeometryEngine.Instance.ShapePreservingLength(polyline, LinearUnit.Miles);
+
+// length_meters - 37848626.869713023
+// length_miles - 23518.046402579574
+
 ```
   
 ### SideBuffer

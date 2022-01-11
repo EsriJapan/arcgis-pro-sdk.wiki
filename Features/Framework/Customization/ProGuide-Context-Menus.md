@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -35,7 +35,7 @@ This ProGuide explains the step by step process on how to provide a context menu
    * [Step 16. Handle a Menu Item Click](#step-16-handle-a-menu-item-click)
 
 
-The code examples used within this guide are available from the [context menu](https://github.com/esri/arcgis-pro-sdk-community-samples) sample.
+The code examples used within this guide are available from the [context menu](https://github.com/Esri/arcgis-pro-sdk-community-samples) sample.
 
 ## Prerequisite
 
@@ -518,5 +518,5 @@ Compile and run the code. Right click and select a menu item. The feature geomet
 
 If there are no line features visible in the map view when the tool is activated then a "No Features Found" menu item is displayed.
 
-Refer to the [MapToolWithDynamicMenu](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithDynamicMenu) community sample for an example of a dynamic menu that is using a delegate on each dynamic menu item to handle a menu click rather than the OnClick override implemented in this guide.
+Refer to the [MapToolWithDynamicMenu](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithDynamicMenu) community sample for an example of a dynamic menu that is using a delegate on each dynamic menu item to handle a menu click rather than the OnClick override implemented in this guide.
 

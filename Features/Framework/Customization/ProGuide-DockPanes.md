@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -122,7 +122,7 @@ Option 2, by sharing the OperationManager associated with the current map (or la
  }
 ```
 
-Option 3, if you are implementing your own operations then your dockpane may need to provide its _own_ OperationManager especially if you want your operations to be kept separate from any other operations being performed on the Pro UI. The [UndoRedo sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/UndoRedo) gives an example of implementing custom operations.
+Option 3, if you are implementing your own operations then your dockpane may need to provide its _own_ OperationManager especially if you want your operations to be kept separate from any other operations being performed on the Pro UI. The [UndoRedo sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/UndoRedo) gives an example of implementing custom operations.
 
 ### Support drag and drop
 Dockpanes have the option of allowing the drop target to be either the entire dockable window or a specific control such as treeview or listview on the dockable window.
@@ -192,7 +192,7 @@ public TOCMapViewDropHandler DropHandler
 }
 ```
 
-Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.  A sample dock pane implementing both drag and drop is also available: [DragAndDrop sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
+Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.  A sample dock pane implementing both drag and drop is also available: [DragAndDrop sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
 #### Reset Panes
 

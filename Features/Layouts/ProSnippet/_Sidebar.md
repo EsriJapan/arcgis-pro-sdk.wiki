@@ -99,3 +99,14 @@
 * [Export a map series to single PDF](ProSnippets-Layouts#export-a-map-series-to-single-pdf)<br>
 * [Export a map series to individual TIFF files](ProSnippets-Layouts#export-a-map-series-to-individual-tiff-files)<br>
 
+#### [LayoutOptions](ProSnippets-Layouts#layoutoptions)
+
+* [Get LayoutOptions](ProSnippets-Layouts#get-layoutoptions)<br>
+* [Set LayoutOptions](ProSnippets-Layouts#set-layoutoptions)<br>
+
+#### [TextAndGraphicsElementsOptions](ProSnippets-Layouts#textandgraphicselementsoptions)
+
+* [Get All Available Fonts](ProSnippets-Layouts#get-all-available-fonts)<br>
+* [Get TextAndGraphicsElementsOptions](ProSnippets-Layouts#get-textandgraphicselementsoptions)<br>
+* [Set TextAndGraphicsElementsOptions](ProSnippets-Layouts#set-textandgraphicselementsoptions)<br>
+

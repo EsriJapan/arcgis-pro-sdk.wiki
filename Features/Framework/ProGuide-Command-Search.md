@@ -4,7 +4,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          4/13/2021
-ArcGIS Pro:    2.8
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 

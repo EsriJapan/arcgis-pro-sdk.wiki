@@ -9,7 +9,7 @@ Subject:       Multipatches
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          7/1/2020
-ArcGIS Pro:    2.8
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -20,6 +20,7 @@ Visual Studio: 2017, 2019
  * [Materials](#materials)
  * [Textures](#textures)
  * [3D Model Files](#3d-model-files)
+ * [Predefined 3D Shapes](#predefined-3d-shapes)
 
 ## Overview
 A multipatch is a series of 3-dimensional surfaces used to represent a 3D object. It can be used to represent simple objects such as spheres and cubes or complex objects such as buildings and trees. It allows for the storing of texture image, color, transparency and lighting normal vector information within the geometry itself, making it the ideal data type for the representation of realistic-looking 3D features.  Multipatches are useful in exchanging data with other non-GIS 3D software packages such as Collaborative Design Activity (COLLADA) and SketchUp®.
@@ -336,7 +337,7 @@ You can use the other BasicMaterial class properties such as Transparency combin
 
 In addition to specifying the texture resource as part of the material on the patch, the [TextureCoords2D](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27429.html) property on the patch object is needed to specify the mapping of the image to the 2D face. There should be the same number of 
 vertices in this list as there are in the Coords property.  Normally textures will map to a (0,0), (1,1) pattern mapping the entire image to the face,  however there may be instances where you want to map a subset of the texture to the face.  For example, the following image displays a flat image of a Rubik's cube mapped to a grid.
-![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
+![Rubiks Cube Coordinates](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
 
 If only the part of the image containing the nine white squares is to be mapped to a patch, this can be achieved by specifying which [s,t] image coordinates map to each vertex of the patch. Here is a snippet illustrating this.
 
@@ -400,6 +401,58 @@ As previously mentioned, multipatches are useful in exchanging data with other n
   {
      // other exceptions
   }
+
+```
+
+## Predefined 3D Shapes
+
+Special 3D shapes such as cubes, tetrahedrons, diamonds, sphere frames, spheres, cylinders, hexagons, and cones can be created using the MultipatchBuilderEx object. 
+
+![Predefined Multipatches](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/multipatchBuilderExSpecialShapes.png "Predefined Multipatches")
+
+
+Here is an example of creating a cube of size 10.
+
+```cs
+ var centerPt = MapPointBuilderEx.CreateMapPoint(1, 1, 1);
+
+ // cube
+ var cube = MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Cube, centerPt, 10);
+```
+
+Or a sphere of size 10 with quality 0.8.  The quality is a value between 0 and 1 inclusive. A higher quality number means more vertices for the shape resulting in a smoother shape.
+
+```cs
+ var centerPt = MapPointBuilderEx.CreateMapPoint(1, 1, 1);
+
+ // sphere
+ var sphere = MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Sphere, centerPt, 10, 0.8);
+```
+
+In addition to using a static convenience method, you can also use the builder object and add materials or textures to the patches before creating the multipatch.  Here is a snippet illustrating how to create a cone with each patch pointing to a material.
+
+
+```cs
+  var sr = MapView.Active.Map.SpatialReference;
+  var centerZ = MapPointBuilderEx.CreateMapPoint(300, 400, 500, sr);
+
+  // use the builder constructor
+  var builder = new MultipatchBuilderEx(MultipatchConstructType.Cone, centerZ, 200, 0.8, sr);
+
+  // create the material
+  BasicMaterial faceMaterial = new BasicMaterial();
+  faceMaterial.Color = Color.FromRgb(255, 0, 0);
+  faceMaterial.Shininess = 150;
+  faceMaterial.TransparencyPercent = 50;
+  faceMaterial.EdgeWidth = 20;
+
+  // assign the material to each of the patches
+  var patches = builder.Patches;
+  foreach (var patch in patches)
+    patch.Material = faceMaterial;
+
+  // create the multipatch
+  var multipatch = builder.ToGeometry();
 
 ```
 

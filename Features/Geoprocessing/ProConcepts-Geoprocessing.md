@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -36,6 +36,8 @@ Visual Studio: 2017, 2019
    * [Using result and message objects](#using-result-and-message-objects)
 
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)
+
+* [Geoprocessing Options](#geoprocessing-options)
 
 ***
 
@@ -282,4 +284,62 @@ proc.Start();
 string result = proc.StandardOutput.ReadToEnd();
 
 System.Windows.MessageBox.Show(result);
+```
+
+## Geoprocessing Options
+
+Geoprocessing options corresponding to a subset of the options on the Pro options UI are available in the api via the static `ApplicationOptions.GeoprocessingOptions` property - refer to [ProConcepts Content - ApplicationOptions](ProConcepts-Content-and-Items#application-options) for more information. The available options include:
+
+```cs
+ //ArcGIS.Desktop.Core.GeoprocessingOptions 
+ //Gets and sets the available application geoprocessing options
+ public class GeoprocessingOptions {
+   //Gets whether geoprocessing tools can overwrite existing data, layers, or files when run.
+   public bool OverwriteExistingDatasets { get; }
+   //Gets whether layers in a map are removed if their source datasets are deleted
+   //by a geoprocessing tool that overwrites output.
+   public bool RemoveOverwrittenLayers { get; }
+   //Gets whether output datasets created by geoprocessing tools should be automatically
+   //added to an open map.
+   public bool AddOutputDatasetsToOpenMap { get; }
+   //Gets whether the tools being run are added to the current project's geoprocessing history.
+   public bool WriteGPOperationsToHistory { get; }
+
+   //Sets whether geoprocessing tools can overwrite existing data, layers, or files
+   //when run. This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetOverwriteExistingDatasets(bool overwriteExistingDatasets);
+
+   //Sets whether layers in a map are removed if their source datasets are deleted by a geoprocessing 
+   //tool that overwrites output. This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetRemoveOverwrittenLayers(bool removeOverwrittenLayers);
+
+   //Sets whether output datasets created by geoprocessing tools should be automatically
+   //added to an open map. This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetAddOutputDatasetsToOpenMap(bool addOutputDatasetsToOpenMap);
+
+   //Sets whether the tools being run are added to the current project's geoprocessing
+   //history. This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetWriteGPOperationsToHistory(bool writeGPOperationsToHistory);	
+}
+
+```
+
+Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9375.html) parameter.
+
+```cs
+ //Get the current option values
+ var overwrite_gp = ApplicationOptions.GeoprocessingOptions.OverwriteExistingDatasets;
+ var remove_gp = ApplicationOptions.GeoprocessingOptions.RemoveOverwrittenLayers;
+ var addoutput_gp = ApplicationOptions.GeoprocessingOptions.AddOutputDatasetsToOpenMap;
+ var history_gp = ApplicationOptions.GeoprocessingOptions.WriteGPOperationsToHistory;
+
+ //Setting GeoprocessingOptions requires the QueuedTask. We are modifying the behavior
+ //of interactive GP tools _only_.
+ QueuedTask.Run(() => {
+   ApplicationOptions.GeoprocessingOptions.SetOverwriteExistingDatasets(true);
+   ApplicationOptions.GeoprocessingOptions.SetRemoveOverwrittenLayers(false);
+   ApplicationOptions.GeoprocessingOptions.SetAddOutputDatasetsToOpenMap(true);
+   ApplicationOptions.GeoprocessingOptions.SetWriteGPOperationsToHistory(false);
+ });
+
 ```

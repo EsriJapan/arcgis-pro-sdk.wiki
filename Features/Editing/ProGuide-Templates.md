@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -15,7 +15,7 @@ This ProGuide demonstrates how to create, modify and use templates. The code use
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project EditingTemplates. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 
@@ -66,7 +66,7 @@ await QueuedTask.Run(() =>
 });
 ```
 
-In many cases it is often useful to know the xml format of a CIM object to ensure you populate the object correctly.  You can use the [CIM Viewer](https://github.com/esri/arcgis-pro-sdk-cim-viewer) utility to inspect many CIM models within Pro. You can also access the xml yourself by using the **CIMObject.ToXml()** method in test code within your add-in. 
+In many cases it is often useful to know the xml format of a CIM object to ensure you populate the object correctly.  You can use the [CIM Viewer](https://github.com/Esri/arcgis-pro-sdk-cim-viewer) utility to inspect many CIM models within Pro. You can also access the xml yourself by using the **CIMObject.ToXml()** method in test code within your add-in. 
 
 Two of the CIM objects we will use in this guide are the [CIMFeatureLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1298.html) and [CIMFeatureTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1335.html) objects.  Here is a sample of the xml structure of a CIMFeatureTemplate object. 
 

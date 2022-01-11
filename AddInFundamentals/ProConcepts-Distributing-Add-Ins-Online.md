@@ -1,12 +1,12 @@
 This document is an overview of options for deploying and distributing ArcGIS Pro add-ins online.
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -27,9 +27,7 @@ The sections below discuss creating and distributing your add-in via these two a
 
 ## ArcGIS Online Item Listing
 
-An ArcGIS Pro add-in is packaged as a single zip-compressed file.  The file can be easily shared via ArcGIS Online.  There are currently several Pro add-in listings available.  Esri add-in listings you can review to get ideas for the format of content and information include:
- *  [Oriented Imagery](https://www.arcgis.com/home/item.html?id=19b5028e59c141239d0a262117639f81)
- *  [Animated Symbols](https://www.arcgis.com/home/item.html?id=153f0cb0fcf149ff93f3b5aa7b3a1425)
+An ArcGIS Pro add-in is packaged as a single zip-compressed file.  The file can be easily shared via ArcGIS Online.  There are currently several Pro add-in listings available.  To get an ideas for the format of content and information you can include take a look at the [Oriented Imagery](https://www.arcgis.com/home/item.html?id=19b5028e59c141239d0a262117639f81) add-in.
 
 To help you create your own listing, the [Add Items](https://doc.arcgis.com/en/arcgis-online/manage-data/add-items.htm) document contains all the steps for creating item listings on ArcGIS Online.
 

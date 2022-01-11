@@ -19,6 +19,7 @@
 * [Check if Layer is visible in the given map view](ProSnippets-MapExploration#check-if-layer-is-visible-in-the-given-map-view)<br>
 * [Select a layer and open its layer properties page](ProSnippets-MapExploration#select-a-layer-and-open-its-layer-properties-page)<br>
 * [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
+* [Display Table pane for Map Member](ProSnippets-MapExploration#display-table-pane-for-map-member)<br>
 
 #### [Features](ProSnippets-MapExploration#features)
 

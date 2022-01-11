@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -222,6 +222,19 @@ var cimReportPage = new CIMPage
 report.SetPage(cimReportPage);
 //Change only the report's page height
 report.SetPageHeight(12);
+```
+  
+### Add SubReport
+```cs
+//Note: Call within QueuedTask.Run()
+var mainReport = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(r => r.Name == "USAReports")?.GetReport();
+
+if (mainReport == null) return;
+//Add sub report
+var vermontReportItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(r => r.Name == "Vermont");
+if (vermontReportItem == null) return;
+Report vermontReport = vermontReportItem.GetReport();
+mainReport.AddSubReport(vermontReportItem, -1, true); //  If -1, the subreport is added to the end of the report.
 ```
   
 

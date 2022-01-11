@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -89,7 +89,13 @@ A string value (REG_SZ) whose value is the path to a local directory or share to
 
 #### ConfigurationName
 
-A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified (whether on the command line or in the ArcGISPro.Config.xml.
+A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified.
+
+#### WebViewEvergreenMode 
+
+REG_DWORD. 
+
+To use the Evergreen WebView2 runtime installed on your machine, set the value of WebViewEvergreenMode to 1.  If Evergreen runtime doesn't exist on the machine, the Fixed Version runtime installed in Pro's installation location will be used as a fallback.
 
 ### Settings <u>_Keys_</u>
 
@@ -136,6 +142,20 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 * The value of AdminAddInLock is 0x0 (False) or the value is not present
 
 *If a user sets the BlockAddIns security level to a level less than an Administrator BlockAddIns security level it is ignored.
+
+#### UserConfigLocationLocal
+
+REG_STRING
+
+ArcGIS Pro user.config setting's file "local" path.
+Example: `C:\Users\user-name\AppData\Local\Esri\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\2.9.0.0\user.config`
+
+#### UserConfigLocationRoaming
+
+REG_STRING
+
+ArcGIS Pro user.config setting's file "roaming" path.
+Example: `C:\Users\uma2526\AppData\Roaming\Esri\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\2.9.0.0\user.config`
 
 ### Settings <u>_Keys_</u>
 

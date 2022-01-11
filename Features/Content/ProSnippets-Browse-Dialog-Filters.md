@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/5/2021
-ArcGIS Pro:    2.8
+Date:          10/29/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -18,12 +18,12 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 ```
 
 
-<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: 2D Vector Files (EMF, SVG)<br/>ID: esri_browseDialogFilters_2dVector_files</td></tr>
-<tr><td>Name: 3D Model Files (3DS, DAE, FLT, OBJ, glTF, GLB)<br/>ID: esri_browseDialogFilters_3dModel_files</td></tr>
+<tr><td>Name: 3D Model Files (3DS, DAE, DWG, FBX, FLT, GLB, glTF, OBJ)<br/>ID: esri_browseDialogFilters_3dModel_files</td></tr>
 <tr><td>Name: 3D Studio File (3DS)<br/>ID: esri_browseDialogFilters_3dsFiles</td></tr>
 <tr><td>Name: Cloud Storage Connections<br/>ID: esri_browseDialogFilters_acsFiles</td></tr>
 <tr><td>Name: ArcGIS Server Connections<br/>ID: esri_browseDialogFilters_agsFiles</td></tr>
@@ -163,7 +163,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Datasets<br/>ID: esri_browseDialogFilters_gp_datasets</td></tr>
 <tr><td>Name: GeoDatasets<br/>ID: esri_browseDialogFilters_gp_geoDatasets</td></tr>
 <tr><td>Name: Layer Files<br/>ID: esri_browseDialogFilters_gp_layerfiles</td></tr>
-<tr><td>Name: Script Tool Files (BAT, COM, EXE, PY, R)<br/>ID: esri_browseDialogFilters_gp_scriptTools</td></tr>
+<tr><td>Name: Script Tool Files (PY, R)<br/>ID: esri_browseDialogFilters_gp_scriptTools</td></tr>
 <tr><td>Name: Tables and Attribute Tables (All Types)<br/>ID: esri_browseDialogFilters_gp_tableView</td></tr>
 <tr><td>Name: All supported<br/>ID: esri_browseDialogFilters_gpcomposite</td></tr>
 <tr><td>Name: GPS Exchange Format File (GPX)<br/>ID: esri_browseDialogFilters_gpx_file</td></tr>
@@ -252,6 +252,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates_localAndOnline</td></tr>
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates_online</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects</td></tr>
+<tr><td>Name: Projects (APRX)<br/>ID: esri_browseDialogFilters_projects_and_proprojects_aprx</td></tr>
 <tr><td>Name: Projects (APRX)<br/>ID: esri_browseDialogFilters_projects_aprx</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects_computerAndOnline</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects_localAndOnline</td></tr>
@@ -347,6 +348,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Text Files (TXT)<br/>ID: esri_browseDialogFilters_textFiles_txt</td></tr>
 <tr><td>Name: TIN Datasets<br/>ID: esri_browseDialogFilters_tinDatasets</td></tr>
 <tr><td>Name: Toolboxes (All Types)<br/>ID: esri_browseDialogFilters_toolboxes</td></tr>
+<tr><td>Name: Toolboxes (ATBX)<br/>ID: esri_browseDialogFilters_toolboxes_atbx</td></tr>
 <tr><td>Name: Toolboxes (All Types)<br/>ID: esri_browseDialogFilters_toolboxes_new</td></tr>
 <tr><td>Name: Python Toolboxes (PYT)<br/>ID: esri_browseDialogFilters_toolboxes_pyt</td></tr>
 <tr><td>Name: Toolboxes (TBX)<br/>ID: esri_browseDialogFilters_toolboxes_tbxFile</td></tr>

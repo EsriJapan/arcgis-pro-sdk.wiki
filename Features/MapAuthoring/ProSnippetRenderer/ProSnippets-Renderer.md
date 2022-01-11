@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[Renderer sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
+[Renderer sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
 
   
 ```
@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -21,7 +21,7 @@ Visual Studio:         2017, 2019
 
  Renders a feature layer using Pie chart symbols to represent data
  
- ![Pie chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ ![Pie chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
  
 ```cs
 internal static Task PieChartRendererAsync()
@@ -76,7 +76,7 @@ internal static Task PieChartRendererAsync()
 
  Renders a feature layer using Bar chart symbols to represent data
  
- ![bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ ![bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
  
 ```cs
 internal static Task BarChartRendererAsync()
@@ -131,7 +131,7 @@ internal static Task BarChartRendererAsync()
 
  Renders a feature layer using stacked bar chart symbols to represent data
  
- ![stacked bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ ![stacked bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
  
 ```cs
 internal static Task StackedBarChartRendererAsync()
@@ -186,11 +186,19 @@ internal static Task StackedBarChartRendererAsync()
 ### Class Breaks renderer with graduated colors.
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 ```cs
-internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedColors()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         GraduatedColorsRendererDefinition gcDef = new GraduatedColorsRendererDefinition()
@@ -209,11 +217,19 @@ internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
 ### Class Breaks renderer with graduated colors and outline
 
  Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
- ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ ![graduatedColorOutline.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 ```cs
-internal static Task CBRendererGraduatedColorsOutlineAsync(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedColorsOutlineAsync()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //Gets the first numeric field of the feature layer
@@ -265,12 +281,20 @@ internal static Task CBRendererGraduatedColorsOutlineAsync(FeatureLayer featureL
 ### Class Breaks renderer with graduated symbols.
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 ```cs
-internal static Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedSymbols()
 {
-    return QueuedTask.Run(() =>
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
     {
         GraduatedSymbolsRendererDefinition gsDef = new GraduatedSymbolsRendererDefinition()
         {                   
@@ -290,7 +314,7 @@ internal static Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
 ### UnClassed graduated color renderer.
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 ```cs
 internal static Task UnclassedRenderer(FeatureLayer featureLayer)
@@ -319,11 +343,19 @@ internal static Task UnclassedRenderer(FeatureLayer featureLayer)
 ### Class Breaks renderer with Manual Intervals
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
-  ![cb-colors-manual-breaks.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
+  ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
  
 ```cs
-internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
+internal static Task CBGraduatedColorsManualBreaks()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     //Change these class breaks to be appropriate for your data. These class breaks defined below apply to the US States feature class
     List<CIMClassBreak> listClassBreaks = new List<CIMClassBreak>
     {
@@ -372,16 +404,95 @@ internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
 }
 ```
   
+## DotDensityRenderer  
+### Dot Density renderer.
+
+ Renders a polygon feature layer with Dot Density symbols to represent quantities.
+ ![Dot Density renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
+ 
+```cs
+internal static Task DotDensityRendererAsync()
+{
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
+  {
+    //Define size of the dot to use for the renderer
+    int dotSize = 3;
+    //Check if the TOTPOP10 field exists
+    int idxField = -1;
+    using (var table = featureLayer.GetTable())
+    {
+      var def = table.GetDefinition();
+      idxField = def.FindField("TOTPOP10");
+    }
+    // "TOTPOP10" field was not found
+    if (idxField == -1)
+      return;
+
+    //array of fields to be represented in the renderer
+    string[] valueFields = new string[] { "TOTPOP10" };
+    //Create the DotDensityRendererDefinition object
+    var dotDensityDef = new DotDensityRendererDefinition(valueFields, SDKHelpers.GetColorRamp(),
+                                                                      dotSize, 30000, "Dot", "people");
+    //Create the renderer using the DotDensityRendererDefinition
+    CIMDotDensityRenderer dotDensityRndr = (CIMDotDensityRenderer)featureLayer.CreateRenderer(dotDensityDef);
+
+      //if you want to customize the dot symbol for the renderer, create a "DotDensitySymbol" which is an
+      //Amalgamation of 3 symbol layers: CIMVectorMarker, CIMSolidFill and CIMSolidStroke
+      //Define CIMVectorMarker layer          
+      var cimMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, dotSize);
+      var dotDensityMarker = cimMarker as CIMVectorMarker;
+      //Definte the placement
+      CIMMarkerPlacementInsidePolygon markerPlacement = new CIMMarkerPlacementInsidePolygon { Randomness = 100, GridType = PlacementGridType.RandomFixedQuantity, Clipping = PlacementClip.RemoveIfCenterOutsideBoundary };
+      dotDensityMarker.MarkerPlacement = markerPlacement;
+
+      //Define CIMSolidFill layer
+      CIMSolidFill solidFill = new CIMSolidFill { Color = new CIMRGBColor { R = 249, G = 232, B = 189, Alpha = 50 } };
+
+      //Define CIMSolidStroke
+      CIMSolidStroke solidStroke = new CIMSolidStroke { Color = ColorFactory.Instance.GreyRGB, Width = .5 };
+
+      //Create the amalgamated CIMPolygonSymbol that includes the 3 layers
+      var dotDensitySymbol = new CIMPolygonSymbol
+      {
+        SymbolLayers = new CIMSymbolLayer[] { dotDensityMarker, solidFill, solidStroke }
+      };
+
+      //Apply the dotDensitySymbol to the CIMDotDenstityRenderer's DotDensitySymbol property.
+      dotDensityRndr.DotDensitySymbol = dotDensitySymbol.MakeSymbolReference();
+
+      //Apply the renderer to the polygon Feature Layer.
+      featureLayer.SetRenderer(dotDensityRndr);       
+  });
+}
+
+```
+  
 ## HeatMapRenderers  
 ### Heat map renderer
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
  
- ![Heat map renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 ```cs
-internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
+internal static Task HeatMapRenderersAsync()
 {
+    //Check feature layer name
+    //Code works with the U.S. Cities feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. Cities");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the U.S. Cities feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //defining a heatmap renderer that uses values from Population field as the weights
@@ -405,11 +516,19 @@ internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
 ### Proportional symbols renderer.
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 ```cs
-internal static Task ProportionalRendererAsync(FeatureLayer featureLayer)
+internal static Task ProportionalRendererAsync()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //Gets the first numeric field of the feature layer
@@ -436,7 +555,7 @@ internal static Task ProportionalRendererAsync(FeatureLayer featureLayer)
 
  Renders a Polygon feature layer using a single symbol.
  
- ![Simple Renderer for Polygon features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 ```cs
 internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
@@ -464,7 +583,7 @@ internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
 
  Renders a Point feature layer using a single symbol.
  
- ![Simple Renderer for Point features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 ```cs
 internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
@@ -490,7 +609,7 @@ internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
 
  Renders a Line feature layer using a single symbol.
  
- ![Simple Renderer for Line features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 ```cs
 internal static Task SimpleRendererLine(FeatureLayer featureLayer)
@@ -516,7 +635,7 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
 
  Renders a Line feature layer using a style from a StyleProjectItem.
  
- ![Simple Renderer Style item](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ ![Simple Renderer Style item](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 ```cs
 internal static Task SimpleRendererLineFromStyeItem(FeatureLayer featureLayer)
@@ -546,7 +665,7 @@ internal static Task SimpleRendererLineFromStyeItem(FeatureLayer featureLayer)
 
  Renders a feature layer using unique values from one or multiple fields
  
- ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
 internal static Task UniqueValueRendererAsync(FeatureLayer featureLayer)

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -47,7 +47,6 @@ ProGuide では、ボタンを宣言する方法を段階的に説明してい�
 
 <!-- ### How to declare a button -->
 ### ボタンの宣言方法
-
 <!-- Buttons are the least complex of all controls and are declared in DAML using the _button_ element within the _controls_ container.  -->
 ボタンはすべてのコントロールの中で最もシンプルで、_controls_ コンテナ内の _button_ 要素を使用して DAML で宣言します。
 
@@ -90,6 +89,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
    }
 }
 ```
+
 <!-- ### Control the enabled state of a button using a condition -->
 ### condition を使用してボタンの有効状態を制御
 
@@ -168,7 +168,6 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
 
 <!-- ### Delegate Commands -->
 ### コマンドのデリゲート
-
 <!-- Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class.  -->
 モジュールは、リボン内のボタンの作成を簡素化するためのパターンであるDelegateCommands をサポートしています。抽象ボタン クラスを継承する完全なボタン プラグイン クラスを作成する代わりに、ボタンが実際にはモジュール クラスの単なる _static_ メソッドであることを宣言できます。
 
@@ -224,13 +223,11 @@ internal class Module1 : Module {
       }
    }
 ```
-
 <!-- Note that this DelegateCommand pattern is only suitable for buttons that appear on the ribbon. Delegate commands are also documented in the [ProConcepts Framework](ProConcepts-Framework#delegate-commands). -->
 この DelegateCommand パターンは、リボンに表示されるボタンにのみ適していることに注意してください。デリゲート コマンドは、[ProConcepts フレームワーク](ProConcepts-Framework＃delegate-commands) にも記載されています。
 
 <!-- ### Change a button caption -->
 ### ボタンのキャプションを変更
-
 <!-- Update operations can be achieved using the update prefix. In the example below, the caption of a previously inserted button is updated using the _updateButton_ element. Note also the **refID** attribute that is used to reference existing objects. Updates should exist within an _updateModule_ element, referencing the appropriate module to which the button belongs.  -->
 更新操作は、接頭辞 update を使用して実行できます。以下の例では、以前に挿入されたボタンのキャプションを、_updateButton_ 要素を使用して更新しています。既存のオブジェクトを参照するために使用する **refID** 属性にも注意してください。更新は、ボタンが属する適切なモジュールを参照して、_updateModule_ 要素内に存在する必要があります。
 
@@ -244,13 +241,11 @@ internal class Module1 : Module {
 
 <!-- ### Change a button condition -->
 ### ボタンの condition を変更
-
 <!-- Not all attributes can be updated. Altering a button's condition is not possible.  Conditions can only be set through an insert DAML declaration. -->
 すべての属性を更新できるわけではありません。ボタンの condition を変更することはできません。condition は、DAML 宣言を介してのみ設定できます。
 
 <!-- ### Remove a button -->
 ### ボタンの削除
-
 <!-- Delete operations can be achieved using the delete prefix. In the example below, a previously inserted button is removed from the UI using the _deleteButton_ element. Note also the **refID** attribute that is used to reference existing objects. -->
 削除操作は、接頭辞 delete を使用して実行できます。以下の例では、以前に挿入されたボタンを、_deleteButton_ 要素を使用して UI から削除しています。 既存のオブジェクトを参照するために使用される **refID** 属性にも注意してください。
 
@@ -320,7 +315,6 @@ DAML でボタンを通常通りに定義します。ボタン クラスの **On
    <tooltip heading="Checked button"></tooltip>
 </button>
 ```
-
 ```c#
 internal class MyCheckedButton : Button
 {

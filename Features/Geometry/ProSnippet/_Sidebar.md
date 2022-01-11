@@ -23,6 +23,7 @@
 * [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
 * [Getting vector azimuth](ProSnippets-Geometry#getting-vector-azimuth)<br>
 * [Vector Operations](ProSnippets-Geometry#vector-operations)<br>
+* [2D Vector Operations](ProSnippets-Geometry#2d-vector-operations)<br>
 
 #### [Builder Properties](ProSnippets-Geometry#builder-properties)
 
@@ -118,7 +119,8 @@
 * [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
 * [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
 * [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
-* [Construct Multipoint from a 3D model file](ProSnippets-Geometry#construct-multipoint-from-a-3d-model-file)<br>
+* [Construct Multipatch from a 3D model file](ProSnippets-Geometry#construct-multipatch-from-a-3d-model-file)<br>
+* [Construct 3D special Multipatch shapes](ProSnippets-Geometry#construct-3d-special-multipatch-shapes)<br>
 * [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
 * [Create BasicMaterial with JPEG texture](ProSnippets-Geometry#create-basicmaterial-with-jpeg-texture)<br>
 * [Create BasicMaterial with Uncompressed texture](ProSnippets-Geometry#create-basicmaterial-with-uncompressed-texture)<br>

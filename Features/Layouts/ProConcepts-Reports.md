@@ -6,16 +6,16 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- * [Report class](#report-class)
- * [Reference an existing report](#reference-an-existing-report)
- * [Create a new report](#create-a-new-report)
+* [Report class](#report-class)
+* [Reference an existing report](#reference-an-existing-report)
+* [Create a new report](#create-a-new-report)
     * [Summary](#summary)
     * [Report Datasource](#report-datasource)
        * [Sorting and Grouping data](#sorting-and-grouping-data)
@@ -24,10 +24,12 @@ Visual Studio: 2017, 2019
        * [Report Styling](#report-styling)
        * [Report Page](#report-page)
        * [Summary statistics](#summary-statistics)
- * [Report Sections](#report-sections)
+* [Report Sections](#report-sections)
     * [Create elements in a report section](#create-elements-in-a-report-section)
     * [Report element selection and navigation](#report-element-selection-and-navigation)	
- * [Report View class](#report-view-class)
+* [Subreport](#subreport)
+    * [Subreport datasource](#subreport-datasource)
+* [Report View class](#report-view-class)
     * [Activate a Report View](#activate-a-report-view)
 * [Report Events](#report-events)
 * [Export a report](#export-a-report)
@@ -366,7 +368,9 @@ var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFoo
 
 ## Report Sections
 
-Each report is divided into sections to support arranging content in a consistent fashion. All reports contain a main [ReportSection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30896.html) which can be accessed via the [Report.Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30821.html) property. Retrieve the first element of type "ReportSection":
+Reports are divided into sections and subsections. When created, a report has a single report section containing subsections. Each subsection identifies a particular area of the report section and helps provide structure. Common report subsections include Report Header, Report Footer, Page Header, and Page Footer. 
+
+All reports contain a main [ReportSection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30896.html) which can be accessed via the [Report.Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30821.html) property. Retrieve the first element of type "ReportSection":
 
 
 ```C#
@@ -515,6 +519,40 @@ When either getting or setting the selection, a collection of one or more elemen
  await QueuedTask.Run(() => reportView.ZoomToSelectedElements());
 ```
 
+## Subreport
+As previously mentioned, reports are divided into sections and subsections. You can add multiple report sections to a report; when this is done, each report section is called a `subreport`. 
+
+To add a subreport to an existing report use the [AddSubReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73760.html) method on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18662.html) class.  This method requires the following parameters:
+* The new report that is to be added. This should be an existing report in the project. This is the "subreport".
+* Position to add the subreport. If -1, the subreport is added to the end of the report. If 0, the subreport is added to the beginning of the report.
+* A boolean value to adjust the size of the subreport to match main report.
+
+```cs
+//Note: Call within QueuedTask.Run()
+var mainReport = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(r => r.Name == "USAReports")?.GetReport();
+
+if (mainReport == null) return;
+//Add sub report
+var vermontReportItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(r => r.Name == "Vermont");
+if (vermontReportItem == null) return;
+Report vermontReport = vermontReportItem.GetReport();
+mainReport.AddSubReport(vermontReportItem, -1, true); //  If -1, the subreport is added to the end of the report.
+```
+
+### Subreport datasource
+When a report has multiple subreports, use the [DataSources](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73766.html) property on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18662.html) class to retrieve the datasources for each subreport.  This property is a `IReadOnlyDictionary<string,ReportDataSource>`.  The Key is the string name of the report and the value points to the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26274.html) for that report.
+
+You can modify the datasources of specific subreports by using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73763.html) property.  In order to modify the datasource on a subreport, the new datasource should have the same schema as the existing datasource.
+
+In the code snippet below, the DataSources property is used to retrieve the ReportDataSources for all the subreports. The specific subreport `MyReport` is then retrieved from the dictionary using the name of the report as the key (`MyReport`). We then set the datasource for the `Report-Vermont` using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73763.html) method.
+
+```cs
+var dataSources = mainReport.DataSources;
+var mainReportDatasource = dataSources["MyReport"]; //retrieve a specific datasource
+//Set datasource
+ mainReport.SetDataSource(newDataSource, "Report-Vermont"); //Schema has to match
+```
+
 ## Report View class
 [Report views](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30913.html) are the primary interface used to display, navigate, select, and edit report elements in the report. The report being visualized in the view is accessed via the view's [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30928.html) property (e.g. `ReportView.Active.Report`). Note that:
   
@@ -643,4 +681,4 @@ Supplemental pages are also by-ref. Any updates made to the underlying layouts w
 ## A complete working example
 
 A complete working example of creating a report from a data source and then modifying it to include new attribute fields is provided in this sample:
-[CreateReport](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)
+[CreateReport](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)

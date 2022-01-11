@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -429,6 +429,13 @@ The static [TableControlCommands](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 
 The functionality exposed by the commands in TableControlCommands is also available as methods on the table control class itself.  For example there are [CanSwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22289.html)  and [SwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22272.html), [CanClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22278.html) and [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22253.html), and [CanSelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22285.html) and [SelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22267.html) methods amongst others.  Use these within your ViewModel or code-behind if you need to combine them with additional functionalities. 
 
+
+There are a few events available on the Table control.  Use [TableContentLoaded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26157.html) to determine when the table content has been loaded, [ActiveCellChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26155.html) to determine when the active cell has been changed or [SelectedRowsChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26156.html) to determine when the selected rows have changed. 
+
+The Table control primarily operates using row indexes. You can modify the current row by changing the [ActiveRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22276.html). Alternatively you can use the [BringIntoView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26143.html) method to modify the current row and ensure that the table also scrolls to that row.  In many cases however, you may only know the ObjectID of the row that you wish to make current. At ArcGIS Pro 2.9 you can use the [GetRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74491.html) method to determine the row index for a given ObjectID in the dataset.  If you wish to know the ObjectID at a particular row index you can use the [GetObjectIdAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22259.html) method. 
+
+You can also display the Go To UI using the [CanGoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73699.html) and [GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73697.html) methods in code or the static [TableControlCommands.GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73703.html) property in xaml. Similarly the Find UI can be displayed via [CanFind](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73698.html) and [Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73696.html) methods in code or the static [TableControlCommands.Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73702.html) in xaml.  Note that only the Find UI can be displayed; the Find And Replace UI is not appropriate as the table control displays data in read-only mode.   
+
 A sample using the Table control can be found at [TableControl](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). The [ProGuide TableControl](ProGuide-TableControl) provides additional documentation and accompanies the sample. 
 
 ## MapView Graphic Overlay
@@ -506,10 +513,13 @@ Our custom WPF User Control xaml (in this case two text blocks surrounded with a
 To add our custom user control to the mapview overlay, we create the required MapViewOverlayControl wrapper and pass an instance of or user control to the MapViewOverlayControl constructor along with the desired placement settings. We then invoke `mapView.AddOverlayControl(...)` to add our user control to the mapview overlay:
 
 ```cs
-var exampleControl = new ExampleControl(); //User Control
+//instantiates a vm and sets datacontext
+var tuple = EmbeddableControl.Create("OverlayTesting_EmbeddableControl1");
+//Get the user control (view)
+var exampleControl = tuple.Item2 as EmbeddableControl1View;
 
 //allow it to be moved and resized
-var MapViewOverlayControl = new MapViewOverlayControl(exampleControl, true, true, true, OverlayControlRelativePosition.TopLeft);    
+var MapViewOverlayControl = new MapViewOverlayControl(exampleControl, true, true, true, OverlayControlRelativePosition.TopLeft);
 
 //add the wrapper to the overlay        
 mapView.AddOverlayControl(MapViewOverlayControl);

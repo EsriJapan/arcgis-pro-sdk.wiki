@@ -17,6 +17,11 @@
 * [Create a utility network association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create utility network features and associations in a single edit operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
 
+#### [Traverse Associations](ProSnippets-UtilityNetwork#traverse-associations)
+
+* [Get traverse associations result from downward traversal](ProSnippets-UtilityNetwork#get-traverse-associations-result-from-downward-traversal)<br>
+* [Get traverse associations result from upward traversal with depth limit](ProSnippets-UtilityNetwork#get-traverse-associations-result-from-upward-traversal-with-depth-limit)<br>
+
 #### [Subnetworks and Tiers](ProSnippets-UtilityNetwork#subnetworks-and-tiers)
 
 * [Find a Tier given a Domain Network name and Tier name](ProSnippets-UtilityNetwork#find-a-tier-given-a-domain-network-name-and-tier-name)<br>
@@ -35,6 +40,9 @@
 * [Create an output condition](ProSnippets-UtilityNetwork#create-an-output-condition)<br>
 * [Create a Propagator](ProSnippets-UtilityNetwork#create-a-propagator)<br>
 * [Using Function Results](ProSnippets-UtilityNetwork#using-function-results)<br>
+* [Fetch a named trace configuration by name](ProSnippets-UtilityNetwork#fetch-a-named-trace-configuration-by-name)<br>
+* [Fetch named trace configurations from a utility network layer](ProSnippets-UtilityNetwork#fetch-named-trace-configurations-from-a-utility-network-layer)<br>
+* [Trace a utility network using a named trace configuration](ProSnippets-UtilityNetwork#trace-a-utility-network-using-a-named-trace-configuration)<br>
 
 #### [Network Diagrams](ProSnippets-UtilityNetwork#network-diagrams)
 

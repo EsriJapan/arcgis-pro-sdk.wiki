@@ -15,5 +15,10 @@
 * [Shrink parcels to seeds](ProSnippets-ParcelFabric#shrink-parcels-to-seeds)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
 * [Get parcel features](ProSnippets-ParcelFabric#get-parcel-features)<br>
+* [Get parcel fabric dataset controller from parcel layer](ProSnippets-ParcelFabric#get-parcel-fabric-dataset-controller-from-parcel-layer)<br>
+* [Get parcel topology of parcel fabric dataset](ProSnippets-ParcelFabric#get-parcel-topology-of-parcel-fabric-dataset)<br>
+* [Get point, connection, and record feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-point-connection-and-record-feature-classes-from-the-parcel-fabric-dataset)<br>
+* [Get parcel type feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-parcel-type-feature-classes-from-the-parcel-fabric-dataset)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
+* [Get Parcel Fabric from Table](ProSnippets-ParcelFabric#get-parcel-fabric-from-table)<br>
 

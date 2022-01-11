@@ -41,6 +41,8 @@ Any assembly with publicly scoped code that is not in this list is not supported
 
 ArcGIS Pro can be extended with:
  * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](http://pro.arcgis.com/en/pro-app/sdk/)
+ * [Plugin data sources](ProConcepts-Plugin-Datasources)
+ * [CoreHost](proconcepts-CoreHost) for custom apps or console programs
  * [Python scripting](http://pro.arcgis.com/en/pro-app/arcpy/get-started/installing-python-for-arcgis-pro.htm)
  * [ArcGIS Pro Tasks](http://pro.arcgis.com/en/pro-app/help/tasks/whatistask.htm)
 
@@ -97,7 +99,7 @@ Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-r
 
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
-No, the Pro icons will not be released.
+No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons)
 
 #### How do I use one of the ArcGIS Pro icons in my custom add-in? 
 
@@ -142,10 +144,10 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
 
-#### Where can I find the wiki documentation for a previous release of the SDK?
-Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
+#### Where can I find the wiki documentation for a previous release of the SDK?  
+Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
 
 <!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
 <!--
@@ -187,7 +189,11 @@ In Visual Studio enable/disable auto-updates per extension in Tools -> Extension
 
 #### How do I revert back to an older version of ArcGIS Pro SDK?
 
-Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/esri/arcgis-pro-sdk/releases
+Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
+
+#### Why do I get the message "Error: This extension is not installable on any currently installed products" when I attempt to install an older version of the Pro SDK?
+
+The problem is caused by an incompatibility in the VSIXManifest file for the ArcGIS Pro SDK templates and utilities. Please consult [Technical Support article 26554](https://support.esri.com/en/technical-article/000026554) for more information and how to resolve this issue.
 
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 
@@ -234,7 +240,25 @@ This depends more on what version of Visual Studio you are using and its update 
 
 Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
 
-#### Starting at ArcGIS Pro 2.8,  when opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
+#### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
+
+* Starting at ArcGIS Pro 2.8, when recompiling add-ins made with previous versions, it is recommended that you change the Platform Target in Visual Studio from "Any CPU" to "x64". Starting at ArcGIS Pro 2.8, a number of the ArcGIS Pro extensions are now being built x64 to accommodate the latest CEF upgrade. This means that if you continue to compile previous add-ins with "Any CPU"  you will receive compilation warnings similar to:<br/>
+
+    _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
+  
+  ![warnings-platform.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
+
+  These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8 or higher. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
+
+   Refer to the links below on how to change the build configuration to use x64 platform.
+    * How to: Configure projects to target platforms: 
+        * [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2019)  
+        * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
+
+* Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
+    ![XAMLDesignerIssue](https://Esri.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
+This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
+Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
 
 Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543) for more information.
 
@@ -279,6 +303,10 @@ When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The req
 
 The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
 
+#### Why does a Build-All operation in my Visual Studio solution skip some projects?
+
+Starting with release 2.8, if you add a Module Add-in project to a Visual Studio solution that already contains a Plug-in Datasource project, or a solution created before release 2.8, a 'build all' action on the solution can skip some projects during the build or rebuild process. To fix this issue, open the solution's 'Configuration Manager' dialog and check the build check box(es) for all projects in the solution.
+
 ### Migration from 10x
 
 #### Is the ArcGIS Pro SDK a replacement for ArcObjects?
@@ -303,7 +331,7 @@ No. You must use Python or ModelBuilder.
 
 #### Are geodatabase class extensions (class and workspace) supported in Pro?
 
-No.
+No.  ArcGIS Pro provides [attribute rules](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) for editing and data integrity workflows.
 
 #### Are plug-in data sources supported in Pro?
 
@@ -313,7 +341,7 @@ Yes. They are available since version 2.3. [ProConcepts Plugin Datasources](ProC
 
 No.
 
-#### Are custom ArcObjects raster functions be supported in Pro?
+#### Are custom ArcObjects raster functions supported in Pro?
 
 No. The pattern in Pro is to use python to develop your custom functions. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
 

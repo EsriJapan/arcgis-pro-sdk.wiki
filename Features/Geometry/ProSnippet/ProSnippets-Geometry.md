@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -382,6 +382,76 @@ w.Move(3, 2, 0);
 // w.Y = 4
 // w.Z = 0
 // w.Magnitude = 5
+
+
+Coordinate3D emptyVector = new Coordinate3D();
+// emptyVector = (0, 0, 0)
+emptyVector.SetEmpty();
+// emptyVector = (Nan, Nan, Nan)
+
+Coordinate3D c1 = new Coordinate3D(2, 3, 4);
+Coordinate3D c2 = new Coordinate3D(9, -1, 3);
+
+var result_add = c1 + c2;
+// result_add = (11, 2, 7)
+var result_sub = c1 - c2;
+// result_sub = (-7, 4, 1)
+
+var b = result_sub != result_add;
+// b = true
+
+result_add = emptyVector + c1;
+// result_add = (Nan, Nan, Nan)
+
+b = result_add == emptyVector;
+// b = true
+
+```
+  
+### 2D Vector Operations
+```cs
+Coordinate2D v = new Coordinate2D(0, 1);
+// v.Magnitude = 1
+
+Coordinate2D other = new Coordinate2D(-1, 0);
+double dotProduct = v.DotProduct(other);
+// dotProduct = 0
+
+Coordinate2D w = v + other;
+// w = (-1, 1)
+
+w += other;
+// w = (-2, 1)
+
+w -= other;
+// w = (-1, 1)
+
+w = v;
+w.Rotate(Math.PI, other);
+// w = (-2, -1)
+
+w = other;
+
+w.Scale(-4);
+// w = (4, 0)
+// w.Magnitude = 4
+
+w.Move(-1, 4);
+// w = (3, 4)
+// w.Magnitude = 5
+
+w.Move(-6, -1);
+Tuple<double, double> components = w.QueryComponents();
+// components = (-3, 3)
+// w.Magnitude = 3 * Math.Sqrt(2)
+
+Coordinate2D unitVector = w.GetUnitVector();
+// w = (-Math.Sqrt(2) / 2, Math.Sqrt(2) / 2)
+// w.Magnitude = 1
+
+
+w.SetComponents(3, 4);
+
 ```
   
 
@@ -2716,7 +2786,7 @@ multipatch = builder.ToGeometry() as Multipatch;
 
 ```
   
-### Construct Multipoint from a 3D model file
+### Construct Multipatch from a 3D model file
 ```cs
 try
 {
@@ -2731,6 +2801,49 @@ catch (ArgumentException)
 {
   // File extension is unsupported or cannot read the file
 }
+```
+  
+### Construct 3D special Multipatch shapes
+```cs
+var sr = MapView.Active.Map.SpatialReference;
+
+var extent = MapView.Active.Extent;
+var center = extent.Center;
+var centerZ = MapPointBuilderEx.CreateMapPoint(center.X, center.Y, 500, sr);
+
+// cube
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Cube, centerZ, 200, sr);
+// tetrahedron
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Tetrahedron, centerZ, 200, sr);
+// diamond
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Diamond, centerZ, 200, sr);
+// hexagon
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Hexagon, centerZ, 200, sr);
+
+// sphere frame
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.SphereFrame, centerZ, 200, 0.8, sr);
+// sphere
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Sphere, centerZ, 200, 0.8, sr);
+// cylinder
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Cylinder, centerZ, 200, 0.8, sr);
+// cone
+multipatch = ArcGIS.Core.Geometry.MultipatchBuilderEx.CreateMultipatch(MultipatchConstructType.Cone, centerZ, 200, 0.8, sr);
+
+
+// use the builder to add materials or textures
+//   - create a cone with a material
+builder = new MultipatchBuilderEx(MultipatchConstructType.Cone, centerZ, 200, 0.8, sr);
+
+BasicMaterial faceMaterial = new BasicMaterial();
+faceMaterial.Color = System.Windows.Media.Color.FromRgb(255, 0, 0);
+faceMaterial.Shininess = 150;
+faceMaterial.TransparencyPercent = 50;
+faceMaterial.EdgeWidth = 20;
+
+foreach (var patch in builder.Patches)
+  patch.Material = faceMaterial;
+
+multipatch = builder.ToGeometry() as Multipatch;
 ```
   
 ### Create BasicMaterial

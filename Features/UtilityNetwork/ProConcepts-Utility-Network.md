@@ -6,75 +6,77 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          7/14/2020
-ArcGIS Pro:    2.8
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic 
+#### In this topic
 
 <!-- **TODO**: **_Maintain your TOC_**. Include **all Topic** (Level 2 heading) and **Sub Topic** (Level 3 heading) titles in the TOC. Sub categories at a Level 4 or less need not be included. Examine the markdown of this page to see how to make a TOC. -->
 
 * [Introduction](#introduction)
-	* [Overview](#overview)
+  * [Overview](#overview)
   * [Resource Management](#resource-management)
   * [Namespaces and Extension Methods](#namespaces-and-extension-methods)
   * [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services)
   * [Organization of the utility network API](#organization-of-the-utility-network-api)
 * [UtilityNetwork class](#utilitynetwork-class)
 * [Definition and schema](#definition-and-schema)  
-	* [UtilityNetworkDefinition class](#utilitynetworkdefinition-class)  
-	* [Domain networks](#domain-networks)  
-	* [Tiers and Tier Groups](#tiers-and-tier-groups)  
-	* [Network sources](#network-sources)  
-	* [Asset groups and asset types](#asset-groups-and-asset-types)  
-	* [Network attributes](#network-attributes)  
-	* [Terminals](#terminals)  
-	* [Rules](#rules)  
+  * [UtilityNetworkDefinition class](#utilitynetworkdefinition-class)  
+  * [Domain networks](#domain-networks)  
+  * [Tiers and Tier Groups](#tiers-and-tier-groups)  
+  * [Network sources](#network-sources)  
+  * [Asset groups and asset types](#asset-groups-and-asset-types)  
+  * [Network attributes](#network-attributes)  
+  * [Terminals](#terminals)  
+  * [Rules](#rules)  
 * [Element class](#element-class)  
-	* [Fetching a row from an element](#fetching-a-row-from-an-element) 
+  * [Fetching a row from an element](#fetching-a-row-from-an-element)
 * [Network topology](#network-topology)  
 * [Associations](#associations)  
+	* [Association Traversal](#association-traversal)
 * [Subnetworks](#subnetworks)  
-	* [Life cycle of subnetworks and subnetwork controllers](#life-cycle-of-subnetworks-and-subnetwork-controllers)
-	* [Retrieving subnetworks](#retrieving-subnetworks)
+  * [Life cycle of subnetworks and subnetwork controllers](#life-cycle-of-subnetworks-and-subnetwork-controllers)
+  * [Retrieving subnetworks](#retrieving-subnetworks)
 * [Tracing](#tracing)  
-	* [Architecture of a trace](#architecture-of-a-trace)  
-	* [Tracers](#tracers)  
-	* [Trace arguments](#trace-arguments)  
-	* [Trace configuration](#trace-configuration)  
-		* [Basic properties](#basic-properties)  
-		* [Traversability](#traversability)  
-		* [Functions](#functions)  
-		* [Filters](#filters)  
-		* [Output](#output)  
-		* [Propagators](#propagators)  
-	* [Trace results](#trace-results)  
-	* [Putting it all together](#putting-it-all-together)  
-	* [TraceConfiguration class in other contexts](#traceconfiguration-class-in-other-contexts)  
+  * [Architecture of a trace](#architecture-of-a-trace)  
+  * [Tracers](#tracers)
+  * [Trace arguments](#trace-arguments)  
+  * [Trace configuration](#trace-configuration)  
+    * [Basic properties](#basic-properties)  
+    * [Traversability](#traversability)  
+    * [Functions](#functions)  
+    * [Filters](#filters)  
+    * [Output](#output)  
+    * [Propagators](#propagators)  
+  * [Named trace configuration](#named-trace-configuration)
+  * [Trace results](#trace-results)  
+  * [Putting it all together](#putting-it-all-together)  
+  * [TraceConfiguration class in other contexts](#traceconfiguration-class-in-other-contexts)  
 * [Network diagrams](#network-diagrams)  
-	* [Diagram manager](#diagram-manager)
-	* [Diagram template](#diagram-template)
-	* [NetworkDiagram class](#networkdiagram-class)
-		* [Network diagram basics](#network-diagram-basics)
-		* [Diagram elements](#diagram-elements)
-		* [Diagram aggregations](#diagram-aggregations)
-		* [Querying network features](#querying-network-features)
-		* [Querying diagram elements](#querying-diagram-elements)
-		* [Editing network diagrams](#editing-network-diagrams)
-		* [Diagram flags](#diagram-flags)
-		* [Diagram layouts](#diagram-layouts)
-		* [Network diagram transaction semantics](#network-diagram-transaction-semantics)
+  * [Diagram manager](#diagram-manager)
+  * [Diagram template](#diagram-template)
+  * [NetworkDiagram class](#networkdiagram-class)
+    * [Network diagram basics](#network-diagram-basics)
+    * [Diagram elements](#diagram-elements)
+    * [Diagram aggregations](#diagram-aggregations)
+    * [Querying network features](#querying-network-features)
+    * [Querying diagram elements](#querying-diagram-elements)
+    * [Editing network diagrams](#editing-network-diagrams)
+    * [Diagram flags](#diagram-flags)
+    * [Diagram layouts](#diagram-layouts)
+    * [Network diagram transaction semantics](#network-diagram-transaction-semantics)
 * [Pro Integration](#pro-integration)
-	* [Utility network layers](#utility-network-layers)
-	* [Diagram layers](#diagram-layers)
-	* [Ribbon integration](#ribbon-integration)
-	* [Editor integration](#editor-integration)
-		* [Editing associations with EditOperation](#editing-associations-with-editoperation)
-		* [Creating features and associations in the same EditOperation](#creating-features-and-associations-in-the-same-edit-operation)
-
+  * [Utility network layers](#utility-network-layers)
+  * [Diagram layers](#diagram-layers)
+  * [Ribbon integration](#ribbon-integration)
+  * [Editor integration](#editor-integration)
+    * [Editing associations with EditOperation](#editing-associations-with-editoperation)
+    * [Creating features and associations in the same EditOperation](#creating-features-and-associations-in-the-same-edit-operation)
 
 ## Introduction
+
 ### Overview
 
 * The utility network API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating domain networks, adding and deleting rules, and so on, need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
@@ -82,21 +84,21 @@ Visual Studio: 2017, 2019
 * Almost all of the methods in the utility network API should be called on the Main CIM Thread (MCT).
 The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
-* In standard usage, access to a utility network takes place via services or with file geodatabases.  The utility network API is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
+* In standard usage, access to a utility network takes place via services or with file or mobile geodatabases.  The utility network API is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
 
 >Note: This topic assumes a basic understanding of the utility network information model. See the online help for more information.
 
 ### Resource Management
 
-Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is often a services-based system, many of these resources actually exist on the server. 
+Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is often a services-based system, many of these resources actually exist on the server.
 
-The preferred pattern to manage these underlying unmanaged resources is by calling Dispose once you are done using them. Dispose frees up the unmanaged resources, releasing any underlying file locks or active database connections (You can also use a “using” construct that will call Dispose for you - there are many examples of “using” in the Pro snippets and samples). 
+The preferred pattern to manage these underlying unmanaged resources is by calling Dispose once you are done using them. Dispose frees up the unmanaged resources, releasing any underlying file locks or active database connections (You can also use a “using” construct that will call Dispose for you - there are many examples of “using” in the Pro snippets and samples).
 
 More information on these patterns, along with special cases that you should consider, can be found in the [resource management section of the geodatabase ProConcepts doc](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#resource-management).
 
 ### Namespaces and Extension Methods
 
-The main items of the utility network are included in the `ArcGIS.Core.Data.UtilityNetwork namespace`. Tracing items are included in `ArcGIS.Core.Data.UtilityNetwork.Trace`, and network diagram items are included in `ArcGIS.Core.Data.UtilityNetwork.NetworkDiagrams`. 
+The main items of the utility network are included in the `ArcGIS.Core.Data.UtilityNetwork namespace`. Tracing items are included in `ArcGIS.Core.Data.UtilityNetwork.Trace`, and network diagram items are included in `ArcGIS.Core.Data.UtilityNetwork.NetworkDiagrams`.
 
 There are some cases where the objects in `ArcGIS.Core.Data` need to integrate with ArcGIS Pro at a higher level in the architectural stack. In these cases, C# extension methods are provided. To use these extension methods:
 
@@ -113,12 +115,11 @@ Most of the utility network-related REST services are synchronous. These use the
 
 Some of the C# methods in the utility network API can provide access to the asynchronous versions of these REST endpoints. These take an `InvocationTarget` as a parameter, which is an enum with two values: `SynchronousService` and `AsynchronousService`. It's important to note that from a C# developer's perspective, these are *synchronous* C# methods. Like other methods in the API, they will block the current thread until the operation completes.
 
-When calling these routines on a file geodatabase, the `InvocationTarget` parameter is ignored.
+When calling these routines on a file or mobile geodatabase, the `InvocationTarget` parameter is ignored.
 
 ### Organization of the utility network API
 
 This topic logically divides the API into nine sections. The following diagram provides a *functional* organization of the API. The API itself is a collection of classes and is not technically a layered architecture.
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/un-api-organization.png "Organization of the utility network API")
 
@@ -135,6 +136,7 @@ This topic logically divides the API into nine sections. The following diagram p
 An object model diagram of the utility network API is provided [on the website](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf).
 
 ## UtilityNetwork Class
+
 Utility networks are implemented in the geodatabase as controller datasets. Other controller datasets in ArcGIS include network datasets for transportation networks, and topology for managing coincident features.  
 
 The `UtilityNetwork` class provides an abstraction of this controller dataset. Methods on this class provide an entry point to the other areas of the utility network API.  
@@ -174,8 +176,7 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
 
 In addition to user-editable feature classes, utility networks also contain several other tables that are available to users. Some examples of these are the dirty areas table, the errors table, and the subnetworks table.
 The [`IsSystemTableSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28852.html) method on the `UtilityNetwork` class can be used to determine if the desired system table exists (these tables can vary depending on the version of the utility network schema).  These tables are then available by using the [`GetSystemTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20072.html) method.
-    
-    
+
 ## Definition and schema
 
 The `UtilityNetworkDefinition` class provides metadata information about the utility network. This class is the entryway to a collection of additional classes that provide metadata about elements in the utility network, such as domain networks and rules. The classes described in this section are all lightweight, value-based objects that are derived from information cached with the feature service.
@@ -309,6 +310,7 @@ There are two predefined fields on each table in a domain network and structure 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/assetgroup-assettype-class-diagram.png "AssetGroup and AssetType class diagram")
 
 #### Asset group
+
 Asset groups represent the primary classification of rows in utility network tables. The ASSETGROUP field is the subtype field of all tables in the structure network and domain networks (with the exception of the `SubnetLine` class).
 
 The following are examples of asset groups:
@@ -393,6 +395,7 @@ Terminals = { terminalA, terminalB, terminalC, terminalD }
 ValidConfigurationPaths = { NormalOperation, Bypass }
 DefaultConfigationPath = NormalOperation
 ```
+
 The *NormalOperation* configuration path looks like the following:
 
 ```
@@ -413,12 +416,12 @@ Name = ”Bypass”
 TerminalPaths = 
   { terminalA, terminalB }
 ```
+
 When in this configuration, terminalA is connected to terminalB.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configuration-path-bypass.png "Bypass Configuration Path")
 
 The `ConfigurationPath` value for a given Device feature is stored in the `TerminalConfiguration` field on that feature, and is edited using normal geodatabase editing routines.
-
 
 ### Rules
 
@@ -442,8 +445,6 @@ Rules are composed of two or three rule element objects, which are accessed thro
 | Containment | The first rule element represents the container, and the second rule element represents the content. The Terminal property on both objects is undefined. |
 | Structural Attachment | The first rule element represents the structure, and the second rule element represents the attachment. The Terminal property on both objects is undefined.|
 
-
-
 ## Element class
 
 The `Element` class represents a row in a utility network, plus a terminal (if applicable). These value objects are used across the utility network SDK. Places where `Element` is used are as follows:  
@@ -452,7 +453,7 @@ The `Element` class represents a row in a utility network, plus a terminal (if a
 * Elements specify starting points and barriers for use with tracing.
 * Elements are returned as results from traces.
 
-Elements are created using the `CreateElement()` factory methods on the `UtilityNetwork` class. 
+Elements are created using the `CreateElement()` factory methods on the `UtilityNetwork` class.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/element-class-diagram.png "Element class diagram")
 
@@ -462,7 +463,7 @@ The `ObjectID` property is only set if the `Element` is created from a `Row` or 
 
 ### Fetching a row from an element
 
-It is often necessary to obtain a `Row` from an `Element`. For example, if a trace returns a collection of elements, you may need to fetch the individual rows. 
+It is often necessary to obtain a `Row` from an `Element`. For example, if a trace returns a collection of elements, you may need to fetch the individual rows.
 
 This is accomplished through the following steps:  
 
@@ -514,13 +515,13 @@ There are a number of different overloads of this method:
 | `ValidateNetworkTopologyInEditOperation(Geometry extent)` | Validates the topology within the given extent. Intended for use with small areas, the synchronous version of the service is used.|
 | `ValidateNetworkTopologyInEditOperation(Geometry extent, InvocationTarget invocationTarget)` | Providing complete control for the application developer, this version validates the topology within the given extent (pass in null for the entire extent) using the endpoint version specified. |
 
-See the section [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services) for more information on the different invocation patterns. If using a file geodatabase, the invocation pattern is ignored.
+See the section [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services) for more information on the different invocation patterns. If using a file or mobile geodatabase, the invocation pattern is ignored.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `ValidateNetworkTopology` base method on the `UtilityNetwork` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 Notably, fine-grained access to the topology network is not provided. For instance, you cannot traverse through a network one element at a time. Each operation would result in a query to the service, and performance and scalability would prove unacceptable. Instead, the utility network provides a [powerful tracing framework](#tracing) that removes the need for this kind of traversal.
 
-> A future version of the utility network SDK may provide limited query capability against the network topology. 
+> A future version of the utility network SDK may provide limited query capability against the network topology.
 Callers may be able to determine what rows are directly connected, attached, or contained to or from an input row. This method may have applicability for some special case workflows and tools. It is not intended to be used repeatedly to traverse through a network and will perform poorly if used in this way.
 
 ## Associations
@@ -529,16 +530,16 @@ The `UtilityNetwork` class contains methods that query and edit associations. Fo
 
 Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17474.html) object as a parameter.
 
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
- 
+ ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
+
  The meaning of the `FromElement` and `ToElement` properties is described in the table below.
- 
+
  | Association Type | FromElement semantics | ToElement semantics |
  | ------------------------|---------------------------------|-------------------------------|
  | Containment | Represents the container | Represents the content |
  | Structural Attachment | Represents the structure | Represents the attached item |
  | Non-spatial Connectivity | Represents the junction or non-spatial junction object | Represents the non-spatial edge object |
- 
+
  The `IsContainmentVisible` property is only used with containment associations, and the the `PercentAlong` property is only used with junction-edge object midspan connectivity associations.
 
 > Although ideal for [stand-alone applications](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost), using these low-level methods are not recommended in an ArcGIS Pro Add-in. The map is not refreshed by these methods, and the undo/redo stack is not modified. See the [Editor integration](#editor-integration) section for higher-level editing methods designed to integrate with the Pro editor.
@@ -548,10 +549,66 @@ The `GetAssociations()` method on the `UtilityNetwork` class allows associations
 If you wish to retrieve a set of geometries that represent the associations within a given map extent, the `GetAssociationFeatures()` method on the `UtilityNetwork` class can be used. This routine only returns geometries from connectivity associations and structural attachment associations.
 
 #### Querying associations vs. querying topology
+
 Associations are only one of the building blocks that are used to build network topology. Consequently, associations do not form an accurate or complete view of the topology on their own. For instance, features that are connected by geometric coincidence are not returned by association queries. In addition, association queries can return associations that have not yet been validated and are therefore not yet included in the topological index. Conversely, an association query will not return deleted records that still exist in the topological index. However, querying associations is the correct mechanism to use when building an editing tool, as they show the current edited state of the database.
 
 #### Edge-junction terminal connectivity
+
 The utility network also allows edges to be connected directly to junction feature terminals. These edge-junction terminal connections are not defined through associations. Instead, they are defined through geometric coincidence of a line's end point with a junction. In addition, the FROMTERMINALID field on the line is used to store the terminal ID of the junction feature that intersects the first point of the line. Likewise, the TOTERMINALID field on the line is used to store the terminal ID of a junction feature that intersects the last point of the line. These fields should be edited using normal geodatabase editing routines.
+
+### Association Traversal
+
+Certain data models make extensive use of non-spatial objects and associations. A telecommunications splice junction, for example, can contain hundreds or thousands of internal junctions, edges, and associations. In these cases, querying associations one at a time can get prohibitively expensive. The `TraverseAssociations()` method on the `UtilityNetwork` class is provided to handle these use cases.  The method can work with multiple input elements, and can traverse up and down through a graph of associations to return multiple objects. Going back to the telecommunications splice junction example, this routine can start with the splice feature and traverse through all of the containment associations to return the hundreds of objects that are contained within the splice- in a single call.
+
+The `TraverseAssoctions()` method in the `UtilityNetwork` class provides the information about [associations](#associations) and the field values of [elements](#element-class) involved in a traverse associations operation. It takes a set of starting [elements](#element-class) and `TraverseAssociationsDescription` object as parameters to initiate a traverse associations operation.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-description.png "Traverse associations description class diagram")
+
+The `TraverseAssociationsDescription` describes a direction (ascending or descending) and the depth for a traverse associations operation. The depth value determines the maximum number of hops through the association graph to traverse in a specified direction. By default, the depth is set to maximum for full traversal.
+
+```
+// Upward traversal with maximum depth
+TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending)
+      
+
+// Downward traversal with maximum depth level of 3
+TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Descending, 3)
+```
+
+Descending in this context includes going from a container to content, going from a structure to a structural attachment, or from the *From* side of a connectivity association to the *To* side.  Ascending can be used to traverse from content to containers, structural attachments to structures, or from the *To* side of a connectivity association to the *From* side.  In a junction-edge association, descending is defined as traversing from the junction to the edge.
+
+The `TraverseAssociationsDescription` has an `AdditionalFields` property that represents a list of additional field names whose values are returned in the result as field name-value pairs of [elements](#element-class). This allows additional data about the objects to be returned without the need for additional queries.
+
+```
+// List of fields whose values will be returned as name-values pairs during association traversal operation
+List<string> additionalFieldsToFetch = new List<string> {“OID", "DeviceName", "AssetType", "AssetName", "AssetGroup”}
+
+TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 2)
+{
+AdditionalFields = additionalFieldsToFetch
+};
+```
+
+The `TraverseAssociationsResult` class represents a collection of [associations](#associations) and the mapping between involved elements and their field name-values.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-result.png "Traverse associations result class diagram")
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-element-field-value.png "Association element field value class diagram")
+
+```
+// Get traverse associations result from the staring element up the depth defined in traverseAssociationsDescription
+TraverseAssociationsResult traverseAssociationsResult = utilityNetwork.TraverseAssociations(startElements, traverseAssociationsDescription);
+
+// List of associations participated in traversal
+IReadOnlyList<Association> associations = traverseAssociationsResult.Associations;
+
+// KeyValue mapping between involved elements and their field name-values 
+IReadOnlyDictionary<Element, IReadOnlyList<AssociationElementFieldValue>> associationElementValuePairs = traverseAssociationsResult.AdditionalFieldValues;
+```
+
+The `AssociationElementFieldValue` has `FieldName` and `Value` properties to represent an [element](#element-class)’s field name-value pair involved in an [association](#associations).
+
+Association traversal requires ArcGIS Enterprise 9.0 or higher, and ArcGIS Pro 2.9 or higher.
 
 ## Subnetworks
 
@@ -559,7 +616,7 @@ Good network management depends on the reliability of paths in a network. The ma
 
 Each [tier](#tiers-and-tier-groups) of a [domain network](#domain-networks) contains a set of subnetworks. Subnetworks are defined by a collection of one or more subnetwork controllers. Subnetwork controllers serve as either sources or sinks, depending on the definition of the domain network. Each tier defines a set of device [asset types](#asset-type) that can be designated as a subnetwork controller. For example, a medium-voltage electrical network might use circuit breakers as subnetwork controllers.
 
-The `SubnetworkManager` class contains a collection of subnetwork management methods. This object is obtained by calling the `GetSubnetworkManager()` method on the `UtilityNetwork` class. 
+The `SubnetworkManager` class contains a collection of subnetwork management methods. This object is obtained by calling the `GetSubnetworkManager()` method on the `UtilityNetwork` class.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/subnetwork-class-diagram.png "Subnetwork class diagram")
 
@@ -569,10 +626,9 @@ As subnetworks are created, edited, and deleted, they transition between a compl
 
 >The examples in this section show how to use the `EnableControllerInEditOperation` and `DisableControllerInEditOperation`, two [extension methods](#namespaces-and-extension-methods) on the `SubnetworkManager` class. These routines will refresh map views and create operations on the Pro operation stack. If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, the base routines `EnableController` and `DisableController` should be used instead.
 
-
 #### Subnetworks with only one subnetwork controller
 
-A subnetwork is created by enabling a device as a subnetwork controller. This is accomplished through the 	`EnableControllerInEditOperation()` extension method on the `SubnetworkManager` class. This method returns a Subnetwork object with a state of Dirty. `EnableControllerInEditOperation` takes an [Element](#element-class) as input. The Element must specify a terminal. For source-based domain networks, the terminal must not be an upstream terminal (as determined by `Terminal.IsUpstreamTerminal()`). For sink-based domain networks, the terminal must be an upstream terminal.
+A subnetwork is created by enabling a device as a subnetwork controller. This is accomplished through the  `EnableControllerInEditOperation()` extension method on the `SubnetworkManager` class. This method returns a Subnetwork object with a state of Dirty. `EnableControllerInEditOperation` takes an [Element](#element-class) as input. The Element must specify a terminal. For source-based domain networks, the terminal must not be an upstream terminal (as determined by `Terminal.IsUpstreamTerminal()`). For sink-based domain networks, the terminal must be an upstream terminal.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/radial-network.png "Radial Network R1")
 
@@ -659,20 +715,18 @@ subnetworkR2.Update();
 subnetworkR3.Update();
 mapView.Redraw(true);
 ```
-      
+
 #### Summary of subnetwork states
 
 | Value | Description |
 | ----------- | --------- |
 | Dirty | Changes have been made to rows in the subnetwork. |
-| Clean | `Update()` has been run subsequent to any edits made to the subnetwork. | 
+| Clean | `Update()` has been run subsequent to any edits made to the subnetwork. |
 | CleanAndAcknowledged | Export with the SetAcknowledged flag has been run after `Update()` and before additional edits.  |
 | DirtyAndDeleted | All subnetwork controllers have been dropped from the subnetwork, but `Update()` has not yet been run.  |
 | CleanAndDeleted | All subnetwork controllers have been dropped from the subnetwork, `Update()` has been run, but `Export()` has not been run with the SetAcknowledged flag. Once a subnetwork is in this state, running `Export()` with the SetAcknowledged flag will delete the subnetwork.  |
 | Invalid | The subnetwork has been completely deleted (no database rows exist), but the C# object remains. Once a subnetwork is in this state, most properties and methods will throw an exception.  |
 | All | This ORs all the enum values together to provide an easy way to fetch all the subnetworks in a tier.  |
-
-
 
 #### Subnetworks and transaction management
 
@@ -705,18 +759,17 @@ Existing subnetworks can be retrieved by calling the `GetSubnetworks()` method o
 
 In addition to a number of properties, the `Subnetwork` class also contains the `Update()` method described above. Other methods include `GetControllers()`, which returns a list of subnetwork controller objects, and `GetLineFeature()`, which returns the SubnetLine feature that corresponds to this subnetwork.
 
-
 ## Tracing
 
 Tracing entails identifying a subset of utility network elements that meet a specified criteria. Tracing uses network data to provide business value to utilities. Tracing also helps you do the following:
 
 * Answer questions and solve problems about the current state of the network
-	* What valves need to be opened to shut off gas to this location?
-	* If these three houses lost power during a storm, which device is responsible?
+  * What valves need to be opened to shut off gas to this location?
+  * If these three houses lost power during a storm, which device is responsible?
 * Design future facilities
-	* How many houses are fed by this transformer and can the equipment handle another connection?
+  * How many houses are fed by this transformer and can the equipment handle another connection?
 * Organize business practices
-	* How can I create a circuit map to give to my work crews for damage assessment after an ice storm?
+  * How can I create a circuit map to give to my work crews for damage assessment after an ice storm?
 
 ### Architecture of a trace
 
@@ -730,11 +783,13 @@ Many different classes work together to define and execute a trace:
 
 ### Tracers
 
-Tracers define the tracing algorithm to be used. `Tracer` is an abstract base class with distinct subclasses implementing specific tracing algorithms. 
+Tracers define the tracing algorithm to be used. `Tracer` is an abstract base class with distinct subclasses implementing specific tracing algorithms.
 
 Tracer objects are created using `TraceManager`. The `TraceManager` class is a central hub to the tracing portions of the API. TraceManager objects are obtained through a call to `UtilityNetwork.GetTraceManager()`.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tracer-classes.png "Tracer Class Hierarchy")
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-manager.png "Trace Manager")
 
 The `GetTracer<T>()` method on the `TraceManager` class returns a tracer of a specific type as shown in the following code:
 
@@ -745,8 +800,26 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 }
 ```
 
+Likewise, the `GetTracer(NamedTraceConfiguration)` method on the `TraceManager` class returns a tracer based on the [NamedTraceConfiguration](#named-trace-configuration) as shown below.
+
+```
+using (TraceManager traceManager = utilityNetwork.GetTraceManager())
+{
+	NamedTraceConfigurationQuery namedTraceConfigurationQuery = new NamedTraceConfigurationQuery { Names = new List<string> { "Upstream"} };
+	
+	IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = traceManager.GetNamedTraceConfigurations(namedTraceConfigurationQuery);
+	
+	NamedTraceConfiguration upstreamTraceConfiguration = namedTraceConfigurations.FirstOrDefault();
+	
+	Tracer upstreamTracer = traceManager.GetTracer(upstreamTraceConfiguration);
+} 
+```
+
+
+
 #### Extending Tracer
-Although most tracing functionality can be built using the configuration framework, there are other cases where clients will want a custom tracer. 
+
+Although most tracing functionality can be built using the configuration framework, there are other cases where clients will want a custom tracer.
 
 Custom tracers could wrap Esri tracers. For example, a partner might provide a Tracer object that automatically includes a set of NetworkAttribute filters to specify phase. Partners may want to provide additional preprocessing or postprocessing that the Esri configuration framework doesn’t provide. Finally, custom tracers could be manually written. For example, a partner might make a call to a DMS or other external system to perform an analytic.
 
@@ -758,7 +831,7 @@ The `TraceArgument` class consolidates trace parameters. Different tracers, incl
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceargument-class-diagram.png "TraceArgument class diagram")
 
-Starting locations are [Elements](#element-class) that specify the starting point of a trace, while barriers and filter barriers (both also Elements) prevent a trace from continuing. 
+Starting locations are [Elements](#element-class) that specify the starting point of a trace, while barriers and filter barriers (both also Elements) prevent a trace from continuing.
 
 Barriers work by preventing traversability, which is done during the initial phase of a trace.  With subnetwork-based traces, they can prevent traversability to the subnetwork controller.  One use case for a barrier from the electric distribution domain would be placing a barrier on a switch to indicate that the switch is open.  This would prevent electricity from reaching areas downstream of that switch.  
 
@@ -772,7 +845,7 @@ The `ResultTypes` property allows you to specify one or more result formats to r
 
 > Future software versions may implement additional result types. Possible result types that may be supported in the future include propagator values per row, connectivity information, network diagrams, geometry, and additional network attributes.
 
-The following snippet shows how to create a TraceArgument object:
+The following snippet shows how to create a `TraceArgument` object:
 
 ```
 IReadOnlyList<Element> startingPointList = new List<Element>();
@@ -788,7 +861,24 @@ TraceConfiguration traceConfiguration = new TraceConfiguration();
 traceArgument.Configuration = traceConfiguration;
 ```
 
-`SubnetworkTracer` can also support a TraceArgument object that is created using a `Subnetwork` parameter. In this case, the subnetwork's controllers are used as starting points.
+`TraceArgument` objects can also be created with a [NamedTraceConfiguration](#named-trace-configuration).
+
+```c#
+using (TraceManager traceManager = utilityNetwork.GetTraceManager())
+{
+  IReadOnlyList<Element> startingPoints = new List<Element>();
+
+  // Returns all named trace configurations
+  IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = traceManager.GetNamedTraceConfigurations(new NamedTraceConfiguration());
+
+  NamedTraceConfiguration namedTraceConfiguration = namedTraceConfigurations.FirstOrDefault();
+
+  // Initializes a new instace of trace argument object using a named trace configuration and a set of elements
+  TraceArgument traceArgument = new TraceArgument(namedTraceConfiguration, startingPoints);
+}
+```
+
+`SubnetworkTracer` can also support a `TraceArgument` object that is created using a `Subnetwork` parameter. In this case, the subnetwork's controllers are used as starting points.
 
 ### Trace configuration
 
@@ -829,7 +919,9 @@ The following table lists the basic properties in the TraceConfiguration object 
 `IncludeContainers` and `IncludeStructures` are transitive. In other words, if they are both true, if a container contains a result element and that container is attached to a structure, the structure is returned even if the result element is not directly attached to the structure.
 
 #### Traversability
+
 As the tracer navigates through the network, conditions can be tested to stop traversal. If the visited row meets the criteria of the condition, traversal stops. Traversability is based on the following:
+
 * Comparison of [network attributes](#network-attributes) or checking for the existence of a Category. These can be combined with Boolean `And` and `Or` operations to form more complex filters.
 * Evaluation of a functional expression.
 
@@ -882,6 +974,7 @@ using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.Get
 ```
 
 ##### Function barriers
+
 The final way to stop traversal is based on the results of a function. The `FunctionBarrier` class specifies that traversal will stop when the value of a [function](#functions) calculation is compared with a specific value.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-class-diagram.png "FunctionBarrier class diagram")
@@ -923,11 +1016,12 @@ The following code example shows how set up a function barrier to stop traversal
    traceConfiguration.Traversability.FunctionBarriers = new List<FunctionBarrier>() { distanceBarrier };
  }
 ```
+
 #### Functions
 
 The caller can specify a collection of functions for a trace. These functions calculate values based on a network attribute. At the conclusion of the trace, these function results are returned.
 
-Functions are evaluated at each applicable row that has the assigned network attribute. The meaning of "applicable" varies per trace as follows: 
+Functions are evaluated at each applicable row that has the assigned network attribute. The meaning of "applicable" varies per trace as follows:
 
 * For an upstream trace, the functions are evaluated for each upstream row.
 * For a downstream trace, the functions are evaluated for each downstream row.
@@ -1006,14 +1100,11 @@ The nearest neighbor filter is defined by the `NearestNeighbor` class, which is 
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/nearest-neighbor-class-diagram.png "NearestNeighbor class diagram")
 
-
 #### Output
 
 Trace results can be filtered with conditions or a list of asset types. Output filtering is applied as the final step of the tracing process. It occurs after traversability, filtering, and function calculations.  
 
 Output filtering is defined through two properties on `TraceConfiguration`: `OutputCondition` and `OutputAssetTypes`. `OutputCondition` is the same `Condition` class used elsewhere in the tracing API. It can be based on comparisons against network attributes, categories, or both. `OutputAssetTypes` allows a set of asset types to be used to filter. Using `CategoryComparison` with the `OutputCondition` property is the preferred technique to avoid hardcoding your add-in to a particular data model as shown below.
-
-
 
 ```C#
 // Create an output category to filter the trace results to only include
@@ -1027,11 +1118,11 @@ If both types of output filters are provided, both filters must be satisfied for
 
 A propagator defines the propagation of a network attribute along a traversal and provides a filter to stop traversal. Propagators are only applicable to subnetwork-based traces (subnetwork, subnetworksource, upstream, or downstream).
 
-The standard example is electric phase propagation where open devices along the network will restrict some phases from continuing along the trace. 
+The standard example is electric phase propagation where open devices along the network will restrict some phases from continuing along the trace.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/propagator-class-diagram.png "Propagator class diagram")
 
-Propagator values are computed as a preprocess step before the main trace occurs. Starting at each subnetwork controller, the propagator uses `PropagatorFunction` and `NetworkAttribute` to calculate a value at each element. 
+Propagator values are computed as a preprocess step before the main trace occurs. Starting at each subnetwork controller, the propagator uses `PropagatorFunction` and `NetworkAttribute` to calculate a value at each element.
 
 `PropagatorFunction` controls how the attribute is propagated away from the subnetwork controllers. For attributes that correspond to numeric values, a min or max operator can be specified. For attributes represented as bit sets, bitwise set operators can be specified.
 
@@ -1055,6 +1146,38 @@ const int ABCPhase = 7;
  }
 ```
 
+### Named trace configuration
+
+A named trace configuration is a predefined set of trace options to simplify configuring and running a trace operation in the utility network. It allows clients to perform trace analytics without needing to understand the data model.  Client applications can simply allow the user to choose from a set of named trace configurations that provide tracing capabilities. The set can be configured for different workflows, and a single application can be used by multiple customers and even across multiple problem domains.
+
+Named traced configurations are built with ArcGIS Pro, typically stored on ArcGIS Enterprise, and shared through web maps.
+
+The named trace configurations associated with a utility network layer can accessed by calling the `GetNamedTraceConfigurations()` method on the `UtilityNetworkLayer` class.
+
+```C#
+IReadOnlyList<NamedTraceConfiguration> GetNamedTraceConfigurationsFromLayer(UtilityNetworkLayer utilityNetworkLayer)
+{
+  // Returns a set of named traced configurations associated with the layer
+  IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = utilityNetworkLayer.GetNamedTraceConfigurations();
+  
+  return namedTraceConfigurations;
+}
+```
+
+The named trace configruations can also be obtained from a `TraceManager` as shown in the following code:
+
+```C#
+using (TraceManager traceManager = utilityNetwork.GetTraceManager())
+{
+  // Query to find named trace configurations whose name is 'UpstreamTrace'
+  NamedTraceConfigurationQuery namedTraceConfigurationQuery = new NamedTraceConfigurationQuery {Names = new List<string> { “UpstreamTrace” } };
+
+  // A set of named trace configurations specified by the named traced configuration query 
+  IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations = traceManager.GetNamedTraceConfigurations(namedTraceConfigurationQuery);
+}
+```
+
+The `NamedTraceConfigurationQuery` class defines a filter to find named trace configurations based on creators, GlobalIDs, names, or tags.
 
 ### Trace results
 
@@ -1178,7 +1301,7 @@ Similarly, the `Function` property is used to store subnetwork summaries. These 
 #### TraceConfiguration with Subnetwork.Update()
 
 `Subnetwork.Update()` typically uses the default tracing configuration defined by `Tier.TraceConfiguration`. However, an override of `Subnetwork.Update()` allows this default trace configuration to be overridden.
- 
+
 Not all the TraceConfiguration properties apply in this scenario as shown in the following table below:
 
 | Property | Applicable |
@@ -1199,7 +1322,6 @@ Not all the TraceConfiguration properties apply in this scenario as shown in the
 |TargetTier ||
 |Traversability | ✔|
 |ValidateConsistency||
-
 
 ## Network diagrams
 
@@ -1238,7 +1360,7 @@ A diagram template contains the configuration properties defining the content (d
 
 This class represents a diagram generated from a portion of the utility network.
 
-New network diagrams are created using the `CreateNetworkDiagram()` factory method on the `DiagramManager` class. This routine creates a temporary network diagram from a diagram template and a set of utility network feature GlobalIDs. 
+New network diagrams are created using the `CreateNetworkDiagram()` factory method on the `DiagramManager` class. This routine creates a temporary network diagram from a diagram template and a set of utility network feature GlobalIDs.
 
 Existing network diagrams can be retrieved from either the diagram manager or the diagram template used to create them. Network diagrams can be fetched by name, from an envelope, or from a set of utility network feature GlobalIDs using the `GetNetworkDiagram()` and `GetNetworkDiagrams()` overloads on both the `DiagramManager` and `DiagramTemplate` classes.
 
@@ -1321,16 +1443,16 @@ The properties of this object are as follows:
 The aggregation types are described as follows:
 
 * JunctionAggregation—For utility network features aggregated under a diagram junction element. This diagram junction may correspond to the following:
-	* A utility network container point or polygon represented as a point in the diagram. This diagram point is related to a set of utility network content features that have been collapsed in the network diagram.
-	* A utility network junction point represented as a point in the diagram. This diagram point is related to a set of utility network features that have been reduced in the network diagram.
+  * A utility network container point or polygon represented as a point in the diagram. This diagram point is related to a set of utility network content features that have been collapsed in the network diagram.
+  * A utility network junction point represented as a point in the diagram. This diagram point is related to a set of utility network features that have been reduced in the network diagram.
 * EdgeAggregation—For utility network features aggregated under a diagram edge element. This diagram edge may correspond to the following:
-	* A utility network container line represented as an edge in the diagram. This diagram edge is related to a set of utility network content features that have been collapsed in the network diagram.
-	* A reduction edge diagram. This diagram edge is related to a set of utility network features that have been reduced in the network diagram.
+  * A utility network container line represented as an edge in the diagram. This diagram edge is related to a set of utility network content features that have been collapsed in the network diagram.
+  * A reduction edge diagram. This diagram edge is related to a set of utility network features that have been reduced in the network diagram.
 * ContainerAggregation—For utility network features reduced under a diagram polygon. This diagram polygon may correspond to the following:
-	* A utility network container point or polygon represented as a polygon in the diagram with all or part of its related content features inside the diagram polygon.
+  * A utility network container point or polygon represented as a polygon in the diagram with all or part of its related content features inside the diagram polygon.
 * NoneAggregation—For utility network features aggregated in the diagram without a corresponding diagram element.
-	* For example, unconnected system junctions are systematically reduced to nothing when running a Reduce Junction rule that processes unconnected junctions.
-	* In the same way, depending on the Reduce Junction rule settings, certain disconnected portions of the utility network may be reduced to nothing in the resulting diagram.
+  * For example, unconnected system junctions are systematically reduced to nothing when running a Reduce Junction rule that processes unconnected junctions.
+  * In the same way, depending on the Reduce Junction rule settings, certain disconnected portions of the utility network may be reduced to nothing in the resulting diagram.
 
 #### Querying network features
 
@@ -1351,29 +1473,31 @@ Second, the `FindNetworkRows()` method provides similar functionality, returning
 
 These two methods can be used to build extensions that communicate information back and forth between diagrams and regular maps. Some examples from the core product are the Apply To Diagrams and Apply To Maps commands on the Utility Network and Network Diagram tab groups on the ribbon.
 
-
 #### Querying diagram elements
 
 Diagram elements are returned using the `QueryDiagramElements()` method on the `NetworkDiagram` class. There are three overloads for this method.
 
 ##### Retrieving diagram elements by type
+
 The `QueryDiagramElements(DiagramElementQueryByElementTypes query)` overload takes a DiagramElementQueryByElementTypes object to specify the types of diagram elements to return from a network diagram.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/diagram-element-query-1.png "Retrieving diagram elements by type")
 
 ##### Retrieving diagram elements by type and extent
+
 The `QueryDiagramElements(DiagramElementQueryByExtent query)` overload takes a DiagramElementQueryByExtent object to specify the extent to use as a constraint to retrieve the diagram elements.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/diagram-element-query-2.png "Retrieving diagram elements by type and extent")
 
 ##### Retrieving diagram elements by object IDs
+
 Finally, the `QueryDiagramElements(DiagramElementQueryByObjectIDs query)` overload takes a DiagramElementQueryByObjectIDs object to retrieve the diagram elements that correspond to a set of object IDs from diagram features.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/diagram-element-query-3.png "Retrieving diagram elements by object IDs")
 
 ##### Results from diagram element queries
 
-The `DiagramElementQueryResult` class returns the set of diagram elements that are returned from the query. 
+The `DiagramElementQueryResult` class returns the set of diagram elements that are returned from the query.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/diagramelementqueryresult-class-diagram.png "DiagramElementQueryResult class diagram")
 
@@ -1395,11 +1519,11 @@ elementQuery.QueryDiagramContainerElement = false;
 DiagramElementQueryResult result = networkDiagram.QueryDiagramElements(elementQuery);
 ```
 
-####  Editing network diagrams
+#### Editing network diagrams
 
-Network diagrams can be updated with the `Update()` method. This synchronizes a diagram based on the latest network topology; it incorporates any changes that were made to the features since the last update. 
+Network diagrams can be updated with the `Update()` method. This synchronizes a diagram based on the latest network topology; it incorporates any changes that were made to the features since the last update.
 
-`Append()` is used to add features to an existing network diagram, while `Overwrite()` completely rebuilds the network diagram from a new set of features. `Extend()` is used to extend the entire content of the network diagram by one-row level of adjacency. The `NetworkDiagramExtendType` designates whether the one level of adjacency applies to connectivity, attachment, or containment. Not every diagram can be extended, the `NetworkDiagramInfo.CanExtend` property can be used to check this. 
+`Append()` is used to add features to an existing network diagram, while `Overwrite()` completely rebuilds the network diagram from a new set of features. `Extend()` is used to extend the entire content of the network diagram by one-row level of adjacency. The `NetworkDiagramExtendType` designates whether the one level of adjacency applies to connectivity, attachment, or containment. Not every diagram can be extended, the `NetworkDiagramInfo.CanExtend` property can be used to check this.
 
 `Store()` persists a temporary network diagram in the database, and `Delete()` removes it from the database.
 
@@ -1409,11 +1533,12 @@ None of these editing methods can process subnetwork system diagrams. These can 
 
 Network diagrams also contain a set of flags, which can be retrieved by type using the `GetFlags()` method. This method returns a set of `NetworkDiagramFlag` classes.
 
-Likewise, flags can be added with `AddFlag()` and removed with `RemoveFlag()`, which removes a single flag, or `RemoveFlags()`, which removes all of them. 
+Likewise, flags can be added with `AddFlag()` and removed with `RemoveFlag()`, which removes a single flag, or `RemoveFlags()`, which removes all of them.
 
 #### Diagram layouts
 
 There are three ways that can be used to change the layout of a diagram:
+
 * Apply a predefined diagram layout
 * Create a custom layout
 * Reapply the template layout
@@ -1470,6 +1595,7 @@ using (NetworkDiagram diagramTest = diagramManager.GetNetworkDiagram(diagramName
   diagramTest.SaveLayout(subset, true);
 }
 ```
+
 ##### Reapply the template layout
 
 The final way to change a layout is to reapply the template layout with the `ApplyTemplateLayouts()` method.
@@ -1555,7 +1681,7 @@ The `UtilityNetworkLayer` class inherits from `CompositeLayer`, which can be use
 
 The `DiagramLayer` class represents a network diagram layer in a network diagram window (a kind of map). This class resides in a mapping rather than a geodatabase namespace, `ArcGIS.Desktop.Mapping`.
 
-The `GetNetworkDiagram()` method returns the `NetworkDiagram` class displayed by this window. 
+The `GetNetworkDiagram()` method returns the `NetworkDiagram` class displayed by this window.
 
 The `ConsistencyState` property returns the consistency state of the diagram. The possible values are `DiagramIsConsistent`, `DiagramNotConsistentWithTopology`, and `DiagramHasDirtyFeatures`.
 
@@ -1585,6 +1711,7 @@ DiagramLayer diagramLayer = await QueuedTask.Run<DiagramLayer>(() =>
 ### Ribbon integration
 
 To create a button on the ribbon that works with utility network layers, use the utility network condition in your DAML as follows:
+
 ```
 condition="esri_mapping_utilityNetworkCondition"
 ```
@@ -1599,13 +1726,14 @@ This will cause the button to be enabled if a utility network is present in the 
 
 This old condition has been removed, and we recommend revisiting your code to make sure that it will continue to work with the new contract. If your code continues to use `esri_mapping_utilityNetworkLayerSelectedCondition`, your button will always be enabled with Pro 2.3 and later releases.
 
-For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Buttons).
+For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Buttons).
 
 ### Editor integration
 
 This section includes information about how to edit utility networks in ArcGIS Pro. It is highly recommended that you review the [Editor conceptual documentation](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing) before continuing with this section. Rather than being included in a geodatabase namespace, the classes introduced in this section belong to `ArcGIS.Desktop.Editing`.
 
 #### Editing associations with EditOperation
+
 The `EditOperation` class has been extended with methods to create and delete associations. New overloads to `EditOperation.Create()` and `EditOperation.Delete()` take association description objects. These objects describe a connectivity, containment, or structure attachment association to create or delete.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-description-class-diagram.png "Association Description class")
@@ -1657,7 +1785,6 @@ There are many different constructors for the `AssociationDescription` class.  T
 | Junction-Edge Object Connectivity From Side<br>Junction-Edge Object Connectivity To Side |`AssociationDescription(AssociationType, RowHandle, RowHandle)`<br>`AssociationDescription(AssociationType, RowHandle, terminalID1: long, RowHandle)`<br>  The first junction uses terminals. Junction-edge object connectivity associations always specify the junction first                                                                                                                                                                                        |
 | Junction-Edge Object Connectivity Midspan                                                | `AssociationDescription(AssociationType, RowHandle, RowHandle, percentAlong: double)`<br>  Midspan junction-edge object connectivity associations do not support terminals. The percentAlong value should be between 0.0 and 1.0 (exclusive)                                                                                                                                                                                                                          |
 
-
 #### Creating features and associations in the same edit operation
 
 It is often desirable to create features and the associations between them in the same edit operation. This ensures that only one entry is created in the undo/redo stack and may result in fewer calls to the feature service. At first glance, it might appear that `EditOperation.Create()` provides an Action overload that returns the ObjectID, and this could be used to create an association. Remember, however, that all of the edits specified in an EditOperation are not actually run until `Execute()` is called. Therefore the ObjectIDs are not yet available in the edit operation.
@@ -1688,4 +1815,3 @@ editOperation.Create(poleAttachment);
 // Execute the EditOperation
 editOperation.Execute();
 ```
-

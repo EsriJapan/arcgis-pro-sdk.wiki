@@ -1,48 +1,31 @@
 ### [Home](../wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
-<!--
-* [ProSnippets](ProSnippets)
--->
-* [ProSnippets (_ja)](ProSnippets)  
+* [ProSnippets](ProSnippets)  
 
 ### Developing with ArcGIS Pro
 
 * [Requirements](Home#requirements)
+* [What's New for Developers at 2.9](Home#whats-new-for-developers-at-29)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
-<!--
 * [ProSnippets](ProSnippets)  
--->
-* [ProSnippets (_ja)](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
-<!--
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
--->
-* [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
-<!--
 * [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
--->
-* [ProConcepts: Migrating to ArcGIS Pro (_ja)](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 
 --------------------------
 
 ### Framework
 
-<!--
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProSnippets: DAML](ProSnippets-DAML)
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProConcepts: Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
--->
-* [ProSnippets: Framework (_ja)](ProSnippets-Framework)
-* [ProSnippets: DAML (_ja)](ProSnippets-DAML)
-* [ProConcepts: Framework (_ja)](ProConcepts-Framework)
-* [ProConcepts: Asynchronous Programming in ArcGIS Pro (_ja)](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
@@ -53,39 +36,25 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
-<!--
 * [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
--->
-* [ProGuide: Installation and Upgrade (_ja)](ProGuide-Installation-and-Upgrade)
-* [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
-<!--
+* [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
--->
-* [ProGuide: Diagnosing ArcGIS Pro Add-ins (_ja)](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
 * [ProGuide: Regression Testing](ProGuide-Regression-Testing)
 
-
+ 
 &nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
 
-<!--
 * [ProConcepts: Configurations](ProConcepts-Configurations)
 * [ProGuide: Configurations](ProGuide-Configurations)
--->
-* [ProConcepts: Configurations (_ja)](ProConcepts-Configurations)
-* [ProGuide: Configurations (_ja)](ProGuide-Configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
-<!--
+
 * [ProGuide: The Ribbon, Tabs and Groups](ProGuide-Ribbon-Tabs-and-Groups)
 * [ProGuide: Buttons](ProGuide-Buttons)
 * [ProGuide: Label Controls](ProGuide-Label-Controls)
--->
-* [ProGuide: The Ribbon, Tabs and Groups (_ja)](ProGuide-Ribbon-Tabs-and-Groups)
-* [ProGuide: Buttons (_ja)](ProGuide-Buttons)
-* [ProGuide: Label Controls (_ja)](ProGuide-Label-Controls)
 * [ProGuide: Checkboxes](ProGuide-Checkboxes)
 * [ProGuide: Edit Boxes](ProGuide-Edit-Boxes)
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
@@ -98,8 +67,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -132,6 +101,7 @@
 
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
+* [ProConcepts: COGO](ProConcepts-COGO)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
@@ -145,16 +115,22 @@
 ### Geodatabase
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
-* [ProSnippets: Topology](ProSnippets-Topology)
-<!--
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: DDL](ProConcepts-DDL)
--->
-* [ProConcepts: Geodatabase (_ja)](ProConcepts-Geodatabase)
-* [ProConcepts: DDL (_ja)](ProConcepts-DDL)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
+
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Topology**
+
+* [ProSnippets: Topology](ProSnippets-Topology)
+* [ProConcepts: Topology](ProConcepts-Topology)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
+
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -177,6 +153,7 @@
 
 * [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 * [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
+* [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
 
 --------------------------
 
@@ -186,7 +163,7 @@
 * [ProConcepts: Layouts](ProConcepts-Layouts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Reports**
-* [ProSnippets: Reports](ProSnippets-Report)
+* [ProSnippets: Reports](ProSnippets-Reports)
 * [ProConcepts: Reports](ProConcepts-Reports)
 
 --------------------------
@@ -276,7 +253,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -297,7 +274,4 @@
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [FAQ](FAQ)
-<!--
 * [Dev Summit Tech Sessions](tech-sessions)
--->
-* [Dev Summit Tech Sessions (_ja)](tech-sessions)

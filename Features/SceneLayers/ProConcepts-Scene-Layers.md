@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -38,17 +38,17 @@ In April 2015, ESRI released the indexed 3D scene layers, I3S, [specification](h
 
 ## I3S Scene Layer Types and Profiles
 
-I3S allows for the definition of multiple layer types and can be used to represent different categories of data. Currently, the I3S specification describes scene layer types for 3D objects, points, point clouds, building scene layer, and integrated meshes. From the [I3S specification](https://github.com/esri/i3s-spec):
+I3S allows for the definition of multiple layer types and can be used to represent different categories of data. Currently, the I3S specification describes scene layer types for 3D objects, points, point clouds, building scene layer, and integrated meshes. From the [I3S specification](https://github.com/Esri/i3s-spec):
 
 _The following layer types have been specified and the standard validated via implementation and production deployments_:
 
- * [3D Objects](https://github.com/esri/i3s-spec/blob/master/docs/1.6/3Dobject_ReadMe.md) _(e.g. building exteriors, from GIS data as well as 3D models in various formats)_
- * [Integrated Mesh](https://github.com/esri/i3s-spec/blob/master/docs/1.6/IntegratedMesh_ReadMe.md) _(e.g. an integrated surface representing the skin of the earth, from satellite, aerial or drone imagery via dense matching photogrammetric software)_
- * [Point](https://github.com/esri/i3s-spec/blob/master/docs/1.6/Point_ReadMe.md) _(e.g. hospitals or schools, trees, street furniture, signs, from GIS data)_
- * [Point cloud](https://github.com/esri/i3s-spec/blob/master/docs/2.0/pcsl_ReadMe.md) _(e.g. large point data from LiDAR)_
- * [Building Scene Layer](https://github.com/esri/i3s-spec/blob/master/docs/1.6/BSL_ReadMe.md) _(e.g. comprehensive building model including building components)_
+ * [3D Objects](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/3Dobject_ReadMe.md) _(e.g. building exteriors, from GIS data as well as 3D models in various formats)_
+ * [Integrated Mesh](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/IntegratedMesh_ReadMe.md) _(e.g. an integrated surface representing the skin of the earth, from satellite, aerial or drone imagery via dense matching photogrammetric software)_
+ * [Point](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/Point_ReadMe.md) _(e.g. hospitals or schools, trees, street furniture, signs, from GIS data)_
+ * [Point cloud](https://github.com/Esri/i3s-spec/blob/master/docs/2.0/pcsl_ReadMe.md) _(e.g. large point data from LiDAR)_
+ * [Building Scene Layer](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/BSL_ReadMe.md) _(e.g. comprehensive building model including building components)_
 
-The complete IS3 format specification can be found [here](https://github.com/esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md)
+The complete IS3 format specification can be found [here](https://github.com/Esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md)
 
 ## Scene Layer Models
 
@@ -78,7 +78,7 @@ I3S scene services can be created by [publishing](http://enterprise.arcgis.com/e
  * The data is registered with the appropriate (federated) server ("by ref")
  * The data is shared via a scene layer package (.slpk). To share an slpk, add it as a content item to portal or online. Slpks can also be directly consumed from local storage.
 
-Scene layers support both geographic and projected coordinate systems. Scene layers can also include multiple levels of detail &#40;[LoD](https://github.com/esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md#level-of-detail)&#41; that apply to the whole layer and can be used to generalize or _thin_ the layer at different scales.
+Scene layers support both geographic and projected coordinate systems. Scene layers can also include multiple levels of detail &#40;[LoD](https://github.com/Esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md#level-of-detail)&#41; that apply to the whole layer and can be used to generalize or _thin_ the layer at different scales.
 
 *The minimum platform requirements for publishing web scene layers can be found at [introduction-to-sharing-web-layers](https://pro.arcgis.com/en/pro-app/help/sharing/overview/introduction-to-sharing-web-layers.htm). The minimum platform requirements for publishing .slpks can be found at [scene-layer-package](https://pro.arcgis.com/en/pro-app/help/sharing/overview/scene-layer-package.htm)
 
@@ -256,7 +256,7 @@ Using filters allows different aspects of a building's composition, properties, 
 ```cs
 //Retrieve the available floors and categories from the filter
 //Categories are defined by the i3s spec as building sublayers
-//https://github.com/esri/i3s-spec/blob/master/docs/1.6/subLayerModelName.md
+//https://github.com/Esri/i3s-spec/blob/master/docs/1.6/subLayerModelName.md
 
 //Get the types on the layer
 //var bsl = .... ;//However we get the building scene layer
@@ -342,7 +342,7 @@ FeatureSceneLayers currently support the I3S Point and 3D Object layer types. Po
 
 #### 3D Point FeatureSceneLayer
 
-Point scene layers are often used to visualize large amounts of 3D data like trees, points of interest and contain both the  point feature geometry and their attributes. Basically, any feature that can be represented by a point can be used in a point scene layer. Point scene layers are optimized for the display of large amounts of 3D point data in ArcGIS Pro web scenes, and runtime clients. Point scene layers are automatically thinned to improve performance and visibility at greater distances. Automatic thinning means that, as the camera position moves closer or further away, more or less corresponding features are drawn. All the features are drawn at the highest level of detail and the least number of features are drawn at the smallest level of detail. Levels of detail, or LODs, define which features are drawn at which distance between camera and features and are built in to the [I3S specification, level of detail](https://github.com/esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md#level-of-detail).  
+Point scene layers are often used to visualize large amounts of 3D data like trees, points of interest and contain both the  point feature geometry and their attributes. Basically, any feature that can be represented by a point can be used in a point scene layer. Point scene layers are optimized for the display of large amounts of 3D point data in ArcGIS Pro web scenes, and runtime clients. Point scene layers are automatically thinned to improve performance and visibility at greater distances. Automatic thinning means that, as the camera position moves closer or further away, more or less corresponding features are drawn. All the features are drawn at the highest level of detail and the least number of features are drawn at the smallest level of detail. Levels of detail, or LODs, define which features are drawn at which distance between camera and features and are built in to the [I3S specification, level of detail](https://github.com/Esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md#level-of-detail).  
 
 Point scene layers can be visualized with either 3D symbols or bill boarded 2D symbols (i.e. picture markers). You can retrieve attribute information about a selected point feature in a scene via popups and, in some cases, the standard API `Search` and `Select` methods same as with feature layers*. You can also snap to a point feature layer when snapping is enabled. Point feature attributes allow definition queries to specify symbology and other properties in lieu of setting properties for each object individually.
 

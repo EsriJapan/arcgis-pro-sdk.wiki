@@ -4,8 +4,8 @@ Language:              C#
 Subject:               ParcelFabric  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -620,6 +620,111 @@ else
   MessageBox.Show(sReportResult, "Get Parcel Features");
 ```
   
+### Get parcel fabric dataset controller from parcel layer
+```cs
+string errorMessage = await QueuedTask.Run(() =>
+{
+  try
+  {
+    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    //if there is no fabric in the map then bail
+    if (myParcelFabricLayer == null)
+      return "There is no fabric in the map.";
+    var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
+  }
+  catch (Exception ex)
+  {
+    return ex.Message;
+  }
+  return "";
+});
+if (!string.IsNullOrEmpty(errorMessage))
+  MessageBox.Show(errorMessage, "Get Parcel Fabric Dataset from layer.");
+```
+  
+### Get parcel topology of parcel fabric dataset
+```cs
+string errorMessage = await QueuedTask.Run(() =>
+{
+  try
+  {
+    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    //if there is no fabric in the map then bail
+    if (myParcelFabricLayer == null)
+      return "There is no fabric in the map.";
+    var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
+    var myTopology = myParcelFabricDataset.GetParcelTopology();
+  }
+  catch (Exception ex)
+  {
+    return ex.Message;
+  }
+  return "";
+});
+if (!string.IsNullOrEmpty(errorMessage))
+  MessageBox.Show(errorMessage, "Get Parcel Fabric Topology.");
+```
+  
+### Get point, connection, and record feature classes from the parcel fabric dataset
+```cs
+string errorMessage = await QueuedTask.Run(() =>
+{
+  try
+  {
+    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    //if there is no fabric in the map then bail
+    if (myParcelFabricLayer == null)
+      return "There is no fabric in the map.";
+    var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
+    FeatureClass myPointsFC = myParcelFabricDataset.GetSystemTable(SystemTableType.Points) as FeatureClass;
+    FeatureClass myCoonectionsFC = myParcelFabricDataset.GetSystemTable(SystemTableType.Connections) as FeatureClass;
+    FeatureClass myRecordsFC = myParcelFabricDataset.GetSystemTable(SystemTableType.Records) as FeatureClass;
+  }
+  catch (Exception ex)
+  {
+    return ex.Message;
+  }
+  return "";
+});
+if (!string.IsNullOrEmpty(errorMessage))
+  MessageBox.Show(errorMessage, "Get point, connection, and record feature classes.");
+```
+  
+### Get parcel type feature classes from the parcel fabric dataset
+```cs
+string errorMessage = await QueuedTask.Run(() =>
+{
+  try
+  {
+    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    //if there is no fabric in the map then bail
+    if (myParcelFabricLayer == null)
+      return "There is no fabric in the map.";
+    string myParcelTypeName = "Tax";
+    var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
+    var typeInfo = myParcelFabricDataset.GetParcelTypeInfo();
+    FeatureClass lineFCType = null;
+    FeatureClass polyFCType = null;
+    foreach (var info in typeInfo)
+    {
+      if (info.Name.ToLower() == myParcelTypeName.ToLower())
+      { 
+        lineFCType = info.LineFeatureTable as FeatureClass;
+        polyFCType = info.PolygonFeatureTable as FeatureClass;
+        break;
+      }
+    }
+  }
+  catch (Exception ex)
+  {
+    return ex.Message;
+  }
+  return "";
+});
+if (!string.IsNullOrEmpty(errorMessage))
+  MessageBox.Show(errorMessage, "Get Parcel Type feature classes.");
+```
+  
 ### Get parcel type name from feature layer
 ```cs
 private async Task<string> GetParcelTypeNameFromFeatureLayer(ParcelLayer myParcelFabricLayer, FeatureLayer featLayer, GeometryType geomType)
@@ -655,6 +760,32 @@ private async Task<string> GetParcelTypeNameFromFeatureLayer(ParcelLayer myParce
     }
   }
   return String.Empty;
+}
+```
+  
+### Get Parcel Fabric from Table
+```cs
+public static ParcelFabric GetParcelFabricFromTable(Table table)
+{
+  ParcelFabric myParcelFabricDataset = null;
+  if (table.IsControllerDatasetSupported())
+  {
+    // Tables can belong to multiple controller datasets, but at most one of them will be a parcel fabric
+
+    IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
+    foreach (Dataset controllerDataset in controllerDatasets)
+    {
+      if (controllerDataset is ParcelFabric)
+      {
+        myParcelFabricDataset = controllerDataset as ParcelFabric;
+      }
+      else
+      {
+        controllerDataset.Dispose();
+      }
+    }
+  }
+  return myParcelFabricDataset;
 }
 ```
   

@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/18/2020  
-ArcGIS Pro:    2.8
+Date:          6/18/2020
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
  ```
 
@@ -19,29 +19,49 @@ Visual Studio: 2017, 2019
 <!-- **In this topic** -->
 **トピック**
 
+ <!-- * [Overview](#overview) -->
  * [概要](#概要)
+ <!-- * [Threads in ArcGIS Pro](#threads-in-arcgis-pro) -->
  * [ArcGIS Pro のスレッド](#arcgis-pro-のスレッド)
    * [QueuedTask](#queuedtask)
    * [BackgroundTask](#backgroundtask)
    * [System.Threading.Tasks.Task](#systemthreadingtaskstask)
+ <!-- * [API Characteristics](#api-characteristics) -->
  * [API の特徴](#api-の特徴)
+ <!-- * [Using Asynchronous Methods](#using-asynchronous-methods) -->
  * [非同期メソッドの使用](#非同期メソッドの使用)
    * [Async と await](#async-と-await)
+   <!-- * [Returned Values from Asynchronous Functions] -->
    * [非同期関数からの戻り値](#非同期関数からの戻り値)
+   <!-- * [Exception Handling](#exception-handling) -->
    * [例外処理](#例外処理)
+   <!-- * [Progress and Cancellation](#progress-and-cancellation) -->
    * [進行状況とキャンセル](#進行状況とキャンセル)
+ <!-- * [Synchronous methods](#synchronous-methods) -->
  * [同期メソッド](#同期メソッド)
+   <!-- * [Using QueuedTask](#using-queuedtask) -->
+(#calling-asynchronous-methods-within-a-queuedtask)
    * [QueuedTask の使用](#queuedtask-の使用)
+   <!-- * [Exception Handling](#exception-handling-1) -->
    * [例外処理](#例外処理-1)
+   <!-- * [Returning Values from a QueuedTask](#returning-values-from-a-queuedtask) -->
    * [QueuedTask からの戻り値](#queuedtask-からの戻り値)
+   <!-- * [Calling Asynchronous Methods Within a QueuedTask] -->
    * [QueuedTask 内での非同期メソッドの呼び出し](#queuedtask-内での非同期メソッドの呼び出し)
+ <!-- * [Developing Custom Methods](#developing-custom-methods) -->
  * [カスタム メソッドの開発](#カスタム-メソッドの開発)
+   <!-- * [Synchronous methods](#synchronous-methods-1) -->
    * [同期メソッド](#同期メソッド-1)
+     <!-- * [Thread Checks](#thread-checks) -->
      * [スレッドのチェック](#スレッドのチェック)
+   <!-- * [Updating the UI](#updating-the-ui) -->
    * [UI の更新](#ui-の更新)
+   <!-- * [Asynchronous Method Alternatives](#asynchronous-method-alternatives) -->
    * [非同期メソッドの代替](#非同期メソッドの代替)
+ <!-- * [Using BackgroundTask](#using-backgroundtask) -->
  * [BackgroundTask の使用](#backgroundtask-の使用)
 *********
+
 
 
 <!-- ## Overview -->
@@ -72,6 +92,7 @@ ArcGIS Pro は非同期アプリケーションです。 ArcGIS Pro は多くの
 
 <!-- >&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29020.html) of type `TaskPriority.single`. -->
 >&#42;BackgroundTask は、スレッド アフィニティを持つオブジェクトでの使用を想定していませんが、"TaskPriority.single" 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29020.html) を使用してスレッド アフィニティを提供できます。
+
 
 <!-- ### QueuedTask -->
 ### QueuedTask
@@ -114,7 +135,6 @@ ArcGIS Pro のほとんどの GIS 操作は QueuedTask 上で実行されます�
 
 <!-- There is also a third and fourth category: -->
 また、3 つ目と 4 つ目のカテゴリーがあります:
-
  <!-- * A handful of methods (both asynchronous and synchronous) that must be called on the GUI thread (typically they need to create or refresh Pro UI elements) and synchronous methods that have no thread affinity (eg many Geometry methods and methods that use cached application state or "snapshots" such as `map.GetLayersAsFlattenedList()`). Note: methods with no thread affinity are suitable for use with the BackgroundTask (in addition to the UI and QueuedTask). -->
  * GUI スレッドで呼びだす必要があるメソッド (通常 ArcGIS Pro の UI 要素を作成または更新)、またスレッド アフィニティのない同期メソッド (多くのジオメトリ メソッドや、キャッシュされたアプリケーションの状態や "スナップショット" を使用するメソッド（`map.GetLayersAsFlattenedList(), etc..`）などいくつかのメソッド (非同期と同期の両方) があります。注記：スレッド アフィニティのないメソッドは (UI や QueuedTask に加えて) BackgroundTask での使用に適しています。
 
@@ -150,6 +170,7 @@ internal class SelectCountyAsyncButton : Button {
 <!-- The issue is that the call to "ExecuteToolAsync" executes asynchronously (as the name suggests) returning control immediately to the caller, sometimes before the selection is initiated. The add-in proceeds with code execution and calls "ZoomToSelectedAsync", the second asynchronous method in the workflow which, depending on the internal execution characteristics of ExecuteToolAsync, may execute its zoom logic _before_ the selection is performed. So even though the _expected_ sequence of the workflow (as written _in the code_) is for the selection first, and the zoom second, because of the asynchronous nature of these methods, the zoom can be performed first and the selection _second_ (in which case there is no "zoom in"). -->
 問題は、"ExecuteToolAsync" の呼び出しが非同期で実行され (名前が示すように) フィーチャが選択される前に、呼び出し元にすぐに制御が返されることです。アドインはコードの実行を続行し、ワークフローの 2 番目の非同期メソッドである "ZoomToSelectedAsync" を呼び出します。このメソッドは、ExecuteToolAsync の内部実行特性に応じて、フィーチャ選択が実行される前にズームロジックを実行する場合があります。そのため、(コードに書かれているように) ワークフローの _期待される_ 処理順序が、最初に選択、次にズームであるにもかかわらず、メソッドが非同期のため、ズームが最初に実行され、選択が 2 番目に実行される可能性があります (この場合 "ズームイン" はされません)。
 
+<!-- What we need is a consistent way to invoke asynchronous methods such that they execute in a repeatable, and consistent fashion *and* in the intended order. In our case, we want to execute the GP "selection" tool first, have it complete, and _then_ execute the zoom to selection. How to invoke asynchronous methods in a consistent fashion is the topic of the next section. -->
 私たちが必要としているのは、非同期メソッドを呼び出す一貫した方法であり、それらが繰り返し、一貫した方法で実行され、意図した順序で実行されることです。今回のケースでは、まず GP の "選択" ツールを実行し、それが完了してから、"選択範囲へのズーム" を実行します。非同期メソッドを一貫性のある方法で呼び出す方法については、次のセクションで説明します。
 
 <!-- >&#42;As mentioned in the summary of API characteristics there are a few asynchronous methods that *must* be called on the UI for thread affinity reasons - but they are rare. -->
@@ -300,7 +321,6 @@ AggregateException にラップされた未処理の例外は、**AggregateExcep
 
 <!-- Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately. -->
 注記: Progressor パラメーターを必要とする非同期メソッドで進捗状況を表示しない、またはキャンセルしない場合のデフォルトは、組み込みの静的な [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10977.html)(または CancelableProgressor.None) を使用します。また、プログレッサ ダイアログが Visual Studio デバッガーの UI スレッドに干渉するのを防ぐために (その逆も同様に)、デバッガーで実行している際はプログレッサの表示が抑制されます。プログレッサの表示は、ProgressorSource [コンストラクタ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10989.html) をオーバーロードし `delayedShow` パラメーターを扱うことで制御できます。"delayedShow = **true**" を設定すると、タスクが早く完了した場合にダイアログの表示を遅らせることができます。"delayedShow = **false**" (デフォルト) を設定すると、遅延がなく、ダイアログがすぐに表示されます。
-
 
 <!-- **CancellationTokenSource and CancellationToken** -->
 **CancellationTokenSource と CancellationToken**
@@ -793,7 +813,7 @@ Dispatcher は WPF の 任意の UI 要素からアクセスできますが、�
  ...
 ```
 
-<!-- The WPF Dispatcher object provides two primary method for updating UI elements - [Dispatcher.BeginInvoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.begininvoke?view=netframework-4.8) which is asynchronous and [Dispatcher.Invoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.invoke?view=netframework-4.8) which is synchronous (and blocks). `BeginInvoke` schedules the given actio n for execution on the UI and immediately returns control to the add-in. BeginInvoke should not be awaited (as that will "convert" your synchronous method to an asynchronous one). It is, basically, a fire and forget mechanism. If it is important that the UI be exactly in-sync with the add-in code then use `Invoke`. Invoke blocks the caller until the UI has been updated. In practice the use of Invoke should probably be rare. -->
+<!-- The WPF Dispatcher object provides two primary method for updating UI elements - [Dispatcher.BeginInvoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.begininvoke?view=netframework-4.8) which is asynchronous and [Dispatcher.Invoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.invoke?view=netframework-4.8) which is synchronous (and blocks). `BeginInvoke` schedules the given action for execution on the UI and immediately returns control to the add-in. BeginInvoke should not be awaited (as that will "convert" your synchronous method to an asynchronous one). It is, basically, a fire and forget mechanism. If it is important that the UI be exactly in-sync with the add-in code then use `Invoke`. Invoke blocks the caller until the UI has been updated. In practice the use of Invoke should probably be rare. -->
 WPF の Dispatcher オブジェクトは、UI 要素を更新するための 2 つの主要なメソッドを提供します - 非同期の [Dispatcher.BeginInvoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.begininvoke?view=netframework-4.8) と同期の [Dispatcher.Invoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.invoke?view=netframework-4.8) です (そして、ブロックされます)。`BeginInvoke` は、指定されたアクションを UI で実行するようにスケジュールし、すぐに制御をアドインに戻します。BeginInvoke を待機する必要はありません (同期メソッドを非同期メソッドに "変換" するため)。これは基本的に、実行したら忘れるというメカニズムです。UI がアドインのコードと正確に同期していることが重要な場合は、`Invoke` を使用してください。Invoke は、UI が更新されるまで呼び出し元をブロックします。実際には、Invoke を使用することはほとんどないでしょう。
 
 <!-- If your add-in code that does the UI update can run both on the UI and/or a Pro background thread you can test whether or not an Invoke is required using `Dispatcher.CheckAccess()`. [CheckAccess](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.checkaccess?view=netframework-4.8) checks whether or not the current thread is the same thread that is associated with the Dispatcher (the UI thread in our case). If CheckAccess returns true then invoke is **not** needed (as we are on the UI thread). If it return false then an invoke is needed (as we are **not** on the UI thread). -->

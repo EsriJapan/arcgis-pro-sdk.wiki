@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -139,6 +139,16 @@ var portalBaseMaps = await portal.GetBasemapsAsync();
 ### Save Map as MapX
 ```cs
 map.SaveAsFile(@"C:\Data\MyMap.mapx");
+
+```
+  
+### Save 2D Map as WebMap on Disk
+```cs
+//2D maps only
+//Must be on the QueuedTask.Run(...)
+if (map.DefaultViewingMode == MapViewingMode.Map)
+  //Only webmap compatible layers will be saved out to the file
+  map.SaveAsWebMapFile(@"C:\Data\MyMap.json");
 
 ```
   
@@ -2003,6 +2013,226 @@ await QueuedTask.Run(() =>
 ```
   
 
+## Working with Standalone Tables
+
+### Create a StandaloneTable
+```cs
+//container can be a map or group layer
+var container = MapView.Active.Map;
+//var container =  MapView.Active.Map.GetLayersAsFlattenedList()
+//                                  .OfType<GroupLayer>().First();
+QueuedTask.Run(() =>
+{
+  //use a local path
+  var table = StandaloneTableFactory.Instance.CreateStandaloneTable(
+      new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage", UriKind.Absolute),
+      container);
+  //use a URI to a feature service table endpoint
+  var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(
+    new Uri(@"https://bexdog.esri.com/server/rest/services/FeatureServer" + "/2", UriKind.Absolute),
+    container);
+  //Use an item
+  var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
+  var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, container);
+
+  //use table creation params
+  var table_params = new StandaloneTableCreationParams(item)
+  {
+    DefinitionFilter = new CIMDefinitionFilter()
+    {
+      //optional - use a filter
+      DefinitionExpression = "LAND_USE = 3"
+    }
+  };
+  var table4 = StandaloneTableFactory.Instance.CreateStandaloneTable(table_params, 
+                           container);
+
+});
+
+```
+  
+### Retrieve a table from its container
+```cs
+var container = MapView.Active.Map;
+
+//the map standalone table collection
+var table = container.GetStandaloneTablesAsFlattenedList()
+                        .FirstOrDefault(tbl => tbl.Name == "EarthquakeDamage");
+
+//or from a group layer
+var grp_layer = MapView.Active.Map.FindLayers("GroupLayer1").First() as GroupLayer;
+var table2 = grp_layer.FindStandaloneTables("EarthquakeDamage").First();
+//or         grp_layer.GetStandaloneTablesAsFlattenedList().First()
+//or         grp_layer.StandaloneTables.Where(...).First(), etc.
+
+//show the table in a table view 
+//use FrameworkApplication.Current.Dispatcher.BeginInvoke if not on the UI thread
+FrameworkApplication.Panes.OpenTablePane(table2);
+
+```
+  
+### Move a Standalone table
+```cs
+//get the first group layer that has at least one table
+var grp_layer = MapView.Active.Map.GetLayersAsFlattenedList()
+  .OfType<GroupLayer>().First(g => g.StandaloneTables.Count > 0);
+var map = MapView.Active.Map;//assumes non-null
+QueuedTask.Run(() =>
+{
+  //move the first table to the bottom of the container
+  grp_layer.MoveStandaloneTable(grp_layer.StandaloneTables.First(), -1);
+
+  //move the last table in the map standalone tables to a group
+  //layer and place it at position 3. If 3 is invalid, the table
+  //will be placed at the bottom of the target container
+  //assumes the map has at least one standalone table...
+  var table = map.StandaloneTables.Last();
+  map.MoveStandaloneTable(table, grp_layer, 3);
+
+  //move a table from a group layer to the map standalone tables
+  //collection - assumes a table called 'Earthquakes' exists
+  var table2 = grp_layer.FindStandaloneTables("Earthquakes").First();
+  //move to the map container
+  map.MoveStandaloneTable(table2, 0);//will be placed at the top
+});
+
+```
+  
+### Remove a Standalone table
+```cs
+//get the first group layer that has at least one table
+var grp_layer = MapView.Active.Map.GetLayersAsFlattenedList()
+  .OfType<GroupLayer>().First(g => g.StandaloneTables.Count > 0);
+var map = MapView.Active.Map;//assumes non-null
+
+QueuedTask.Run(() =>
+{
+  //get the tables from the map container
+  var tables = map.GetStandaloneTablesAsFlattenedList();
+  //delete the first...
+  if (tables.Count() > 0)
+          {
+    map.RemoveStandaloneTable(tables.First());
+    //or delete all of them
+    map.RemoveStandaloneTables(tables);
+  }
+
+  //delete a table from a group layer
+  //assumes it has at least one table...
+  grp_layer.RemoveStandaloneTable(grp_layer.StandaloneTables.First());
+});
+
+```
+  
+
+## Symbol Layer Drawing, SLD
+
+### Add SLD
+```cs
+QueuedTask.Run(() =>
+{
+  //check if it can be added to the layer
+  if (featLayer.CanAddSymbolLayerDrawing())
+    featLayer.AddSymbolLayerDrawing();
+
+  //ditto for a group layer...must have at least
+  //one child feature layer that can participate
+  if (groupLayer.CanAddSymbolLayerDrawing())
+    groupLayer.AddSymbolLayerDrawing();
+});
+
+```
+  
+### Determine if a layer has SLD added
+```cs
+//SLD can be added to feature layers and group layers
+//For a group layer, SLD controls all child feature layers
+//that are participating in the SLD
+
+//var featLayer = ...;//retrieve the feature layer
+//var groupLayer = ...;//retrieve the group layer
+QueuedTask.Run(() =>
+{
+  //Check if the layer has SLD added -returns a tuple
+  var tuple = featLayer.HasSymbolLayerDrawingAdded();
+  if (tuple.addedOnLayer)
+          {
+    //SLD is added on the layer
+          }
+  else if (tuple.addedOnParent)
+          {
+    //SLD is added on the parent (group layer) - 
+    //check parent...this can be recursive
+    var parentLayer = GetParentLayerWithSLD(featLayer.Parent as GroupLayer);
+    /*
+     * 
+   //Recursively get the parent with SLD
+   public GroupLayer GetParentLayerWithSLD(GroupLayer groupLayer) 
+   {
+     if (groupLayer == null)
+       return null;
+     //Must be on QueuedTask
+     var sld_added = groupLayer.HasSymbolLayerDrawingAdded();
+     if (sld_added.addedOnLayer)
+       return groupLayer;
+     else if (sld_added.addedOnParent)
+       return GetParentLayerWithSLD(groupLayer.Parent as GroupLayer);
+     return null;
+   }
+  */
+  }
+});
+
+```
+  
+### Enable/Disable SLD
+```cs
+QueuedTask.Run(() =>
+{
+  //A layer may have SLD added but is not using it
+  //HasSymbolLayerDrawingAdded returns a tuple - to check
+  //the layer has SLD (not its parent) check addedOnLayer
+  if (featLayer.HasSymbolLayerDrawingAdded().addedOnLayer)
+          {
+    //the layer has SLD but is the layer currently using it?
+    //GetUseSymbolLayerDrawing returns a tuple - useOnLayer for 
+    //the layer (and useOnParent for the parent layer)
+    if (!featLayer.GetUseSymbolLayerDrawing().useOnLayer)
+              {
+      //enable it
+      featLayer.SetUseSymbolLayerDrawing(true);
+              }
+          }
+
+  //Enable/Disable SLD on a layer parent
+  if (featLayer.HasSymbolLayerDrawingAdded().addedOnParent)
+  {
+    //check parent...this can be recursive
+    var parent = GetParentLayerWithSLD(featLayer.Parent as GroupLayer);
+    if (parent.GetUseSymbolLayerDrawing().useOnLayer)
+      parent.SetUseSymbolLayerDrawing(true);
+  }
+  /*
+   * 
+   //Recursively get the parent with SLD
+   public GroupLayer GetParentLayerWithSLD(GroupLayer groupLayer) 
+   {
+     if (groupLayer == null)
+       return null;
+     //Must be on QueuedTask
+     var sld_added = groupLayer.HasSymbolLayerDrawingAdded();
+     if (sld_added.addedOnLayer)
+       return groupLayer;
+     else if (sld_added.addedOnParent)
+       return GetParentLayerWithSLD(groupLayer.Parent as GroupLayer);
+     return null;
+   }
+  */
+});
+
+```
+  
+
 ## Device Location API, GPS/GNSS Devices
 
 ### Connect to a Device Location Source
@@ -2519,6 +2749,73 @@ polygonMarker.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorF
 var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
 ```
   
+### Get a List of Available Fonts
+```cs
+//Must use QueuedTask.Run(...)
+//returns a tuple per font: (string fontName, List<string> fontStyles)
+var fonts = SymbolFactory.Instance.GetAvailableFonts();
+foreach(var font in fonts)
+      {
+  var styles = string.Join(",", font.fontStyles);
+  System.Diagnostics.Debug.WriteLine($"{font.fontName}, styles: {styles}");
+      }
+
+```
+  
+### Get/Set Default Font
+```cs
+//Must use QueuedTask.Run(...)
+var def_font = SymbolFactory.Instance.DefaultFont;
+System.Diagnostics.Debug.WriteLine($"{def_font.fontName}, styles: {def_font.styleName}");
+
+//set default font - set through application options
+//Must use QueuedTask
+ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma");
+ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma","bold");
+
+```
+  
+### Construct a Text Symbol With Options
+```cs
+QueuedTask.Run(() =>
+{
+  //using the default font
+  var textSym1 = SymbolFactory.Instance.ConstructTextSymbol();
+  var textSym2 = SymbolFactory.Instance.ConstructTextSymbol(
+                     ColorFactory.Instance.BlueRGB, 14);
+
+  //using a specific font
+  var textSym3 = SymbolFactory.Instance.ConstructTextSymbol("Arial");
+  var textSym4 = SymbolFactory.Instance.ConstructTextSymbol(
+                    "Arial", "Narrow Bold");
+
+  //or query available fonts to ensure the font is there
+  var all_fonts = SymbolFactory.Instance.GetAvailableFonts();
+  var font = all_fonts.FirstOrDefault(f => f.fontName == "Arial");
+  if (!string.IsNullOrEmpty(font.fontName))
+  {
+    var textSym5 = SymbolFactory.Instance.ConstructTextSymbol(font.fontName);
+    //or with a font+style
+    var textSym6 = SymbolFactory.Instance.ConstructTextSymbol(
+                                    font.fontName, font.fontStyles.First());
+  }
+
+  //overloads - font + color and size, etc
+  var textSym7 = SymbolFactory.Instance.ConstructTextSymbol(
+                  ColorFactory.Instance.BlueRGB, 14, "Times New Roman", "Italic");
+
+  //custom symbol - black stroke, red fill
+  var poly_symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+    SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.RedRGB),
+    SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 1));
+  var textSym8 = SymbolFactory.Instance.ConstructTextSymbol(
+          poly_symbol, 14, "Georgia", "Bold");
+
+});
+
+
+```
+  
 ### Create a Swatch for a given symbol
 ```cs
 //Note: call within QueuedTask.Run()
@@ -2667,33 +2964,99 @@ public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(Sty
 }
 ```
   
+### How to search for legends in a style
+```cs
+public Task<IList<LegendStyleItem>> GetLegendFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchLegends(searchString));
+}
+```
+  
+### How to search for legend items in a style
+```cs
+public Task<IList<LegendItemStyleItem>> GetLegendItemsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchLegendItems(searchString));
+}
+```
+  
+### How to search for grids in a style
+```cs
+public Task<IList<GridStyleItem>> GetGridsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchGrids(searchString));
+}
+```
+  
+### How to search for map surrounds in a style
+```cs
+public Task<IList<MapSurroundStyleItem>> GetMapSurroundsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchMapSurrounds(searchString));
+}
+```
+  
+### How to search for table frames in a style
+```cs
+public Task<IList<TableFrameStyleItem>> GetTableFramesFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchTableFrames(searchString));
+}
+```
+  
+### How to search for table frame fields in a style
+```cs
+public Task<IList<TableFrameFieldStyleItem>> GetTableFrameFieldsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() => style.SearchTableFrameFields(searchString));
+}
+```
+  
 
 ## Feature Layer Symbology
 
 ### How to set symbol for a feature layer symbolized with simple renderer
 ```cs
 public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolToApply)
-    {
-      if (ftrLayer == null || symbolToApply == null)
-throw new System.ArgumentNullException();
+{
+  if (ftrLayer == null || symbolToApply == null)
+    throw new System.ArgumentNullException();
 
-      return QueuedTask.Run(() =>
-      {
+  return QueuedTask.Run(() =>
+  {
 
-//Get simple renderer from the feature layer
-CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
-if (currentRenderer == null)
-  return;
+    //Get simple renderer from the feature layer
+    CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
+    if (currentRenderer == null)
+      return;
 
-//Set symbol's real world setting to be the same as that of the feature layer
-symbolToApply.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
+    //Set symbol's real world setting to be the same as that of the feature layer
+    symbolToApply.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
 
-//Update the symbol of the current simple renderer
-currentRenderer.Symbol = symbolToApply.MakeSymbolReference();
-//Update the feature layer renderer
-ftrLayer.SetRenderer(currentRenderer);
-      });
-    }
+    //Update the symbol of the current simple renderer
+    currentRenderer.Symbol = symbolToApply.MakeSymbolReference();
+    //Update the feature layer renderer
+    ftrLayer.SetRenderer(currentRenderer);
+  });
+}
 
 ```
   

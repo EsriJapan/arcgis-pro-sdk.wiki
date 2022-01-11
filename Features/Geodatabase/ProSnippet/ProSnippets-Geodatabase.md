@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -368,6 +368,31 @@ public async Task OpenShapefileFeatureClass()
       FeatureClass manHolesFeatureClass = shapefile.OpenDataset<FeatureClass>("ManHoles.shp"); // Can use the .shp extension, but its not needed.
       Table taxDetailsTableWithoutExtension = shapefile.OpenDataset<Table>("TaxDetails");
       Table taxDetailsTable = shapefile.OpenDataset<Table>("TaxDetails.dbf");
+    }
+  });
+}
+
+```
+  
+### Opening a CAD Datastore
+```cs
+public async Task OpenCADFeatureClass()
+{
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+    var fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\CAD"), FileSystemDatastoreType.Cad);
+    using (FileSystemDatastore cadDatastore = new FileSystemDatastore(fileConnection))
+    {
+      // note - extension is required
+      var cadDataset = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg");
+      // take note of the pattern for referencing a feature class. 
+      var cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline"); 
+
+      int numRows = 0;
+      using (var cursor = cadfeatureClass.Search())
+      {
+        while (cursor.MoveNext())
+          numRows++;
+      }
     }
   });
 }
@@ -1929,6 +1954,43 @@ public void UsingInsertCursor()
 }
 ```
   
+### Creating a new Annotation Feature in an Annotation FeatureClass using a RowBuffer
+```cs
+public async Task CreatingAnAnnotationFeature(Geodatabase geodatabase)
+{
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    using (AnnotationFeatureClass annotationFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("Annotation // feature // class // name"))
+    using (AnnotationFeatureClassDefinition annotationFeatureClassDefinition = annotationFeatureClass.GetDefinition())
+    using (RowBuffer rowBuffer = annotationFeatureClass.CreateRowBuffer())
+    using (AnnotationFeature annotationFeature = annotationFeatureClass.CreateRow(rowBuffer))
+    {
+      annotationFeature.SetAnnotationClassID(0);
+      annotationFeature.SetStatus(AnnotationStatus.Placed);
+
+      // Get the annotation labels from the label collection
+      IReadOnlyList<CIMLabelClass> labelClasses = annotationFeatureClassDefinition.GetLabelClassCollection();
+
+      // Setup the symbol reference with the symbol id and the text symbol
+      CIMSymbolReference cimSymbolReference = new CIMSymbolReference();
+      cimSymbolReference.Symbol = labelClasses[0].TextSymbol.Symbol;
+      cimSymbolReference.SymbolName = labelClasses[0].TextSymbol.SymbolName;
+
+      // Setup the text graphic
+      CIMTextGraphic cimTextGraphic = new CIMTextGraphic();
+      cimTextGraphic.Text = "Charlotte, North Carolina";
+      cimTextGraphic.Shape = new MapPointBuilder(new Coordinate2D(-80.843, 35.234), SpatialReferences.WGS84).ToGeometry();
+      cimTextGraphic.Symbol = cimSymbolReference;
+
+      // Set the symbol reference on the graphic and store
+      annotationFeature.SetGraphic(cimTextGraphic);
+      annotationFeature.Store();
+    }
+  });
+}
+
+```
+  
 
 ## Versioning
 
@@ -2201,8 +2263,8 @@ List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
 // Create a ShapeDescription object
 ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spatialReference);
 
-// Alternately, ShapeDescriptions can be created from another feature class.  In this case, the new feature class will inherit the same shape properties of the existing class
-ShapeDescription alternateShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
+// Alternatively, ShapeDescriptions can be created from another feature class.  In this case, the new feature class will inherit the same shape properties of the existing class
+ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
 
 // Create a FeatureClassDescription object to describe the feature class to create
 FeatureClassDescription featureClassDescription = new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
@@ -2302,6 +2364,29 @@ FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = new FileGeodatabas
 
 // Delete the file geodatabase
 SchemaBuilder.DeleteGeodatabase(fileGeodatabaseConnectionPath);
+
+```
+  
+### Creating a Mobile Geodatabase
+```cs
+// Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to create
+MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+
+// Create and use the mobile geodatabase
+using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(mobileGeodatabaseConnectionPath))
+{
+  // Create additional schema here
+}
+
+```
+  
+### Deleting a Mobile Geodatabase
+```cs
+// Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to delete
+MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+
+// Delete the mobile geodatabase
+SchemaBuilder.DeleteGeodatabase(mobileGeodatabaseConnectionPath);
 
 ```
   
@@ -2641,6 +2726,416 @@ schemaBuilder.Modify(modifiedTableDescription);
 schemaBuilder.Build();
 
 
+```
+  
+### Creating an annotation feature class
+```cs
+// Creating a Cities annotation feature class
+// with following user defined fields
+// Name 
+// GlobalID
+
+// Annotation feature class name
+string annotationFeatureClassName = "CitiesAnnotation";
+
+// Create user defined attribute fields for annotation feature class 
+FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
+FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
+
+// Create a list of all field descriptions
+List<FieldDescription> fieldDescriptions = new List<FieldDescription> { globalIDFieldDescription, nameFieldDescription };
+
+// Create a ShapeDescription object
+ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
+
+// Create general placement properties for Maplex engine 
+CIMMaplexGeneralPlacementProperties generalPlacementProperties =
+  new CIMMaplexGeneralPlacementProperties
+  {
+    AllowBorderOverlap = true,
+    PlacementQuality = MaplexQualityType.High,
+    DrawUnplacedLabels = true,
+    InvertedLabelTolerance = 1.0,
+    RotateLabelWithDisplay = true,
+    UnplacedLabelColor = new CIMRGBColor
+    {
+      R = 0,
+      G = 255,
+      B = 0,
+      Alpha = 0.5f // Green
+    }
+  };
+
+// Create general placement properties for Standard engine
+
+//CIMStandardGeneralPlacementProperties generalPlacementProperties =
+//  new CIMStandardGeneralPlacementProperties
+//  {
+//    DrawUnplacedLabels = true,
+//    InvertedLabelTolerance = 3.0,
+//    RotateLabelWithDisplay = true,
+//    UnplacedLabelColor = new CIMRGBColor
+//    {
+//      R = 255, G = 0, B = 0, Alpha = 0.5f // Red
+//    } 
+//   };
+
+
+// Create annotation  label classes
+// Green label
+CIMLabelClass greenLabelClass = new CIMLabelClass
+{
+  Name = "Green",
+  ExpressionTitle = "Expression-Green",
+  ExpressionEngine = LabelExpressionEngine.Arcade,
+  Expression = "$feature.OBJECTID",
+  ID = 1,
+  Priority = 0,
+  Visibility = true,
+  TextSymbol = new CIMSymbolReference
+  {
+    Symbol = new CIMTextSymbol()
+    {
+      Angle = 45,
+      FontType = FontType.Type1,
+      FontFamilyName = "Tahoma",
+      FontEffects = FontEffects.Normal,
+      HaloSize = 2.0,
+
+      Symbol = new CIMPolygonSymbol
+      {
+        SymbolLayers = new CIMSymbolLayer[]
+        {
+          new CIMSolidFill
+          {
+            Color = CIMColor.CreateRGBColor(0, 255, 0)
+          }
+        },
+        UseRealWorldSymbolSizes = true
+      }
+    },
+    MaxScale = 0,
+    MinScale = 0,
+    SymbolName = "TextSymbol-Green"
+  },
+  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+  {
+    AllowOverlappingLabels = true,
+    LineOffset = 1.0
+  },
+  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+  {
+    AlignLabelToLineDirection = true,
+    AvoidPolygonHoles = true
+  }
+};
+
+// Blue label
+CIMLabelClass blueLabelClass = new CIMLabelClass
+{
+  Name = "Blue",
+  ExpressionTitle = "Expression-Blue",
+  ExpressionEngine = LabelExpressionEngine.Arcade,
+  Expression = "$feature.OBJECTID",
+  ID = 2,
+  Priority = 0,
+  Visibility = true,
+  TextSymbol = new CIMSymbolReference
+  {
+    Symbol = new CIMTextSymbol()
+    {
+      Angle = 45,
+      FontType = FontType.Type1,
+      FontFamilyName = "Consolas",
+      FontEffects = FontEffects.Normal,
+      HaloSize = 2.0,
+
+      Symbol = new CIMPolygonSymbol
+      {
+        SymbolLayers = new CIMSymbolLayer[]
+        {
+          new CIMSolidFill
+          {
+            Color = CIMColor.CreateRGBColor(0, 0, 255)
+          }
+        },
+        UseRealWorldSymbolSizes = true
+      }
+    },
+    MaxScale = 0,
+    MinScale = 0,
+    SymbolName = "TextSymbol-Blue"
+  },
+  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+  {
+    AllowOverlappingLabels = true,
+    LineOffset = 1.0
+  },
+  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+  {
+    AlignLabelToLineDirection = true,
+    AvoidPolygonHoles = true
+  }
+};
+
+// Create a list of labels
+List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
+
+// Create an annotation feature class description object to describe the feature class to create
+AnnotationFeatureClassDescription annotationFeatureClassDescription =
+  new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
+    generalPlacementProperties, labelClasses)
+  {
+    IsAutoCreate = true,
+    IsSymbolIDRequired = false,
+    IsUpdatedOnShapeChange = true
+  };
+
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Add the creation of the Cities annotation feature class to the list of DDL tasks
+schemaBuilder.Create(annotationFeatureClassDescription);
+
+// Execute the DDL
+bool success = schemaBuilder.Build();
+
+// Inspect error messages
+if (!success)
+{
+  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+  //etc.
+}
+```
+  
+### Creating a feature-linked annotation feature class
+```cs
+// Creating a feature-linked annotation feature class between water pipe and valve in water distribution network
+// with following user defined fields
+// PipeName 
+// GlobalID
+
+// Annotation feature class name
+string annotationFeatureClassName = "WaterPipeAnnotation";
+
+// Create user defined attribute fields for annotation feature class
+FieldDescription pipeGlobalID = FieldDescription.CreateGlobalIDField();
+FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
+
+// Create a list of all field descriptions
+List<FieldDescription> fieldDescriptions = new List<FieldDescription> { pipeGlobalID, nameFieldDescription };
+
+// Create a ShapeDescription object
+ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
+
+// Create general placement properties for Maplex engine 
+CIMMaplexGeneralPlacementProperties generalPlacementProperties = new CIMMaplexGeneralPlacementProperties
+{
+  AllowBorderOverlap = true,
+  PlacementQuality = MaplexQualityType.High,
+  DrawUnplacedLabels = true,
+  InvertedLabelTolerance = 1.0,
+  RotateLabelWithDisplay = true,
+  UnplacedLabelColor = new CIMRGBColor
+  {
+    R = 255,
+    G = 0,
+    B = 0,
+    Alpha = 0.5f 
+  }
+};
+
+// Create annotation  label classes
+// Green label
+CIMLabelClass greenLabelClass = new CIMLabelClass
+{
+  Name = "Green",
+  ExpressionTitle = "Expression-Green",
+  ExpressionEngine = LabelExpressionEngine.Arcade,
+  Expression = "$feature.OBJECTID",
+  ID = 1,
+  Priority = 0,
+  Visibility = true,
+  TextSymbol = new CIMSymbolReference
+  {
+    Symbol = new CIMTextSymbol()
+    {
+      Angle = 45,
+      FontType = FontType.Type1,
+      FontFamilyName = "Tahoma",
+      FontEffects = FontEffects.Normal,
+      HaloSize = 2.0,
+
+      Symbol = new CIMPolygonSymbol
+      {
+        SymbolLayers = new CIMSymbolLayer[]
+        {
+          new CIMSolidFill
+          {
+            Color = CIMColor.CreateRGBColor(0, 255, 0)
+          }
+        },
+        UseRealWorldSymbolSizes = true
+      }
+    },
+    MaxScale = 0,
+    MinScale = 0,
+    SymbolName = "TextSymbol-Green"
+  },
+  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+  {
+    AllowOverlappingLabels = true,
+    LineOffset = 1.0
+  },
+  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+  {
+    AlignLabelToLineDirection = true,
+    AvoidPolygonHoles = true
+  }
+};
+
+// Blue label
+CIMLabelClass blueLabelClass = new CIMLabelClass
+{
+  Name = "Blue",
+  ExpressionTitle = "Expression-Blue",
+  ExpressionEngine = LabelExpressionEngine.Arcade,
+  Expression = "$feature.OBJECTID",
+  ID = 2,
+  Priority = 0,
+  Visibility = true,
+  TextSymbol = new CIMSymbolReference
+  {
+    Symbol = new CIMTextSymbol()
+    {
+      Angle = 45,
+      FontType = FontType.Type1,
+      FontFamilyName = "Consolas",
+      FontEffects = FontEffects.Normal,
+      HaloSize = 2.0,
+
+      Symbol = new CIMPolygonSymbol
+      {
+        SymbolLayers = new CIMSymbolLayer[]
+        {
+          new CIMSolidFill
+          {
+            Color = CIMColor.CreateRGBColor(0, 0, 255)
+          }
+        },
+        UseRealWorldSymbolSizes = true
+      }
+    },
+    MaxScale = 0,
+    MinScale = 0,
+    SymbolName = "TextSymbol-Blue"
+  },
+  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+  {
+    AllowOverlappingLabels = true,
+    LineOffset = 1.0
+  },
+  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+  {
+    AlignLabelToLineDirection = true,
+    AvoidPolygonHoles = true
+  }
+};
+
+// Create a list of labels
+List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
+
+
+// Create linked feature description
+// Linked feature class name
+string linkedFeatureClassName = "WaterPipe";
+
+// Create fields for water pipe
+FieldDescription waterPipeGlobalID = FieldDescription.CreateGlobalIDField();
+FieldDescription pipeName = FieldDescription.CreateStringField("PipeName", 255);
+
+// Create a list of water pipe field descriptions
+List<FieldDescription> pipeFieldDescriptions = new List<FieldDescription> { waterPipeGlobalID, pipeName };
+
+// Create a linked feature class description
+FeatureClassDescription linkedFeatureClassDescription = new FeatureClassDescription(linkedFeatureClassName, pipeFieldDescriptions,
+  new ShapeDescription(GeometryType.Polyline, spatialReference));
+
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Add the creation of the linked feature class to the list of DDL tasks
+FeatureClassToken linkedFeatureClassToken = schemaBuilder.Create(linkedFeatureClassDescription);
+
+// Create an annotation feature class description object to describe the feature class to create
+AnnotationFeatureClassDescription annotationFeatureClassDescription =
+  new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
+    generalPlacementProperties, labelClasses, new FeatureClassDescription(linkedFeatureClassToken))
+  {
+    IsAutoCreate = true,
+    IsSymbolIDRequired = false,
+    IsUpdatedOnShapeChange = true
+  };
+
+// Add the creation of the annotation feature class to the list of DDL tasks
+schemaBuilder.Create(annotationFeatureClassDescription);
+
+// Execute the DDL
+bool success = schemaBuilder.Build();
+
+// Inspect error messages
+if (!success)
+{
+  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+  //etc.
+}
+
+```
+  
+### Creating an annotation feature class inside feature dataset
+```cs
+// Create a Cities annotation feature class inside Places feature dataset using existing annotation feature class 
+
+// Feature dataset name
+string featureDatasetName = "Places";
+
+// Annotation feature class name
+string annotationFeatureClassName = "CitiesAnnotation";
+
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Open existing annotation feature class name
+using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("ExistingAnnotationFeatureClass"))
+{
+
+  // Create Feature dataset description
+  FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetName, existingAnnotationFeatureClass.GetDefinition().GetSpatialReference());
+
+  // Add the creation of the Places dataset to DDL task
+  FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
+
+  // Create an annotation feature class description using existing annotation feature class
+  AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassName, existingAnnotationFeatureClass.GetDefinition())
+  {
+    IsAutoCreate = true,
+    IsSymbolIDRequired = false,
+    IsUpdatedOnShapeChange = true
+  };
+
+  // Add the creation of the Cities annotation feature class inside Places feature dataset
+  schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken) , annotationFeatureClassDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+
+  // Inspect error messages
+  if (!success)
+  {
+    IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+    //etc.
+  }
+}
 ```
   
 

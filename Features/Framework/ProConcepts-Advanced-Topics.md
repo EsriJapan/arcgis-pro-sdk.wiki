@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          3/29/2021 
-ArcGIS Pro:    2.8  
+Date:          9/28/2021 
+ArcGIS Pro:    2.9  
 Visual Studio: 2017, 2019 
 ```
 
@@ -52,7 +52,7 @@ If for some reason, you do not want to use the NuGet,  follow these steps (Subst
 1. Copy `C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets` and `C:\Program Files\ArcGIS\Pro\bin\proapp-sdk-MSBuild.dll` to your build server.  
 Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS Pro bin folder and subfolders to your build server rather than attempting to resolve just those few dlls and files that are referenced by add-ins or configurations.
 
-1. If you sign your add-in or configuration during the compilation process, you will also need ArcGISSignAddIn.exe.  To sign the add-in using ArcGISSignAddIn.exe, copy ArcGISSignAddIn.exe, DADFLib.dll and zlibwapi.dll to your bin folder. Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. 
+1. If you sign your add-in or configuration during the compilation process, you will also need ArcGISSignAddIn.exe.  To sign the add-in using ArcGISSignAddIn.exe, copy ArcGISSignAddIn.exe, DADFLib.dll and zlibwapi.dll to your bin folder. Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/Esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. 
 
 1. Modify the add-in/configuration .csproj or .vbproj file to change the custom "PackageAction":
 

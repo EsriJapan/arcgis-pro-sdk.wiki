@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -102,6 +102,9 @@ Available Styles:
 <td><i>Esri_Button</i></td><td>Simple button with border</td>
 </tr>
 <tr>
+<td><i>Esri_ButtonToggle</i></td><td>Toggle button</td>
+</tr>
+<tr>
 <td><i>Esri_ButtonBorderless</i></td><td> Simple borderless button</td> 
 </tr>
 <tr>
@@ -140,6 +143,13 @@ Do not specify button attributes such as Foreground, Background, unless you want
 * Button with border
 ```xml
  <Button Style="{DynamicResource Esri_Button}">
+   Button
+ </Button>
+```
+
+* Toggle Button
+```xml
+ <Button Style="{DynamicResource Esri_ButtonToggle}">
    Button
  </Button>
 ```

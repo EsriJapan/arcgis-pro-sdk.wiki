@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021  
-ArcGIS Pro:    2.8  
+Date:          9/28/2021  
+ArcGIS Pro:    2.9  
 Visual Studio: 2017, 2019
  ```
 ********
@@ -48,7 +48,7 @@ In the second screen shot, the same ".quake" file has also been added as content
 
 One of the primary use cases for custom items is their use in-conjunction with a plugin datasource. [Plugin datasources](ProConcepts-Plugin-Datasources) are custom datasources that can be used by Pro to read proprietary GIS data as a `PluginDataStore` with (read only) access to its content as tables and feature classes (same as a plugin _workspace_ provides via 10.x Arcobjects in Arcmap).  
 In addition to being able to add the custom datasource content (via the plugin) to maps and scenes, it is also typically desirable to add search and browse support for the custom datasource content as well. This is where the custom item comes in. Pairing a custom item with a plugin datasource allows your custom content to be integrated both into the Pro catalog and browse experience and as a consumable datasource for content in the map as well.  
-The combination of a *Plugin datasource* and *Custom Item* is illustrated in the [ProDataReader sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader). The ProDataReader uses a plugin to consume a variety of different data types including photos with GIS metadata (.jpg), and GPX tracking data (.gpx) files. ProDataReader uses custom items to integrate the browsing and consumption of the different data types seamlessly into the Pro catalog.
+The combination of a *Plugin datasource* and *Custom Item* is illustrated in the [ProDataReader sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader). The ProDataReader uses a plugin to consume a variety of different data types including photos with GIS metadata (.jpg), and GPX tracking data (.gpx) files. ProDataReader uses custom items to integrate the browsing and consumption of the different data types seamlessly into the Pro catalog.
 
 ProDataReader sample:
 
@@ -78,7 +78,7 @@ Any *Custom Item* implementation also requires an entry in config.daml, specific
 
 *Custom items can also be containers. Containers can contain content that is part of, or "a record in", a "parent" file as is the case with the [quake sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake). Container items are responsible for retrieval of their child items from the "contents" of their file. Retrieval of child _as items_ is triggered by a `Fetch` on the parent item. Within `Fetch`, the parent item reads its content and provides the requisite "child" custom items to be shown in Pro.
 
-Note: You can use a Windows *link* file (.xlnk) as a custom item container. This is a convenient way of grouping together a collection of files within a "container" that can be displayed in Pro. As the link file "is a" file, Pro defers to the custom item (assuming there is one) to read the link file contents via a `Fetch`. The [ProDataReader Sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader) illustrates use of a link file.
+Note: You can use a Windows *link* file (.xlnk) as a custom item container. This is a convenient way of grouping together a collection of files within a "container" that can be displayed in Pro. As the link file "is a" file, Pro defers to the custom item (assuming there is one) to read the link file contents via a `Fetch`. The [ProDataReader Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader) illustrates use of a link file.
 
 ### esri_customItems Category
 
@@ -469,7 +469,7 @@ Any implementation of a *Custom Project Item* concrete class has to derive from 
 *Custom Project Item*s must also be registered within the `esri_customItems` category (same as "regular" custom items) in the config.daml. Custom project items have an additional attribute on their daml component - "containerType" - which must be set to the content "type" attribute of the project item container with which the custom project item is associated. Custom project items must be associated with a container. When you run the custom project item template from the Pro SDK it will create a custom project item and an associated custom project item container for you.  
 Containers derive from `CustomProjectItemContainer<T>` where "T" must be the custom project item "type" the container contains. The container class must be registered in the "esri_core_projectContainers" category within the config.daml. All *Custom project item containers* have an associated "container type" which is an arbitrary unique string used to identify the container within the project container collection (and will be referenced by the custom project item "containerType" daml attribute).  
 
-Using the config.daml and the concrete implementations from the [ProjectCustomItemEarthQuake](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) as our example...This is the custom quake project item daml (summarized):
+Using the config.daml and the concrete implementations from the [ProjectCustomItemEarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) as our example...This is the custom quake project item daml (summarized):
 
 ```xml
 

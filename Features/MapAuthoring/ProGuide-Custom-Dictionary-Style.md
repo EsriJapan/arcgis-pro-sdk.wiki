@@ -6,7 +6,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/20/2020
-ArcGIS Pro:    2.8
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -52,7 +52,7 @@ These are links to the completed styles (for download) that are made in this gui
 
 You may find the following resources helpful. Creating a dictionary style utilizes many different components of the ArcGIS Platform:
 
- * [Dictionary Renderer Toolkit](https://github.com/esri/dictionary-renderer-toolkit) especially the [Understanding the dictionary](https://github.com/esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md) topic.
+ * [Dictionary Renderer Toolkit](https://github.com/Esri/dictionary-renderer-toolkit) especially the [Understanding the dictionary](https://github.com/Esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md) topic.
  * [Arcade Developer Guide](https://developers.arcgis.com/arcade/guide/)
  * [Arcade Playground](https://developers.arcgis.com/arcade/playground/)
  * [Military Symbology Dictionary Styles](https://solutions.arcgis.com/defense/help/military-symbology-styles/)
@@ -294,7 +294,7 @@ Open the `Letters_with_offset.stylx` style file. Use the "Open Database" button 
 
 ![select_meta.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/select_meta.png)
 
-Refer to the dictionary tool kit, [Understanding the dictionary](https://github.com/esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md) topic for a detailed description of the meta table fields we will be editing.
+Refer to the dictionary tool kit, [Understanding the dictionary](https://github.com/Esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md) topic for a detailed description of the meta table fields we will be editing.
 
 ### Step 12
 
@@ -514,7 +514,7 @@ We need to configure our Arcade script to use primitive overrides for the offset
 
 A primitive override is a way to change a symbol property value programmatically using Arcade. Primitive overrides refer to the specific symbol properties to be "overridden" via a primitive name &#40;see [step 1](#step-1-1) above&#41;. The Arcade script adds the override, primitive name, and the property it references, into the key string - all concatenated onto the symbol key of the symbol that is to be changed. The primitive name is always be prefixed with `po:`.
 
-The exact syntax for referring to a primitive override is `po:<primitive_name>|<property_name>|<value>` where `<property_name>|<value>` are the corresponding property and value (in the given symbol) to be overridden. &#40;refer to [understanding the dictionary](https://github.com/esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md)&#41;
+The exact syntax for referring to a primitive override is `po:<primitive_name>|<property_name>|<value>` where `<property_name>|<value>` are the corresponding property and value (in the given symbol) to be overridden. &#40;refer to [understanding the dictionary](https://github.com/Esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md)&#41;
 
 Recall, each feature that uses our style, is rendered with three symbols: An offset x left, no offset x middle, and an offset x right. For example:
 

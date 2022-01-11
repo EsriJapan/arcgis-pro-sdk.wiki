@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -183,15 +183,15 @@ if (layoutItem != null)
   {
     //Get the layout
     Layout lyt = lytItem.GetLayout();
-    if (layout != null)
+    if (lyt != null)
     {
       //Change properties
-      CIMPage page = layout.GetPage();
+      CIMPage page = lyt.GetPage();
       page.Width = 8.5;
       page.Height = 11;
 
       //Apply the changes to the layout
-      layout.SetPage(page);
+      lyt.SetPage(page);
     }
   });
 }
@@ -274,7 +274,7 @@ for (int row = 0; row <= dx; ++row)
     var graphic = new CIMPointGraphic()
     {
       Symbol = pointSymbol.MakeSymbolReference(),
-      Location = point //center of map
+      Location = point 
     };
     listGraphics.Add(graphic);
   }
@@ -465,11 +465,12 @@ await QueuedTask.Run(() =>
   //Reference map, create MF and add to layout
   MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map"));
   Map mfMap = mapPrjItem.GetMap();
+  Bookmark bookmark = mfMap.GetBookmarks().FirstOrDefault(b => b.Name == "Great Lakes");
+
   MapFrame mfElm = LayoutElementFactory.Instance.CreateMapFrame(layout, mf_env, mfMap);
   mfElm.SetName("New Map Frame");
 
   //Zoom to bookmark
-  Bookmark bookmark = mfElm.Map.GetBookmarks().FirstOrDefault(b => b.Name == "Great Lakes");
   mfElm.SetCamera(bookmark);
 });
 ```
@@ -700,7 +701,7 @@ if (layoutItem != null)
   {
     // Reference and load the layout associated with the layout item
     Layout mylayout = layoutItem.GetLayout();
-    if (layout != null)
+    if (mylayout != null)
     {
       //Find a single specific element
       Element rect = mylayout.FindElement("Rectangle") as Element;
@@ -729,6 +730,7 @@ var pointGraphics = graphicElements.Where(elem => elem.GetGraphic() is CIMPointG
 //Find all line graphics in the Graphics Layer
 var lineGraphics = graphicElements.Where(elem => elem.GetGraphic() is CIMLineGraphic);
 ////Find all polygon graphics in the Graphics Layer
+var polyGraphics = graphicElements.Where(elem => elem.GetGraphic() is CIMPolygonGraphic);
 ////Find all text graphics in the Graphics Layer
 var textGraphics = graphicElements.Where(elem => elem.GetGraphic() is CIMTextGraphic);
 ////Find all picture graphics in the Graphics Layer
@@ -920,7 +922,7 @@ var groupElement = layout.GroupElements(elemsToGroup);
   
 ### Un-Group Graphic Elements
 ```cs
-var selectedElements = layout.GetSelectedElements().ToList(); ;
+var selectedElements = layout.GetSelectedElements().ToList(); 
 if (selectedElements?.Any() == false)//must be at least 1.
   return;
 var elementsToUnGroup = new List<GroupElement>();
@@ -1549,6 +1551,100 @@ await QueuedTask.Run(() =>
     layout.Export(TIFF, MSExportOptions_TIFF);  //Export to TIFF
   }
 });
+```
+  
+
+## LayoutOptions
+
+### Get LayoutOptions
+```cs
+var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
+var warnOnSurrounds = ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds;
+//eg <Install_Path>\Resources\LayoutTemplates\en-US
+var gallery_path = ApplicationOptions.LayoutOptions.LayoutTemplatePath;
+
+```
+  
+### Set LayoutOptions
+```cs
+//keep graphic element insert tool active
+ApplicationOptions.LayoutOptions.KeepLastToolActive = true;
+//no warning when deleting a map frame results in other elements being deleted
+ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds = false;
+//path to .pagx files used as templates
+ApplicationOptions.LayoutOptions.LayoutTemplatePath = @"D:\data\layout_templates";
+
+```
+  
+
+## TextAndGraphicsElementsOptions
+
+### Get All Available Fonts
+```cs
+//Note: see also SymbolFactory.Instance.GetAvailableFonts() which returns the
+//same list. Use for TextAndGraphicsElementsOptions.GetAvailableFonts() convenience
+
+QueuedTask.Run(() =>
+{
+  //A list of tuples of Font name + associated Font Styles, one tuple per
+  //font, is returned
+  var fonts = ApplicationOptions.TextAndGraphicsElementsOptions.GetAvailableFonts();
+  StringBuilder sb = new StringBuilder();
+  sb.AppendLine("Pro Fonts\r\n============================");
+  foreach (var font in fonts)
+  {
+    var styles = string.Join(",", font.fontStyles);
+    sb.AppendLine($"{font.fontName}, [{styles}]");
+  }
+  System.Diagnostics.Debug.WriteLine(sb.ToString());
+});
+
+```
+  
+### Get TextAndGraphicsElementsOptions
+```cs
+QueuedTask.Run(() =>
+{
+  //Get the default font (see also 'SymbolFactory.Instance.DefaultFont')
+  var def_font = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultFont();
+  System.Diagnostics.Debug.WriteLine(
+    $"\r\ndefault font: {def_font.fontName}, {def_font.styleName}");
+
+  //Get the default graphics element symbols - point, line, poly, text
+  var ptSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPointSymbol();
+  var lineSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultLineSymbol();
+  var polySymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPolygonSymbol();
+  var textSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultTextSymbol();
+});
+
+```
+  
+### Set TextAndGraphicsElementsOptions
+```cs
+QueuedTask.Run(() =>
+{
+  //Set a default font. Use its default style
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma");
+  //or specify an explicit style
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma", "bold");
+
+  //Create symbols
+  var ptSymbol2 = SymbolFactory.Instance.ConstructPointSymbol(
+    ColorFactory.Instance.RedRGB, 14, SimpleMarkerStyle.Diamond);
+  var lineSymbol2 = SymbolFactory.Instance.ConstructLineSymbol(
+    ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.Dash);
+  var polySymbol2 = SymbolFactory.Instance.ConstructPolygonSymbol(
+    ColorFactory.Instance.RedRGB, SimpleFillStyle.DiagonalCross);
+  var textSymbol2 = SymbolFactory.Instance.ConstructTextSymbol(
+    ColorFactory.Instance.RedRGB, 12);
+
+  //Set default point, line, poly, text graphics element symbols
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPointSymbol(ptSymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultLineSymbol(lineSymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPolygonSymbol(polySymbol2);
+  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
+});
+
 ```
   
 

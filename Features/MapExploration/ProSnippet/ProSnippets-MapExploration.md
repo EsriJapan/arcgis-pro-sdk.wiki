@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -200,6 +200,21 @@ QueuedTask.Run(() =>
 {
     lyr.ClearSelection();
 });
+```
+  
+### Display Table pane for Map Member
+```cs
+var mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().FirstOrDefault();
+//Gets or creates the CIMMapTableView for a MapMember.
+var tableView = FrameworkApplication.Panes.GetMapTableView(mapMember);
+//Configure the table view
+tableView.DisplaySubtypeDomainDescriptions = false;
+tableView.SelectionMode = false;
+tableView.ShowOnlyContingentValueFields = true;
+tableView.HighlightInvalidContingentValueFields = true;
+//Open the table pane using the configured tableView. If a table pane is already open it will be activated.
+//You must be on the UI thread to call this function.
+var tablePane = FrameworkApplication.Panes.OpenTablePane(tableView);
 ```
   
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -36,30 +36,43 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration' or Configuration for short. Managed configurations are installed to a well known folder (see [Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) or to the default location: `C:\Users\<userName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Only one configuration can be loaded by Pro per session and is specified using the `/config:config_name` command line argument. 
 
-The `/config:` switch must be the **first** argument on the ArcGISPro.exe command line or it will be ignored. The name of the configuration archive without the .proConfigX suffix should be specified as the `config_name` argument. `config_name` **is** case sensitive and it cannot contain spaces.
+The `/config:` switch must be the **first** argument on the ArcGISPro.exe command line or it will be ignored. The name of the configuration archive without the .proConfigX suffix should be specified as the `config_name` argument. `config_name` **is** case sensitive and it cannot contain spaces. For example, the following switch:
 
 ```
 ArcGISPro.exe /config:ProConfiguration1
 ```
 
-loads the configuration `ProConfiguration1.proConfigX` at Pro startup.
+... loads the configuration `ProConfiguration1.proConfigX` at Pro startup.
 
 ### Enable dynamic mode event logging
 
-ArcGIS Pro supports a diagnostic mode that is enabled through the following command line switch:
+ArcGIS Pro supports a diagnostic mode that is enabled either by opening the Diagnostic Monitor with ArcGIS Pro as the active window (using Ctrl + Alt + M), or by launching ArcGIS Pro with the following command line switch:
 
 ```
 ArcGISPro.exe /enablediagnostics
-
 ```
 
 The mode provides a simple, single application wide logging facility (file based). Each logged event is simply a string with a time stamp and a type: warning, error, or information.  The log format and usage is similar to the Windows Event log but stored within an independent XML file.  Event strings can contain carriage returns and will be formatted neatly within the XML log file accordingly (see example below).
+
+NOTE: When Diagnostic Mode is enabled and regardless of how you enabled it, Diagnostic Mode will remain enabled until ArcGIS Pro is closed. 
 
 Events written to the event log should be clear and unambiguous since they are intended to aid external users or developers in diagnosing issues. Like exception strings, diagnostic mode event strings are English only.
 
 WARNING: You should never log strings to the event log that might contain identifying information, passwords, or confidential information.
 
-A *fresh* empty log file is created each time the application is started. The log file is created within the user’s Documents folder under an ArcGIS\\Diagnostics subfolder.  The log file itself is called ArcGISProLog.xml.  If the log ever exceeds 10 MB, older entries will be aged out of the log.
+A *fresh*, empty log file is created each time the application is started. The log file is created within the user’s Documents folder under the ArcGIS\\Diagnostics subfolder. The log file itself follows a consistent naming convention. For example, you might see a log file named the following:
+
+```
+ArcGISProLog-16360~89343E4F-74E8-4F26-A705-B805E8C92BB0
+```
+
+Where:
+
+* "ArcGISPro" is the host executable name
+* "16360" is the PID/Process ID that is currently recording diagnostics
+* "89343E4F-74E8-4F26-A705-B805E8C92BB0" is the unique ID created for that instance
+
+A maximum of 15 log files will be saved & accessible from the ArcGIS\Diagnostics subfolder at any given time; when this threshold is exceeded, the oldest log(s) in this directory will be moved to the Recycling Bin automatically, where they can still be recovered for review if needed.
 
 Example contents of a log:
 
@@ -88,7 +101,7 @@ Example contents of a log:
     }
 
     public static bool IsEnabled
-    public static void Write(EventType type, string entry, bool flush = false)
+    public static void Write(EventType type, string entry, string func, string code, unit elapsed, bool flush = false)
   }
 ```
 
@@ -99,7 +112,7 @@ Example contents of a log:
 ```
 #### Diagnostic mode with Pro's ChromiumWebBrowser
 
-When running Pro in diagnostic mode with the Pro, a debug file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory (in addition to the `ArcGISProLog.xml` log file). Use CEF.log to debug Chromium web browser control issues.
+When running Pro in Diagnostic Mode with the command line switch, a debug file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory (in addition to the `ArcGISProLog.xml` log file). Use CEF.log to debug Chromium web browser control issues.
 
 #### Diagnostic Counters
 
@@ -115,7 +128,6 @@ ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a sin
 
 ```
 ArcGISPro.exe /dumpcombineddaml
-
 ```
 
 ### Block all add-ins and configurations from loading
@@ -124,7 +136,6 @@ ArcGIS Pro will block all add-ins and configurations from loading.
 
 ```
 ArcGISPro.exe /disableaddins
-
 ```
 
 ### Open a project at startup
@@ -133,9 +144,8 @@ ArcGIS Pro project files (.aprx) can be opened via command line.
 
 ```
 ArcGISPro.exe "C:\Documents\Project1.aprx"
-
 ```
 
 ### Custom command line arguments  
 
-Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)
+Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)

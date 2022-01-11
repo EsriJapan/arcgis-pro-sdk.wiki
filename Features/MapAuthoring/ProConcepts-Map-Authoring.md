@@ -10,8 +10,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -33,13 +33,15 @@ Visual Studio: 2017, 2019
  * [Working with raster layers](#working-with-raster-layers)
  * [Working with mosaic layers](#working-with-mosaic-layers)
  * [Working with image service layers](#working-with-image-service-layers)
- * [Colorizers](#colorizers)
+   * [Colorizers](#colorizers)
+ * [Working with tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
  * [Display Filters](#display-filters)
     * [Modifying Display Filters](#modifying-display-filters)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
+    * [Favorite Style](#favorite-style)
     * [Upgrading styles](#upgrading-styles)
     * [Working with style items](#style-item)
  * [Creating and editing symbols](#creating-and-editing-symbols)
@@ -54,6 +56,7 @@ Visual Studio: 2017, 2019
     * [Coordinate System Details](#coordinate-system-details)
     * [Symbol Searcher Control](#symbol-searcher-control)
     * [Symbol Picker Control](#symbol-picker-control)
+    * [Color Picker Control](#color-picker-control)
     * [Query Builder](#query-builder)
     * [Geocode](#geocode-control)
 
@@ -634,7 +637,7 @@ await QueuedTask.Run(() =>
 });
 ```
 
-## Colorizers
+### Colorizers
 Raster, mosaic, and image service layers are drawn based on properties stored in colorizers. Use the `GetColorizer` method on the raster and image service layers to get a `CIMRasterColorizer` object and make modifications accordingly. Use the `SetColorizer` method to apply the changes.
 
 To create colorizers in ArcGIS Pro, it is recommended that you create a `RasterColorizerDefinition` first and then delegate the task of creating the colorizer to a raster, mosaic or image service layer by calling the `CreateColorizer` method.
@@ -648,6 +651,121 @@ rasterColorizer.Contrast = -5;
 rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 // Update the raster layer with the changed colorizer.
 rasterLayer.SetColorizer(rasterColorizer);
+```
+
+## Working with Tables
+Tables, or "standalone" tables, are used to display attribute information in a tabular format. In the simplest terms, tables are composed of rows and columns, and all rows have the same columns. Additionally, tables do **_not_** contain a shape column. Table data is visualized using a table view (this includes the attributes associated with a feature layer). Multiple tables can be open simultaneously, whether sourced from a standalone table or a layer. The table view can be customized via the UI to modify columns, filter fields, sort records, select records, and edit data.
+
+Via `StandaloneTableFactory`, a stand-alone table can be added to a map or scene in a similar manner to a layer (using `LayerFactory`):  
+* Using a local or shared path to a table
+* URLs to feature services that expose a table (as one of the layer endpoints)
+* `Item` objects
+
+Tables can be added to either the map, in the Standalonetables collection or, starting at 2.9, to a group layer.
+
+For example:
+
+```cs
+
+ //container can be a map or group layer
+ var container = MapView.Active.Map;
+ //var container =  MapView.Active.Map.GetLayersAsFlattenedList()
+ //                                  .OfType<GroupLayer>().First();
+
+  QueuedTask.Run(() => {
+     //use a local path
+     var table = StandaloneTableFactory.Instance.CreateStandaloneTable(
+            new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage_Table", UriKind.Absolute),container);
+     //use a URI to a feature service table endpoint
+     var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(
+          new Uri(@"https://bexdog.esri.com/server/rest/services/FeatureServer" + "/2", UriKind.Absolute),
+          container);
+     //Use an item
+     var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
+     var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, container);
+
+ });
+
+```
+
+Once added to the map, tables can be retrieved from their respective container and a view opened with `FrameworkApplication.Panes.OpenTablePane(...)`. OpenTablePane _must_ be called from the **UI** thread:
+
+```cs
+
+ var container = MapView.Active.Map;
+
+ //the map standalone table collection
+ var table = container.GetStandaloneTablesAsFlattenedList()
+                   .FirstOrDefault(tbl => tbl.Name == "EarthquakeDamage");
+
+ //or from a group layer
+ var grp_layer = MapView.Active.Map.FindLayers("GroupLayer1").First() as GroupLayer;
+ var table2 = grp_layer.FindStandaloneTables("EarthquakeDamage").First();
+ //or         grp_layer.GetStandaloneTablesAsFlattenedList()
+
+ //show the table in a table view 
+ //use FrameworkApplication.Current.Dispatcher.BeginInvoke if not on the UI thread
+ FrameworkApplication.Panes.OpenTablePane(table2);
+
+```
+
+Tables can be moved with their container, or to another container, using the `MoveStandaloneTable` method on the respective container (map or group layer) where the "position" is specified as a zero-based index (within the target container) to which the table should be moved. Position 0 is the top of the container, position n-1 or any invalid index such as -1 would be the bottom. To move a table _between_ group layer containers, or from the map to a group layer, use the `MoveStandaloneTable(StandaloneTable table, CompositeLayerWithTables targetLayer, int position)` overload specifying the target container as the `targetLayer` parameter. 
+
+To move a table from a group layer _to_ the map is a special case. The map cannot be specified as the target container in the MoveStandaloneTable() overload, only a group layer can. Instead, simply use `map.MoveStandaloneTable(table, index)` specifying the table to be moved and the index to move it to (in the map table container). Because, in this case, the specified table is contained in a group layer but MoveStandaloneTable is being invoked on the _map_, the map is assumed to be the target container.
+
+```cs
+//get the first group layer that has at least one table
+var grp_layer = MapView.Active.Map.GetLayersAsFlattenedList()
+   .OfType<GroupLayer>().First(g => g.StandaloneTables.Count > 0);//we assume there is one
+var grp_layer2 = ....;//get another group layer from the map
+//get the current map
+var map = MapView.Active.Map;//assumes non-null
+
+QueuedTask.Run(() =>
+{
+  //move the first table in the group layer to the bottom of the container
+  grp_layer.MoveStandaloneTable(grp_layer.StandaloneTables.First(), -1);
+
+  //move the last table in the map standalone tables to a group
+  //layer and place it at position 3. If 3 is invalid, the table
+  //will be placed at the bottom of the target container
+
+  //assumes the map has at least one standalone table...
+  var table = map.StandaloneTables.Last();
+  map.MoveStandaloneTable(table, grp_layer, 3);//move it to the group layer
+  
+  //move a table from one group layer to another
+  grp_layer.MoveStandaloneTable(table, grp_layer2, 0);//move it to group layer "2"
+
+  //move a table from a group layer to the map standalone tables
+  //collection - assumes a table called 'Earthquakes' exists - 
+  //special case - call MoveStandaloneTable() on the map...
+  var table2 = grp_layer.FindStandaloneTables("Earthquakes").First();
+  //move to the map container
+  map.MoveStandaloneTable(table2, 0);//will be placed at the top
+});
+
+
+```
+
+Tables can be removed from their respective container via `RemoveStandaloneTable(...)` or, to remove multiple, via `RemoveStandaloneTables(...)`.
+
+```cs
+  QueuedTask.Run(()=> {
+    //get the tables from the map container
+    var tables = map.GetStandaloneTablesAsFlattenedList();
+    //delete the first...
+    if (tables.Count() > 0) {
+      map.RemoveStandaloneTable(tables.First());
+      //or delete all of them
+      map.RemoveStandaloneTables(tables);
+    }
+
+    //delete a table from a group layer
+    //assumes it has at least one table...
+    grp_layer.RemoveStandaloneTable(grp_layer.StandaloneTables.First());
+    ...
+
 ```
 
 ## Layer Files and Layer Packages
@@ -908,6 +1026,19 @@ roject.Current.RemoveStyle("3D Vehicles");
 string customStyleToRemove = @"C:\Temp\CustomStyle.stylx";
 Project.Current.RemoveStyle(customStyleToRemove);
 ```
+
+### Favorite Style  
+In addition to the 4 system styles, a "Favorites" style is also added to each new project. By default, this style is empty. However style items can be added to "Favorites" via either the UI or the public api in the usual way (eg `AddItem(...)`, `RemoveItem(...)`). Accessing the favorites style is a little different than accessing one of the system styles as it is not stored in the project items collection. Instead, it is stored in the _Style_ container's items collection and is provisioned when the project is opened (or is being created if this is a new project). To access the Favorites style, use the following snippet:
+
+```cs
+  //note: we must be on the QTR to call "GetItems" on the style container
+  var fav_style_item = await QueuedTask.Run(() => {
+    var style_container = Project.Current.GetProjectItemContainer("Style");
+    return container.GetItems().OfType<StyleProjectItem>().First(item => item.TypeID == "personal_style");
+  });
+
+```
+
 ### Upgrading styles
 The underlying structure of symbols and styles may change with successive releases of ArcGIS Pro. That means that styles created in earlier versions may not be current. Styles that are not current can still be used in a project but will be read-only. You can check whether a style is current as follows:
 
@@ -1547,6 +1678,34 @@ private static bool OnUIThread
 ![SymbolPickerStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
+
+### Color Picker Control
+
+The [Color Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic73877.html) is a UI component similar to the core Color Picker Control on the ArcGIS Pro Symbology dockpane under the properties tab. Use this control within an Add-in to allow users to pick a color using the ArcGIS Pro color picker control.  Configure the control using a [CIMColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic815.html) object as the SelectedColor property:
+
+```xml
+xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<mapping:ColorPickerControl x:Name="ColorPicker" SelectedColor="{Binding SelectedColor, Mode=TwoWay}" />
+```
+and the corresponding SelectedColor property in your ViewModel code behind class:
+
+```cs
+/// <summary>
+/// Color selection
+/// </summary>
+private CIMColor _SelectedColor = CIMColor.CreateRGBColor(255, 0, 0);
+public CIMColor SelectedColor
+{
+	get => _SelectedColor;
+	set => SetProperty(ref _SelectedColor, value, () => SelectedColor);
+}
+```
+
+![colorpickercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
+
+A sample using the Color Picker Control can be found at [Color Picker Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ColorPickerControl).
+
 
 ### Query Builder
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  5/5/2021  
-ArcGIS Pro:            2.8  
+Date:                  10/29/2021  
+ArcGIS Pro:            2.9  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -114,6 +114,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // execute the edit (feature creation) operation
   return createOperation.Execute();
 });
+```
+  
+### Edit Operation Create row in a table using a table template
+```cs
+var tableTemplate = standaloneTable.GetTemplates().FirstOrDefault();
+var createRow = new EditOperation();
+createRow.Name = "Create a row in a table";
+//Creating a new row in a standalone table using the table template of your choice
+createRow.Create(tableTemplate);
+createRow.Execute();
 ```
   
 ### Edit Operation Clip Features
@@ -970,6 +980,72 @@ QueuedTask.Run(() =>
 ```
   
 
+## Accessing Raster Fields
+
+### Write an image to a raster field
+```cs
+QueuedTask.Run(()=>
+{ 
+var sel = MapView.Active.Map.GetSelection();
+
+//Insert an image into a raster field
+//Image will be written with no compression
+var op = new EditOperation();
+op.Name = "Raster Inspector";
+var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+insp.Load(sel.Keys.First(), sel.Values.First());
+insp["Photo"] = @"e:\temp\Hydrant.jpg";
+op.Modify(insp);
+op.Execute();
+});
+```
+  
+### Write a compressed image to a raster field
+```cs
+QueuedTask.Run(() =>
+{
+  //Open the raster dataset on disk and create a compressed raster value dataset object
+  var dataStore = new ArcGIS.Core.Data.FileSystemDatastore(new ArcGIS.Core.Data.FileSystemConnectionPath(new System.Uri(@"e:\temp"), ArcGIS.Core.Data.FileSystemDatastoreType.Raster));
+  var fileRasterDataset = dataStore.OpenDataset<ArcGIS.Core.Data.Raster.RasterDataset>("Hydrant.jpg");
+  var rv = new ArcGIS.Core.Data.Raster.RasterValue();
+  rv.SetRasterDataset(fileRasterDataset);
+  var storageDef = new ArcGIS.Core.Data.Raster.RasterStorageDef();
+  storageDef.SetCompressionType(ArcGIS.Core.Data.Raster.RasterCompressionType.JPEG);
+  storageDef.SetCompressionQuality(90);
+  rv.SetRasterStorageDef(storageDef);
+
+  var sel = MapView.Active.Map.GetSelection();
+
+  //insert a raster value object into the raster field
+  var op = new EditOperation();
+  op.Name = "Raster Inspector";
+  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  insp.Load(sel.Keys.First(), sel.Values.First());
+  insp["Photo"] = rv;
+  op.Modify(insp);
+  op.Execute();
+});
+```
+  
+### Read from a raster field
+```cs
+QueuedTask.Run(() =>
+{
+  var sel = MapView.Active.Map.GetSelection();
+
+  //Read a raster from a raster field as an InteropBitmap
+  //the bitmap can then be used as an imagesource or written to disk
+  var op = new EditOperation();
+  op.Name = "Raster Inspector";
+  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  insp.Load(sel.Keys.First(), sel.Values.First());
+  var ibmp = insp["Photo"] as System.Windows.Interop.InteropBitmap;
+  op.Modify(insp);
+  op.Execute();
+});
+```
+  
+
 ## Working with the Sketch
 
 ### Toggle sketch selection mode
@@ -1121,6 +1197,57 @@ internal class ConstructionTool1 : MapTool
   //  ...
 }
 
+```
+  
+### Customizing the Sketch Symbol of a Custom Sketch Tool
+```cs
+//Custom tools have the ability to change the symbology used when sketching a new feature. 
+//Both the Sketch Segment Symbol and the Vertex Symbol can be modified using the correct set method. 
+//This is set in the activate method for the tool.
+protected override Task OnToolActivateAsync(bool active)
+{
+  QueuedTask.Run(() =>
+  {
+    //Getting the current symbology options of the segment
+    var segmentOptions = GetSketchSegmentSymbolOptions();
+    //Modifying the primary and secondary color and the width of the segment symbology options
+    var deepPurple = new CIMRGBColor();
+    deepPurple.R = 75;
+    deepPurple.G = 0;
+    deepPurple.B = 110;
+    segmentOptions.PrimaryColor = deepPurple;
+    segmentOptions.Width = 4;
+    segmentOptions.HasSecondaryColor = true;
+    var pink = new CIMRGBColor();
+    pink.R = 219;
+    pink.G = 48;
+    pink.B = 130;
+    segmentOptions.SecondaryColor = pink;
+    //Creating a new vertex symbol options instance with the values you want
+    var vertexOptions = new VertexSymbolOptions(VertexSymbolType.RegularUnselected);
+    var yellow = new CIMRGBColor();
+    yellow.R = 255;
+    yellow.G = 215;
+    yellow.B = 0;
+    var purple = new CIMRGBColor();
+    purple.R = 148;
+    purple.G = 0;
+    purple.B = 211;
+    vertexOptions.AngleRotation = 45;
+    vertexOptions.Color = yellow;
+    vertexOptions.MarkerType = VertexMarkerType.Star;
+    vertexOptions.OutlineColor = purple;
+    vertexOptions.OutlineWidth = 3;
+    vertexOptions.Size = 5;
+
+    //Setting the value of the segment symbol options
+    SetSketchSegmentSymbolOptions(segmentOptions);
+    //Setting the value of the vertex symbol options of the regular unselected vertices using the vertexOptions instance created above.
+    SetSketchVertexSymbolOptions(VertexSymbolType.RegularUnselected, vertexOptions);
+  });
+
+    return base.OnToolActivateAsync(active);
+}
 ```
   
 
@@ -1299,8 +1426,15 @@ snapOptions.XYTolerance = 100;
 snapOptions.ZToleranceEnabled = true;
 snapOptions.ZTolerance = 0.6;
 
-// snapTip
-snapOptions.ShowSnapTip = true;
+//turn on snap tip display parts
+snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayLayer + (int)SnapTipDisplayPart.SnapTipDisplayType;
+
+//turn off all snaptips
+//snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayNone;
+  
+//turn on layer display only
+//snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayLayer;
+
 snapOptions.GeometricFeedbackColor = ColorFactory.Instance.RedRGB;
 
 ArcGIS.Desktop.Mapping.Snapping.SetOptions(myMap, snapOptions);
@@ -1336,6 +1470,21 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   var mainTemplate = map.FindLayers("main").FirstOrDefault()?.GetTemplate("Distribution");
   var mhTemplate = map.FindLayers("Manhole").FirstOrDefault()?.GetTemplate("Active");
+});
+```
+  
+### Find table templates belonging to a standalone table
+```cs
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  var map = ArcGIS.Desktop.Mapping.MapView.Active.Map;
+  if (map == null)
+    return;
+  //Get a particular table template
+  var tableTemplate = map.FindStandaloneTables("Address Points").FirstOrDefault()?.GetTemplate("Residences");
+  //Get all the templates of a standalone table
+  var ownersTableTemplates = map.FindStandaloneTables("Owners").FirstOrDefault()?.GetTemplates();
+  var statisticsTableTemplates = MapView.Active.Map.GetStandaloneTablesAsFlattenedList().First(l => l.Name.Equals("Trading Statistics")).GetTemplates();
 });
 ```
   
@@ -1446,6 +1595,40 @@ QueuedTask.Run(() =>
 });
 ```
   
+### Create New Table Template using table.CreateTemplate
+```cs
+var table = MapView.Active.Map.GetStandaloneTablesAsFlattenedList().FirstOrDefault();
+if (table == null)
+  return;
+QueuedTask.Run(() =>
+{
+  var tableTemplate = table.GetTemplate("Template1");
+  
+  var definition = tableTemplate.GetDefinition();
+  definition.Description = "New definition";
+  definition.Name = "New name";
+  //Create new table template using this definition
+  table.CreateTemplate(definition);
+
+  //You can also create a new table template using this extension method. You can use this method the same way you use the layer.CreateTemplate method.
+  table.CreateTemplate("New template name", "Template description", tags: new string[] { "tag 1", "tag 2" });
+});
+```
+  
+### Update a Table Template
+```cs
+QueuedTask.Run(() =>
+{
+  var tableTemplate = table.GetTemplate("Template1");
+
+  var definition = tableTemplate.GetDefinition();
+  definition.Description = "New definition";
+  definition.Name = "New name";
+  // update the definition
+  tableTemplate.SetDefinition(definition);
+});
+```
+  
 ### Create Annotation Template
 ```cs
 // get an anno layer
@@ -1524,6 +1707,21 @@ QueuedTask.Run(() =>
   var newTemplate = annoLayer.CreateTemplate("new anno template", "description", insp, defaultTool, tags, toolFilter);
 });
 
+```
+  
+### Remove a table template
+```cs
+var table = MapView.Active.Map.GetStandaloneTablesAsFlattenedList().FirstOrDefault();
+if (table == null)
+  return;
+QueuedTask.Run(() =>
+{
+  var tableTemplate = table.GetTemplate("Template1");
+  //Removing a table template
+  table.RemoveTemplate(tableTemplate);
+  //Removing a template by name
+  table.RemoveTemplate("Template2");
+});
 ```
   
 ### Active Template Changed
@@ -1699,6 +1897,189 @@ await QueuedTask.Run(() =>
   op.Modify(insp);
   bool result = op.Execute();
 });
+
+```
+  
+
+## EditingOptions
+
+### Get/Set Editing Options
+```cs
+//toggle, switch option values
+var options = ApplicationOptions.EditingOptions;
+
+options.EnforceAttributeValidation = !options.EnforceAttributeValidation;
+options.WarnOnSubtypeChange = !options.WarnOnSubtypeChange;
+options.InitializeDefaultValuesOnSubtypeChange = !options.InitializeDefaultValuesOnSubtypeChange;
+options.UncommitedAttributeEdits = (options.UncommitedAttributeEdits == 
+  UncommitedEditMode.AlwaysPrompt) ? UncommitedEditMode.Apply : UncommitedEditMode.AlwaysPrompt;
+
+options.StretchGeometry = !options.StretchGeometry;
+options.StretchTopology = !options.StretchTopology;
+options.UncommitedGeometryEdits = (options.UncommitedGeometryEdits == 
+  UncommitedEditMode.AlwaysPrompt) ? UncommitedEditMode.Apply : UncommitedEditMode.AlwaysPrompt;
+
+options.ActivateMoveAfterPaste = !options.ActivateMoveAfterPaste;
+options.ShowFeatureSketchSymbology = !options.ShowFeatureSketchSymbology;
+options.FinishSketchOnDoubleClick = !options.FinishSketchOnDoubleClick;
+options.AllowVertexEditingWhileSketching = !options.AllowVertexEditingWhileSketching;
+options.ShowDeleteDialog = !options.ShowDeleteDialog;
+options.EnableStereoEscape = !options.EnableStereoEscape;
+options.DragSketch = !options.DragSketch;
+options.ShowDynamicConstraints = !options.ShowDynamicConstraints;
+options.IsDeflectionDefaultDirectionConstraint = 
+  !options.IsDeflectionDefaultDirectionConstraint;
+options.IsDirectionDefaultInputConstraint = !options.IsDirectionDefaultInputConstraint;
+options.ShowEditingToolbar = !options.ShowEditingToolbar;
+options.ToolbarPosition = (options.ToolbarPosition == ToolbarPosition.Bottom) ? 
+          ToolbarPosition.Right : ToolbarPosition.Bottom;
+options.ToolbarSize = (options.ToolbarSize == ToolbarSize.Medium) ? 
+          ToolbarSize.Small : ToolbarSize.Medium;
+options.MagnifyToolbar = !options.MagnifyToolbar;
+
+options.EnableEditingFromEditTab = !options.EnableEditingFromEditTab;
+options.AutomaticallySaveEdits = !options.AutomaticallySaveEdits;
+options.AutoSaveByTime = !options.AutoSaveByTime;
+options.SaveEditsInterval = (options.AutomaticallySaveEdits) ? 20 : 10;
+options.SaveEditsOperations = (options.AutomaticallySaveEdits) ? 60 : 30;
+options.SaveEditsOnProjectSave = !options.SaveEditsOnProjectSave;
+options.ShowSaveEditsDialog = !options.ShowSaveEditsDialog;
+options.ShowDiscardEditsDialog = !options.ShowDiscardEditsDialog;
+options.DeactivateToolOnSaveOrDiscard = !options.DeactivateToolOnSaveOrDiscard;
+options.NewLayersEditable = !options.NewLayersEditable;
+
+```
+  
+### Get Sketch Vertex Symbology Options
+```cs
+var options = ApplicationOptions.EditingOptions;
+
+//Must use QueuedTask
+QueuedTask.Run(() =>
+{
+  //There are 4 vertex symbol settings - selected, unselected and the
+  //current vertex selected and unselected.
+  var reg_select = options.GetVertexSymbolOptions(VertexSymbolType.RegularSelected);
+  var reg_unsel = options.GetVertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  var curr_sel = options.GetVertexSymbolOptions(VertexSymbolType.CurrentSelected);
+  var curr_unsel = options.GetVertexSymbolOptions(VertexSymbolType.CurrentUnselected);
+
+  //to convert the options to a symbol use
+  //GetPointSymbol
+  var reg_sel_pt_symbol = reg_select.GetPointSymbol();
+  //ditto for reg_unsel, curr_sel, curr_unsel
+});
+
+```
+  
+### Get Sketch Segment Symbology Options
+```cs
+//var options = ApplicationOptions.EditingOptions;
+QueuedTask.Run(() =>
+{
+  var seg_options = options.GetSegmentSymbolOptions();
+  //to convert the options to a symbol use
+  //SymbolFactory. Note: this is approximate....sketch isn't using the
+  //CIM directly for segments
+  var layers = new List<CIMSymbolLayer>();
+  var stroke0 = SymbolFactory.Instance.ConstructStroke(seg_options.PrimaryColor, 
+    seg_options.Width, SimpleLineStyle.Dash);
+  layers.Add(stroke0);
+  if (seg_options.HasSecondaryColor) {
+    var stroke1 = SymbolFactory.Instance.ConstructStroke(
+      seg_options.SecondaryColor, seg_options.Width, SimpleLineStyle.Solid);
+    layers.Add(stroke1);
+  }
+  //segment symbology only
+  var sketch_line = new CIMLineSymbol() {
+    SymbolLayers = layers.ToArray()
+  };
+});
+```
+  
+### Set Sketch Vertex Symbol Options
+```cs
+//var options = ApplicationOptions.EditingOptions;
+QueuedTask.Run(() =>
+{
+  //change the regular unselected vertex symbol
+  //default is a green, hollow, square, 5pts. Change to
+  //Blue outline diamond, 10 pts
+  var vertexSymbol = new VertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  vertexSymbol.OutlineColor = ColorFactory.Instance.BlueRGB;
+  vertexSymbol.MarkerType = VertexMarkerType.Diamond;
+  vertexSymbol.Size = 10;
+
+  //Are these valid?
+  if (options.CanSetVertexSymbolOptions(
+       VertexSymbolType.RegularUnselected, vertexSymbol)) {
+    //apply them
+    options.SetVertexSymbolOptions(VertexSymbolType.RegularUnselected, vertexSymbol);
+          }
+});
+
+```
+  
+### Set Sketch Segment Symbol Options
+```cs
+//var options = ApplicationOptions.EditingOptions;
+QueuedTask.Run(() =>
+{
+  //change the segment symbol primary color to green and
+  //width to 1 pt
+  var segSymbol = options.GetSegmentSymbolOptions();
+  segSymbol.PrimaryColor = ColorFactory.Instance.GreenRGB;
+  segSymbol.Width = 1;
+
+  //Are these valid?
+  if (options.CanSetSegmentSymbolOptions(segSymbol)) {
+    //apply them
+    options.SetSegmentSymbolOptions(segSymbol);
+          }
+});
+
+```
+  
+### Set Sketch Vertex Symbol Back to Default
+```cs
+//var options = ApplicationOptions.EditingOptions;
+QueuedTask.Run(() =>
+{
+  //ditto for reg selected and current selected, unselected
+  var def_reg_unsel = 
+    options.GetDefaultVertexSymbolOptions(VertexSymbolType.RegularUnselected);
+  //apply default
+  options.SetVertexSymbolOptions(
+    VertexSymbolType.RegularUnselected, def_reg_unsel);
+});
+
+```
+  
+### Set Sketch Segment Symbol Back to Default
+```cs
+//var options = ApplicationOptions.EditingOptions;
+QueuedTask.Run(() =>
+{
+  var def_seg = options.GetDefaultSegmentSymbolOptions();
+  options.SetSegmentSymbolOptions(def_seg);
+});
+
+```
+  
+
+## VersioningOptions
+
+### Get and Set Versioning Options
+```cs
+var vOptions = ApplicationOptions.VersioningOptions;
+
+      vOptions.DefineConflicts = (vOptions.DefineConflicts == ConflictDetectionType.ByRow) ? 
+        ConflictDetectionType.ByColumn : ConflictDetectionType.ByRow;
+      vOptions.ConflictResolution = (
+        vOptions.ConflictResolution == ConflictResolutionType.FavorEditVersion) ? 
+          ConflictResolutionType.FavorTargetVersion : ConflictResolutionType.FavorEditVersion;
+      vOptions.ShowConflictsDialog = !vOptions.ShowConflictsDialog;
+      vOptions.ShowReconcileDialog = !vOptions.ShowReconcileDialog;
 
 ```
   

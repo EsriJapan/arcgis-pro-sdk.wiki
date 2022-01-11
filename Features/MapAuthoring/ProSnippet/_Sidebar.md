@@ -16,6 +16,7 @@
 * [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
 * [Get Basemaps](ProSnippets-MapAuthoring#get-basemaps)<br>
 * [Save Map as MapX](ProSnippets-MapAuthoring#save-map-as-mapx)<br>
+* [Save 2D Map as WebMap on Disk](ProSnippets-MapAuthoring#save-2d-map-as-webmap-on-disk)<br>
 * [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
 * [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
 * [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
@@ -150,6 +151,19 @@
 * [Update the sort order - mosaic method on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap - mosaic operator on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-an-image-service-layer)<br>
 
+#### [Working with Standalone Tables](ProSnippets-MapAuthoring#working-with-standalone-tables)
+
+* [Create a StandaloneTable](ProSnippets-MapAuthoring#create-a-standalonetable)<br>
+* [Retrieve a table from its container](ProSnippets-MapAuthoring#retrieve-a-table-from-its-container)<br>
+* [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
+* [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
+
+#### [Symbol Layer Drawing, SLD](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
+
+* [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
+* [Determine if a layer has SLD added](ProSnippets-MapAuthoring#determine-if-a-layer-has-sld-added)<br>
+* [Enable/Disable SLD](ProSnippets-MapAuthoring#enabledisable-sld)<br>
+
 #### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
 
 * [Connect to a Device Location Source](ProSnippets-MapAuthoring#connect-to-a-device-location-source)<br>
@@ -201,6 +215,9 @@
 * [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
 * [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
 * [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
+* [Get a List of Available Fonts](ProSnippets-MapAuthoring#get-a-list-of-available-fonts)<br>
+* [Get/Set Default Font](ProSnippets-MapAuthoring#getset-default-font)<br>
+* [Construct a Text Symbol With Options](ProSnippets-MapAuthoring#construct-a-text-symbol-with-options)<br>
 * [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
 * [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
 
@@ -215,6 +232,12 @@
 * [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
 * [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
 * [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
+* [Search for legends in a style](ProSnippets-MapAuthoring#how-to-search-for-legends-in-a-style)<br>
+* [Search for legend items in a style](ProSnippets-MapAuthoring#how-to-search-for-legend-items-in-a-style)<br>
+* [Search for grids in a style](ProSnippets-MapAuthoring#how-to-search-for-grids-in-a-style)<br>
+* [Search for map surrounds in a style](ProSnippets-MapAuthoring#how-to-search-for-map-surrounds-in-a-style)<br>
+* [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
+* [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
 
 #### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
 
