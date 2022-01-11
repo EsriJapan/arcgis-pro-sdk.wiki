@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8
+Date:          9/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 <!--
@@ -66,12 +66,14 @@ Visual Studio を開き、ファイル | 新規作成 | プロジェクト、イ
 ### Step 2: Debugging a Configuration project
 -->
 ### ステップ 2: 構成プロジェクトのデバッグ
+
 <!--
 In Visual Studio build the project and open the properties page of the MyConfiguration project, select the Debug tab.  Note that the ArcGISPro.exe is run using the `/config:{configuration name}` ArcGIS Pro command line parameter.
 -->
 Visual Studioでプロジェクトをビルドし、MyConfigurationプロジェクトのプロパティページを開いて、デバッグ タブを選択します。ArcGISPro.exeは、 `/config:{configuration name}` コマンドライン パラメーターを使用して実行されることに注意してください
 
 ![ProGuide: Configuration Manager - Debugging and using a Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep2.png "Configuration Manager - Debugging and using a Configuration")
+
 <!--
 The Managed Configuration template adds the correct command line parameter to your project automatically. When the project is built, a configuration package with a .ProConfigX file extension is installed to the default location for configurations: `C:\Users\<Username>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. 
 
@@ -88,6 +90,7 @@ To debug, set breakpoints as normal and click 'start' to run the configuration (
 <!--
 ### Step 3: Overriding the Splash Screen
 -->
+
 ### ステップ 3: スプラッシュ画面を上書きする
 <!--
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowSplashScreen` override method. The Managed Configurations template will have added a default implementation of a splash screen window for you in "SplashScreen.xaml" that you can customize (or delete the callback or return null to retain the stock splash screen).
@@ -99,6 +102,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowSplashScreen` override me
 <!--
 ### Step 4: Overriding the Startup Page
 -->
+
 ### ステップ 4: スタートアップページを上書きする
 <!--
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowStartPage` override method. The Managed Configurations template adds a default implementation of a startup page for you in "StartPage.xaml" that you can customize (or delete the callback or return null to retain the stock startup page).  Configurations use the Model-View-ViewModel, MVVM, pattern so the startup page view also has a companion view model: "StartPageViewModel.cs". It is your responsibility to initialize the startup page datacontext with the view model for purposes of binding as shown here:
@@ -114,10 +118,10 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowStartPage` override metho
 	page.DataContext = _vm;//Initialize the datacontext
 	return page;
 ```
+
 <!--
 Your startup page is **automatically** closed when an ArcGIS Pro project file is opened. You do not have to close it:
 -->
-
 ArcGIS Pro プロジェクトファイルを開くと、スタートアップページは自動的に閉じられます。あなたはそれを閉じる必要はありません：
 
 ```cs
@@ -149,6 +153,7 @@ To see a variety of startup page implementations please refer to following commu
 <!--
 ### Step 5: Overriding the Application Name and Icon
 -->
+
 ### ステップ 5: アプリケーション名とアイコンを上書きする
 <!--
 Open "ConfigurationManager1.cs". Scroll to the `ApplicationName` and `Icon` override properties respectively. The application name becomes part of ArcGIS Pro's window title. The icon in the title bar is changed (it reverts back though when the configuration is not run) but **not** the icon in the Windows task bar. Both properties are optional.
@@ -174,6 +179,7 @@ The Application Icon when Switching Between Apps
 アプリを切り替えるときのアプリケーション アイコン
 
 ![ProGuide: Configuration Manager - The Application Icon when Switching Between Apps](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep8.png "Configuration Manager - The Application Icon when Switching Between Apps")
+
 <!--
 Note: Use the full pack URI format as shown below. Set the icon file's build action to "Resource" in your Visual Studio project:
 -->
@@ -194,6 +200,7 @@ protected override ImageSource Icon
 <!--
 ### Step 6: Overriding the About Page
 -->
+
 ### ステップ 6: バージョン情報ページを上書きする
 <!--
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override method.  Optionally override this method to return a `System.Windows.FrameworkElement` (usually a User Control) that is hosted within the Pro about tab. The Managed Configurations template adds a default implementation of about page content for you in "AboutPage.xaml" that you can customize (or delete the callback to leave the stock about page unchanged).
@@ -220,6 +227,7 @@ We will use the MyConfiguration solution we created in the previous steps for Or
 <!--
 ### Step 1: Customizing the UI of MyConfiguration
 -->
+
 ### ステップ 1: MyConfigurationのUIをカスタマイズする
 <!--
 Open the MyConfiguration solution we built in the previous section. Click the Start button in Visual Studio to start a debug session. Note the default ArcGIS Pro Ribbon is unchanged (assuming other add-ins are not installed on your system).  
@@ -228,6 +236,7 @@ Open the MyConfiguration solution we built in the previous section. Click the St
 
 ![ProGuide: Configuration Manager - Default ArcGIS Pro UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep1.png "Configuration Manager - Default ArcGIS Pro UI")  
 <!--
+
 Close ArcGIS Pro and stop debugging.  
 -->
 ArcGIS Proを閉じて、デバッグを停止します。
@@ -236,6 +245,7 @@ ArcGIS Proを閉じて、デバッグを停止します。
 ### Step 2: Delete All the Tabs on the Ribbon
 -->
 ### ステップ 2: リボンのすべてのタブを削除する
+
 <!--
 Note: To examine the complete DAML for each session of ArcGIS Pro add the following command line option `/dumpcombineddaml` to ArcGISPro.exe:
 -->
@@ -245,6 +255,7 @@ Note: To examine the complete DAML for each session of ArcGIS Pro add the follow
 ```
 ArcGISPro.exe /config:MyConfiguration /dumpcombineddaml
 ```
+
 <!--
 Open "ConfigurationManager1.cs". Within ConfigurationManager1, add an override for the `OnUpdateDatabase` method:
 -->
@@ -260,6 +271,7 @@ protected override void OnUpdateDatabase(XDocument database)
 
 #endregion
 ```	
+
 <!--
 Notice that `OnUpdateDatabase` override method takes a single parameter `XDocument database`. During startup, all of the DAML files from Pro (bin\Extensions), detected add-ins, and the configuration, are merged into a single DAML database (i.e. XML) (this database can be examined using the previously mentioned `/dumpcombineddaml` command line option). We are going to add code in our `OnUpdateDatabase` callback to remove all the tab elements on the Ribbon. Use extreme caution when editing this XML in your configurations. It defines the entire application UI.
 
@@ -294,12 +306,14 @@ protected override void OnUpdateDatabase(XDocument database) {
    }
 }
 ```
+
 <!--
 Run the application from Visual Studio. From your custom start page open a project or create a new project (using Map.aptx). Note that the ArcGIS Pro Ribbon is empty.  
 -->
 Visual Studioからアプリケーションを実行します。カスタムスタートページからプロジェクトを開くか、（Map.aptxを使用して）新しいプロジェクトを作成します。ArcGIS Pro リボンは空であることに注意してください。
 
 ![ProGuide: Configuration Manager - Empty ArcGIS Pro ribbon UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep2.png "Configuration Manager - Empty ArcGIS Pro ribbon UI")  
+
 <!--
 Close ArcGIS Pro.  
 -->
@@ -309,6 +323,7 @@ ArcGIS Proを閉じます。
 ### Step 3: Add Custom Tabs
 -->
 ### ステップ 3: カスタム タブを追加する
+
 <!--
 We are going to add some custom controls and tabs to the Pro UI. Right click on the MyConfiguration project and select **Add | New Item** from the project context menu.  Add an ArcGIS Pro Button to the configuration (select **Visual C# Items | ArcGIS | ArcGIS Pro Add-ins | ArcGIS Pro Button**). Name the button "TestUserInterface".  
 
@@ -330,6 +345,7 @@ Pro UIにいくつかのカスタムコントロールとタブを追加しま�
   </tab>
 </tabs>
 ```
+
 <!--
 Change `appearsOnAddInTab="true"` to `appearsOnAddInTab="false"` on the `<group ...>` element. We do not want to show the Add-ins tab on the Ribbon:
 -->
@@ -342,6 +358,7 @@ Change `appearsOnAddInTab="true"` to `appearsOnAddInTab="false"` on the `<group 
   </group>
 </groups>
 ```
+
 <!--
 Exclude our newly added tab from our removal code in our `OnUpdateDatabase` override. Replace the existing `if (id == null) continue;` check with `if (id == null || id.Value.StartsWith("MyConfiguration")) continue;` to skip our own tab element.
 -->
@@ -374,12 +391,14 @@ protected override void OnUpdateDatabase(XDocument database)
       ...
       if (id == null || id.Value.StartsWith("MyConfiguration")) continue;//Skip our tabs
 ```
+
 <!--
 Save your changes and Build the project. Run the application from Visual Studio. Open a project. Verify that you see your "Test UI Tab" displayed on the Ribbon. Click the TestUserInterface button. Your message box should be displayed.
 -->
 変更を保存してプロジェクトをビルドします。Visual Studioからアプリケーションを実行します。プロジェクトを開きます。リボンに「Test UI Tab」が表示されていることを確認します。TestUserInterfaceボタンをクリックします。メッセージボックスが表示されます。
 
 ![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep3.png "Configuration Manager - Customized Pro UI and functionality")  
+
 <!--
 We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 -->

@@ -8,8 +8,8 @@ This document is an overview of approaches, best practices, and implementation c
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          3/29/2021 
-    ArcGIS Pro:    2.8  
+    Date:          9/28/2021 
+    ArcGIS Pro:    2.9  
     Visual Studio: 2017, 2019
 ```
 
@@ -62,27 +62,22 @@ The ArcGIS Pro SDK is released along with each new release of ArcGIS Pro.  The P
 ArcGIS Pro SDK は、ArcGIS Pro の新しいリリースごとにリリースされます。Pro SDK は、ArcGIS 10.0 で初めて導入されたアドイン 拡張パターンに基づいており、最新の Microsoft .NET の機能とパターンを活用しています。"アドイン" として知られるこれらのカスタマイズは、1 つの圧縮された zip ファイルにパッケージ化されており、簡単に共有してインストールすることができます。アドインは柔軟性があり、ArcGIS Pro を特定のユーザのニーズに合わせ、複雑な編集ワーク フローのための新しいカスタム Pro ツールセットを提供したり、カスタム空間解析処理ルーチンを提供したり、というようなさまざまなレベルのカスタマイズを提供することができます。
 
 <!--
-This document is divided into four sections:
+This document is divided into three sections:
 -->
-このドキュメントは4つのセクションに分かれています。
+このドキュメントは3つのセクションに分かれています。
 <!--
 * **Customization Patterns** – The common patterns for customizing ArcGIS Pro.  This includes approaches and considerations such as when to use an add-in or a solution configuration.
 
 * **Programming Patterns** – The main patterns used when programming with the Pro SDK, such as WPF, MVVM, and asynchronous programming.
 
-* **Learning ArcGIS Pro** – Tips and resources for learning ArcGIS Pro, as having a good understanding of Pro and its new capabilities is essential for your customization work.
-
-* **Learning the ArcGIS Pro SDK** – Tips and resources for learning the Pro SDK, with suggestions on the key concepts to focus on when getting started.
+* **Transitioning to ArcGIS Pro** – Tips and resources for learning ArcGIS Pro and the Pro SDK, with suggestions on getting started.
 -->
 
 * **カスタマイズ パターン** – ArcGIS Pro をカスタマイズするための一般的なパターン。 アドイン や ソリューション構成 を使用するタイミングなど、アプローチや考慮すべき点が含まれています。
 
 * **プログラミング パターン** – WPF、MVVM、非同期プログラミングなど、Pro SDKでプログラミングする際に使用する主なパターンを紹介します。
 
-* **ArcGIS Pro の習得** – カスタマイズ作業には、Pro とその新しい機能を十分に理解しておくことが不可欠であるため、ArcGIS Pro を学習するための ティップス や リソース を紹介しています。
-
-* **ArcGIS Pro SDKの習得** – 始める際に注目すべきキーコンセプトを提案している、Pro SDK を学習するための ティップス や リソース を紹介しています。
-
+* **ArcGIS Pro への移行** – ArcGIS Pro および Pro SDK を学習するためのヒントとリソース、およびスタートアップに関する紹介。
 <!--
 ## Customization Patterns
 -->
@@ -135,23 +130,26 @@ Still, when you require new Pro tools which involve interaction with maps, scene
 ### アドイン パターン
 
 <!--
-There are three customization patterns for Pro add-ins:
+There are four Pro extensibility patterns provided by the SDK:
 -->
-Pro アドインのカスタマイズ パターンは3つあります。
+SDK では、4 つの Pro 拡張パターンを提供しています。
 
 <!--
-* Traditional add-ins (.esriAddinX file) – which provide extensive Pro customization capabilities
+* Traditional add-ins (.esriAddinX file) – which provide extensive Pro customization capabilities to build new tools and functionality.
 
-* Solution Configurations (.proConfigX file) – which provide the capabilities of traditional add-ins, plus additional start-up capabilities for custom branding, UI and user experience.
+* Solution Configurations (.proConfigX file) – which provide all the capabilities of traditional add-ins, plus additional customization of the Pro UI and user experience.
 
-* Plugin Data Sources (.esriPlugin) - a specialized add-in pattern which allows developers to wrap custom (unsupported) data sources to allow them to be used in Pro. Consult [ProConcepts Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) and [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) for more information.
+* Plugin Data Sources (.esriPlugin) – a specialized add-in pattern which allows developers to build custom data source integration with Pro.  See the  [ProConcepts Plugin Datasources](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Plugin-Datasources) and the [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) documents for more information.
+
+* CoreHost Applications – another specialized pattern which allows developers to build stand-alone WPF and console apps with a subset of the Pro assemblies, for 64-bit geodatabase and geometry access.  See the [ProConcepts CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) document for information and resources.
 -->
-* 従来のアドイン (.esriAddinX ファイル) – 豊富なPro のカスタマイズ機能を提供します
+* 従来のアドイン (.esriAddinX ファイル) – 新しいツールと機能をビルドするための豊富なPro のカスタマイズ機能を提供します
 
-* ソリューション構成 (.proConfigX ファイル) – 従来のアドイン機能に加え、カスタムブランディング、UI、ユーザーエクスペリエンスのための、追加のスタートアップ機能を提供します。
+* ソリューション構成 (.proConfigX ファイル) – 従来のアドインの機能に加え、Pro の UI やユーザーエクスペリエンスをさらにカスタマイズすることができます。
 
-* Plugin データソース (.esriPlugin) - 開発者に（サポートされていない）カスタムデータソースをラップして、Proで使用できるようにする特殊なアドイン のパターンを提供します。詳細については、[ProConcepts Geodatabase](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) と [ProGuide Plugin Datasource](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) を参照してください。
+* プラグイン データ ソース (.esriPlugin) - 専用のアドイン パターンで、開発者は Pro とカスタム データ ソースの統合を構築できます。詳細については、[ProConcepts Plugin Datasources](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Plugin-Datasources) および [ProGuide Plugin Datasource](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) のドキュメントを参照してください。
 
+* CoreHost アプリケーション - もう一つの特殊なパターンで、開発者は 64 ビットのジオデータベースとジオメトリへのアクセスのために、Pro アセンブリのサブセットを使用してスタンドアロンの WPF とコンソール アプリを構築することができます。 情報とリソースについては、[ProConcepts CoreHost](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proconcepts-CoreHost) ドキュメントを参照してください。
 <!--
 The development of traditional add-ins are discussed in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) document, which introduces foundational concepts for new developers.
 -->
@@ -180,13 +178,15 @@ Solution Configurations are discussed in detail in the [ProConcepts Configuratio
 * _Control over add-ins_ – どのアドインをどのようにロードするかを選択することができます。
 
 <!--
-The following screenshot shows an example of a solution configuration, with a streamlined UI and workflow. This is the [ConfigWithMap solution configuration community sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) which is one of many [Pro SDK community samples](https://github.com/esri/arcgis-pro-sdk-community-samples) which are available for developers to build from.
+The following screenshot shows an example of a solution configuration, with a streamlined UI and workflow. This is the [ConfigWithMap solution configuration community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) which is one of many [Pro SDK community samples](https://github.com/esri/arcgis-pro-sdk-community-samples) which are available for developers to build from.
 -->
-次のスクリーンショットは、合理化された UI とワークフローを持つ ソリューション構成 の例を示しています。これは、開発者がビルドして利用できる多くの [Pro SDK community samples](https://github.com/esri/arcgis-pro-sdk-community-samples) の中の 1 つである [ConfigWithMap solution configuration community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) です。
+次のスクリーンショットは、合理化された UI とワークフローを持つ ソリューション構成 の例を示しています。これは、開発者がビルドして利用できる多くの [Pro SDK community samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) の中の 1 つである [ConfigWithMap solution configuration community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) です。
 
 ![Pro Solution Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Migrating-to-ArcGIS-Pro/ArcGIS%20Pro%20SDK%20-%20Solution%20configuration.jpg)
 
-<!--### Add-ins and Configurations compared-->
+<!--
+### Add-ins and Configurations compared
+-->
 ### アドイン と 構成 の比較
 
 <!--
@@ -232,11 +232,13 @@ Although only one solution configuration can be used per Pro session, the same P
 1つのPro セッションにつき 1つのソリューション構成 しか使用できませんが、同じPro セッションには複数のアドインを含めることができます。 これにより、Pro セッション内でより柔軟な拡張性のオプションを提供することができます。また、ソリューション構成 では、アドインの読み込み順序を定義できるため、Pro UI 内でアドインがどのように使用され、どのように表示されるかを制御することができます。  
 
 <!--
-This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.
+This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.
 -->
 これは、既存のアドインの機能を強化するために、あるいはアドインのセットにまたがって機能を段階的にリリースするために、複数のアドインを使用してソリューションを実装する方法についての話題が出てきます。 これについては、[ProConcepts Advanced Topics](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) のドキュメントで説明されています。
 
-<!--### Implementing Licensing-->
+<!--
+### Implementing Licensing
+-->
 ### ライセンスの実装
 
 <!--
@@ -258,7 +260,7 @@ ArcGIS Pro 専用のアドイン ライセンス手順を作成する場合は�
 
 <!--
 * Add-in:  Use the [IExtensionConfig](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10297.html) interface
-     * Resources:  [ProGuide: License Your Add-In](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
+     * Resources:  [ProGuide: License Your Add-In](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
 * Solution Configuration:  Use the [OnValidateLicense](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14872.html) method of the [ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) class
 -->
 * アドイン:  [IExtensionConfig](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10297.html) インターフェイスを使用
@@ -281,7 +283,9 @@ This section will provide general information on some of the key programming pat
 -->
 このセクションでは、開発者がPro アドインを書く際に使用する主要なプログラミング パターンについて一般的な情報を提供します。
 
-<!--### WPF and MVVM-->
+<!--
+### WPF and MVVM
+-->
 ### WPF と MVVM
 
 <!--
@@ -358,7 +362,7 @@ Pro SDK には、カスタム UI で使用できる多数のスタイル、ブ�
 
 * [ProGuide – Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – This ProGuide provides a walk-through of custom styling to support both light and dark themes.
 
-* [Custom Styling community sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.
+* [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.
 -->
 * [ProGuide Style Guide](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-style-guide) – このProGuide では、異なるWPF UI コントロールのそれぞれのスタイリングに関する考慮事項を説明しています。
 
@@ -368,7 +372,7 @@ Pro SDK には、カスタム UI で使用できる多数のスタイル、ブ�
 
 * [ProGuide – Applying Custom Styles](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – このProGuide では、ライトとダークの両方のテーマをサポートするカスタムスタイリングのウォークスルーを提供しています。
 
-* [Custom Styling community sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – このコミュニティ サンプルでは、ライトとダークの両方のテーマをサポートするようにスタイリングされたカスタム Pro ユーザー コントロールを備えたドックペインを提供しています。
+* [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – このコミュニティ サンプルでは、ライトとダークの両方のテーマをサポートするようにスタイリングされたカスタム Pro ユーザー コントロールを備えたドックペインを提供しています。
 
 <!--
 ## Transitioning to ArcGIS Pro
@@ -445,17 +449,17 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**Pro SDK Tutorials**](https://developers.arcgis.com/documentation/arcgis-add-ins-and-automation/arcgis-pro/#tutorials) - The Pro SDK tutorials offer an easy, walk-through format for getting started building add-ins with code samples.
 
-* [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – Samples are categorized by Pro functional area – Framework, Content, Editing, Geodatabase, Map Exploration and so on. Also, download the [sample dataset](https://github.com/esri/arcgis-pro-sdk-community-samples/releases) for use with the samples. There is a helpful guide on how to begin to use the samples [here](https://github.com/esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples).
+* [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – Samples are categorized by Pro functional area – Framework, Content, Editing, Geodatabase, Map Exploration and so on. Also, download the [sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) for use with the samples. There is a helpful guide on how to begin to use the samples [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples).
 
 * [**Pro SDK Snippets**](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets) – This is the full listing of code snippets (in this current github wiki) also by Pro functional area.
 
-* [**FAQ**](https://github.com/esri/arcgis-pro-sdk/wiki/FAQ) – Be sure to review the “Migration from 10x” section.
+* [**FAQ**](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ) – Be sure to review the “Migration from 10x” section.
 
 * [**The ArcGIS Pro SDK Group on the Esri Community**](https://community.esri.com/t5/arcgis-pro-sdk-questions/bd-p/arcgis-pro-sdk-questions) – This is the Pro SDK developer community space on the Esri Community.  Collaborate with the community, post your questions and search by keyword for existing threads from earlier posts which can help guide you to a quick answer.
 
 * [**API Reference**](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1.html) – The complete ArcGIS Pro API reference.
 
-* [**Videos**](https://www.youtube.com/playlist?list=PLN5okgNxFYJoxDAoJCctC2QHZJlluUfQN) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel.
+* [**Videos**](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel. Links are found in the Pro SDK Group.
 
 * [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – Instructor-led training is available in the 3-day Esri course "Extending ArcGIS Pro with Add-Ins".
 
@@ -465,7 +469,7 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**Pro SDK Tutorials**](https://developers.arcgis.com/documentation/arcgis-add-ins-and-automation/arcgis-pro/#tutorials) - Pro SDK のチュートリアルでは、コードサンプルを使ってアドインの構築を始めるための簡単なウォークスルー形式を提供しています。
 
-* [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – サンプルは、フレームワーク、コンテンツ、編集、ジオデータベース、地図探索など、Pro の機能領域ごとに分類されています。また、サンプルで使用するための[sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) もダウンロードしてください。サンプルを使い始める際の参考になるガイドがあります [here](https://github.com/esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples)。
+* [**Community Samples**](https://github.com/Esri/arcgis-pro-sdk-community-samples) – サンプルは、フレームワーク、コンテンツ、編集、ジオデータベース、地図探索など、Pro の機能領域ごとに分類されています。また、サンプルで使用するための[sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) もダウンロードしてください。サンプルを使い始める際の参考になるガイドがあります [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples)。
 
 * [**Pro SDK Snippets**](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets) – これはPro の機能領域でもあるコードスニペット（現在のgithub wikiでは）の完全なリストです。
 
@@ -475,7 +479,7 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**API Reference**](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1.html) – 完全な ArcGIS Pro API リファレンス。
 
-* [**Videos**](https://www.youtube.com/playlist?list=PLN5okgNxFYJoxDAoJCctC2QHZJlluUfQN) – Esri Developer Summit および User Conference で行われた Pro SDK のテクニカル セッションの録画はすべて、Esri Events チャンネルの YouTube で公開されています。
+* [**Videos**](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos) – Esri Developer Summit および User Conference で行われた Pro SDK のテクニカル セッションの録画はすべて、Esri Events チャンネルの YouTube で公開されています。リンクは Pro SDK グループにあります。
 
 * [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – インストラクターによるトレーニングは、3 日間の Esri コース「Extending ArcGIS Pro with Add-Ins」で受けることができます。
 
@@ -507,10 +511,9 @@ An important opportunity for providing your feedback is after you have conducted
 ### ArcGIS Marketplace
 
 <!--
-A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
+A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAdd-In), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
 -->
-ArcGIS ソリューションを検索できる [ArcGIS Marketplace](https://marketplace.arcgis.com/) にでは、[ArcGIS Pro アドイン](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn) のリスト、および [プロバイダーになる](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) 等に関する役立つ情報が提供されるようになりました。Esri パートナーで、Pro アドインを ArcGIS Marketplace に掲載することに興味がある場合は、Esri パートナー マネージャに連絡して詳細を確認してください。
-
+ArcGIS ソリューションを検索できる [ArcGIS Marketplace](https://marketplace.arcgis.com/) にでは、[ArcGIS Pro アドイン](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAdd-In) のリスト、および [プロバイダーになる](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) 等に関する役立つ情報が提供されるようになりました。Esri パートナーで、Pro アドインを ArcGIS Marketplace に掲載することに興味がある場合は、Esri パートナー マネージャに連絡して詳細を確認してください。
 
 
 

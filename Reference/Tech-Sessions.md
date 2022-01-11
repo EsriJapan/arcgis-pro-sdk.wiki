@@ -4,7 +4,7 @@
 <!--
 This document provides links to downloadable material covering any **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Spring or Berlin.  
 -->
-このドキュメントでは、パームスプリングまたはベルリンで開催された Esri Developer Summit で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
+このドキュメントでは、パームスプリングとベルリンで開催された Esri Developer Summit で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
 
 #### 2021 Palm Springs
 
@@ -44,6 +44,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/IntermediateEditing.zip) 
 * [Advanced Customization Patterns with a Focus on Categories](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/AdvancedCustomizationPatterns.zip) 
 
+
 #### 2019 Palm Springs
 
 * [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/Beginning%20Pro%20Customization%20and%20Extensibility.zip) 
@@ -81,3 +82,5 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [Raster API and Manipulating Pixel Blocks](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/RasterAPIandManipulatingPixelBlocks.zip) 
 * [Geodatabase API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/GeodatabaseAPI.zip) 
 * [Utility Network API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/UtilityNetworkAPI.zip) 
+
+
