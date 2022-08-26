@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
@@ -56,6 +56,11 @@ public AnnoSimpleConstructionTool()
   UseSnapping = true;
   // set the sketch type to point
   SketchType = SketchGeometryType.Point;
+  //Gets or sets whether the sketch is for creating a feature and should use the CurrentTemplate.
+  UsesCurrentTemplate = true;
+  //Gets or sets whether the tool supports firing sketch events when the map sketch changes. 
+  //Default value is false.
+  FireSketchEvents = true;
 }
 
 /// <summary>
@@ -90,7 +95,7 @@ In this construction tool, we will continue to use a SketchType of Point and pas
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Validate the UI by activating an annotation template. 
 
-![simpleAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
+![simpleAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
 
 Select the new construction tool and create some annotation features by digitizing points. Verify that the annotation text is orientated in a horizontal manner. Also note that the feature is created with the default text string of 'Text' and other attributes of the template including SymbolID.  
 
@@ -128,6 +133,8 @@ Open the AnnoAdvancedConstructionTool.cs file. In the constructor, change the Sk
       UseSnapping = true;
       // set the sketch type to line
       SketchType = SketchGeometryType.Line;
+      UsesCurrentTemplate = true;
+      FireSketchEvents = true;
     }
 ```
 
@@ -159,81 +166,90 @@ protected override async Task<bool> OnSketchModifiedAsync()
 
 Build the sample. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Activate an annotation template and ensure that the additional construction tool exists. Activate the Advanced Construction tool and verify that the sketch completes after digitizing two points.
 
-![AdvancedAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
+![AdvancedAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
 
 
 **Step 7**
 
-The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20420.html) method which uses an Inspector object.  In this example we will change 4 text attribute values; TextString, Color, VerticalAlignment and Underline in addition to setting the AnnotationClassID, SymbolID and Shape. 
+The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76072.html) method which uses an Inspector object.  In this example we will change 4 text attribute values; TextString, Color, VerticalAlignment and Underline in addition to setting the AnnotationClassID, SymbolID and Shape. 
 
-In order to supply AnnotationClassID and SymbolID values, the valid labels and symbols for the annotation feature class need to be determined.  The label and symbol collections can be retrieved by accessing the CIM definition of the annotation feature class.  The following code illustrates this
+In order to supply AnnotationClassID and SymbolID values, the valid labels and symbols for the annotation feature class need to be determined.  The label and symbol collections can be retrieved by accessing the CIM definition of the annotation feature class. These routines need to run on the MCT, so wrap in a QueuedTask.Run. The following code illustrates this
 
 ```cs
-   // get the anno layer
-   AnnotationLayer annoLayer = CurrentTemplate.Layer as AnnotationLayer;
-   if (annoLayer == null)
-     return false;
+   bool result = await QueuedTask.Run(() =>
+   {
+     // get the anno layer
+     AnnotationLayer annoLayer = CurrentTemplate.Layer as AnnotationLayer;
+     if (annoLayer == null)
+       return false;
 
-   // get the anno feature class
-   var fc = annoLayer.GetFeatureClass() as 
+     // get the anno feature class
+     var fc = annoLayer.GetFeatureClass() as 
                        ArcGIS.Core.Data.Mapping.AnnotationFeatureClass;
-   if (fc == null)
-     return false;
+     if (fc == null)
+       return false;
 
-   // get the featureclass CIM definition which contains the labels, symbols
-   var cimDefinition = fc.GetDefinition() as 
+     // get the featureclass CIM definition which contains the labels, symbols
+     var cimDefinition = fc.GetDefinition() as 
                         ArcGIS.Core.Data.Mapping.AnnotationFeatureClassDefinition;
-   var labels = cimDefinition.GetLabelClassCollection();
-   var symbols = cimDefinition.GetSymbolCollection();
+     var labels = cimDefinition.GetLabelClassCollection();
+     var symbols = cimDefinition.GetSymbolCollection();
 
-   // make sure there are labels, symbols
-   if ((labels.Count == 0) || (symbols.Count == 0))
-     return false;
+     // make sure there are labels, symbols
+     if ((labels.Count == 0) || (symbols.Count == 0))
+       return false;
+   });
 ```
 
 Find the label class required.  Typically this should match a particular subtype name or some other characteristic.  Each label class has an associated symbol.  This example attempts to find the label class that matches the current template name. Note this is not a very robust solution as user generated templates or templates which have been renamed will cause this to default to the first label class in the collection which may not be the expected result.  
 
 ```cs
-   // find the label class required
-   //   typically you would use a subtype name or some other characteristic
-
-   // use the first label class
-   var label = labels[0];
-   if (labels.Count > 1)
+   bool result = await QueuedTask.Run(() =>
    {
-     // find a label class based on template name 
-     foreach (var LabelClass in labels)
+       ....
+
+     // find the label class required
+     //   typically you would use a subtype name or some other characteristic
+
+     // use the first label class
+     var label = labels[0];
+     if (labels.Count > 1)
      {
-       if (LabelClass.Name == CurrentTemplate.Name)
+       // find a label class based on template name 
+       foreach (var LabelClass in labels)
        {
-         label = LabelClass;
-         break;
+         if (LabelClass.Name == CurrentTemplate.Name)
+         {
+           label = LabelClass;
+           break;
+         }
        }
      }
-   }
 
-   // each label has a textSymbol
-   // the symbolName *should* be the symbolID to be used
-   var symbolName = label.TextSymbol.SymbolName;
-   int symbolID = -1;
-   if (!int.TryParse(symbolName, out symbolID))
-   {
-     // int.TryParse fails - attempt to find the symbolName in the symbol collection
-     foreach (var symbol in symbols)
+     // each label has a textSymbol
+     // the symbolName *should* be the symbolID to be used
+     var symbolName = label.TextSymbol.SymbolName;
+     int symbolID = -1;
+     if (!int.TryParse(symbolName, out symbolID))
      {
-       if (symbol.Name == symbolName)
+       // int.TryParse fails - attempt to find the symbolName in the symbol collection
+       foreach (var symbol in symbols)
        {
-         symbolID = symbol.ID;
-         break;
+         if (symbol.Name == symbolName)
+         {
+           symbolID = symbol.ID;
+           break;
+         }
        }
      }
-   }
-   // no symbol?
-   if (symbolID == -1)
-     return false;
+     // no symbol?
+     if (symbolID == -1)
+       return false;
+
+   });
 ```
 
-Using the inspector object obtained from the **CurrentTemplate**, assign the AnnotationClassID and SymbolID fields with the appropriate values.
+Using the inspector object obtained from the **CurrentTemplate**, assign the AnnotationClassID and SymbolID fields with the appropriate values.  This code should also be within the QueuedTask.Run.
 
 ```cs
    // use the template's inspector object
@@ -254,7 +270,7 @@ Using the inspector object obtained from the **CurrentTemplate**, assign the Ann
 
 In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID** or **FeatureGlobalID** (if using a GlobalID relationship), **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. _All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are **optional**_. They are **not** guaranteed to exist (in the physical schema).  
 
-For this reason, the [AnnotationProperties class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20389.html) was introduced at ArcGIS Pro 2.2 which provides access to the text attributes of an annotation feature.  Obtain the AnnotationProperties class using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20519.html) method.  Set the individual text attributes and CIMTextGraphic shape as appropriate and then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html) method to assign the values back on to the Inspector object. 
+For this reason, the [AnnotationProperties class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) was introduced at ArcGIS Pro 2.2 which provides access to the text attributes of an annotation feature.  Obtain the AnnotationProperties class using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20519.html) method.  Set the individual text attributes and CIMTextGraphic shape as appropriate and then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20520.html) method to assign the values back on to the Inspector object. 
 
 ```cs    
    // get the annotation properties
@@ -285,7 +301,7 @@ Finally create the EditOperation class, and execute the feature creation.
 
    // create and execute using the inspector
    createOperation.Create(CurrentTemplate.Layer, inspector);
-   return createOperation.Execut();
+   return createOperation.Execute();
 ```
 
 So the complete OnSketchCompleteAsync method looks like below. 
@@ -407,7 +423,7 @@ protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
 }
 ```
 
-Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Use the second construction tool to create some new annotation features.  Note the text, color, vertical alignment and underlining of the created annotation text. Note also that the orientation of your digitized line changes the angle of the annotation text of the created feature. 
+Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Use the second custom construction tool to create some new annotation features.  Note the text, color, vertical alignment and underlining of the created annotation text. Note also that the orientation of your digitized line changes the angle of the annotation text of the created feature. 
 
 Close ArcGIS Pro and return to Visual Studio.
 

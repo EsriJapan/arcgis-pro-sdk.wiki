@@ -97,7 +97,7 @@
 * [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
 * [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
 * [Construct a Circular Arc - using a center point, angle and radius](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-angle-and-radius)<br>
-* [Construct a Circular Arc - using a center point and rotation angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-rotation-angle)<br>
+* [Construct an Elliptic Arc - using a center point and rotation angle](ProSnippets-Geometry#construct-an-elliptic-arc---using-a-center-point-and-rotation-angle)<br>
 * [Construct a Circular Arc - using a center point and orientation](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-orientation)<br>
 * [Construct a Circular Arc - using two segments and radius](ProSnippets-Geometry#construct-a-circular-arc---using-two-segments-and-radius)<br>
 * [Construct a Circle](ProSnippets-Geometry#construct-a-circle)<br>

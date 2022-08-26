@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -29,9 +29,11 @@ try
 {
   // TODO - substitute your own .esriTasks file to be opened
   string taskFile = @"c:\Tasks\Get Started.esriTasks";
-  System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+  //At 2.x -
+  //System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+  var guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
 
-  // TODO - retain the guid returned for use with CloseTaskAsync
+  // TODO - retain the guid returned for use with CloseTaskItemAsync
 }
 catch (OpenTaskException e)
 {
@@ -52,9 +54,11 @@ if (taskItem == null)
 try
 {
   // Open it
-  System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
+  //At 2.x -
+  //System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
+  var guid = await TaskAssistantFactory.Instance.OpenTaskItemAsync(taskItem.TaskItemGuid);
 
-  // TODO - retain the guid returned for use with CloseTaskAsync
+  // TODO - retain the guid returned for use with CloseTaskItemAsync
 }
 catch (OpenTaskException e)
 {
@@ -70,9 +74,14 @@ var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t
 if (taskItem == null)
   return;
 
-// close it
-// NOTE : The task item will also be removed from the project
-TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
+if (taskItem.IsOpen)
+{
+  // close it
+  // NOTE : The task item will also be removed from the project
+  //At 2.x -
+  //TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
+  TaskAssistantFactory.Instance.CloseTaskItemAsync(taskItem.TaskItemGuid);
+}
 
 ```
   
@@ -88,7 +97,9 @@ try
 {
   // export the task item to the c:\Temp folder
   string exportFolder = @"c:\temp";
-  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
+  //At 2.x -
+  //string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
+  string fileName = await TaskAssistantFactory.Instance.ExportTaskItemAsync(taskItem.TaskItemGuid, exportFolder);
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
 }
 catch (ExportTaskException e)
@@ -150,28 +161,36 @@ ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 // TODO - substitute your own .esriTasks file
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
 
-try
+string message = await QueuedTask.Run(async () =>
 {
-  // retrieve the task item information
-  TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
+  string msg = "";
+  try
+  {
+    // retrieve the task item information
+    //At 2.x -
+    //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
+    TaskItemInfo taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
 
-  string message = "Name : " + taskItemInfo.Name;
-  message += "\r\n" + "Description : " + taskItemInfo.Description;
-  message += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
-  message += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
+    msg = "Name : " + taskItemInfo.Name;
+    msg += "\r\n" + "Description : " + taskItemInfo.Description;
+    msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
+    msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
 
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
-}
-catch (OpenTaskException e)
-{
-  // exception thrown if task file doesn't exist or has incorrect format
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Information");
-}
-catch (TaskFileVersionException e)
-{
-  // exception thrown if task file does not support returning task information
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Information");
-}
+  }
+  catch (OpenTaskException e)
+  {
+    // exception thrown if task file doesn't exist or has incorrect format
+    msg = e.Message;
+  }
+  catch (TaskFileVersionException e)
+  {
+    // exception thrown if task file does not support returning task information
+    msg = e.Message;
+  }
+  return msg;
+});
+
+ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 ```
   
 ### Open a specific Task in a Task File - .esriTasks file
@@ -179,38 +198,48 @@ catch (TaskFileVersionException e)
 // TODO - substitute your own .esriTasks file to be opened
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
 
-try
+await QueuedTask.Run(async () =>
 {
-  // retrieve the task item information
-  TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
-
-  // find the first task
-  TaskInfo taskInfo = taskItemInfo.GetTasks().FirstOrDefault();
-
-  Guid guid = Guid.Empty;
-  if (taskInfo != null)
+  try
   {
-    // if a task exists, open it
-    guid = await TaskAssistantModule.OpenTaskAsync(taskFile, taskInfo.Guid);
+    // retrieve the task item information
+    //At 2.x -
+    //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
+    var taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
+
+    // find the first task
+    TaskInfo taskInfo = taskItemInfo.GetTasks().FirstOrDefault();
+
+    Guid guid = Guid.Empty;
+    if (taskInfo != null)
+    {
+      // if a task exists, open it
+      //At 2.x -
+      //guid = await TaskAssistantModule.OpenTaskAsync(taskFile, taskInfo.Guid);
+      guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile, taskInfo.Guid);
+    }
+    else
+    {
+      // else just open the task item
+      //At 2.x -
+      //guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+      guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
+    }
+
+    // TODO - retain the guid returned for use with CloseTaskItemAsync 
   }
-  else
+  catch (OpenTaskException e)
   {
-    // else just open the task item
-    guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+    // exception thrown if task file doesn't exist or has incorrect format
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+  }
+  catch (TaskFileVersionException e)
+  {
+    // exception thrown if task file does not support returning task information
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
   }
 
-  // TODO - retain the guid returned for use with CloseTaskAsync 
-}
-catch (OpenTaskException e)
-{
-  // exception thrown if task file doesn't exist or has incorrect format
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
-}
-catch (TaskFileVersionException e)
-{
-  // exception thrown if task file does not support returning task information
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
-}
+});
 ```
   
 ### Subscribe to Task Events

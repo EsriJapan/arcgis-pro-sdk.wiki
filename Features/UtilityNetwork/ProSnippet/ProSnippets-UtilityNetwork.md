@@ -4,10 +4,10 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -24,8 +24,8 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
   if (table.IsControllerDatasetSupported())
   {
     // Tables can belong to multiple controller datasets, but at most one of them will be a UtilityNetwork
-
     IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
+
     foreach (Dataset controllerDataset in controllerDatasets)
     {
       if (controllerDataset is UtilityNetwork)
@@ -38,10 +38,8 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
       }
     }
   }
-
   return utilityNetwork;
 }
-
 ```
   
 ### Get a Utility Network from a Layer
@@ -88,7 +86,6 @@ public static UtilityNetwork GetUtilityNetworkFromLayer(Layer layer)
   }
   return utilityNetwork;
 }
-
 ```
   
 
@@ -127,7 +124,6 @@ public static Row FetchRowFromElement(UtilityNetwork utilityNetwork, Element ele
 ### Create a utility network association
 ```cs
 // Create edit operation
-
 EditOperation editOperation = new EditOperation();
 editOperation.Name = "Create structural attachment association";
 
@@ -156,10 +152,10 @@ EditOperation editOperation = new EditOperation();
 editOperation.Name = "Create pole; create transformer bank; attach transformer bank to pole";
 
 // Create the transformer bank
-RowToken transformerBankToken = editOperation.CreateEx(transformerBankLayer, transformerBankAttributes);
+RowToken transformerBankToken = editOperation.Create(transformerBankLayer, transformerBankAttributes);
 
 // Create a pole
-RowToken poleToken = editOperation.CreateEx(poleLayer, poleAttributes);
+RowToken poleToken = editOperation.Create(poleLayer, poleAttributes);
 
 // Create a structural attachment association between the pole and the transformer bank
 RowHandle poleHandle = new RowHandle(poleToken);
@@ -171,7 +167,6 @@ editOperation.Create(poleAttachment);
 
 // Execute the EditOperation
 editOperation.Execute();
-
 
 ```
   
@@ -201,7 +196,10 @@ public static void GetTraverseAssociationsResultFromUpwardTraversalWithDepthLimi
   List<string> additionalFieldsToFetch = new List<string> { "ObjectId", "AssetName", "AssetGroup", "AssetType" };
 
   // Set downward traversal with maximum depth level of 3 
-  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 3) { AdditionalFields = additionalFieldsToFetch };
+  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 3) 
+  { 
+    AdditionalFields = additionalFieldsToFetch 
+  };
 
   // Get traverse associations result from the staring element up to depth level 3
   TraverseAssociationsResult traverseAssociationsResult = utilityNetwork.TraverseAssociations(startingElements, traverseAssociationsDescription);
@@ -210,15 +208,18 @@ public static void GetTraverseAssociationsResultFromUpwardTraversalWithDepthLimi
   IReadOnlyList<Association> associations = traverseAssociationsResult.Associations;
 
   // KeyValue mapping between involved elements and their field name-values 
-  IReadOnlyDictionary<Element, IReadOnlyList<AssociationElementFieldValue>> associationElementValuePairs = traverseAssociationsResult.AdditionalFieldValues;
+  //At 2.x - IReadOnlyDictionary<Element, IReadOnlyList<AssociationElementFieldValue>> associationElementValuePairs = traverseAssociationsResult.AdditionalFieldValues;
+  IReadOnlyDictionary<Element, IReadOnlyList<FieldValue>> associationElementValuePairs = 
+    traverseAssociationsResult.AdditionalFieldValues;
 
-  foreach (KeyValuePair<Element, IReadOnlyList<AssociationElementFieldValue>> keyValuePair in associationElementValuePairs)
+  foreach (KeyValuePair<Element, IReadOnlyList<FieldValue>> keyValuePair in associationElementValuePairs)
   {
     // Element 
     Element element = keyValuePair.Key;
 
     // List of field names and their values 
-    IReadOnlyList<AssociationElementFieldValue> elementFieldValues = keyValuePair.Value;
+    //At 2.x - IReadOnlyList<AssociationElementFieldValue> elementFieldValues = keyValuePair.Value;
+    IReadOnlyList<FieldValue> elementFieldValues = keyValuePair.Value;
   }
 }
 ```
@@ -234,7 +235,6 @@ using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDef
   Tier tier = domainNetwork.GetTier(tierName);
 }
 
-
 ```
   
 ### Update all dirty subnetworks in a tier
@@ -245,8 +245,6 @@ using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager
 
   mapView.Redraw(true);
 }
-
-
 
 ```
   
@@ -332,8 +330,6 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
   DownstreamTracer downstreamTracer = traceManager.GetTracer<DownstreamTracer>();
 }
 
-
-
 ```
   
 ### Create a Trace Argument
@@ -341,13 +337,11 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 IReadOnlyList<Element> startingPointList = new List<Element>();
 
 // Code to fill in list of starting points goes here...
-
 TraceArgument traceArgument = new TraceArgument(startingPointList);
 
 TraceConfiguration traceConfiguration = new TraceConfiguration();
 
 // Code to fill in trace configuration goes here...
-
 traceArgument.Configuration = traceConfiguration;
 
 ```
@@ -365,7 +359,7 @@ using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.Get
 
   // Combine these two comparisons together with "And"
   And lifecycleFilter = new And(inDesignNetworkAttributeComparison, inServiceNetworkAttributeComparison);
-
+  
   // Final condition stops traversal if Lifecycle <> "In Design" and Lifecycle <> "In Service"
   traceConfiguration.Traversability.Barriers = lifecycleFilter;
 }
@@ -383,8 +377,6 @@ using (NetworkAttribute loadNetworkAttribute = utilityNetworkDefinition.GetNetwo
   // Add this function to our trace configuration
   traceConfiguration.Functions = new List<Function>() { sumLoadFunction };
 }
-
- 
 
 ```
   
@@ -476,7 +468,6 @@ private void GetNamedTraceConfigurationsFromUtilityNetworkLayer(UtilityNetworkLa
     // Use NamedTraceConfiguration's object
   }
 }
-
 ```
   
 ### Trace a utility network using a named trace configuration
@@ -496,13 +487,41 @@ private void TraceUtilityNetworkUsingNamedTraceConfiguration(UtilityNetwork util
     IReadOnlyList<Result> upstreamTraceResults = upstreamTracer.Trace(upstreamTraceArgument);
   }
 }
-
 ```
   
 
 ## Network Diagrams
 
-### Get a list of inconsistent Network Diagrams
+### Get the Diagram Manager
+```cs
+using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+{
+  // Todo - do something
+}
+```
+  
+### Get Network Diagrams
+```cs
+using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+{
+  // get all the diagrams
+  IReadOnlyList<NetworkDiagram> diagrams = diagramManager.GetNetworkDiagrams();
+
+  // get a diagram by name
+  NetworkDiagram diagram = diagramManager.GetNetworkDiagram(diagrameName);
+
+  // get diagrams by extent
+  diagrams = diagramManager.GetNetworkDiagrams(extentOfInterest);
+
+  // get diagrams from a set of utility network feature GlobalIDs
+  diagrams = diagramManager.GetNetworkDiagrams(globalIDs);
+
+  // get diagrams from a set of utility network feature GlobalIDs within an extent
+  diagrams = diagramManager.GetNetworkDiagrams(extentOfInterest, globalIDs);
+}
+```
+  
+### Get a list of Network Diagrams with inconsistent ConsistencyState
 ```cs
 public List<NetworkDiagram> GetInconsistentDiagrams(UtilityNetwork utilityNetwork)
 {
@@ -535,11 +554,110 @@ public List<NetworkDiagram> GetInconsistentDiagrams(UtilityNetwork utilityNetwor
 }
 ```
   
-### Retrieve Diagram Elements
+### Open a diagram pane from a Network Diagram
 ```cs
-public void RetrieveDiagramElements(MapView mapView, NetworkDiagram networkDiagram)
+// Create a diagram layer from a NetworkDiagram (myDiagram)
+DiagramLayer diagramLayer = await QueuedTask.Run<DiagramLayer>(() =>
 {
+  // Create the diagram map
+  var newMap = MapFactory.Instance.CreateMap(myDiagram.Name, ArcGIS.Core.CIM.MapType.NetworkDiagram, MapViewingMode.Map);
+  if (newMap == null)
+    return null;
 
+  // Open the diagram map
+  var mapPane = ArcGIS.Desktop.Core.ProApp.Panes.CreateMapPaneAsync(newMap, MapViewingMode.Map);
+  if (mapPane == null)
+    return null;
+
+  //Add the diagram to the map
+  return newMap.AddDiagramLayer(myDiagram);
+});
+
+```
+  
+### Get Diagram from DiagramLayer
+```cs
+public void GetDiagram(DiagramLayer diagramLayer)
+{
+  // note - methods need to run on MCT
+
+  NetworkDiagram diagram = diagramLayer.GetNetworkDiagram();
+
+  // get the consistency state from the layer
+  DiagramLayerConsistencyState dlState = diagramLayer.ConsistencyState;
+
+  // or from the diagram
+  NetworkDiagramConsistencyState ndState = diagram.GetConsistencyState();
+}
+```
+  
+### Get Diagram Templates
+```cs
+public void RetrieveDiagramTemplates(UtilityNetwork utilityNetwork)
+{
+  using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+  {
+    // get all templates
+    IReadOnlyList<DiagramTemplate> templates = diagramManager.GetDiagramTemplates();
+
+    // get a template by name
+    DiagramTemplate template = diagramManager.GetDiagramTemplate(templateName);
+  }
+}
+```
+  
+### Get Network Diagrams from a Diagram Template
+```cs
+public void GetNetworkDiagramFromDiagramTemplates(UtilityNetwork utilityNetwork)
+{
+  using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+  {
+    // get the first templates
+    DiagramTemplate template = diagramManager.GetDiagramTemplates().FirstOrDefault();
+
+    // get the network diagrams fromt he template
+    IEnumerable<NetworkDiagram> diagrams = template.GetNetworkDiagrams();
+
+    // or get a network diagram by name
+    NetworkDiagram diagram = template.GetNetworkDiagram(diagrameName);
+  }
+}
+```
+  
+### Create a Network Diagram
+```cs
+public void CreateNetworkDiagram(UtilityNetwork utilityNetwork, IEnumerable<Guid> globalIDs)
+{
+  using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+  {
+    // get the template
+    DiagramTemplate template = diagramManager.GetDiagramTemplate(templateName);
+
+    // create the diagram
+    NetworkDiagram diagram = diagramManager.CreateNetworkDiagram(template, globalIDs);
+  }
+}
+```
+  
+### Get Network Diagram Information as JSON string
+```cs
+public void GetDiagramContent(UtilityNetwork utilityNetwork)
+{
+  using (DiagramManager diagramManager = utilityNetwork.GetDiagramManager())
+  {
+    // get a diagram by name
+    NetworkDiagram diagram = diagramManager.GetNetworkDiagram(templateName);
+
+    string json_content = diagram.GetContent(true, true, true, true);
+  }
+}
+
+```
+  
+### Get Diagram Elements
+```cs
+public void GetDiagramElements(MapView mapView, NetworkDiagram networkDiagram)
+{
   // Create a DiagramElementQueryByExtent to retrieve diagram element junctions whose extent
   // intersects the active map extent
 
@@ -551,10 +669,83 @@ public void RetrieveDiagramElements(MapView mapView, NetworkDiagram networkDiagr
   elementQuery.QueryDiagramContainerElement = false;
 
   // Use this DiagramElementQueryByExtent as an argument to the QueryDiagramElements method
-
   DiagramElementQueryResult result = networkDiagram.QueryDiagramElements(elementQuery);
 
+  // get the container, junction, edge elements
+  //    in this case result.DiagramJunctionElements and result.DiagramEdgeElements will be empty 
+  //    since elementQuery.QueryDiagramEdgeElement and elementQuery.QueryDiagramContainerElement are set to false
+  IReadOnlyList<DiagramContainerElement> containerElements = result.DiagramContainerElements;
 
+  IReadOnlyList<DiagramJunctionElement> junctionElements = result.DiagramJunctionElements;
+
+  IReadOnlyList<DiagramEdgeElement> edgeElements = result.DiagramEdgeElements;
+}
+```
+  
+### Get Diagram Aggregations
+```cs
+public void GetDiagramAggregation(NetworkDiagram networkDiagram)
+{
+  IReadOnlyList<DiagramAggregation> aggregations = networkDiagram.GetAggregations();
+  foreach (var aggregation in aggregations)
+  {
+    var type = aggregation.AggregationType;
+  }
+}
+```
+  
+### Find Diagram Features for a set of utility network rows
+```cs
+public void FindDiagramFeatures(NetworkDiagram diagram, List<Guid> globalIDs)
+{
+  FindDiagramFeatureQuery featureQuery = new FindDiagramFeatureQuery();
+  featureQuery.NetworkRowGlobalIDs = globalIDs;
+  featureQuery.AddAggregations = true;
+  featureQuery.AddConnectivityAssociations = true;
+  featureQuery.AddStructuralAttachments = true;
+
+  IReadOnlyList<FindResultItem> features = diagram.FindDiagramFeatures(featureQuery);
+  foreach (var findFeature in features)
+  {
+    long objectID = findFeature.ObjectID;
+    Guid guid = findFeature.GlobalID;
+    GeometryType geometryType = findFeature.GeometryType;
+    int sourceID = findFeature.SourceID;
+  }
+}
+```
+  
+### Find Utility Network Rows for a set of diagram features
+```cs
+public void FindDiagramRows(NetworkDiagram diagram, List<Guid> globalIDs)
+{
+  FindNetworkRowQuery rowQuery = new FindNetworkRowQuery();
+  rowQuery.DiagramFeatureGlobalIDs = globalIDs;
+  rowQuery.AddAggregations = true;
+
+  IReadOnlyList<FindResultItem> rows = diagram.FindNetworkRows(rowQuery);
+  foreach (var findRow in rows)
+  {
+    long objectID = findRow.ObjectID;
+    Guid guid = findRow.GlobalID;
+    GeometryType geometryType = findRow.GeometryType;
+    int sourceID = findRow.SourceID;
+  }
+}
+```
+  
+### Find Initial Network Rows Used to create a Network Diagram
+```cs
+public void FindInitialNetworkRows(NetworkDiagram diagram)
+{
+  IReadOnlyList<FindResultItem> rows = diagram.FindInitialNetworkRows();
+  foreach (var findRow in rows)
+  {
+    long objectID = findRow.ObjectID;
+    Guid guid = findRow.GlobalID;
+    GeometryType geometryType = findRow.GeometryType;
+    int sourceID = findRow.SourceID;
+  }
 }
 ```
   
@@ -562,7 +753,6 @@ public void RetrieveDiagramElements(MapView mapView, NetworkDiagram networkDiagr
 ```cs
 public void DiagramElementQueryResultAndNetworkDiagramSubsetClasses(Geodatabase geodatabase, DiagramManager diagramManager, string diagramName)
 {
-
   // Retrieve a diagram
   using (NetworkDiagram diagramTest = diagramManager.GetNetworkDiagram(diagramName))
   {
@@ -590,25 +780,36 @@ public void DiagramElementQueryResultAndNetworkDiagramSubsetClasses(Geodatabase 
 }
 ```
   
-### Open a diagram window from a Network Diagram
+### Editing Network Diagram
 ```cs
-// Create a diagram layer from a NetworkDiagram (myDiagram)
-DiagramLayer diagramLayer = await QueuedTask.Run<DiagramLayer>(() =>
+public void EditDiagram(NetworkDiagram diagram, List<Guid> globalIDs)
 {
-  // Create the diagram map
-  var newMap = MapFactory.Instance.CreateMap(myDiagram.Name, ArcGIS.Core.CIM.MapType.NetworkDiagram, MapViewingMode.Map);
-  if (newMap == null)
-    return null;
+  //     These routines generate their own editing transaction, and therefore cannot be wrapped
+  //     in a separate transaction. Because the editing performed by these routines cannot
+  //     be undone, thise routines can also not be called within an editing session. All
+  //     edits in the current edit session must be saved or discarded before calling these
+  //     routines.
 
-  // Open the diagram map
-  var mapPane = ArcGIS.Desktop.Core.ProApp.Panes.CreateMapPaneAsync(newMap, MapViewingMode.Map);
-  if (mapPane == null)
-    return null;
+  // refresh the diagram - synchronizes it based on the latest network topology
+  diagram.Update();
 
-  //Add the diagram to the map
-  return newMap.AddDiagramLayer(myDiagram);
-});
+  // append features to the diagram
+  diagram.Append(globalIDs);
 
+  // overite the diagram with a set of features 
+  diagram.Overwrite(globalIDs);
+
+  NetworkDiagramInfo info = diagram.GetDiagramInfo();
+  if (info.CanExtend)
+  {
+    diagram.Extend(NetworkDiagramExtendType.ExtendByContainment);
+
+    // or extend for only a set of utility network globalIDs
+    diagram.Extend(NetworkDiagramExtendType.ExtendByContainment, globalIDs);
+  }
+  // delete a diagran
+  diagram.Delete();
+}
 ```
   
 

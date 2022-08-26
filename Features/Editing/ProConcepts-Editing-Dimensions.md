@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 ### In this topic
@@ -34,7 +34,7 @@ The key coordinates for a dimension feature are the begin and end points, the di
 
 The begin and end dimension points define the dimension's measurement points. The dimension line point determines the height of the dimension line above the baseline. And the text point defines a custom text location.  In many situations the text point x and y are null, meaning that the text is at it's default location - the midpoint of the baseline. 
 
-![dimension](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Dimensions.png "Dimensions")
+![dimension](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Dimensions.png "Dimensions")
 
 ## Dimension Style Classes
 
@@ -66,7 +66,7 @@ If you find over time, that the styles created do not contain the properties you
 
 ## Accessing Dimensions
 
-By default, dimension feature classes are created with a predefined set of system fields. These fields are guaranteed to exist in the physical schema and cannot be deleted by the user.  Because of this, it is possible to use the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9684.html) object to access or modify dimension features as you would with standard geodatabase features.  
+By default, dimension feature classes are created with a predefined set of system fields. These fields are guaranteed to exist in the physical schema and cannot be deleted by the user.  Because of this, it is possible to use the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) object to access or modify dimension features as you would with standard geodatabase features.  
 
 ### Creating Dimension Features
 
@@ -156,7 +156,7 @@ Modifying dimension features should follow similar patterns to modifying point, 
    // get the dimension feature class
    var fc = dimLayer.GetTable() as ArcGIS.Core.Data.Mapping.DimensionFeatureClass;
    if (fc == null)
-     return false;
+     return;
 
    // get the featureclass definition which contains the style collections
    var cimDefinition = fc.GetDefinition() as ArcGIS.Core.Data.Mapping.DimensionFeatureClassDefinition;
@@ -167,7 +167,7 @@ Modifying dimension features should follow similar patterns to modifying point, 
      return;
 
    // load the inspector with a feature
-   var insp = new Inspector(true);
+   var insp = new Inspector();
    insp.Load(dimLayer, oids);
    string oldStyleID = insp["styleID"].ToString();
 
@@ -201,7 +201,7 @@ Similar to editing of other geometry types, you can load multiple dimension feat
 
 ### Creating Dimension Templates
 
-The Inspector class is also the recommended pattern for creating dimension templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  
+The Inspector class is also the recommended pattern for creating dimension templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73928.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  
 
 ```cs
    // must be executed on the MCT - wrap in a QueuedTask.Run
@@ -210,8 +210,8 @@ The Inspector class is also the recommended pattern for creating dimension templ
    insp = new Inspector();
    insp.LoadSchema(dimLayer);
 
-   // set up the StyleID fields - required field
-   // ok to access them this way - they are guaranteed to exist
+   // set up the StyleID field - required field
+   // ok to access the field this way - it is guaranteed to exist
    insp["StyleID"] = style.ID;
 
    // set default values for other dimension fields as necessary using Inspector

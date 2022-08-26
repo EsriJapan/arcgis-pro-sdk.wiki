@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 ArcGIS Pro add-in, configurations, and plug-in archive files can be digitally signed to improve security in cases where they are published and shared among users. With digitally signed add-in/configuration/plug-in files, you can confirm the source of the file and verify that the original file contents were not modified after the signature was applied. However, the presence of a digital signature does not signify that the archive is free of program errors.
@@ -41,7 +41,7 @@ To keep an enterprise network secure from unauthorized use, system administrator
 
 Organizations will sometimes need to deploy policies within their network to load only certain type of add-ins. This can be done by executing the ArcGIS Pro installation program with a command line switch.  Note: You need admin rights to perform this task. 
 
-Refer to <a href="http://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-installation-administration.htm" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
+Refer to <a href="https://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-installation-administration.htm" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
 
 #### Configure security policies for add-ins using ArcGIS Pro
 
@@ -49,7 +49,7 @@ The Add-In Manager dialog box—accessible from ArcGIS Pro, by clicking  Project
 
 Along with other add-in file information, the digital signature status displays in the area indicated in the following screen capture:
 
-![Add-in-manager](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
+![Add-in-manager](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
 
 The signature status is determined as shown in the following table and applies to all add-ins, configuration, and plug-ins equally:
 
@@ -65,7 +65,7 @@ On the Options tab of the Add-In Manager dialog box, users can view and change o
 * Require add-ins to be digitally signed by a trusted publisher
 * Load all add-ins without restrictions (least secure)
 
-![add-in-manager-options.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
+![add-in-manager-options.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
 
 Users without administrator privileges cannot modify these settings in a way that makes 
 the system less secure than the settings an administrator has already established on 
@@ -75,7 +75,7 @@ the machine. Options that are not available to non-administrators are disabled o
 
 Although add-ins can be installed by copying them to an appropriate well-known folder, doing so without first verifying the source and contents of the file is not recommended. Double-clicking an add-in file link (or configuration or plug-in) from within a web browser, an email client, or Windows Explorer automatically opens the Esri ArcGIS Add-in Installation Utility dialog box. 
 
-![Add-Installation Utility](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
+![Add-Installation Utility](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
 
 This dialog box displays pertinent add-in information, such as its name, date, author, version, and description. If the add-in file is digitally signed, signature information also displays in this dialog box. If any of the presented information is unsatisfactory, the installation process can be cancelled by the user and the add-in file will not be installed.
 
@@ -88,14 +88,10 @@ A secure add-in file must have at least one digital signature that is valid and 
 The utility, ArcGISSignAddIn.exe, is provided in the ArcGIS Pro installation folder and can be used to sign add-ins. To use this utility, you must have a Personal Information Exchange (.pfx) file that stores the ITU X.509 certificate containing both public and private encryption keys. To learn more about how to create a .pfx file, read <a href="http://msdn.microsoft.com/en-us/library/windows/hardware/ff549703(v=vs.85).aspx" target="_blank">Personal Information Exchange (.pfx) Files</a> on MSDN. The utility can also be used to view or remove existing digital signatures. The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visual Studio ArcGIS Pro add-in project to sign your add-in during the post build process (substitute configuration or plug-in for "add-ins"):
 
 **Step 1** <br>
-Open your ArcGIS Pro add-in project in Visual Studio. Right-click the project context menu and choose Unload Project. <br>
-![unload-project.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/unload-project.png)
+Open your ArcGIS Pro add-in project in Visual Studio. Right-click the project context menu and choose Edit Project. <br>
+![unload-project.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
 
 **Step 2**<br>
-Right-click the project context menu again and choose Edit Project. The .csproj or .vbproj file opens in the Visual Studio editor.
-![edit-project.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
-
-**Step 3**<br>
 Add the following lines of code to the bottom of the project file before the closing project tag `</Project>`. 
 
 * Replace the path in the sample command below to your .pfx file on disk and use the password that has been assigned to the .pfx file.
@@ -104,24 +100,27 @@ Add the following lines of code to the bottom of the project file before the clo
 **Note:** In the code snippet below, note that if you are signing an add-in the file passed to ArcGISSignAddIn.exe should be `<Add-inName>.esriAddinX`. If you are signing a configuration, the file passed to ArcGISSignAddIn.exe should be `.proConfigX`. If you are signing a plug-in, the file passed to ArcGISSignAddin.exe should be `.esriPlugin`.
  
 ```xml
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  ...
+...
   <Import Project="C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets" 
-                                                                       Condition="... />
-  <!-- To modify your build process, add your task inside one of the targets below and 
-       uncomment it. Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>  
-   -->
-  <Target Name="AfterBuild" DependsOnTargets="PackageArcGISContents">
+     Condition="Exists('C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets') AND 
+                                                  !Exists('Esri.ArcGISPro.Extensions.targets')" />
+  <Target Name="SignAddIn" AfterTargets="PackageArcGISContents">
     <!--Replace the path in the sample command below to your pfx file on disk and use the 
         password that has been assigned to the pfx file.  Confirm that the path to ArcGIS 
         Pro bin folder matches your installation location.-->
-    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s" />
+    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; 
+            $(TargetDir)$(TargetName).esriAddInX /c:C:\DigitalSignatures\my.pfx /p:*** /s" />
   </Target>
 </Project>
 
 ```
+**Note:** ArcGISSignAddIn also allows you to sign your add-in using a certificate from the Windows Certificate Store. To use a certificate from the Windows Certification Store, please use this command line:
 
-**Step 4**<br>
-Click the Save button to save the project file. Right-click the project in the Solution Explorer and select Reload Project. Your add-in will now be digitally signed whenever you build your project.
+```
+"C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" 
+        <Full Path to esriAddInX file> /n:"<subject of the signing certificate>"
+```
+
+
+**Step 3**<br>
+Click the Save button to save the project file. Your add-in will now be digitally signed whenever you build your project.

@@ -3,15 +3,12 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This guide will discuss defining custom Project and Application level settings using the Pro SDK.  Project and Application settings can be accessed off the Options property page dialog, via Options on the Pro backstage. 
-
-![ProjectSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
-
 
 **In this Topic**  
  * Creating [custom project settings](#Custom-project-settings)
@@ -21,8 +18,8 @@ This guide will discuss defining custom Project and Application level settings u
 ### Custom project settings
 Custom project settings are saved within a Pro project. The Pro SDK provides two overrides off the `Module` class to allow you to read and write custom settings to/from the project respectively: 
 
- * `OnReadSettingsAsync` to read your settings &#40;[topic10521.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10521.html)&#41;
- * `OnWriteSettingsAsync` to write your settings &#40;[topic10522.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10522.html)&#41;
+ * `OnReadSettingsAsync` to read your settings &#40;[topic10521.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10521.html)&#41;
+ * `OnWriteSettingsAsync` to write your settings &#40;[topic10522.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10522.html)&#41;
 
 `OnReadSettingsAsync` is called on your Module by the Framework whenever a project is opened. Use the passed in `ModuleSettingsReader` to access your settings, stored as key/value pairs. `OnWriteSettingsAsync` is called each time the project is saved. Use the passed in `ModuleSettingsWriter` to persist your values as strings.
 
@@ -52,7 +49,7 @@ In the first part of this guide, we will add a property page to the Pro Options,
 
 These settings will be saved with each project and restored whenever a project that contains them is opened.  
 
-![ProjectSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
+![ProjectSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings2.png "Project Settings")
 
 #### Step 1: Creating the Module add-in project:
 Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](../../arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
@@ -60,7 +57,7 @@ Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSett
 #### Step 2: Creating the project settings "View" and "ViewModel"
 * Add an ArcGIS Pro Property sheet item using the Pro SDK item templates to your add-in project.  Name the sheet ProjectSettings.xaml.  Its View Model, ProjectSettingsViewModel.cs, will be automatically created by the template. 
 
-Note that the ProjectSettingsViewModel class derives from [ArcGIS.Desktop.Framework.Contracts.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10557.html) base class. 
+Note that the ProjectSettingsViewModel class derives from [ArcGIS.Desktop.Framework.Contracts.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html) base class. 
 
 #### Step 3: Modify the ProjectSettings Property Sheet  
 
@@ -160,7 +157,7 @@ ProjectSettingsViewModel.cs:
     }
 ``` 
 
-Notice that, if any of our properties are changed, we set our `IsModified` flag to be true. This signals to the containing property page that our content has been changed. Refer to [topic10573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10573.html).
+Notice that, if any of our properties are changed, we set our `IsModified` flag to be true. This signals to the containing property page that our content has been changed. Refer to [topic10573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10573.html).
 
 #### Step 5: Add the Property Page to the Project Options in the Config.daml
 
@@ -187,7 +184,7 @@ Your completed DAML should look like this:
 
 The caption of our page is "Sample Project Settings". This is the caption that will appear in the list of Project property pages.  
 
-![ProjectSettingsDAML](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettingsDaml.png "Project Settings DAML")
+![ProjectSettings2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings.png "Project Settings")
 
 Note: Setting the `group` attribute to “Application” would add our property page to the __Application__ section of the Options dialog. We will see that in the second half of the guide.
 
@@ -205,7 +202,7 @@ Module1.cs
         }
 ```
 
-* Override the [OnReadSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10521.html) method. Framework will invoke this method on our Module when the project is opened or at any time when Pro reads the project settings.   
+* Override the [OnReadSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10521.html) method. Framework will invoke this method on our Module when the project is opened or at any time when Pro reads the project settings.   
 
 ```cs
         private bool hasSettings = false;
@@ -232,7 +229,7 @@ Module1.cs
         }
 ```
 
-* Override the [OnWriteSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10522.html) method. Framework calls this method on our Module any time project settings are to be saved.
+* Override the [OnWriteSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10522.html) method. Framework calls this method on our Module any time project settings are to be saved.
 
 ```cs
         protected override Task OnWriteSettingsAsync(ModuleSettingsWriter settings){
@@ -335,11 +332,15 @@ If you save the project, check that when you re-open it, your persisted values a
 
 To reset your custom settings when a project _without_ custom settings is opened, either set them back (to defaults) on the `ProjectClosedEvent` or when it opens, on the `ProjectOpenedEvent`. `OnReadSettingsAsync` is only called if a project contains custom settings for your Module. It is called __before__ `ProjectOpenedEvent`.
 
-We will use `ProjectClosedEvent` &#40;[topic9265.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9265.html)&#41; to reset our `hasSettings` flag and `ProjectOpenedEvent` &#40;[topic9319.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9319.html)&#41; to set the defaults if `OnReadSettingsAsync` was not called. 
+We will use `ProjectClosedEvent` &#40;[topic9265.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9265.html)&#41; to reset our `hasSettings` flag and `ProjectOpenedEvent` &#40;[topic9319.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9319.html)&#41; to set the defaults if `OnReadSettingsAsync` was not called. 
 
 Add the following code to your Module1.cs class:
 
 ```cs
+  //Add this using to the top of the source file
+  using ArcGIS.Desktop.Core.Events;
+  ...
+
 
   private Module1() {
       ProjectOpenedEvent.Subscribe(OnProjectOpen);
@@ -365,8 +366,6 @@ Add the following code to your Module1.cs class:
 ArcGIS Pro Application level custom settings can be added to the existing Pro application settings via a .NET application settings file. Settings are modified via a .NET Properties.Settings class that we will define with our own custom properties and values. Settings are persisted to a user.config file in the logged-on user’s AppData folder and will be read at add-in initialization when the Settings class instance (in your add-in) is instantiated. Settings are saved when you explicitly call “save” on your Settings class instance (e.g. in response to a user changing settings on your custom application property sheet).
 
 Note: The steps below assume you have previously added the custom Project settings page to the Project options as described in the first part of this Guide, or have familiarized yourself with those steps.
-
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettings.png" width="400">
 
 #### Step 1: Creating the application settings "View" and "ViewModel"  
 
@@ -452,26 +451,29 @@ Set the `group` attribute of the page element to `group="Application"`
 
 ```
 
-![ApplicationSettingsDAML](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettingsDaml.png "Application Settings DAML")
+![ApplicationSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/AppSettings.png "Application Settings DAML")
 
-#### Step 4: Add a Settings.settings file to define the user preferences to ArcGIS Pro's user.config file
+(You may have to scroll the Application options to see your custom entry)
 
-The settings defined in the the ApplicationSettings and ApplicationSettingsViewModel will be configured in the add-in project's Settings.settings file. The .NET Framework allows you to store Application settings dynamically via a user.config file in the current user's "AppData" location &#40;[Managing Application Settings (.NET)](https://docs.microsoft.com/en-us/visualstudio/ide/managing-application-settings-dotnet)&#41;
+#### Step 4: Add a Settings.settings file (or "Settings1.settings" which is the default) to define the user preferences to ArcGIS Pro's user.config file
 
-Any Application settings user.config file stored in the AppData location for ArcGISPro.exe will be read, at startup, by Application .NET property settings classes. For Pro, this location would be similar to `C:\Users\[UserName]\AppData\Roaming\ESRI\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. Your add-in's Settings.Settings class would be initialized when the Add-in is initialized.
+The settings defined in the the ApplicationSettings and ApplicationSettingsViewModel will be configured in the add-in project's Settings1.settings file. The .NET Framework allows you to store Application settings dynamically via a user.config file in the current user's "AppData" location &#40;[Managing Application Settings (.NET)](https://docs.microsoft.com/en-us/visualstudio/ide/managing-application-settings-dotnet)&#41;
+
+Any Application settings user.config file stored in the AppData location for ArcGISPro.exe will be read, at startup, by Application .NET property settings classes. For Pro, this location would be similar to `C:\Users\[UserName]\AppData\Roaming\ESRI\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. Your add-in's Settings.Settings class (or Settings1.Settings if you used the default name) will be initialized when the Add-in is initialized.
 
 * Add a new item to the project of type "Settings". 
 * Enter the new custom application settings defined in the ApplicationSettings and ApplicationSettingViewModel into the Settings files as follows:
 
- ![Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
-* Note: ArcGIS Pro 2.6 and higher stores all settings in the user.config file located in the "**Roaming**" folder in AppData. In previous versions, user.config file was located in the "_Local_" folder in the AppData.  In order to use the Roaming folder to store your custom application settings, make sure the "Roaming" attribute of your settings is set to **true** (the "Scope" remains as 'User'):
- ![Roaming](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
+ ![Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
+
+* ArcGIS Pro stores all settings in the user.config file located in the "**Roaming**" folder in AppData (In earlier versions - pre 2.6 - the user.config file was located in the "_Local_" folder in the AppData).  To use the Roaming folder to store your custom application settings, make sure the "Roaming" attribute of each of your settings properties is set to **true** (the "Scope" remains as 'User'):
+ ![Roaming](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
 
 Visual studio will automatically generate a `Settings` class for you, with those properties, that derives from `System.Configuration.ApplicationSettingsBase`.
 
 #### Step 5: Implement the application settings property page overrides  
 
-The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10557.html). This class exposes overrides that can be called when the Property Sheet is Initialized, Committed and Cancelled. 
+The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html). This class exposes overrides that can be called when the Property Sheet is Initialized, Committed and Cancelled. 
 
 * In the ApplicationSettingsViewModel .cs access the `Settings` class instance and populate the application settings using the Initialize override.
 
@@ -480,7 +482,11 @@ The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](ht
 
         protected override Task InitializeAsync() {
             // get the default settings
-            CustomSettings.Properties.Settings settings = CustomSettings.Properties.Settings.Default;
+            var settings = CustomSettings.Properties.Settings.Default;
+            //or var settings = ProAppModule1.Settings1.Default; 
+            //or var settings = ..... MySettingsClass.Default;
+            //etc.
+            //- depends on the name of your addin default namespace and settings class
 
             // assign to the values binding to the controls
             _generalSetting = settings.GeneralSetting;
@@ -510,7 +516,11 @@ The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](ht
         protected override Task CommitAsync() {
             if (IsDirty()) {
                 // save the new settings
-                CustomSettings.Properties.Settings settings = CustomSettings.Properties.Settings.Default;
+                var settings = CustomSettings.Properties.Settings.Default;
+               //or var settings = ProAppModule1.Settings1.Default; 
+              //or var settings = ..... MySettingsClass.Default;
+              //etc.
+              //- depends on the name of your addin default namespace and settings class
 
                 settings.GeneralSetting = GeneralSetting;
                 settings.OtherSetting = OtherSetting;
@@ -533,41 +543,34 @@ When you stop and restart the application, your "Sample App Settings" page shoul
 Custom application settings can be persisted across multiple versions of Pro. These are the steps to persist the custom application settings:
 
 * In Visual Studio, open the Settings file in Designer mode.
-* Add a new property of type "bool" called UpgradeNeeded. Set its default value to True.
+* Add an additional property of type "bool" called UpgradeNeeded. Set its default value to True. Be sure to set its **Roaming** property to **True** also.
 * Click the "View Code" button.
-     ![ViewCode](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ViewCode.png "ViewCode")
-* A Settings.cs class file is created.  In the class constructor, add this code snippet:
-     ```cs
-      if (UpgradeNeeded)
-       {
-            UpgradeNeeded = false;
-            Save();
-            Upgrade();
-       }
-     ```
-* When you upgrade to a newer version of ArcGIS Pro, the values of the two application settings - IsOtherExpanded and GeneralSetting will be persisted to the newer version.
+     ![ViewCode](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ViewCode.png "ViewCode")
+* A Settings.cs class file (or Settings1.cs depending on the name of your settings) is created.  In the class constructor, add this code snippet:
+```cs
+
+if (UpgradeNeeded)
+    {
+       UpgradeNeeded = false;
+       Save();
+       Upgrade();
+    }
+```
+
+The completed constructor should look similar to:
+
+ ```cs
+  internal sealed partial class Settings  {
+
+  public Settings() {
+    if (UpgradeNeeded)
+    {
+       UpgradeNeeded = false;
+       Save();
+       Upgrade();
+    }
+ }
+```
+* Now, when you upgrade to a newer version of ArcGIS Pro, the values of the two application settings - IsOtherExpanded and GeneralSetting will be persisted to the newer version.
 
 To see a sample with a complete workflow download the [BackStage_PropertyPage sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/BackStage_PropertyPage) from the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples).
-
-### Update existing add-ins to store custom application settings in the Roaming profile
-
-With the ArcGIS Pro 2.6 release, custom application settings are now supported for the "Roaming" profile. Specifically, this means a user's user.config file will now be stored and used from the "Roaming" folder in AppData. The exact location would be similar to `C:\Users\[UserName]\AppData\Roaming\ESRI\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. In previous versions, the user.config file was always located in the "Local" folder in AppData.
-
-**Migrating Add-ins to use the Roaming profile**  
-
-If you have existing add-ins that were authored with versions of Pro older than 2.6 that use custom application settings, and you want to move those settings from the Local to the Roaming profile, please use the following procedure (note: for existing add-ins that continue to use the 'Local' profile, the application will _continue_ to read and honor your custom properties (from Local) as normal. Migrating to Roaming is **not** required):
-
-* In your add-in or configuration project, change the Roaming property attribute of the custom setting to be **True**.
- ![Roaming](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
-* Install Pro 2.6 (or newer version). All the properties in the Local\User.config will migrate to Roaming\user.config _the first time you launch Pro_.
-* **Note:** If Pro 2.6 (or newer version) has already been launched _before_ the change in the add-in was made:
-    * Delete HKEY_CURRENT_USER\Software\ESRI\ArcGISPro\Settings\UserConfigMovedToRoaming key or set its value to 0.
-    * Delete or rename the user.config in the Roaming folder. Launch Pro 2.6 or the newer version _again_. The registry key change will trigger Pro to migrate the settings from the Local\user.config to the Roaming\user.config.
-
-
-### In conclusion  
-
-With the help of the ArcGIS Pro SDK you are able to create your own custom Project settings.  A Property sheet is created using XAML and the settings are defined in the ViewModel as public properties. The View Model also writes/reads these settings to a dictionary. The [Module class’](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10500.html) overrides [OnReadSettings
-Async](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10521.html) and [OnWriteSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10522.html) are then used to read and write these settings via the dictionary when a project is opened or saved.  
-
-Using the MVVM pattern you can also create an Application level custom settings for the current user. Application settings uses the standard .NET Settings mechanism to store our custom application settings in a config file that will be read by the parent application for the current logged-on user.

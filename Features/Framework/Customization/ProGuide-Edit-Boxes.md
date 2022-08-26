@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 ##### In this topic
@@ -13,6 +13,7 @@ Visual Studio: 2017, 2019
 * [How to declare an Edit box](#how-to-declare-an-edit-box)<br>
 * [Control the enabled state of an Edit box using a condition](#control-the-enabled-state-of-an-edit-box-using-a-condition)<br>
 * [Restricting entered text to a particular data type](#restricting-entered-text-to-a-particular-data-type)<br>
+* [Setting an edit hint](#setting-an-edit-hint)<br>
 * [Setting the initial value](#setting-the-initial-value)<br>
 * [Providing validation](#providing-validation)<br>
 
@@ -87,6 +88,17 @@ The editBox control provides a **dataType** attribute that allows the control to
 <editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
                  smallImage="Images\GenericButtonBlue16.png" dataType="string"
                  sizeString="123456789" >
+   <tooltip heading="">
+       Type filter text.<disabledText></disabledText>
+   </tooltip>
+</editBox>
+```
+### Setting an edit hint
+Use the **editHint** attribute to display a descriptive text label within the item when it's empty.
+```xml
+<editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
+                 smallImage="Images\GenericButtonBlue16.png" dataType="string"
+                 sizeString="1234567890123456789012" editHint="(Enter text)">
    <tooltip heading="">
        Type filter text.<disabledText></disabledText>
    </tooltip>

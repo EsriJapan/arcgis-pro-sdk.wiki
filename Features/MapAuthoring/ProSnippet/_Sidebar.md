@@ -54,6 +54,7 @@
 * [Apply Symbology to a layer from a Layer file](ProSnippets-MapAuthoring#apply-symbology-to-a-layer-from-a-layer-file)<br>
 * [Add a WMS service](ProSnippets-MapAuthoring#add-a-wms-service)<br>
 * [Add a WFS Service](ProSnippets-MapAuthoring#add-a-wfs-service)<br>
+* [Adding and changing styles for WMS Service Layer](ProSnippets-MapAuthoring#adding-and-changing-styles-for-wms-service-layer)<br>
 * [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
@@ -66,11 +67,13 @@
 #### [Working with Layers](ProSnippets-MapAuthoring#working-with-layers)
 
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
+* [Get a layer of a certain geometry type](ProSnippets-MapAuthoring#get-a-layer-of-a-certain-geometry-type)<br>
 * [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
 * [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
 * [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
+* [Change layer visibility, editability, snappability](ProSnippets-MapAuthoring#change-layer-visibility-editability-snappability)<br>
 * [Create a Lyrx file](ProSnippets-MapAuthoring#create-a-lyrx-file)<br>
-* [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
+* [Count the features selected on a layer](ProSnippets-MapAuthoring#count-the-features-selected-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
@@ -91,6 +94,7 @@
 
 * [Set zoom level for Attribute Table](ProSnippets-MapAuthoring#set-zoom-level-for-attribute-table)<br>
 * [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
+* [Move to a particular row](ProSnippets-MapAuthoring#move-to-a-particular-row)<br>
 
 #### [Metadata](ProSnippets-MapAuthoring#metadata)
 
@@ -111,10 +115,15 @@
 * [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
 * [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
 
-#### [Elevation Surface](ProSnippets-MapAuthoring#elevation-surface)
+#### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
 
+* [Create a scene with a ground surface layer](ProSnippets-MapAuthoring#create-a-scene-with-a-ground-surface-layer)<br>
 * [Create a New Elevation Surface](ProSnippets-MapAuthoring#create-a-new-elevation-surface)<br>
 * [Set a custom elevation surface to a Z-Aware layer](ProSnippets-MapAuthoring#set-a-custom-elevation-surface-to-a-z-aware-layer)<br>
+* [Add an elevation source to an existing elevation surface layer](ProSnippets-MapAuthoring#add-an-elevation-source-to-an-existing-elevation-surface-layer)<br>
+* [Get the elevation surface layers and elevation source layers from a map](ProSnippets-MapAuthoring#get-the-elevation-surface-layers-and-elevation-source-layers-from-a-map)<br>
+* [Find an elevation surface layer](ProSnippets-MapAuthoring#find-an-elevation-surface-layer)<br>
+* [Remove elevation surface layers](ProSnippets-MapAuthoring#remove-elevation-surface-layers)<br>
 * [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
 
 #### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
@@ -158,7 +167,7 @@
 * [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
 * [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
 
-#### [Symbol Layer Drawing, SLD](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
+#### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
 * [Determine if a layer has SLD added](ProSnippets-MapAuthoring#determine-if-a-layer-has-sld-added)<br>
@@ -171,6 +180,8 @@
 * [Close the Current Device Location Source](ProSnippets-MapAuthoring#close-the-current-device-location-source)<br>
 * [Get Current Device Location Source and Properties](ProSnippets-MapAuthoring#get-current-device-location-source-and-properties)<br>
 * [Update Properties on the Current Device Location Source](ProSnippets-MapAuthoring#update-properties-on-the-current-device-location-source)<br>
+* [Subscribe to DeviceLocationPropertiesUpdated event](ProSnippets-MapAuthoring#subscribe-to-devicelocationpropertiesupdated-event)<br>
+* [Subscribe to DeviceLocationSourceChanged event](ProSnippets-MapAuthoring#subscribe-to-devicelocationsourcechanged-event)<br>
 
 #### [Map Device Location Options](ProSnippets-MapAuthoring#map-device-location-options)
 

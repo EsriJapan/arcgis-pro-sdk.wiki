@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -19,7 +19,6 @@ Visual Studio: 2017, 2019
  * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
     * [Builder classes](#builder-classes)
-    * [Second generation builder classes](#second-generation-builder-classes)
     * [Building a polygon from points](#building-a-polygon-from-points)
     * [Changing segments in a geometry](#changing-segments-in-a-geometry)
     * [Multipatches](#multipatches)
@@ -46,29 +45,29 @@ Immutable geometries do not change (even by accident). Because geometries cannot
 ## Building geometries
 
 ### Builder classes
-Since geometries are immutable; meaning that you cannot change the instance of a geometry or any of its properties once it's created; the API provides builder classes for each geometry type (including spatial references). The builder classes are flexible and represent a geometry that is being constructed or edited.  They also provides a consistent way of creating and modifying geometries. 
+Since geometries are immutable; meaning that you cannot change the instance of a geometry or any of its properties once it's created; the API provides builder classes for each geometry type (including spatial references). The builder classes are flexible and represent a geometry that is being constructed or edited. They also provide a consistent way of creating and modifying geometries. 
 
-When building geometries, there are typically two scenarios.  You know the entire state of the geometry up front (e.g. you have the x, y and z coordinates of the point you want to create, or you have the set of polylines to create a polygon) or you have a workflow that requires defining the geometry in a step-by-step process (e.g. you want to build a multi-part polygon). If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining the geometry in a step-by-step workflow, you must create an instance of the appropriate geometry builder class and use that to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
+When building geometries, there are typically two scenarios. You know the entire state of the geometry up front (e.g. you have the x, y and z-coordinates of the point you want to create, or you have the set of segments to create a polygon) or you have a workflow that requires defining the geometry in a step-by-step process (e.g. you want to build a multi-part polygon). If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining the geometry in a step-by-step workflow, you must create an instance of the appropriate geometry builder class and use that to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
 
-The static convenience methods can run on any thread, builder classes need to run on the MCT thread.   In addition, the builder classes should be wrapped in a "using" construct to ensure proper cleanup of resources. 
+The static convenience methods as well as most builder constructors and methods can run on any thread. There are a few builder methods that need to run on the MCT thread. If a method must be called on the MCT thread, it is noted in the summary of the method. 
 
-Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8402.html) and the [MapPointBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8424.html).  Here are some examples of using both the convenience methods and the MapPointBuilder class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
+Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8402.html) and the [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27336.html). Here are some examples of using both the convenience methods and the MapPointBuilderEx class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
 
 ```c#
-  // create a point with x,y 
-  MapPoint pt1 = MapPointBuilder.CreateMapPoint(1.0, 2.0);
+    // create a point with x,y 
+  MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1.0, 2.0);
   // pt1.HasZ = false
   // pt1.HasM = false
   // pt1.HasID = false
 
   // create a point with x,y,z
-  MapPoint pt2 = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0);
+  MapPoint pt2 = MapPointBuilderEx.CreateMapPoint(1.0, 2.0, 3.0);
   // pt2.HasZ = true
   // pt2.HasM = false
   // pt2.HasID = false
 
   // create a point with x,y,z,m
-  MapPoint pt3 = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 4.0);
+  MapPoint pt3 = MapPointBuilderEx.CreateMapPoint(1.0, 2.0, 3.0, 4.0);
   // pt3.HasZ = true
   // pt3.HasM = true
   // pt3.HasID = false
@@ -77,210 +76,100 @@ Let's start by examining the simplest of geometries; the [MapPoint](https://pro.
   MapPoint pt5 = null;
   MapPoint pt6 = null;
 
-  // Builder constructors need to run on the MCT.
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    // create a point with x,y
-    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0))
-    {
-      // properties on the builder are derived from the parameters
-      // mb.HasZ = false
-      // mb.HasM = false
-      // mb.HasID = false
+  // create a point with x,y
+  MapPointBuilderEx mapPointBuilder1 = new MapPointBuilderEx(1.0, 2.0);
+  // properties on the builder are derived from the parameters
+  // mapPointBuilder1.HasZ = false
+  // mapPointBuilder1.HasM = false
+  // mapPointBuilder1.HasID = false
 
-      pt4 = mb.ToGeometry();
+  pt4 = mapPointBuilder1.ToGeometry();
+  // properties on the MapPoint are as per the builder properties
+  // pt4.HasZ = false
+  // pt4.HasM = false
+  // pt4.HasID = false
 
-      // properties on the MapPoint are as per the builder properties
-      // pt4.HasZ = false
-      // pt4.HasM = false
-      // pt4.HasID = false
-    }
-    // create a point with x,y,z
-    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0))
-    {
-      // properties on the builder are derived from the parameters
-      // mb.HasZ = true
-      // mb.HasM = false
-      // mb.HasID = false
+  // create a point with x,y,z
+  MapPointBuilderEx mapPointBuilder2 = new MapPointBuilderEx(1.0, 2.0, 3.0);
+  // properties on the builder are derived from the parameters
+  // mapPointBuilder2.HasZ = true
+  // mapPointBuilder2.HasM = false
+  // mapPointBuilder2.HasID = false
 
-      pt5 = mb.ToGeometry();
+  pt5 = mapPointBuilder2.ToGeometry();
+  // properties on the MapPoint are as per the builder properties
+  // pt5.HasZ = true
+  // pt5.HasM = false
+  // pt5.HasID = false
 
-      // properties on the MapPoint are as per the builder properties
-      // pt5.HasZ = true
-      // pt5.HasM = false
-      // pt5.HasID = false
-    }
-    // create a point with x,y,z,m
-    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0, 4.0))
-    {
-      // properties on the builder are derived from the parameters
-      // mb.HasZ = true
-      // mb.HasM = true
-      // mb.HasID = false
+  // create a point with x,y,z,m
+  MapPointBuilderEx mapPointBuilder3 = new MapPointBuilderEx(1.0, 2.0, 3.0, 4.0);
+  // properties on the builder are derived from the parameters
+  // mapPointBuilder3.HasZ = true
+  // mapPointBuilder3.HasM = true
+  // mapPointBuilder3.HasID = false
 
-      pt6 = mb.ToGeometry();
-
-      // properties on the MapPoint are as per the builder properties
-      // pt6.HasZ = true
-      // pt6.HasM = true
-      // pt6.HasID = false
-    }
-  });
+  pt6 = mapPointBuilder3.ToGeometry();
+  // properties on the MapPoint are as per the builder properties
+  // pt6.HasZ = true
+  // pt6.HasM = true
+  // pt6.HasID = false
 
   // create a point from another point 
-  MapPoint pt7 = MapPointBuilder.CreateMapPoint(pt6);
+  MapPoint pt7 = MapPointBuilderEx.CreateMapPoint(pt6);
   // properties on the MapPoint are derived from the parameters
   // pt7.HasZ = true
   // pt7.HasM = true
   // pt7.HasID = false
 
-  // Builder constructors need to run on the MCT.
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    // create a point from another point
-    using (MapPointBuilder mb = new MapPointBuilder(pt2))
-    {
-      // properties on the builder are derived from the parameters
-      // mb.HasZ = true
-      // mb.HasM = false
-      // mb.HasID = false
+  // create a point from another point
+  MapPointBuilderEx multipointBuilder4 = new MapPointBuilderEx(pt2);
+  // properties on the builder are derived from the parameters
+  // multipointBuilder4.HasZ = true
+  // multipointBuilder4.HasM = false
+  // multipointBuilder4.HasID = false
 
-      pt8 = mb.ToGeometry();
-
-      // properties on the MapPoint are as per the builder properties
-      // pt8.HasZ = true
-      // pt8.HasM = false
-      // pt8.HasID = false
-    }
-  });
+  MapPoint pt8 = multipointBuilder4.ToGeometry();
+  // properties on the MapPoint are as per the builder properties
+  // pt8.HasZ = true
+  // pt8.HasM = false
+  // pt8.HasID = false
 ```
 
-What if we want to create a copy of a MapPoint but ensure the Z value is 10?  Clearly the convenience methods cannot be used - they always produce an immutable geometry which cannot be altered. This is where the power of the geometry builder classes lie. They give you the ability to manipulate and set properties for the geometry before it is created.  Here is a snippet showing how a cloned MapPoint with a Z value of 10 is created. 
+What if you want to create a copy of a MapPoint but ensure the Z value is 10?  Clearly the convenience methods cannot be used - they always produce an immutable geometry which cannot be altered. This is where the power of the geometry builder classes lie. They give you the ability to manipulate and set properties for the geometry before it is created. Here is a snippet showing how a cloned MapPoint with a z-value of 10 is created. 
 
 ```c#
+   MapPoint pt = MapPointBuilderEx.CreateMapPoint(1, 2);
+  // pt.HasZ = true
+  // pt.HasM = false
+  // pt.HasID = false
+
   MapPoint ptWithZ = null;
 
-  // Builder constructors need to run on the MCT.
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    // create a point from another point
-    using (MapPointBuilder mb = new MapPointBuilder(pt))
-    {
-      // initially HasZ, HasM, HasID properties on the builder are derived according to the 
-      // HasZ, HasM, HasID values of the 'pt' parameter
+  // create a point from another point
+  MapPointBuilderEx mapPointBuilder = new MapPointBuilderEx(pt);
+  // initially HasZ, HasM, HasID properties on the builder are derived according to the 
+  // HasZ, HasM, HasID values of the 'pt' parameter
 
-      // we want a point with Z value of 10
+  // we want a point with Z value of 10
 
-      // explicitly set the HasZ attribute on the builder
-      mb.HasZ = true;
-      // set the Z value
-      mb.Z = 10;
-      // return the geometry
-      ptWithZ = mb.ToGeometry();
+  // set the Z value
+  mapPointBuilder.Z = 10;
+  // return the geometry
+  ptWithZ = mapPointBuilder.ToGeometry();
 
-     // ptWithZ.Z = 10
-     // ptWithZ.HasZ = true
-     // ptWithZ.HasM = (inherited from pt)
-     // ptWithZ.HasID = (inherited from pt)
-    }
-  });
+  // ptWithZ.Z = 10
+  // ptWithZ.HasZ = true
+  // ptWithZ.HasM = false (inherited from pt)
+  // ptWithZ.HasID = false (inherited from pt)
 ```
 
-Note that just setting the Z value on the MapPointBuilder does not automatically set the HasZ attribute, it has to be set explicitly in order to ensure the resulting point will have HasZ true. (Assume we don't know the value of pt.HasZ.)
+Note that setting the z-value on the MapPointBuilderEx automatically sets the HasZ attribute to true. Similarly, setting the m-value or ID-value automatically sets the HasM or HasID attribute to true.
 
+Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8660.html) and the [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72941.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilderEx class, otherwise create an instance of the PolylineBuilderEx class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
 
-Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8660.html) and the [PolylineBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8669.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilder class, otherwise create an instance of the PolylineBuilder class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
+As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods. If you want to control the attributes that are derived from the parameters in the convenience methods, there are overwritten methods which use [AttributeFlags enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72313.html). For builder classes other than the MapPointBuilderEx, the constructors also use the AttributeFlags enumeration to control how attributes are derived unless the input geometry is the same type as the builder. In that case, the attributes are inherited from the input geometry.
 
-As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods.  For builder classes other than the MapPointBuilder, the attributes are derived **ONLY** when the parameter is of the same geometry type as the builder, otherwise they default to false.  Lets review a few examples of creating polylines.
-
-
-```cs
-  List<MapPoint> list3D = new List<MapPoint>();
-  list3D.Add(MapPointBuilder.CreateMapPoint(1.0, 1.0, 1.0, 2.0));
-  list3D.Add(MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 6.0));
-  list3D.Add(MapPointBuilder.CreateMapPoint(2.0, 2.0, 1.0, 2.0));
-  list3D.Add(MapPointBuilder.CreateMapPoint(2.0, 1.0, 1.0, 2.0));
-
-  Polyline p = PolylineBuilder.CreatePolyline(list3D);
-  // attributes are defined from the parameters 
-  // (list of MapPoints with HasZ = true, HasM = true)
-  // p.HasZ = true
-  // p.HasM = true
-  // p.HasID = false
-
-  Polyline pWithZM = null;
-
-  // Builder constructors need to run on the MCT
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    using (PolylineBuilder pb = new PolylineBuilder(list3D))
-    {
-      // because the parameters are NOT the same geometry type as the builder
-      // pb.HasZ, pb.HasM, pb.HasID default to false
-
-      p = pb.ToGeometry();
-      // p.HasZ = false
-      // p.HasM = false
-
-      // if we want a polyline to have HasZ, HasM we need to set 
-      // the attribute on the builder explicitly
-      pb.HasZ = true;
-      pb.HasM = true;
-
-      pWithZM = pb.ToGeometry();
-      // now the resulting polyline HasZ, HasM are true
-      // pWithZM.HasZ = true
-      // pWithZM.HasM = true
-    }
-  });
-
-  Polyline pClone = PolylineBuilder.CreatePolyline(pWithZM);
-  // attributes are defined from the parameters
-  // pClone.HasZ = true
-  // pClone.HasM = true
-  // pClone.HasID = false
-
-  // Builder constructors need to run on the MCT
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    using (PolylineBuilder pb = new PolylineBuilder(pWithZM))
-    {
-      // because the parameter matches the geometry type of the builder
-      // the attribute values are derived from the parameter
-
-      // pb.HasZ = true
-      // pb.HasM = true
-      // pb.HasID = false
-
-      Polyline p2 = pb.ToGeometry();
-      // p2.HasZ = true
-      // p2.HasM = true
-      // p2.HasID = false
-    }
-  });
-```
-
-The process of determining when attributes awareness is derived is important. Here is a summary of the rules:
-
-* If using the empty builder constructor (eg var pb = new PolylineBuilder()) you must set the HasZ, HasM, HasID properties before ToGeometry is called in order for the returned geometry to have the appropriate attributes. 
-* If using a builder constructor that takes parameters that is NOT the same geometry type (eg var bp = new PolylineBuilder(points)) you must set the HasZ, HasM, HasID properties before ToGeometry is called in order for the returned geometry to have the appropriate attributes.
-* If using a builder constructor that takes parameters that IS the same geometry type (eg var bp = new PolylineBuilder(polyline)) the geometry returned inherits the HasZ, HasM, HasID attributes of the input geometry unless you change them explicitly on the builder.
-* If using a convenience method (eg var p = PolylineBuilder.CreatePolyline(points)) the geometry returned has the HasZ, HasM and HasID attributes of the input geometries.
-
-
-Builder classes exist for all the other geometry types - [PolygonBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8627.html), [EnvelopeBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8107.html), [MultipointBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8555.html), [MultipatchBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8527.html) and [GeometryBagBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19579.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
-
-There are also additional builder classes for [EllipticArcs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8009.html), [CubicBeziers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7959.html) and 
-[LineSegments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8375.html). 
-
-There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8808.html) for building SpatialReference objects. 
-
-### Second generation builder classes
-Starting at ArcGIS Pro 2.5, a new generation of builder classes started to be introduced. These remove the requirement for the builder to be created on the MCT, meaning the second generation builders can be run on any thread. 
-
-Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72941.html), [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72904.html), [LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72834.html) and [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72805.html) classes were added at ArcGIS Pro 2.8.  The [EllipticArcBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74410.html) class was added at ArcGIS Pro 2.9.  The remaining GeometryBagBuilderEx class will be added at a subsequent release. 
-
-Here's the earlier snippet using the second generation builders.
 
 ```cs
   List<MapPoint> list3D = new List<MapPoint>();
@@ -289,137 +178,125 @@ Here's the earlier snippet using the second generation builders.
   list3D.Add(MapPointBuilderEx.CreateMapPoint(2.0, 2.0, 1.0, 2.0));
   list3D.Add(MapPointBuilderEx.CreateMapPoint(2.0, 1.0, 1.0, 2.0));
 
-  Polyline p = PolylineBuilderEx.CreatePolyline(list3D, AttributeFlags.HasZ | AttributeFlags.HasM);
-  // attributes are defined from the AttributeFlags parameter
-  // p.HasZ = true
-  // p.HasM = true
-  // p.HasID = false
+  Polyline polyline = PolylineBuilderEx.CreatePolyline(list3D);
+  // attributes are defined from the parameters 
+  // (list of MapPoints with HasZ = true, HasM = true)
+  // polyline.HasZ = true
+  // polyline.HasM = true
+  // polyline.HasID = false
 
-  Polyline pWithZM = null;
+  Polyline polylineNoAttrs = PolylineBuilderEx.CreatePolyline(list3D, AttributeFlags.None);
+  // attributes are defined by the attribute flags
+  // polylineNoAttrs.HasZ = false
+  // polylineNoAttrs.HasM = false
+  // polylineNoAttrs.HasID = false
 
-  // BuilderEx constructors no longer to run on the MCT
-  PolylineBuilder pb = new PolylineBuilder(list3D);
-  // because the parameters are NOT the same geometry type as the builder
-  // pb.HasZ, pb.HasM, pb.HasID default to false
+  PolylineBuilderEx polylineBuilder = new PolylineBuilderEx(list3D, AttributeFlags.HasZ | AttributeFlags.HasM);
+  // use bitwise OR operator to specify more than one attribute (or AttributeFlags.AllAttributes)
+  // polylineBuilder.HasZ = true
+  // polylineBuilder.HasM = true
+  // polylineBuilder.HasID = false
 
-  p = pb.ToGeometry();
-  // p.HasZ = false
-  // p.HasM = false
+  Polyline polylineWithZM = polylineBuilder.ToGeometry();
+  // polylineWithZM.HasZ = true
+  // polylineWithZM.HasM = true
+  // polylineWithZM.HasID = false
 
-  // if we want a polyline to have HasZ, HasM we need to set 
-  // the attribute on the builder explicitly
-  pb.HasZ = true;
-  pb.HasM = true;
-
-  pWithZM = pb.ToGeometry();
-  // now the resulting polyline HasZ, HasM are true
-  // pWithZM.HasZ = true
-  // pWithZM.HasM = true
-
-
-  Polyline pClone = PolylineBuilderEx.CreatePolyline(pWithZM);
+  Polyline polylineClone = PolylineBuilderEx.CreatePolyline(polylineWithZM);
   // attributes are defined from the parameters
-  // pClone.HasZ = true
-  // pClone.HasM = true
-  // pClone.HasID = false
+  // polylineClone.HasZ = true
+  // polylineClone.HasM = true
+  // polylineClone.HasID = false
 
-  // BuilderEx constructors no longer need to run on the MCT
-  PolylineBuilder pb = new PolylineBuilder(pWithZM);
-  // because the parameter matches the geometry type of the builder
+  PolylineBuilderEx polylineBuilder2 = new PolylineBuilderEx(polylineWithZM);
+  // because the input geometry matches the geometry type of the builder
   // the attribute values are derived from the parameter
 
-  // pb.HasZ = true
-  // pb.HasM = true
-  // pb.HasID = false
+  // polylineBuilder2.HasZ = true
+  // polylineBuilder2.HasM = true
+  // polylineBuilder2.HasID = false
 
-  Polyline p2 = pb.ToGeometry();
-  // p2.HasZ = true
-  // p2.HasM = true
-  // p2.HasID = false
-
+  Polyline polyline2 = polylineBuilder2.ToGeometry();
+  // polyline2.HasZ = true
+  // polyline2.HasM = true
+  // polyline2.HasID = false
 ```
 
-Note the additional parameter on the PolylineBuilderEx static convenience method used above, allowing you to explicitly set the AttributeFlags for the `HasZ`, `HasM`, `HasID` attributes.  This allows finer control in the attribute awareness of the resulting geometry.
+Builder classes exist for all the other geometry types - [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72904.html), [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30172.html), [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28984.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27372.html) and [GeometryBagBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75767.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
 
+There are also additional builder classes for creating segments - [EllipticArcBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74410.html), [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72805.html) and 
+[LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72834.html). 
+
+There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8808.html) for building SpatialReference objects. 
 
 ### Building a polygon from points
 
 In this topic, you'll learn how to create `Polygon` and `Polyline` geometries from scratch using `Coordinate` and `MapPoint` geometries. You'll learn how to access the segments of a polygon and how to change its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine.Instance` to form a new polygon.
 
-Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilder` is the obvious choice.
+Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilderEx` is the obvious choice.
 
 The polygon you're going to build is a rectangle:
 
-![Build A Rectangle](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.png "Build a Rectangle")
+![Build A Rectangle](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.jpg "Build a Rectangle")
 
 The polygon consists of four points with four linear segments connecting the points. The points are described by their coordinates containing the x and y values for
 the location using the Web Mercator spatial reference.
 
-Looking at the `PolygonBuilder` class, you'll notice multiple overloaded constructors helping you to initialize the builder. At the same time, you'll
+Looking at the `PolygonBuilderEx` class, you'll notice multiple overloaded constructors helping you to initialize the builder. At the same time, you'll
 also notice static convenience methods that allow you to fully describe the state of the geometry and produce a geometry in a single line of code.
 
 The polygon is described by the four corners, so you need to create the points first. Points are geometries of type `MapPoint` and use a builder class
-of type `MapPointBuilder`. The `MapPoint` class contains the location values and the spatial reference information. The `SpatialReference` is immutable as well and
-uses a similar builder approach as the other types of geometry.
+of type `MapPointBuilderEx`. The `MapPoint` class contains the location values and the spatial reference information. The `SpatialReference` is immutable as well and uses a similar builder approach as the other types of geometry.
 
-Light-weight alternatives, `Coordinate2D` and `Coordinate3D`, are also available. These structs are useful when you want to avoid the overhead of creating a `MapPoint` for use in the 
-construction of a higher-level geometry such as `Polygon` or `Polyline`. Because they are structs, `Coordinate2D` and `Coordinate3D` possess the same advantages as immutable geometries with
-respect to thread safety. `Coordinate2D` and `Coordinate3D` can be freely passed to any thread within ArcGIS Pro. 
+Light-weight alternatives, `Coordinate2D` and `Coordinate3D`, are also available. These structs are useful when you want to avoid the overhead of creating a `MapPoint` for use in the construction of a higher-level geometry such as a `Polygon` or `Polyline`. Because they are structs, `Coordinate2D` and `Coordinate3D` possess the same advantages as immutable geometries with respect to thread safety. `Coordinate2D` and `Coordinate3D` can be freely passed to any thread within ArcGIS Pro. 
 
 With this information, you can now create the polygon with the following code using `Coordinate2D`:
 
 ```c#
 // Create a spatial reference using the WKID (well-known ID) 
-// for the Web Mercator coordinate system.
-var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
+// for the Web Mercator coordinate system
+SpatialReference mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
 
-// Create a list of coordinates describing the polygon vertices.
+// Create a list of coordinates describing the polygon vertices
 var vertices = new List<Coordinate2D>();
 vertices.Add(new Coordinate2D(-13046167.65, 4036393.78));
 vertices.Add(new Coordinate2D(-13046167.65, 4036404.5));
 vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
 vertices.Add(new Coordinate2D(-13046161.693, 4036393.78));
 
-// Use the builder to create the polygon object.
-var polygon = PolygonBuilder.CreatePolygon(vertices, mercatorSR);
+// Use the builder to create the polygon object
+Polygon polygon1 = PolygonBuilderEx.CreatePolygon(vertices, mercatorSR);
 ```
-
 or using `MapPoint`:
 
 ```c#
-// Create a spatial reference using the WKID (well-known ID) 
-// for the Web Mercator coordinate system.
-var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
-
-// Use the builder to create points that will become vertices.
-var corner1Point = MapPointBuilder.CreateMapPoint(-13046167.65, 4036393.78, mercatorSR);
-var corner2Point = MapPointBuilder.CreateMapPoint(-13046167.65, 4036404.5, mercatorSR);
-var corner3Point = MapPointBuilder.CreateMapPoint(-13046161.693, 4036404.5, mercatorSR);
-var corner4Point = MapPointBuilder.CreateMapPoint(-13046161.693, 4036393.78, mercatorSR);
+// Use the builder to create points that will become vertices
+MapPoint corner1Point = MapPointBuilderEx.CreateMapPoint(-13046167.65, 4036393.78);
+MapPoint corner2Point = MapPointBuilderEx.CreateMapPoint(-13046167.65, 4036404.5);
+MapPoint corner3Point = MapPointBuilderEx.CreateMapPoint(-13046161.693, 4036404.5);
+MapPoint corner4Point = MapPointBuilderEx.CreateMapPoint(-13046161.693, 4036393.78);
 
 // Create a list of all map points describing the polygon vertices.
-var points = new List<MapPoint>(){corner1Point, corner2Point, corner3Point, corner4Point};
+var points = new List<MapPoint>() { corner1Point, corner2Point, corner3Point, corner4Point };
 
 // use the builder to create the polygon container
-using (var polygonFromBuilder = new PolygonBuilder(points))
-{
-}
+PolygonBuilderEx polygonBuilder = new PolygonBuilderEx(points, AttributeFlags.None, mercatorSR);
+
+// manipulate the builder
+
+Polygon polygon = polygonBuilder.ToGeometry()
 ```
 
-There are a couple of things to note. When using coordinates to build the polygon, it is assumed you will provide a spatial reference when calling `CreatePolygon`. When using map points for 
-constructing the geometry, you don't need to explicitly state the spatial reference as the information can be taken from the coordinate system of the points. It is also assumed that the spatial 
-reference of the points is the same or null. (If you provide MapPoints with different spatial references, a `System.InvalidOperationException` will be thrown.)
+There are a couple of things to note. It is assumed you will provide a spatial reference when calling `CreatePolygon` or using the `PolygonBuilderEx` constructor. The spatial reference of each point is ignored.
 
-The order of the coordinates/map points is important. Based on the above sketch, the order is Point1, Point2, Point3, and Point4. Point1 and Point2 form line segment 1, Point 2 and Point 3 form line 
-segment 2, and so on. The direction of the segments is oriented clock-wise and as such describe an exterior part of the polygon. Polygons are closed, meaning their last segment goes back to the start point of the first segment.
-Even though you only provided four points, enough to construct three segments, the polygon itself has four segments and five points. The additional information is generated by the builder to close the polygon.
+The order of the coordinates/map points is important. Based on the above sketch, the order is Point1, Point2, Point3, and Point4. Point1 and Point2 form line segment 1, Point 2 and Point 3 form line segment 2, and so on. The direction of the segments is oriented clock-wise and as such describe an exterior part of the polygon. Polygons are closed, meaning their last segment goes back to the start point of the first segment. Even though you only provided four points, enough to construct three segments, the polygon itself has four segments and five points. The additional information is generated by the builder to close the polygon.
 
 Based on the previous explanation, consider the difference if you used a polyline builder as opposed to a polygon builder with the same set of points.
 
 ```c#
 // Create a spatial reference using the WKID (well-known ID) 
 // for the Web Mercator coordinate system.
-var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
+SpatialReference mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
 
 // Create a list of coordinates describing the polyline vertices.
 var vertices = new List<Coordinate2D>();
@@ -429,44 +306,46 @@ vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
 vertices.Add(new Coordinate2D(-13046161.693, 4036393.78));
 
 // Use the builder to create the polyline object.
-var polyline = PolylineBuilder.CreatePolyline(vertices, mercatorSR);
+Polyline polyline = PolylineBuilderEx.CreatePolyline(vertices, mercatorSR);
 ```
-
 The result is now the following:
 
-![Rectangle with PolylineBuilder](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BiuldARectangle.png "Rectangle with PolylineBuilder")
+![Rectangle with PolylineBuilderEx](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolyline.jpg "Rectangle with PolylineBuilderEx")
 
-The line geometry still has one part, but now it has only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
+The line geometry has one part, containing only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
 
 ### Changing segments in a geometry
 
 From the `Polygon` class, you get read-only access to the parts of the polygon. Polygon parts, or rings, can be retrieved as either segment collections or point collections derived from the segment collection vertices. 
 The builder classes allow read-write access to the properties of a geometry. 
 
-Using the builder class, you can add and remove segments to reshape the geometry. Here you remove the last segment indicated by the `-1` argument with the additional argument `closeGap = false` so as not to close the polygon.
-You replace the deleted segment with an elliptic arc constructed with three points, which you add at the end of the polygon build segment collection, effectively closing the geometry.
+Using the builder class, you can add and remove segments to reshape the geometry. Here you remove the last segment indicated by the `-1` argument.
+You replace the deleted segment with an elliptic arc constructed with three points, which you add at the end of the polygon builder segment collection, effectively closing the geometry.
 
 ```c#
-// Remove the last segment - line segment - from the 1st part of the polygon
-// without closing the polygon, the intent is to replace the segment.
-polygonFromBuilder.RemoveSegment(0, -1, false);
+// Replace the last segment, a line segment, from the 1st part of the polygon
+// with an elliptic arc segment.
 
 // Create a coordinate through which the elliptic arc needs to pass.
 var interiorCoordinate = new Coordinate2D(-13046164.6, 4036383);
-// Build a new segment of type EllipticArc.
-var arcSegment = EllipticArcBuilder.CreateEllipticArcSegment(corner4Point, corner1Point, interiorCoordinate, mercatorSR);
 
-// Add the new segment into the polygon.
-polygonFromBuilder.AddSegment(arcSegment);
+// Build a new segment of type EllipticArc.
+var arcSegment = EllipticArcBuilderEx.CreateCircularArc(corner4Point, corner1Point, interiorCoordinate);
+
+// Replace the line segment with the new segment.
+polygonBuilder.ReplaceSegment(0, -1, arcSegment);
 ```
 
 The resulting polygon looks like this:
 
-![Resulting polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAGeometry.png "Resulting polygon")
+![Resulting polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonWithCircularArc.jpg)
+
+### Multipatches
+See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics about working for multipatch geometries. 
 
 ## Representing geometries with curves as JSON objects
 
-For a  description of the JSON representation for points, multipoints, and linear segment based polylines and polygons, please refer to the [ArcGIS REST API](http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Geometry_objects/02r3000000n1000000/) documentation. 
+For a  description of the JSON representation for points, multipoints, and linear segment based polylines and polygons, please refer to the [ArcGIS REST API](https://developers.arcgis.com/documentation/common-data-types/geometry-objects.htm) documentation. 
 
 In ArcGISPro Geometry SDK , a circular arc, an elliptic arc and a Bézier curve can be represented as a JSON curve object. 
 A curve object is given in a compact “curve to” manner with the first element representing the “to” (end) point. The “from” (start) point is derived from the previous segment or curve object. 
@@ -515,7 +394,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
 ```
 {"curvePaths": [[[0,0], {"c": [[3,3], [1,4]]}]]}
 ```
-![Polyline 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
+![Polyline 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
 
 2. A polyline containing a line segment from (6, 3) to (5, 3), a Bézier curve from (5, 3) to (3, 2) with control points (6, 1) and (2, 4), a line segment from (3, 2) to (1, 2) and an elliptic arc from (1, 2) to 
 (0, 2) with center point (0, 3), minor = 0, clockwise = 0, rotation = 2.094395102393195 (120 degrees), semi-major axis = 1.78, ratio = 0.323.
@@ -530,7 +409,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
   ]]
 }
 ```
-![Polyline 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
+![Polyline 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
 
 ### Polygon with Curves
 A JSON string representing a polygon with curves contains an array of curveRings and an optional spatialReference. Each curve ring is represented as an array containing points and curve objects. 
@@ -559,10 +438,9 @@ A multipart polygon with m-values. The first part contains three line segments, 
 }
 ```
 
-![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
+![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
 
-### Multipatches
-See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics about working for multipatch geometries. 
+
  
 ## GeometryEngine.Instance
 
@@ -573,7 +451,7 @@ construct new geometries based on topological relationships between existing geo
 
 `Polyline` and `Polygon` inherit from `Geometry.Multipart`, meaning they can be comprised of more than one part. In the first step, you created a polygon from an instance of a polygon builder.
 
-You will now use `GeometryEngine.Instance` to create new geometries, which you'll assemble in a final geometry.
+You will now use `GeometryEngine.Instance` to create new geometries, which you'll assemble into a final multi-part geometry.
 First, you move your polygon by 15 points (or 15 meters based on the units of the spatial reference) in the y-direction.
 
 ```c#
@@ -588,14 +466,15 @@ Here's another example. You create a polygon that is half the size of the origin
 ```c#
 // Scale an existing polygon around the label point, 
 // i.e., reduce the polygon by 50%.
-var smallerPolygon = GeometryEngine.Instance.Scale(polygon, GeometryEngine.Instance.LabelPoint(polygon), .5, .5);
+var smallerPolygon = GeometryEngine.Instance.Scale(
+              polygon, GeometryEngine.Instance.LabelPoint(polygon), 0.5, 0.5) as Polygon;
 ```
 
-Add the moved polygon as a new part into the `polygonFromBuilder` instance.
+Add the moved polygon as a new part into the `polygonBuilder` instance.
 
 ```c#
 // Add a second part into the polygon builder.
-polygonFromBuilder.AddPart(movedPolygon.Points);
+polygonBuilder.AddPart(movedPolygon.Points);
 ```
 
 As a last step, you'll perform a topological operation by calculating the difference between the shrunken polygon, `smallerPolygon`, and the composite two-part polygon created from your original points and the `movedPolygon`.
@@ -603,19 +482,19 @@ As a last step, you'll perform a topological operation by calculating the differ
 
 ```c#
 // Use GeometryEngine.Instance to cut a hole out of the first part.
-var finalPolygon = GeometryEngine.Instance.Difference(polygonFromBuilder.ToGeometry(), smallerPolygon);
+var finalPolygon = GeometryEngine.Instance.Difference(polygonBuilder.ToGeometry(), smallerPolygon);
 ```
 
-The difference operation will cut a hole out of the `polygonFromBuilder` geometry. You'll use the subtracted area of the hole as your third part of the `finalPolygon` geometry describing an interior part.
+The difference operation will cut a hole out of the `polygonBuilder` geometry. You'll use the subtracted area of the hole as your third part of the `finalPolygon` geometry describing an interior part.
 The segments of the interior part are oriented counter-clockwise.
 
 The resulting polygon geometry and the orientation of the segments looks like the following:
 
-![Final Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/GeometryResultsPartsLabel.png "Final Polygon")
+![Final Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/FinalPolygon.jpg)
 
 ### Performing relational operations
 
-The predefined relational operations in GeometryEngine.Instance are Contains, Crosses, Disjoint, Equal, Intersects, Overlaps, Touches, and Within. At 1.2, GeometryEngine.Instance has a new method called Relate, which allows you to create custom relational operations. You can read more about the Relate method at [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). 
+The predefined relational operations in GeometryEngine.Instance are Contains, Crosses, Disjoint, Equal, Intersects, Overlaps, Touches, and Within. There is also a Relate method, which allows you to create custom relational operations. You can read more about the Relate method at [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). 
 
 To see how the relational operations work, first review the definitions of dimensionality, interiors, boundaries, and exteriors for the basic geometry types. 
 
@@ -642,7 +521,7 @@ For the polyline shown below, the set of points comprising the boundary is shown
 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
 
 
 
@@ -653,14 +532,14 @@ For the polyline shown below, the set of points comprising the boundary is shown
 The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
 
 
 Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
 
 
 
@@ -672,11 +551,11 @@ The predefined relational operations in GeometryEngine.Instance are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
 
 * Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
 
 
 * Disjoint—Two geometries are disjoint if they don’t have any points in common.
@@ -684,13 +563,13 @@ The predefined relational operations in GeometryEngine.Instance are
 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
 
 
 * Equals—Two geometries are equal if they occupy the same space. 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
 
 
 
@@ -698,7 +577,7 @@ The predefined relational operations in GeometryEngine.Instance are
 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
 
 
 
@@ -706,50 +585,50 @@ The predefined relational operations in GeometryEngine.Instance are
 * Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
 
 
 * Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
 
 
 
 * Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
 
 
 #### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
 
-At 1.2, GeometryEngine.Instance has a new method called Relate, which allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. Note that at this time, the GeometryEngine.Instance.Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
+The GeometryEngine.Instance.Relate method allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. At this time, the Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
 
-All of the predefined relational operations can be defined (to include Contains, Crosses, Disjoint, Equals, Intersects, Overlaps, Touches, and Within) using the GeometryEngine.Instance.Relate method, but it offers much more. A review of the predefined relational operations can be found at [Performing relational operations](#performing-relational-operations).
+All of the predefined relational operations (Contains, Crosses, Disjoint, Equals, Intersects, Overlaps, Touches, and Within) can be defined using the GeometryEngine.Instance.Relate method, but it offers much more. A review of the predefined relational operations can be found at [Performing relational operations](#performing-relational-operations).
 
 An explanation of DE-9IM, as well as examples, are given below. More information about DE-9IM can be found at https://en.wikipedia.org/wiki/DE-9IM or by downloading the OGC specification “OpenGIS Simple Features Specification For SQL Revision 1.1” from http://www.opengis.org.
 
 For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
                          
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
                             
                
 For example, consider two overlapping polygons and the associated DE-9IM. 
 
 
-![Image](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
+![Image](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
 
                      
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
 
 
 
@@ -780,7 +659,7 @@ Recall that Geometry A contains Geometry B if:
 
 Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing the intersection of the interiors must not be empty. Also, if no part of B is outside of A, the intersection of the exterior of A with the interior of B and the boundary of B should be empty. In other words, E(A)∩I(B) must be empty, and E(A)∩B(B) must be empty. There are no other requirements, so the rest of the cells are filled with *. 
 	      
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
 
  
 **Pattern matrix for Contains relationship**
@@ -791,7 +670,7 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\
 The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
  	 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
 
 
 
@@ -802,7 +681,7 @@ As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be e
 Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
 
  **Pattern matrix for Completely Contains relationship**
 
@@ -819,7 +698,7 @@ Recall that two geometries, A and B, touch if the intersection of their interior
 The DE-9IM matrix for this case is:
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
 
 
 
@@ -831,7 +710,7 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
 
 
 
@@ -853,7 +732,7 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 The DE-9IM matrix for this case is:
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*\*\*\*\*\*\*”.
@@ -864,7 +743,7 @@ Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygo
 
 The DE-9IM matrix for this case is:
                                 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*T\*\*\*\*”.
@@ -873,7 +752,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
  	 	 
 
 
-![]( https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+![]( https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
 
 
 
@@ -884,14 +763,14 @@ The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*�
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
 
-![]( https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+![]( https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
 
 
 
 The DE-9IM matrix for this example is:
  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*1\*\*\*\*”.
@@ -900,47 +779,47 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\
 
 In this example, you want to know if Geometry A and Geometry B are disjoint but only if A is a polyline and B is a multipoint. 
  
-![](https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
 
 
 Clearly, the interiors and boundaries must not intersect. This is the matrix so far: 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
 
 Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
  
 The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
 
 
 Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
 
 The completed DE-9IM matrix is:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
 
-#### Acceleration to improve performance of relational operations
-##### What is acceleration?
+### Acceleration to improve performance of relational operations
+#### What is acceleration?
 Acceleration is the process of constructing data structures used during relational operations, such as a spatial index, and pinning them in memory to be reused. This process can have performance benefits when performing relational operations.
 
-##### When should you use acceleration?
-Acceleration is only applicable to the relational operations, i.e. Contains, Crosses, Disjoint, Disjoint3D, Equals, Intersects, Relate, Touches, Within (there is no harm in passing an accelerated geometry to any other operation, the acceleration structures are ignored).
+#### When should you use acceleration?
+Acceleration is only applicable to the relational operations, i.e. Contains, Crosses, Disjoint, Disjoint3D, Equals, Intersects, Relate, Touches, Within. There is no harm in passing an accelerated geometry to any other operation, the acceleration structures are ignored.
 
 If you are performing relational operations on the same geometry several times by comparing it to different geometries, you may want to accelerate the geometry. Accelerating a geometry can be time consuming, so if you are going to use the geometry in a relational operation only once or twice, then don't accelerate it. The time to accelerate versus the performance gain also depends on the number of vertices in the geometry. If the geometry has a fairly large number of vertices, say more than 10,000, then you can see a performance gain from acceleration even if you are using it only ten times. If the geometry has a small number of vertices, say less than 200, you may not see a performance gain from acceleration unless you are using it more than 100 or 200 times. 
 
-##### How do you accelerate a geometry?
-To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
+#### How do you accelerate a geometry?
+To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
 
 You can accelerate more than one geometry, but the relational operation will benefit only if the **first argument passed to the function is the accelerated geometry**. 
 
-##### Example
+#### Example
 Suppose you have a polygon and a list of points, and you want to see which points intersect the polygon. If there are more than just a few points in the list, then this is a situation where acceleration will be a benefit to the performance of the operation. 
 ```c#
 //acquire the polygon
@@ -998,22 +877,22 @@ Let's look at some examples of non-simple vs. simple polygons. The green circles
 
 ##### Non-simple polygons
 
-| ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
+| ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
-| Self-intersection | Self-intersection | Dangling segment  | Dangling segment  | Overlapping rings  |
+| Self-intersection | Self-intersection | Dangling segment  | Overlapping rings  |  Dangling segment |
 
 ##### Simple polygons
 
-| ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
+| ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
-| No self-intersection | Self-intersection at vertex | No dangling segment  | No dangling segment  | No overlapping rings  |
+| No self-intersection | Self-intersection at vertex | No dangling segment  | No overlapping rings  | No dangling segment  |
 
 #### Rendering polygons in ArcGIS Pro
 
 ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule determines the interior of a polygon for drawing purposes only. How it works is you draw a ray from a point on the polygon in any direction towards infinity. Then you count the number of paths of the polygon that the ray crosses. If this number is odd, then the point is on the interior of the polygon. If this number is even, then the point is on the exterior of the polygon. Why is this important? It means that the orientation of the rings in a polygon doesn't matter when drawing the polygon, and overlapping rings will be drawn as a hole.
 
 ##### Example
-| ![Part 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
+| ![Part 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
 |:-:|:-:|:-:|:-:|
 | Odd => interior ring | Even => exterior ring | Odd => interior ring | Rendered polygon in ArcGIS Pro|
 
@@ -1022,7 +901,7 @@ ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule dete
 
 The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
 
 When the spheroids are different, your data is unprojected from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then it is converted to the latitude and the longitude
 values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2. All of this is done under the covers when you use the Project operation.
@@ -1043,7 +922,7 @@ SpatialReference webMercator = SpatialReferenceBuilder.CreateSpatialReference(38
 ProjectionTransformation transformation = ProjectionTransformation.Create(etrs_utmZone32N, webMercator);
 
 // Define a location in Germany.
-var mapPointInGermany = MapPointBuilder.CreateMapPoint(32693081.69, 5364738.25, SpatialReferenceBuilder.CreateSpatialReference(5652));
+var mapPointInGermany = MapPointBuilderEx.CreateMapPoint(32693081.69, 5364738.25, etrs_utmZone32N);
 
 // Perform the projection of the initial map point.
 var projectedPoint = GeometryEngine.Instance.ProjectEx(mapPointInGermany, transformation);
@@ -1069,7 +948,7 @@ If the required transformation is unknown, create the ```ProjectionTransformatio
 **Project a z-enabled polyline, i.e. its ```HasZ``` property is true, and the vertical transformation is known.**<br>
 Suppose there is a polyline in the Pacific Ocean using the horizontal coordinate system WGS 84 and the vertical coordinate system EGM 84. You want to project the polyline to the NAD 83 horizontal coordinate system and NAD 83 PA 11 vertical coordinate system. 
 
-![Example 1 Polyline to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
+![Example 1 Polyline to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
 
 The transformations to use are specified in the instructions. 
 Use the inverse of ```WGS_1984_To_EGM_1984_Geoid_1``` and the forward transformation ```WGS_1984_(ITRF08)_To_NAD_1983_PA11```. 
@@ -1089,7 +968,7 @@ List<Coordinate3D> coordinates = new List<Coordinate3D>()
   new Coordinate3D(-155.511224, 19.526748, 13803)
 };
 
-Polyline polyline = PolylineBuilder.CreatePolyline(coordinates, inSR);
+Polyline polyline = PolylineBuilderEx.CreatePolyline(coordinates, inSR);
 
 // Create output spatial reference with horizontal GCS_NAD_1983_PA11, vertical NAD_1983_PA11 
 SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(6322, 115762);
@@ -1104,10 +983,12 @@ List<HVDatumTransformation> hvTransforms = new List<HVDatumTransformation>()
 CompositeHVDatumTransformation compositeHVTransform = CompositeHVDatumTransformation.Create(hvTransforms);
 
 // Create the projection transformation from the composite horizontal/vertical transformation
-ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateEx(inSR, outSR, compositeHVTransform);
+ProjectionTransformation projectionTransformation = 
+                            ProjectionTransformation.CreateEx(inSR, outSR, compositeHVTransform);
 
 // Now project the polyline. Call ProjectEx to transform the z-coordinates as well as the xy-coordinates.
-Polyline projectedPolyline = GeometryEngine.Instance.ProjectEx(polyline, projectionTransformation) as Polyline;
+Polyline projectedPolyline = 
+          GeometryEngine.Instance.ProjectEx(polyline, projectionTransformation) as Polyline;
 
 // Print the coordinates of the projected polyline
 Console.WriteLine("Input polyline: ");
@@ -1143,7 +1024,7 @@ In this case, let the system choose the best vertical transformation based on th
 
 Consider the point (50, 41, 10), that is, x = 50, y = 41, z = 10. The point is in the horizontal coordinate system WGS 84 and vertical coordinate system Baltic (depth).  The point is located in the Caspian Sea.
 
-![Example 2 Point to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
+![Example 2 Point to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
 
 Project only the height of the point, so the output horizontal coordinate system will be the same as the input, WGS 84, and the output vertical coordinate system will be Caspian (height). 
 
@@ -1153,7 +1034,7 @@ Here is a code sample to perform the projection.
 SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5612);
 
 // Create the point to project
-MapPoint point = MapPointBuilder.CreateMapPoint(50, 41, 10, inSR);
+MapPoint point = MapPointBuilderEx.CreateMapPoint(50, 41, 10, inSR);
 
 // Create the output spatial reference with horizontal GCS_WGS_1984, vertical Caspian_height
 SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5611);

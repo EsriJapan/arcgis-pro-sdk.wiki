@@ -6,8 +6,8 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/20/2020
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 ## In this topic
@@ -22,7 +22,7 @@ Visual Studio: 2017, 2019
 
 We are going to make a custom dictionary style that places three different symbols - a "letter" A, B, and C in one of three different placement positions: Left, Center, Right as shown below.
 
-![style_example.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_example.png)
+![style_example.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_example.png)
 
 The style will work off three underlying feature attributes: one for the left letter choice, one for the middle letter choice and one for the right letter choice. Each letter choice must correspond to a distinct symbol in our dictionary style. There will be **9 symbols** in our style to satisfy all possible `3x3x3=27` rendering options. 
 
@@ -37,8 +37,8 @@ There are three main sections in this guide:
 ### Completed styles
 
 These are links to the completed styles (for download) that are made in this guide:  
- * [Letters_with_offset.stylx](https://Esri.github.io/arcgis-pro-sdk/content/Letters_with_offset.stylx)
- * [Letters_with_po.stylx](https://Esri.github.io/arcgis-pro-sdk/content/Letters_with_po.stylx)
+ * [Letters_with_offset.stylx](https://ArcGIS.github.io/arcgis-pro-sdk/content/Letters_with_offset.stylx)
+ * [Letters_with_po.stylx](https://ArcGIS.github.io/arcgis-pro-sdk/content/Letters_with_po.stylx)
 
 ## Prerequisites
 
@@ -66,11 +66,11 @@ To make a local copy of the data from the Redlands restaurants feature service:
 
  * Use "Data From Path" and copy-paste in the [feature service URL](https://services2.arcgis.com/ZQgQTuoyBrtmoGdP/arcgis/rest/services/Redlands_Restaurants/FeatureServer)
 
-![DataFromPath.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DataFromPath.png)
+![DataFromPath.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DataFromPath.png)
 
  * Run Geoprocessing _Copy Features_ and copy the features from the feature service to a local file gdb feature class called `Redlands_Letters` or another name of your choosing.
 
-![CopyFeatures.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/CopyFeatures.png)
+![CopyFeatures.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CopyFeatures.png)
 
 We need to modify the schema. Our dictionary style is going to be based on a combination of three numeric attributes: LETTER1, LETTER2, and LETTER3. Each attribute will be defined as data type `LONG`.
 
@@ -87,7 +87,7 @@ We need to modify the schema. Our dictionary style is going to be based on a com
  * Open the attribute table for the `Redlands_Letters` layer.
  * Randomly select different "groups" of the features in `Redlands_Letters` and calculate the values of `LETTER1`, `LETTER2`, and `LETTER3` to different combinations of the values 1,2, and 3. The more random, the better. (Use "Calculate Field" on each of the three attributes).
 
-![CalcFields.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/CalcFields.png)
+![CalcFields.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CalcFields.png)
 
 
 ## Part 1 - Procedure
@@ -104,12 +104,12 @@ We will now create our custom style.
  * Open whichever project contains your Map with the `Redlands_Letters` dataset &#40;see [Data Prep](#data-prep)&#41;. 
  * Add the `Letters_with_offset.stylx` style file to the `Styles` folder in Pro.
 
-![AddStyle.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddStyle.png)
+![AddStyle.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/AddStyle.png)
 
  * Right click on `Letters_with_offset`
  * Select "Manage". The Catalog pane will open. The `Letters_with_offset` style will be loaded showing all of its existing symbols (which are part of the original Runtime `Restaurants` style)
 
-![Manage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/Manage.png)
+![Manage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/Manage.png)
 
  * Select all of the symbols _except_ the very last symbol (which is actually a label) called "Name label".
  * Delete all of the selected symbols (there is a "Delete" button on the Catalog tab or on the context menu).
@@ -122,11 +122,11 @@ We need to add in our new symbols. This will require use of the Pro symbol edito
 
  * Add a new point symbol to the style (New->Point Symbol)
 
-![NewSymbol.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewSymbol.png)
+![NewSymbol.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewSymbol.png)
 
 Next, we will edit its properties (the symbol Details Pane **must be visible**. If the Details pane is not then open it via the "Show Details Pane" button).
 
-![ShowDetails.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ShowDetails.png)
+![ShowDetails.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ShowDetails.png)
 
 ### Step 4
 
@@ -139,7 +139,7 @@ Next, we will edit its properties (the symbol Details Pane **must be visible**. 
  Key: A1
 ```
 
-![Description.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/Description.png)
+![Description.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/Description.png)
 
  * Apply the changes.
 
@@ -152,33 +152,33 @@ Switch to **Properties**. We will be designing our point symbol.
  * Click "Structure" (the "wrench icon" next to "Layers").
  * We are going to make a 2 layer symbol **_per letter_**. Add an additional marker layer (the symbol will now have **_two_** layers).
 
-![MarkerLayer.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/MarkerLayer.png)
+![MarkerLayer.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/MarkerLayer.png)
 
-![TwoLayers.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/TwoLayers.png)
+![TwoLayers.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/TwoLayers.png)
 
  * Switch back to symbol "Layers". Also notice that we (now) have **_two_** symbol layers.
 
-![TwoSymbolLayers.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/TwoSymbolLayers.png)
+![TwoSymbolLayers.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/TwoSymbolLayers.png)
 
  * Select the "top" layer. This will become our letter.
  * Click "Font...". Choose "Bookman Old Style" on the popup. Choose the letter "A". Click OK.
 
-![ChooseALetter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChooseALetter.png)
+![ChooseALetter.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChooseALetter.png)
 
  * Change the Point size to 14pt. 
  * Click Apply (on the bottom of the Properties tab).
  * Select the second (ie "bottom" layer). Click "Style...". From the Popup, choose "Circle 3". Click OK.
 
-![ChooseAShape2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChooseAShape2.png)
+![ChooseAShape2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChooseAShape2.png)
 
  * Change the Point size to 18pt. 
  * Change the Color (on the dropdown) to (Arctic) White. Click Apply.
 
-![ChangeColor.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChangeColor.png)
+![ChangeColor.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChangeColor.png)
 
 Your current symbol should now look like this:
 
-![PreviewA.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PreviewA.png)
+![PreviewA.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/PreviewA.png)
 
 Click "Apply".
 
@@ -188,15 +188,15 @@ Recall we need a total of 9 symbols. An A, B, and C for each of the three positi
 
  * Right-click on the symbol, select "Copy". Click off the symbol (so it is not selected), right-click, select "Paste".
 
-![CopySymbol.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/CopySymbol.png)
+![CopySymbol.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CopySymbol.png)
 
  * On paste, you will get the following warning message. Ignore it and click OK.
 
-![StyleItemKey.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/StyleItemKey.png)
+![StyleItemKey.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/StyleItemKey.png)
 
  * You will get a "Symbol Downgrade" message. Ignore it and click OK.
 
-![SymbolDowngrade.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/SymbolDowngrade.png)
+![SymbolDowngrade.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/SymbolDowngrade.png)
 
  * Repeat "Paste" until you have a total of 9 "A" symbols.
 
@@ -221,7 +221,7 @@ We need to fix the metadata Descriptions of each of the 8 copies we made of our 
 
 When you have changed the symbol description metadata, the style should look like this:
 
-![ChangedDescriptions.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChangedDescriptions.png)
+![ChangedDescriptions.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChangedDescriptions.png)
 
 All the symbols are still "A"s but now their Name label should correctly reflect the letter they will be representing.
 
@@ -231,11 +231,11 @@ The three symbols designated as "B's" must now be changed to use the character "
 
  * Select each symbol in turn and return to the "Properties" tab. Select the top layer (which uses the font). Change the font character to "B" or "C" respectively. "Apply" the changes.
 
-![ChangeToB.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChangeToB.png)
+![ChangeToB.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChangeToB.png)
 
 The completed style should now look like this:
 
-![ChangedSymbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChangedSymbols.png)
+![ChangedSymbols.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChangedSymbols.png)
 
 ### Step 9
 
@@ -261,7 +261,7 @@ We are now going to add "Offset X" values to the symbols.
  * Expand "Offset Distance". Set the Offset X to -14pt (i.e. negative or "-" 14pt) (remember to repeat this for the other layer)
  * Click Apply.
 
-![ChangeOffsetX.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ChangeOffsetX.png)
+![ChangeOffsetX.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/ChangeOffsetX.png)
 
  * Select the "A3" symbol
  * Set the Offset X to 14pt for **both** layers (i.e. positive or "+" 14pt).
@@ -292,7 +292,7 @@ Open the `Letters_with_offset.stylx` style file. Use the "Open Database" button 
 
  * Select the "meta" table
 
-![select_meta.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/select_meta.png)
+![select_meta.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/select_meta.png)
 
 Refer to the dictionary tool kit, [Understanding the dictionary](https://github.com/Esri/dictionary-renderer-toolkit/blob/master/docs/understanding-the-dictionary.md) topic for a detailed description of the meta table fields we will be editing.
 
@@ -421,7 +421,7 @@ return keys;
  * Create or open a project with a 2D map. 
  * Add your `Redlands_Letters` dataset &#40;created in [Data Prep](#data-prep)&#41; to the TOC.
 
-![redlands_letters.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/redlands_letters.png)
+![redlands_letters.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/redlands_letters.png)
 
 ### Step 16
 
@@ -431,20 +431,20 @@ We are going to set the renderer of our layer to use our custom dictionary style
  * Open the symbology dockpane. 
  * Change the **Primary Symbology** to be "Dictionary".
 
-![dictionary.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/dictionary.png)
+![dictionary.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/dictionary.png)
 
 By default the MIL-STD-2525D symbol set will probably be selected. We need to change that to our custom style "LETTERS-OFFSET" but first we will have to add our style to the list of styles in the Dictionary combo. 
 
  * Select "More"->"Add custom dictionary..."
 
-![add_dictionary.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/add_dictionary.png)
+![add_dictionary.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/add_dictionary.png)
 
  * Browse to the location of the "Letters_with_offset" style. 
  * Click OK
 
 The style will be added into the COMBO and should, by default, become selected. Otherwise just select "LETTERS-OFFSET" in the combo.
 
-![letters_offset.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/letters_offset.png)
+![letters_offset.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/letters_offset.png)
 
 The letter1, letter2, and letter3 attributes in the feature dataset should automatically get mapped to the letter1,2, and 3 attributes defined in the custom style. If not, select them in the layer field combos.
 
@@ -456,7 +456,7 @@ The most common issue is code or logic errors in the Arcade script. There can al
 
 Debugging the Arcade script is very much a "trial and error" process. Go back and forth between the Arcade playground, your custom style in the DB Browser (to update the `dictionary_script` value with changes) and Pro to refresh the display. Pro caches display rendering so if your changes don't show up on the layer you may need to close and re-open Pro. 
 
-![style_rendered.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_rendered.png)
+![style_rendered.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_rendered.png)
 
 
 ## Part 2 - Primitive Overrides
@@ -476,11 +476,11 @@ We will be adding a primitive_name for the left offset to A1, B1, and C1; a prim
  * Switch to the "Structure" tab.
  * Click on the "show primitive name" icon (this is only available in Pro 2.5 or later) for the letter layer. 
 
-![structure_tab.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/structure_tab.png)
+![structure_tab.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/structure_tab.png)
  
  * Enter "offset_left" in the popup. 
 
-![primitive_name.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/primitive_name.png)
+![primitive_name.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/primitive_name.png)
 
  * Repeat for the "circle" layer.
  * Click Apply.
@@ -518,7 +518,7 @@ The exact syntax for referring to a primitive override is `po:<primitive_name>|<
 
 Recall, each feature that uses our style, is rendered with three symbols: An offset x left, no offset x middle, and an offset x right. For example:
 
-![style_example.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_example.png)
+![style_example.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_example.png)
 
 This corresponds to a key string of `A1;B2;C3` in our `Letters_with_offset.stylx` style (corresponding to feature "letter" attribute values: `1, 2, 3`, with symbol offsets of -14pt, 0, 14pt respectively) .
 
@@ -649,17 +649,17 @@ return keys;
 
 Let's look at one final modification. We will use a primitive override to change the "middle" symbols' background color (A2, B2, and C3). We are going to change A2 to be green, B2 to be (baby) blue, and C2 to be yellow. 
 
-![style_with_colors2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_with_colors2.png)
+![style_with_colors2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_with_colors2.png)
 
 For the color primitive override to work we will have to change the structure of our symbols slightly to use a polygon fill (not a point symbol as currently) for the letter background. 
 
 We need to change the "Circle" shape maker symbol layer in each of the three "middle" symbols from this:
 
-![point_symbol_before.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/point_symbol_before.png)
+![point_symbol_before.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/point_symbol_before.png)
 
 To this:
 
-![point_symbol_after.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/point_symbol_after.png)
+![point_symbol_after.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/point_symbol_after.png)
 
 Note the change from "point symbol" to "fill symbol"
 
@@ -671,7 +671,7 @@ Note the change from "point symbol" to "fill symbol"
  * Select the "Circle" shape marker symbol layer. 
  * Select the "Circle" shape from the "Form" combo
 
-![select_circle_form.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/select_circle_form.png)
+![select_circle_form.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/select_circle_form.png)
 
 This will change the layer to use a "Shape fill symbol" which is what we want. 
 
@@ -679,7 +679,7 @@ To replicate the look of the original symbol which used a point marker we need t
 
  * Change the size to 17pt and the Outline width to 0.75pt and Apply the changes.
 
-![change_size_and_width.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/change_size_and_width.png)
+![change_size_and_width.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/change_size_and_width.png)
 
 ### Step 2
 
@@ -687,14 +687,14 @@ Next, we need to set the primitive name that we will use in the override (for th
 
  * Select the "Format polygon symbol..." menu option from within the "Shape fill symbol" combo (on the "Circle" shape marker symbol layer)
 
-![format_polygon_symbol.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/format_polygon_symbol.png)
+![format_polygon_symbol.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/format_polygon_symbol.png)
 
 This will show the "Layers" for the embedded polygon symbol. 
 
  * Select the "Structure" tab. 
  * Add the primitive name "color_fill_middle" to the fill layer (to manipulate the outline, tag the outline with "color_outline_middle" or any name of your choice).
 
-![embedded_polygon_symbol.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/embedded_polygon_symbol.png)
+![embedded_polygon_symbol.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/embedded_polygon_symbol.png)
 
  * Click Apply to apply your changes. 
  * Repeat for symbols B2 and C2.
@@ -846,11 +846,11 @@ Click "Apply" and "Write Changes"
 
 Open Pro. Your "Redlands_Letters" layer that is using the "LETTERS-PO" dictionary style should now be rendering the middle symbol with its associated background color. Debug your style and Arcade script as needed.
 
-![style_with_colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_with_colors.png)
+![style_with_colors.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_with_colors.png)
 
 ...and with the symbol outline code uncommented:
 
-![style_with_colors3.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_with_colors3.png)
+![style_with_colors3.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/style_with_colors3.png)
 
 
 

@@ -4,10 +4,10 @@ Language:              C#
 Subject:               CoreHost  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -48,7 +48,6 @@ class Program {
         string name = table.GetName();
         return string.Format("{0} ({1})", alias.Length > 0 ? alias : name, name);
     }
-
 }
 ```
   

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide demonstrates how to build tools for modifying annotation features. Two tools will be discussed; the first map tool illustrates how to modify the baseline geometry of an annotation feature. (The baseline geometry of an annotation feature is the geometry which the annotation text sits on). The second map tool illustrates how to modify text attributes of an annotation feature. 
@@ -25,7 +25,7 @@ The accompanying [ProGuide Annotation Construction Tools](ProGuide-Annotation-Co
 
 **Step 1**
 
-This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text and is maintained by the application software. Instead, it is the baseline geometry of the annotation text that is modified by developers.  Access this baseline geometry and other text formatting properties using the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20389.html) class from an Inspector object.  
+This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text; and is maintained by the application software. It is the baseline geometry of the annotation text that can be modified by developers.  Access this baseline geometry and other text formatting properties using the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) class from an Inspector object.  
 
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item AnnoModifyGeometry. Modify the Config.daml file tool item as follows:
 * Change the caption to "Modify Geometry"
@@ -42,9 +42,9 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 **Step 2**
 
-Open the AnnoModifyGeometry.cs file and review the code. The constructor sets up the map tool to sketch a rectangle on the map. There are also two methods stubbed out by default;  **OnToolActivateAsync** and **OnSketchCompleteAsync**.  We will be modifying the **OnSketchCompleteAsync** method to retrieve the annotation features that intersect the sketch geometry, obtain their baseline geometry, rotate the geometry 90 degrees and modify the features with the rotated geometry.  
+Open the AnnoModifyGeometry.cs file and review the code. The constructor sets up the map tool to sketch a rectangle on the map. There are also two methods stubbed out by default;  **OnToolActivateAsync** and **OnSketchCompleteAsync**.  We will be modifying the **OnSketchCompleteAsync** method to retrieve the annotation features that intersect the sketch geometry, obtain their baseline geometry, rotate those geometries 90 degrees and modify the features with the rotated geometries.  
 
-First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
+First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
 
 
 ```cs
@@ -59,11 +59,12 @@ First, retrieve the annotation features intersecting the sketch using the [MapVi
 
     EditOperation op = null;
 
-    // for each layer in the features retrieved
-    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
+    // for each set of features that are of type Annotationlayer
+    foreach (var annofeatures in features.ToDictionary<AnnotationLayer>())
     {
       // are there features?
-      var featOids = features[layer];
+      var annoLayer = annofeatures.Key;
+      var featOids = annofeatures.Value;
       if (featOids.Count == 0)
         continue;
 
@@ -77,7 +78,7 @@ First, retrieve the annotation features intersecting the sketch using the [MapVi
 
 **Step 3**
 
-Now the results have been restricted to annotation layers, the individual annotation feature can be loaded into an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic9684.html) object and the annotation properties retrieved using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20519.html) method. Use the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
+Now the results have been restricted to annotation layers, the individual annotation feature can be loaded into an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) object and the annotation properties retrieved using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20519.html) method. Use the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
 
 ```cs
         // load the inspector with the feature
@@ -92,12 +93,12 @@ Now the results have been restricted to annotation layers, the individual annota
 
 **Step 4**
 
-If the geometry retrieved is a polyline, rotate it 90 degrees around it's centroid using the [GeometryEngine.Instance.Centroid](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15515.html) and [GeometryEngine.Instance.Rotate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15587.html) methods.
+If the geometry retrieved is a polyline, rotate it 90 degrees around it's centroid using the [GeometryEngine.Instance.Centroid](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15515.html) and [GeometryEngine.Instance.Rotate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15587.html) methods.
 
 ```cs
         // if cimTextGraphic geometry is not a polyline, ignore
         Polyline baseLine = textGraphicGeometry as Polyline;
-        if (baseLine = null)
+        if (baseLine == null)
           continue;
 
         // rotate the baseline 90 degrees
@@ -108,7 +109,7 @@ If the geometry retrieved is a polyline, rotate it 90 degrees around it's centro
 
 **Step 5**
 
-Next assign the rotated geometry back to the annotation properties, set the updated properties back on the Inspector object using [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html), create the edit operation and call the Modify method.  
+Next assign the rotated geometry back to the annotation properties, set the updated properties back on the Inspector object using [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20520.html), create the edit operation and call the Modify method.  
 
 ```cs
 
@@ -134,7 +135,7 @@ As an alternative, you could pass the updated shape directly to the EditOperatio
 
 
 ```cs
-       op.Modify(layer, oid, rotatedBaseline);
+       op.Modify(annoLayer, oid, rotatedBaseline);
 
 ```
 
@@ -163,11 +164,12 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
     EditOperation op = null;
 
-    // for each layer in the features retrieved
-    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
+    // for each set of features that are of type Annotationlayer
+    foreach (var annofeatures in features.ToDictionary<AnnotationLayer>())
     {
       // are there features?
-      var featOids = features[annoLayer];
+      var annoLayer = annofeatures.Key;
+      var featOids = annofeatures.Value;
       if (featOids.Count == 0)
         continue;
 
@@ -213,14 +215,14 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
         // OR 
         // pass the updated geometry directly
-        // op.Modify(layerKey, oid, rotatedBaseline);
+        // op.Modify(annoLayer, oid, rotatedBaseline);
 
         // OR 
         // use the Dictionary methodology
 
         //Dictionary<string, object> newAtts = new Dictionary<string, object>();
         //newAtts.Add("SHAPE", rotatedBaseline);
-        //op.Modify(layer, oid, newAtts);
+        //op.Modify(annoLayer, oid, newAtts);
 
       }
     }
@@ -238,7 +240,7 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab. 
 
-![annoModifyGeometry](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
+![annoModifyGeometry](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
 
 Activate the tool and drag a rectangle on the map around one or more of the annotation features. Verify that the annotation text is rotated 90 degrees.  
 
@@ -275,7 +277,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Compile the add-in. Debug and start ArcGIS Pro.  Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab.  You should now see two tools on the ribbon.
 
-![annoModifySymbol](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
+![annoModifySymbol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
 
 Close ArcGIS Pro and return to Visual Studio.
 
@@ -293,10 +295,11 @@ Open the AnnoModifySymbol.cs file in Visual Studio.  Examine the code.  As per t
       return false;
 
     EditOperation op = null;
-    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
+    foreach (var annofeatures in features.ToDictionary<AnnotationLayer>())
     {
       // are there features?
-      var featOids = features[annoLayer];
+      var annoLayer = annofeatures.Key;
+      var featOids = annofeatures.Value;
       if (featOids.Count == 0)
         continue;
 
@@ -337,7 +340,7 @@ First create the edit operation. Then load all the features into an Inspector an
 
 **Step 9**
 
-Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
+Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
 Finally pass the Inspector to the EditOperation.Modify method.  
 
 ```cs
@@ -373,10 +376,11 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
       return false;
 
     EditOperation op = null;
-    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
+    foreach (var annofeatures in features.ToDictionary<AnnotationLayer>())
     {
       // are there features?
-      var featOids = features[annoLayer];
+      var annoLayer = annofeatures.Key;
+      var featOids = annofeatures.Value;
       if (featOids.Count == 0)
         continue;
 

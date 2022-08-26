@@ -67,7 +67,6 @@
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
 * [Writing a value into a Guid column](ProSnippets-Geodatabase#writing-a-value-into-a-guid-column)<br>
 * [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
-* [Obtaining a memory stream to modify or create Attachment data](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
 * [Deleting Attachments](ProSnippets-Geodatabase#deleting-attachments)<br>
@@ -82,10 +81,13 @@
 #### [Versioning](ProSnippets-Geodatabase#versioning)
 
 * [Connecting to a Version](ProSnippets-Geodatabase#connecting-to-a-version)<br>
-* [Reconciling and Posting a Version with its Parent](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent)<br>
+* [Reconciling and Posting a Version with its Parent in separate edit sessions](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent-in-separate-edit-sessions)<br>
+* [Reconciling and Posting a Version with its Parent in the same edit session](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent-in-the-same-edit-session)<br>
 * [Working with Versions](ProSnippets-Geodatabase#working-with-versions)<br>
 * [Working with the Default Version](ProSnippets-Geodatabase#working-with-the-default-version)<br>
 * [Creating a Version](ProSnippets-Geodatabase#creating-a-version)<br>
+* [Creating a Historical version](ProSnippets-Geodatabase#creating-a-historical-version)<br>
+* [Switching between versions](ProSnippets-Geodatabase#switching-between-versions)<br>
 * [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
 
 #### [DDL](ProSnippets-Geodatabase#ddl)
@@ -94,6 +96,7 @@
 * [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
 * [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>
 * [Deleting a Feature Class](ProSnippets-Geodatabase#deleting-a-feature-class)<br>
+* [Opens a memory geodatabase](ProSnippets-Geodatabase#opens-a-memory-geodatabase)<br>
 * [Creating a memory Geodatabase](ProSnippets-Geodatabase#creating-a-memory-geodatabase)<br>
 * [Deleting a memory Geodatabase](ProSnippets-Geodatabase#deleting-a-memory-geodatabase)<br>
 * [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>

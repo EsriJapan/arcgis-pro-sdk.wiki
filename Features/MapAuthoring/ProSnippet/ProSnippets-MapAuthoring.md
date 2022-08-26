@@ -4,10 +4,10 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -138,7 +138,7 @@ var portalBaseMaps = await portal.GetBasemapsAsync();
   
 ### Save Map as MapX
 ```cs
-map.SaveAsFile(@"C:\Data\MyMap.mapx");
+map.SaveAsFile(@"C:\Data\MyMap.mapx", true);
 
 ```
   
@@ -160,7 +160,7 @@ var map = MapView.Active.Map;
 var lyrOfInterest = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().Where(l => l.Name == "TestPoly").FirstOrDefault();
 //Get the polygon to use to clip the map
 var extent = lyrOfInterest.QueryExtent();
-var polygonForClipping = PolygonBuilder.CreatePolygon(extent);
+var polygonForClipping = PolygonBuilderEx.CreatePolygon(extent);
 //Clip the map using the layer's extent
 map.SetClipGeometry(polygonForClipping,
     SymbolFactory.Instance.ConstructLineSymbol(
@@ -307,15 +307,15 @@ QueuedTask.Run(() =>
 {
   //Trying to set the elevation unit on a map other than
   //a scene will throw an InvalidOperationException
-          if (map.IsScene)
-          {
-              //Get the list of available elevation unit formats
-              //for the current map
-              var loc_units = map.GetAvailableElevationUnitFormats();
+  if (map.IsScene)
+  {
+    //Get the list of available elevation unit formats
+    //for the current map
+    var loc_units = map.GetAvailableElevationUnitFormats();
     //arbitrarily use the last unit in the list
     map.SetElevationUnitFormat(loc_units.Last());
   }
-          
+
 });
 
 ```
@@ -333,9 +333,9 @@ QueuedTask.Run(() =>
 {
   var hasSyncEnabledContent = GenerateOfflineMap.Instance.GetCanGenerateReplicas(map);
   if (hasSyncEnabledContent)
-          {
+  {
     //TODO - use status...
-          }
+  }
 });
 ```
   
@@ -538,11 +538,12 @@ var flyrCreatnParam = new FeatureLayerCreationParams(new Uri(@"c:\data\world.gdb
   IsVisible = false,
   MinimumScale = 1000000,
   MaximumScale = 5000,
-  DefinitionFilter = new CIMDefinitionFilter()
-  {
-    DefinitionExpression = "Population > 100000",
-    Name = "More than 100k"
-  },
+  // At 2.x - DefinitionFilter = new CIMDefinitionFilter()
+  //{
+  //  DefinitionExpression = "Population > 100000",
+  //  Name = "More than 100k"
+  //},
+  DefinitionQuery = new DefinitionQuery(whereClause: "Population > 100000", name: "More than 100k"),
   RendererDefinition = new SimpleRendererDefinition()
   {
     SymbolTemplate = SymbolFactory.Instance.ConstructPointSymbol(
@@ -551,7 +552,7 @@ var flyrCreatnParam = new FeatureLayerCreationParams(new Uri(@"c:\data\world.gdb
 };
 
 var featureLayer = LayerFactory.Instance.CreateLayer<FeatureLayer>(
-  flyrCreatnParam, map, LayerPosition.AutoArrange);
+  flyrCreatnParam, map);
 ```
   
 ### Create FeatureLayer and add to Map using LayerCreationParams
@@ -604,16 +605,21 @@ var createdFCWithRenderer = LayerFactory.Instance.CreateLayer<FeatureLayer>(laye
 //The catalog path of the feature layer to add to the map
 var featureClassUriDefinition = new Uri(@"C:\Data\Admin\AdminData.gdb\USA\cities");
 //Define the Feature Layer's parameters.
+//At 2.x - var layerParamsQueryDefn = new FeatureLayerCreationParams(featureClassUriDefinition)
+//{
+//  IsVisible = true,
+//  DefinitionFilter = new CIMDefinitionFilter()
+//  {
+//    Name = "CACities",
+//    DefinitionExpression = "STATE_NAME = 'California'"
+//  }
+//};
 var layerParamsQueryDefn = new FeatureLayerCreationParams(featureClassUriDefinition)
 {
   IsVisible = true,
-  DefinitionFilter = new CIMDefinitionFilter()
-  {
-    Name = "CACities",
-    DefinitionExpression = "STATE_NAME = 'California'"
-  }
-
+  DefinitionQuery = new DefinitionQuery(whereClause: "STATE_NAME = 'California'", name: "CACities")
 };
+
 //Create the layer with the feature layer parameters and add it to the active map
 var createdFCWithQueryDefn = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParamsQueryDefn, MapView.Active.Map);
 ```
@@ -621,14 +627,15 @@ var createdFCWithQueryDefn = LayerFactory.Instance.CreateLayer<FeatureLayer>(lay
 ### Add MapNotes to the active map
 ```cs
 //Gets the collection of layer template packages installed with Pro for use with maps
-var items = MapView.Active.Map.LayerTemplatePackages;     
+var items = MapView.Active.Map.LayerTemplatePackages;
 //Iterate through the collection of items to add each Map Note to the active map
 foreach (var item in items)
 {
   //Create a parameter item for the map note
   var layer_params = new LayerCreationParams(item);
   layer_params.IsVisible = false;
-  await QueuedTask.Run(() => {
+  await QueuedTask.Run(() =>
+  {
     //Create a feature layer for the map note
     var layer = LayerFactory.Instance.CreateLayer<Layer>(layer_params, MapView.Active.Map);
   });
@@ -639,6 +646,7 @@ foreach (var item in items)
 ```cs
 //Note: Call within QueuedTask.Run()
 if (MapView.Active.Map == null) return;
+
 //Get an existing Layer. This layer has a symbol you want to use in a new layer.
 var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>()
       .Where(l => l.ShapeType == esriGeometryType.esriGeometryPoint).FirstOrDefault();
@@ -657,7 +665,7 @@ var featureLayerParams = new FeatureLayerCreationParams(dataConnection)
 };
 //create the new layer
 LayerFactory.Instance.CreateLayer<FeatureLayer>(
-  featureLayerParams, MapView.Active.Map, LayerPosition.AutoArrange);
+  featureLayerParams, MapView.Active.Map);
 ```
   
 ### Create a new SubTypeGroupLayer
@@ -668,33 +676,30 @@ var subtypeGroupLayerCreateParam = new SubtypeGroupLayerCreationParams
 );
 
 // Define Subtype layers
+//At 2.x - var rendererDefn1 = new UniqueValueRendererDefinition(new string[] { "type" });
+var rendererDefn1 = new UniqueValueRendererDefinition(new List<string> { "type" });
+var renderDefn2 = new SimpleRendererDefinition()
+{
+  SymbolTemplate = SymbolFactory.Instance.ConstructPointSymbol(
+          CIMColor.CreateRGBColor(255, 0, 0), 8, SimpleMarkerStyle.Hexagon).MakeSymbolReference()
+};
 subtypeGroupLayerCreateParam.SubtypeLayers = new List<SubtypeFeatureLayerCreationParams>()
 {
   //define first subtype layer with unique value renderer
-  new SubtypeFeatureLayerCreationParams()
-  {
-    SubtypeId = 1,
-    RendererDefinition = new UniqueValueRendererDefinition(new string[] { "type" })
-  },
+  //At 2.x - new SubtypeFeatureLayerCreationParams(new UniqueValueRendererDefinition(new string[] { "type" }), 1),
+  new SubtypeFeatureLayerCreationParams(new UniqueValueRendererDefinition(new List<string> { "type" }), 1),
 
   //define second subtype layer with simple symbol renderer
-  new SubtypeFeatureLayerCreationParams()
-  {
-    SubtypeId = 2,
-    RendererDefinition = new SimpleRendererDefinition()
-    {
-        SymbolTemplate = SymbolFactory.Instance.ConstructPointSymbol(
-          CIMColor.CreateRGBColor(255, 0, 0), 8, SimpleMarkerStyle.Hexagon).MakeSymbolReference()
-    }
-  }
+  new SubtypeFeatureLayerCreationParams(renderDefn2, 2)
 };
 
 // Define additional parameters
-subtypeGroupLayerCreateParam.DefinitionFilter = new CIMDefinitionFilter()
-{
-  Name = "IsActive",
-  DefinitionExpression = "Enabled = 1"
-};
+//At - 2.x subtypeGroupLayerCreateParam.DefinitionFilter = new CIMDefinitionFilter()
+//{
+//  Name = "IsActive",
+//  DefinitionExpression = "Enabled = 1"
+//};
+subtypeGroupLayerCreateParam.DefinitionQuery = new DefinitionQuery(whereClause: "Enabled = 1", name: "IsActive");
 subtypeGroupLayerCreateParam.IsVisible = true;
 subtypeGroupLayerCreateParam.MinimumScale = 50000;
 
@@ -723,7 +728,7 @@ cimLyrDoc = lyrDocFromLyrxFile.GetCIMLayerDocument();
 
 //create a layer and add it to a map
 var lcp = new LayerCreationParams(cimLyrDoc);
-var lyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(lcp, map, LayerPosition.AutoArrange);
+var lyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(lcp, map);
 ```
   
 ### Apply Symbology to a layer from a Layer file
@@ -748,9 +753,10 @@ var serverConnection = new CIMInternetServerConnection { URL = "URL of the WMS s
 var connection = new CIMWMSServiceConnection { ServerConnection = serverConnection };
 
 // Add a new layer to the map
+var layerParams = new LayerCreationParams(connection);
 await QueuedTask.Run(() =>
 {
-  var layer = LayerFactory.Instance.CreateLayer(connection, MapView.Active.Map);
+  var layer = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParams, MapView.Active.Map);
 });
 ```
   
@@ -765,9 +771,36 @@ CIMStandardDataConnection cIMStandardDataConnection = new CIMStandardDataConnect
 };
 
 // Add a new layer to the map
+var layerPamsDC = new LayerCreationParams(cIMStandardDataConnection);
 await QueuedTask.Run(() =>
 {
-  Layer layer = LayerFactory.Instance.CreateLayer(cIMStandardDataConnection, MapView.Active.Map);
+  Layer layer = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerPamsDC, MapView.Active.Map);
+});
+```
+  
+### Adding and changing styles for WMS Service Layer
+```cs
+var serverConnection = new CIMInternetServerConnection { URL = "https://spritle.esri.com/arcgis/services/sanfrancisco_sld/MapServer/WMSServer" };
+var connection = new CIMWMSServiceConnection { ServerConnection = serverConnection };
+LayerCreationParams parameters = new LayerCreationParams(connection);
+parameters.MapMemberPosition = MapMemberPosition.AddToBottom;
+await QueuedTask.Run(() =>
+{
+  var compositeLyr = LayerFactory.Instance.CreateLayer<WMSLayer>(parameters, MapView.Active.Map);
+  //wms layer in ArcGIS Pro always has a composite layer inside it
+  var wmsLayers = compositeLyr.Layers[0] as ServiceCompositeSubLayer;
+  //each wms sublayer belongs in that composite layer
+  var highwayLayerWMSSub = wmsLayers.Layers[1] as WMSSubLayer;
+  //toggling a sublayer's visibility
+  if ((highwayLayerWMSSub != null))
+  {
+    bool visibility = highwayLayerWMSSub.IsVisible;
+    highwayLayerWMSSub.SetVisibility(!visibility);
+  }
+  //applying an existing style to a wms sub layer
+  var pizzaLayerWMSSub = wmsLayers.Layers[0] as WMSSubLayer;
+  var currentStyles = pizzaLayerWMSSub.GetStyleNames();
+  pizzaLayerWMSSub.SetStyleName(currentStyles[1]);
 });
 ```
   
@@ -786,20 +819,28 @@ await QueuedTask.Run(() =>
     SqlQuery = "select * from MySDE.dbo.STATES",
     Dataset = "States"
   };
-  FeatureLayer flyr = (FeatureLayer)LayerFactory.Instance.CreateLayer(sqldc, map, layerName: "States");
+  var lcp = new LayerCreationParams(sqldc)
+  {
+    Name = "States"
+  };
+  FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(lcp, map);
 });
 ```
   
 ### Create a feature layer with class breaks renderer with defaults
 ```cs
 await QueuedTask.Run(() =>
-  LayerFactory.Instance.CreateFeatureLayer(
-    new Uri(@"c:\data\countydata.gdb\counties"),
-    MapView.Active.Map,
-    layerName: "Population Density (sq mi) Year 2010",
-    rendererDefinition: new GraduatedColorsRendererDefinition("POP10_SQMI")
-  )
-);
+{
+  var featureLayerCreationParams = new FeatureLayerCreationParams(new Uri(@"c:\data\countydata.gdb\counties"))
+  {
+    Name = "Population Density (sq mi) Year 2010",
+    RendererDefinition = new GraduatedColorsRendererDefinition("POP10_SQMI")
+  };
+  LayerFactory.Instance.CreateLayer<FeatureLayer>(
+    featureLayerCreationParams,
+    MapView.Active.Map
+  );
+});
 ```
   
 ### Create a feature layer with class breaks renderer
@@ -828,9 +869,12 @@ await QueuedTask.Run(() =>
                             ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, null).MakeSymbolReference(),
     ExclusionLabel = "No yield",
   };
-
-  LayerFactory.Instance.CreateFeatureLayer(new Uri(@"c:\Data\CountyData.gdb\Counties"),
-            MapView.Active.Map, layerName: "Crop", rendererDefinition: gcDef);
+  var featureLayerCreationParams = new FeatureLayerCreationParams((new Uri(@"c:\Data\CountyData.gdb\Counties")))
+  {
+    Name = "Crop",
+    RendererDefinition = gcDef
+  };
+  LayerFactory.Instance.CreateLayer<FeatureLayer>(featureLayerCreationParams, MapView.Active.Map);
 });
 
 ```
@@ -856,6 +900,13 @@ aMap.SetBasemapLayers(Basemap.None);
 List<FeatureLayer> featureLayerList = aMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().ToList();
 ```
   
+### Get a layer of a certain geometry type
+```cs
+//Get an existing Layer. This layer has a symbol you want to use in a new layer.
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>()
+      .Where(l => l.ShapeType == esriGeometryType.esriGeometryPoint).FirstOrDefault();
+```
+  
 ### Find a layer
 ```cs
 //Finds layers by name and returns a read only list of Layers
@@ -872,7 +923,13 @@ var lyrExists = MapView.Active.Map.GetLayersAsFlattenedList()
   
 ### Find a standalone table
 ```cs
+// these routines find a standalone table whether it is a child of the Map or a GroupLayer
+var tblFind = aMap.FindStandaloneTable("CIMPATH=map/address_audit.xml");
+
 IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
+
+// this method finds a standalone table as a child of the map only
+var table = aMap.StandaloneTables.FirstOrDefault(t => t.Name == "Addresses");
 ```
   
 ### Find a layer using partial name search
@@ -882,13 +939,28 @@ IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.In
 
 ```
   
+### Change layer visibility, editability, snappability
+```cs
+if (!layer.IsVisible)
+  layer.SetVisibility(true);
+
+if (layer is FeatureLayer featureLayer)
+{
+  if (!featureLayer.IsEditable)
+    featureLayer.SetEditable(true);
+
+  if (!featureLayer.IsSnappable)
+    featureLayer.SetSnappable(true);
+}
+```
+  
 ### Create a Lyrx file
 ```cs
 LayerDocument layerDocument = new LayerDocument(layer);
 layerDocument.Save(@"c:\Data\MyLayerDocument.lyrx");
 ```
   
-### Count the features selected in a map
+### Count the features selected on a layer
 ```cs
 var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 var noFeaturesSelected = lyr.SelectionCount;
@@ -960,27 +1032,27 @@ QueuedTask.Run(() =>
 ```cs
 await QueuedTask.Run(() =>
 {
-        //Getting the current version name from the first feature layer of the map
-        FeatureLayer flyr = MapView.Active.Map.GetLayersAsFlattenedList()
-                .OfType<FeatureLayer>().FirstOrDefault();  //first feature layer
-        Datastore dataStore = flyr.GetFeatureClass().GetDatastore();  //getting datasource
-        Geodatabase geodatabase = dataStore as Geodatabase; //casting to Geodatabase
-        if (geodatabase == null)
+  //Getting the current version name from the first feature layer of the map
+  FeatureLayer flyr = MapView.Active.Map.GetLayersAsFlattenedList()
+          .OfType<FeatureLayer>().FirstOrDefault();  //first feature layer
+  Datastore dataStore = flyr.GetFeatureClass().GetDatastore();  //getting datasource
+  Geodatabase geodatabase = dataStore as Geodatabase; //casting to Geodatabase
+  if (geodatabase == null)
     return;
 
   VersionManager versionManager = geodatabase.GetVersionManager();
   ArcGIS.Core.Data.Version currentVersion = versionManager.GetCurrentVersion();
 
-        //Getting all available versions except the current one
-        IEnumerable<ArcGIS.Core.Data.Version> versions = versionManager.GetVersions()
-                .Where(v => !v.GetName().Equals(currentVersion.GetName(), StringComparison.CurrentCultureIgnoreCase));
+  //Getting all available versions except the current one
+  IEnumerable<ArcGIS.Core.Data.Version> versions = versionManager.GetVersions()
+          .Where(v => !v.GetName().Equals(currentVersion.GetName(), StringComparison.CurrentCultureIgnoreCase));
 
-        //Assuming there is at least one other version we pick the first one from the list
-        ArcGIS.Core.Data.Version toVersion = versions.FirstOrDefault();
+  //Assuming there is at least one other version we pick the first one from the list
+  ArcGIS.Core.Data.Version toVersion = versions.FirstOrDefault();
   if (toVersion != null)
   {
-          //Changing version
-          MapView.Active.Map.ChangeVersion(currentVersion, toVersion);
+    //Changing version
+    MapView.Active.Map.ChangeVersion(currentVersion, toVersion);
   }
 });
 ```
@@ -994,13 +1066,13 @@ var count = await QueuedTask.Run(() =>
     WhereClause = "Class = 'city'"
   };
 
-        //Getting the first selected feature layer of the map view
-        var flyr = (FeatureLayer)MapView.Active.GetSelectedLayers()
-                          .OfType<FeatureLayer>().FirstOrDefault();
+  //Getting the first selected feature layer of the map view
+  var flyr = (FeatureLayer)MapView.Active.GetSelectedLayers()
+                    .OfType<FeatureLayer>().FirstOrDefault();
   using (RowCursor rows = flyr.Search(qf)) //execute
-        {
-          //Looping through to count
-          int i = 0;
+  {
+    //Looping through to count
+    int i = 0;
     while (rows.MoveNext()) i++;
 
     return i;
@@ -1020,7 +1092,7 @@ QueuedTask.Run(() =>
   var cimRotationVariable = cimRenderer.VisualVariables.OfType<CIMRotationVisualVariable>().FirstOrDefault();
   var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
   var rotationExpression = rotationInfoZ.ValueExpressionInfo.Expression; // this expression stores the field name  
-      });
+});
 ```
   
 ### Find connected attribute field for rotation
@@ -1028,14 +1100,14 @@ QueuedTask.Run(() =>
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-        // get the CIM renderer from the layer
-        var cimRenderer = featureLayer.GetRenderer() as ArcGIS.Core.CIM.CIMSimpleRenderer;
-        // get the collection of connected attributes for rotation
-        var cimRotationVariable = cimRenderer.VisualVariables.OfType<ArcGIS.Core.CIM.CIMRotationVisualVariable>().FirstOrDefault();
-        // the z direction is describing the heading rotation
-        var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
+  // get the CIM renderer from the layer
+  var cimRenderer = featureLayer.GetRenderer() as ArcGIS.Core.CIM.CIMSimpleRenderer;
+  // get the collection of connected attributes for rotation
+  var cimRotationVariable = cimRenderer.VisualVariables.OfType<ArcGIS.Core.CIM.CIMRotationVisualVariable>().FirstOrDefault();
+  // the z direction is describing the heading rotation
+  var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
   var rotationExpression = rotationInfoZ.Expression; // this expression stores the field name  
-      });
+});
 ```
   
 ### Toggle "Scale layer symbols when reference scale is set"
@@ -1043,10 +1115,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-        // get the CIM layer definition
-        var cimFeatureLayer = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMFeatureLayer;
-        // turn on the option to scale the symbols in this layer based in the map's reference scale
-        cimFeatureLayer.ScaleSymbols = true;
+  // get the CIM layer definition
+  var cimFeatureLayer = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMFeatureLayer;
+  // turn on the option to scale the symbols in this layer based in the map's reference scale
+  cimFeatureLayer.ScaleSymbols = true;
 });
 ```
   
@@ -1055,10 +1127,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-        // change the layer cache type to maximum age
-        featureLayer.SetDisplayCacheType(ArcGIS.Core.CIM.DisplayCacheType.MaxAge);
-        // change from the default 5 min to 2 min
-        featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));
+  // change the layer cache type to maximum age
+  //At 2.x - featureLayer.SetDisplayCacheType(ArcGIS.Core.CIM.DisplayCacheType.MaxAge);
+  featureLayer.SetCacheOptions(LayerCacheType.MaxAge);
+  // change from the default 5 min to 2 min
+  featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));
 });
 ```
   
@@ -1067,19 +1140,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-        // get the CIM definition of the layer
-        var layerDef = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
-        // disable the default symbol
-        layerDef.UseSelectionSymbol = false;
-        // assign a new color
-        layerDef.SelectionColor = ColorFactory.Instance.RedRGB;
-        // apply the definition to the layer
-        featureLayer.SetDefinition(layerDef);
+  // get the CIM definition of the layer
+  var layerDef = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
+  // disable the default symbol
+  layerDef.UseSelectionSymbol = false;
+  // assign a new color
+  layerDef.SelectionColor = ColorFactory.Instance.RedRGB;
+  // apply the definition to the layer
+  featureLayer.SetDefinition(layerDef);
 
-  if (!featureLayer.IsVisible) featureLayer.SetVisibility(true);
-        //Do a selection
+  if (!featureLayer.IsVisible) 
+    featureLayer.SetVisibility(true);
+  //Do a selection
 
-        MapView.Active.SelectFeatures(MapView.Active.Extent);
+  MapView.Active.SelectFeatures(MapView.Active.Extent);
 });
 ```
   
@@ -1236,6 +1310,19 @@ if (FrameworkApplication.Panes.ActivePane is ITablePane tablePane)
 }
 ```
   
+### Move to a particular row
+```cs
+if (FrameworkApplication.Panes.ActivePane is ITablePane tablePane)
+{
+  // move to first row
+  tablePane.BringIntoView(0);
+
+  // move to sixth row
+  tablePane.BringIntoView(5);
+}
+      }
+```
+  
 
 ## Metadata
 
@@ -1285,17 +1372,18 @@ if (mapMember.GetCanEditMetadata())
 ```cs
 await QueuedTask.Run(() =>
 {
-  String[] fields = new string[] { "Type" }; //field to be used to retrieve unique values
+  var fields = new List<string> { "Type" }; //field to be used to retrieve unique values
   CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
             ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Pushpin);  //constructing a point symbol as a template symbol
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
   //constructing renderer definition for unique value renderer
-  UniqueValueRendererDefinition uniqueValueRendererDef = new UniqueValueRendererDefinition(fields, symbolPointTemplate);
+  UniqueValueRendererDefinition uniqueValueRendererDef =
+      new UniqueValueRendererDefinition(fields, symbolPointTemplate);
 
   //creating a unique value renderer
   var flyr = MapView.Active.GetSelectedLayers()[0] as FeatureLayer;
-  CIMUniqueValueRenderer uniqueValueRenderer = (CIMUniqueValueRenderer)flyr.CreateRenderer(uniqueValueRendererDef);
+  CIMUniqueValueRenderer uniqueValueRenderer = flyr.CreateRenderer(uniqueValueRendererDef) as CIMUniqueValueRenderer;
 
   //setting the renderer to the feature layer
   flyr.SetRenderer(uniqueValueRenderer);
@@ -1306,13 +1394,13 @@ await QueuedTask.Run(() =>
 ```cs
 return QueuedTask.Run(() =>
 {
-        //The goal is to construct the CIMUniqueValueRenderer which will be applied to the feature layer.
-        // To do this, the following are the objects we need to set the renderer up with the fields and symbols.
-        // As a reference, this is the USCities dataset. Snippet will create a unique value renderer that applies 
-        // specific symbols to all the cities in California and Alabama.  The rest of the cities will use a default symbol.
+  //The goal is to construct the CIMUniqueValueRenderer which will be applied to the feature layer.
+  // To do this, the following are the objects we need to set the renderer up with the fields and symbols.
+  // As a reference, this is the USCities dataset. Snippet will create a unique value renderer that applies 
+  // specific symbols to all the cities in California and Alabama.  The rest of the cities will use a default symbol.
 
-        // First create a "CIMUniqueValueClass" for the cities in Alabama.
-        List<CIMUniqueValue> listUniqueValuesAlabama = new List<CIMUniqueValue> { new CIMUniqueValue { FieldValues = new string[] { "Alabama" } } };
+  // First create a "CIMUniqueValueClass" for the cities in Alabama.
+  List<CIMUniqueValue> listUniqueValuesAlabama = new List<CIMUniqueValue> { new CIMUniqueValue { FieldValues = new string[] { "Alabama" } } };
   CIMUniqueValueClass alabamaUniqueValueClass = new CIMUniqueValueClass
   {
     Editable = true,
@@ -1323,8 +1411,8 @@ return QueuedTask.Run(() =>
     Values = listUniqueValuesAlabama.ToArray()
 
   };
-        // Create a "CIMUniqueValueClass" for the cities in California.
-        List<CIMUniqueValue> listUniqueValuescalifornia = new List<CIMUniqueValue> { new CIMUniqueValue { FieldValues = new string[] { "California" } } };
+  // Create a "CIMUniqueValueClass" for the cities in California.
+  List<CIMUniqueValue> listUniqueValuescalifornia = new List<CIMUniqueValue> { new CIMUniqueValue { FieldValues = new string[] { "California" } } };
   CIMUniqueValueClass californiaUniqueValueClass = new CIMUniqueValueClass
   {
     Editable = true,
@@ -1334,19 +1422,19 @@ return QueuedTask.Run(() =>
     Visible = true,
     Values = listUniqueValuescalifornia.ToArray()
   };
-        //Create a list of the above two CIMUniqueValueClasses
-        List<CIMUniqueValueClass> listUniqueValueClasses = new List<CIMUniqueValueClass>
+  //Create a list of the above two CIMUniqueValueClasses
+  List<CIMUniqueValueClass> listUniqueValueClasses = new List<CIMUniqueValueClass>
     {
                   alabamaUniqueValueClass, californiaUniqueValueClass
     };
-        //Create a list of CIMUniqueValueGroup
-        CIMUniqueValueGroup uvg = new CIMUniqueValueGroup
+  //Create a list of CIMUniqueValueGroup
+  CIMUniqueValueGroup uvg = new CIMUniqueValueGroup
   {
     Classes = listUniqueValueClasses.ToArray(),
   };
   List<CIMUniqueValueGroup> listUniqueValueGroups = new List<CIMUniqueValueGroup> { uvg };
-        //Create the CIMUniqueValueRenderer
-        CIMUniqueValueRenderer uvr = new CIMUniqueValueRenderer
+  //Create the CIMUniqueValueRenderer
+  CIMUniqueValueRenderer uvr = new CIMUniqueValueRenderer
   {
     UseDefaultSymbol = true,
     DefaultLabel = "all other values",
@@ -1354,8 +1442,8 @@ return QueuedTask.Run(() =>
     Groups = listUniqueValueGroups.ToArray(),
     Fields = new string[] { "STATE_NAME" }
   };
-        //Set the feature layer's renderer.
-        featureLayer.SetRenderer(uvr);
+  //Set the feature layer's renderer.
+  featureLayer.SetRenderer(uvr);
 });
 ```
   
@@ -1372,8 +1460,8 @@ ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
 {
-        //defining a heatmap renderer that uses values from Population field as the weights
-        HeatMapRendererDefinition heatMapDef = new HeatMapRendererDefinition()
+  //defining a heatmap renderer that uses values from Population field as the weights
+  HeatMapRendererDefinition heatMapDef = new HeatMapRendererDefinition()
   {
     Radius = 20,
     WeightField = "Population",
@@ -1384,7 +1472,7 @@ await QueuedTask.Run(() =>
   };
 
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
-  CIMHeatMapRenderer heatMapRndr = (CIMHeatMapRenderer)flyr.CreateRenderer(heatMapDef);
+  CIMHeatMapRenderer heatMapRndr = flyr.CreateRenderer(heatMapDef) as CIMHeatMapRenderer;
   flyr.SetRenderer(heatMapRndr);
 });
 ```
@@ -1405,21 +1493,21 @@ await QueuedTask.Run(() =>
   CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Diamond);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
-        //defining an unclassed renderer with custom upper and lower stops
-        //all features with value >= 5,000,000 will be drawn with the upper color from the color ramp
-        //all features with value <= 50,000 will be drawn with the lower color from the color ramp
-        UnclassedColorsRendererDefinition unclassRndrDef = new UnclassedColorsRendererDefinition
-                                    ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000)
+  //defining an unclassed renderer with custom upper and lower stops
+  //all features with value >= 5,000,000 will be drawn with the upper color from the color ramp
+  //all features with value <= 50,000 will be drawn with the lower color from the color ramp
+  UnclassedColorsRendererDefinition unclassRndrDef = new UnclassedColorsRendererDefinition
+                              ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000)
   {
 
-          //drawing features with null values with a different symbol
-          ShowNullValues = true,
+    //drawing features with null values with a different symbol
+    ShowNullValues = true,
     NullValueLabel = "Unknown"
   };
   CIMPointSymbol nullSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 16.0, SimpleMarkerStyle.Circle);
   unclassRndrDef.NullValueSymbol = nullSym.MakeSymbolReference();
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
-  CIMClassBreaksRenderer cbRndr = (CIMClassBreaksRenderer)flyr.CreateRenderer(unclassRndrDef);
+  CIMClassBreaksRenderer cbRndr = flyr.CreateRenderer(unclassRndrDef) as CIMClassBreaksRenderer;
   flyr.SetRenderer(cbRndr);
 });
 ```
@@ -1440,16 +1528,16 @@ await QueuedTask.Run(() =>
   CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
-        //minimum symbol size is capped to 4 point while the maximum symbol size is set to 50 point
-        ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", symbolPointTemplate, 4, 50, true)
+  //minimum symbol size is capped to 4 point while the maximum symbol size is set to 50 point
+  ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", symbolPointTemplate, 4, 50, true)
   {
 
-          //setting upper and lower size stops to stop symbols growing or shrinking beyond those thresholds
-          UpperSizeStop = 5000000,  //features with values >= 5,000,000 will be drawn with maximum symbol size
-          LowerSizeStop = 50000    //features with values <= 50,000 will be drawn with minimum symbol size
-        };
+    //setting upper and lower size stops to stop symbols growing or shrinking beyond those thresholds
+    UpperSizeStop = 5000000,  //features with values >= 5,000,000 will be drawn with maximum symbol size
+    LowerSizeStop = 50000    //features with values <= 50,000 will be drawn with minimum symbol size
+  };
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
-  CIMProportionalRenderer propRndr = (CIMProportionalRenderer)flyr.CreateRenderer(prDef);
+  CIMProportionalRenderer propRndr = flyr.CreateRenderer(prDef) as CIMProportionalRenderer;
   flyr.SetRenderer(propRndr);
 
 });
@@ -1471,11 +1559,11 @@ await QueuedTask.Run(() =>
   CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
-        //Defining proportional renderer where size of symbol will be same as its value in field used in the renderer.
-        ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", esriUnits.esriMeters, symbolPointTemplate, SymbolShapes.Square, ValueRepresentations.Radius);
+  //Defining proportional renderer where size of symbol will be same as its value in field used in the renderer.
+  ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", esriUnits.esriMeters, symbolPointTemplate, SymbolShapes.Square, ValueRepresentations.Radius);
 
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
-  CIMProportionalRenderer propRndr = (CIMProportionalRenderer)flyr.CreateRenderer(prDef);
+  CIMProportionalRenderer propRndr = flyr.CreateRenderer(prDef) as CIMProportionalRenderer;
   flyr.SetRenderer(propRndr);
 
 });
@@ -1531,8 +1619,15 @@ QueuedTask.Run(() =>
 ```
   
 
-## Elevation Surface
+## Elevation Surface Layers
 
+### Create a scene with a ground surface layer
+```cs
+// wrap in QueuedTask.Run
+var scene = MapFactory.Instance.CreateScene("My scene", groundSourceUri, MapViewingMode.SceneGlobal);
+
+```
+  
 ### Create a New Elevation Surface
 ```cs
 //Note: call within QueuedTask.Run()
@@ -1551,53 +1646,101 @@ CIMAGSServiceConnection serviceConnection = new CIMAGSServiceConnection
   ServerConnection = serverConnection
 };
 //Defines a new elevation source set to the CIMAGSServiceConnection defined above
-var newElevationSource = new ArcGIS.Core.CIM.CIMElevationSource
-{
-  VerticalUnit = ArcGIS.Core.Geometry.LinearUnit.Meters,
-  DataConnection = serviceConnection,
-  Name = "WorldElevation/Terrain",
-  Visibility = true
-};
+//At 2.x - var newElevationSource = new ArcGIS.Core.CIM.CIMElevationSource
+//{
+//  VerticalUnit = ArcGIS.Core.Geometry.LinearUnit.Meters,
+//  DataConnection = serviceConnection,
+//  Name = "WorldElevation/Terrain",
+//  Visibility = true
+//};
 //The elevation surface
-var newElevationSurface = new ArcGIS.Core.CIM.CIMMapElevationSurface
-{
-  Name = "New Elevation Surface",
-  BaseSources = new ArcGIS.Core.CIM.CIMElevationSource[1] { newElevationSource },
-  Visibility = true,
-  ElevationMode = ElevationMode.CustomSurface,
-  VerticalExaggeration = 1,
-  EnableSurfaceShading = false,
-  SurfaceTINShadingMode = SurfaceTINShadingMode.Smooth,
-  Expanded = false,
-  MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
-};
+//At 2.x - var newElevationSurface = new ArcGIS.Core.CIM.CIMMapElevationSurface
+//{
+//  Name = "New Elevation Surface",
+//  BaseSources = new ArcGIS.Core.CIM.CIMElevationSource[1] { newElevationSource },
+//  Visibility = true,
+//  ElevationMode = ElevationMode.CustomSurface,
+//  VerticalExaggeration = 1,
+//  EnableSurfaceShading = false,
+//  SurfaceTINShadingMode = SurfaceTINShadingMode.Smooth,
+//  Expanded = false,
+//  MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
+//};
 //Get the active map
 var map = MapView.Active.Map;
-//Get the active map's definition
-var definition = map.GetDefinition();
 //Get the elevation surfaces defined in the map
-var listOfElevationSurfaces = definition.ElevationSurfaces.ToList();
+//At 2.x - var listOfElevationSurfaces = definition.ElevationSurfaces.ToList();
+var listOfElevationSurfaces = map.GetElevationSurfaceLayers();
 //Add the new elevation surface 
-listOfElevationSurfaces.Add(newElevationSurface);
-//Set the map definitions to ElevationSurface (this has the new elevation surface)
-definition.ElevationSurfaces = listOfElevationSurfaces.ToArray();
-//Set the map definition
-map.SetDefinition(definition);
+//At 2.x - listOfElevationSurfaces.Add(newElevationSurface);
+var elevationLyrCreationParams = new ElevationLayerCreationParams(serviceConnection);
+var elevationSurface = LayerFactory.Instance.CreateLayer<ElevationSurfaceLayer>(
+       elevationLyrCreationParams, map);
 ```
   
 ### Set a custom elevation surface to a Z-Aware layer
 ```cs
 //Define the custom elevation surface to use
+//At 2.x - var layerElevationSurface = new CIMLayerElevationSurface
+//{
+//  MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
+//};
 var layerElevationSurface = new CIMLayerElevationSurface
-        {
-          MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
-        };
+{
+  ElevationSurfaceLayerURI = "https://elevation3d.arcgis.com/arcgis/services/WorldElevation3D/Terrain3D/ImageServer"
+};
 //Get the layer's definition
 var lyrDefn = featureLayer.GetDefinition() as CIMBasicFeatureLayer;
 //Set the layer's elevation surface
 lyrDefn.LayerElevation = layerElevationSurface;
 //Set the layer's definition
 featureLayer.SetDefinition(lyrDefn);
+```
+  
+### Add an elevation source to an existing elevation surface layer
+```cs
+// wrap in QueuendTask.Run
+
+// surfaceLayer could also be the ground layer
+
+string uri = "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer";
+var createParams = new ElevationLayerCreationParams(new Uri(uri));
+createParams.Name = "Terrain 3D";
+var eleSourceLayer = LayerFactory.Instance.CreateLayer<Layer>(createParams, surfaceLayer);
+```
+  
+### Get the elevation surface layers and elevation source layers from a map
+```cs
+// retrieve the elevation surface layers in the map including the Ground
+var surfaceLayers = map.GetElevationSurfaceLayers();
+
+// retrieve the single ground elevation surface layer in the map
+var groundSurfaceLayer = map.GetGroundElevationSurfaceLayer();
+
+// determine the number of elevation sources in the ground elevation surface layer
+int numberGroundSources = groundSurfaceLayer.Layers.Count;
+// get the first elevation source layer from the ground elevation surface layer
+var groundSourceLayer = groundSurfaceLayer.Layers.FirstOrDefault();
+
+```
+  
+### Find an elevation surface layer
+```cs
+var surfaceLayers = map.GetElevationSurfaceLayers();
+var surfaceLayer = surfaceLayers.FirstOrDefault(l => l.Name == "Surface2");
+
+surfaceLayer = map.FindElevationSurfaceLayer(layerUri);
+```
+  
+### Remove elevation surface layers
+```cs
+// wrap in a QueuedTask.Run
+
+map.ClearElevationSurfaceLayers();   //Ground will not be removed
+
+map.RemoveLayer(surfaceLayer);//Cannot remove ground
+map.RemoveLayers(map.GetElevationSurfaceLayers()); //Ground will not be removed
+
 ```
   
 ### Get Z values from a surface
@@ -1622,7 +1765,7 @@ await QueuedTask.Run(() =>
 {
   // Create a raster layer using a path to an image.
   // Note: You can create a raster layer from a url, project item, or data connection.
-  rasterLayer = (RasterLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+  rasterLayer = LayerFactory.Instance.CreateLayer(new Uri(url), aMap) as RasterLayer;
 });
 ```
   
@@ -1648,13 +1791,12 @@ await QueuedTask.Run(() =>
   // Get the colorizer from the raster layer.
   CIMRasterColorizer rColorizer = rasterLayer.GetColorizer();
   // Check if the colorizer is an RGB colorizer.
-  if (rColorizer is CIMRasterRGBColorizer)
+  if (rColorizer is CIMRasterRGBColorizer rasterRGBColorizer)
   {
-    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
     // Update RGB colorizer properties.
     rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
     // Update the raster layer with the changed colorizer.
-    rasterLayer.SetColorizer((CIMRasterColorizer)rasterRGBColorizer);
+    rasterLayer.SetColorizer(rasterRGBColorizer);
   }
 });
 ```
@@ -1713,12 +1855,18 @@ await QueuedTask.Run(async () =>
 ```cs
 // Create a new stretch colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+var rasterLayerCreationParams = new RasterLayerCreationParams(new Uri(url))
+{
+  ColorizerDefinition = stretchColorizerDef,
+  Name = layerName,
+  MapMemberIndex = 0
+};
 await QueuedTask.Run(() =>
 {
   // Create a raster layer using the colorizer definition created above.
   // Note: You can create a raster layer from a url, project item, or data connection.
   RasterLayer rasterLayerfromURL =
-    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as RasterLayer;
+    LayerFactory.Instance.CreateLayer<RasterLayer>(rasterLayerCreationParams, aMap);
 });
 ```
   
@@ -1733,7 +1881,7 @@ await QueuedTask.Run(() =>
 {
   // Create a mosaic layer using a path to a mosaic dataset.
   // Note: You can create a mosaic layer from a url, project item, or data connection.
-  mosaicLayer = (MosaicLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+  mosaicLayer = LayerFactory.Instance.CreateLayer(new Uri(url), aMap) as MosaicLayer;
 });
 ```
   
@@ -1763,14 +1911,12 @@ await QueuedTask.Run(() =>
   // Get the colorizer from the image sub-layer.
   CIMRasterColorizer rColorizer = mosaicImageSubLayer.GetColorizer();
   // Check if the colorizer is an RGB colorizer.
-  if (rColorizer is CIMRasterRGBColorizer)
+  if (rColorizer is CIMRasterRGBColorizer rasterRGBColorizer)
   {
-    // Cast colorizer type from CIMRasterColorizer into CIMRasterRGBColorizer.
-    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
     // Update RGB colorizer properties.
     rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
     // Update the image sub-layer with the changed colorizer.
-    mosaicImageSubLayer.SetColorizer((CIMRasterColorizer)rasterRGBColorizer);
+    mosaicImageSubLayer.SetColorizer(rasterRGBColorizer);
   }
 });
 ```
@@ -1836,12 +1982,19 @@ await QueuedTask.Run(async () =>
 ```cs
 // Create a new colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+var rasterLayerCreationParams = new RasterLayerCreationParams(new Uri(url))
+{
+  Name = layerName,
+  ColorizerDefinition = stretchColorizerDef,
+  MapMemberIndex = 0
+
+};
 await QueuedTask.Run(() =>
 {
   // Create a mosaic layer using the colorizer definition created above.
   // Note: You can create a mosaic layer from a url, project item, or data connection.
   MosaicLayer newMosaicLayer =
-    LayerFactory.Instance.CreateMosaicLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as MosaicLayer;
+    LayerFactory.Instance.CreateLayer<MosaicLayer>(rasterLayerCreationParams, aMap);
 });
 ```
   
@@ -1850,7 +2003,7 @@ await QueuedTask.Run(() =>
 await QueuedTask.Run(() =>
 {
   // Get the image sub-layer from the mosaic layer.
-  ImageServiceLayer mosaicImageSubLayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
+  ImageServiceLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer() as ImageServiceLayer;
   // Get the mosaic rule.
   CIMMosaicRule mosaicingRule = mosaicImageSubLayer.GetMosaicRule();
   // Set the Mosaic Method to Center.
@@ -1865,7 +2018,7 @@ await QueuedTask.Run(() =>
 await QueuedTask.Run(() =>
 {
   // Get the image sub-layer from the mosaic layer.
-  ImageServiceLayer mosaicImageSublayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
+  ImageServiceLayer mosaicImageSublayer = mosaicLayer.GetImageLayer() as ImageServiceLayer;
   // Get the mosaic rule.
   CIMMosaicRule mosaicRule = mosaicImageSublayer.GetMosaicRule();
   // Set the Mosaic Operator to Mean.
@@ -1886,7 +2039,7 @@ string url =
 await QueuedTask.Run(() =>
 {
   // Create an image service layer using the url for an image service.
-  isLayer = (ImageServiceLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+  isLayer = LayerFactory.Instance.CreateLayer(new Uri(url), aMap) as ImageServiceLayer;
 });
 ```
   
@@ -1912,10 +2065,8 @@ await QueuedTask.Run(() =>
   // Get the colorizer from the image service layer.
   CIMRasterColorizer rColorizer = isLayer.GetColorizer();
   // Check if the colorizer is an RGB colorizer.
-  if (rColorizer is CIMRasterRGBColorizer)
+  if (rColorizer is CIMRasterRGBColorizer rasterRGBColorizer)
   {
-    // Cast colorizer type from CIMRasterColorizer to CIMRasterRGBColorizer.
-    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
     // Update RGB colorizer properties.
     rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
     // Update the image service layer with the changed colorizer.
@@ -1978,11 +2129,17 @@ await QueuedTask.Run(async () =>
 ```cs
 // Create a new colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+var rasterLayerCreationParams = new RasterLayerCreationParams(new Uri(url))
+{
+  Name = layerName,
+  ColorizerDefinition = stretchColorizerDef,
+  MapMemberIndex = 0
+};
 await QueuedTask.Run(() =>
 {
   // Create an image service layer using the colorizer definition created above.
   ImageServiceLayer imageServiceLayer =
-    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as ImageServiceLayer;
+    LayerFactory.Instance.CreateLayer<ImageServiceLayer>(rasterLayerCreationParams, aMap);
 });
 ```
   
@@ -2033,18 +2190,20 @@ QueuedTask.Run(() =>
     container);
   //Use an item
   var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
-  var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, container);
+  var tableCreationParams = new StandaloneTableCreationParams(item);
+  var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(tableCreationParams, container);
 
   //use table creation params
   var table_params = new StandaloneTableCreationParams(item)
   {
-    DefinitionFilter = new CIMDefinitionFilter()
-    {
-      //optional - use a filter
-      DefinitionExpression = "LAND_USE = 3"
-    }
+    // At 2.x - DefinitionFilter = new CIMDefinitionFilter()
+    //{
+    //  //optional - use a filter
+    //  DefinitionExpression = "LAND_USE = 3"
+    //}
+    DefinitionQuery = new DefinitionQuery(whereClause: "LAND_USE = 3", name: "Landuse")
   };
-  var table4 = StandaloneTableFactory.Instance.CreateStandaloneTable(table_params, 
+  var table4 = StandaloneTableFactory.Instance.CreateStandaloneTable(table_params,
                            container);
 
 });
@@ -2111,7 +2270,7 @@ QueuedTask.Run(() =>
   var tables = map.GetStandaloneTablesAsFlattenedList();
   //delete the first...
   if (tables.Count() > 0)
-          {
+  {
     map.RemoveStandaloneTable(tables.First());
     //or delete all of them
     map.RemoveStandaloneTables(tables);
@@ -2125,7 +2284,7 @@ QueuedTask.Run(() =>
 ```
   
 
-## Symbol Layer Drawing, SLD
+## Symbol Layer Drawing (SLD)
 
 ### Add SLD
 ```cs
@@ -2156,11 +2315,11 @@ QueuedTask.Run(() =>
   //Check if the layer has SLD added -returns a tuple
   var tuple = featLayer.HasSymbolLayerDrawingAdded();
   if (tuple.addedOnLayer)
-          {
+  {
     //SLD is added on the layer
-          }
+  }
   else if (tuple.addedOnParent)
-          {
+  {
     //SLD is added on the parent (group layer) - 
     //check parent...this can be recursive
     var parentLayer = GetParentLayerWithSLD(featLayer.Parent as GroupLayer);
@@ -2193,16 +2352,16 @@ QueuedTask.Run(() =>
   //HasSymbolLayerDrawingAdded returns a tuple - to check
   //the layer has SLD (not its parent) check addedOnLayer
   if (featLayer.HasSymbolLayerDrawingAdded().addedOnLayer)
-          {
+  {
     //the layer has SLD but is the layer currently using it?
     //GetUseSymbolLayerDrawing returns a tuple - useOnLayer for 
     //the layer (and useOnParent for the parent layer)
     if (!featLayer.GetUseSymbolLayerDrawing().useOnLayer)
-              {
+    {
       //enable it
       featLayer.SetUseSymbolLayerDrawing(true);
-              }
-          }
+    }
+  }
 
   //Enable/Disable SLD on a layer parent
   if (featLayer.HasSymbolLayerDrawingAdded().addedOnParent)
@@ -2261,9 +2420,9 @@ await QueuedTask.Run(() =>
 ```cs
 var source = DeviceLocationService.Instance.GetSource();
 if (source == null)
-        {
+{
   //There is no current source
-        }
+}
 
 ```
   
@@ -2320,6 +2479,40 @@ await QueuedTask.Run(() =>
 });
 ```
   
+### Subscribe to DeviceLocationPropertiesUpdated event
+```cs
+private void SubscribeToPropertiesEvents()
+{
+  DeviceLocationPropertiesUpdatedEvent.Subscribe(OnDeviceLocationPropertiesUpdated);
+}
+private void OnDeviceLocationPropertiesUpdated(DeviceLocationPropertiesUpdatedEventArgs args)
+{
+  if (args == null)
+    return;
+
+  var properties = args.DeviceLocationProperties;
+
+  //  TODO - something with the updated properties
+}
+```
+  
+### Subscribe to DeviceLocationSourceChanged event
+```cs
+private void SubscribeToSourceEvents()
+{
+  DeviceLocationSourceChangedEvent.Subscribe(OnDeviceLocationSourceChanged);
+}
+private void OnDeviceLocationSourceChanged(DeviceLocationSourceChangedEventArgs args)
+{
+  if (args == null)
+    return;
+
+  var source = args.DeviceLocationSource; 
+
+  //  TODO - something with the updated source properties
+}
+```
+  
 
 ## Map Device Location Options
 
@@ -2341,15 +2534,16 @@ var options = MapDeviceLocationService.Instance.GetDeviceLocationOptions();
 var visibility = options.DeviceLocationVisibility;
 var navMode = options.NavigationMode;
 var trackUp = options.TrackUpNavigation;
+var showBuffer = options.ShowAccuracyBuffer;
 
 ```
   
 ### Check if The Current Device Location Is Enabled On The Map
 ```cs
 if (MapDeviceLocationService.Instance.IsDeviceLocationEnabled)
-        {
+{
   //The Device Location Source is Enabled
-        }
+}
 
 ```
   
@@ -2401,7 +2595,7 @@ MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true);
 // get the last location
 var pt = DeviceLocationService.Instance.GetCurrentSnapshot()?.GetPositionAsMapPoint();
 if (pt != null)
-        {
+{
   //Create a point symbol
   var ptSymbol = SymbolFactory.Instance.ConstructPointSymbol(
                     CIMColor.CreateRGBColor(125, 125, 0), 10, SimpleMarkerStyle.Triangle);
@@ -2415,7 +2609,7 @@ if (pt != null)
   
 ### Subscribe to Location Snapshot event
 ```cs
-private void SubscribeToEvents()
+private void SubscribeToSnapshotEvents()
 {
   SnapshotChangedEvent.Subscribe(OnSnapshotChanged);
 }
@@ -2460,18 +2654,23 @@ var mv = MapView.Active;
 
 QueuedTask.Run(() =>
 {
-  //get the first feature...
-  //...assuming at least one feature gets selected
-  var rc = featureLayer.GetTable().Search();
-  rc.MoveNext();
-  var oid = rc.Current.GetObjectID();
+  using (var table = featureLayer.GetTable())
+  {
+    using (var rc = table.Search())
+    {
+      //get the first feature...
+      //...assuming at least one feature gets retrieved
+      rc.MoveNext();
+      var oid = rc.Current.GetObjectID();
 
-  //Use DrawingOutlineType.BoundingEnvelope to retrieve a generalized
-  //mask geometry or "Box". The mask will be in the same SpatRef as the map
-  var mask_geom = featureLayer.QueryDrawingOutline(oid, mv, DrawingOutlineType.Exact);
+      //Use DrawingOutlineType.BoundingEnvelope to retrieve a generalized
+      //mask geometry or "Box". The mask will be in the same SpatRef as the map
+      //At 2.x - var mask_geom = featureLayer.QueryDrawingOutline(oid, mv, DrawingOutlineType.Exact);
+      var mask_geom = featureLayer.GetDrawingOutline(oid, mv, DrawingOutlineType.Exact);
 
-  //TODO - use the mask geometry...
-  rc.Dispose();
+      //TODO - use the mask geometry...
+    }
+  }
 });
 ```
   
@@ -2649,9 +2848,12 @@ CIMPointSymbol pointSymbolFromFile = SymbolFactory.Instance.ConstructPointSymbol
 ### How to construct a point symbol from a in memory graphic
 ```cs
 //Create a stream for the image
-Image newImage = Image.FromFile(@"C:\PathToImage\Image.png");
+//At 3.0 you need https://www.nuget.org/packages/Microsoft.Windows.Compatibility
+//System.Drawing
+
+System.Drawing.Image newImage = System.Drawing.Image.FromFile(@"C:\PathToImage\Image.png");
 var stream = new System.IO.MemoryStream();
-newImage.Save(stream, ImageFormat.Png);
+newImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
 stream.Position = 0;
 //Create marker using the stream
 CIMMarker markerFromStream = SymbolFactory.Instance.ConstructMarkerFromStream(stream);
@@ -2738,15 +2940,15 @@ CIMSymbolReference symbolReference = symbol.MakeSymbolReference();
 ```cs
 //create marker from the Font, char index,size,color
 var cimMarker = SymbolFactory.Instance.ConstructMarker(125, "Wingdings 3", "Regular", 6, ColorFactory.Instance.BlueRGB) as CIMCharacterMarker;
-var polygonMarker = cimMarker.Symbol;
-//modifying the polygon's outline and fill
-//This is the outline
-polygonMarker.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.GreenRGB, 2, SimpleLineStyle.Solid);
-//This is the fill
-polygonMarker.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB);
-//create a symbol from the marker 
-//Note this overload of ConstructPointSymbol does not need to be run within QueuedTask.Run.
-var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
+  var polygonMarker = cimMarker.Symbol;
+  //modifying the polygon's outline and fill
+  //This is the outline
+  polygonMarker.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.GreenRGB, 2, SimpleLineStyle.Solid);
+  //This is the fill
+  polygonMarker.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB);
+  //create a symbol from the marker 
+  //Note this overload of ConstructPointSymbol does not need to be run within QueuedTask.Run.
+  var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
 ```
   
 ### Get a List of Available Fonts
@@ -2820,14 +3022,14 @@ QueuedTask.Run(() =>
 ```cs
 //Note: call within QueuedTask.Run()
 CIMSymbol symbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
-//You can generate a swatch for a text symbols also.
-var si = new SymbolStyleItem()
-{
-    Symbol = symbol,
-    PatchHeight = 64,
-    PatchWidth = 64
-};
-return si.PreviewImage;
+  //You can generate a swatch for a text symbols also.
+  var si = new SymbolStyleItem()
+  {
+      Symbol = symbol,
+      PatchHeight = 64,
+      PatchWidth = 64
+  };
+  return si.PreviewImage;
 ```
   
 ### Lookup Symbol
@@ -2835,16 +3037,16 @@ return si.PreviewImage;
 //Note: Run within QueuedTask.Run
 //Get the selection
 var selection = featureLayer.GetSelection();
-//Get the first Object ID
-var firstOID = selection.GetObjectIDs().FirstOrDefault();
-//Determine whether the layer's renderer type supports symbol lookup.
-if (featureLayer.CanLookupSymbol())
-{
-    //Looks up the symbol for the corresponding feature identified by the object id.
-    var symbol = featureLayer.LookupSymbol(firstOID, MapView.Active);
-    var jSon = symbol.ToJson(); //Create a JSON encoding of the symbol
-    //Do something with symbol
-}
+  //Get the first Object ID
+  var firstOID = selection.GetObjectIDs().FirstOrDefault();
+  //Determine whether the layer's renderer type supports symbol lookup.
+  if (featureLayer.CanLookupSymbol())
+  {
+      //Looks up the symbol for the corresponding feature identified by the object id.
+      var symbol = featureLayer.LookupSymbol(firstOID, MapView.Active);
+      var jSon = symbol.ToJson(); //Create a JSON encoding of the symbol
+      //Do something with symbol
+  }
 ```
   
 
@@ -2853,17 +3055,17 @@ if (featureLayer.CanLookupSymbol())
 ### How to search for a specific item in a style
 ```cs
 public Task<SymbolStyleItem> GetSymbolFromStyleAsync(StyleProjectItem style, string key)
-    {
-return QueuedTask.Run(() =>
 {
-if (style == null)
-    throw new System.ArgumentNullException();
+  return QueuedTask.Run(() =>
+  {
+    if (style == null)
+        throw new System.ArgumentNullException();
 
-//Search for a specific point symbol in style
-SymbolStyleItem item = (SymbolStyleItem)style.LookupItem(StyleItemType.PointSymbol, key);
-return item;
-});
-    }
+    //Search for a specific point symbol in style
+    SymbolStyleItem item = (SymbolStyleItem)style.LookupItem(StyleItemType.PointSymbol, key);
+    return item;
+  });
+}
 ```
   
 ### How to search for point symbols in a style
@@ -3062,7 +3264,8 @@ public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolTo
   
 ### How to apply a symbol from style to a feature layer
 ```cs
-public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, SymbolStyleItem symbolItem)
+public Task SetFeatureLayerSymbolFromStyleItemAsync(
+           FeatureLayer ftrLayer, SymbolStyleItem symbolItem)
 {
   if (ftrLayer == null || symbolItem == null)
     throw new System.ArgumentNullException();
@@ -3103,39 +3306,43 @@ public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string sym
 {
   return QueuedTask.Run(async () =>
   {
-          //Get the ArcGIS 2D System style from the Project
-          var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+    //Get the ArcGIS 2D System style from the Project
+    var arcGIS2DStyle =
+  Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
 
-          //Search for the symbolName style items within the ArcGIS 2D style project item.
-          var items = await QueuedTask.Run(() => arcGIS2DStyle.SearchSymbols(StyleItemType.PointSymbol, symbolName));
+    //Search for the symbolName style items within the ArcGIS 2D style project item.
+    var items = await QueuedTask.Run(() =>
+    arcGIS2DStyle.SearchSymbols(StyleItemType.PointSymbol, symbolName));
 
-          //Gets the CIMSymbol
-          CIMSymbol symbol = items.FirstOrDefault().Symbol;
+    //Gets the CIMSymbol
+    CIMSymbol symbol = items.FirstOrDefault().Symbol;
 
-          //Get the renderer of the point feature layer
-          CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+    //Get the renderer of the point feature layer
+    CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
-          //Set symbol's real world setting to be the same as that of the feature layer
-          symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
+    //Set symbol's real world setting to be the same as that of the feature layer
+    symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
 
-          //Apply the symbol to the feature layer's current renderer
-          renderer.Symbol = symbol.MakeSymbolReference();
+    //Apply the symbol to the feature layer's current renderer
+    renderer.Symbol = symbol.MakeSymbolReference();
 
-          //Appy the renderer to the feature layer
-          featureLayer.SetRenderer(renderer);
+    //Appy the renderer to the feature layer
+    featureLayer.SetRenderer(renderer);
   });
 }
 ```
   
 ### How to apply a color ramp from a style to a feature layer
 ```cs
-public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields)
+public async Task ApplyColorRampAsync(FeatureLayer featureLayer, List<string> fields)
 {
 
     StyleProjectItem style =
-        Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ColorBrewer Schemes (RGB)");
+        Project.Current.GetItems<StyleProjectItem>()
+            .FirstOrDefault(s => s.Name == "ColorBrewer Schemes (RGB)");
     if (style == null) return;
-    var colorRampList = await QueuedTask.Run(() => style.SearchColorRamps("Red-Gray (10 Classes)"));
+    var colorRampList = await QueuedTask.Run(() => 
+                style.SearchColorRamps("Red-Gray (10 Classes)"));
     if (colorRampList == null || colorRampList.Count == 0) return;
     CIMColorRamp cimColorRamp = null;
     CIMRenderer renderer = null;

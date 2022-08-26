@@ -2,9 +2,27 @@
 ## ArcGIS Pro SDK for .NET Technical Sessions 
 
 <!--
-This document provides links to downloadable material covering any **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Spring or Berlin.  
+This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 -->
-このドキュメントでは、パームスプリングとベルリンで開催された Esri Developer Summit で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
+このドキュメントでは、パームスプリングスとベルリンで開催された Esri Developer Summit で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
+
+#### 2022 Palm Springs
+
+* [Editing: Understanding the SketchTool](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/EditingUnderstandingTheSketchTool.zip) 
+* [Using Graphic Elements with Maps and Layouts](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/UsingGraphicElementswithMapsandLayouts.zip) 
+* [COGO API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/COGOAPI.zip) 
+* [Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Layout.zip) 
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
+* [Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+* [Improving Your Dockpane and ProWindow Design Patterns](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ImprovingYourDockpaneandProWindow.zip) 
+* [What's New in the Utility Network and GDB APIs](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
+* [Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+##### Demo Theater  
+* [WebView Browser Control and Webview2](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
+##### Plenary Demos  
+* [Module Add-in and Managed Configuration](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/AddIn_Cofigurations.zip) 
+* [Graphic Elements Symbol Picker](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/GraphicElementSymbolPicker.zip) 
+* [Utility Network Workflow](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/PlenaryUtilityNetworkDemo.zip) 
 
 #### 2021 Palm Springs
 

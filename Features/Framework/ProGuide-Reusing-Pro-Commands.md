@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/22/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This guide demonstrates how you can re-use existing ArcGIS Pro Commands in your Add-in.  There are multiple variations of re-using ArcGIS Pro out-of-box Commands in your Add-in which are explained in this Pro Guide:
@@ -40,8 +40,8 @@ public interface ICommand
 Any implementation of ICommand interface requires two methods: CanExecute and Execute.  CanExecute determines whether the command can be executed or not by returning true or false. If it returns false the caller (i.e. a button on the UI) disables the functionality on the UI.  Execute runs the command's logic.  CanExecuteChanged is invoked when changes occur that can change whether or not the command can be executed, hence ICommand is also suited to support the Model-View-ViewModel (MVVM) programming pattern used by the Pro Framework.
 
 #### Using RelayCommand as an Implementation of ICommand
-The ArcGIS Pro Framework provides the [RelayCommand class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10252.html) to easily implement a Command’s “Execute” and “CanExecute” functionality.
-The framework's RelayCommand implementation is different from other common RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its [CanExecute function](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10265.html) will automatically be called several times a second. If you do not need this behavior, set supportsOnUpdate parameter to false in the appropriate constructor. If you do use this behavior, make sure you [Disconnect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10266.html) the command from the pump when your dialog closes.
+The ArcGIS Pro Framework provides the [RelayCommand class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10252.html) to easily implement a Command’s “Execute” and “CanExecute” functionality.
+The framework's RelayCommand implementation is different from other common RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its [CanExecute function](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10265.html) will automatically be called several times a second. If you do not need this behavior, set supportsOnUpdate parameter to false in the appropriate constructor. If you do use this behavior, make sure you [Disconnect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10266.html) the command from the pump when your dialog closes.
 RelayCommands automatically disable whenever the primary worker thread is busy. To override this behavior set disableWhenBusy parameter to false in the appropriate constructor.
 Note, RelayCommands in the message pump are automatically disabled once the Pro application begins to shut down.  Here is a simple code snippet showing how to use RelayCommand.  
 ```cs
@@ -64,7 +64,7 @@ if (sampleCmd.CanExecute(null))
 The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element in your Add-in tab including Buttons, Tools, Galleries.   To implement existing ArcGIS Pro Elements in your Add-in you can simply add the appropriate element by reference in the Config.Daml of your Add-in.  This will implement the UI Control just like it manifests itself in ArcGIS Pro, having the same behavior and the same user interface as in ArcGIS Pro.  Each UI element in ArcGIS Pro has a unique identifier which is often referred to as the "DAML ID".  In order to optain the desired DAML Id you can use the following methods:
 - The ArcGIS Pro SDK documentation includes a list of all out-of-box DAML Ids in the [ArcGIS Pro DAML ID Reference](../wiki/ArcGIS-Pro-DAML-ID-Reference)
 - Use the ArcGIS "Pro Generate DAML Ids" utility [ArcGIS Pro SDK for .NET utilities](../wiki#arcgis-pro-sdk-for-net-utilities)
-- Use the "[Show command IDs on ScreenTips](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm#ESRI_SECTION1_DBA13BD852CF4974849CC1B5AB85FF7F)" option in the "[Customize the ribbon options](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm)" dialog within ArcGIS Pro to view the Ids on the tooltip of each command.  
+- Use the "[Show command IDs on ScreenTips](https://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm#ESRI_SECTION1_DBA13BD852CF4974849CC1B5AB85FF7F)" option in the "[Customize the ribbon options](https://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm)" dialog within ArcGIS Pro to view the Ids on the tooltip of each command.  
 - Since Pro 2.6, you can search for DAML ids along with caption in the Customize the ribbon options page in ArcGIS Pro.
 With the proper DAML Id, for the example below is using "esri_mapping_bookmarksNavigateGallery" which brings up the Bookmarks Navigation dialog, simply add command buttons to your add-in by using the refID attribute in the button tag and reference the DAML Id.
 
@@ -91,7 +91,7 @@ In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navi
   </insertModule>
 </modules>
 ```
-3. Build and run the Add-in and the result should look like this:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by Reference DAML changes](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseArcGISProCommandByReference.png)
+3. Build and run the Add-in and the result should look like this:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by Reference DAML changes](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand1.png)
 
 ### Reusing ArcGIS Pro Commands in your Add-in Ribbon UI in Code-Behind
 The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element's code-behind in your Add-in tab.  This capability allows you to create your own button images and/or supplement the 'reused' ArcGIS Pro command's code-behind.  You can use the ArcGIS Pro Framework’s **“GetPlugInWrapper”** method which be default returns and object that implements IPlugInWrapper, however, if that element is a command the returned objects will also implement the ICommand interface.  Once you get a hold of the ICommand interface you are then able to utilize the Command’s “Execute” and “CanExecute” functionality.
@@ -104,6 +104,10 @@ In order to create a new tab on the Pro ribbon that contains the "Create Bookmar
 2. Open config.DAML a verify that you groups and controls tags have been updated to show the new button.
 4. Open CreateBookmark.cs and modify the OnClick method as follows:
 ```cs
+...
+using System.Windows.Input;
+...
+
 protected override void OnClick()
 {
   // ArcGIS Pro Command's DAML ID. 
@@ -122,8 +126,18 @@ protected override void OnClick()
   }
 }
 ```
-5. Build and run the Add-in and the result should look like this and show the Create Bookmark dialog first:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by using existing code-behind](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseArcGISProCommandCodeBehind.png)
-6. After the "Borrowed code-behind" completes (after closing the Create Bookmark dialog) the add-on function will start running:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by using existing code-behind with custom code](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseArcGISProCommandCodeBehind-2.png)
+5. If the button isn't added into your `ReusingProCommands_Group1` in the Config.daml (e.g. you have another default group that it was copied in to) then edit the Config.daml to add the button reference into the `ReusingProCommands_Group1` group.
+
+```xml
+ <group id="ReusingProCommands_Group1" caption="Reuse Pro Commands" keytip="G1">
+   <button refID="esri_mapping_bookmarksNavigateGallery" />
+   <button refID="ReusingProCommands_CreateBookmarks" size="large" />
+ </group>
+
+```
+
+6. Build and run the Add-in and the result should look like this and show the Create Bookmark dialog first:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by using existing code-behind](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand2.png)
+7. After the "Borrowed code-behind" completes (after closing the Create Bookmark dialog) the add-on function will start running popping up the message box with the `Here is my own optional add-on functionality` string displayed.
 
 ### Reusing ArcGIS Pro Commands in MVVM
 
@@ -136,17 +150,34 @@ In order to implement a Command in MVVM the GUI declaration (done in XAML) uses 
 1. Create a new ArcGIS Pro Add-in.
 2. Add a new Dockpane to your project by using Add | New Item | ArcGIS | ArcGIS Pro | ArcGIS Pro Dockpane item template.
 3. Open the view "Dockpane1.xaml" and add a WPF button to your dockpane, change the content of your button to "Create Bookmark", and add the Command tag with Binding referencing CmdCreateBookmark as shown in the snippet below.
+
 ```xml
+ <Grid>
+    ...
+    <DockPanel Grid.Row="0" ...>
+      ...
+    </DockPanel>
     <Button Content="Create Bookmark" Command="{Binding CmdCreateBookmark}" 
-            HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Center" 
-            Width="120"/>
+       HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Center" 
+       Width="120" Style="{DynamicResource Esri_Button}"/>
+ </Grid>
+</UserControl>
 ```
+
 4. Open the viewmodel "Dockpane1ViewModel.cs" and implement the ICommand interface "CmdCreateBookmark" referenced by the view as shown in the following snippet:
+
 ```cs
+...
+using System.Windows.Input;
+...
+
 public ICommand CmdCreateBookmark => 
        FrameworkApplication.GetPlugInWrapper("esri_mapping_createBookmark") as ICommand;
 ```
-5. Build and run the Add-in and the result should look like this and showing the Create Bookmark dialog: ![Reusing ArcGIS Pro Commands in MVVM](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseArcGISProCommandMVVM.png)
+
+5. Make sure the button reference  to open the dockpane is added into the `ReusingProCommands_Group1` group.
+6. Build and run the Add-in.
+7. Show your dockpane and click the "Create Bookmark" button. The result should look like this: ![Reusing ArcGIS Pro Commands in MVVM](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand3.png)
 
 ### Reusing ArcGIS Pro Commands in MVVM with code-behind customization
 

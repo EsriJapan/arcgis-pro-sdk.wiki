@@ -1,172 +1,1111 @@
+//Open a layout…
 The layout functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Layouts assembly. This assembly provides classes and members that support managing layouts, layout elements and working with layout views. This includes creating new layouts and layout elements, modifying existing elements, managing selections, and layout view control and navigation.
-
- * ArcGIS.Desktop.Core.dll
-
- * ArcGIS.Desktop.Layouts.dll
 
 ```
 Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/16/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
  * [Layout class](#layout-class)
-    * [Reference an existing layout](#reference-an-existing-layout)
     * [Create a new layout](#create-a-new-layout)
- * [Layout elements](#layout-elements)
-    * [Reference an existing element](#reference-an-existing-element)
-    * [Create a new element](#create-a-new-element)
-    * [Group elements](#group-elements)
-    * [Ordering elements](#ordering-elements)
+    * [Open a layout](#open-a-layout)
+    * [Retrieving an Existing Layout](#retrieving-an-existing-layout)
+ * [Layout Element Creation](#layout-element-creation)
+   * [ElementInfo](#elementinfo)
+   * [Graphic Elements](#graphic-elements)
+     * [Predefined Shapes and ArrowInfo](#predefined-shapes-and-arrowInfo)
+     * [GraphicFactory](#graphicfactory)
+   * [Map Frame and Map Surrounds](#map-frame-and-map-surrounds)
+   * [Grouping Elements](#grouping-elements)
+ * [Element Content](#element-content)
+   * [Finding and Retrieving Elements](#finding-and-retrieving-elements)
+   * [Selecting and Unselecting Elements](#selecting-and-unselecting-elements)
+   * [Modifying Elements](#modifying-elements)
+   * [Map Frame Display Constraints](#map-frame-display-constraints)
  * [Layout metadata](#layout-metadata)
- * [CIM elements](#cim-elements)
  * [LayoutView class](#layoutview-class)
     * [Activate an existing view](#activate-an-existing-view)
     * [Open a new view](#open-a-new-view)
     * [Element selection and navigation](#element-selection-and-navigation)
- * [A complete, working example](#a-complete-working-example)
  * [LayoutTool](#layouttool)
     * [Declaring a Layout Tool](#declaring-a-layout-tool)
     * [Using Conditions](#using-conditions)
-    * [Mouse and keyboard events](#mouse-and-keyboard-events)
     * [Creating a sketch](#creating-a-sketch)
-    * [Graphic Elements](#graphic-elements)
+ * [Layout Tray Buttons](#layout-tray-buttons)
  * [Map Series](#map-series)
  * [Layout Options](#layout-options)
    * [Text and Graphics Elements Options](#text-and-graphics-elements-options)
  
 ## Layout class
 
-The [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) class represents a page layout in a project and provides access to basic layout properties, including page information, access to elements, and export methods.  When working with layouts, one of the primary steps is to either reference an existing layout or create a new layout. A project can contain zero to many layouts. Within the application, existing layouts appear in the Catalog pane as individual project items, or as open views. Layout views are associated with a single layout. You can have multiple views for a single layout. For a project, only one view can be active at a time. The active view may, or may not be a layout view. 
+The [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11085.html) class represents a page layout in a project and provides access to basic layout properties, including page information, access to elements, and export methods.  When working with layouts, one of the primary steps is to either reference an existing layout or create a new layout. A project can contain zero to many layouts. Within the application, existing layouts appear in the Catalog pane as individual project items, or as open views. Layout views are associated with a single layout. You can have multiple views for a single layout. For a project, only one view can be active at a time. The active view may, or may not be a layout view. 
 
-### Reference an existing layout
-There are a couple of ways to reference an existing layout in a project.  The easiest way is simply to reference a layout view that is already open and active in the application.  The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18619.html) class has an [Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18635.html) property that returns the current layout view if one exists.  If there is indeed a active layout view, then the [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18639.html) property can be used to return the associated [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html).
+### Create a New Layout
+When you create a new layout using the SDK with the [LayoutFactory.Instance.CreateLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18617.html) method, it creates a layout project item that automatically appears in the Contents pane. There are two overloads:
 
-```C#
-//Reference a layout associated with an active layout view
-LayoutView activeLytView = LayoutView.Active;
-if (activeLytView != null)
-{
-  Layout lyt = activeLytView.Layout;
-}
-```
-A layout view may not always be active so another way to reference an existing layout is to return a layout that is associated with a [LayoutProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11105.html) located in the Catalog pane. If the item exists, then the [GetLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11110.html) method can be used to return the associated [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html).
+```cs
+public class LayoutFactory : ILayoutFactory {
 
-```C#
-//Reference a layout associated with a layout project item by name
-LayoutProjectItem lytItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("Some Layout Name"));
+   //Create a layout specifying width and height in the specified "units".
+   public Layout CreateLayout(double width, double height, LinearUnit units, 
+           bool showRulers = true, double smallestRulerDivision = 0.5) {
+        ...
+   //Create a layout using a CIMPage to specify initial page parameters
+   public Layout CreateLayout(CIMPage cimPage = null) {
+      ...
 
-if (lytItem != null)
-{
-  //Get the layout associated with the layoutitem
-  Layout lyt = await QueuedTask.Run(() => layoutItem.GetLayout());
-}
 ```
 
-### Create a new layout
-When you create a new layout using the SDK with the [LayoutFactory.Instance.CreateLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18617.html) method, it creates a layout project item that automatically appears in the Contents pane but it does not automatically open the layout in a new layout view.  This is a separate operation and will be covered in the [LayoutView class](#layoutview-class) section.
+Either specify the page parameters directly (overload 1) or use a CIMPage (overload 2). The CIMPage provides a greater level of granularity than using individual parameters, but is a bit more involved to use. Examples follow:
 
-```C#
-//Create a new layout using minimum properties and sets its name
-QueuedTask.Run<Layout>(() =>
-{
-  newLyt = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
-  newLyt.SetName("New Layout Name"); 
-});
+```cs
+ QueuedTask.Run(()=> {
+    //This is overload1, specifying a 17x11" page, show rulers is true and the minimum
+    //dimension shown on the ruler is 1 inch
+    var layout = LayoutFactory.Instance.CreateLayout(17, 11, LinearUnit.Inches, true, 1.0);
+    layout.SetName("New Layout Name"); 
+
+    //This is overload2 using a CIMPage
+    var newPage = new CIMPage();
+    newPage.Width = 17;
+    newPage.Height = 11;
+    newPage.Units = LinearUnit.Inches;
+    newPage.ShowRulers = true;
+    newPage.SmallestRulerDivision = 1.0;
+
+    //To this point, the CIMPage simply duplicates the same settings we used on
+    //overload 1 above...however, with a CIMPage, we can do more - such as defining
+    //guides and margins
+    var guides = new List<CIMGuide>() {
+       new CIMGuide() { Orientation = Orientation.Vertical, Position = newPage.Width / 2},
+       new CIMGuide() { Orientation = Orientation.Horizontal, Position = newPage.Height / 2}
+    };
+    newPage.Guides = guides.ToArray();
+
+    var margin = new CIMMargin();
+    margin.Left = margin.Right = margin.Top = margin.Bottom = 1.0;
+
+    var layout2 = LayoutFactory.Instance.CreateLayout(newPage);
+    layout2.SetName("New Layout Name2"); 
 ```
 
-## Layout Elements
-After having a reference to a layout, the next logical step is to either modify existing page layout elements or create new elements.  The SDK managed API provides access to the common members for each element type but understand that many more properties are available via the Cartographic Information Model (CIM) associated with each element.  Several examples will be provided in the [CIM Elements](#cim-elements) section.  This section will focus on the managed API components only.
+At the conclusion of the LayoutFactory.Instance.CreateLayout(), a layout has been created and added to the Layouts folder collection in the Catalog window. However, a layout pane has **_not_** been opened. Also, to _save_ the new layout permanently to the Project, call `Project.Current.SaveAsync()`.
 
-### Reference an existing element
-The easiest way to reference a layout element is to use the [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11094.html) method on the [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) class. All layout elements within a single layout are forced to have a unique name so that they can be uniquely searched.  It is highly recommended to give each element a meaningful name to simplify referencing the element.  The [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11094.html) method will search for all elements in the layout Contents pane even if the elements are organized in group elements.
+### Open a Layout
 
-```C#
-//Find an element anywhere in the layout
-QueuedTask.Run(() =>
-{
-  Layout lyt = layoutItem.GetLayout();
-  if (lyt != null)
-  {
-    Element rect = lyt.FindElement("Rectangle") as Element;
-  }
-});
+To open a layout, create or activate a [layout view](#layoutview-class) to host the layout using `FrameworkApplication.Panes.CreateLayoutPaneAsync(layout)`. [topic 19624](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19624.html). Pass in the layout to be shown on the view as the input parameter. The layout view pane will open and display its associated layout. The TOC will be populated with the layout element content. Note: CreateLayoutPaneAsync() must be called on the UI thread (**_not_** the QueuedTask) or an invalid operation exception will be thrown:
+
+```cs
+ //Open a layout
+  var layout_sel = await QueuedTask.Run(() => {
+    //Create the layout
+    var layout = LayoutFactory.Instance.CreateLayout(17, 11, LinearUnit.Inches, true, 1.0);
+    //TODO…add element content…
+    ...
+    return layout;
+ });
+
+ //Remember to call CreateLayoutPaneAsync on the UI Thread!
+ await FrameworkApplication.Panes.CreateLayoutPaneAsync(layout_sel);
+
 ```
 
-You can also search for an element in a collection based on how elements are organized in the layout Contents pane.  For example, the <b>Elements</B> property called from the [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) class will only return root level elements.  If the <b>Elements</B> property is called from a referenced [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11079.html), then only the root level elements in that group are returned.
+### Retrieving an Existing Layout
+To retrieve a layout stored in a project (and open it) use `Project.Current.GetItems<T>()`, [topic 9198](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [LayoutProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11105.html). Use LINQ to filter the returned collection to just the layout item you are looking for. Next, call `layoutProjectItem.GetLayout()` to retrieve the layout and load it. The layout, once retrieved, can be passed to `FrameworkApplication.Panes.CreateLayoutPaneAsync(layout)` as before to open the layout.
 
-```C#
-//Find an element within a specific Elements collection
-QueuedTask.Run(() =>
-{
-  Layout lyt = layoutItem.GetLayout();
-  if (lyt != null)
-  {
-    Element rect = lyt.Elements.FirstOrDefault(item => item.Name.Equals("Rectangle"));
-  }
-});
-```
-### Create a new element
-The [LayoutElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18565.html) class has an [Instance](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18611.html) property that allows you to create nearly all the different layout element types.  When constructing a new element, the <b>elementContainer</b> parameter controls if the element gets created at the root level of the Contents pane or if it gets created within a group.  If you pass in a reference to a [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) it gets created at the root level of the Contents pane and if you pass in a reference to a [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11079.html) the new element gets created in the referenced group.  The second parameter represents the geometry of the element in page units and this will differ based on the element type. For example, some factories may require a rectangle or envelope to define the area on the layout for it to be displayed while other constructors may only take a simple point geometry.  In most cases, the last, optional parameter defines the CIM symbol to be associated with the element.  If not defined, then a default symbol will be assigned. The [CIM elements](#cim-elements) section below provides an example of setting advanced symbology for layout elements.
-
-```C#
-//Create a simple 2D rectangle graphic with default symbology
-QueuedTask.Run(() =>
-{
-  //Build 2D envelope geometry
-  Coordinate2D rec_ll = new Coordinate2D(1.0, 4.75);
-  Coordinate2D rec_ur = new Coordinate2D(3.0, 5.75);
-  Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
-
-  //Create and add element to layout
-  GraphicElement recElm = LayoutElementFactory.Instance.CreateRectangleGraphicElement(layout, env);
-  recElm.SetName("New Rectangle");
-});
+```cs
+ //Retrieve a layout from the project
+ var layout_sel = await QueuedTask.Run(() => {
+     //Call GetItems<T>, use LINQ to further refine the selection...
+     var layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(
+                                      			item => item.Name == “Layout1”);
+     //retrieve the layout from the LayoutProjectItem
+     return layoutItem.GetLayout();
+ }
+ //open the layout...must be on the UI thread
+ FrameworkApplication.Panes.CreateLayoutPaneAsync(layout_sel);
 ```
 
-There is a large collection of examples that create other layout elements types in the [Layout ProSnippets](ProSnippets-Layouts) wiki page.
-
-### Group elements
-As discussed in the [Create a new element](#create-a-new-element) section, elements can be created directly within an existing group element.  You also have the ability to create new group elements, either at the root level of the layout Contents pane or create a group element within another group element.  Again, if you pass in a reference to a [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) it gets created at the root level of the Contents pane and if you pass in a reference to a [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11079.html) the new element gets created in the referenced group.
+Once a layout is open and a layout view is the active view, addins can use the application context via the `LayoutView.Active` [static property](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18635.html) to get a handle to the current active layout view (or null if there is no active layout view) and `LayoutView.Active.Layout` to access the layout:
 
 ```C#
-//Create an empty group element at the root level of the contents pane
-QueuedTask.Run(() =>
-{
-  GroupElement grp1 = LayoutElementFactory.Instance.CreateGroupElement(layout);
-  grp1.SetName("Group");
-});
+ //Reference a layout associated with an active layout view
+ var layout = LayoutView.Active.Layout;
+ if (lyt != null) {
+   //TODO...manipulate layout
+ }
+```
+After having a reference to a layout, the next logical step is to either add or modify layout content. We look at creation of layout content first.
+
+## Layout Element Creation
+
+Layout content is represented as **_Elements_**, [topic 11058](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11058.html). To create layout content, the [ElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76397.html) is used. It provides a series of different macros for creating element content. Element content can be organized into the following categories:
+
+ * Simple graphic elements, which includes point, line, and polygon, and text elements. Text elements are organized into point, line, or paragraph text.
+ * Simple text graphic elements, which includes point, line (or curve), and paragraph text.
+ * Map frames
+ * Map surrounds, associated with a map frame, which includes legend, scale bar, north arrow, table frame, and chart frame.
+ * Others, which include Attachment frames, picture graphics, and group elements (for organizing and "grouping" element content).
+
+### ElementInfo
+
+Starting at 3.0, additional element properties can be specified using [ElementInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76416.html) at the time of element creation. Previously, at 2.x, altering these properties required secondary calls to assign these properties _after_ element creation. Element info allows you to specify upfront:
+
+ * Element custom properties - a list of `CIMStringMap` key/value pairs
+ * Anchor placement via `ArcGIS.Core.CIM.Anchor` values (TopLeftCorner, BottomMidPoint, LeftMidPoint, etc)
+ * Default element rotation in degrees
+ * Corner rounding specified as a percentage from 0.0 - 50.0% (applied to rectangular polygons otherwise it is ignored)
+
+Example of using ElementInfo can be found in the following sections.
+
+### Graphic Elements
+
+All simple graphic elements consist of a geometry and a symbol. In the case of text elements, they include text content as well. The primary macros for creating graphic element content are:
+
+ * [ElementFactory.Instance.CreateGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76400.html) overloads.
+   * Overloads consume a `CIMGraphic` or a geometry and (optional) symbol.
+ * [ElementFactory.Instance.CreateTextGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76411.html) for text (note a CIMTextGraphic can be used with `ElementFactory.Instance.CreateGraphicElement(container, textGraphic)`. Use the [ArcGIS.Desktop.Layouts.TextType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76529.html) parameter to specify the type of text to be created.
+ * [ElementFactory.Instance.CreateGraphicElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76403.html) for creation of a collection of graphic elements based off an input CIMGraphic collection.
+
+For any of the macros, you must provide the container to which the newly created element can be added. Valid containers include: a Layout, a GroupElement, and a GraphicsLayer&#42;.
+
+&#42;Map frames, map surrounds, and attachments cannot be added to GraphicsLayers.
+
+Examples follow:
+
+```cs
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+  
+ //1. Most basic - provide the container and a geometry. A default symbol and name are applied.
+ var ge = GraphicFactory.Instance.CreateGraphicElement(layout, point_location);
+
+ //Add a geometry and a symbol and a name
+ var center = new Coordinate2D(2, 4);
+ var circle_seg = EllipticArcBuilderEx.CreateCircle(
+        new Coordinate2D(2, 4), 0.5, ArcOrientation.ArcClockwise, null);
+
+ //2. make a circle graphic - provide the container, a geometry, and symbol. A default name is applied.
+ var circle_poly = PolygonBuilderEx.CreatePolygon(PolylineBuilderEx.CreatePolyline(circle_seg));
+
+ //Define a custom symbol
+ var outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2.0, 
+                                                                       SimpleLineStyle.Dash);
+ var circle_sym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                              ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, outline);
+
+ var ge_circle = GraphicFactory.Instance.CreateGraphicElement(layout, circle_poly, circle_sym);
+
+ //3. Make a line graphic - provide the container, a geometry, symbol, and name.
+ var plCoords = new List<Coordinate2D>();
+ plCoords.Add(new Coordinate2D(1, 8.5));
+ plCoords.Add(new Coordinate2D(1.66, 9));
+ plCoords.Add(new Coordinate2D(2.33, 8.1));
+ plCoords.Add(new Coordinate2D(3, 8.5));
+ var poly_line = PolylineBuilderEx.CreatePolyline(plCoords);
+
+ //Reference a line symbol in a style
+ var style_item = Project.Current.GetItems<StyleProjectItem>().First(x => x.Name == "ArcGIS 2D");
+ var symStyle = style_item.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Markers")[0];
+ var lineSym = symStyle.Symbol as CIMLineSymbol;
+ lineSym.SetSize(20);
+
+ var ge_line = ElementFactory.Instance.CreateGraphicElement(
+                                         layout, poly_line, lineSym, "New Line");
+
+ //4. Make a text graphic with a placement point. A default symbol, text string, and name will be applied
+ var coord2D = new Coordinate2D(3.5, 10);
+ var ge_text = ElementFactory.Instance.CreateTextGraphicElement(
+        layout, TextType.PointText, coord2D.ToMapPoint());
+
+ //5. Make a text graphic with a placement point, symbol, text string, and name.
+ var coord2D = new Coordinate2D(3.5, 10);
+ var text_sym = SymbolFactory.Instance.ConstructTextSymbol(
+                     ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
+
+ var ge_text = ElementFactory.Instance.CreateTextGraphicElement(
+        layout, TextType.PointText, coord2D.ToMapPoint(), text_sym, "This is the text", "New Point Text1");
+
+ //6. Make a rectangle paragraph text graphic with a placement envelope, symbol, text string, and name.
+ var ll = new Coordinate2D(3.5, 4.75);
+ var ur = new Coordinate2D(5.5, 5.75);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //Create a text symbol
+ var text_sym = SymbolFactory.Instance.ConstructTextSymbol(
+                          ColorFactory.Instance.WhiteRGB, 10, "Arial", "Regular");
+ //Create the graphic
+ var ge_text2 = ElementFactory.Instance.CreateTextGraphicElement(
+         layout, TextType.RectangleParagraph, env, text_sym, "This is the text", "New Rectangle Text1");
+
+ //7. Make a polygon paragraph text graphic with a polygon, symbol, text string, and name.
+ var plyCoords = new List<Coordinate2D>();
+ plyCoords.Add(new Coordinate2D(3.5, 7));
+ plyCoords.Add(new Coordinate2D(4.5, 7));
+ plyCoords.Add(new Coordinate2D(4.5, 6.7));
+ plyCoords.Add(new Coordinate2D(5.5, 6.7));
+ plyCoords.Add(new Coordinate2D(5.5, 6.1));
+ plyCoords.Add(new Coordinate2D(3.5, 6.1));
+ var poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+ var text_sym = SymbolFactory.Instance.ConstructTextSymbol(
+                   ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
+ string text = "Some Text String <BOL>forced to wrap to other</BOL>lines.";
+
+ //Create the graphic
+ var ge_text3 = ElementFactory.Instance.CreateTextGraphicElement(
+        layout, TextType.PolygonParagraph, poly, text_sym, text, "New Polygon Text1");
+
+ //8. Make a splined text graphic with a cubic bezier, symbol, text string, and name.
+ var pt1 = new Coordinate2D(3.5, 7.5);
+ var pt2 = new Coordinate2D(4.16, 8);
+ var pt3 = new Coordinate2D(4.83, 7.1);
+ var pt4 = new Coordinate2D(5.5, 7.5);
+ var bezier = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
+
+ var bezier_line = PolylineBuilderEx.CreatePolyline(
+                     bezier.ToSegment(), AttributeFlags.AllAttributes);
+
+ var text_sym = SymbolFactory.Instance.ConstructTextSymbol(
+                ColorFactory.Instance.BlackRGB, 24, "Comic Sans MS", "Regular");
+
+ //Create the graphic 
+ var ge_text4 = ElementFactory.Instance.CreateTextGraphicElement(
+        layout, TextType.SplinedText, bezier_line, text_sym, "This is splined text", "Splined Text1");
+
 ```
 
-```C#
-//Create a group element inside another group element
-QueuedTask.Run(() =>
-{
-  GroupElement grp2 = LayoutElementFactory.Instance.CreateGroupElement(grp1);
-  grp2.SetName("Group in Group");
-});
+In these examples, graphic elements are created using [ElementInfo](#elementinfo) to pre-set various element properties upfront as part of creation. ElementInfo can be used with _any_ element creation, not just graphic elements.
+
+```cs
+
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+ //1. Create a circle graphic. Set the anchor to be the center point using an ElementInfo
+ var center = new Coordinate2D(2, 4);
+ var circle_seg = EllipticArcBuilderEx.CreateCircle(
+        center, 0.5, ArcOrientation.ArcClockwise, null);
+ var circle_poly = PolygonBuilderEx.CreatePolygon(PolylineBuilderEx.CreatePolyline(circle_seg));
+
+ //Use an element info to specify the anchor
+ var elemInfo = new ElementInfo() { Anchor = Anchor.CenterPoint };
+ 
+ //Create the graphic element 
+ var ge_circle = ElementFactory.Instance.CreateGraphicElement(
+                   layout, circle_poly, null, "New Circle", true, elemInfo);
+
+ //2. Create a point graphic. Specify a top right anchor, a 45.0 degree rotation and add
+ // two custom properties
+ var coord2D = new Coordinate2D(2.0, 10.0);
+
+ //Reference a point symbol in a style
+ var style_item = Project.Current.GetItems<StyleProjectItem>().First(x => x.Name == "ArcGIS 2D");
+ var symStyle = style_item.SearchSymbols(StyleItemType.PointSymbol, "City Hall")[0];
+ var pointSym = symStyle.Symbol as CIMPointSymbol;
+ pointSym.SetSize(50);
+
+ //Create the element info
+ var elemInfo = new ElementInfo() {
+      CustomProperties = new List<CIMStringMap>() {
+           new CIMStringMap() { Key = "Key1", Value = "Value1"},
+           new CIMStringMap() { Key = "Key2", Value = "Value2"}
+      },
+      Anchor = Anchor.TopRightCorner,
+      Rotation = 45.0
+  };
+  //create the graphic element
+  var ge_pt = ElementFactory.Instance.CreateGraphicElement(
+        layout, coord2D.ToMapPoint(), null, String.Empty, true, elemInfo);
+
+ //3. Create a rectangle with rounded corners, 45.0 rotation and a center point anchor
+ var ll = new Coordinate2D(1.0, 4.75);
+ var ur = new Coordinate2D(3.0, 5.75);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //Set symbolology, create and add element to layout
+ var outline = SymbolFactory.Instance.ConstructStroke(
+                   ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
+ var polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                   ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
+
+ var elemInfo = new ElementInfo() {
+      Anchor = Anchor.CenterPoint,
+      Rotation = 45.0,
+      CornerRounding = 5.0
+ };
+
+ //create the graphic element
+  var ge_pt = ElementFactory.Instance.CreateGraphicElement(
+        layout, env, polySym, "New Rectangle", false, elemInfo);
 ```
 
+#### Predefined Shapes and ArrowInfo
 
-### Ordering elements
-There are two basic methods on the [Element](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11058.html) class that allow you to control the exact placement and order of elements in the layout Contents pane.  A single element or an entire group element can be repositioned.  The [SetTOCPositionAbsolute](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16075.html) method sets the position of an element either at the top or bottom of the <b>targetContainer</b>.  So for example, if the <b>targetContainer</b> is a [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html) and the <b>isTop</b> parameter is set to true, the element will be placed at the top of the Contents pane.  Likewise, if the <b>targetContainer</b> is a [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11079.html) and the <b>isTop</b> parameter is set to false, the element is placed at the bottom of the group element.
+In these examples, graphic elements are created using predefined shapes using the [predefined shape](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76528.html) enum with [ElementFactory.Instance.CreatePredefinedShapeGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76408.html) to include circle, cloud, ellipse, half-circle, and triangle amongst others. To create a graphic element using one of the predefined shapes, a placement point or envelope (for the predefined shape) must be provided.
 
-```C#
-//Place an element at the top of the layout contents pane
-element.SetTOCPositionAbsolute(layout, true);
+ElementFactory also provides for the creation of line cim graphics decorated with an arrow head on the start and end using [ElementFactory.Instance.CreateArrowGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76398.html) and the [ArrowInfo])(https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76377.html) class. To create a line graphic symbolized with arrow heads, a polyline must be specified along with the ArrowInfo to control the style, and placement, of the arrow head(s) on the input line.
+
+Examples follow. Predefined shapes:
+
+```cs
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+ //1. Create a graphic element using the Cloud predefined shape
+ var ll = new Coordinate2D(4, 2.5);
+ var ur = new Coordinate2D(6, 4.5);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ var outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlueRGB, 2);
+ //Hollow fill
+ var poly_sym = SymbolFactory.Instance.ConstructPolygonSymbol(null, outline);
+
+ var elemInfo = new ElementInfo() {
+        Anchor = Anchor.BottomLeftCorner
+ };
+
+ //Create the cloud graphic element
+ var ge_cloud = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+        layout, PredefinedShape.Cloud, env, poly_sym, "Cloud1",  true, elemInfo);
+
+ //2. Create a graphic element using the Rounded Rectangle predefined shape
+ var ll = new Coordinate2D(6.5, 7);
+ var ur = new Coordinate2D(9, 9);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+ 
+//Create the rounded rect graphic element
+ var ge_rrect = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+        layout, PredefinedShape.RoundedRectangle, env, null, "Rounded Rect1", true);
+
+ //3. Create a predefined shape using the Ellipse predefined shape
+ Coordinate2D center = new Coordinate2D(2, 2.75);
+
+ var outline = SymbolFactory.Instance.ConstructStroke(
+                 ColorFactory.Instance.GreenRGB, 2.0, SimpleLineStyle.Dot);
+ var ellipseSym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                      ColorFactory.Instance.GreyRGB, SimpleFillStyle.Vertical, outline);
+
+ var ge_ellipse = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+        layout, PredefinedShape.Ellipse, center.ToMapPoint(), 0, 0, ellipseSym, "Ellipse1", false, 
+            new ElementInfo() { Anchor = Anchor.TopRightCorner });
+
 ```
 
-The [SetTOCPositionRelative](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16076.html) method sets the position of an element relative to another <b>referenceElement</b> either above or below it.  This also works if the <b>referenceElement</b> is an element at the root level of the Contents pane or if it is an element in a group. If the <b>isAbove</b> parameter is set to false, the element will be placed below the reference element.
+ArrowInfo examples:
 
-```C#
-//Place an element below the referenced element
-element.SetTOCPositionRelative(ref_element, false);
+```cs
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+ //1. Create a line graphic element with an arrow head on both ends. Use the default style 
+ //at index 1 for the arrow heads
+ var plCoords = new List<Coordinate2D>();
+ plCoords.Add(new Coordinate2D(1, 8.5));
+ plCoords.Add(new Coordinate2D(1.66, 9));
+ plCoords.Add(new Coordinate2D(2.33, 8.1));
+ plCoords.Add(new Coordinate2D(3, 8.5));
+ var arrow_line = PolylineBuilderEx.CreatePolyline(plCoords);
+
+ var arrowInfo = new ArrowInfo() {
+      ArrowHeadKey = ArrowInfo.DefaultArrowHeadKeys[1],
+      ArrowOnBothEnds = true,
+      ArrowSizePoints = 30,
+      LineWidthPoints = 15
+ };
+
+ var ge_line_arrows = ElementFactory.Instance.CreateArrowGraphicElement(
+        layout, arrow_line, arrowInfo, "Arrow Line1", false);
+
+ //2. Create a line graphic element with an arrow head on both ends. Use the
+ // default style at index 8 for the arrow heads
+ var plCoords = new List<Coordinate2D>();
+ plCoords.Add(new Coordinate2D(1, 8.5));
+ plCoords.Add(new Coordinate2D(1.66, 9));
+ plCoords.Add(new Coordinate2D(2.33, 8.1));
+ plCoords.Add(new Coordinate2D(3, 8.5));
+ var arrow_line = PolylineBuilderEx.CreatePolyline(plCoords);
+
+ var arrowInfo = new ArrowInfo() {
+      ArrowHeadKey = ArrowInfo.DefaultArrowHeadKeys[8],
+      ArrowOnBothEnds = false,//arrow head on the end only (not beginning)
+      ArrowSizePoints = 24,
+      LineWidthPoints = 12
+ };
+
+ var ge_line_arrow = ElementFactory.Instance.CreateArrowGraphicElement(
+        layout, arrow_line, arrowInfo, "Arrow Line2", true);
+```
+
+#### GraphicFactory
+
+Graphic elements can also be created via ElementFactory overloads that take a [CIMGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1903.html) - either a point, line, polygon, or text CIMGraphic. A CIMGraphic is, in its simplest form, allows a geometry and symbol to be pre-combined rather than having to specify them separately (CIMGraphics can also be added directly to the MapView graphics overlay via [mapView.AddOverlay(graphic)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9965.html)&#41;.
+
+Prior to 3.0, CIMGraphics must be constructed "by hand", whereas, at 3.0, a new factory is introduced: [GraphicFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76438.html) to simplify CIMGraphic creation. CIMGraphics can be created using custom geometries, provided by the relevant addin code, or can be created using the same [predefined shapes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76528.html) as ElementFactory. Legend patch graphics can also be created using the [GraphicFactory.Instance.CreateLegendPatchGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76440.html) method along with the [ArcGIS.Core.CIM.PatchShape](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic202.html) enum. To create a graphic using one of the predefined PatchShape enums, the bounding box (envelope) of the legend patch graphic must be provided (along with the relevant enum value).
+
+
+The GraphicFactory provides overloads for creating:
+
+ * Point, line, and polygon CIM graphics: `GraphicFactory.Instance.CreateSimpleGraphic(geometry, symbol = null)`, [topic 76447](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76447.html).
+ * Text CIM graphics: `GraphicFactory.Instance.CreateSimpleTextGraphic(textType, geometry, textSymbol = null, text = "")`, [topic 76448](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76448.html).
+ * Predefined shapes CIM graphics: `GraphicFactory.Instance.CreatePredefinedShapeGraphic(shapeType, location, width, height = 0.0, polySymbol = null)`, [topic 76455](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76445.html) and `GraphicFactory.Instance.CreatePredefinedShapeGraphic(shapeType, bounds, polySymbol = null)`, [topic 76446](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76446.html).
+ * Line CIM graphics with arrow heads applied: `GraphicFactory.Instance.CreateArrowGraphic(arrowLine, arrowInfo)`, [topic 76439](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76439.html).
+ * Legend patches CIM graphics: `GraphicFactory.Instance.CreateLegendPatchGraphic(patchShape, extent, patchSymbol = null)`, [topic 76440](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76440.html).
+ * Picture CIM graphics: `GraphicFactory.Instance.CreatePictureGraphic(frameOrLocation, url)`, [topic 76443](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76443.html)
+
+Additionally, GraphicFactory provides a utility method for retrieving the geometry from the underlying CIM graphic, which may prove useful: `GraphicFactory.Instance.GetGeometry(graphic)`, [topic 76449](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76449.html).
+
+Examples follow:
+
+```cs
+
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+ 
+//1. Create "simple" graphics: Point, Line, Polygon
+ //Point
+ var coord2D = new Coordinate2D(2.0, 10.0);
+ //create the graphic
+ var graphic = GraphicFactory.Instance.CreateSimpleGraphic(coord2D.ToMapPoint());
+ //add to the layout
+ var ge_point = ptElm = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+
+ //Line
+ var pt1 = new Coordinate2D(3.5, 7.5);
+ var pt2 = new Coordinate2D(4.16, 8);
+ var pt3 = new Coordinate2D(4.83, 7.1);
+ var pt4 = new Coordinate2D(5.5, 7.5);
+ var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
+ var bezPl = PolylineBuilderEx.CreatePolyline(bez.ToSegment(), AttributeFlags.AllAttributes);
+
+ //create the graphic
+ var graphic = GraphicFactory.Instance.CreateSimpleGraphic(bezPl);
+ //add to the layout
+ var ge_curve = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+
+ //Poly
+ var ll = new Coordinate2D(1.0, 4.75);
+ var ur = new Coordinate2D(3.0, 5.75);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //Set symbolology
+ var outline = SymbolFactory.Instance.ConstructStroke(
+                   ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
+ var polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                   ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
+ //create the graphic
+ var ge_poly = GraphicFactory.Instance.CreateSimpleGraphic(env, polySym);
+ //add to the layout
+ var recElm = ElementFactory.Instance.CreateGraphicElement(layout, env, polySym, "New Rectangle");
+
+ //Multiples...
+ //poly
+ var plyCoords = new List<Coordinate2D>();
+ plyCoords.Add(new Coordinate2D(1, 7));
+ plyCoords.Add(new Coordinate2D(2, 7));
+ plyCoords.Add(new Coordinate2D(2, 6.7));
+ plyCoords.Add(new Coordinate2D(3, 6.7));
+ plyCoords.Add(new Coordinate2D(3, 6.1));
+ plyCoords.Add(new Coordinate2D(1, 6.1));
+ var poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+ //envelope
+ var ll = new Coordinate2D(1.0, 4.75);
+ var ur = new Coordinate2D(3.0, 5.75);
+ var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //point
+ var coord2D = new Coordinate2D(2.0, 10.0);
+ //create the graphics
+ var g1 = GraphicFactory.Instance.CreateSimpleGraphic(poly);
+ var g2 = GraphicFactory.Instance.CreateSimpleGraphic(env);
+ var g3 = GraphicFactory.Instance.CreateSimpleGraphic(coord2D.ToMapPoint());
+
+ //add to the layout
+ var ge_elems = ElementFactory.Instance.CreateGraphicElements(
+   layout, new List<CIMGraphic>() { g1, g2, g3 });
+    
+ //2. Simple graphics: text
+ var graphic = GraphicFactory.Instance.CreateSimpleTextGraphic(
+                   TextType.PointText, MapPointBuilderEx.CreateMapPoint(3, 5));
+ //add to the layout
+ var ge_text = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+
+ //Paragraph
+ var ll = new Coordinate2D(2.0, 1);
+ var ur = new Coordinate2D(6.0, 2);
+ var rect_env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //create the graphic
+ var graphic = GraphicFactory.Instance.CreateSimpleTextGraphic(TextType.RectangleParagraph, rect_env, 
+                                                        null, "Rect Graphic text");
+ //add to the layout
+ var ge_text_para = ElementFactory.Instance.CreateGraphicElement(layout, graphic, "SDK Rectangle Text");
+
+ //Circle paragraph
+  var center = new Coordinate2D(4.5, 4);
+  var eabCir = new EllipticArcBuilderEx(center, 0.5, ArcOrientation.ArcClockwise);
+  var circle = PolygonBuilderEx.CreatePolygon(
+        PolylineBuilderEx.CreatePolyline(eabCir.ToSegment()));
+
+ //create a symbol
+ var text_sym = SymbolFactory.Instance.ConstructTextSymbol(
+                      ColorFactory.Instance.GreenRGB, 10, "Arial", "Regular");
+ string text = "Circle para text";
+ //create the graphic
+ var graphic = GraphicFactory.Instance.CreateSimpleTextGraphic(
+                                 TextType.CircleParagraph, circle, text_sym, text);
+ //add to the layout
+ var ge_text_circle_para = ElementFactory.Instance.CreateGraphicElement(
+                            container, graphic, "New Circle Text", true);
+
+```
+
+Predefined graphic shapes and arrows:
+
+```cs
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+ //1. Predefined shapes
+ var ll = new Coordinate2D(2.0, 1);
+ var ur = new Coordinate2D(6.0, 2);
+ var rect_env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+ //Construct a symbol
+ var outline = SymbolFactory.Instance.ConstructStroke(
+       ColorFactory.Instance.BlueRGB, 2);
+ var poly_sym = SymbolFactory.Instance.ConstructPolygonSymbol(
+        null, outline);//hollow fill
+
+ //create the predefined shape
+ var graphic = GraphicFactory.Instance.CreatePredefinedShapeGraphic(PredefinedShape.X, env, poly_sym);
+ //create an element
+ var ge_x = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+
+ var coord2D = new Coordinate2D(3,3);
+ //create the predefined shape, width of 20 points. Height will default to width in this case
+ var graphic = GraphicFactory.Instance.CreatePredefinedShapeGraphic(PredefinedShape.Triangle,
+                  coord2D.ToMapPoint(), 20.0);
+ //create an element
+ var ge_triangle = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+ 
+ //2. Arrow heads
+ var plCoords = new List<Coordinate2D>();
+ plCoords.Add(new Coordinate2D(1, 8.5));
+ plCoords.Add(new Coordinate2D(1.66, 9));
+ plCoords.Add(new Coordinate2D(2.33, 8.1));
+ plCoords.Add(new Coordinate2D(3, 8.5));
+ var linePl = PolylineBuilderEx.CreatePolyline(plCoords);
+
+ var arrowInfo = new ArrowInfo() {
+   ArrowHeadKey = ArrowInfo.DefaultArrowHeadKeys[1],
+   ArrowOnBothEnds = true,
+   ArrowSizePoints = 30,
+   LineWidthPoints = 15
+ };
+ //create the line graphic with arrow heads
+ var graphic = GraphicFactory.Instance.CreateArrowGraphic(linePl, arrowInfo);
+ //create an element
+ var ge_line_elem = ElementFactory.Instance.CreateGraphicElement(
+   layout, graphic, "Arrow Line");
+
+```
+
+Create a picture graphic:
+
+```cs
+
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+ var pic_path = 
+   @"https://www.esri.com/content/dam/esrisites/en-us/home/" +
+    "homepage-tile-podcast-business-resilience-climate-change.jpg";
+
+ //create the graphic
+ var graphic = GraphicFactory.Instance.CreatePictureGraphic(new Coordinate2D(3.5, 2).ToMapPoint(), 
+                                                              picPath);
+ //create an element
+ var ge_pic_elem = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+
+```
+
+### Map Frame and Map Surrounds
+
+To create map frames and associated surrounds, ElementFactory provides the following methods:
+
+ * [ElementFactory.Instance.CreateMapFrameElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76405.html) using either a location or an envelope to define the map frame placement
+ * [ElementFactory.Instance.CreateMapSurroundElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76406.html) using a corresponding [MapSurroundInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76483.html) derived class to define the type of surround along with its associated map frame.
+
+A map frame must be created first in order to associate a/the map surround with it. When creating a map frame, provide either its location (center point) or location along with the map instance with which it will be associated. Map surrounds include north arrows, legends, scale bars, table frames, and charts amongst others. When creating a surround, the relevant surround info class should be filled out with the name of its associated map frame, any associated layer or stand-alone table uris (from within the map of the associated map frame), styles, etc. The information required will vary with the type of surround being created. Custom properties, anchor placement, and rotation can be modified at creation time using an `ElementInfo` same as with graphic elements (as previously described). A list of the most common map surrounds and associated surround "infos" are:
+
+ * Legends and [LegendInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76471.html)
+ * North Arrows and [NorthArrowInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76494.html)
+ * Scale bars and [ScaleBarInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76508.html)
+ * Table frames and [TableFrameInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76520.html)
+ 
+Some examples follow:
+
+```cs
+ var map = ... 
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+  //1. create a map frame
+  //aquire a map
+  var mapItem = Project.Current.GetItems<MapProjectItem>().First();
+  var map = mapItem.GetMap();
+
+  var ll = new Coordinate2D(2.0, 4.5);
+  var ur = new Coordinate2D(4.0, 6.5);
+  var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+  //create the map frame
+  var map_frame = ElementFactory.Instance.CreateMapFrameElement(layout, env, map);
+
+  //2. Create a legend
+  //get associated map frame
+  var map_frame = layout.FindElement("Map Frame1") as MapFrame;
+  //Create the surround info - use default styling
+  var legend_info = new LegendInfo() {
+    MapFrameName = map_frame.Name
+  };
+  //Create the surround
+  var legend_elem = (Legend)ElementFactory.Instance.CreateMapSurroundElement(
+                         layout, new Coordinate2D(4, 9).ToMapPoint(), legend_info);
+
+  //3. Create a North Arrow
+  var center = new Coordinate2D(7, 5.5);
+
+  //get associated map frame
+  var map_frame = layout.FindElement("Map Frame1") as MapFrame;
+
+  //Reference a North Arrow in a style
+  var proj_style = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  var na_style = proj_style.SearchNorthArrows("ArcGIS North 10")[0];
+
+  //Create the surround info
+  var narrow_info = new NorthArrowInfo() {
+    MapFrameName = map_frame.Name,
+    NorthArrowStyleItem = na_style //Apply styling
+  };
+
+  //Create the surround
+  var legend_elem = (Legend)ElementFactory.Instance.CreateMapSurroundElement(
+                         layout, center.ToMapPoint(), narrow_info);
+
+  //4. Create a scale bar
+  //get associated map frame
+  var map_frame = layout.FindElement("Map Frame1") as MapFrame;
+
+  var ll = new Coordinate2D(5.0, 6);
+  var ur = new Coordinate2D(6.0, 7);
+  var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+  //Reference a North Arrow in a style
+  var proj_style = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  var sb_style = proj_style.SearchScaleBars("Alternating Scale Bar 1")[0];
+
+  //Create the surround info
+  var sbar_info = new ScaleBarInfo() {
+        MapFrameName = mapFrame.Name
+        ScaleBarStyleItem = sb_style
+  };
+
+  //Create the surround
+  var sbar_elem = (ScaleBar)ElementFactory.Instance.CreateMapSurroundElement(
+                         layout, env, sbar_info);
+
+  //5. Create a table frame
+  var ll = new Coordinate2D(1, 1);
+  var ur = new Coordinate2D(5, 4);
+  var env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+  var feat_layer = map.GetLayersAsFlattenedList().OfType<FeatureLayer>().First();
+
+  var tableFrameInfo = new TableFrameInfo() {
+        MapFrameName = mapFrameName,
+        MapMemberUri = feat_layer.URI //Required
+  };
+  //Create the surround
+  var table_elem = ElementFactory.Instance.CreateMapSurroundElement(layout, env.Center, tableFrameInfo,
+        "New Table Frame", false, new ElementInfo() { Anchor = Anchor.CenterPoint });
+```
+
+### Grouping Elements
+
+Elements can be created directly within an existing group element.  You also have the ability to create new group elements as well via `layout.CreateGroupElement(layout, elements, ...)`, [topic 76404](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76404.html), either at the root level of the layout or within another group element. Passing a reference to the layout as the container will create the group at the root level of the layout, whereas passing in a group element will create the group element at the root level of the referenced _group element_. 
+
+```cs
+
+  var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+   
+   //Create an empty group element at the root level of the layout
+   var grp1 = ElementFactory.Instance.CreateGroupElement(layout);
+
+   //Create a group element containing "elems" at the root level of the layout
+   var grp2 = ElementFactory.Instance.CreateGroupElement(layout, elems, "Group2");
+
+   //Create an empty group element within the group element "grp1"
+   var grp3 = LayoutElementFactory.Instance.CreateGroupElement(grp1);
+```
+
+## Element Content
+
+This section will look at:
+ * Finding and Retrieving Elements
+ * Selecting Elements
+ * Modifying Elements
+
+### Finding and Retrieving Elements
+
+To find element content from a layout use either the `Layout.FindElement(string name)` or `Layout.FindElements(IEnumerable<string> name)`. Element names are unique so only the element, or element(s) in the case of FindElement_s_, with the matching name will be returned. The entire element hierarchy of the layout is traversed to find the relevant element (or elements).
+
+To retrieve elements, use either `container.GetElements()`&#42; or `container.GetElementsAsFlattenedList()` where the container can be one of a layout, graphics layer, or group element&#42;. `GetElements()` returns only the elements that are the immediate children of the container and element hierarchy is **_preserved_**. `GetElementsAsFlattenedList()`, on the other hand, recurses all nested groups to "flatten" the element hierarchy. It returns all elements from all nested groups as a single, flattened list. Hierarchy is **_not_** preserved. Note: just because an add-in uses GetElements or GetElementsAsFlattenedList over FindElement(s) doesnt mean that the retrieved list cannot be further refined. Addins can use LINQ on any of the returned element collections to further filter their content.
+
+&#42; GroupElement does not have a `GetElements()` method. It has an `Elements` property instead that provides exactly the same thing. The advantage of the Elements property is that it is "bindable" meaning, addins can bind to it for use in their own UIs. Layout also has the same property in-addition to GetElements().
+
+```cs
+
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+   //Find specific elements by name
+   var ge_rect = layout.FindElement("Rectangle") as GraphicElement;
+   var na = layout.FindElement("North Arrow") as NorthArrow;
+   var elems = layout.FindElements(new List<string> { "Legend", "Scale Bar", "Text2" });
+
+  //Get elements retaining hierarchy
+  var top_level_elems = 
+      layout.GetElements()/layout.Elements/group_elem.Elements;//can bind XAML to Elements
+
+  //Flatten hierarchy
+  var all_elems = layout.GetElementsAsFlattenedList()/group_elem.GetElementsAsFlattenedList();
+
+  //Use LINQ with any of the collections
+  //Retrieve just those elements that are GraphicElements and are Visible
+  var some_elems = all_elems.OfType<GraphicElement>().Where(ge => ge.IsVisible).ToList();
+
+```
+
+### Selecting and Unselecting Elements
+
+Element selection is accomplised by calling either SelectElement or SelectElement_s_ with the element or collection of elements to be selected. Elements will be selected regardless of their level within the given layout. SelectElement(s) can be called either on the layout _or_ the layout view. The selected elements can be retrieved from either the layout or layout view via `GetSelectedElements()`. Unselection is exactly the opposite. Call UnSelectElement(s) on the layout or layout view with the element or collection of elements to be unselected. The entire element selection can be cleared by calling `ClearElementSelection()`.
+
+```cs
+
+ var layoutView = LayoutView.Active;
+ var layout = LayoutView.Active.Layout;
+ //Must be on QueuedTask
+ QueuedTask.Run(()=> {
+
+   //Select/unselect some elements...
+   var elems = layout.GetElementsAsFlattenedList();
+   //select any element not a group element
+   layout.SelectElements(elems.Where(e => !e.Name.StartsWith("Group")));//or layoutView
+   layout.UnSelectElements(elems.Where(e => !e.Name.StartsWith("Group")));//or layoutView
+
+   //Select/unselect all visible, graphic elements
+   var ge_elems = all_elems.OfType<GraphicElement>().Where(ge => ge.IsVisible).ToList();
+   layout.SelectElements(ge_elems);//or layoutView
+   layout.UnSelectElements(ge_elems);//or layoutView
+
+   //Select/unselect a specific element
+   var na = layout.FindElement("North Arrow");
+   layout.SelectElement(na);//or layoutView
+   layout.UnSelectElement(na);//or layoutView
+
+   //Select everything
+   layoutView.SelectAllElements();//on LayoutView -only-
+
+   //enumerate the selected elements
+   foreach(var sel_elem in layout.GetSelectedElements()) {//or layoutView
+     //TODO..process selection
+   }
+
+   //Clear the selection
+   layout.ClearElementSelection();//or layoutView
+```
+
+### Modifying Elements
+
+Functionality for modifying elements is split between those methods accessed via the element itself versus those methods accessed on the layout. Element property values are, for the most part, accessed and modified via "Get" and "Set" method pairs on the element class itself. Some element properties are accessed via "Get" properties rather than via "Get" methods (eg Name). There are also a few element modification methods that are intrinsic to the layout (such as copy, delete, changing z order) rather than to an indivudal element and these methods are accessed off the layout instance instead.
+
+The "basic" element properties are:
+
+ * Name - `element.Name`, `element.SetName("new name")`.
+ * X coordinate - `element.GetX()`, `element.SetX(9.5)`.
+ * Y coordinate - `element.GetY()`, `element.SetY(3.1)`.
+ * Width - `element.GetWidth()`, `element.SetWidth(4)`.
+ * Height - `element.GetHeight()`, `element.SetHeight(2)`.
+ * Anchor - `element.GetAnchor()`, `element.SetAnchor(Anchor.BottomLeftCorner | Anchor.CenterPoint | etc.)`.
+ * LockedAspectRatio - `element.GetLockedAspectRatio()`, `element.SetLockedAspectRatio(true | false)`.
+ * Rotation - `element.GetRotation()`, `element.SetRotation(45.0)`.
+ * Anchor _point_ - `element.GetAnchorPoint()`, `element.SetAnchorPoint(anchor_pt_2D)`.
+ * Visibility - `element.IsVisible`, `element.SetVisible(true | false)`.
+ * Z Order - `element.ZOrder`. Use layout methods to bring (elements) forward and send back.
+ * MapSurrounds map frame - `mapSurround.MapFrame`, `mapSurround.SetMapFrame(mapFrame)` changes the associated map frame.
+
+Simply call the "Get" method to retrieve the current (property) value&#42; and the corresponding "Set" method to change it. Both "Get" and "Set" should be accessed on the MCT within a QueuedTask.Run.
+
+&#42;Generally speaking though certain property values use a "." property instead, eg Name, IsVisible, ZOrder, etc.
+
+Element modification methods on the **Layout** (rather than on the element) include:
+
+ * Group elements - `layout.GroupElements(elements)`.
+ * Un group elements - `layout.UnGroupElement(group)` and `layout.UnGroupElements(groups)`.
+ * Copy elements - `layout.CopyElements(elements)` and `layout.CopyElements(groupElement, elements)` copies to the "groupelement"&#42;
+ * Delete elements - `layout.DeleteElement(element)`, `layout.DeleteElements(elements)`, and `layout.DeleteElements(Func<Element, bool> predicate)`&#42;&#42;.
+ * Z Order - methods to bring (elements) forward, bring to front, send backward, and send to back.
+
+&#42;The group element must be a child of the target layout.
+
+&#42;&#42;The predicate is used to identify, or "filter", the elements to be deleted rather than explicitly providing a collection (of elements).
+
+For grouping and ungrouping, all elements must belong to the layout within which they are being grouped (note: there is also `ElementFactory.Instance.CreateGroupElement(container, elements, ...)` as an alternative). Ditto for the ungrouping. The group or groups being ungrouped must also belong to the layout instance.
+
+When copying elements, all elements being copied must share the same parent layout. They will all be copied to the root level of the target layout or group element (if that copy overload is being used) and their existing hierarchy will be maintained - meaning, if a group element is copied then so are all its children, and so on. If the source and target layout are the same (i.e. the elements to be copied come from the same layout on which "copy" is being invoked) then the elements will be duplicated and their names updated to ensure uniqueness.
+
+Delete elements will delete the element or elements in the collection from the given layout. All elements in the collection must be contained within the layout on which "delete" is being invoked. If a group element is specified as an element to be deleted then all of its children will be deleted as well. Elements can be deleted from anywhere in the element hierarchy.
+
+When modifying Z order of elements, the elements will be moved up ("Forward") or down ("Backward") in the z order of the layout element container. Elements higher in the Z order are drawn last whereas elements lower on the Z order are drawn first. If two elements overlap then the intersecting area of the element with the higher Z order (smaller absolute element.ZOrder value) will be drawn "on top of" the "lower" element. Elements are "Z ordered" within the TOC, with the elements on top of the Z order at the top of the TOC and vice versa for elements on the bottom. The same is true for an elements children (eg a group element). The Z order _itself_, accessible via `element.ZOrder`, is an integer ranging from (0 - n-1) where "n" equals the number of elements in the given container. O is at the top of the ZOrder (for a container) and n-1 is at the bottom. 
+
+It is also possible to check whether an element can be moved in the Z order by interrogating `layout.CanBringForward(element)` and `layout.CanSendBackward(element)`. If an element cannot be moved further forward (alread at the top) or backward (already at the bottom) then CanBringForward/CanSendBackward would return false respectively.
+
+Note: elements also contain a [SetTOCPositionAbsolute&#40;container, isTop = true | false&#41;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16075.html) method that can be used to set the position of an element either at the top (isTop = true) or bottom (isTop = false) of the <b>targetContainer</b>.  So for example, if the <b>targetContainer</b> is a [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11085.html) and the <b>isTop</b> parameter is set to true, the element will be placed at the top of the Contents pane.  Likewise, if the <b>targetContainer</b> is a [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11079.html) and the <b>isTop</b> parameter is set to false, the element is placed at the bottom of the group element. Elements also contain a [SetTOCPositionRelative&#40;element, isAbove= true | false&#41;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76393.html) allowing their Z order position to be changed relative (above - isAbove=true, or below - isAbove= false) the specified "relative" or target element.
+
+### Map Frame Display Constraints
+
+Display constraints for layout map frames can be modified to set limits on the frame's underlying map extent and its navigation behavior. If the layout contains more than one map frame, additional map frame constraints become available. These additional constraints enable one-directional links between two map frames that tie their views together. Each constraint allows you to select the map frame to which to link the current map frame. This selected map frame is called the linked map frame. If you update the extent of the linked map frame, the map frame where the constraint is set updates automatically.
+
+![layout-mapframe-constraints.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/layout-mapframe-constraints.png "Mapframe Display Constraints")
+
+Additional constraints are also available if a layout contains a spatial map series. A detailed description of the display constraints can be found in [Map frame constraints](https://pro.arcgis.com/en/pro-app/latest/help/layouts/customizing-your-map-extent.htm) in the Pro online help.
+
+Programmatically setting a map frame extent involves configuring and setting a `CIMAutoCamera`, [topic 440](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic440.html)  via the map frame's [SetAutoCamera](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76480.html) method. The existing auto camera for a map frame can be retrieved via [mapFrame.GetAutoCamera&#40;&#41;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76476.html). To determine whether a given auto camera's settings are valid and can be used to configure a given map frame, [mapFrame.ValidateAutoCamera&#40;autoCamera&#41;]() should **_always_** be called. 
+
+A display constraint can **_not_** be applied to any empty map frame, a map frame that contains a scene&#42;, and a map frame that is linked to a map series.
+
+&#42;Map frames containing scenes always have a display constraint type of "None".
+
+```cs
+
+ var layout = LayoutView.Active.Layout;
+ var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>().First(
+                                                mf => mf.Name == "MapFrame1");
+ QueuedTask.Run(() => {
+   
+   //1. Display constraint "None"
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.None;
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //2. Display constraint "FixedExtent"
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.Fixed;
+   autoCamera.AutoCameraType = AutoCameraType.Extent;
+
+   //set the extent for the frame - your extent will be different
+   var extent = EnvelopeBuilderEx.CreateEnvelope(
+     400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
+   autoCamera.Extent = extent;
+ 
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //3. Display constraint "FixedCenter"
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.Fixed;
+   autoCamera.AutoCameraType = AutoCameraType.Center;
+
+   var camera = mf.GetMapView(LayoutView.Active).Camera;
+   var center = mf.GetViewCenter();
+      
+   //set a camera for the fixed center point
+   //use values suitable for your particular map
+   var camera2 = new CIMViewCamera() {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 21169571,
+      X = 855708,
+      Y = 1112409,
+      Z = double.NaN
+   };
+   autoCamera.Camera = camera2;
+   //optionally, set a layer (in the map) to use for the center point
+   var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+   autoCamera.IntersectLayerPath = states.URI;
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //4. Display constraint "FixedCenterAndScale"
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.Fixed;
+   autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
+
+   var camera = mf.GetMapView(LayoutView.Active).Camera;
+   var center = mf.GetViewCenter();
+
+   //set a camera for the fixed center point and scale
+   //use values suitable for your particular map
+   var camera2 = new CIMViewCamera()
+   {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 21169571,
+      X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+      Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+      Z = double.NaN
+   };
+   autoCamera.Camera = camera2;
+
+  //always validate and check we do not have a map series map frame
+  if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //5. Display constraint "FixedScale"
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.Fixed;
+   autoCamera.AutoCameraType = AutoCameraType.Scale;
+
+   var camera = mf.GetMapView(LayoutView.Active).Camera;
+   var center = mf.GetViewCenter();
+
+   //set a camera for the fixed scale
+   //use values suitable for your particular map
+   var camera2 = new CIMViewCamera()
+   {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 21169571,
+      X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+      Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+      Z = double.NaN
+   };
+   autoCamera.Camera = camera2;
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //6. Display constraint "LinkedExtent" - there must be at least 2
+   //map frames in the layout - the one on which to set the constraint 
+   //and the one to link to
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapFrameLink;
+   autoCamera.AutoCameraType = AutoCameraType.Extent;
+   autoCamera.MapFrameLinkName = "MapFrame2";
+
+   var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+   //optional, set intersecting layer to use for the linked extent
+   autoCamera.IntersectLayerPath = states.URI;
+   
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //7. Display constraint "LinkedCenter" - there must be at least 2
+   //map frames in the layout - the one on which to set the constraint 
+   //and the one to link to
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapFrameLink;
+   autoCamera.AutoCameraType = AutoCameraType.Center;
+   autoCamera.MapFrameLinkName = "MapFrame2";
+
+   var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+   //optional, set intersecting layer to use for the linked center
+   autoCamera.IntersectLayerPath = states.URI;
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //8. Display constraint "LinkedCenterAndScale" - there must be at least 2
+   //map frames in the layout - the one on which to set the constraint 
+   //and the one to link to
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapFrameLink;
+   autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
+   autoCamera.MapFrameLinkName = "MapFrame2";//controls center and scale
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //9. Display constraint "LinkedScale" - there must be at least 2
+   //map frames in the layout - the one on which to set the constraint 
+   //and the one to link to
+   var mf = GetMapFrame(mapFrame);
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapFrameLink;
+   autoCamera.AutoCameraType = AutoCameraType.Scale;
+   autoCamera.MapFrameLinkName = "MapFrame2";//scale
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //10. Display constraint "LinkedMapSeriesShape" - there must be at least 2
+   //map frames in the layout - the one which is set as the linked map series
+   //frame and the one on which to set the constraint. There must also be
+   //a map series defined on the layout.
+   var mf = GetMapFrame(mapFrame);
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapSeriesLink;
+   autoCamera.AutoCameraType = AutoCameraType.Extent;//set to the extent
+                                                     //of the index feature
+
+   //optional - can also set autoCamera.IntersectLayerPath
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
+
+   //11. Display constraint "LinkedMapSeriesCenter" - there must be at least 2
+   //map frames in the layout - the one which is set as the linked map series
+   //frame and the one on which to set the constraint. There must also be
+   //a map series defined on the layout.
+
+   var mf = GetMapFrame(mapFrame);
+   var autoCamera = mf.GetAutoCamera();
+   autoCamera.Source = AutoCameraSource.MapSeriesLink;
+   autoCamera.AutoCameraType = AutoCameraType.Center;//set to center of
+                                                     //index feature
+
+   //optional - intersect "IntersectLayerPath" extent with index feature
+   var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+   autoCamera.IntersectLayerPath = states.URI;
+
+   //always validate and check we do not have a map series map frame
+   if (mf.ValidateAutoCamera(autoCamera) && !mf.IsMapSeriesMapFrame())
+      mf.SetAutoCamera(autoCamera);
 ```
 
 ## Layout Metadata
@@ -204,125 +1143,23 @@ In this example, the layout metadata is retrieved and "set" without any changes 
 
 &#42; Metadata access is also available off the [ArcGIS.Desktop.Layouts.LayoutProjectItem](ProConcepts-Content-and-Items#item-metadata) object.
 
-## CIM elements
-The layout SDK managed API provides access to many of each layout element's common members but understand that many more properties are available via the Cartographic Information Model (CIM) associated with each element.  You have the ability to either create new CIM elements or you can return the CIM definition for an existing element.  A standard method that returns the CIM definition for an element is <b>GetDefinition</b>.  Here is a list of all the [CIM classes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic44.html). The remainder of this section will simply demonstrate how CIM classes can be used to expand upon the managed API for layouts.
-
-1) The following example creates a new layout by passing in a new [CIMPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic3893.html) with expanded capabilities verses creating a layout with only a few basic parameters exposed to the [CreateLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18617.html) method. 
-
-```C#
-//Set up a page
-CIMPage newPage = new CIMPage();
-
-//required properties
-newPage.Width = 17;
-newPage.Height = 11;
-newPage.Units = LinearUnit.Inches;
-
-//optional rulers
-newPage.ShowRulers = true;
-newPage.SmallestRulerDivision = 0.5;
-
-layout = LayoutFactory.Instance.CreateLayout(newPage);
-layout.SetName("New CIM Layout");
-```
-
-2) This next example creates a new rectangle element like in the [Create a new element](#create-a-new-element) section but this time uses the [CIMStroke](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic5433.html) and [CIMPolygonSymbol](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic4151.html) to improve the element's appearance.
-
-```C#
-QueuedTask.Run(() =>
-{
-  //Build 2D envelope geometry
-  Coordinate2D rec_ll = new Coordinate2D(1.0, 4.75);
-  Coordinate2D rec_ur = new Coordinate2D(3.0, 5.75);
-  Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
-
-  //Set symbolology, create and add element to layout
-  CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
-  CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
-  GraphicElement recElm = LayoutElementFactory.Instance.CreateRectangleGraphicElement(layout, rec_env, polySym);
-  recElm.SetName("New Rectangle");
-});
-```
-3) This example first returns the CIM definition for the layout and then uses the members exposed to the [CIMLegend](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic2689.html) class to make modifications that can't be achieved using the mangaged API.
-
-```C#
-await QueuedTask.Run(() =>
-{
-  //Get LayoutCIM and iterate through its elements
-  var layoutDef = layout.GetDefinition();
-        
-  foreach (var elem in layoutDef.Elements)
-  {
-    if (elem is CIMLegend)
-    {
-      var legend = elem as CIMLegend;
-      foreach (var legendItem in legend.Items)
-      {
-        //Change the text for item label to GREEN
-        var itemLabel = legendItem.LabelSymbol.Symbol as CIMTextSymbol;
-        foreach(var symlayer in ((CIMPolygonSymbol)itemLabel.Symbol).SymbolLayers) 
-        {
-           if (symlayer is CIMSolidFill)
-           {
-              var itemLabelSym = (CIMSolidFill)symlayer;
-              itemLabelSym.Color.Values[0] = 0;
-              itemLabelSym.Color.Values[1] = 255;
-              itemLabelSym.Color.Values[2] = 0;
-           }
-        }
-      }
-      break;
-    }
-  }
-  //Apply the changes back to the layout
-  layout.SetDefinition(layoutDef);
-});
-```
-
-4) This example shows how you can set up a spatial map series using the [CIMSpatialMapSeries](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic5172.html) class and then apply that to the referenced layout. Map series support will be enhanced in the layout API across the upcoming releases.
-
-```C#
-//Get the Layout CIM
-CIMLayout layCIM = layout.GetDefinition();
-
-//Create a new MapSeries CIM
-layCIM.MapSeries = new CIMSpatialMapSeries();
-CIMSpatialMapSeries ms = layCIM.MapSeries as CIMSpatialMapSeries;
-
-//Set map series properties
-ms.Enabled = true;
-ms.MapFrameName = "New Map Frame";
-ms.StartingPageNumber = 1;
-ms.CurrentPageID = 1;
-ms.IndexLayerURI = "CIMPATH=map/greatlakes.xml";
-ms.NameField = "NAME";
-ms.SortField = "NAME";
-ms.SortAscending = true;
-ms.ScaleRounding = 1000;
-ms.ExtentOptions = ExtentFitType.BestFit;
-ms.MarginType = ArcGIS.Core.CIM.UnitType.Percent;
-ms.Margin = 0;
-
-//Apply the map series CIM back to the layout
-layout.SetDefinition(layCIM);
-```
-
 ## LayoutView class
-A [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18619.html) is simply a view of a layout. Layout views are the primary interface used to display, navigate, select, and edit layout elements in the layout. The layout being visualized in the view can be accessed via the Layout property (e.g. `layoutView.Layout`). There are several scenarios that need to be evaluated when trying to reference a layout view:
+A [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) is simply a view of a layout. Layout views are the primary interface used to display, navigate, select, and edit layout elements in the layout. The layout being visualized in the view can be accessed via the Layout property (e.g. `layoutView.Layout`). There are several scenarios that need to be evaluated when trying to reference a layout view:
 * A layout view can only exist if there is layout project item.
 * If a layout project item does exist, it doesn't mean that a layout view is open in the application.  
 * Multiple layout views that reference the same layout can exist.
 * A layout view may be open but it may not be active.
 * The active view is not necessarily a layout view.  
 
-### Activate an existing view
-In the [Reference an existing layout](#reference-an-existing-layout) section there is a sample that shows how to reference a layout associated with the active layout view.  But another scenario involves making an already open layout view active.  This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10134.html) class, isolate the pane of interest, and then active it.
+### Activate an Existing View
+In the [Reference an existing layout](#reference-an-existing-layout) section there is a sample that shows how to reference a layout associated with the active layout view.  But another scenario involves making an already open layout view active.  This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then active it.
 
 ```C#
 //Check to see if a layout view exists.  If it does, activate it.
 
 //Confirm if layout exists as a project item
-LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("some layout"));
+LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(
+                                                      item => item.Name.Equals("some layout"));
 if (layoutItem != null)
 {
   Layout lyt = await QueuedTask.Run(() => layoutItem.GetLayout());
@@ -345,18 +1182,18 @@ if (layoutItem != null)
   }
 ```
 
-### Open a new view
-As mentioned in the [Create a new element](#create-a-new-element) section, when a layout is created using the SDK, a layout view is not automatically generated.  You must open the layout in a new view using the [CreateLayoutPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19624.html) method.  Be sure to call this on the main GUI thread and use the <b>await</b> statement. 
+### Open a New View
+As mentioned in the [Open a Layout](#open-a-layout) section, when a layout is created using the SDK, a layout view is not automatically generated.  You must open the layout in a new view using the [CreateLayoutPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19624.html) method.  Be sure to call this on the main GUI thread and use the <b>await</b> statement. 
 
-```C#
-  //As a continuation of the code in the previous section
-  //If panes don't exist, then open a new pane
-  await ProApp.Panes.CreateLayoutPaneAsync(lyt);
+```cs
+  //Must be on the UI thread
+  await ProApp.Panes.CreateLayoutPaneAsync(layout);
   return;
 ```
 
-### Element selection and navigation
-The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18619.html) class has several methods for managing layout element selection: [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18624.html), [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18625.html), [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18626.html), and [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18627.html).  When either getting or setting the selection, a list collection is used.  The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18619.html) class also has multiple methods for navigating the layout.
+### Element Selection and Navigation
+
+The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) class has several methods for managing layout element selection: [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18624.html), [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18625.html), [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18626.html), and [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18627.html).  When either getting or setting the selection, a list collection is used.  The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) class also has multiple methods for navigating the layout.
 
 ```C#
 // Find two graphic rectangle elements and set them to be selected and then zoom the page to the selection.    
@@ -379,118 +1216,150 @@ if (LayoutView.Active != null)
 }
 ```
 
-## A complete working example
+## Layout and Element Events
 
-This section provides an example of code that takes many of the elements mentioned in the previous sections and combines them into a single, working example that can be copied into a Visual Studio solution.  It first confirms that the layout does not exist in a pane or as a layout project item, then it creates a new layout, then adds elements like map frames and text elements, sets element symbology, creates a new view, and finally, clears the current selection.   
+Events associated with layouts and elements can be categorized into those associated with state changes (adds, deletes, updates, etc) and those associated with UI context changes (selection, unselection, activation, deactivation, etc). 
 
-```C#
-   async protected override void OnClick()
-    {
+For layout state changes, developers should use the `ArcGIS.Desktop.Core.Events.ProjectItemsChangedEvent` for layout adds and deletes and the `ArcGIS.Desktop.Layouts.Events.LayoutEvent`, [topic 76585](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76585.html), for all other state changes. For UI context changes associated with layouts use `LayoutViewEvent`, [topic 18643](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18643.html).
 
-      //Check to see if the the layout already exists
-      LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("some layout"));
-      if (layoutItem != null)
-      {
-        Layout lyt = await QueuedTask.Run(() => layoutItem.GetLayout());
-        
-        //Next check to see if a layout view is already open that references the layout
-        foreach (var pane in ProApp.Panes)
-        {
-          var lytPane = pane as ILayoutPane;
-          if (lytPane == null)  //if not a layout view, continue to the next pane
-            continue;
-          if (lytPane.LayoutView.Layout == lyt) //if there is a match, activate the view
-          {
-            (lytPane as Pane).Activate();
-            System.Windows.MessageBox.Show("Activating existing pane");
-            return;
-          }
-        }
+```cs
+ //Detect adds and deletes of layouts
+ ProjectItemsChangedEvent.Subscribe(OnProjectCollectionChanged)
 
-        //If panes don't exist, then open a new pane
-        await ProApp.Panes.CreateLayoutPaneAsync(lyt);
-        System.Windows.MessageBox.Show("Opening already existing layout");
-        return;
-      }
+ private void OnProjectCollectionChanged(ProjectItemsChangedEventArgs args) {
+   if (args == null)
+     return;
+   var layoutItem = args.ProjectItem as LayoutProjectItem;
+   if (layoutItem  == null) return;//not a layout
 
-      //The layout does not exist so create a new one
-      Layout layout = await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run<Layout>(() =>
-      {
-        //*** CREATE A NEW LAYOUT ***
-        
-        //Set up a page
-        CIMPage newPage = new CIMPage();
-        //required properties
-        newPage.Width = 17;
-        newPage.Height = 11;
-        newPage.Units = LinearUnit.Inches;
-
-        //optional rulers
-        newPage.ShowRulers = true;
-        newPage.SmallestRulerDivision = 0.5;
-
-        layout = LayoutFactory.Instance.CreateLayout(newPage);
-        layout.SetName("Game Board");
-
-        //*** INSERT MAP FRAME ***
-
-        // create a new map with an ArcGIS Online basemap
-        Map map = MapFactory.Instance.CreateMap("World Map", MapType.Map, MapViewingMode.Map, Basemap.NationalGeographic);
-
-        //Build map frame geometry
-        Coordinate2D ll = new Coordinate2D(4, 0.5);
-        Coordinate2D ur = new Coordinate2D(13, 6.5);
-        Envelope env = EnvelopeBuilder.CreateEnvelope(ll, ur);
-
-        //Create map frame and add to layout
-        MapFrame mfElm = LayoutElementFactory.Instance.CreateMapFrame(layout, env, map);
-        mfElm.SetName("Main MF");
-
-        //Set the camera
-        Camera camera = mfElm.Camera;
-        camera.X = 3365;
-        camera.Y = 5314468;
-        camera.Scale = 175000000;
-        mfElm.SetCamera(camera);
-
-        //*** INSERT TEXT ELEMENTS ***
-
-        //Title text
-        Coordinate2D titleTxt_ll = new Coordinate2D(6.5, 10);
-        CIMTextSymbol arial36bold = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.BlueRGB, 36, "Arial", "Bold");
-        GraphicElement titleTxtElm = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, titleTxt_ll, "Feeling Puzzled?", arial36bold);
-        titleTxtElm.SetName("Title");
-
-        //Service layer credits
-        Coordinate2D slcTxt_ll = new Coordinate2D(0.5, 0.2);
-        Coordinate2D slcTxt_ur = new Coordinate2D(16.5, 0.4);
-        Envelope slcEnv = EnvelopeBuilder.CreateEnvelope(slcTxt_ll, slcTxt_ur);
-        CIMTextSymbol arial8reg = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.BlackRGB, 8, "Arial", "Regular");
-        String slcText = "<dyn type='layout' name='Game Board' property='serviceLayerCredits'/>";
-        GraphicElement slcTxtElm = LayoutElementFactory.Instance.CreateRectangleParagraphGraphicElement(layout, slcEnv, slcText, arial8reg);
-        slcTxtElm.SetName("SLC");
-        return layout;  
-      });
-
-      //*** OPEN LAYOUT VIEW (must be in the GUI thread) ***
-      var layoutPane = await ProApp.Panes.CreateLayoutPaneAsync(layout);
-      var sel = layoutPane.LayoutView.GetSelectedElements();
-      if (sel.Count > 0)                                     
-      {
-        layoutPane.LayoutView.ClearElementSelection();        
-      }
+   Check what triggered the event and take appropriate action
+   switch (args.Action) {
+     //a layout is being added
+     case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
+         //TODO handle layout being added
+         //layoutItem is the layout item being added
+         var layout_name = layoutProjectItem.Name; 
+         var layout = layoutProjectItem.GetLayout();//must be on QTR to call GetLayout
+         break;
+     case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+         //TODO handle layout being removed
+         //layoutItem is the layout item being removed
+         var layout_name_del = layoutProjectItem.Name; //Dont call GetLayout()!
+         break;
     }
+ }
+
+ //Detect changes to the layout map series, page, and modifications to
+ //layout properties (eg name) - listen for the relevant hint
+ ArcGIS.Desktop.Layouts.Events.LayoutEvent.Subscribe((args) => {
+    var layout = args.Layout;//The layout that was changed
+
+    //Check what triggered the event and take appropriate action
+    switch (args.Hint) {
+      case LayoutEventHint.MapSeriesPageChanged:
+        //TODO handle map series changed
+        break;
+      case LayoutEventHint.MapSeriesRefreshed:
+        //TODO handle page changed
+        break;
+      case LayoutEventHint.PageChanged:
+        var old_page = args.OldPage;
+        //TODO handle page changed
+        break;
+      case LayoutEventHint.PropertyChanged:
+        //TODO handle property changed
+        break;
+    }
+ });
+
+ //For UI context changes associated with a layout, subscribe to the LayoutView
+ //event - views activated/deactivated, views opened/closed
+ ArcGIS.Desktop.Layouts.Events.LayoutViewEvent.Subscribe((args) =>{
+  //get the affected view and layout
+  var layout = args.LayoutView?.Layout;
+  if (layout == null) {
+     //FYI layoutview and/or layout can be null...
+     //eg closed, deactivation
   }
-}
+  //Check what triggered the event and take appropriate action
+  switch (args.Hint) {
+    case LayoutViewEventHint.Closed:
+      //Layout view closed
+      break;
+    case LayoutViewEventHint.Opened:
+      //A LayoutView has been initialized
+      break;
+    case LayoutViewEventHint.Activated:
+      break;
+    case LayoutViewEventHint.Deactivated:
+      break;
+    case LayoutViewEventHint.Closing:
+      //Set args.Cancel = true to prevent closing
+      break;
+    case LayoutViewEventHint.ExtentChanged:
+      //Layout extent has changed
+      break;
+    case LayoutViewEventHint.DrawingComplete:
+      break;
+    case LayoutViewEventHint.PauseDrawingChanged:
+      break;
+  }
+});
+ 
+```
+
+State and UI context for elements is consolidated into a single event: `ArcGIS.Desktop.Layouts.Events.ElementEvent`, [topic 76571](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76571.html). Addins should subscribe to the event and interrogate the [ElementEventArgs.Hint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76582.html) property to determine the event cause or "trigger":
+
+```cs
+
+ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) => {
+
+  //Container can be Layout, GraphicsLayer, or GroupElement
+  var layout = args.Container as Layout;
+  if (layout == null)
+    return;//we are only interested in layout
+  var elems = args.Elements;//can be null or empty
+
+  //Can also get elements/selected elements from the container
+  //as needed
+  var sel_elems = layout.GetSelectedElements();
+  var all_elems = layout.GetElementsAsFlattenedList();
+
+  //Check what triggered the event and take appropriate action
+  switch (args.Hint) {
+    case ElementEventHint.ElementAdded:
+  	break;
+    case ElementEventHint.ElementRemoved:
+  	break;
+    case ElementEventHint.SelectionChanged:
+  	break;
+    case ElementEventHint.MapFrameActivated:
+  	break;
+    case ElementEventHint.MapFrameDeactivated:
+  	break;
+    case ElementEventHint.MapFrameNavigated:
+  	break;
+    case ElementEventHint.PlacementChanged:
+  	break;
+    case ElementEventHint.PropertyChanged:
+  	break;
+    case ElementEventHint.StyleChanged:
+  	break;
+   }
+});
 ```
 
 ## LayoutTool
-[ArcGIS.Desktop.Layouts.LayoutTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74123.html) is an abstract base class that provides a basic implementation of `ArcGIS.Desktop.Framework.Contracts.Tool` and represents a tool command used to perform interactive operations on a [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18619.html) or [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11943.html). 
 
-One of the main functional uses of the layout tool is to add or edit graphics/elements in layouts and map views. Refer to the [Graphic 
-Elements](#graphic-elements) section below for an in-depth description of this functionality.  The Layout tool also provides virtual methods that can be overridden to perform actions when keyboard and mouse events occur in the map view and layout view. It also provides properties that can be set to configure the behavior of the tool, as well as methods that wrap common functions when interacting with the view. 
+[ArcGIS.Desktop.Layouts.LayoutTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74123.html) is an abstract base class that provides a basic implementation of `ArcGIS.Desktop.Framework.Contracts.Tool` and represents a tool command used to perform interactive operations on a [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) or [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html). 
+
+The primary purpose of the layout tool is to add or edit graphics/elements in layouts **_and_** map views. Refer to the [Graphic 
+Elements](#graphic-elements) section below for an in-depth description of this functionality.  
+
+The Layout tool also provides virtual methods that can be overridden to perform actions when keyboard and mouse events occur in the map view and layout view. It also provides properties that can be set to configure the behavior of the tool, as well as methods that wrap common functions when interacting with the view. 
 
 ### Declaring a Layout Tool
+
 Layout tools are added to the `<controls>` section of the add-in Config.daml. Same as buttons, layout tools should be referenced within the groups that will contain them and the groups are, themselves, referenced within the individual tabs on which they should be shown. They have a corresponding code behind file which contains the layout tool "class" implementation and it should also be referenced in the tool daml. For example:
 
 ```xml
@@ -503,12 +1372,13 @@ Layout tools are added to the `<controls>` section of the add-in Config.daml. Sa
       </tabs>
       <groups>
         <group id="ProAppModule1_Group1" caption="Group 1">
-          <tool refID="ProAppModule1_LayoutTool1" size="large" /><!-- reference the tool in the group(s) -->
+          <tool refID="ProAppModule1_PolygonGraphicsTool" size="large" />
         </group>
       </groups>
       <controls>
         <!-- define the tool element -->
-        <tool id="ProAppModule1_LayoutTool1" caption="LayoutTool 1" className="LayoutTool1" ... />
+        <tool id="ProAppModule1_PolygonGraphicsTool" caption="Polygon Graphics Tool" 
+                                                     className="PolygonGraphicsTool" ... />
       </controls>
     </insertModule>
   </modules>
@@ -516,12 +1386,13 @@ Layout tools are added to the `<controls>` section of the add-in Config.daml. Sa
 
 This is the layout tool code behind:
 
-```c#
-///<summary>LayoutTool1 derives from the LayoutTool class. Note: LayoutTool1 is referenced in the className attribute of
+```cs
+///<summary>PolygonGraphicsTool derives from the LayoutTool class. Note: PolygonGraphicsTool is 
+///referenced in the className attribute of
 ///its <tool> element in the Config.daml</summary>
-internal class LayoutTool1 : LayoutTool 
+internal class PolygonGraphicsTool : LayoutTool 
 {
-        public LayoutTool1() 
+        public PolygonGraphicsTool() 
         {
          ...
         }
@@ -531,7 +1402,7 @@ internal class LayoutTool1 : LayoutTool
 
 The Pro SDK includes the ArcGIS Pro Layout Tool template which automates much of the daml and code behind class file definition required to create a basic layout tool. Run the Pro SDK layout tool template to auto-generate the tool daml and class file definition.
 
-![LayoutTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTool.png "Add LayoutTool Item")
+![layout-tool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/layout-tool.png "Add LayoutTool Item")
 
 ### Using Conditions
 
@@ -544,157 +1415,131 @@ If the condition of a tool is set to be the daml id of a pane then only when ins
 
 ```xml
 <controls>
-        <!-- Enable our tool whenever a layout view is active. Disable it otherwise -->
-        <tool id="ProAppModule1_LayoutTool1" ... condition="esri_layouts_layoutPane">
+        <!-- In this example, enable our tool whenever a layout view is active. Disable it otherwise -->
+        <tool id="ProAppModule1_PolygonGraphicsTool" ... condition="esri_layouts_layoutPane">
           <tooltip .../>
         </tool>
 ```
 
 **Note:** When the condition attribute is not set for a layout tool, it will be enabled when a map view or a layout view is active.  
 
-### Mouse and keyboard events
-[LayoutTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74123.html) provides several virtual methods such as [OnToolMouseDown](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74145.html) and [OnToolKeyDown](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74143.html) that are called when the corresponding event occurs in the map view or layout view. By overriding these methods in the derived class, you can perform actions when these events occur. The mouse events provide event arguments that contain information such as which mouse button was used, as well as the ClientPoint, relative to the top left corner of the map view or Layout view, where the event occurred. The client point can be passed into the [ClientToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11950.html) method to return the corresponding location in the map. On a Layout view, use the [ClientToPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30772.html) method to return the corresponding layout coordinates. The keyboard events provide event arguments that provides information such as which key was used.
+### Creating a Sketch
 
-These virtual methods are intended to perform synchronous operations. If you need to execute any asynchronous code, <u>you should set the <b>handled</b> property on the event arguments to <b>true</b></u>. By doing this, the corresponding Handle...Async virtual method will be called with the same event arguments. For example, to perform an asynchronous operation when the left mouse button is pressed, you would do the following:
+Similar to the [MapTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9984.html), the [LayoutTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74123.html) allows you to sketch a geometry in the map view or the layout view.  Unlike the map tool, there is no _IsSketch_ property in the layout tool so the layout tool is _always sketching_. The geometry type of the sketch can be set using the [SketchType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74156.html) property. If you want the tool to snap while sketching set the [UseSnapping](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74157.html) property to true. 
 
-```C#
+ElementFactory can consume either a Layout or a GraphicsLayer as its container (and a GroupElement). To assist the layout tool in identifying what is the current "active" container (i.e. a layout vs a graphics layer), the tool has an [ActiveElementContainer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74151.html) for exactly that purpose. If a layout view is the active view, ActiveElementContainer will be set to the view's layout. However, if a map view is the active view, ActiveElementContainer will be set to the [target graphics layer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29486.html) (if there is one). If there is no active container (eg the map view is a 3D scene) then ActiveElementContainer will be null
 
-protected override void OnToolMouseDown(LayoutViewMouseButtonEventArgs e)
-    {
-      if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
-        e.Handled = true; //Handle the event to get the call to the async method
-    }
+The purpose of ActiveElementContainer is to allow layout tools to implement their sketching logic in the OnSketchCompleteAsync handler _independent_ of the current active view context: - mapview or layoutview.
 
-    protected override Task HandleMouseDownAsync(LayoutViewMouseButtonEventArgs e)
-    {
-      return QueuedTask.Run(() =>
-      {
-        var layoutPoint = LayoutView.Active.ClientToPage(e.ClientPoint);
-        ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(string.Format("X: {0} Y: {1}",
-                       layoutPoint.X, layoutPoint.Y), "Layout Coordinates");
-      });
-    }
-
-```
-
-### Creating a sketch
-Similar to the [MapTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9984.html), the [LayoutTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74123.html) allows you to sketch a geometry in the map view or the layout view.  Unlike the map tool, there is no way to prevent the layout tool from sketching. There is no _IsSketch_ property in the layout tool. The geometry type of the sketch can be set using the [SketchType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74156.html) property. If you want the tool to snap while sketching set the [UseSnapping](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74157.html) property to true. 
-
-The "in progress" sketch is passed to the layout tool via the protected `OnSketchModifiedAsync()` method. When the sketch is finished, the virtual method [OnSketchCompleteAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74138.html) will be called, and it will pass in the geometry that was created by the sketch. Both of these methods can be overridden in your layout tool to implement any required custom behavior. 
-
-This code snippet shows the basic outline of a layout tool:
+This code snippet shows the basic outline of a layout tool, note that the OnSketchCompleteAsync handler works with either a mapview or a layout view:
 
 ```c#
 
-internal class LayoutTool1 : LayoutTool 
+internal class PolygonGraphicsTool : LayoutTool 
 {        
-    public LayoutTool1()
-    {
-      SketchType = SketchGeometryType.Rectangle;
-    }
-    
-    protected override Task OnToolActivateAsync(bool active)
-    {
+   public PolygonGraphicsTool() {
+      SketchType = SketchGeometryType.Polygon;
+   }
+
+   protected override Task OnToolActivateAsync(bool active)
+   {
       return base.OnToolActivateAsync(active);
-    }
-
-    protected override Task OnToolDeactivateAsync(bool hasVewChanged)
-    {
-      //TODO logic for when we are deactivated
-      return base.OnToolDeactivateAsync(hasVewChanged);
-    }
-
-    protected override Task<bool> OnSketchModifiedAsync()
-    {
-      //TODO - the sketch has been modified on the LayoutView
-      //For example, access the sketch
-      var sketch = this.GetCurrentSketchAsync();
-      //Do something...
-      return base.OnSketchModifiedAsync();
-    }
+   }
 	
     protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
     {
-      //TODO: Use geometry. Add graphic, select elements, etc.
-      //QueuedTask.Run( () => {
-      //  ActiveElementContainer.SelectElements(geometry, SelectionCombinationMethod.New, false);
-      //});
-      return base.OnSketchCompleteAsync(geometry);
+      //if we have an active container, place a polygon graphic
+      if (ActiveElementContainer == null)
+        Task.FromResult(true);
+
+      return QueuedTask.Run(() => {
+        //create the polygon graphic and add it to the active container
+        //use default symbology
+        var cimGraphic = GraphicFactory.Instance.CreateSimpleGraphic(geometry);
+        ElementFactory.Instance.CreateGraphicElement(
+          this.ActiveElementContainer, cimGraphic);
+        return true;
+      });
     }
  }
 
 ```
-### Graphic Elements
 
-The Layout tool has the capability of interacting with a map view or a layout view. This allows you to develop a single tool that can create [GraphicElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11071.html) in map views and layout views.
-
-[ActiveElementContainer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic74151.html) property of the layout tool represents the "container" for the graphics that are created by the layout tool. When the layout tool interacts with the map view, the `ActiveElementContainer` is the [TargetGraphicsLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29486.html) of the map view. Similarly, when the layout tool interacts with the layout view, the `ActiveElementContainer` is the [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11085.html).
-
-To create graphic elements using the layout tool, use the various "CreateGraphicXXXXX" method overloads available with the [LayoutElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18565.html) class. A small subset of the LayoutElementFactory class methods that can be used to create graphic elements using the layout tool are listed below. Review the [LayoutElementFactory class overview section](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18565.html) in the Pro API Reference guide for the complete list.
+Here are a couple of different OnSketchCompleteAsync examples:
 
 ```cs
-LayoutElementFactory.Instance.CreateGraphicElement(ActiveElementContainer, Geometry, CIMSymbol,String);
-LayoutElementFactory.Instance.CreateLineGraphicElement(ActiveElementContainer, Polyline, CIMLineSymbol);
-LayoutElementFactory.Instance.CreatePointGraphicElement(ActiveElementContainer, Coordinate2D, CIMPointSymbol);
-LayoutElementFactory.Instance.CreatePointTextGraphicElement(ActiveElementContainer, Coordinate2D, String);
-LayoutElementFactory.Instance.CreatePolygonGraphicElement(ActiveElementContainer, Polygon, CIMPolygonSymbol);
-...etc
-```
+  SketchType = SketchGeometryType.Point;
+  private string _text = ".....";
 
-The code snippet below shows how to create a simple polygon graphic using the geometry sketched by the layout tool.
-
-```cs
+ //Place text
  protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
-    {
-      //TODO: Use geometry. Add graphic, select elements, etc.
-      QueuedTask.Run(() =>
-      {
-        //Create a Polygon graphic element
-        var element = new CIMPolygonGraphic
-        {
-          Polygon = geometry as Polygon, //the "sketch"
-          Symbol = SymbolFactory.Instance.ConstructPolygonSymbol(CIMColor.CreateRGBColor(255,0,0)).MakeSymbolReference()
-        };
-	//Add the polygon graphic to the map view or layout
-        LayoutElementFactory.Instance.CreateGraphicElement(ActiveElementContainer, element);
-      });
-      return base.OnSketchCompleteAsync(geometry);
-    }
-```
+ {
+   if (ActiveElementContainer == null)
+     Task.FromResult(true);
 
-Here is a code snippet that adds a North Arrow marker to a layout or a map view.
+   return QueuedTask.Run(() =>  {
+     //create the text graphic and add it to the active container
+     //use default symbology
+     var cimGraphic = GraphicFactory.Instance.CreateSimpleTextGraphic(TextType.PointText,
+                      geometry, null, _text);
+     ElementFactory.Instance.CreateGraphicElement(this.ActiveElementContainer, cimGraphic);
+     //The new text graphic element has been created
+     //To switch to Pro's out of box "esri_layouts_inlineEditTool" 
+     //to allow inline editing of the text, activate the tool below...
+     //This tool will work on graphics on both map view and layouts
+     //FrameworkApplication.SetCurrentToolAsync("esri_layouts_inlineEditTool");
+     return true;
+   });
+ }
 
-```cs
-protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
-    {
-      QueuedTask.Run(() => {
-        //Search for a style project item by name
-        StyleProjectItem arcgis2dStyles = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
-        //Get a north arrow marker
-        var naMarker = arcgis2dStyles.SearchNorthArrows("ArcGIS North 10").FirstOrDefault().NorthArrow as CIMMarkerNorthArrow;
-        var naSymbolReference = naMarker.PointSymbol;
-        naSymbolReference.Symbol.SetSize(149.7704377204835);
-        //create a CIMGraphic using the north arrow
-        var graphic = new CIMPointGraphic
-        {
-          Symbol = naSymbolReference,
-          Location = geometry as MapPoint //center of map
-        };
-	//Add the North Arrow as a graphic element
-        LayoutElementFactory.Instance.CreateGraphicElement(ActiveElementContainer, graphic);
+ //Curved line graphics
+ SketchType = SketchGeometryType.BezierLine;
 
-      });
-      return base.OnSketchCompleteAsync(geometry);
-    }
+ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+ {
+    return QueuedTask.Run(() => {
+        //create the curved line graphic and add it to the active container
+        //use default symbology
+        var cimGraphic = GraphicFactory.Instance.CreateSimpleGraphic(geometry);
+        ElementFactory.Instance.CreateGraphicElement(
+          this.ActiveElementContainer, cimGraphic);
+        return true;
+   });
+ }
+
 ```
 
 The [GraphicElementSymbolPicker community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Authoring/GraphicElementSymbolPicker) demonstrates a complete workflow using the LayoutTool. This sample allows you to create graphics elements in a map view or a layout view using the same laytop tool.
 
+## Layout Tray Buttons
+
+Just like a Map has [tray buttons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring#map-tray-buttons) at the bottom of a map view, a layout has tray buttons at the bottom of a layout view. Whereas map views have numerous standard tray buttons, layout views only have a single standard tray button - Snapping.  At 3.0, there is a Visual Studio template (ArcGIS Pro Layout Tray Button) to allow you to create your own custom layout tray buttons.
+
+Layout Tray Buttons are the same as Map Tray Buttons except the class inherits from [LayoutTrayButton](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76463.html) and they are defined and registered in the esri_layouts_LayoutTrayButtons category in the config.daml file.
+
+    <updateCategory refID="esri_layouts_LayoutTrayButtons">
+      <insertComponent id="TrayButtons_MyLayoutTrayButton" className="MyLayoutTrayButton">
+        <content L_name="My Layout TrayButton" 
+               largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonGreen32.png" 
+               smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonGreen16.png" 
+               L_tooltipHeading="My Layout TrayButton" L_tooltip="This is a sample tray button">
+        </content>
+      </insertComponent>
+    </updateCategory>
+
+Below is a snapshot of the layout tray button area, containing the Snapping and a custom Layout Tray Button. 
+
+![layoutTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
+
+
+Review the [ProGuide MapTrayButton](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-MapTrayButton) and sample [MapTrayButton](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapTrayButton) to understand how to create your own custom tray buttons. 
+
+
 ## Map Series  
 
-At 2.3, layout introduces a [`ArcGIS.Desktop.Layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22460.html) class and [map series export options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22479.html) to support multipage export. 
+At 2.3, layout introduces a [`ArcGIS.Desktop.Layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22460.html) class and [map series export options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22479.html) to support multipage export. 
 
-The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory method that generates a spatial map series for a given layout using the specified index layer (passed as a parameter). (Note: A map series is a collection of map pages (also known as map sheets) built from a single layout that represents a geographic area. A _spatial_ map series uses an index layer where each feature in the layer represents the geographic area of an individual map _sheet_, one per feature.) Use the returned SpatialMapSeries class instance to refine the map series format options (extent options, margin settings, etc.) before "setting" it on the layout using the `layout.SetMapSeries()` method. Setting a map series onto a layout always overwrites any existing map series. The map series associated with a layout (if there is one) can be accessed off its [`layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22451.html) property.
+The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory method that generates a spatial map series for a given layout using the specified index layer (passed as a parameter). (Note: A map series is a collection of map pages (also known as map sheets) built from a single layout that represents a geographic area. A _spatial_ map series uses an index layer where each feature in the layer represents the geographic area of an individual map _sheet_, one per feature.) Use the returned SpatialMapSeries class instance to refine the map series format options (extent options, margin settings, etc.) before "setting" it on the layout using the `layout.SetMapSeries()` method. Setting a map series onto a layout always overwrites any existing map series. The map series associated with a layout (if there is one) can be accessed off its [`layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22451.html) property.
 
 ```cs
 
@@ -717,13 +1562,13 @@ The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory meth
 
 ```
 
-To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22461.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
+To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22461.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
 
 For example, the following code exports a custom range of pages from a map series to a multi-page PDF:
 
 ```cs
    //Export a map series with multiple pages to a single PDF from the active layout.
-   var layout = LayoutView.Active;
+   var layout = LayoutView.Active.Layout;
    await QueuedTask.Run(() => {
       if (layout == null) return;
 

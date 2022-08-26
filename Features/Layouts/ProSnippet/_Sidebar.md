@@ -14,28 +14,76 @@
 * [Create a new, basic layout and open it](ProSnippets-Layouts#create-a-new-basic-layout-and-open-it)<br>
 * [Create a new layout using a modified CIM and open it](ProSnippets-Layouts#create-a-new-layout-using-a-modified-cim-and-open-it)<br>
 * [Change the layout page size](ProSnippets-Layouts#change-the-layout-page-size)<br>
+* [ProSnippet Group CIM Graphics and GraphicFactory](ProSnippets-Layouts#prosnippet-group-cim-graphics-and-graphicfactory)<br>
+* [Create Circle Graphic](ProSnippets-Layouts#create-circle-graphic)<br>
+* [Create Circle Text Graphic](ProSnippets-Layouts#create-circle-text-graphic)<br>
+* [Create Bezier Graphic](ProSnippets-Layouts#create-bezier-graphic)<br>
+* [Create Legend Patch Graphic](ProSnippets-Layouts#create-legend-patch-graphic)<br>
+* [Create Arrow Graphic](ProSnippets-Layouts#create-arrow-graphic)<br>
+* [Create Picture Graphic](ProSnippets-Layouts#create-picture-graphic)<br>
 
-#### [Create Layout Elements](ProSnippets-Layouts#create-layout-elements)
+#### [Create Layout Graphic Elements](ProSnippets-Layouts#create-layout-graphic-elements)
 
-* [Create Element using the CIMElement](ProSnippets-Layouts#create-element-using-the-cimelement)<br>
+* [Create Ellipse Graphic Element](ProSnippets-Layouts#create-ellipse-graphic-element)<br>
+* [Create Lasso Line, Freehand Graphic Element](ProSnippets-Layouts#create-lasso-line-freehand-graphic-element)<br>
+* [Create Lasso Polygon, Freehand Element](ProSnippets-Layouts#create-lasso-polygon-freehand-element)<br>
+* [Create Line Element](ProSnippets-Layouts#create-line-element)<br>
+* [Create Point Element](ProSnippets-Layouts#create-point-element)<br>
+* [Create Polygon Element](ProSnippets-Layouts#create-polygon-element)<br>
+* [Create Rectangle Element](ProSnippets-Layouts#create-rectangle-element)<br>
+* [Create Bezier Curve Element](ProSnippets-Layouts#create-bezier-curve-element)<br>
+* [Create Graphic Elements](ProSnippets-Layouts#create-graphic-elements)<br>
 * [Create Graphic Element using CIMGraphic](ProSnippets-Layouts#create-graphic-element-using-cimgraphic)<br>
 * [Create Graphic Element using CIMSymbol](ProSnippets-Layouts#create-graphic-element-using-cimsymbol)<br>
 * [Bulk Element creation](ProSnippets-Layouts#bulk-element-creation)<br>
+* [Create Element using a CIMGraphicElement](ProSnippets-Layouts#create-element-using-a-cimgraphicelement)<br>
 * [Create point graphic with symbology](ProSnippets-Layouts#create-point-graphic-with-symbology)<br>
 * [Create line graphic with symbology](ProSnippets-Layouts#create-line-graphic-with-symbology)<br>
 * [Create rectangle graphic with simple symbology](ProSnippets-Layouts#create-rectangle-graphic-with-simple-symbology)<br>
-* [Create text element with basic font properties](ProSnippets-Layouts#create-text-element-with-basic-font-properties)<br>
-* [Create rectangle text with more advanced symbol settings](ProSnippets-Layouts#create-rectangle-text-with-more-advanced-symbol-settings)<br>
+
+#### [Create Text Graphic Elements](ProSnippets-Layouts#create-text-graphic-elements)
+
+* [Create Point Text Element 1](ProSnippets-Layouts#create-point-text-element-1)<br>
+* [Create Rectangle Paragraph Text Element 1](ProSnippets-Layouts#create-rectangle-paragraph-text-element-1)<br>
+* [Create a Dynamic Point Text Element](ProSnippets-Layouts#create-a-dynamic-point-text-element)<br>
+* [Create Point Text Element 2](ProSnippets-Layouts#create-point-text-element-2)<br>
+* [Create Polygon Paragraph Text Element](ProSnippets-Layouts#create-polygon-paragraph-text-element)<br>
+* [Create Rectangle Paragraph Text Element 2](ProSnippets-Layouts#create-rectangle-paragraph-text-element-2)<br>
+* [Create Circle Text Element](ProSnippets-Layouts#create-circle-text-element)<br>
+* [Create Bezier Text Element](ProSnippets-Layouts#create-bezier-text-element)<br>
+* [Create Ellipse Text Element](ProSnippets-Layouts#create-ellipse-text-element)<br>
+
+#### [Create Predefined Shapes And Arrows](ProSnippets-Layouts#create-predefined-shapes-and-arrows)
+
+* [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
+* [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
+* [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
+* [Create Line Arrow Element](ProSnippets-Layouts#create-line-arrow-element)<br>
+
+#### [Picture Elements](ProSnippets-Layouts#picture-elements)
+
+* [Create Picture Graphic Element using CIMSymbol](ProSnippets-Layouts#create-picture-graphic-element-using-cimsymbol)<br>
 * [Create a new picture element with advanced symbol settings](ProSnippets-Layouts#create-a-new-picture-element-with-advanced-symbol-settings)<br>
-* [Create a map frame and zoom to a bookmark](ProSnippets-Layouts#create-a-map-frame-and-zoom-to-a-bookmark)<br>
-* [Apply a background color to a MapFrame element](ProSnippets-Layouts#apply-a-background-color-to-a-mapframe-element)<br>
-* [Create a legend for a specific map frame](ProSnippets-Layouts#create-a-legend-for-a-specific-map-frame)<br>
+
+#### [Create MapFrame and Surrounds](ProSnippets-Layouts#create-mapframe-and-surrounds)
+
+* [Create Map Frame and Set Camera](ProSnippets-Layouts#create-map-frame-and-set-camera)<br>
+* [Create Legend](ProSnippets-Layouts#create-legend)<br>
+* [Create Scale Bar From StyleItem](ProSnippets-Layouts#create-scale-bar-from-styleitem)<br>
+* [Create North Arrow From StyleItem 1](ProSnippets-Layouts#create-north-arrow-from-styleitem-1)<br>
+* [Create Table Frame](ProSnippets-Layouts#create-table-frame)<br>
+* [Create Map Frame 1](ProSnippets-Layouts#create-map-frame-1)<br>
+* [Create Map Frame 2](ProSnippets-Layouts#create-map-frame-2)<br>
+* [Create Legend 2](ProSnippets-Layouts#create-legend-2)<br>
+* [Create North Arrow From StyleItem 2](ProSnippets-Layouts#create-north-arrow-from-styleitem-2)<br>
+* [Create Table Frame](ProSnippets-Layouts#create-table-frame)<br>
+* [Create Scale Bar](ProSnippets-Layouts#create-scale-bar)<br>
+* [Create Scale Line](ProSnippets-Layouts#create-scale-line)<br>
+
+#### [Group Elements](ProSnippets-Layouts#group-elements)
+
 * [Creating empty group elements](ProSnippets-Layouts#creating-empty-group-elements)<br>
 * [Create a group element with elements](ProSnippets-Layouts#create-a-group-element-with-elements)<br>
-* [Create a scale bar using a style](ProSnippets-Layouts#create-a-scale-bar-using-a-style)<br>
-* [Create a north arrow using a style](ProSnippets-Layouts#create-a-north-arrow-using-a-style)<br>
-* [Create a dynamic text element](ProSnippets-Layouts#create-a-dynamic-text-element)<br>
-* [Create a table frame](ProSnippets-Layouts#create-a-table-frame)<br>
 
 #### [Layout Elements  and  Selection](ProSnippets-Layouts#layout-elements--and--selection)
 
@@ -67,6 +115,7 @@
 
 * [Update text element properties](ProSnippets-Layouts#update-text-element-properties)<br>
 * [Update a picture element](ProSnippets-Layouts#update-a-picture-element)<br>
+* [Apply a Background Color to a MapFrame](ProSnippets-Layouts#apply-a-background-color-to-a-mapframe)<br>
 * [Update a map surround](ProSnippets-Layouts#update-a-map-surround)<br>
 * [Lock an element](ProSnippets-Layouts#lock-an-element)<br>
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
@@ -109,4 +158,18 @@
 * [Get All Available Fonts](ProSnippets-Layouts#get-all-available-fonts)<br>
 * [Get TextAndGraphicsElementsOptions](ProSnippets-Layouts#get-textandgraphicselementsoptions)<br>
 * [Set TextAndGraphicsElementsOptions](ProSnippets-Layouts#set-textandgraphicselementsoptions)<br>
+
+#### [MapFrame_Display_Constraints](ProSnippets-Layouts#mapframedisplayconstraints)
+
+* [SetAutoCameraNone](ProSnippets-Layouts#setautocameranone)<br>
+* [SetAutoCameraFixedExtent](ProSnippets-Layouts#setautocamerafixedextent)<br>
+* [SetAutoCameraFixedCenter](ProSnippets-Layouts#setautocamerafixedcenter)<br>
+* [SetAutoCameraFixedCenterAndScale](ProSnippets-Layouts#setautocamerafixedcenterandscale)<br>
+* [SetAutoCameraFixedScale](ProSnippets-Layouts#setautocamerafixedscale)<br>
+* [SetAutoCameraLinkedExtent](ProSnippets-Layouts#setautocameralinkedextent)<br>
+* [SetAutoCameraLinkedCenter](ProSnippets-Layouts#setautocameralinkedcenter)<br>
+* [SetAutoCameraLinkedCenterAndScale](ProSnippets-Layouts#setautocameralinkedcenterandscale)<br>
+* [SetAutoCameraLinkedScale](ProSnippets-Layouts#setautocameralinkedscale)<br>
+* [SetAutoCameraLinkedMapSeriesShape](ProSnippets-Layouts#setautocameralinkedmapseriesshape)<br>
+* [SetAutoCameraLinkedMapSeriesCenter](ProSnippets-Layouts#setautocameralinkedmapseriescenter)<br>
 

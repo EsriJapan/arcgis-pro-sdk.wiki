@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide explains the step by step process on how to declare palettes and split buttons. However this is for reference only. **The recommended approach is to run the [palette and split button item templates](home#arcgis-pro-sdk-for-net-templates).** 

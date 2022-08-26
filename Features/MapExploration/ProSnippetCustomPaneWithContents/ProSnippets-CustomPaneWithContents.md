@@ -8,10 +8,10 @@ Language:              C#
 Subject:               Map-Exploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -28,28 +28,28 @@ private Contents _contents;
 
 public Contents Contents
 {
-    get
+  get
+  {
+    if (_contents == null)
     {
-        if (_contents == null)
-        {
-            //This is your user control to be used as contents
-            FrameworkElement contentsControl = new CustomPaneContentsControl()
-            {
-                //Vanilla MVVM here
-                DataContext = this//This can be any custom view model
-            };
+      //This is your user control to be used as contents
+      FrameworkElement contentsControl = new CustomPaneContentsControl()
+      {
+        //Vanilla MVVM here
+        DataContext = this//This can be any custom view model
+      };
 
-            //This is the Pro Framework contents control wrapper
-            _contents = new Contents()
-            {
-                //The view is your user control
-                ContentsView = contentsControl,
-                ContentsViewModel = this,//This is your pane view model
-                OperationManager = this.OperationManager//optional
-            };
-        }
-        return _contents;
+      //This is the Pro Framework contents control wrapper
+      _contents = new Contents()
+      {
+        //The view is your user control
+        ContentsView = contentsControl,
+        ContentsViewModel = this,//This is your pane view model
+        OperationManager = this.OperationManager//optional
+      };
     }
+    return _contents;
+  }
 }
 
 ```

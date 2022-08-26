@@ -8,10 +8,10 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -37,7 +37,7 @@ internal static Task PieChartRendererAsync()
   return QueuedTask.Run(() =>
   {
     //Fields to use for the pie chart slices
-    var chartFields = new string[]
+    var chartFields = new List<string>
     {
             "WHITE10",
              "BLACK10",
@@ -91,7 +91,7 @@ internal static Task BarChartRendererAsync()
   }
   return QueuedTask.Run(() =>
   {
-    var chartFields = new string[]
+    var chartFields = new List<string>
         {
             "WHITE10",
              "BLACK10",
@@ -146,7 +146,7 @@ internal static Task StackedBarChartRendererAsync()
   }
   return QueuedTask.Run(() =>
   {
-    var chartFields = new string[]
+    var chartFields = new List<string>
         {
             "WHITE10",
              "BLACK10",
@@ -300,6 +300,7 @@ internal static Task CBRendererGraduatedSymbols()
         {                   
             ClassificationField = SDKHelpers.GetNumericField(featureLayer), //getting the first numeric field
             ClassificationMethod = ClassificationMethod.NaturalBreaks,
+            SymbolTemplate = SymbolFactory.Instance.ConstructPointSymbol(CIMColor.CreateRGBColor(76,230,0)).MakeSymbolReference(),
             MinimumSymbolSize = 4,
             MaximumSymbolSize = 50,
             BreakCount = 5,
@@ -317,8 +318,16 @@ internal static Task CBRendererGraduatedSymbols()
  ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 ```cs
-internal static Task UnclassedRenderer(FeatureLayer featureLayer)
+internal static Task UnclassedRenderer()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {                
         //Gets the first numeric field of the feature layer
@@ -437,7 +446,7 @@ internal static Task DotDensityRendererAsync()
       return;
 
     //array of fields to be represented in the renderer
-    string[] valueFields = new string[] { "TOTPOP10" };
+    var valueFields = new List<string> { "TOTPOP10" };
     //Create the DotDensityRendererDefinition object
     var dotDensityDef = new DotDensityRendererDefinition(valueFields, SDKHelpers.GetColorRamp(),
                                                                       dotSize, 30000, "Dot", "people");
@@ -558,8 +567,16 @@ internal static Task ProportionalRendererAsync()
  ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 ```cs
-internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
-{            
+internal static Task SimpleRendererPolygon()
+{
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //Creating a polygon with a red fill and blue outline.
@@ -586,8 +603,16 @@ internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
  ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 ```cs
-internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
-{            
+internal static Task SimpleRendererPoint()
+{
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPoint);
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with a point feature layer", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //Create a circle marker
@@ -612,8 +637,16 @@ internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
  ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 ```cs
-internal static Task SimpleRendererLine(FeatureLayer featureLayer)
-{            
+internal static Task SimpleRendererLine()
+{
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {
         //Create a circle marker
@@ -638,8 +671,16 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
  ![Simple Renderer Style item](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 ```cs
-internal static Task SimpleRendererLineFromStyeItem(FeatureLayer featureLayer)
+internal static Task SimpleRendererLineFromStyeItem()
     {
+      //Check feature layer name
+      //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+      var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+      if (featureLayer == null)
+      {
+        MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+        return Task.FromResult(0);
+      }
       //Get all styles in the project
       var styleProjectItem2D = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
 
@@ -668,15 +709,23 @@ internal static Task SimpleRendererLineFromStyeItem(FeatureLayer featureLayer)
  ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
-internal static Task UniqueValueRendererAsync(FeatureLayer featureLayer)
+internal static Task UniqueValueRendererAsync()
 {
+    //Check feature layer name
+    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+    if (featureLayer == null)
+    {
+      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+      return Task.FromResult(0);
+    }
     return QueuedTask.Run(() =>
     {                
         //construct unique value renderer definition                
         UniqueValueRendererDefinition uvr = new
            UniqueValueRendererDefinition()
         {
-            ValueFields = new string[] { SDKHelpers.GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
+            ValueFields = new List<string> { SDKHelpers.GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
             ColorRamp = SDKHelpers.GetColorRamp(), //Specify color ramp
         };
 

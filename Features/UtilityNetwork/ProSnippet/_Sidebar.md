@@ -46,8 +46,20 @@
 
 #### [Network Diagrams](ProSnippets-UtilityNetwork#network-diagrams)
 
-* [Get a list of inconsistent Network Diagrams](ProSnippets-UtilityNetwork#get-a-list-of-inconsistent-network-diagrams)<br>
-* [Retrieve Diagram Elements](ProSnippets-UtilityNetwork#retrieve-diagram-elements)<br>
+* [Get the Diagram Manager](ProSnippets-UtilityNetwork#get-the-diagram-manager)<br>
+* [Get Network Diagrams](ProSnippets-UtilityNetwork#get-network-diagrams)<br>
+* [Get a list of Network Diagrams with inconsistent ConsistencyState](ProSnippets-UtilityNetwork#get-a-list-of-network-diagrams-with-inconsistent-consistencystate)<br>
+* [Open a diagram pane from a Network Diagram](ProSnippets-UtilityNetwork#open-a-diagram-pane-from-a-network-diagram)<br>
+* [Get Diagram from DiagramLayer](ProSnippets-UtilityNetwork#get-diagram-from-diagramlayer)<br>
+* [Get Diagram Templates](ProSnippets-UtilityNetwork#get-diagram-templates)<br>
+* [Get Network Diagrams from a Diagram Template](ProSnippets-UtilityNetwork#get-network-diagrams-from-a-diagram-template)<br>
+* [Create a Network Diagram](ProSnippets-UtilityNetwork#create-a-network-diagram)<br>
+* [Get Network Diagram Information as JSON string](ProSnippets-UtilityNetwork#get-network-diagram-information-as-json-string)<br>
+* [Get Diagram Elements](ProSnippets-UtilityNetwork#get-diagram-elements)<br>
+* [Get Diagram Aggregations](ProSnippets-UtilityNetwork#get-diagram-aggregations)<br>
+* [Find Diagram Features for a set of utility network rows](ProSnippets-UtilityNetwork#find-diagram-features-for-a-set-of-utility-network-rows)<br>
+* [Find Utility Network Rows for a set of diagram features](ProSnippets-UtilityNetwork#find-utility-network-rows-for-a-set-of-diagram-features)<br>
+* [Find Initial Network Rows Used to create a Network Diagram](ProSnippets-UtilityNetwork#find-initial-network-rows-used-to-create-a-network-diagram)<br>
 * [Change the Layout of a Network Diagram](ProSnippets-UtilityNetwork#change-the-layout-of-a-network-diagram)<br>
-* [Open a diagram window from a Network Diagram](ProSnippets-UtilityNetwork#open-a-diagram-window-from-a-network-diagram)<br>
+* [Editing Network Diagram](ProSnippets-UtilityNetwork#editing-network-diagram)<br>
 

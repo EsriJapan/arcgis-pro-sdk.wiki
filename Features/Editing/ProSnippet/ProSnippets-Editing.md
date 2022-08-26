@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -20,15 +20,11 @@ Visual Studio:         2017, 2019
 var createFeatures = new EditOperation();
 createFeatures.Name = "Create Features";
 //Create a feature with a polygon
-createFeatures.Create(featureLayer, polygon);
-
-//with a callback
-createFeatures.Create(featureLayer, polygon, (object_id) =>
+var token = createFeatures.Create(featureLayer, polygon);
+if (createFeatures.IsSucceeded)
 {
-  //TODO - use the oid of the created feature
-  //in your callback
-});
-
+  // token.ObjectID wll be populated with the objectID of the created feature after Execute has been successful
+}
 //Do a create features and set attributes
 var attributes = new Dictionary<string, object>();
 attributes.Add("SHAPE", polygon);
@@ -54,12 +50,11 @@ createFeatures.Execute();
 ### Create a feature using the current template
 ```cs
 var myTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
-var myGeometry = _geometry;
 
 //Create edit operation and execute
 var op = new ArcGIS.Desktop.Editing.EditOperation();
 op.Name = "Create my feature";
-op.Create(myTemplate, myGeometry);
+op.Create(myTemplate, geometry);
 op.Execute();
 ```
   
@@ -99,7 +94,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
 
     //Create the point geometry
-    ArcGIS.Core.Geometry.MapPoint newMapPoint = ArcGIS.Core.Geometry.MapPointBuilder.CreateMapPoint(item.X, item.Y);
+    ArcGIS.Core.Geometry.MapPoint newMapPoint =
+        ArcGIS.Core.Geometry.MapPointBuilderEx.CreateMapPoint(item.X, item.Y);
 
     // include the attributes via a dictionary
     var atts = new Dictionary<string, object>();
@@ -150,9 +146,11 @@ cutFeatures.Split(featureLayer, oid, cutLine);
 
 //Cut all the selected features in the active view
 //Select using a polygon (for example)
-var kvps = MapView.Active.SelectFeatures(polygon).Select(
-      k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
-cutFeatures.Split(kvps, cutLine);
+//at 2.x - var kvps = MapView.Active.SelectFeatures(polygon).Select(
+//      k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//cutFeatures.Split(kvps, cutLine);
+var sset = MapView.Active.SelectFeatures(polygon);
+cutFeatures.Split(sset, cutLine);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -173,9 +171,10 @@ deleteFeatures.Delete(table, oid);
 
 //Delete all the selected features in the active view
 //Select using a polygon (for example)
-var selection = MapView.Active.SelectFeatures(polygon).Select(
-      k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
-
+//at 2.x - var selection = MapView.Active.SelectFeatures(polygon).Select(
+//      k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//deleteFeatures.Delete(selection);
+var selection = MapView.Active.SelectFeatures(polygon);
 deleteFeatures.Delete(selection);
 
 //Execute to execute the operation
@@ -189,18 +188,28 @@ deleteFeatures.Execute();
   
 ### Edit Operation Duplicate Features
 ```cs
-var duplicateFeatures = new EditOperation();
-duplicateFeatures.Name = "Duplicate Features";
+{
+  var duplicateFeatures = new EditOperation();
+  duplicateFeatures.Name = "Duplicate Features";
 
-//Duplicate with an X and Y offset of 500 map units
-duplicateFeatures.Duplicate(featureLayer, oid, 500.0, 500.0, 0.0);
+  //Duplicate with an X and Y offset of 500 map units
+  //At 2.x duplicateFeatures.Duplicate(featureLayer, oid, 500.0, 500.0, 0.0);
 
-//Execute to execute the operation
-//Must be called within QueuedTask.Run
-duplicateFeatures.Execute();
+  //Execute to execute the operation
+  //Must be called within QueuedTask.Run
+  var insp2 = new Inspector();
+  insp2.Load(featureLayer, oid);
+  var geom = insp2["SHAPE"] as Geometry;
 
-//or use async flavor
-//await duplicateFeatures.ExecuteAsync();
+  var rtoken = duplicateFeatures.Create(insp2.MapMember, insp2.ToDictionary(a => a.FieldName, a => a.CurrentValue));
+  if (duplicateFeatures.Execute())
+  {
+    var modifyOp = duplicateFeatures.CreateChainedOperation();
+    modifyOp.Modify(featureLayer, (long)rtoken.ObjectID, GeometryEngine.Instance.Move(geom, 500.0, 500.0));
+    modifyOp.Execute();
+  }
+
+}
 
 ```
   
@@ -229,7 +238,9 @@ mergeFeatures.Name = "Merge Features";
 
 //Merge three features into a new feature using defaults
 //defined in the current template
-mergeFeatures.Merge(this.CurrentTemplate as EditingFeatureTemplate, featureLayer, new List<long>() { 10, 96, 12 });
+//At 2.x -
+//mergeFeatures.Merge(this.CurrentTemplate as EditingFeatureTemplate, featureLayer, new List<long>() { 10, 96, 12 });
+mergeFeatures.Merge(this.CurrentTemplate as EditingRowTemplate, featureLayer, new List<long>() { 10, 96, 12 });
 
 //Merge three features into a new feature in the destination layer
 mergeFeatures.Merge(destinationLayer, featureLayer, new List<long>() { 10, 96, 12 });
@@ -364,7 +375,8 @@ selectionDictionary.Add(firstLayer as MapMember, selectionfromMap.GetObjectIDs()
 
 var moveFeature = new EditOperation();
 moveFeature.Name = "Move features";
-moveFeature.Move(selectionDictionary, 10, 10);  //specify your units along axis to move the geometry
+//at 2.x - moveFeature.Move(selectionDictionary, 10, 10);  //specify your units along axis to move the geometry
+moveFeature.Move(SelectionSet.FromDictionary(selectionDictionary), 10, 10);  //specify your units along axis to move the geometry
 
 moveFeature.Execute();
 ```
@@ -376,7 +388,7 @@ var abLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>
 var mySelection = abLayer.GetSelection();
 var selOid = mySelection.GetObjectIDs().FirstOrDefault();
 
-var moveToPoint = new MapPointBuilder(1.0, 2.0, 3.0, 4.0, MapView.Active.Map.SpatialReference); //can pass in coordinates.
+var moveToPoint = new MapPointBuilderEx(1.0, 2.0, 3.0, 4.0, MapView.Active.Map.SpatialReference); //can pass in coordinates.
 
 var modifyFeatureCoord = new EditOperation();
 modifyFeatureCoord.Name = "Move features";
@@ -441,10 +453,12 @@ reshapeFeatures.Name = "Reshape Features";
 reshapeFeatures.Reshape(featureLayer, oid, modifyLine);
 
 //Reshape a set of features that intersect some geometry....
-var selFeatures = MapView.Active.GetFeatures(modifyLine).Select(
-    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
 
-reshapeFeatures.Reshape(selFeatures, modifyLine);
+//at 2.x - var selFeatures = MapView.Active.GetFeatures(modifyLine).Select(
+//    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//reshapeFeatures.Reshape(selFeatures, modifyLine);
+
+reshapeFeatures.Reshape(MapView.Active.GetFeatures(modifyLine), modifyLine);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -462,11 +476,13 @@ rotateFeatures.Name = "Rotate Features";
 
 //Rotate works on a selected set of features
 //Get all features that intersect a polygon
-var rotateSelection = MapView.Active.GetFeatures(polygon).Select(
-    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+
+//at 2.x - var rotateSelection = MapView.Active.GetFeatures(polygon).Select(
+//    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//rotateFeatures.Rotate(rotateSelection, origin, Math.PI / 2);
 
 //Rotate selected features 90 deg about "origin"
-rotateFeatures.Rotate(rotateSelection, origin, Math.PI / 2);
+rotateFeatures.Rotate(MapView.Active.GetFeatures(polygon), origin, Math.PI / 2);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -483,11 +499,13 @@ var scaleFeatures = new EditOperation();
 scaleFeatures.Name = "Scale Features";
 
 //Rotate works on a selected set of features
-var scaleSelection = MapView.Active.GetFeatures(polygon).Select(
-    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+
+//var scaleSelection = MapView.Active.GetFeatures(polygon).Select(
+//    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//scaleFeatures.Scale(scaleSelection, origin, 2.0, 2.0, 0.0);
 
 //Scale the selected features by 2.0 in the X and Y direction
-scaleFeatures.Scale(scaleSelection, origin, 2.0, 2.0, 0.0);
+scaleFeatures.Scale(MapView.Active.GetFeatures(polygon), origin, 2.0, 2.0, 0.0);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -540,16 +558,23 @@ var transformFeatures = new EditOperation();
 transformFeatures.Name = "Transform Features";
 
 //Transform a selected set of features
-var transformSelection = MapView.Active.GetFeatures(polygon).Select(
-    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//At 2.x - var transformSelection = MapView.Active.GetFeatures(polygon).Select(
+//    k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
+//transformFeatures.Transform(transformSelection, linkLayer);
+////Transform just a layer
+//transformFeatures.Transform(featureLayer, linkLayer);
+////Perform an affine transformation
+//transformFeatures.TransformAffine(featureLayer, linkLayer);
 
-transformFeatures.Transform(transformSelection, linkLayer);
-
-//Transform just a layer
-transformFeatures.Transform(featureLayer, linkLayer);
-
+var affine_transform = new TransformByLinkLayer()
+{
+  LinkLayer = linkLayer,
+  TransformType = TransformMethodType.Affine //TransformMethodType.Similarity
+};
+//Transform a selected set of features
+transformFeatures.Transform(MapView.Active.GetFeatures(polygon), affine_transform);
 //Perform an affine transformation
-transformFeatures.TransformAffine(featureLayer, linkLayer);
+transformFeatures.Transform(featureLayer, affine_transform);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -560,18 +585,48 @@ transformFeatures.Execute();
 
 ```
   
+### Edit Operation Rubbersheet Features
+```cs
+//Perform rubbersheet by geometries
+var rubbersheetMethod = new RubbersheetByGeometries()
+{
+  RubbersheetType = RubbersheetMethodType.Linear, //The RubbersheetType can be Linear of NearestNeighbor
+  LinkLines = linkLines, //IEnumerable list of link lines (polylines)
+  AnchorPoints = anchorPoints, //IEnumerable list of anchor points (map points)
+  LimitedAdjustmentAreas = limitedAdjustmentAreas //IEnumerable list of limited adjustment areas (polygons)
+};
+
+var rubbersheetOp = new EditOperation();
+//Performs linear rubbersheet transformation on the features belonging to "layer" that fall within the limited adjustment areas
+rubbersheetOp.Rubbersheet(layer, rubbersheetMethod);
+//Execute the operation
+rubbersheetOp.Execute();
+
+//Alternatively, you can also perform rubbersheet by layer
+var rubbersheetMethod2 = new RubbersheetByLayers()
+{
+  RubbersheetType = RubbersheetMethodType.NearestNeighbor, //The RubbersheetType can be Linear of NearestNeighbor
+  LinkLayer = linkLayer,
+  AnchorPointLayer = anchorPointsLayer,
+  LimitedAdjustmentAreaLayer = limitedAdjustmentAreaLayer
+};
+
+//Performs nearest neighbor rubbersheet transformation on the features belonging to "layer" that fall within the limited adjustment areas
+rubbersheetOp.Rubbersheet(layer, rubbersheetMethod2);
+//Execute the operation
+rubbersheetOp.Execute();
+
+```
+  
 ### Edit Operation Perform a Clip, Cut, and Planarize
 ```cs
-// note - EditOperation.Planarize requires a standard license. 
-//  An exception will be thrown if Pro is running under a basic license.
-
 //Multiple operations can be performed by a single
 //edit operation.
 var clipCutPlanarizeFeatures = new EditOperation();
 clipCutPlanarizeFeatures.Name = "Clip, Cut, and Planarize Features";
 clipCutPlanarizeFeatures.Clip(featureLayer, oid, clipPoly);
 clipCutPlanarizeFeatures.Split(featureLayer, oid, cutLine);
-clipCutPlanarizeFeatures.Planarize(featureLayer, new List<long>() { oid });
+clipCutPlanarizeFeatures.Planarize(featureLayer, oid);
 
 //Note: An edit operation is a single transaction. 
 //Execute the operations (in the order they were declared)
@@ -594,7 +649,11 @@ editOperation1.Name = string.Format("Create point in '{0}'", CurrentTemplate.Lay
 
 long newFeatureID = -1;
 //The Create operation has to execute so we can get an object_id
-editOperation1.Create(this.CurrentTemplate, polygon, (object_id) => newFeatureID = object_id);
+var token2 = editOperation1.Create(this.CurrentTemplate, polygon);
+if (editOperation1.IsSucceeded)
+{
+  newFeatureID = (long)token2.ObjectID;
+}
 //Must be within a QueuedTask
 editOperation1.Execute();
 
@@ -626,7 +685,7 @@ editOperation2.Execute();
 var editOpAttach = new EditOperation();
 editOperation1.Name = string.Format("Create point in '{0}'", CurrentTemplate.Layer.Name);
 
-var attachRowToken = editOpAttach.CreateEx(this.CurrentTemplate, polygon);
+var attachRowToken = editOpAttach.Create(this.CurrentTemplate, polygon);
 editOpAttach.AddAttachment(attachRowToken, @"c:\temp\image.jpg");
 
 //Must be within a QueuedTask
@@ -642,7 +701,7 @@ editOpAttach.Execute();
 //get selected feature and update attribute
 var selectedFeatures = MapView.Active.Map.GetSelection();
 var testInspector = new Inspector();
-testInspector.Load(selectedFeatures.Keys.First(), selectedFeatures.Values.First());
+testInspector.Load(selectedFeatures.ToDictionary().Keys.First(), selectedFeatures.ToDictionary().Values.First());
 testInspector["Name"] = "test";
 
 //create and execute the edit operation
@@ -670,7 +729,6 @@ updateTestField.SetOnComitted((bool b) => //called on edit session save(true)/di
 });
 
 updateTestField.Execute();
-
     }
 ```
   
@@ -726,25 +784,219 @@ if (Project.Current.IsEditingEnabled)
 ```
   
 
+## Map Topology
+
+### Build Map Topology
+```cs
+private async Task BuildGraphWithActiveView()
+{
+  await QueuedTask.Run(() =>
+  {
+    //Build the map topology graph
+    MapView.Active.BuildMapTopologyGraph<TopologyDefinition>(async topologyGraph =>
+    {
+      //Getting the nodes and edges present in the graph
+      var topologyGraphNodes = topologyGraph.GetNodes();
+      var topologyGraphEdges = topologyGraph.GetEdges();
+
+      foreach (var node in topologyGraphNodes)
+      {
+        // do something with the node
+      }
+      foreach (var edge in topologyGraphEdges)
+      {
+        // do something with the edge
+      }
+
+      MessageBox.Show($"Number of topo graph nodes are:  {topologyGraphNodes.Count}.\n Number of topo graph edges are {topologyGraphEdges.Count}.", "Map Topology Info");
+    });
+  });
+}
+```
+  
+
 ## Row Events
 
-### Stop a delete
+### Subscribe to Row Events
 ```cs
-public static void StopADelete()
+protected void SubscribeRowEvent()
 {
-  // subscribe to the RowDeletedEvent for the appropriate table
-  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
-  RowDeletedEvent.Subscribe(OnRowDeletedEvent, table);
+  QueuedTask.Run(() =>
+  {
+    //Listen for row events on a layer
+    var featLayer = MapView.Active.GetSelectedLayers().First() as FeatureLayer;
+    var layerTable = featLayer.GetTable();
+
+    //subscribe to row events
+    var rowCreateToken = RowCreatedEvent.Subscribe(OnRowCreated, layerTable);
+    var rowChangeToken = RowChangedEvent.Subscribe(OnRowChanged, layerTable);
+    var rowDeleteToken = RowDeletedEvent.Subscribe(OnRowDeleted, layerTable);
+  });
 }
 
-private static void OnRowDeletedEvent(RowChangedEventArgs obj)
+protected void OnRowCreated(RowChangedEventArgs args)
 {
-  if (_lastEdit != obj.Guid)
+}
+
+protected void OnRowChanged(RowChangedEventArgs args)
+{
+}
+
+protected void OnRowDeleted(RowChangedEventArgs args)
+{
+}
+```
+  
+### Create a record in a separate table in the Map within Row Events
+```cs
+// Use the EditOperation in the RowChangedEventArgs to append actions to be executed. 
+//  Your actions will become part of the operation and combined into one item on the undo stack
+
+private void HookRowCreatedEvent()
+{
+  // subscribe to the RowCreatedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowCreatedEvent.Subscribe(MyRowCreatedEvent, table);
+}
+
+private void MyRowCreatedEvent(RowChangedEventArgs args)
+{
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
+
+  // get the edit operation
+  var parentEditOp = args.Operation;
+
+  // set up some attributes
+  var attribs = new Dictionary<string, object> { };
+  attribs.Add("Layer", "Parcels");
+  attribs.Add("Description", "OID: " + args.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
+
+  //create a record in an audit table
+  var sTable = MapView.Active.Map.FindStandaloneTables("EditHistory").First();
+  var table = sTable.GetTable();
+  parentEditOp.Create(table, attribs);
+}
+```
+  
+### Create a record in a separate table within Row Events
+```cs
+// Use the EditOperation in the RowChangedEventArgs to append actions to be executed. 
+//  Your actions will become part of the operation and combined into one item on the undo stack
+
+private void HookCreatedEvent()
+{
+  // subscribe to the RowCreatedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowCreatedEvent.Subscribe(OnRowCreatedEvent, table);
+}
+
+private void OnRowCreatedEvent(RowChangedEventArgs args)
+{
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
+
+  // update a separate table not in the map when a row is created
+  // You MUST use the ArcGIS.Core.Data API to edit the table. Do NOT
+  // use a new edit operation in the RowEvent callbacks
+  try
   {
-    //cancel with dialog
-    // Note - feature edits on Hosted and Standard Feature Services cannot be cancelled.
-    obj.CancelEdit("Delete Event\nAre you sure", true);
-    _lastEdit = obj.Guid;
+    // get the edit operation
+    var parentEditOp = args.Operation;
+
+    // set up some attributes
+    var attribs = new Dictionary<string, object> { };
+    attribs.Add("Description", "OID: " + args.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
+
+    // update Notes table with information about the new feature
+    using (var geoDatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(Project.Current.DefaultGeodatabasePath))))
+    {
+      using (var table = geoDatabase.OpenDataset<Table>("Notes"))
+      {
+        parentEditOp.Create(table, attribs);
+      }
+    }
+  }
+  catch (Exception e)
+  {
+    MessageBox.Show($@"Error in OnRowCreated for OID: {args.Row.GetObjectID()} : {e.ToString()}");
+  }
+}
+```
+  
+### Modify a record within Row Events - using Row.Store
+```cs
+private void HookRowChangedEvent()
+{
+  // subscribe to the RowChangedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowChangedEvent.Subscribe(OnRowChangedEvent, table);
+}
+
+private Guid _currentRowChangedGuid = Guid.Empty;
+protected void OnRowChangedEvent(RowChangedEventArgs args)
+{
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
+
+  var row = args.Row;
+
+  // check for re-entry  (only if row.Store is called)
+  if (_currentRowChangedGuid == args.Guid)
+    return;
+
+  var fldIdx = row.FindField("POLICE_DISTRICT");
+  if (fldIdx != -1)
+  {
+    //Validate any change to �police district�
+    //   cancel the edit if validation on the field fails
+    if (row.HasValueChanged(fldIdx))
+    {
+      // cancel edit with invalid district (5)
+      var value = row["POLICE_DISTRICT"].ToString();
+      if (value == "5")
+      {
+        //Cancel edits with invalid �police district� values
+        args.CancelEdit($"Police district {row["POLICE_DISTRICT"]} is invalid");
+      }
+    }
+
+    // update the description field
+    row["Description"] = "Row Changed";
+
+    //  this update with cause another OnRowChanged event to occur
+    //  keep track of the row guid to avoid recursion
+    _currentRowChangedGuid = args.Guid;
+    row.Store();
+    _currentRowChangedGuid = Guid.Empty;
+  }
+}
+```
+  
+### Modify a record within Row Events - using EditOperation.Modify
+```cs
+private void HookChangedEvent()
+{
+  // subscribe to the RowChangedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowChangedEvent.Subscribe(MyRowChangedEvent, table);
+}
+
+private void MyRowChangedEvent(RowChangedEventArgs args)
+{
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
+
+  //example of modifying a field on a row that has been created
+  var parentEditOp = args.Operation;
+
+  // avoid recursion
+  if (_lastEdit != args.Guid)
+  {
+    //update field on change
+    parentEditOp.Modify(args.Row, "ZONING", "New");
+
+    _lastEdit = args.Guid;
   }
 }
 ```
@@ -761,11 +1013,14 @@ private static void DetermineGeometryChange()
   QueuedTask.Run(() =>
   {
     //Listen to the RowChangedEvent that occurs when a Row is changed.
-    ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(OnRowChangedEvent, featureLayer.GetTable());
+    ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(OnRowChangedEvent2, featureLayer.GetTable());
   });
 }
-private static void OnRowChangedEvent(RowChangedEventArgs obj)
+private static void OnRowChangedEvent2(RowChangedEventArgs args)
 {
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
+
   //Get the layer's definition
   var lyrDefn = featureLayer.GetFeatureClass().GetDefinition();
   //Get the shape field of the feature class
@@ -773,65 +1028,67 @@ private static void OnRowChangedEvent(RowChangedEventArgs obj)
   //Index of the shape field
   var shapeIndex = lyrDefn.FindField(shapeField);
   //Original geometry of the modified row
-  var geomOrig = obj.Row.GetOriginalValue(shapeIndex) as Geometry;
+  var geomOrig = args.Row.GetOriginalValue(shapeIndex) as Geometry;
   //New geometry of the modified row
-  var geomNew = obj.Row[shapeIndex] as Geometry;
+  var geomNew = args.Row[shapeIndex] as Geometry;
   //Compare the two
   bool shapeChanged = geomOrig.IsEqual(geomNew);
 }
 ```
   
-### Create a record in a separate table within Row Events
+### Cancel a delete
 ```cs
-// Use the EditOperation in the RowChangedEventArgs to append actions to be executed. 
-//  Your actions will become part of the operation and combined into one item on the undo stack
-
-private void HookEvents()
+public static void StopADelete()
 {
-  // subscribe to the RowCreatedEvent
+  // subscribe to the RowDeletedEvent for the appropriate table
   Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
-  RowCreatedEvent.Subscribe(MyRowCreatedEvent, table);
+  RowDeletedEvent.Subscribe(OnRowDeletedEvent, table);
 }
 
-private void MyRowCreatedEvent(RowChangedEventArgs obj)
+private static void OnRowDeletedEvent(RowChangedEventArgs args)
 {
-  // get the edit operation
-  var parentEditOp = obj.Operation;
+  // RowEvent callbacks are always called on the QueuedTask so there is no need 
+  // to wrap your code within a QueuedTask.Run lambda.
 
-  // set up some attributes
-  var attribs = new Dictionary<string, object> { };
-  attribs.Add("Layer", "Parcels");
-  attribs.Add("Description", "OID: " + obj.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
+  var row = args.Row;
 
-  //create a record in an audit table
-  var sTable = MapView.Active.Map.FindStandaloneTables("EditHistory").First();
-  var table = sTable.GetTable();
-  parentEditOp.Create(table, attribs);
+  // cancel the delete if the feature is in Police District 5
+
+  var fldIdx = row.FindField("POLICE_DISTRICT");
+  if (fldIdx != -1)
+  {
+    var value = row[fldIdx].ToString();
+    if (value == "5")
+    {
+      //cancel with dialog
+      // Note - feature edits on Hosted and Standard Feature Services cannot be cancelled.
+      args.CancelEdit("Delete Event\nAre you sure", true);
+
+      // or cancel without a dialog
+      // args.CancelEdit();
+    }
+  }
 }
 ```
   
-### Modify a record within Row Events
+
+## EditCompletedEvent
+
+### Subscribe to EditCompletedEvent
 ```cs
-private void HookChangedEvent()
+protected void subEditEvents()
 {
-  // subscribe to the RowChangedEvent
-  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
-  RowChangedEvent.Subscribe(MyRowChangedEvent, table);
+  //subscribe to editcompleted
+  var eceToken = EditCompletedEvent.Subscribe(onEce);
 }
 
-private void MyRowChangedEvent(RowChangedEventArgs obj)
+protected Task onEce(EditCompletedEventArgs args)
 {
-  //example of modifying a field on a row that has been created
-  var parentEditOp = obj.Operation;
-
-  // avoid recursion
-  if (_lastEdit != obj.Guid)
-  {
-    //update field on change
-    parentEditOp.Modify(obj.Row, "ZONING", "New");
-
-    _lastEdit = obj.Guid;
-  }
+  //show number of edits
+  Console.WriteLine("Creates: " + args.Creates.ToDictionary().Values.Sum(list => list.Count).ToString());
+  Console.WriteLine("Modifies: " + args.Modifies.ToDictionary().Values.Sum(list => list.Count).ToString());
+  Console.WriteLine("Deletes: " + args.Deletes.ToDictionary().Values.Sum(list => list.Count).ToString());
+  return Task.FromResult(0);
 }
 ```
   
@@ -856,7 +1113,7 @@ await inspector.LoadAsync(firstFeatureLayer, oid);
 // get the currently selected features in the map
 var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
 // get the first layer and its corresponding selected feature OIDs
-var firstSelectionSet = selectedFeatures.First();
+var firstSelectionSet = selectedFeatures.ToDictionary().First();
 
 // create an instance of the inspector class
 var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
@@ -866,20 +1123,25 @@ await inspector.LoadAsync(firstSelectionSet.Key, firstSelectionSet.Value);
   
 ### Get selected feature's attribute value
 ```cs
-// get the currently selected features in the map
-var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
+QueuedTask.Run(() =>
+{
 
-// get the first layer and its corresponding selected feature OIDs
-var firstSelectionSet = selectedFeatures.First();
+  // get the currently selected features in the map
+  var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
 
-// create an instance of the inspector class
-var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  // get the first layer and its corresponding selected feature OIDs
+  var firstSelectionSet = selectedFeatures.ToDictionary().First();
 
-// load the selected features into the inspector using a list of object IDs
-inspector.Load(firstSelectionSet.Key, firstSelectionSet.Value);
+  // create an instance of the inspector class
+  var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
 
-//get the value of
-var pscode = inspector["STATE_NAME"];
+  // load the selected features into the inspector using a list of object IDs
+  inspector.Load(firstSelectionSet.Key, firstSelectionSet.Value);
+
+  //get the value of
+  var pscode = inspector["STATE_NAME"];
+  var myGeometry = inspector.Shape;
+});
 ```
   
 ### Load map selection into Inspector and Change Attributes
@@ -887,7 +1149,7 @@ var pscode = inspector["STATE_NAME"];
 // get the currently selected features in the map
 var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
 // get the first layer and its corresponding selected feature OIDs
-var firstSelectionSet = selectedFeatures.First();
+var firstSelectionSet = selectedFeatures.ToDictionary().First();
 
 // create an instance of the inspector class
 var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
@@ -901,6 +1163,49 @@ inspector["Description"] = "The new value.";
 await inspector.ApplyAsync();
 ```
   
+### Get a layers schema using Inspector
+```cs
+QueuedTask.Run(() =>
+{
+  var firstFeatureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ArcGIS.Desktop.Mapping.FeatureLayer>().FirstOrDefault();
+
+  // create an instance of the inspector class
+  var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+
+  // load the layer
+  inspector.LoadSchema(firstFeatureLayer);
+
+  // iterate through the attributes, looking at properties
+  foreach (var attribute in inspector)
+  {
+    var fldName = attribute.FieldName;
+    var fldAlias = attribute.FieldAlias;
+    var fldType = attribute.FieldType;
+    int idxFld = attribute.FieldIndex;
+    var fld = attribute.GetField();
+    var isNullable = attribute.IsNullable;
+    var isEditable = attribute.IsEditable;
+    var isVisible = attribute.IsVisible;
+    var isSystemField = attribute.IsSystemField;
+    var isGeometryField = attribute.IsGeometryField;
+  }
+});
+```
+  
+### Inspector.AddValidate
+```cs
+var insp = new Inspector();
+insp.LoadSchema(featLayer);
+var attrib = insp.Where(a => a.FieldName == "Mineral").First();
+
+attrib.AddValidate(() =>
+{
+  if (attrib.CurrentValue.ToString() == "Salt")
+    return Enumerable.Empty<ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError>();
+  else return new[] { ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError.Create("Error", ArcGIS.Desktop.Editing.Attributes.Severity.Low) };
+});
+```
+  
 
 ## Accessing Blob Fields
 
@@ -910,8 +1215,17 @@ QueuedTask.Run(() =>
 {
   //get selected feature into inspector
   var selectedFeatures = MapView.Active.Map.GetSelection();
+
   var insp = new Inspector();
-  insp.Load(selectedFeatures.Keys.First(), selectedFeatures.Values.First());
+  insp.Load(selectedFeatures.ToDictionary().Keys.First(), selectedFeatures.ToDictionary().Values.First());
+
+  //read a blob field and save to a file
+  var msw = new MemoryStream();
+  msw = insp["Blobfield"] as MemoryStream;
+  using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+  {
+    msw.WriteTo(file);
+  }
 
   //read file into memory stream
   var msr = new MemoryStream();
@@ -920,21 +1234,12 @@ QueuedTask.Run(() =>
     file.CopyTo(msr);
   }
 
-  //put the memory stream in the blob field
+  //put the memory stream in the blob field and save to feature
   var op = new EditOperation();
   op.Name = "Blob Inspector";
   insp["Blobfield"] = msr;
   op.Modify(insp);
   op.Execute();
-
-  //read a blob field and save to a file
-  //assume inspector has been loaded with a feature
-  var msw = new MemoryStream();
-  msw = insp["Blobfield"] as MemoryStream;
-  using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
-  {
-    msw.WriteTo(file);
-  }
 });
 ```
   
@@ -952,25 +1257,27 @@ QueuedTask.Run(() =>
     {
       while (rc.MoveNext())
       {
-        //read file into memory stream
-        var msr = new MemoryStream();
-        using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
-        {
-          file.CopyTo(msr);
-        }
-
         using (var record = rc.Current)
         {
-          record["BlobField"] = msr;
-          record.Store();
-
-          //read the blob field to a file
+          //read the blob field and save to a file
           var msw = new MemoryStream();
           msw = record["BlobField"] as MemoryStream;
           using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
           {
             msw.WriteTo(file);
           }
+
+          //read file into memory stream
+          var msr = new MemoryStream();
+          using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
+          {
+            file.CopyTo(msr);
+          }
+
+          //put the memory stream in the blob field and save to feature
+          record["BlobField"] = msr;
+          record.Store();
+
         }
       }
     }
@@ -982,21 +1289,36 @@ QueuedTask.Run(() =>
 
 ## Accessing Raster Fields
 
+### Read from a raster field
+```cs
+QueuedTask.Run(() =>
+{
+  var sel = MapView.Active.Map.GetSelection();
+
+  //Read a raster from a raster field as an InteropBitmap
+  //the bitmap can then be used as an imagesource or written to disk
+  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  insp.Load(sel.ToDictionary().Keys.First(), sel.ToDictionary().Values.First());
+  var ibmp = insp["Photo"] as System.Windows.Interop.InteropBitmap;
+});
+```
+  
 ### Write an image to a raster field
 ```cs
-QueuedTask.Run(()=>
-{ 
-var sel = MapView.Active.Map.GetSelection();
+QueuedTask.Run(() =>
+{
+  var sel = MapView.Active.Map.GetSelection();
 
-//Insert an image into a raster field
-//Image will be written with no compression
-var op = new EditOperation();
-op.Name = "Raster Inspector";
-var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-insp.Load(sel.Keys.First(), sel.Values.First());
-insp["Photo"] = @"e:\temp\Hydrant.jpg";
-op.Modify(insp);
-op.Execute();
+  //Insert an image into a raster field
+  //Image will be written with no compression
+  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  insp.Load(sel.ToDictionary().Keys.First(), sel.ToDictionary().Values.First());
+  insp["Photo"] = @"e:\temp\Hydrant.jpg";
+
+  var op = new EditOperation();
+  op.Name = "Raster Inspector";
+  op.Modify(insp);
+  op.Execute();
 });
 ```
   
@@ -1006,42 +1328,28 @@ QueuedTask.Run(() =>
 {
   //Open the raster dataset on disk and create a compressed raster value dataset object
   var dataStore = new ArcGIS.Core.Data.FileSystemDatastore(new ArcGIS.Core.Data.FileSystemConnectionPath(new System.Uri(@"e:\temp"), ArcGIS.Core.Data.FileSystemDatastoreType.Raster));
-  var fileRasterDataset = dataStore.OpenDataset<ArcGIS.Core.Data.Raster.RasterDataset>("Hydrant.jpg");
-  var rv = new ArcGIS.Core.Data.Raster.RasterValue();
-  rv.SetRasterDataset(fileRasterDataset);
-  var storageDef = new ArcGIS.Core.Data.Raster.RasterStorageDef();
-  storageDef.SetCompressionType(ArcGIS.Core.Data.Raster.RasterCompressionType.JPEG);
-  storageDef.SetCompressionQuality(90);
-  rv.SetRasterStorageDef(storageDef);
+  using (var fileRasterDataset = dataStore.OpenDataset<ArcGIS.Core.Data.Raster.RasterDataset>("Hydrant.jpg"))
+  {
+    var storageDef = new ArcGIS.Core.Data.Raster.RasterStorageDef();
+    storageDef.SetCompressionType(ArcGIS.Core.Data.Raster.RasterCompressionType.JPEG);
+    storageDef.SetCompressionQuality(90);
 
-  var sel = MapView.Active.Map.GetSelection();
+    var rv = new ArcGIS.Core.Data.Raster.RasterValue();
+    rv.SetRasterDataset(fileRasterDataset);
+    rv.SetRasterStorageDef(storageDef);
 
-  //insert a raster value object into the raster field
-  var op = new EditOperation();
-  op.Name = "Raster Inspector";
-  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-  insp.Load(sel.Keys.First(), sel.Values.First());
-  insp["Photo"] = rv;
-  op.Modify(insp);
-  op.Execute();
-});
-```
-  
-### Read from a raster field
-```cs
-QueuedTask.Run(() =>
-{
-  var sel = MapView.Active.Map.GetSelection();
+    var sel = MapView.Active.Map.GetSelection();
 
-  //Read a raster from a raster field as an InteropBitmap
-  //the bitmap can then be used as an imagesource or written to disk
-  var op = new EditOperation();
-  op.Name = "Raster Inspector";
-  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-  insp.Load(sel.Keys.First(), sel.Values.First());
-  var ibmp = insp["Photo"] as System.Windows.Interop.InteropBitmap;
-  op.Modify(insp);
-  op.Execute();
+    //insert a raster value object into the raster field
+    var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+    insp.Load(sel.ToDictionary().Keys.First(), sel.ToDictionary().Values.First());
+    insp["Photo"] = rv;
+
+    var op = new EditOperation();
+    op.Name = "Raster Inspector";
+    op.Modify(insp);
+    op.Execute();
+  }
 });
 ```
   
@@ -1192,7 +1500,7 @@ internal class ConstructionTool1 : MapTool
 
     // set FireSketchEvents property to true
     FireSketchEvents = true;
-  } 
+  }
 
   //  ...
 }
@@ -1246,7 +1554,7 @@ protected override Task OnToolActivateAsync(bool active)
     SetSketchVertexSymbolOptions(VertexSymbolType.RegularUnselected, vertexOptions);
   });
 
-    return base.OnToolActivateAsync(active);
+  return base.OnToolActivateAsync(active);
 }
 ```
   
@@ -1258,7 +1566,6 @@ protected override Task OnToolActivateAsync(bool active)
 //enable snapping
 ArcGIS.Desktop.Mapping.Snapping.IsEnabled = true;
 
-
 // disable snapping
 ArcGIS.Desktop.Mapping.Snapping.IsEnabled = false;
 ```
@@ -1266,11 +1573,13 @@ ArcGIS.Desktop.Mapping.Snapping.IsEnabled = false;
 ### Configure Snapping - Application SnapModes
 ```cs
 // set only Point and Edge snapping modes, clear everything else
-ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(SnapMode.Point, SnapMode.Edge); 
-
+//At 2.x - ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(SnapMode.Point, SnapMode.Edge);
+ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(
+  new List<SnapMode>() { SnapMode.Point, SnapMode.Edge });
 
 // clear all snap modes
-ArcGIS.Desktop.Mapping.Snapping.SetSnapModes();
+//At 2.x - ArcGIS.Desktop.Mapping.Snapping.SetSnapModes();
+ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(null);
 
 
 // set snap modes one at a time
@@ -1278,10 +1587,8 @@ ArcGIS.Desktop.Mapping.Snapping.SetSnapMode(SnapMode.Edge, true);
 ArcGIS.Desktop.Mapping.Snapping.SetSnapMode(SnapMode.End, true);
 ArcGIS.Desktop.Mapping.Snapping.SetSnapMode(SnapMode.Intersection, true);
 
-
 // get current snap modes
 var snapModes = ArcGIS.Desktop.Mapping.Snapping.SnapModes;
-
 
 // get state of a specific snap mode
 bool isOn = ArcGIS.Desktop.Mapping.Snapping.GetSnapMode(SnapMode.Vertex);
@@ -1294,7 +1601,7 @@ bool isOn = ArcGIS.Desktop.Mapping.Snapping.GetSnapMode(SnapMode.Vertex);
 bool isSnappable = fLayer.IsSnappable;
 
 // set snappability for a specific layer - needs to run on the MCT
-await QueuedTask.Run(() => 
+await QueuedTask.Run(() =>
 {
   // use an extension method
   fLayer.SetSnappable(true);
@@ -1396,7 +1703,8 @@ ArcGIS.Desktop.Mapping.Snapping.SetLayerSnapModes(layerList, false);
 ArcGIS.Desktop.Mapping.Snapping.IsEnabled = true;
 
 // turn all application snapModes off
-ArcGIS.Desktop.Mapping.Snapping.SetSnapModes();
+//At 2.x - ArcGIS.Desktop.Mapping.Snapping.SetSnapModes();
+ArcGIS.Desktop.Mapping.Snapping.SetSnapModes(null);
 
 // set application snapMode vertex on 
 ArcGIS.Desktop.Mapping.Snapping.SetSnapMode(SnapMode.Vertex, true);
@@ -1421,9 +1729,11 @@ ArcGIS.Desktop.Mapping.Snapping.SetLayerSnapModes(dict, true);  // true = reset 
 ```cs
 //Set snapping options via get/set options
 var snapOptions = ArcGIS.Desktop.Mapping.Snapping.GetOptions(myMap);
-snapOptions.SnapToSketchEnabled = true;
+//At 2.x - snapOptions.SnapToSketchEnabled = true;
+snapOptions.IsSnapToSketchEnabled = true;
 snapOptions.XYTolerance = 100;
-snapOptions.ZToleranceEnabled = true;
+//At 2.x - snapOptions.ZToleranceEnabled = true;
+snapOptions.IsZToleranceEnabled = true;
 snapOptions.ZTolerance = 0.6;
 
 //turn on snap tip display parts
@@ -1431,11 +1741,12 @@ snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayLayer + 
 
 //turn off all snaptips
 //snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayNone;
-  
+
 //turn on layer display only
 //snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayLayer;
 
-snapOptions.GeometricFeedbackColor = ColorFactory.Instance.RedRGB;
+//At 2.x - snapOptions.GeometricFeedbackColor = ColorFactory.Instance.RedRGB;
+snapOptions.SnapTipColor = ColorFactory.Instance.RedRGB;
 
 ArcGIS.Desktop.Mapping.Snapping.SetOptions(myMap, snapOptions);
 
@@ -1488,6 +1799,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
+### Current template
+```cs
+EditingTemplate template = EditingTemplate.Current;
+```
+  
 ### Change Default Edit tool for a template
 ```cs
 public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer flayer,
@@ -1521,7 +1837,10 @@ public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer f
       //   <content guid="e58239b3-9c69-49e5-ad4d-bb2ba29ff3ea" />
       // </tool>
       // then the toolContentGUID would be "e58239b3-9c69-49e5-ad4d-bb2ba29ff3ea"
-      templateDef.ToolProgID = toolContentGUID;
+
+      //At 2.x -
+      //templateDef.ToolProgID = toolContentGUID;
+      templateDef.DefaultToolGUID = toolContentGUID;
 
       // set the definition back to 
       template.SetDefinition(templateDef);
@@ -1553,10 +1872,19 @@ QueuedTask.Run(() =>
     //get the visible tools on this template
     var allTools = et.ToolIDs.ToList();
     //add the hidden tools on this template
-    allTools.AddRange(cimEditTemplate.GetExcludedToolDamlIds().ToList());
+    allTools.AddRange(cimEditTemplate.GetExcludedToolIDs().ToList());
     //hide all the tools then allow the line tool
-    cimEditTemplate.SetExcludedToolDamlIds(allTools.ToArray());
-    cimEditTemplate.AllowToolDamlID("esri_editing_SketchLineTool");
+  
+    //At 2.x -
+    //allTools.AddRange(cimEditTemplate.GetExcludedToolDamlIds().ToList());
+    allTools.AddRange(cimEditTemplate.GetExcludedToolIDs().ToList());
+    
+    //At 2.x - 
+    //cimEditTemplate.SetExcludedToolDamlIds(allTools.ToArray());
+    //cimEditTemplate.AllowToolDamlID("esri_editing_SketchLineTool");
+    
+    cimEditTemplate.SetExcludedToolIDs(allTools.ToArray());
+    cimEditTemplate.AllowToolID("esri_editing_SketchLineTool");
     newCIMEditingTemplates.Add(cimEditTemplate);
   }
   //update the layer templates
@@ -1806,7 +2134,8 @@ await QueuedTask.Run(() =>
   //annoLayer is ~your~ Annotation layer...
 
   // use the inspector methodology
-  var insp = new Inspector(true);
+  //at 2.x - var insp = new Inspector(true);
+  var insp = new Inspector();
   insp.Load(annoLayer, oid);
 
   // get the annotation properties
@@ -1838,7 +2167,8 @@ await QueuedTask.Run(() =>
   //Instead, we must use the AnnotationProperties
 
   //annoLayer is ~your~ Annotation layer
-  var insp = new Inspector(true);
+  //at 2.x - var insp = new Inspector(true);
+  var insp = new Inspector();
   insp.Load(annoLayer, oid);
 
   AnnotationProperties annoProperties = insp.GetAnnotationProperties();
@@ -1868,7 +2198,8 @@ await QueuedTask.Run(() =>
     return;
 
   // use the first selelcted feature 
-  var insp = new Inspector(true);
+  //at 2.x - var insp = new Inspector(true);
+  var insp = new Inspector();
   insp.Load(annoLayer, selection.GetObjectIDs().FirstOrDefault());
 
   // getAnnoProperties should return null if not an annotation feature
@@ -1898,6 +2229,22 @@ await QueuedTask.Run(() =>
   bool result = op.Execute();
 });
 
+```
+  
+### ProSnippet Group : Ground to Grid
+```cs
+```
+  
+### G2G Settings
+```cs
+CIMGroundToGridCorrection correction = null;
+bool isCorecting = correction.IsCorrecting();   // equivalent to correction != null && correction.Enabled;
+bool UsingOffset = correction.UsingDirectionOffset();   // equivalent to correction.IsCorrecting() && correction.UseDirection;
+double dOffset = correction.GetDirectionOffset(); // equivalent to correction.UsingDirectionOffset() ? correction.Direction : DefaultDirectionOffset;
+bool usingDistanceFactor = correction.UsingDistanceFactor();  // equivalent to correction.IsCorrecting() && correction.UseScale;
+bool usingElevation = correction.UsingElevationMode(); // equivalent to correction.UsingDistanceFactor() && c.ScaleType == GroundToGridScaleType.ComputeUsingElevation;
+bool usingSFactor = correction.UsingConstantScaleFactor();  //; equivalent to correction.UsingDistanceFactor() && correction.ScaleType == GroundToGridScaleType.ConstantFactor;
+double dSFactor = correction.GetConstantScaleFactor(); // equivalent to correctionc.UsingDistanceFactor() ? correction.ConstantScaleFactor : DefaultConstantScaleFactor;
 ```
   
 
@@ -2073,13 +2420,13 @@ QueuedTask.Run(() =>
 ```cs
 var vOptions = ApplicationOptions.VersioningOptions;
 
-      vOptions.DefineConflicts = (vOptions.DefineConflicts == ConflictDetectionType.ByRow) ? 
-        ConflictDetectionType.ByColumn : ConflictDetectionType.ByRow;
-      vOptions.ConflictResolution = (
-        vOptions.ConflictResolution == ConflictResolutionType.FavorEditVersion) ? 
-          ConflictResolutionType.FavorTargetVersion : ConflictResolutionType.FavorEditVersion;
-      vOptions.ShowConflictsDialog = !vOptions.ShowConflictsDialog;
-      vOptions.ShowReconcileDialog = !vOptions.ShowReconcileDialog;
+vOptions.DefineConflicts = (vOptions.DefineConflicts == ConflictDetectionType.ByRow) ? 
+  ConflictDetectionType.ByColumn : ConflictDetectionType.ByRow;
+vOptions.ConflictResolution = (
+  vOptions.ConflictResolution == ConflictResolutionType.FavorEditVersion) ? 
+    ConflictResolutionType.FavorTargetVersion : ConflictResolutionType.FavorEditVersion;
+vOptions.ShowConflictsDialog = !vOptions.ShowConflictsDialog;
+vOptions.ShowReconcileDialog = !vOptions.ShowReconcileDialog;
 
 ```
   

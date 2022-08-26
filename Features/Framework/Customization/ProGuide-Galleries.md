@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide explains the step by step process on how to declare galleries. However this is for reference only. **The recommended approach is to run the [gallery item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -44,9 +44,9 @@ It is referenced on a group using the gallery control with the **refID** attribu
 
 ```
 
-The gallery implementation is specified with the **className** attribute. The TOCFilterGalleryViewModel class specified above inherits from the **ArcGIS.Desktop.Framework.Contracts.Gallery** base class. The Gallery class has methods such that Add and OnClick that allows you to work with GalleryItems. The **AlwaysFireOnClick** property in the Gallery class 'Gets' or 'Sets' the boolean to fire the click event even if the item is currently selected. The default value is false.  
+The gallery implementation is specified with the **className** attribute. The TOCFilterGalleryViewModel class specified above inherits from the **ArcGIS.Desktop.Framework.Contracts.Gallery** base class. The Gallery class has methods such as Add and OnClick that allows you to work with GalleryItems. The **AlwaysFireOnClick** property in the Gallery class 'Gets' or 'Sets' the boolean to fire the click event even if the item is currently selected. The default value is false.  
 
-The actual contents of a gallery are normally populated at runtime. Gallery items are modeled through the **GalleryItem** class. GalleryItems have the following properties: Icon or imagePath, Text, Group, and Tooltip. Custom GalleryItems can be created through inheritance to encapsulate any additional properties and/or behavior as needed.
+The actual contents of a gallery are normally populated at runtime. Gallery items are modeled through the **GalleryItem** class. GalleryItems have the following properties: Icon, Text, Group, and Tooltip. Custom GalleryItems can be created through inheritance to encapsulate any additional properties and/or behavior as needed.
 
 ```c#
 internal class TOCFilterGalleryViewModel: ArcGIS.Desktop.Framework.Contracts.Gallery
@@ -85,7 +85,7 @@ In GalleryTemplates.xaml:
 </DataTemplate>
 ```
 
-Alternatively, you can create a DataTemplateSelector and specify its resource key as templateID if you have more than one data template for your data. To do that, implement a **DataTemplateSelector** class, for example:
+Alternatively, you can create a DataTemplateSelector and specify its resource key as templateID if you have more than one data template for your data. To do that, implement a **DataTemplateSelector** class. For example:
 
 ```c#
 public class BaseMapTemplateSelector : DataTemplateSelector
@@ -134,8 +134,9 @@ Galleries can also present a condensed grid within the ribbon using the inline g
 </groups>
 
 <galleries>
-   <gallery id="esri_EditFeaturesGallery"  className="EditFeatures.GalleryCommandListViewModel"                   caption="Editor tool gallery" keytip="ETG" 
-                 itemWidth="72" itemsInRow="6" showItemCaption="true" showGroup="false" resizable="true" 
+   <gallery id="esri_EditFeaturesGallery"  className="EditFeatures.GalleryCommandListViewModel" caption="Editor tool gallery" keytip="ETG" 
+                 itemWidth="72" itemsInRow="6" showItemCaption="true" 
+                 showGroup="true" showItemCaptionBelow="true" scrollToSelectedItemInRibbon="false"
 largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/EditingToolBarShow32.png"
                  condition="esri_editing_EditingCondition">
           <tooltip heading="">View a gallery of editing tools.<disabledText></disabledText></tooltip>

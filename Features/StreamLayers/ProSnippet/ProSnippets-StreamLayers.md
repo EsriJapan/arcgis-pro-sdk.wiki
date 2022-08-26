@@ -4,10 +4,10 @@ Language:              C#
 Subject:               StreamLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -38,11 +38,12 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
 var lyrCreateParam = new FeatureLayerCreationParams(new Uri(url))
 {
   IsVisible = true,
-  DefinitionFilter = new CIMDefinitionFilter()
-  {
-    DefinitionExpression = "RWY = '29L'",
-    Name = "Runway"
-  }
+  //At 2.x - DefinitionFilter = new CIMDefinitionFilter()
+  //{
+  //  DefinitionExpression = "RWY = '29L'",
+  //  Name = "Runway"
+  //}
+  DefinitionQuery = new DefinitionQuery(whereClause: "RWY = '29L'", name: "Runway")
 };
 
 var streamLayer = LayerFactory.Instance.CreateLayer<StreamLayer>(lyrCreateParam, map);
@@ -74,6 +75,7 @@ var streamLayer = LayerFactory.Instance.CreateLayer<StreamLayer>(
 var url = @"https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer";
 var uri = new Uri(url, UriKind.Absolute);
 //Must be on QueuedTask!
+
 var createParams = new FeatureLayerCreationParams(uri)
 {
   IsVisible = false
@@ -171,7 +173,7 @@ streamLayer.StopStreaming();
 ```cs
 //Must be on QueuedTask!
 //Must be called on the feature class
-using(var rfc = streamLayer.GetFeatureClass())
+using (var rfc = streamLayer.GetFeatureClass())
   rfc.Truncate();
 
 ```
@@ -256,7 +258,7 @@ streamLayer.SetDefinition(def);
 ```cs
 var uvrDef = new UniqueValueRendererDefinition()
 {
-  ValueFields = new string[] { "ACTYPE" },
+  ValueFields = new List<string> { "ACTYPE" },
   SymbolTemplate = SymbolFactory.Instance.ConstructPointSymbol(
     ColorFactory.Instance.RedRGB, 10, SimpleMarkerStyle.Hexagon)
       .MakeSymbolReference(),
@@ -301,7 +303,7 @@ var UVrndr = new CIMUniqueValueRenderer()
   DefaultSymbol = SymbolFactory.Instance.ConstructPointSymbol(
     CIMColor.CreateRGBColor(185, 185, 185), 8, SimpleMarkerStyle.Hexagon).MakeSymbolReference()
 };
-//set the renderer. Depending on the current events recieved, the
+//set the renderer. Depending on the current events received, the
 //layer may or may not have events for each of the specified
 //unique value classes
 streamLayer.SetRenderer(UVrndr);
@@ -354,6 +356,7 @@ var UVrndrPrev = new CIMUniqueValueRenderer()
     .MakeSymbolReference()
 };
 
+streamLayer.SetRenderer(UVrndr, FeatureRendererTarget.PreviousObservations);
 ```
   
 ### Setting a simple renderer to draw track lines
@@ -396,7 +399,9 @@ if (!streamLayer.ArePreviousObservationsVisible)
 //to have an effect
 if (streamLayer.TrackType != TrackType.Spatial)
   return;
+
 //Must be on QueuedTask
+
 //Note: Setting PreviousObservationsCount larger than the 
 //"SetExpirationMaxCount()" has no effect
 streamLayer.SetPreviousObservationsCount(6);
@@ -474,10 +479,10 @@ await QueuedTask.Run(async () =>
 
   //....or....
   //Use the feature class instead of the layer
-  using(var rfc = streamLayer.GetFeatureClass())
+  using (var rfc = streamLayer.GetFeatureClass())
   {
     //non-recycling cursor - 2nd param "false"
-    using(var rc = rfc.SearchAndSubscribe(qfilter, false))
+    using (var rc = rfc.SearchAndSubscribe(qfilter, false))
     {
       //waiting for new features to be streamed
       //default is no cancellation

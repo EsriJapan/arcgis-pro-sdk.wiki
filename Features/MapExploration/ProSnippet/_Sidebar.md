@@ -3,11 +3,36 @@
 ### ProSnippets: MapExploration
 
 
+#### [MapView](ProSnippets-MapExploration#mapview)
+
+* [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
+* [Set ViewingMode](ProSnippets-MapExploration#set-viewingmode)<br>
+* [Enable View Linking](ProSnippets-MapExploration#enable-view-linking)<br>
+
+#### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
+
+* [Go To Previous Camera](ProSnippets-MapExploration#go-to-previous-camera)<br>
+* [Go To Next Camera](ProSnippets-MapExploration#go-to-next-camera)<br>
+* [Zoom To Full Extent](ProSnippets-MapExploration#zoom-to-full-extent)<br>
+* [Fixed Zoom In](ProSnippets-MapExploration#fixed-zoom-in)<br>
+* [Fixed Zoom Out](ProSnippets-MapExploration#fixed-zoom-out)<br>
+* [Zoom To an Extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
+* [Zoom To a Point](ProSnippets-MapExploration#zoom-to-a-point)<br>
+* [Zoom To Selected Features](ProSnippets-MapExploration#zoom-to-selected-features)<br>
+* [Zoom To Bookmark by name](ProSnippets-MapExploration#zoom-to-bookmark-by-name)<br>
+* [Zoom To Visible Layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
+* [Zoom To Selected Layers](ProSnippets-MapExploration#zoom-to-selected-layers)<br>
+* [Pan To an Extent](ProSnippets-MapExploration#pan-to-an-extent)<br>
+* [Pan To Selected Features](ProSnippets-MapExploration#pan-to-selected-features)<br>
+* [Pan To Bookmark](ProSnippets-MapExploration#pan-to-bookmark)<br>
+* [Pan To Visible Layers](ProSnippets-MapExploration#pan-to-visible-layers)<br>
+* [Pan To Selected Layers Asynchronous](ProSnippets-MapExploration#pan-to-selected-layers-asynchronous)<br>
+* [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
+* [Expand Extent](ProSnippets-MapExploration#expand-extent)<br>
+
 #### [Maps](ProSnippets-MapExploration#maps)
 
 * [Get the active map's name](ProSnippets-MapExploration#get-the-active-maps-name)<br>
-* [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
-* [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
 * [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
 * [Calculate Selection tolerance in map units](ProSnippets-MapExploration#calculate-selection-tolerance-in-map-units)<br>
 * [MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)<br>
@@ -24,32 +49,46 @@
 #### [Features](ProSnippets-MapExploration#features)
 
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
+
+#### [Popups](ProSnippets-MapExploration#popups)
+
 * [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
 * [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
 * [Show a pop-up for a feature using pop-up window properties](ProSnippets-MapExploration#show-a-pop-up-for-a-feature-using-pop-up-window-properties)<br>
 * [Show a custom pop-up using pop-up window properties](ProSnippets-MapExploration#show-a-custom-pop-up-using-pop-up-window-properties)<br>
-
-#### [Zoom](ProSnippets-MapExploration#zoom)
-
-* [Zoom to an extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
-* [Zoom to a specified point](ProSnippets-MapExploration#zoom-to-a-specified-point)<br>
-* [Zoom to visible layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
-* [Zoom to selected layers in TOC](ProSnippets-MapExploration#zoom-to-selected-layers-in-toc)<br>
-* [Zoom to previous camera](ProSnippets-MapExploration#zoom-to-previous-camera)<br>
-* [Project camera into a new spatial reference](ProSnippets-MapExploration#project-camera-into-a-new-spatial-reference)<br>
-* [Zoom to a bookmark with a given name](ProSnippets-MapExploration#zoom-to-a-bookmark-with-a-given-name)<br>
+* [Show A pop-up With Custom Commands](ProSnippets-MapExploration#show-a-pop-up-with-custom-commands)<br>
+* [Show A Dynamic Pop-up](ProSnippets-MapExploration#show-a-dynamic-pop-up)<br>
 
 #### [Bookmarks](ProSnippets-MapExploration#bookmarks)
 
 * [Create a new bookmark using the active map view](ProSnippets-MapExploration#create-a-new-bookmark-using-the-active-map-view)<br>
-* [Remove bookmark with a given name](ProSnippets-MapExploration#remove-bookmark-with-a-given-name)<br>
+* [Add New Bookmark from CIMBookmark](ProSnippets-MapExploration#add-new-bookmark-from-cimbookmark)<br>
 * [Get the collection of bookmarks for the project](ProSnippets-MapExploration#get-the-collection-of-bookmarks-for-the-project)<br>
+* [Get Map Bookmarks](ProSnippets-MapExploration#get-map-bookmarks)<br>
+* [Move Bookmark to the Top](ProSnippets-MapExploration#move-bookmark-to-the-top)<br>
+* [Rename Bookmark](ProSnippets-MapExploration#rename-bookmark)<br>
+* [Remove bookmark with a given name](ProSnippets-MapExploration#remove-bookmark-with-a-given-name)<br>
 * [Change the thumbnail for a bookmark](ProSnippets-MapExploration#change-the-thumbnail-for-a-bookmark)<br>
+* [Update Bookmark](ProSnippets-MapExploration#update-bookmark)<br>
+* [Update Extent for a Bookmark](ProSnippets-MapExploration#update-extent-for-a-bookmark)<br>
 
 #### [Time](ProSnippets-MapExploration#time)
 
 * [Step forward in time by 1 month](ProSnippets-MapExploration#step-forward-in-time-by-1-month)<br>
 * [Disable time in the map.](ProSnippets-MapExploration#disable-time-in-the-map)<br>
+
+#### [Animations](ProSnippets-MapExploration#animations)
+
+* [Set Animation Length](ProSnippets-MapExploration#set-animation-length)<br>
+* [Scale Animation](ProSnippets-MapExploration#scale-animation)<br>
+* [Camera Keyframes](ProSnippets-MapExploration#camera-keyframes)<br>
+* [Interpolate Camera](ProSnippets-MapExploration#interpolate-camera)<br>
+* [Interpolate Time](ProSnippets-MapExploration#interpolate-time)<br>
+* [Interpolate Range](ProSnippets-MapExploration#interpolate-range)<br>
+* [Create Camera Keyframe](ProSnippets-MapExploration#create-camera-keyframe)<br>
+* [Create Time Keyframe](ProSnippets-MapExploration#create-time-keyframe)<br>
+* [Create Range Keyframe](ProSnippets-MapExploration#create-range-keyframe)<br>
+* [Create Layer Keyframe](ProSnippets-MapExploration#create-layer-keyframe)<br>
 
 #### [Graphic overlay](ProSnippets-MapExploration#graphic-overlay)
 
@@ -63,4 +102,6 @@
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>
 * [Create a tool to identify the features that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-features-that-intersect-the-sketch-geometry)<br>
 * [Change the cursor of a Tool](ProSnippets-MapExploration#change-the-cursor-of-a-tool)<br>
+* [Tool with an Embeddable Control](ProSnippets-MapExploration#tool-with-an-embeddable-control)<br>
+* [Tool with an Overlay Embeddable Control](ProSnippets-MapExploration#tool-with-an-overlay-embeddable-control)<br>
 

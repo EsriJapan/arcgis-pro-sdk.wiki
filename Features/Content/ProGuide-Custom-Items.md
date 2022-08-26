@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/06/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This guide demonstrates how to create a *Custom Project Item* which is used to 'customize' ArcGIS Pro's Catalog browsing to specific file types. See [ProConcepts Custom Items](ProConcepts-Custom-Items) for more information on the *Custom Item* / *Custom Project Item* patterns.  You can also see a sample implementation of a *Custom Project Item* in the 'ProjectCustomItemEarthQuake' community sample.
@@ -14,8 +14,10 @@ This guide demonstrates how to create a *Custom Project Item* which is used to '
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project *ProItemEarthQuake*. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
-* Once the Solution is open in Visual Studio right click on the project, select *Add New Item*, drill down to the *ArcGIS Pro Add-ins*, select *ArcGIS Pro Custom Project Item*, and name the item *QuakeProjectItem*.  
+* Create a new ArcGIS Pro Module Add-in, and name the project *QuakeItem*. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
+* Once the Solution is open in Visual Studio right click on the project, select *Add New Item*, drill down to the *ArcGIS Pro Add-ins*, select *ArcGIS Pro Custom Project Item*, and name the item *QuakeProjectItem*.
+
+![custom-item0.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item0.png "Add New Custom Project Item")
 
 **Note for developers**
 
@@ -23,33 +25,34 @@ When working on *Custom Items* or *Project Custom Items* be aware that *Custom I
 
 *%AppData%\..\Local\ESRI\SearchResources\ItemInfoTypesExt.json*  
 
-Usually this is of no consequence, but it is advisable to delete this file in-between sessions when you are developing your *Custom Item* and when you are refactoring your code.
+Usually this is of no consequence, but it is advisable to delete this file in-between sessions when you are developing your *Custom Item* and when you are refactoring your code especially if you decide to change the associated file extension or the component id of the custom item.
 
 **Step 1**  
 *Modify the fileExtension to customize browsing to a specific file extension*
 
-Modify the Config.daml *ProItemEarthQuake_Module* module:
+Modify the Config.daml *QuakeItem_Module* module:
 * Delete the &lt;tabs&gt; and &lt;groups&gt; sections inside the &lt;insertModule&gt; tag.
 * Find the *fileExtension* attribute and change the value to *quake*.  
 
 ```xml
 ...
-<content displayName="QuakeProjectItem" keywords="QuakeProjectItem" 
+<content displayName="Quakes" keywords="quake" 
 		 fileExtension="quake" 
 		 isContainer="false" 		 
 		 contextMenuID="ProItemEarthQuake_QuakeProjectItem_ContextMenu" />
 ...
 ```
 
-Build the sample and start debugging.  Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
-After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon.
+Build the sample and start debugging.  Open the ArcGIS Pro. Create a new map with a 2D Map. In the catalog window, under the "Folders" project container, add a new Folder connection to where-ever is the location of the "QuakeCustomItem" data downloaded from the community samples data. In this guide, the data was copied to a folder called "QuakeCustomItemData" but your location may be different. Expand or double-click on the QuakeCustomItemData folder. The `earthquakes.quake` file should be displayed using the *Bex the dog* icon:
 
-![ProGuide Step 1](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/bexthedogicon.png "ProGuide: Step 1")
+
+![custom-item1.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "ProGuide: Step 1")
 
 **Step 2**  
 *Add Child records (Quake Events) to a *Custom Project Item**
 
-*earthquakes.quake* contains an XML document containing QuakeEvents.  We will add these QuakeEvents as *children* to *QuakeCustomItem*.
+*earthquakes.quake* is an XML document containing child `<event .../>` elements representing QuakeEvents.  We will add these QuakeEvents as *child items* to *QuakeProjectItem*.
+
 Open the source for QuakeProjectItem.
 To indicate that *QuakeProjectItem* has children change IsContainer to true.
 
@@ -57,61 +60,45 @@ To indicate that *QuakeProjectItem* has children change IsContainer to true.
 public override bool IsContainer => true;
 ```
 
-Add the following class to the *QuakeProjectItem* source.  This class represent one single earthquake event or a single child of *QuakeProjectItem*.   
+Add the following class to the bottom of the *QuakeProjectItem* source file.  This class represent one single earthquake event or a single child of *QuakeProjectItem*.   
 
 ```cs
 /// <summary>
 /// Quake event items. These are children of a QuakeProjectItem
 /// </summary>
-/// <remarks>QuakeEventProjectItems are, themselves, custom items</remarks>
-internal class QuakeEventProjectItem : CustomProjectItemBase
-{
-  public QuakeEventProjectItem(string name, string path, 
-  					string type, string lastModifiedTime) 
-  					: base(name, path, type, lastModifiedTime)
-  {
+/// <remarks>QuakeEventCustomItem are, themselves, custom items</remarks>
+internal class QuakeEventCustomItem : CustomItemBase {
+    public MapPoint QuakeLocation;
+
+    public QuakeEventCustomItem(string name, string path, string type, string lastModifiedTime, 
+           double longitude, double latitude) : base(name, path, type, lastModifiedTime) {
+      this.DisplayType = "QuakeEvent";
+      QuakeLocation = MapPointBuilderEx.CreateMapPoint(
+        longitude, latitude, SpatialReferences.WGS84);
+    }
+
+    public void SetNewName(string newName) {
+      this.Name = newName;
+      NotifyPropertyChanged("Name");
+      this.Title = newName;
+      NotifyPropertyChanged("Title");
+      this._itemInfoValue.name = newName;
+      this._itemInfoValue.description = newName;
+    }
+
+    public override ImageSource LargeImage {
+      get {
+        return System.Windows.Application.Current.Resources["T-Rex32"] as ImageSource;
+      }
+    }
+
+    public override Task<ImageSource> SmallImage {
+      get {
+        ImageSource img = System.Windows.Application.Current.Resources["T-Rex16"] as ImageSource;
+        return Task.FromResult(img);
+      }
+    }
   }
-  
-  public void SetNewName(string newName)
-  {
-  	this.Name = newName;
-  	NotifyPropertyChanged("Name");
-  	this.Title = newName;
-  	NotifyPropertyChanged("Title");
-  	this._itemInfoValue.name = newName;
-  	this._itemInfoValue.description = newName;
-  }
-  
-  public override ProjectItemInfo OnGetInfo()
-  {
-  	var projectItemInfo = new ProjectItemInfo
-  	{
-  		Name = this.Name,
-  		Path = this.Path,
-  		Type = QuakeProjectItemContainer.ContainerName
-  	};
-  	return projectItemInfo;
-  }
-  
-  public override ImageSource LargeImage
-  {
-  	get
-  	{
-  		return System.Windows.Application.Current.Resources["T-Rex32"] 
-  			as ImageSource;
-  	}
-  }
-  
-  public override Task<ImageSource> SmallImage
-  {
-  	get
-  	{
-  		ImageSource img = System.Windows.Application.Current.Resources
-  						["T-Rex16"] as ImageSource;
-  		return Task.FromResult(img);
-  	}
-  }
-}
 ```
 
 Next the Fetch method in *QuakeProjectItem* is getting replaced with a new version that opens the quake file and parses it's XML content to provide the list of *QuakeEventProjectItem* children for *QuakeProjectItem*.
@@ -169,21 +156,17 @@ public override void Fetch()
 **Step 3**  
 *Verify that *Custom Project Item* with child records works*
 
-Rebuild the add-in. Fix any compilation errors.  Run the Add-in in debug mode.
-Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
-After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  
-*earthquakes.quake* should display the *Bex the dog* icon. Once to drill down to *earthquakes.quake* you should now see all children with the *T-Rex* icon.
+Rebuild the add-in. Fix any compilation errors.  Run the Add-in in debug mode. Open your project. After it has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItemData* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon. Now, when you expand *earthquakes.quake*, you should now see all the quake event children rendered with the *T-Rex* icon.
 
-![ProGuide Step 3](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/proguidestep3.png "ProGuide: Step 3")
-
+![custom-item2.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item2.png "ProGuide: Step 3")
 
 **Step 4**  
 *Add *Custom Project Item* to project*
 
-In this step we verify that we can add the *earthquakes.quake* *Custom Project Item* as a *Project Item* to the project.  The *ProItemEarthQuake_QuakeProjectItem_ContextMenu* context menu which is referenced and defined in config.daml allows to trigger the *AddToProject OnClick* method.  The *AddToProject* code behind is used to add the *Custom Project Item* to a *QuakeProjectItemContainer*.  The code for this has already been stubbed out by the *Custom Project Item* Item Template we used early.
+In this step we verify that we can add the *earthquakes.quake* *Custom Project Item* as a *Project Item* to the project.  The *QuakeItems_QuakeProjectItem_ContextMenu* context menu which is referenced and defined in config.daml allows you to trigger the *AddToProject OnClick* method.  The *AddToProjectQuakeProjectItem* code behind is used to add the *Custom Project Item* to a *QuakeProjectItemContainer*.  The code for this has already been stubbed out by the *Custom Project Item* Item Template we used early.
 
 ```cs
-internal class AddToProject : Button
+internal class AddToProjectQuakeProjectItem : Button
 {
   protected override void OnClick()
   {
@@ -209,12 +192,11 @@ public QuakeProjectItem(string name, string catalogPath, string typeID, string o
 }
 ```
 
-Build the sample and start debugging.  Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
-After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon, right click on this item to bring up the context menu and then click on *Add To Project* to add the *Item* to the current project.
+Build the sample and start debugging.  Open your Pro project. After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItemData* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon, right click on this item to bring up the context menu and then click on *Add To Project* to add the *Item* to the current project. Note, in this case, the caption for the button has been changed to "Add Quake to Project" but you can leave it with the default caption "Add to Project" if you prefer.
 
-![ProGuide Step 4](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/proguidestep4.png "ProGuide: Step 4")
+![custom-item3.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item3.png "ProGuide: Step 4")
 
-![ProGuide Step 4 b](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/proguidestep4b.png "ProGuide: Step 4 b")
+![custom-item4.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item4.png "ProGuide: Step 4 b")
 
 
 **Step 5**  
@@ -262,93 +244,132 @@ To rename a *Custom Project Item* from within the ArcGIS Pro Catalog pane we can
 </menu>
 ```
 
-Build the sample and start debugging.  Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
-After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  Rename *earthquakes.quake* by using the rename Context Menu button or by simply clicking on the *Custom Project Item* name to enable editing of the name.
+Build the sample and start debugging. Open your Pro project and the QuakeCustomItemData folder. Right-click and rename *earthquakes.quake* by using the "Rename" Context Menu button or by simply double-clicking on the *Custom Project Item* name to enable editing of the name.
 
 
-![Custom Project Item Rename Context Menu](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrename.png "Custom project item Rename Context Menu")
+![custom-item5](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item5.png "Custom project item Rename Context Menu")
 
-![Custom Project Item Renaming](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrenaming.png "Custom project item renaming")
+![custom-item6](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item6.png "Custom project item renaming")
 
 **Step 6**  
 *Add support for browsing for custom project items*  
 
-In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
+In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters. Whenever an event is picked, its location will be added to the active map (as long as its a 2D map).
 
-In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeFilterDialog*.  QuakeFilterDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files.
+In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeEventItemDialog*.  QuakeEventItemDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files. Change the button caption in the Config.daml to "Add Event to Map". Add the following condition to the button definition: `esri_mapping_graphicsLayersExistCondition`.
 
-In the OnClick method that is stubbed out, add the following code.  We first create the *BrowseProjectFilter* instance and then set the filter properties for this class using the *AddCanBeTypeId* method. *acme_quake_handler* is passed to the AddCanBeTypeId method as the typeID for the "quake" item.  We then create the OpenItemDialog and set the *BrowseFilter* property to the BrowseProjectFilter instance created.
+The daml for the QuakeEventItemDialog button should look like this: (your button id and classname may be different):
+
+```xml
+<button id="..." caption="Add Quake Event to Map" ...
+   ...
+   condition="esri_mapping_graphicsLayersExistCondition">
+       <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+</button>
+```
+
+In the OnClick method that is stubbed out, add the following code.  We first create the *BrowseProjectFilter* instance and then set the filter properties for this class using the *AddCanBeTypeId* method. *acme_quake_handler* is passed to the AddCanBeTypeId method as the typeID for the "quake" item. Since the quake item is a "container" that holds the individual quake events, we can modify the filter behavior to allow browse _into_ the custom quake project item and display the quake events in the container so we can select them. 
+
+First, we use the *AddDoBrowseIntoTypeID* method on the BrowseProjectFilter instance and pass in the *acme_quake_handler* typeID of the quake item. This enables browsing into the .quake event. Additionally, to allow us to view the individual events _within_ the "quake" container, we add the `acme_quake_event` TypeID (for the quake events) using *AddCanBeTypeId*. We then create the OpenItemDialog and set the *BrowseFilter* property to the BrowseProjectFilter instance created. The entire OnClick method is shown below:
 
 ```cs
 protected override void OnClick() {
   var bf = new BrowseProjectFilter();
   //This allows us to view the .quake custom item (the "container")
-  bf.AddCanBeTypeId("acme_quake_handler"); //TypeID for the ".quake" custom project item        
-  bf.Name = "Quake Item";
-
-  var openItemDialog = new OpenItemDialog {
-     Title = "Open Quake Item",
-     InitialLocation = @"C:\Data\CustomItem\QuakeCustomItem",
-     BrowseFilter = bf
-  };
-  bool? ok = openItemDialog.ShowDialog();
-}
-```
-
-Rebuild the add-in solution. Run the add-in in debug mode. 
-
-Open the C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx project sample.  Click the Add-In tab and click the newly added *QuakeFilterDialog* button. The OpenItemDialog will display.  Browse to C:\Data\CustomItem\QuakeCustomItem folder if needed. You will see the .quake item displayed.
-
-![ProGuide Step 6 a](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/FilterQuakeItem.png "ProGuide: Step 6 a")
-
-Since the quake item is a "container" that holds the individual quake events, we can modify the filter behavior to allow browse _into_ the custom quake project item and display the quake events in the container. 
-
-First, we use the *AddDoBrowseIntoTypeID* method on the BrowseProjectFilter instance and pass in the *acme_quake_handler* typeID of the quake item. This enables browsing into the .quake event. Additionally, to allow us to view the individual events _within_ the "quake" container, we add the `acme_quake_event` TypeID (for the quake events) using *AddCanBeTypeId*.
-
-```cs
- //Enable browsing of the .quake item to access the events inside
- bf.AddDoBrowseIntoTypeId("acme_quake_handler");
- //This allows the quake events contained in the .quake item to be shown
- bf.AddCanBeTypeId("acme_quake_event");
-```
-
-The entire OnClick method is shown below.
-
-```cs
-protected override void OnClick()
-{
-  var bf = new BrowseProjectFilter();
-  //Enable browsing of the .quake item to access the events inside
-  bf.AddCanBeTypeId("acme_quake_handler");
-  //This allows the .quake item to be browsable to access the events inside
-  bf.AddDoBrowseIntoTypeId("acme_quake_handler");
-  //This allows the quake events contained in the .quake item to be shown
+  bf.AddCanBeTypeId("acme_quake_handler"); //TypeID for the ".quake" custom project item   
+  bf.AddDoBrowseIntoTypeId("acme_quake_handler");     
+  //This allows us to view the quake events contained in the .quake item
   bf.AddCanBeTypeId("acme_quake_event"); //TypeID for the quake events contained in the .quake item
   bf.Name = "Quake Item";
 
   var openItemDialog = new OpenItemDialog {
-    Title = "Open Quake Item",
-    InitialLocation = @"C:\Data\CustomItem\QuakeCustomItem",
-    BrowseFilter = bf
+     Title = "Add Quake Event to Map",
+     InitialLocation = @"C:\Data\QuakeCustomItemData,//or whatever is the location of your data
+     BrowseFilter = bf,
+     MultiSelect = false
   };
   bool? ok = openItemDialog.ShowDialog();
+  if (ok != null) {
+    if (ok.Value) {
+      var quake_event = openItemDialog.Items.First() as QuakeEventCustomItem;
+      QueuedTask.Run(() => {
+        Module1.AddToGraphicsLayer(quake_event);
+      }); 
+    }
+  }
+ }
 }
 ```
 
-Rebuild the add-in solution. Run the add-in in debug mode. 
+Open the module class. We will add a method to make a point symbol for the quake events as well as the logic to add an event to the map. To add an event to the map we are going to use a `GraphicsLayer`, [topic 29443](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29443.html).
 
-Open the C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx project sample.  Click the Add-In tab and click the newly added *QuakeFilterDialog* button. The OpenItemDialog will display.  Browse to C:\Data\CustomItem\QuakeCustomItem folder if needed. 
+```cs
+#region Symbol Helper
+//use this code to create a default symbol for the events
+private static CIMPointSymbol _point2DSymbol = null;
 
-You will see the .quake item displayed.  Double click the .quake item to display its contents. You will see the quake event child items displayed in the browse dialog.
+internal static CIMSymbol GetPointSymbol()
+{
+  if (_point2DSymbol != null) return _point2DSymbol;
+  //must be on the QueuedTask
+  _point2DSymbol = SymbolFactory.Instance.ConstructPointSymbol(
+ColorFactory.Instance.RedRGB, 11, SimpleMarkerStyle.Circle);
+  
+  return _point2DSymbol;
+}
 
-![ProGuide Step 6 b](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/FilterQuakeItemExpanded.png "ProGuide: Step 6 b")
+#endregion Symbol Helper
+
+#region GraphicsLayer
+//use this code to add events to the graphics layer
+internal static string AddToGraphicsLayer(QuakeEventCustomItem quake_event_item)
+{
+  //Must be on the QueuedTask
+  return AddToGraphicsLayer(new List<QuakeEventCustomItem>() { quake_event_item });
+}
+
+internal static string AddToGraphicsLayer(IEnumerable<QuakeEventCustomItem> quake_event_items) 
+{
+  //Must be on the QueuedTask
+  var gl = MapView.Active?.Map.GetLayersAsFlattenedList()
+                 .OfType<GraphicsLayer>().FirstOrDefault();
+  if (gl == null) return "";
+  if (quake_event_items.Count() == 0)
+    return "";
+  var graphics = new List<CIMGraphic>();
+  var names = new List<string>();
+  foreach(var quake_item in quake_event_items)
+  {
+     graphics.Add(GraphicFactory.Instance.CreateSimpleGraphic(
+     quake_item.QuakeLocation, Module1.GetPointSymbol()));
+     names.Add(quake_item.Name);
+  }
+  gl.AddElements(graphics, names);
+  MapView.Active.ZoomTo(gl, false, new TimeSpan(0,0,0,0,500));
+  return gl.URI;
+}
+
+#endregion GraphicsLayer
+```
+
+Rebuild the add-in solution. Run the add-in in debug mode. Open your project sample. When the map has completed opening, go to the Map tab and click the "Add Graphics Layer" button to add a graphics layer to your map. Save the project.
+
+![custom-item7.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item7.png "Add a Graphics Layer")
+
+Click the Add-In tab and click the newly added *QuakeEventItemDialog* "Add Event to Map" button. The OpenItemDialog will display.  Browse to your .quake data file. Double click the .quake item to display its contents. You will see the quake event child items displayed in the browse dialog. Select one and click OK.
+
+![custom-item8.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item8.png "Add a Quake Event to the Map")
+
+The selected quake event will be added to the map.
 
 **Step 7**  
-*Add Open Dialog Item browsing and adding data capabilities to a *Custom Project Item**
 
-*earthquakes.quake* contains an XML document containing QuakeEvents which in turn contain the location for each quake event.  In this step we add the capability to browse and add these location through the Open Item Dialog, including the 'Add Data' button on the Map tab.
+In this step we add the capability to browse to .quake files and .quake events using the built-in 'Add Data' button on the Map tab.
 
-In order to implement browsing / adding data the QuakeEventProjectItem class which inherits CustomProjectItemBase has to implement two interfaces: IMappableItem and IMappableItemEx.
+![custom-item9.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item9.png "Add Data")
+
+In order to implement browsing / adding data to the map via the "Add Data" the QuakeEventProjectItem class which inherits CustomProjectItemBase has to implement `IMappableItem`. The AddData dialog uses IMappableItem to determine if an item that has been browsed to can be added to the map. This will allow our items to be selected and added (via the built-in dialog):
+
 Change the following class definition:
 
 ```cs
@@ -358,59 +379,53 @@ internal class QuakeEventProjectItem : CustomProjectItemBase
 }
 ```
 
-to this definition that includes the additional Interfaces:
+...and add an `IMappableItem` implementation:
 
 ```cs
-internal class QuakeEventProjectItem : CustomProjectItemBase, IMappableItem, IMappableItemEx
+internal class QuakeEventProjectItem : CustomProjectItemBase, IMappableItem
 {
   ...
-  // and the required implementations:
+ //Map must be 2D with a Graphics Layer added
+ public bool CanAddToMap(MapType? mapType) {
+    if (mapType != null) {
+      if (mapType != MapType.Map)
+        return false;
+    }
+    return MapView.Active?.Map.GetLayersAsFlattenedList()
+        .OfType<GraphicsLayer>().FirstOrDefault() != null;
+ }
   
-  public bool CanAddToMap(MapType? mapType)
-  {
-  	return true;
+  public List<string> OnAddToMap(Map map) {
+    return OnAddToMap(map, null, -1);
   }
   
-  public void OnAddToMap(Map map)
-  {
-  	OnAddToMapEx(map);
-  }
-  
-  public void OnAddToMap(Map map, ILayerContainerEdit groupLayer, int index)
-  {
-  	OnAddToMapEx(map, groupLayer, index);
-  }
-  
-  public string[] OnAddToMapEx(Map map)
-  {
-  	return OnAddToMapEx (map, null, -1);
-  }
-  
-  public string[] OnAddToMapEx(Map map, ILayerContainerEdit groupLayer, int index)
-  {
-  	Module1.AddOrUpdateOverlay(this.QuakeLocation, Module1.GetPointSymbolRef());
-  	return new string[] { this.Title };
+  public List<string> OnAddToMap(Map map, ILayerContainerEdit groupLayer, int index) {
+    var uri = Module1.AddToGraphicsLayer(this);
+    return new List<string> { uri };
   }
 }
 ```
 
-To see how to implement the Module1.AddOrUpdateOverlay method please check this sample: [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake)
-
 Finally an update to the config.daml is also required, you had to add the following filterFlags tag to each content tag, as shown here:
 
 ```xml
-<content displayName="QuakeProjectItem">
+<insertComponent id=....>
+<content displayName="QuakeProjectItem" ...>
   <filterFlags>
     <type id="AddToMap" />
   </filterFlags>
 </content>
+
+<insertComponent id=....>
+<content displayName="QuakeEventItem" ...>
+  <filterFlags>
+    <type id="AddToMap" />
+  </filterFlags>
+</content>
+...
 ```
-After these changed you can now browse down to all quake events by using the OpenDialogItem dialog:
+Rebuild the add-in solution. Run the add-in in debug mode. Open your project sample. Open the AddData dialog from the Map tab. Browse to your .quake event data and add an event to the map.
 
-![ProGuide Step 7 a](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/AddDataOpenDialogItem.png "ProGuide: Step 7 a")
+![custom-item10.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item10.png "Add Event Data to the Map")
 
-And you can even add data to the current map view:
-
-![ProGuide Step 7 b](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/AddedData.png "ProGuide: Step 7 b")
-
-A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake).
+A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/QuakeItem).

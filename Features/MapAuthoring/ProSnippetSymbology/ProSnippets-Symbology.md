@@ -8,10 +8,10 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -38,7 +38,6 @@ internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
         CIMMarkerPlacementAlongLineSameSize markerPlacement = new CIMMarkerPlacementAlongLineSameSize()
         {
             AngleToLine = true,
-            ControlPointPlacement = PlacementEndings.WithMarkers,
             PlacementTemplate = new double[] { 5 }
         };
         //assign the markerplacement to the marker
@@ -119,7 +118,6 @@ private static CIMMarker CreateCircleMarkerPerSpecs()
     {
         AngleToLine = true,
         Offset = 0,
-        ControlPointPlacement = PlacementEndings.WithMarkers,
         Endings = PlacementEndings.Custom,
         OffsetAlongLine = 15,
         PlacementTemplate = new double[] { 60 }
@@ -147,10 +145,10 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
 ### Dash line with two markers - Method II
 
  Create a line symbol with a dash and two markers. <br/>
- In this pattern of creating this symbol, a [CIMVectorMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5503.html).
- The circle and square markers created by [ContructMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6188.html) property of the CIMVectorMarker.
- When using this method, the CIMVectorMarker's [Frame](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6187.html) property needs to be set to the [CIMMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3264.html) object's Frame.
- Similarly, the CIMVectorMarker's [Size](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3284.html) property needs to be set to the CIMMarker object's size.
+ In this pattern of creating this symbol, a [CIMVectorMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6176.html) object is created as a new [CIMSymbolLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic5503.html).
+ The circle and square markers created by [ContructMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic12350.html) method is then assigned to the [MarkerGraphics](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6188.html) property of the CIMVectorMarker.
+ When using this method, the CIMVectorMarker's [Frame](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6187.html) property needs to be set to the [CIMMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic3264.html) object's Frame.
+ Similarly, the CIMVectorMarker's [Size](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic3284.html) property needs to be set to the CIMMarker object's size.
  
  This line symbol comprises three symbol layers listed below:
  1. A solid stroke that has dashes.
@@ -210,7 +208,6 @@ internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
                {
                    AngleToLine = true,
                    Offset = 0,
-                   ControlPointPlacement = PlacementEndings.WithMarkers,
                    Endings = PlacementEndings.Custom,
                    OffsetAlongLine = 15,
                    PlacementTemplate = new double[] {60},

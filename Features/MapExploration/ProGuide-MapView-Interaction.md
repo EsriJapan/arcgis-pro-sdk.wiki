@@ -4,19 +4,19 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
-This guide demonstrates how to create a map tool for zoom in, zoom out. A click will zoom in, and a right-click will zoom out. It also shows how to override the mouse and keyboard events. Note that the map tool does not use sketching (`IsSketchTool` is not set in the constructor). See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a map tool for zoom in, zoom out. A left-click will center the map on the clicked location and zoom in, and a right-click will center the map on the clicked location and zoom out. It also shows how to override the mouse and keyboard events. Note that the map tool does not use sketching (`IsSketchTool` is not set in the constructor). See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project MapToolZoom. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolZoomInOut.  
-![3MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3MapTool.png "Add MapTool Item") 
+![3MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3MapTool.png "Add MapTool Item") 
 
 
 **Step 1**
@@ -28,8 +28,9 @@ Modify the Config.daml file tool item as follows:
 ```xml
 ...
 <tool id="MapToolZoom_MapToolZoomInOut" caption="Zoom In/Out" className="MapToolZoomInOut" 
-      loadOnClick="true" smallImage="Images\GenericButtonRed16.png" 
-      largeImage="Images\GenericButtonRed32.png" 
+      loadOnClick="true" 
+      smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+      largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
       condition="esri_mapping_mapPane">
   <tooltip heading="Zoom In/Out">Left click on the map to zoom in, 
         or right-click on the map to zoom out.
@@ -41,12 +42,12 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon:
 
-![3Tooltip.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3Tooltip.png "Validate MapTool Ribbon UI") 
+![3Tooltip.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3Tooltip.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
 The required zoom in/out functionality must be implemented in the MapToolZoomInOut class.  
-First, all stubbed out code in the MapToolZoomInOut constructor is removed since you are not using the sketch functionality of the MapTool base class. 
+First, remove all stubbed out code in the MapToolZoomInOut constructor since you are not using the sketch functionality of the MapTool base class. 
 
 
 ```cs
@@ -96,8 +97,7 @@ protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
 }
 ```
 
-Finally, add code to support zoom in/out through the cursor keys. First, override OnToolKeyDown to signal to the ArcGIS Pro FrameworkApplication that MapToolZoomInOut will handle these keys when they are pressed.
-Override HandleKeyDownAsync to implement the actual handler for the key-controlled zoom in and out. In the handler, zoom in or out depending on the cursor key that was pressed.  
+In addition to the mouse clicks, We will also support zoom in/out through the cursor keys.  Add code to support this by overriding the OnToolKeyDown and HandleKeyDownAsync routines. Override OnToolKeyDown to signal to the ArcGIS Pro FrameworkApplication that MapToolZoomInOut will handle these keys when they are pressed. Override HandleKeyDownAsync to implement the actual handler for the key-controlled zoom in and out. In the handler, zoom in or out depending on the cursor key that was pressed.  
 
 ```cs
 protected override void OnToolKeyDown(MapViewKeyEventArgs k)

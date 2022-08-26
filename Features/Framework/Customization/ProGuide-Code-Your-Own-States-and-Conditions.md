@@ -5,27 +5,85 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 **Background**
 
 If you want a refresher or need help on how to build an add-in, read [ProGuide: Build Your 1st Add-in](ProGuide-Build-Your-First-Add-in).<br/>
-**Overview**
+
+**States and Conditions**
+
+ArcGIS Pro incorporates a mechanism for activating and deactivating customizations based on user defined conditions.  This binding between condition and customizations is provided using DAM and provides a simple way for expressing when various GUI elements such as ribbon tabs, dock panes, buttons and tools should and shouldn’t be enabled within the application. 
+
+**Condition**: Conditions are DAML *expressions* composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by DAML elements which permit the use of conditions; for instance, a custom ribbon tab can be caused to show up on the ribbon only when a map view is active, and hide when any other type of view is active.
+
+**State**: States are named Boolean values which symbolize a particular aspect of the application’s overall status; for example, whether a particular view is active, or whether a particular type of feature is selected. 
+
+States and Conditions are declared using DAML elements as follows:
+
+*A simple condition (consisting of only one state):*
+
+```xml
+<conditions>
+  <condition name="aSimpleCondition">
+   <state name="someState"/>
+  </condition>
+</conditions>
+```
+
+*A more complex condition:*
+
+```xml
+<conditions>
+  <condition name="aMoreComplexCondition">
+    <and>
+      <state name="someState"/>
+        <or>
+          <state name="someOtherState"/>
+          <state name="yetAnotherState"/>
+        </or>
+    </and>
+  </condition>
+</conditions>
+```
+
+The above condition evaluates to (someState AND (someOtherState OR yetAnotherState)).
+
+Conditions are defined at the root level in the DAML file—outside the scope of any module block—since they are simply expressions (without an active aspect), and do not need to be associated with any controlling extension; conditions should be considered global in scope. The Boolean operators And, Or, and Not can be combined recursively to form complex conditional expressions if necessary.
+
+Conditions are associated with a particular Plugin using the Condition attribute:
+
+*The specified custom button is enabled only when the condition is true*
+```xml
+<button id="myButton" caption="Respond to state" 
+        className="RespondToStateButton" loadOnClick="true" 
+		smallImage="Images\GenericButtonBlack16.png"
+		largeImage="Images\GenericButtonBlack32.png"
+		condition="myCondition">
+</button>
+```
+
+The states are activated or deactivated using the following API methods
+```C#
+  FrameworkApplication.State.Deactivate(stateID);
+  FrameworkApplication.State.Activate(stateID);
+```
+
+
+**Creating States and Conditions**
 
 There are three basic steps to creating and using states and conditions. 
 
-1. Define the condition (based on a state or combination of states)
+1. Define the condition (based on a state or combination of states) or use an existing [Esri Defined Condition](#using-esri-defined-conditions)
 2. Create a method or property to toggle the state
 3. Link the condition to a UI element 
 
 Use the method or property created in step 2 to modify the state value in response to some application change. This forces the condition to be re-evaluated and the UI to update.
 
 Assume you have an add-in that contains two buttons on the UI. The first is a toggle button that controls the status of the state. The second button responds to the state through a condition.  
-
-[Using Esri Defined Conditions](#using-esri-defined-conditions)
 
 **Step 1**: Define the condition
 

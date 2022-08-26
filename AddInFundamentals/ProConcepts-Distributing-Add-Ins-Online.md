@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 ##### In this topic
@@ -34,44 +34,37 @@ To help you create your own listing, the [Add Items](https://doc.arcgis.com/en/a
 Here is an overview of the basic process:
 
  *  Log into [ArcGIS Online](https://www.arcgis.com/) using the account with which you wish to publish your add-in file.
- *  Go to the **My Content** tab of the content page, click **Add Item** and click **From your computer**.
-     *  Click the **Choose File** button and choose the file on your computer.
-          *  If you choose a Pro add-in, with file extension .esriAddinX, you will be prompted to add tags, and the listing will be created for you to update.
+ *  Go to the **My Content** tab of the content page, click **New Item** and use the default option **Your device**.
+     *  Click the **Your device** button and choose the file on your computer.
+          *  If you choose a Pro add-in, with file extension .esriAddinX, you will be prompted for a name, folder, tags, and summary, and the listing will be created for you to update.  Then click **Save**.
 
-![Distributing Add-Ins Online - ArcGIS Online - 1 ](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%201.jpg)
+
+![Distributing add-ins online - update 1](https://user-images.githubusercontent.com/16566600/164119338-a1ae2f57-c43f-42fe-ad7a-aafd56e29291.jpg)
 
  
-  *  Alternatively, you can also upload a .zip file containing your add-in with supporting files such as documentation and sample code.
+  *  Alternatively, you can also upload a .zip file containing your add-in with supporting files such as documentation and sample code.  Choose from the options available under **Item type**, such as 'Code sample'.  Then choose **Next** and enter the New item options seen above and click **Save**.
 
   *  You can then add information about your add-in listing, such as a summary, description, terms of use, thumbnail image and other details.  See the [Item Details](https://doc.arcgis.com/en/arcgis-online/manage-data/item-details.htm) document for further information.
 
-![Distributing Add-Ins Online - ArcGIS Online - 2](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
+![Distributing Add-Ins Online - ArcGIS Online - 2](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
  
 After entering information for your add-in When you’re ready, you can then Share your add-in and set the sharing level. 
 
-![Distributing Add-Ins Online - ArcGIS Online - 3](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%203.jpg)
+![Distributing Add-Ins Online - ArcGIS Online - 3](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%203.jpg)
 
-Finally, if you have shared with the public sharing level, you can then share your new item listing link as you like, e.g., such as announcing availability in a blog post on the [ArcGIS Pro SDK Group](https://community.esri.com/groups/arcgis-pro-sdk) on GeoNet.
+Finally, if you have shared with the public sharing level, you can then share your new item listing link as you like, e.g., such as announcing availability in a blog post on the [ArcGIS Pro SDK Group](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) on Esri Community.
 
 
 ## ArcGIS Marketplace Listing
 
-If you are an Esri Business Partner, an Esri Emerging Business Partner, or Esri Distributor, you can register to become an ArcGIS Marketplace Provider, and create a listing for your add-in on the [ArcGIS Marketplace](https://marketplace.arcgis.com/).  
+If you are an Esri Business Partner, an Esri Emerging Business Partner, or Esri Distributor, you can register to become an ArcGIS Marketplace Provider, and create a listing for your add-in on the [ArcGIS Marketplace](https://www.esri.com/en-us/arcgis-marketplace/overview).  
 
-The ArcGIS Marketplace allows ArcGIS users to search, discover, and acquire apps, content, solutions, and professional services from Esri’s ecosystem of providers.
+The ArcGIS Marketplace allows ArcGIS users to search, discover, and acquire apps, content, solutions and services.
 
-![Distributing Add-Ins Online - ArcGIS Marketplace](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%204.jpg)
+As a provider, you can create listings for products and solutions that are either available for free or for sale.  Some examples of ArcGIS Pro add-in listings on the Marketplace can be found [**here**](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAdd-In).  
 
-As a provider, you can create listings for products and solutions that are either available for free or for sale.  Some examples of ArcGIS Pro add-in listings on the Marketplace can be found [**here**](https://marketplace.arcgis.com/index.html?start=1&view=grid&sortOrder=desc&sortField=uploaded&type=addin).  
+![Distributing add-ins online - ArcGIS Marketplace](https://user-images.githubusercontent.com/16566600/164121990-b0a3c896-ccdb-4c10-8ac1-2fe7b20548b4.jpg)
 
-Marketplace listings also have the option to provide download and/or e-commerce sales directly from the listing page.  The Marketplace is the place to monetize your add-in and reach ArcGIS users around the world through this global business channel.  
+Marketplace listings also have the option to provide download and/or e-commerce sales directly from the listing page.
 
-The following are links to ArcGIS Marketplace sites for more information on becoming a provider and creating listings:
-
-  *  [Become an ArcGIS Marketplace provider](https://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm)
-  *  [About listings](https://doc.arcgis.com/en/marketplace/provider/about-listings.htm)
-
-
-
-
-
+For more information on getting started, see [Become an ArcGIS Marketplace Provider](https://www.esri.com/en-us/arcgis-marketplace/become-provider).

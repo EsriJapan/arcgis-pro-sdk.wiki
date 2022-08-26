@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
-This ProGuide demonstrates how to create a construction tool with options allowing users to provide values at run-time.  This feature functionality is new at ArcGIS Pro 2.0.   The interface `IEditingCreateToolControl` has been added to allow this feature.  Use this in conjunction with a new daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 
+This ProGuide demonstrates how to create a construction tool with options which allows users to input parameter values to the tool at run-time.  The abstract class `ToolOptionsEmbeddableControl` provides all that is needed to implement this feature.  Use this in conjunction with the daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 
 
 The code used to illustrate this add-in can be found at  [Construction Tool with Options Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
 
@@ -28,6 +28,7 @@ Modify the config.daml file tool item
 * Change the caption to "Buffered Line".
 * Change the categoryRefID to "esri_editing_construction_polygon" indicating you will create polygon features.
 * Change the tooltip heading to "Buffered Line" and the ToolTip text to "Create a polygon with a fixed buffer.".
+* Your tool entry will have a content tag with a guid attribute.  Don't change this attribute. 
 
 ```xaml
 <controls>
@@ -38,6 +39,7 @@ Modify the config.daml file tool item
         loadOnClick="true" 
         smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png">
     <tooltip heading="Buffered Line">Create a polygon with a fixed buffer.<disabledText /></tooltip>
+    <content guid="ad2f2bbd-2185-4cca-a4b4-b137f6bc969a" />    <!-- your guid value will be different -->
   </tool>
 </controls>
 ```
@@ -54,6 +56,8 @@ Modify the BufferedLineTool.cs file as follows
       // Make sure that the tool is correctly registered with the 
       // correct component category type in the daml 
       SketchType = SketchGeometryType.Line;
+
+     ...
     }
 ```
 
@@ -91,13 +95,11 @@ Modify the BufferedLineTool.cs file as follows
 
 Build your add-in.  Debug the add-in.  Open the C:\Data\FeatureTest\FeatureTest.aprx project.  Verify that your construction tool appears on the polygon layer. Activate the tool and create a new polygon feature by sketching a line. 
 
-![ProGuide: Editing - Custom Construction tool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
+![ProGuide: Editing - Custom Construction tool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
 
 **Step 2**
 
-Add the ability to configure the tools buffer distance by using the embeddable control you previously added.  Allowing run-time customizations to construction tools is new at ArcGIS Pro 2.0.  A new daml category has been added `esri_editing_tool_options` in addition to a new interface which needs to be implemented.
-
-The first step is to register the embeddable control as being part of the new tool options category.
+Add the ability to configure the tools buffer distance by using the embeddable control you previously added. The first step is to register the embeddable control as being part of the daml category tool options category - `esri_editing_tool_options`.
 
 Modify the config.daml file 
 * Change the embeddable control BufferedLineToolOptions definition by registering the component with the `esri_editing_tool_options` category rather than the `esri_embeddableControls` category.
@@ -123,128 +125,50 @@ Secondly we need to change the BufferedLineToolOptions view to obtain a buffer d
 </Grid>
  ```
 
-Finally we need to modify the BufferedLineToolOptions view model to implement the `IEditingCreateToolControl` interface, to add a Buffer property and the ability to read and write the buffer distance to the tool options.
+Finally we need to modify the BufferedLineToolOptions view model to inherit from the `ToolOptionsEmbeddableControl` rather than the EmbeddableControl class.  The ToolOptionsEmbeddableControl class provides the ability to read and write properties into a tool's option set. At 2.x the same ability of reading and writing properties to a tool's option set was provided by adding the IEditingCreateToolControl interface to the class definition.
 
-Modify the BufferedLineToolOptionsViewModel.cs file and add the IEditingCreateToolControl to the class definition along with a default implementation.
+Modify the BufferedLineToolOptionsViewModel.cs file and replace the EmbeddableControl class with the ToolOptionsEmbeddableControl class to change the class definition. Override the `IsAutoOpen` and `LoadFromToolOptions` functions to fully implement the class.
 
  ```cs
-internal class BufferedLineToolOptionsViewModel : EmbeddableControl, IEditingCreateToolControl
-{
+  //At 2.x -
+  //internal class BufferedLineToolOptionsViewModel : EmbeddableControl, IEditingCreateToolControl
+  internal class BufferedLineToolOptionsViewModel : ToolOptionsEmbeddableControl
+  {
    ....
 
-    #region IEditingCreateToolControl
-
-    /// <summary>
-    /// Gets the optional icon that will appear in the active template pane as a button selector.  
-    /// If returning null then the Tool's small image that is defined in DAML will be used. 
-    /// </summary>
-    ImageSource IEditingCreateToolControl.ActiveTemplateSelectorIcon => null;
-
-    private bool _isValid;
-    /// <summary>
-    /// Set this flag to indicate if too options are valid and ready for saving.
-    /// </summary>
-    /// <remarks>
-    /// When this IEditingCreateToolControl is being displayed in the Template Properties
-    /// dialog, calling code will use this property to determine if the current Template
-    /// Properties may be saved.
-    /// </remarks>
-    bool IEditingCreateToolControl.IsValid => _isValid;
-
-    private bool _isDirty;
-    /// <summary>
-    /// Set this flag when any tool options have been changed.
-    /// </summary>
-    /// <remaarks>
-    /// When this IEditingCreateToolControl is being displayed in the Template Properties
-    /// dialog, the calling code will use this property to determine if any changes have
-    /// been made.  
-    /// </remaarks>
-    bool IEditingCreateToolControl.IsDirty => _isDirty;
-
-    /// <summary>
-    /// Gets if the contents of this control is auto-Opened in the Active Template Pane when the 
-    /// tool is activated.
-    /// </summary>
-    /// <param name="toolID">the ID of the current tool</param>
-    /// <returns>True the active template pane will be opened to the tool's options view.
-    /// False, nothing in the active template pane changes when the tool is selected.</returns>
-    bool IEditingCreateToolControl.AutoOpenActiveTemplatePane(string toolID)
+    public override bool IsAutoOpen(string toolID)
     {
       return true;
     }
 
-    /// <summary>
-    /// Called just before ArcGIS.Desktop.Framework.Controls.EmbeddableControl.OpenAsync
-    /// when this IEditingCreateToolControl is being used within the ActiveTemplate pane.
-    /// </summary>
-    /// <param name="options">tool options obtained from the template for the given toolID</param>
-    /// <returns>true if the control is to be displayed in the ActiveTemplate pane.. False otherwise</returns>
-    bool IEditingCreateToolControl.InitializeForActiveTemplate(ToolOptions options)
+    protected override Task LoadFromToolOptions()
     {
-      return true;
+      throw new NotImplementedException();
     }
-
-    /// <summary>
-    /// Called just before ArcGIS.Desktop.Framework.Controls.EmbeddableControl.OpenAsync
-    /// when this IEditingCreateToolControl is being used within the Template Properties
-    /// dialog
-    /// </summary>
-    /// <param name="options">tool options obtained from the template for the given toolID</param>
-    /// <returns>true if the control is to be displayed in Template Properties. False otherwise</returns>
-    bool IEditingCreateToolControl.InitializeForTemplateProperties(ToolOptions options)
-    {
-      return false;     // don't show the options in template properties
-    }
-
-    #endregion
-}
+  }
 
  ```
 
-Additional functionality is required for the InitializeForActiveTemplate method. This method is called before the embeddable control is opened within the ActiveTemplate pane allowing you to configure your options view from the values stored with the tool. We will modify the function to the following 
+The IsAutoOpen function indicates whether the tool options view should auto-open in the Active Template pane when the construction tool is activated. The LoadFromToolOptions function is called before the embeddable control is opened within the ActiveTemplate pane allowing you to configure your options view from the values stored with the tool. Add a function InitializeOptions to be called from LoadFromToolOptions. InitializeOptions will be completed in a few steps. 
 
  ```cs
-    bool IEditingCreateToolControl.InitializeForActiveTemplate(ToolOptions options)
+    protected override Task LoadFromToolOptions()
     {
-      // assign the current options
-      ToolOptions = options;
-      // initialize the view
       InitializeOptions();
-      return true;    // true <==> do show me in ActiveTemplate;   false <==> don't show me
+
+      return Task.CompletedTask;
     }
- ```
 
-Take the options passed as the function parameter and assign to an internal variable. Then call the InitializeOptions method to initialize the view.  ToolOptions and the InitializeOptions method are defined as follows
-
- ```cs
-    internal const string BufferOptionName = "Buffer";
-    internal const double DefaultBuffer = 25.0;
-
-    private ToolOptions ToolOptions { get; set; }
     private void InitializeOptions()
     {
-      // no options
-      if (ToolOptions == null)
-        return;
-
-      // if buffer exists in options, retrieve it
-      if (ToolOptions.ContainsKey(BufferOptionName))
-        _buffer = (double)ToolOptions[BufferOptionName];
-      else
-      {
-        // otherwise assign the default value and add to the ToolOptions dictionary
-        _buffer = DefaultBuffer;
-        ToolOptions.Add(BufferOptionName, _buffer);
-        // ensure options are notified that changes have been made
-        NotifyPropertyChanged(BufferOptionName);
-      }
     }
  ```
 
-Finally add a Buffer property to bind to in the xaml.  Make sure that the ToolOptions are modified with the value within the setter.
- 
+Our options contains a Buffer property which will bind in the xaml.  Add this property to the class. When setting the property value, utilize the `SetToolOption` method on the ToolOptionsEmbeddableControl class using a key for the property name.  SetToolOption writes the property key and value into the ToolOptions for the tool. 
+
  ```cs
+    nternal const string BufferOptionName = nameof(Buffer);
+
     // binds in xaml
     private double _buffer;
     public double Buffer
@@ -254,27 +178,31 @@ Finally add a Buffer property to bind to in the xaml.  Make sure that the ToolOp
       {
         if (SetProperty(ref _buffer, value))
         {
-          _isDirty = true;
-          _isValid = true;
-          // add/update the buffer value to the tool options
-          if (!ToolOptions.ContainsKey(BufferOptionName))
-            ToolOptions.Add(BufferOptionName, value);
-          else
-            ToolOptions[BufferOptionName] = value;
-          // ensure options are notified
-          NotifyPropertyChanged(BufferOptionName);
+          IsDirty = true;
+          SetToolOption(BufferOptionName, value);
         }
       }
     }
  ```
 
+Finally complete the InitializeOptions method to retrieve the tool option value and assign to the internal variable _buffer.  Use the `GetToolOption` method using the same property key to retrieve the property value from the ToolOptions.
+
+ ```cs
+    internal const double DefaultBuffer = 25.0;
+
+    private void InitializeOptions()
+    {
+      double? buffer = GetToolOption<double?>(BufferOptionName, DefaultBuffer, null);
+      _buffer = buffer.Value;
+    }
+ ```
 
 **Step 3**
 
 Now that the options view and view model are defined the final step is to link the options to the construction tool. This can be accomplished by the following
 
 Modify the config.daml file 
-* Change the tool definition to include a reference to the options by including a content tag with the `toolOptionsID` attribute. 
+* Change the tool definition to include a reference to the options by adding the `toolOptionsID` attribute to the content tag
 
 ```xaml
 <tool id="ConstructionToolWithOptions_BufferedLineTool" categoryRefID="esri_editing_construction_point" 
@@ -282,13 +210,16 @@ Modify the config.daml file
             loadOnClick="true" 
             smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png">
   <tooltip heading="Buffered Line">Create a polygon with a fixed buffer.<disabledText /></tooltip>
-  <content toolOptionsID="ConstructionToolWithOptions_BufferedLineToolOptions" />
+  <content guid="..." toolOptionsID="ConstructionToolWithOptions_BufferedLineToolOptions" />
 </tool>
 ```
 
-Finally revisit the construction tool (BufferedLineTool.cs) and replace the BufferDistance property with the following
+Return to the BufferedLineTool.cs file.  Replace the previously declared BufferDistance variable with the following to obtain the buffer distance from the user input value on the options view. 
 
 ```cs
+    #region Tool Options
+
+    // get the set of tool options for this tool
     private ReadOnlyToolOptions ToolOptions => CurrentTemplate?.GetToolOptions(ID);
 
     private double BufferDistance
@@ -298,15 +229,19 @@ Finally revisit the construction tool (BufferedLineTool.cs) and replace the Buff
         if (ToolOptions == null)
           return BufferedLineToolOptionsViewModel.DefaultBuffer;
 
+        // get the option value using the option key.
+        // supply a default value if the tool option doesn't exist
         return ToolOptions.GetProperty(BufferedLineToolOptionsViewModel.BufferOptionName, BufferedLineToolOptionsViewModel.DefaultBuffer);
       }
     }
+    #endregion
 ```
 
-Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcGIS Pro.  Open the C:\Data\FeatureTest\FeatureTest.aprx project. Choose the construction tool and see the options page appear.  Enter a buffer distance and sketch a line. See the buffered feature created. Enter a different distance and sketch another line. 
+
+Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcGIS Pro.  Open the C:\Data\FeatureTest\FeatureTest.aprx project. Choose the construction tool and see the options page appear.  Enter a buffer distance and sketch a line. See the buffered feature created. Enter a different distance and sketch another line.   Choose a different construction tool for the template.  Then return to the Buffer Line Tool.  Ensure that your buffer distance is retained.
 
 
-![ProGuide: Editing - Custom Construction tool with Option](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
+![ProGuide: Editing - Custom Construction tool with Option](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
 
 
 Additional examples of this pattern have been included in the sample  [Construction Tool with Options](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).

@@ -7,9 +7,9 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -30,9 +30,9 @@ string batchJobPath = @"C:\Data\Attribute Validation.rbj";
 // Create the item
 await QueuedTask.Run(() =>
 {
-  Item reviewerBatchJobItem = DataReviewerModule.CreateBatchJobItem(batchJobPath);
+  IProjectItem reviewerBatchJobItem = ReviewerUtil.CreateBatchJobProjectItem(batchJobPath);
   if (reviewerBatchJobItem != null)
-    Project.Current.AddItem(reviewerBatchJobItem as IProjectItem);
+    Project.Current.AddItem(reviewerBatchJobItem);
 });
 ```
 ## Result items
@@ -48,11 +48,11 @@ string strReviewerResultsWorkspacePath = @"C:\Data\ReviewerWorkspace.gdb";
 await QueuedTask.Run(() =>
 {
   // Check if the Reviewer workspace contains current Reviewer dataset.
-  if (DataReviewerModule.HasValidReviewerDataset(strReviewerResultsWorkspacePath))
+  if (ReviewerUtil.HasValidReviewerDataset(strReviewerResultsWorkspacePath))
   {
-    Item reviewerResultItem = DataReviewerModule.CreateResultsItem(strReviewerResultsWorkspacePath);
+    IProjectItem reviewerResultItem = ReviewerUtil.CreateResultsProjectItem(strReviewerResultsWorkspacePath);
     if (reviewerResultItem != null)
-      Project.Current.AddItem(reviewerResultItem as IProjectItem);
+      Project.Current.AddItem(reviewerResultItem);
   }
   else
   {

@@ -9,7 +9,6 @@
 * [ArcGISPortalManager: Listen for the Portal Events](ProSnippets-Sharing#arcgisportalmanager-listen-for-the-portal-events)<br>
 * [Portal: Get the Current signed in User from the active portal](ProSnippets-Sharing#portal-get-the-current-signed-in-user-from-the-active-portal)<br>
 * [Portal: Get the "online" portal view for the current user](ProSnippets-Sharing#portal-get-the-online-portal-view-for-the-current-user)<br>
-* [Portal: Get the portal view of online for the current user](ProSnippets-Sharing#portal-get-the-portal-view-of-online-for-the-current-user)<br>
 * [Portal: Get the organization id for the current user](ProSnippets-Sharing#portal-get-the-organization-id-for-the-current-user)<br>
 * [Portal: Get the user content for the active user from the active portal](ProSnippets-Sharing#portal-get-the-user-content-for-the-active-user-from-the-active-portal)<br>
 * [Portal: Download any package items in the user content](ProSnippets-Sharing#portal-download-any-package-items-in-the-user-content)<br>

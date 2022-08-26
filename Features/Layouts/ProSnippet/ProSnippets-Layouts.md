@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -18,13 +18,16 @@ Visual Studio:         2017, 2019
 ### Reference layout project items and their associated layout
 ```cs
 //Reference layout project items and their associated layout.
-//A layout project item is an item that appears in the Layouts folder in the Catalog pane.
+//A layout project item is an item that appears in the Layouts
+//folder in the Catalog pane.
 
 //Reference all the layout project items
-IEnumerable<LayoutProjectItem> layouts = Project.Current.GetItems<LayoutProjectItem>();
+IEnumerable<LayoutProjectItem> layouts = 
+                     Project.Current.GetItems<LayoutProjectItem>();
 
 //Or reference a specific layout project item by name
-LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>()
+                           .FirstOrDefault(item => item.Name.Equals("MyLayout"));
 ```
   
 ### Open a layout project item in a new view
@@ -33,12 +36,13 @@ LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().Fir
 //A layout project item may exist but it may not be open in a view. 
 
 //Reference a layout project item by name
-LayoutProjectItem someLytItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+LayoutProjectItem someLytItem = Project.Current.GetItems<LayoutProjectItem>()
+                          .FirstOrDefault(item => item.Name.Equals("MyLayout"));
 
 //Get the layout associated with the layout project item
 Layout layout = await QueuedTask.Run(() => someLytItem.GetLayout());  //Worker thread
 
-//Create the new pane
+//Create the new pane - call on UI
 ILayoutPane iNewLayoutPane = await ProApp.Panes.CreateLayoutPaneAsync(layout); //GUI thread
 ```
   
@@ -54,7 +58,7 @@ foreach (var pane in ProApp.Panes)
   var layoutPane = pane as ILayoutPane;
   if (layoutPane == null)  //if not a layout view, continue to the next pane
     continue;
-  if (layoutPane.LayoutView.Layout == layout) //if there is a match, activate the view
+  if (layoutPane.LayoutView.Layout == layout) //activate the view
   {
     (layoutPane as Pane).Activate();
     return;
@@ -66,7 +70,8 @@ foreach (var pane in ProApp.Panes)
 ```cs
 //Reference the active layout view.
 
-//Confirm if the current, active view is a layout view.  If it is, do something.
+//Confirm if the current, active view is a layout view.
+//If it is, do something.
 LayoutView activeLayoutView = LayoutView.Active;
 if (activeLayoutView != null)
 {
@@ -79,8 +84,12 @@ if (activeLayoutView != null)
 //Import a pagx into a project.
 
 //Create a layout project item from importing a pagx file
-IProjectItem pagx = ItemFactory.Instance.Create(@"C:\Temp\Layout.pagx") as IProjectItem;
-Project.Current.AddItem(pagx);
+await QueuedTask.Run(() =>
+{
+  IProjectItem pagx = ItemFactory.Instance.Create(
+                            @"C:\Temp\Layout.pagx") as IProjectItem;
+  Project.Current.AddItem(pagx);
+});
 ```
   
 ### Remove a layout project item
@@ -88,7 +97,7 @@ Project.Current.AddItem(pagx);
 //Remove a layout project item.
 
 //Remove the layout fro the project
-Project.Current.RemoveItem(layoutItem);
+await QueuedTask.Run(() => Project.Current.RemoveItem(layoutItem));
 ```
   
 ### Create a new, basic layout and open it
@@ -96,25 +105,26 @@ Project.Current.RemoveItem(layoutItem);
 //Create a new, basic layout and open it.
 
 //Create layout with minimum set of parameters on the worker thread
-Layout newLayout = await QueuedTask.Run<Layout>(() =>
+Layout lyt = await QueuedTask.Run(() =>
 {
-  newLayout = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
+  var newLayout = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
   newLayout.SetName("New 8.5x11 Layout");
   return newLayout;
 });
 
 //Open new layout on the GUI thread
-await ProApp.Panes.CreateLayoutPaneAsync(newLayout);
+await ProApp.Panes.CreateLayoutPaneAsync(lyt);
 ```
   
 ### Create a new layout using a modified CIM and open it
 ```cs
 //Create a new layout using a modified CIM and open it.
-//The CIM exposes additional members that may not be available through the managed API.  
+//The CIM exposes additional members that may not be
+//available through the managed API.  
 //In this example, optional guides are added.
 
 //Create a new CIMLayout on the worker thread
-Layout newCIMLayout = await QueuedTask.Run<Layout>(() =>
+Layout newCIMLayout = await QueuedTask.Run(() =>
 {
   //Set up a CIM page
   CIMPage newPage = new CIMPage
@@ -162,9 +172,9 @@ Layout newCIMLayout = await QueuedTask.Run<Layout>(() =>
   newPage.Guides = guideList.ToArray();
 
   //Construct the new layout using the customized cim definitions
-  newCIMLayout = LayoutFactory.Instance.CreateLayout(newPage);
-  newCIMLayout.SetName("New 8.5x11 Layout");
-  return newCIMLayout;
+  var layout_local = LayoutFactory.Instance.CreateLayout(newPage);
+  layout_local.SetName("New 8.5x11 Layout");
+  return layout_local;
 });
 
 //Open new layout on the GUI thread
@@ -176,7 +186,8 @@ await ProApp.Panes.CreateLayoutPaneAsync(newCIMLayout);
 //Change the layout page size.
 
 //Reference the layout project item
-LayoutProjectItem lytItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+LayoutProjectItem lytItem = Project.Current.GetItems<LayoutProjectItem>()
+                         .FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
   await QueuedTask.Run(() =>
@@ -197,14 +208,509 @@ if (layoutItem != null)
 }
 ```
   
+### ProSnippet Group CIM Graphics and GraphicFactory
+```cs
+```
+  
+### Create Circle Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
 
-## Create Layout Elements
+//Build geometry
+Coordinate2D center = new Coordinate2D(2, 4);
+EllipticArcSegment circle_seg = EllipticArcBuilderEx.CreateCircle(
+  new Coordinate2D(2, 4), 0.5, ArcOrientation.ArcClockwise, null);
+var circle_poly = PolygonBuilderEx.CreatePolygon(PolylineBuilderEx.CreatePolyline(circle_seg));
 
-### Create Element using the CIMElement
+//PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+  ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Dash);
+
+CIMPolygonSymbol circleSym = SymbolFactory.Instance.ConstructPolygonSymbol(
+  ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, outline);
+SymbolFactory.Instance.ConstructPolygonSymbol(null,
+  SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 2));
+
+var circleGraphic = GraphicFactory.Instance.CreateSimpleGraphic(circle_poly, circleSym);
+
+//Make an element to add to GraphicsLayer or Layout
+//var elemInfo = new ElementInfo() { Anchor = Anchor.CenterPoint };
+//GraphicElement cirElm = ElementFactory.Instance.CreateGraphicElement(
+//  container, circleGraphic, "New Circle", true, elemInfo);
+
+```
+  
+### Create Circle Text Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(4.5, 4);
+var eabCir = new EllipticArcBuilderEx(center, 0.5, ArcOrientation.ArcClockwise);
+var cir = eabCir.ToSegment();
+
+var poly = PolygonBuilderEx.CreatePolygon(
+  PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+  ColorFactory.Instance.GreenRGB, 10, "Arial", "Regular");
+string text = "Circle, circle, circle";
+
+var graphic = GraphicFactory.Instance.CreateSimpleTextGraphic(
+  TextType.CircleParagraph, poly, sym, text);
+
+//Make an element to add to GraphicsLayer or Layout
+//var ge = ElementFactory.Instance.CreateGraphicElement(container, graphic,
+//  "New Circle Text", true);
+```
+  
+### Create Bezier Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D pt1 = new Coordinate2D(3.5, 7.5);
+Coordinate2D pt2 = new Coordinate2D(4.16, 8);
+Coordinate2D pt3 = new Coordinate2D(4.83, 7.1);
+Coordinate2D pt4 = new Coordinate2D(5.5, 7.5);
+var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
+var bezSeg = bez.ToSegment();
+Polyline bezPl = PolylineBuilderEx.CreatePolyline(bezSeg, AttributeFlags.AllAttributes);
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+      ColorFactory.Instance.BlackRGB, 24, "Comic Sans MS", "Regular");
+
+var graphic = GraphicFactory.Instance.CreateSimpleTextGraphic(
+  TextType.SplinedText, bezPl, sym, "Splined text");
+
+//Make an element to add to GraphicsLayer or Layout
+//var ge = ElementFactory.Instance.CreateGraphicElement(container, graphic);
+```
+  
+### Create Legend Patch Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+plyCoords.Add(new Coordinate2D(1, 1));
+plyCoords.Add(new Coordinate2D(1.25, 2));
+plyCoords.Add(new Coordinate2D(1.5, 1.1));
+plyCoords.Add(new Coordinate2D(1.75, 2));
+plyCoords.Add(new Coordinate2D(2, 1.1));
+plyCoords.Add(new Coordinate2D(2.25, 2));
+plyCoords.Add(new Coordinate2D(2.5, 1.1));
+plyCoords.Add(new Coordinate2D(2.75, 2));
+plyCoords.Add(new Coordinate2D(3, 1));
+Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+          ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
+CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+          ColorFactory.Instance.RedRGB, SimpleFillStyle.ForwardDiagonal, outline);
+
+var graphic = GraphicFactory.Instance.CreateLegendPatchGraphic(
+            PatchShape.AreaBoundary, poly.Extent, polySym);
+
+//Make an element to add to GraphicsLayer or Layout
+//
+//var elemInfo = new ElementInfo()
+//{
+//  CustomProperties = null,
+//  Anchor = Anchor.LeftMidPoint
+//};
+//var ge = ElementFactory.Instance.CreateGraphicElement(container, graphic,
+//  "New Legend Patch", true, elemInfo);
+```
+  
+### Create Arrow Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plCoords = new List<Coordinate2D>();
+plCoords.Add(new Coordinate2D(1, 8.5));
+plCoords.Add(new Coordinate2D(1.66, 9));
+plCoords.Add(new Coordinate2D(2.33, 8.1));
+plCoords.Add(new Coordinate2D(3, 8.5));
+Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
+
+//Set up the arrow info
+var arrowInfo = new ArrowInfo()
+{
+  ArrowHeadKey = ArrowInfo.DefaultArrowHeadKeys[1],
+  ArrowOnBothEnds = true,
+  ArrowSizePoints = 30,
+  LineWidthPoints = 15
+};
+
+var graphic = GraphicFactory.Instance.CreateArrowGraphic(linePl, arrowInfo);
+
+//Make an element to add to GraphicsLayer or Layout
+//var ge = ElementFactory.Instance.CreateGraphicElement(
+//  container, graphic, "Arrow Line", false);
+```
+  
+### Create Picture Graphic
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(3.5, 1);
+Coordinate2D ur = new Coordinate2D(5.5, 2);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Create and add element to layout
+//string picPath = ApplicationUtilities.BASEPATH + _settings.baseFolder + "irefusetowatchthismovi�.jpg";
+var graphic = GraphicFactory.Instance.CreatePictureGraphic(env.Center, picPath);
+
+//Make an element to add to GraphicsLayer or Layout
+//var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+```
+  
+
+## Create Layout Graphic Elements
+
+### Create Ellipse Graphic Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(2, 2.75);
+var eabElp = new EllipticArcBuilderEx(center, 0, 1, 0.45, 
+                                       ArcOrientation.ArcClockwise);
+var ellipse = eabElp.ToSegment();
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+                                ColorFactory.Instance.GreenRGB, 2.0,
+                        SimpleLineStyle.Dot);
+CIMPolygonSymbol ellipseSym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                         ColorFactory.Instance.GreyRGB, SimpleFillStyle.Vertical, 
+                                                  outline);
+
+var poly = PolygonBuilderEx.CreatePolygon(
+  PolylineBuilderEx.CreatePolyline(ellipse, AttributeFlags.AllAttributes));
+
+var elpElm = ElementFactory.Instance.CreateGraphicElement(
+  container, poly, ellipseSym, "New Ellipse");
+```
+  
+### Create Lasso Line, Freehand Graphic Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plCoords = new List<Coordinate2D>();
+plCoords.Add(new Coordinate2D(1.5, 10.5));
+plCoords.Add(new Coordinate2D(1.25, 9.5));
+plCoords.Add(new Coordinate2D(1, 10.5));
+plCoords.Add(new Coordinate2D(0.75, 9.5));
+plCoords.Add(new Coordinate2D(0.5, 10.5));
+plCoords.Add(new Coordinate2D(0.5, 1));
+plCoords.Add(new Coordinate2D(0.75, 2));
+plCoords.Add(new Coordinate2D(1, 1));
+Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
+
+//Set symbolology, create and add element to layout
+CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
+          ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
+//var graphic = GraphicFactory.Instance.CreateShapeGraphic(linePl, lineSym);
+
+var ge = ElementFactory.Instance.CreateGraphicElement(
+                        container, linePl, lineSym, "New Freehand");
+```
+  
+### Create Lasso Polygon, Freehand Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+plyCoords.Add(new Coordinate2D(1, 1));
+plyCoords.Add(new Coordinate2D(1.25, 2));
+plyCoords.Add(new Coordinate2D(1.5, 1.1));
+plyCoords.Add(new Coordinate2D(1.75, 2));
+plyCoords.Add(new Coordinate2D(2, 1.1));
+plyCoords.Add(new Coordinate2D(2.25, 2));
+plyCoords.Add(new Coordinate2D(2.5, 1.1));
+plyCoords.Add(new Coordinate2D(2.75, 2));
+plyCoords.Add(new Coordinate2D(3, 1));
+Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+            ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
+CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+         ColorFactory.Instance.RedRGB, SimpleFillStyle.ForwardDiagonal, outline);
+
+ElementFactory.Instance.CreateGraphicElement(
+  container, poly, polySym, "New Lasso");
+```
+  
+### Create Line Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plCoords = new List<Coordinate2D>();
+plCoords.Add(new Coordinate2D(1, 8.5));
+plCoords.Add(new Coordinate2D(1.66, 9));
+plCoords.Add(new Coordinate2D(2.33, 8.1));
+plCoords.Add(new Coordinate2D(3, 8.5));
+Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
+
+//Reference a line symbol in a style
+var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
+StyleProjectItem style = ProjectStyles.First(x => x.Name == "ArcGIS 2D");
+var symStyle = style.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Markers")[0];
+CIMLineSymbol lineSym = symStyle.Symbol as CIMLineSymbol;
+lineSym.SetSize(20);
+
+//Set symbolology, create and add element to layout
+//CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
+ElementFactory.Instance.CreateGraphicElement(
+  container, linePl, lineSym, "New Line");
+
+```
+  
+### Create Point Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
+
+//Reference a point symbol in a style
+StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+         .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+SymbolStyleItem symStyleItm = stylePrjItm.SearchSymbols(
+                      StyleItemType.PointSymbol, "City Hall")[0];
+CIMPointSymbol pointSym = symStyleItm.Symbol as CIMPointSymbol;
+pointSym.SetSize(50);
+
+var elemInfo = new ElementInfo()
+{
+  CustomProperties = new List<CIMStringMap>() {
+     new CIMStringMap() { Key = "Key1", Value = "Value1"},
+     new CIMStringMap() { Key = "Key2", Value = "Value2"}
+   },
+  Anchor = Anchor.TopRightCorner,
+  Rotation = 45.0
+};
+
+var graphic = GraphicFactory.Instance.CreateSimpleGraphic(
+                              coord2D.ToMapPoint(), pointSym);
+
+ElementFactory.Instance.CreateGraphicElement(
+  container, graphic, "New Point", true, elemInfo);
+
+```
+  
+### Create Polygon Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+plyCoords.Add(new Coordinate2D(1, 7));
+plyCoords.Add(new Coordinate2D(2, 7));
+plyCoords.Add(new Coordinate2D(2, 6.7));
+plyCoords.Add(new Coordinate2D(3, 6.7));
+plyCoords.Add(new Coordinate2D(3, 6.1));
+plyCoords.Add(new Coordinate2D(1, 6.1));
+Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+  ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.DashDotDot);
+CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+  ColorFactory.Instance.RedRGB, SimpleFillStyle.ForwardDiagonal, outline);
+
+ElementFactory.Instance.CreateGraphicElement(
+  container, poly, polySym, "New Polygon", false);
+
+```
+  
+### Create Rectangle Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(1.0, 4.75);
+Coordinate2D ur = new Coordinate2D(3.0, 5.75);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+  ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
+CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+  ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
+
+var ge = GraphicFactory.Instance.CreateSimpleGraphic(env, polySym);
+var elemInfo = new ElementInfo()
+{
+  Anchor = Anchor.CenterPoint,
+  Rotation = 45.0,
+  CornerRounding = 5.0
+};
+
+ElementFactory.Instance.CreateGraphicElement(
+  container, env, polySym, "New Rectangle", false, elemInfo);
+```
+  
+### Create Bezier Curve Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+//Build geometry
+Coordinate2D pt1 = new Coordinate2D(1, 7.5);
+Coordinate2D pt2 = new Coordinate2D(1.66, 8);
+Coordinate2D pt3 = new Coordinate2D(2.33, 7.1);
+Coordinate2D pt4 = new Coordinate2D(3, 7.5);
+var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
+var bezSeg = bez.ToSegment();
+Polyline bezPl = PolylineBuilderEx.CreatePolyline(bezSeg, AttributeFlags.AllAttributes);
+
+//Set symbology, create and add element to layout
+CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
+  ColorFactory.Instance.RedRGB, 4.0, SimpleLineStyle.DashDot);
+
+ElementFactory.Instance.CreateGraphicElement(container, bezPl, lineSym, "New Bezier");
+
+```
+  
+### Create Graphic Elements
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+plyCoords.Add(new Coordinate2D(1, 7));
+plyCoords.Add(new Coordinate2D(2, 7));
+plyCoords.Add(new Coordinate2D(2, 6.7));
+plyCoords.Add(new Coordinate2D(3, 6.7));
+plyCoords.Add(new Coordinate2D(3, 6.1));
+plyCoords.Add(new Coordinate2D(1, 6.1));
+Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(1.0, 4.75);
+Coordinate2D ur = new Coordinate2D(3.0, 5.75);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Build geometry
+Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
+
+var g1 = GraphicFactory.Instance.CreateSimpleGraphic(poly);
+var g2 = GraphicFactory.Instance.CreateSimpleGraphic(env);
+var g3 = GraphicFactory.Instance.CreateSimpleGraphic(coord2D.ToMapPoint());
+
+var ge = ElementFactory.Instance.CreateGraphicElements(
+  container, new List<CIMGraphic>() { g1, g2, g3 },
+  new List<string>() { "Poly", "Envelope", "MapPoint" },
+  true);
+```
+  
+### Create Graphic Element using CIMGraphic
 ```cs
 //on the QueuedTask
 //Place symbol on the layout
-MapPoint point = MapPointBuilder.CreateMapPoint(new Coordinate2D(9, 1));
+//At 2.x - MapPoint location = MapPointBuilder.CreateMapPoint(
+//                                               new Coordinate2D(9, 1));
+MapPoint location = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
+
+//specify a symbol
+var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
+                      ColorFactory.Instance.GreenRGB);
+
+//create a CIMGraphic 
+var graphic = new CIMPointGraphic()
+{
+  Symbol = pt_symbol.MakeSymbolReference(),
+  Location = location //center of map
+};
+//Or use GraphicFactory
+var graphic2 = GraphicFactory.Instance.CreateSimpleGraphic(location, pt_symbol);
+
+//At 2.x - LayoutElementFactory.Instance.CreateGraphicElement(layout, graphic);
+ElementFactory.Instance.CreateGraphicElement(container, graphic);
+ElementFactory.Instance.CreateGraphicElement(container, graphic2);
+```
+  
+### Create Graphic Element using CIMSymbol
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Place symbol on the layout
+//At 2.x - MapPoint location = MapPointBuilder.CreateMapPoint(
+//                                       new Coordinate2D(9, 1));
+MapPoint location = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
+
+//specify a symbol
+var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
+                      ColorFactory.Instance.GreenRGB);
+//At 2.x -
+//     LayoutElementFactory.Instance.CreateGraphicElement(
+//                                       layout, location, pt_symbol);
+
+ElementFactory.Instance.CreateGraphicElement(container, location, pt_symbol);
+```
+  
+### Bulk Element creation
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//List of Point graphics
+var listGraphics = new List<CIMPointGraphic>();
+var listGraphics2 = new List<CIMPointGraphic>();
+//Symbol
+var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(
+                                    ColorFactory.Instance.BlackRGB);
+//Define size of the array
+int dx = 5;
+int dy = 5;
+MapPoint point = null;
+//Create the List of graphics for the array
+for (int row = 0; row <= dx; ++row)
+{
+  for (int col = 0; col <= dy; ++col)
+  {
+    //At 2.x - point = MapPointBuilder.CreateMapPoint(col, row);
+    point = MapPointBuilderEx.CreateMapPoint(col, row);
+    //create a CIMGraphic 
+    var graphic = new CIMPointGraphic()
+    {
+      Symbol = pointSymbol.MakeSymbolReference(),
+      Location = point
+    };
+    listGraphics.Add(graphic);
+    //Or use GraphicFactory
+    var graphic2 = GraphicFactory.Instance.CreateSimpleGraphic(
+                                  point, pointSymbol) as CIMPointGraphic;
+    listGraphics2.Add(graphic2);
+  }
+}
+//Draw the array of graphics
+//At 2.x - var bulkgraphics =
+//              LayoutElementFactory.Instance.CreateGraphicElements(
+//                                              layout, listGraphics, null);
+
+var bulkgraphics = ElementFactory.Instance.CreateGraphicElements(
+                                                   container, listGraphics);
+var bulkgraphics2 = ElementFactory.Instance.CreateGraphicElements(
+                                                   container, listGraphics2);
+```
+  
+### Create Element using a CIMGraphicElement
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Place symbol on the layout
+//At 2.x - MapPoint point = MapPointBuilder.CreateMapPoint(new Coordinate2D(9, 1));
+MapPoint point = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
 
 //specify a symbol
 var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
@@ -219,68 +725,8 @@ var graphic = new CIMGraphicElement()
     Location = point //A point in the layout
   }
 };
-LayoutElementFactory.Instance.CreateElement(layout, graphic);
-```
-  
-### Create Graphic Element using CIMGraphic
-```cs
-//on the QueuedTask
-//Place symbol on the layout
-MapPoint location = MapPointBuilder.CreateMapPoint(new Coordinate2D(9, 1));
-
-//specify a symbol
-var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
-                      ColorFactory.Instance.GreenRGB);
-
-//create a CIMGraphic 
-var graphic = new CIMPointGraphic()
-{
-  Symbol = pt_symbol.MakeSymbolReference(),
-  Location = location //center of map
-};
-LayoutElementFactory.Instance.CreateGraphicElement(layout, graphic);
-```
-  
-### Create Graphic Element using CIMSymbol
-```cs
-//on the QueuedTask
-//Place symbol on the layout
-MapPoint location = MapPointBuilder.CreateMapPoint(new Coordinate2D(9, 1));
-
-//specify a symbol
-var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
-                      ColorFactory.Instance.GreenRGB);
-LayoutElementFactory.Instance.CreateGraphicElement(layout, location, pt_symbol);
-```
-  
-### Bulk Element creation
-```cs
-//on the QueuedTask
-//List of Point graphics
-var listGraphics = new List<CIMPointGraphic>();
-//Symbol
-var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlackRGB);
-//Define size of the array
-int dx = 5;
-int dy = 5;
-MapPoint point = null;
-//Create the List of graphics for the array
-for (int row = 0; row <= dx; ++row)
-{
-  for (int col = 0; col <= dy; ++col)
-  {
-    point = MapPointBuilder.CreateMapPoint(col, row);
-    //create a CIMGraphic 
-    var graphic = new CIMPointGraphic()
-    {
-      Symbol = pointSymbol.MakeSymbolReference(),
-      Location = point 
-    };
-    listGraphics.Add(graphic);
-  }
-}
-//Draw the array of graphics
-var bulkgraphics = LayoutElementFactory.Instance.CreateGraphicElements(layout, listGraphics, null);
+//At 2.x - LayoutElementFactory.Instance.CreateElement(layout, graphic);
+ElementFactory.Instance.CreateElement(container, graphic);
 ```
   
 ### Create point graphic with symbology
@@ -294,25 +740,35 @@ await QueuedTask.Run(() =>
   Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
 
   //(optionally) Reference a point symbol in a style
-  StyleProjectItem ptStylePrjItm = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
-  SymbolStyleItem ptSymStyleItm = ptStylePrjItm.SearchSymbols(StyleItemType.PointSymbol, "City Hall")[0];
+  StyleProjectItem ptStylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+                                .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  SymbolStyleItem ptSymStyleItm = ptStylePrjItm.SearchSymbols(
+                                         StyleItemType.PointSymbol, "City Hall")[0];
   CIMPointSymbol pointSym = ptSymStyleItm.Symbol as CIMPointSymbol;
   pointSym.SetSize(50);
 
   //Set symbolology, create and add element to layout
 
-  //An alternative simple symbol is also commented out below.  This would elminate the four 
-  //optional lines of code above that reference a style.
+  //An alternative simple symbol is also commented out below.
+  //This would elminate the four optional lines of code above that
+  //reference a style.
 
-  //CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 25.0, SimpleMarkerStyle.Star);  //Alternative simple symbol
-  GraphicElement ptElm = LayoutElementFactory.Instance.CreatePointGraphicElement(layout, coord2D, pointSym);
+  //CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
+  //                  ColorFactory.Instance.RedRGB, 25.0, SimpleMarkerStyle.Star);  
+  //At 2.x - GraphicElement ptElm =
+  //                    LayoutElementFactory.Instance.CreatePointGraphicElement(
+  //                                        layout, coord2D, pointSym);
+
+  GraphicElement ptElm = ElementFactory.Instance.CreateGraphicElement(
+                                 container, coord2D.ToMapPoint(), pointSym);
   ptElm.SetName("New Point");
 });
 ```
   
 ### Create line graphic with symbology
 ```cs
-//Create a simple 2D line graphic and apply an existing line style item as the symbology.
+//Create a simple 2D line graphic and apply an existing line
+//style item as the symbology.
 
 //Construct on the worker thread
 await QueuedTask.Run(() =>
@@ -323,28 +779,39 @@ await QueuedTask.Run(() =>
   plCoords.Add(new Coordinate2D(1.66, 9));
   plCoords.Add(new Coordinate2D(2.33, 8.1));
   plCoords.Add(new Coordinate2D(3, 8.5));
-  Polyline linePl = PolylineBuilder.CreatePolyline(plCoords);
+  //At 2.x - Polyline linePl = PolylineBuilder.CreatePolyline(plCoords);
+  Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
 
   //(optionally) Reference a line symbol in a style
-  StyleProjectItem lnStylePrjItm = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
-  SymbolStyleItem lnSymStyleItm = lnStylePrjItm.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Markers")[0];
+  StyleProjectItem lnStylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+                                .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  SymbolStyleItem lnSymStyleItm = lnStylePrjItm.SearchSymbols(
+                                StyleItemType.LineSymbol, "Line with 2 Markers")[0];
   CIMLineSymbol lineSym = lnSymStyleItm.Symbol as CIMLineSymbol;
   lineSym.SetSize(20);
 
   //Set symbolology, create and add element to layout
 
-  //An alternative simple symbol is also commented out below.  This would elminate the four 
-  //optional lines of code above that reference a style.
+  //An alternative simple symbol is also commented out below.
+  //This would elminate the four optional lines of code above that
+  //reference a style.
+  //
+  //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
+  //         ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);  
+  //At 2.x - GraphicElement lineElm =
+  //        LayoutElementFactory.Instance.CreateLineGraphicElement(
+  //                                            layout, linePl, lineSym);
 
-  //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);  //Alternative simple symbol
-  GraphicElement lineElm = LayoutElementFactory.Instance.CreateLineGraphicElement(layout, linePl, lineSym);
+  GraphicElement lineElm = ElementFactory.Instance.CreateGraphicElement(
+                                              container, linePl, lineSym);
   lineElm.SetName("New Line");
 });
 ```
   
 ### Create rectangle graphic with simple symbology
 ```cs
-//Create a simple 2D rectangle graphic and apply simple fill and outline symbols.
+//Create a simple 2D rectangle graphic and apply simple fill and
+//outline symbols.
 
 //Construct on the worker thread
 await QueuedTask.Run(() =>
@@ -352,17 +819,33 @@ await QueuedTask.Run(() =>
   //Build 2D envelope geometry
   Coordinate2D rec_ll = new Coordinate2D(1.0, 4.75);
   Coordinate2D rec_ur = new Coordinate2D(3.0, 5.75);
-  Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
+  //At 2.x - Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
+  Envelope rec_env = EnvelopeBuilderEx.CreateEnvelope(rec_ll, rec_ur);
 
   //Set symbolology, create and add element to layout
-  CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
-  CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
-  GraphicElement recElm = LayoutElementFactory.Instance.CreateRectangleGraphicElement(layout, rec_env, polySym);
-  recElm.SetName("New Rectangle");
+  CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+    ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
+  CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+    ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
+
+  //At 2.x - GraphicElement recElm =
+  //           LayoutElementFactory.Instance.CreateRectangleGraphicElement(
+  //                                                  layout, rec_env, polySym);
+  //         recElm.SetName("New Rectangle");
+  //
+  GraphicElement recElm = ElementFactory.Instance.CreateGraphicElement(
+    container, rec_env, polySym, "New Rectangle");
+  //Or use Predefined shape
+  GraphicElement recElm2 = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+                            container, PredefinedShape.Rectangle, rec_env, polySym, 
+                            "New Rectangle2");
 });
 ```
   
-### Create text element with basic font properties
+
+## Create Text Graphic Elements
+
+### Create Point Text Element 1
 ```cs
 //Create a simple point text element and assign basic symbology and text settings.
 
@@ -373,20 +856,35 @@ await QueuedTask.Run(() =>
   Coordinate2D coord2D = new Coordinate2D(3.5, 10);
 
   //Set symbolology, create and add element to layout
-  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
+  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+                ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
   string textString = "Point text";
-  GraphicElement ptTxtElm = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, coord2D, textString, sym);
-  ptTxtElm.SetName("New Point Text");
+  //At 2.x - GraphicElement ptTxtElm =
+  //         LayoutElementFactory.Instance.CreatePointTextGraphicElement(
+  //                           layout, coord2D, textString, sym);
+  //ptTxtElm.SetName("New Point Text");
+  //ptTxtElm.SetAnchor(Anchor.CenterPoint);
+  //ptTxtElm.SetX(4.5);
+  //ptTxtElm.SetY(9.5);
+  //ptTxtElm.SetRotation(45);
+
+  //use ElementInfo to set placement properties during create
+  var elemInfo = new ElementInfo()
+  {
+    Anchor = Anchor.CenterPoint,
+    Rotation = 45
+  };
+  var ptTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
+    container, TextType.PointText, coord2D.ToMapPoint(), sym, textString,
+                       "New Point Text", true, elemInfo);
 
   //Change additional text properties
-  ptTxtElm.SetAnchor(Anchor.CenterPoint);
   ptTxtElm.SetX(4.5);
   ptTxtElm.SetY(9.5);
-  ptTxtElm.SetRotation(45);
 });
 ```
   
-### Create rectangle text with more advanced symbol settings
+### Create Rectangle Paragraph Text Element 1
 ```cs
 //Create rectangle text with background and border symbology.  
 
@@ -401,22 +899,320 @@ await QueuedTask.Run(() =>
   plyCoords.Add(new Coordinate2D(5.5, 6.7));
   plyCoords.Add(new Coordinate2D(5.5, 6.1));
   plyCoords.Add(new Coordinate2D(3.5, 6.1));
-  Polygon poly = PolygonBuilder.CreatePolygon(plyCoords);
+  //At 2.x - Polygon poly = PolygonBuilder.CreatePolygon(plyCoords);
+  Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
   //Set symbolology, create and add element to layout
   //Also notice how formatting tags are using within the text string.
-  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
-  string text = "Some Text String that is really long and is <BOL>forced to wrap to other lines</BOL> so that we can see the effects." as String;
-  GraphicElement polyTxtElm = LayoutElementFactory.Instance.CreatePolygonParagraphGraphicElement(layout, poly, text, sym);
-  polyTxtElm.SetName("New Polygon Text");
+  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+                    ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
+  string text = "Some Text String that is really long and is " +
+                "<BOL>forced to wrap to other lines</BOL> so that " +
+                "we can see the effects." as String;
+  //At 2.x - GraphicElement polyTxtElm =
+  //           LayoutElementFactory.Instance.CreatePolygonParagraphGraphicElement(
+  //                                      layout, poly, text, sym);
+  //         polyTxtElm.SetName("New Polygon Text");
+
+  GraphicElement polyTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
+    container, TextType.RectangleParagraph, poly, sym, text, "Polygon Paragraph");
 
   //(Optionally) Modify paragraph border 
   CIMGraphic polyTxtGra = polyTxtElm.GetGraphic();
   CIMParagraphTextGraphic cimPolyTxtGra = polyTxtGra as CIMParagraphTextGraphic;
   cimPolyTxtGra.Frame.BorderSymbol = new CIMSymbolReference();
-  cimPolyTxtGra.Frame.BorderSymbol.Symbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.GreyRGB, 1.0, SimpleLineStyle.Solid);
+  cimPolyTxtGra.Frame.BorderSymbol.Symbol =
+               SymbolFactory.Instance.ConstructLineSymbol(
+                          ColorFactory.Instance.GreyRGB, 1.0, SimpleLineStyle.Solid);
   polyTxtElm.SetGraphic(polyTxtGra);
 });
+```
+  
+### Create a Dynamic Point Text Element
+```cs
+//Create a dynamic text element.
+
+//Set the string with tags and the location
+String title = @"<dyn type = ""page"" property = ""name"" />";
+Coordinate2D llTitle = new Coordinate2D(6, 2.5);
+
+//Construct element on worker thread
+await QueuedTask.Run(() =>
+{
+  //Create with default text properties
+  //At 2.x - TextElement titleGraphics =
+  //          LayoutElementFactory.Instance.CreatePointTextGraphicElement(
+  //                                  layout, llTitle, null) as TextElement;
+  TextElement titleGraphics = ElementFactory.Instance.CreateTextGraphicElement(
+                container, TextType.PointText, llTitle.ToMapPoint()) as TextElement;
+
+  //Modify the text properties
+  titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
+});
+```
+  
+### Create Point Text Element 2
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D coord2D = new Coordinate2D(3.5, 10);
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+  ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
+string textString = "Point text";
+
+var elemInfo = new ElementInfo() { Anchor = Anchor.BottomLeftCorner };
+GraphicElement ptTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
+  container, TextType.PointText, coord2D.ToMapPoint(), sym, textString,
+  "New Point Text", true, elemInfo);
+
+```
+  
+### Create Polygon Paragraph Text Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+plyCoords.Add(new Coordinate2D(3.5, 7));
+plyCoords.Add(new Coordinate2D(4.5, 7));
+plyCoords.Add(new Coordinate2D(4.5, 6.7));
+plyCoords.Add(new Coordinate2D(5.5, 6.7));
+plyCoords.Add(new Coordinate2D(5.5, 6.1));
+plyCoords.Add(new Coordinate2D(3.5, 6.1));
+Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+     ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
+string text = "Some text string that is really long and " +
+              "<BOL>wraps to other lines</BOL>" +
+              " so that we can see the effects.";
+
+var ge = ElementFactory.Instance.CreateTextGraphicElement(
+  container, TextType.PolygonParagraph, poly, sym, text,
+        "New Polygon Text", true);
+```
+  
+### Create Rectangle Paragraph Text Element 2
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(3.5, 4.75);
+Coordinate2D ur = new Coordinate2D(5.5, 5.75);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+           ColorFactory.Instance.WhiteRGB, 10, "Arial", "Regular");
+string text = "Some text string that is really long and " +
+              "<BOL>wraps to other lines</BOL>" +
+              " so that we can see the effects.";
+
+//(Optionally) Modify border and background with 50% transparency 
+//CIMGraphic recTxtGra = recTxtElm.Graphic;
+//CIMParagraphTextGraphic cimRecTxtGra = recTxtGra as CIMParagraphTextGraphic;
+//CIMSymbolReference cimRecTxtBorder = cimRecTxtGra.Frame.BorderSymbol;
+//
+//CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
+//                    ColorFactory.Instance.BlackRGB, 1.0, SimpleLineStyle.Solid);
+//cimRecTxtBorder.Symbol = lineSym;
+//
+//CIMSymbolReference cimRecTxtBkgrd = cimRecTxtGra.Frame.BackgroundSymbol;
+//CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
+//                            ColorFactory.Instance.GreyRGB, SimpleFillStyle.Solid);
+//
+//CIMColor symCol = polySym.GetColor(IElementContainer container);
+//symCol.SetAlphaValue(50);
+//cimRecTxtBkgrd.Symbol = polySym;
+//recTxtElm.SetGraphic(recTxtGra);
+
+var ge = ElementFactory.Instance.CreateTextGraphicElement(container,
+            TextType.RectangleParagraph, env, sym, text, "New Rectangle Text");
+```
+  
+### Create Circle Text Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(4.5, 4);
+var eabCir = new EllipticArcBuilderEx(center, 0.5, ArcOrientation.ArcClockwise);
+var cir = eabCir.ToSegment();
+
+var poly = PolygonBuilderEx.CreatePolygon(
+  PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+                ColorFactory.Instance.GreenRGB, 10, "Arial", "Regular");
+string text = "Circle, circle, circle";
+
+GraphicElement cirTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
+  container, TextType.CircleParagraph, poly, sym, text, "New Circle Text", false);
+
+```
+  
+### Create Bezier Text Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D pt1 = new Coordinate2D(3.5, 7.5);
+Coordinate2D pt2 = new Coordinate2D(4.16, 8);
+Coordinate2D pt3 = new Coordinate2D(4.83, 7.1);
+Coordinate2D pt4 = new Coordinate2D(5.5, 7.5);
+var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
+var bezSeg = bez.ToSegment();
+Polyline bezPl = PolylineBuilderEx.CreatePolyline(bezSeg, AttributeFlags.AllAttributes);
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+  ColorFactory.Instance.BlackRGB, 24, "Comic Sans MS", "Regular");
+
+var ge = ElementFactory.Instance.CreateTextGraphicElement(
+  container, TextType.SplinedText, bezPl, sym, "this is the bezier text",
+        "New Bezier Text", true, new ElementInfo() { Anchor = Anchor.CenterPoint });
+
+```
+  
+### Create Ellipse Text Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(4.5, 2.75);
+var eabElp = new EllipticArcBuilderEx(center, 0, 1, 0.45, ArcOrientation.ArcClockwise);
+var ellipse = eabElp.ToSegment();
+
+var poly = PolygonBuilderEx.CreatePolygon(
+  PolylineBuilderEx.CreatePolyline(ellipse, AttributeFlags.AllAttributes));
+
+//Set symbolology, create and add element to layout
+CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
+                      ColorFactory.Instance.BlueRGB, 10, "Arial", "Regular");
+string text = "Ellipse, ellipse, ellipse";
+
+GraphicElement ge = ElementFactory.Instance.CreateTextGraphicElement(
+  container, TextType.PolygonParagraph, poly, sym, text, "New Ellipse Text", false);
+
+```
+  
+
+## Create Predefined Shapes And Arrows
+
+### Create Predefined Shape Graphic Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//PredefinedShape shapeType =
+//              PredefinedShape.Circle | Cloud | Cross |Circle | Triangle | ... ;
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(4, 2.5);
+Coordinate2D ur = new Coordinate2D(6, 4.5);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+var outline = SymbolFactory.Instance.ConstructStroke(
+                ColorFactory.Instance.BlueRGB, 2);
+var poly_sym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                 null, outline);
+
+var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+                       container, shapeType, env.Center, env.Width, env.Height, 
+                        poly_sym, shapeType.ToString(), true);
+
+```
+  
+### Create Predefined Shape Graphic Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(6.5, 7);
+Coordinate2D ur = new Coordinate2D(9, 9);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+var outline = SymbolFactory.Instance.ConstructStroke(
+                ColorFactory.Instance.GreenRGB, 2);
+var poly_sym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                 null, outline);
+
+var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+  container, PredefinedShape.RoundedRectangle, env, poly_sym, "Rounded Rect", true);
+```
+  
+### Create Predefined Shape Graphic Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(2, 2.75);
+var eabElp = new EllipticArcBuilderEx(
+                         center, 0, 1, 0.45, ArcOrientation.ArcClockwise);
+var ellipse = eabElp.ToSegment();
+
+//Set symbolology, create and add element to layout
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
+                      ColorFactory.Instance.GreenRGB, 2.0, SimpleLineStyle.Dot);
+CIMPolygonSymbol ellipseSym = SymbolFactory.Instance.ConstructPolygonSymbol(
+                 ColorFactory.Instance.GreyRGB, SimpleFillStyle.Vertical, outline);
+
+var poly = PolygonBuilderEx.CreatePolygon(
+  PolylineBuilderEx.CreatePolyline(ellipse, AttributeFlags.AllAttributes));
+
+var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
+  container, PredefinedShape.Ellipse, poly.Extent.Center, 0, 0, ellipseSym, 
+  "New Ellipse2", false, new ElementInfo() { Anchor = Anchor.TopRightCorner });
+```
+  
+### Create Line Arrow Element
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+List<Coordinate2D> plCoords = new List<Coordinate2D>();
+plCoords.Add(new Coordinate2D(1, 8.5));
+plCoords.Add(new Coordinate2D(1.66, 9));
+plCoords.Add(new Coordinate2D(2.33, 8.1));
+plCoords.Add(new Coordinate2D(3, 8.5));
+Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
+
+var arrowInfo = new ArrowInfo()
+{
+  ArrowHeadKey = ArrowInfo.DefaultArrowHeadKeys[8],
+  ArrowOnBothEnds = true,
+  ArrowSizePoints = 24,
+  LineWidthPoints = 12
+};
+
+//Create and add element to layout
+GraphicElement lineElm = ElementFactory.Instance.CreateArrowGraphicElement(
+  container, linePl, arrowInfo, "Arrow Line", true, 
+                            new ElementInfo() { Rotation = 15.0 });
+//lineElm.SetName("New Line");
+
+```
+  
+
+## Picture Elements
+
+### Create Picture Graphic Element using CIMSymbol
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(0.5, 1);
+Coordinate2D ur = new Coordinate2D(2.5, 2);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Create and add element to layout
+//string picPath = ApplicationUtilities.BASEPATH + _settings.baseFolder + "irefusetowatchthismovi�.jpg";
+var pic_gr = ElementFactory.Instance.CreatePictureGraphicElement(
+  layout, env.Center, picPath, "New Picture", true, new ElementInfo() { Anchor = Anchor.CenterPoint });
 ```
   
 ### Create a new picture element with advanced symbol settings
@@ -429,28 +1225,41 @@ await QueuedTask.Run(() =>
   //Build 2D envelope geometry
   Coordinate2D pic_ll = new Coordinate2D(6, 1);
   Coordinate2D pic_ur = new Coordinate2D(8, 2);
-  Envelope env = EnvelopeBuilder.CreateEnvelope(pic_ll, pic_ur);
+  //At 2.x - Envelope env = EnvelopeBuilder.CreateEnvelope(pic_ll, pic_ur);
+  Envelope env = EnvelopeBuilderEx.CreateEnvelope(pic_ll, pic_ur);
 
   //Create and add element to layout
   string picPath = @"C:\Temp\WhitePass.jpg";
-  GraphicElement picElm = LayoutElementFactory.Instance.CreatePictureGraphicElement(layout, env, picPath);
-  picElm.SetName("New Picture");
+  //At 2.x - GraphicElement picElm =
+  //    LayoutElementFactory.Instance.CreatePictureGraphicElement(
+  //                                             layout, env, picPath);
+  //         picElm.SetName("New Picture");
+  //
+  GraphicElement picElm = ElementFactory.Instance.CreatePictureGraphicElement(
+                                       layout, env, picPath, "New Picture");
 
   //(Optionally) Modify the border and shadow 
   CIMGraphic picGra = picElm.GetGraphic();
   CIMPictureGraphic cimPicGra = picGra as CIMPictureGraphic;
   cimPicGra.Frame.BorderSymbol = new CIMSymbolReference();
-  cimPicGra.Frame.BorderSymbol.Symbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
+  cimPicGra.Frame.BorderSymbol.Symbol =
+        SymbolFactory.Instance.ConstructLineSymbol(
+               ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
 
   cimPicGra.Frame.ShadowSymbol = new CIMSymbolReference();
-  cimPicGra.Frame.ShadowSymbol.Symbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.BlackRGB, SimpleFillStyle.Solid);
+  cimPicGra.Frame.ShadowSymbol.Symbol =
+              SymbolFactory.Instance.ConstructPolygonSymbol(
+                    ColorFactory.Instance.BlackRGB, SimpleFillStyle.Solid);
 
   //Update the element
   picElm.SetGraphic(picGra);
 });
 ```
   
-### Create a map frame and zoom to a bookmark
+
+## Create MapFrame and Surrounds
+
+### Create Map Frame and Set Camera
 ```cs
 //Create a map frame and set its camera by zooming to the extent of an existing bookmark.
 
@@ -460,55 +1269,30 @@ await QueuedTask.Run(() =>
   //Build 2D envelope geometry
   Coordinate2D mf_ll = new Coordinate2D(6.0, 8.5);
   Coordinate2D mf_ur = new Coordinate2D(8.0, 10.5);
-  Envelope mf_env = EnvelopeBuilder.CreateEnvelope(mf_ll, mf_ur);
+  //At 2.x - Envelope mf_env = EnvelopeBuilder.CreateEnvelope(mf_ll, mf_ur);
+  Envelope mf_env = EnvelopeBuilderEx.CreateEnvelope(mf_ll, mf_ur);
 
   //Reference map, create MF and add to layout
-  MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map"));
+  MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>()
+                       .FirstOrDefault(item => item.Name.Equals("Map"));
   Map mfMap = mapPrjItem.GetMap();
-  Bookmark bookmark = mfMap.GetBookmarks().FirstOrDefault(b => b.Name == "Great Lakes");
+  Bookmark bookmark = mfMap.GetBookmarks().FirstOrDefault(
+                        b => b.Name == "Great Lakes");
 
-  MapFrame mfElm = LayoutElementFactory.Instance.CreateMapFrame(layout, mf_env, mfMap);
-  mfElm.SetName("New Map Frame");
+  //At 2.x - MapFrame mfElm =
+  //                  LayoutElementFactory.Instance.CreateMapFrame(
+  //                                             layout, mf_env, mfMap);
+  //         mfElm.SetName("New Map Frame");
+  //
+  MapFrame mfElm = ElementFactory.Instance.CreateMapFrameElement(
+                       layout, mf_env, mfMap, "New Map Frame");
 
   //Zoom to bookmark
   mfElm.SetCamera(bookmark);
 });
 ```
   
-### Apply a background color to a MapFrame element
-```cs
-//Apply a background color to the map frame element using the CIM.
-
-//Perform on the worker thread
-await QueuedTask.Run(() =>
-{
-  //Get the layout
-  var myLayout = Project.Current.GetItems<LayoutProjectItem>()?.First().GetLayout();
-  if (myLayout == null) return;
-
-  //Get the map frame in the layout
-  MapFrame mapFrame = myLayout.FindElement("New Map Frame") as MapFrame;
-  if (mapFrame == null)
-  {
-    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Map frame not found", "WARNING");
-    return;
-  }
-
-  //Get the map frame's definition in order to modify the background.
-  var mapFrameDefn = mapFrame.GetDefinition() as CIMMapFrame;
-
-  //Construct the polygon symbol to use to create a background
-  var polySymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.BlueRGB, SimpleFillStyle.Solid);
-
-  //Set the background
-  mapFrameDefn.GraphicFrame.BackgroundSymbol = polySymbol.MakeSymbolReference();
-
-  //Set the map frame definition
-  mapFrame.SetDefinition(mapFrameDefn);
-});
-```
-  
-### Create a legend for a specific map frame
+### Create Legend
 ```cs
 //Create a legend for an associated map frame.
 
@@ -518,150 +1302,93 @@ await QueuedTask.Run(() =>
   //Build 2D envelope geometry
   Coordinate2D leg_ll = new Coordinate2D(6, 2.5);
   Coordinate2D leg_ur = new Coordinate2D(8, 4.5);
-  Envelope leg_env = EnvelopeBuilder.CreateEnvelope(leg_ll, leg_ur);
+  //At 2.x - Envelope leg_env = EnvelopeBuilder.CreateEnvelope(leg_ll, leg_ur);
+  Envelope leg_env = EnvelopeBuilderEx.CreateEnvelope(leg_ll, leg_ur);
 
   //Reference MF, create legend and add to layout
   MapFrame mapFrame = layout.FindElement("New Map Frame") as MapFrame;
   if (mapFrame == null)
   {
-    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Map frame not found", "WARNING");
+    //TODO handle null map frame
     return;
   }
-  Legend legendElm = LayoutElementFactory.Instance.CreateLegend(layout, leg_env, mapFrame);
-  legendElm.SetName("New Legend");
+  //At 2.x - Legend legendElm = LayoutElementFactory.Instance.CreateLegend(
+  //                                               layout, leg_env, mapFrame);
+  //         legendElm.SetName("New Legend"); 
+  var legendInfo = new LegendInfo()
+  {
+    MapFrameName = mapFrame.Name
+  };
+  Legend legendElm = ElementFactory.Instance.CreateMapSurroundElement(
+                      layout, leg_env, legendInfo, "New Legend") as Legend;
 });
 ```
   
-### Creating empty group elements
-```cs
-//Create an empty group element at the root level of the contents pane
-
-//Create on worker thread
-await QueuedTask.Run(() =>
-{
-  GroupElement grp1 = LayoutElementFactory.Instance.CreateGroupElement(layout);
-  grp1.SetName("Group");
-});
-
-// *** or ***
-
-//Create a group element inside another group element
-
-//Find an existing group element
-GroupElement existingGroup = layout.FindElement("Group") as GroupElement;
-
-//Create on worker thread
-await QueuedTask.Run(() =>
-{
-  GroupElement grp2 = LayoutElementFactory.Instance.CreateGroupElement(existingGroup);
-  grp2.SetName("Group in Group");
-});
-```
-  
-### Create a group element with elements
-```cs
-//Create a group with a list of elements at the root level of the contents pane.
-
-//Find an existing elements
-Element scaleBar = layout.FindElement("Scale Bar") as Element;
-Element northArrow = layout.FindElement("North Arrow") as Element;
-Element legend = layout.FindElement("Legend") as Element;
-
-//Construct a list and add the elements
-List<Element> elmList = new List<Element>
-{
-  scaleBar,
-  northArrow,
-  legend
-};
-
-//Perform on the worker thread
-await QueuedTask.Run(() =>
-{
-  GroupElement groupWithListOfElementsAtRoot = LayoutElementFactory.Instance.CreateGroupElement(layout, elmList);
-  groupWithListOfElementsAtRoot.SetName("Group with list of elements at root");
-});
-
-
-// *** or ***
-
-
-//Create a group using a list of element names at the root level of the contents pane.
-
-//List of element names
-var elmNameList = new[] { "Table Frame", "Chart Frame" };
-
-//Perform on the worker thread
-await QueuedTask.Run(() =>
-{
-  GroupElement groupWithListOfElementNamesAtRoot = LayoutElementFactory.Instance.CreateGroupElement(layout, elmNameList);
-  groupWithListOfElementNamesAtRoot.SetName("Group with list of element names at root");
-});
-```
-  
-### Create a scale bar using a style
+### Create Scale Bar From StyleItem
 ```cs
 //Create a scale bar using a style.
 
 //Search for a style project item by name
-StyleProjectItem arcgis_2dStyle = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+StyleProjectItem arcgis_2dStyle = Project.Current.GetItems<StyleProjectItem>()
+                            .First(si => si.Name == "ArcGIS 2D");
 
 //Construct on the worker thread
 await QueuedTask.Run(() =>
 {
   //Reference the specific scale bar by name 
-  ScaleBarStyleItem scaleBarItem = arcgis_2dStyle.SearchScaleBars("Double Alternating Scale Bar").FirstOrDefault();
+  ScaleBarStyleItem scaleBarItem = arcgis_2dStyle.SearchScaleBars(
+                     "Double Alternating Scale Bar").FirstOrDefault();
 
   //Reference the map frame and define the location
   MapFrame myMapFrame = layout.FindElement("Map Frame") as MapFrame;
   Coordinate2D coord2D = new Coordinate2D(10.0, 7.0);
 
   //Construct the scale bar
-  LayoutElementFactory.Instance.CreateScaleBar(layout, coord2D, myMapFrame, scaleBarItem);
+  //At 2.x - LayoutElementFactory.Instance.CreateScaleBar(
+  //             layout, coord2D, myMapFrame, scaleBarItem);
+  var sbarInfo = new ScaleBarInfo()
+  {
+    MapFrameName = myMapFrame.Name,
+    ScaleBarStyleItem = scaleBarItem
+  };
+  ElementFactory.Instance.CreateMapSurroundElement(
+          layout, coord2D.ToMapPoint(), sbarInfo);
 });
 ```
   
-### Create a north arrow using a style
+### Create North Arrow From StyleItem 1
 ```cs
 //Create a north arrow using a style.
 
 //Search for a style project item by name
-StyleProjectItem arcgis2dStyles = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+StyleProjectItem arcgis2dStyles = Project.Current.GetItems<StyleProjectItem>()
+                  .First(si => si.Name == "ArcGIS 2D");
 
 //Construct on the worker thread
-await QueuedTask.Run(() => 
+await QueuedTask.Run(() =>
 {
-  NorthArrowStyleItem naStyleItem = arcgis2dStyles.SearchNorthArrows("ArcGIS North 13").FirstOrDefault();
+  NorthArrowStyleItem naStyleItem = arcgis2dStyles.SearchNorthArrows(
+                "ArcGIS North 13").FirstOrDefault();
 
   //Reference the map frame and define the location
   MapFrame newFrame = layout.FindElement("New Map Frame") as MapFrame;
   Coordinate2D nArrow = new Coordinate2D(6, 2.5);
-  
+
   //Construct the north arrow
-  var newNorthArrow = LayoutElementFactory.Instance.CreateNorthArrow(layout, nArrow, newFrame, naStyleItem);
+  //At 2.x - var newNorthArrow = LayoutElementFactory.Instance.CreateNorthArrow(
+  //                        layout, nArrow, newFrame, naStyleItem);
+
+  var naInfo = new NorthArrowInfo()
+  {
+    MapFrameName = newFrame.Name,
+    NorthArrowStyleItem = naStyleItem
+  };
+  var newNorthArrow = ElementFactory.Instance.CreateMapSurroundElement(
+                          layout, nArrow.ToMapPoint(), naInfo);
 });
 ```
   
-### Create a dynamic text element
-```cs
-//Create a dynamic text element.
-
-//Set the string with tags and the location
-String title = @"<dyn type = ""page"" property = ""name"" />";
-Coordinate2D llTitle = new Coordinate2D(6, 2.5);
-
-//Construct element on worker thread
-await QueuedTask.Run(() =>
-{
-  //Create with default text properties
-  TextElement titleGraphics = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, llTitle, null) as TextElement;
-
-  //Modify the text properties
-  titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
-});
-```
-  
-### Create a table frame
+### Create Table Frame
 ```cs
 //Create a table frame.
 
@@ -671,18 +1398,296 @@ await QueuedTask.Run(() =>
   //Build 2D envelope geometry
   Coordinate2D rec_ll = new Coordinate2D(1.0, 3.5);
   Coordinate2D rec_ur = new Coordinate2D(7.5, 4.5);
-  Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
+  //At 2.x - Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
+  Envelope rec_env = EnvelopeBuilderEx.CreateEnvelope(rec_ll, rec_ur);
 
   //Reference map frame and layer
   MapFrame mf = layout.FindElement("Map Frame") as MapFrame;
-  Map m = mf.Map;
-  FeatureLayer lyr = m.FindLayers("GreatLakes").First() as FeatureLayer;
+  FeatureLayer lyr = mf.Map.FindLayers("GreatLakes").First() as FeatureLayer;
 
   //Build fields list
   var fields = new[] { "NAME", "Shape_Area", "Shape_Length" };
 
   //Construct the table frame
-  TableFrame tabFrame = LayoutElementFactory.Instance.CreateTableFrame(layout, rec_env, mf, lyr, fields);
+  //At 2.x - TableFrame tabFrame = LayoutElementFactory.Instance.CreateTableFrame(
+  //              layout, rec_env, mf, lyr, fields);
+
+  var tableFrameInfo = new TableFrameInfo()
+  {
+    FieldNames = fields,
+    MapFrameName = mf.Name,
+    MapMemberUri = lyr.URI
+  };
+  var tabFrame = ElementFactory.Instance.CreateMapSurroundElement(
+    layout, rec_env, tableFrameInfo) as TableFrame;
+});
+```
+  
+### Create Map Frame 1
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(2.0, 4.5);
+Coordinate2D ur = new Coordinate2D(4.0, 6.5);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Reference map, create MF and add to layout
+//var map = MapView.Active.Map;
+//var map = mapProjectItem.GetMap();
+//...
+
+MapFrame mfElm = ElementFactory.Instance.CreateMapFrameElement(
+                                                layout, env, map);
+```
+  
+### Create Map Frame 2
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(4.0, 2.5);
+Coordinate2D ur = new Coordinate2D(7.0, 5.5);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Reference map, create MF and add to layout
+//var map = MapView.Active.Map;
+//var map = mapProjectItem.GetMap();
+//...
+MapFrame mfElm = ElementFactory.Instance.CreateMapFrameElement(
+  layout, env.Center, map);
+```
+  
+### Create Legend 2
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(6, 2.5);
+Coordinate2D ur = new Coordinate2D(8, 4.5);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Reference MF, create legend and add to layout
+MapFrame mf = layout.FindElement(mapFrameName) as MapFrame;
+var surroundInfo = new LegendInfo()
+{
+  MapFrameName = mf.Name
+};
+
+var legendElm = ElementFactory.Instance.CreateMapSurroundElement(
+  layout, env.Center, surroundInfo) as Legend;
+legendElm.SetName("New Legend");
+```
+  
+### Create North Arrow From StyleItem 2
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D center = new Coordinate2D(7, 5.5);
+
+//Reference a North Arrow in a style
+StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+                               .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+NorthArrowStyleItem naStyleItm = stylePrjItm.SearchNorthArrows(
+                                       "ArcGIS North 10")[0];
+
+//Reference MF, create north arrow and add to layout 
+//var mf = container.FindElement("New Map Frame") as MapFrame;
+var mf = layout.FindElement(MapFrameName) as MapFrame;
+var narrow_info = new NorthArrowInfo()
+{
+  MapFrameName = mf.Name,
+  NorthArrowStyleItem = naStyleItm
+};
+var arrowElm = (NorthArrow)ElementFactory.Instance.CreateMapSurroundElement(
+  layout, center.ToMapPoint(), narrow_info) as NorthArrow;
+arrowElm.SetName("New North Arrow");
+arrowElm.SetHeight(1.75);
+arrowElm.SetX(7);
+arrowElm.SetY(6);
+```
+  
+### Create Table Frame
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(1, 1);
+Coordinate2D ur = new Coordinate2D(4, 4);
+Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+var tableFrameInfo = new TableFrameInfo()
+{
+  MapFrameName = mapFrameName,
+  MapMemberUri = uri
+};
+var attribs = new List<CIMStringMap>();
+for (int i = 1; i < 6; i++)
+{
+  attribs.Add(new CIMStringMap
+  {
+    Key = $"Key {i}",
+    Value = $"Value {i}"
+  });
+}
+var elemInfo = new ElementInfo()
+{
+  CustomProperties = attribs
+};
+var tableFrameElem = ElementFactory.Instance.CreateMapSurroundElement(
+                              layout, env.Center, tableFrameInfo,
+                              "New Table Frame", false, elemInfo) as TableFrame;
+```
+  
+### Create Scale Bar
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(5.0, 6);
+Coordinate2D ur = new Coordinate2D(6.0, 7);
+Envelope sbEnv = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Reference a Scale Bar in a style
+StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+              .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+             "Alternating Scale Bar 1")[0];
+//ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+//                                   "Double Alternating Scale Bar 1")[0];
+//ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+//                                    "Hollow Scale Bar 1")[0];
+
+//Create Scale Bar
+ScaleBarInfo sbInfo = new ScaleBarInfo()
+{
+  MapFrameName = mapFrame.Name
+};
+
+var sbElm = ElementFactory.Instance.CreateMapSurroundElement(
+                                   layout, sbEnv, sbInfo) as ScaleBar;
+```
+  
+### Create Scale Line
+```cs
+//Must be on QueuedTask.Run(() => { ...
+
+//Build geometry
+Coordinate2D ll = new Coordinate2D(5.0, 8);
+Coordinate2D ur = new Coordinate2D(6.0, 9);
+Envelope sbEnv = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
+
+//Reference a Scale Bar in a style
+StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+                             .FirstOrDefault(item => item.Name == "ArcGIS 2D");
+ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+                              "Scale Line 1")[0];
+//ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+//                                           "Stepped Scale Line")[0];
+//ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
+//                                            "Scale Line 2")[0];
+
+//Create Scale Bar
+ScaleBarInfo sbInfo = new ScaleBarInfo()
+{
+  MapFrameName = mapFrame.Name,
+  ScaleBarStyleItem = sbStyleItm
+};
+
+var sbElm = ElementFactory.Instance.CreateMapSurroundElement(
+                  layout, sbEnv, sbInfo, "ScaleBar Line") as ScaleBar;
+```
+  
+
+## Group Elements
+
+### Creating empty group elements
+```cs
+//Create an empty group element at the root level of the contents pane
+
+//Create on worker thread
+await QueuedTask.Run(() =>
+{
+  //At 2.x - GroupElement grp1 =
+  //             LayoutElementFactory.Instance.CreateGroupElement(layout);
+  //         grp1.SetName("Group"); 
+
+  //container is IElementContainer - GroupLayer or Layout
+  GroupElement grp1 = ElementFactory.Instance.CreateGroupElement(
+                        container, null, "Group");
+});
+
+// *** or ***
+
+//Create a group element inside another group element
+
+//Find an existing group element
+//container is IElementContainer - GroupLayer or Layout
+GroupElement existingGroup = container.FindElement("Group") as GroupElement;
+
+//Create on worker thread
+await QueuedTask.Run(() =>
+{
+  //At 2.x - GroupElement grp2 =
+  //      LayoutElementFactory.Instance.CreateGroupElement(existingGroup);
+  //         grp2.SetName("Group in Group");
+  GroupElement grp2 = ElementFactory.Instance.CreateGroupElement(
+    existingGroup, null, "Group in Group");
+});
+```
+  
+### Create a group element with elements
+```cs
+//Create a group with a list of elements at the root level of the contents pane.
+
+//Find an existing elements
+//container is IElementContainer - GroupLayer or Layout
+var elem1 = container.FindElement("Polygon 1");
+var elem2 = container.FindElement("Bezier Text");
+var elem3 = container.FindElement("Cloud Shape 2");
+
+//Construct a list and add the elements
+var elmList = new List<Element>
+{
+  elem1,
+  elem2,
+  elem3
+};
+
+//Perform on the worker thread
+await QueuedTask.Run(() =>
+{
+  //At 2.x - GroupElement groupWithListOfElementsAtRoot =
+  //             LayoutElementFactory.Instance.CreateGroupElement(layout, elmList);
+  //groupWithListOfElementsAtRoot.SetName("Group with list of elements at root");
+  //
+  GroupElement groupWithListOfElementsAtRoot =
+          ElementFactory.Instance.CreateGroupElement(
+                   container, elmList, "Group with list of elements at root");
+});
+
+// *** or ***
+
+//Create a group using a list of element names at the root level of the contents pane.
+
+//List of element names
+var elmNameList = new[] { "Para Text1", "Line 3" };
+
+//Perform on the worker thread
+await QueuedTask.Run(() =>
+{
+  //At 2.x - GroupElement groupWithListOfElementNamesAtRoot =
+  //   LayoutElementFactory.Instance.CreateGroupElement(layout, elmNameList);
+  //         groupWithListOfElementNamesAtRoot.SetName(
+  //                  "Group with list of element names at root");
+
+  //At 3.x, use the names to find the relevant elements first
+  //container is IElementContainer - GroupLayer or Layout
+  var elems = container.FindElements(elmNameList);
+  GroupElement groupWithListOfElementNamesAtRoot =
+      ElementFactory.Instance.CreateGroupElement(
+           container, elems, "Group with list of element names at root");
 });
 ```
   
@@ -945,7 +1950,8 @@ layout.UnGroupElement(elementsToUnGroup.FirstOrDefault());
 //check the parent
 var parent = groupElement.Elements.First().GetParent();//will be the group element
 //top-most parent
-var top_most = groupElement.Elements.First().GetParent(true);//will be the GraphicsLayer
+//will be a GraphicsLayer or Layout
+var top_most = groupElement.Elements.First().GetParent(true);
 ```
   
 ### Children in a Group Element
@@ -981,7 +1987,8 @@ else if (layout.CanSendBackward(sel_elems))
 var selElementsZOrder = layout.GetSelectedElements();
 //list out the z order
 foreach (var elem in selElementsZOrder)
-  System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.GetZOrder()}");
+  //At 2.x - System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.GetZOrder()}");
+  System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
 ```
   
 
@@ -992,7 +1999,8 @@ foreach (var elem in selElementsZOrder)
 //Update text element properties for an existing text element.
 
 // Reference a layoutitem in a project by name
-LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>()
+                      .FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
 
@@ -1013,7 +2021,8 @@ if (layoutItem != null)
         txtElm.SetY(y);
 
         // Change TextProperties
-        TextProperties txtProperties = new TextProperties("Hello world", "Times New Roman", 48, "Regular");
+        TextProperties txtProperties = new TextProperties(
+                         "Hello world", "Times New Roman", 48, "Regular");
         txtElm.SetTextProperties(txtProperties);
       }
     }
@@ -1038,6 +2047,41 @@ QueuedTask.Run(() =>
     if (picElm != null)
       picElm.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
   }
+});
+```
+  
+### Apply a Background Color to a MapFrame
+```cs
+//Apply a background color to the map frame element using the CIM.
+
+//Perform on the worker thread
+QueuedTask.Run(() =>
+{
+  //Get the layout
+  var myLayout = Project.Current.GetItems<LayoutProjectItem>()?.First().GetLayout();
+  if (myLayout == null) return;
+
+  //Get the map frame in the layout
+  MapFrame mapFrame = myLayout.FindElement("New Map Frame") as MapFrame;
+  if (mapFrame == null)
+  {
+    //TODO Handle null mapframe
+    return;
+  }
+
+  //Get the map frame's definition in order to modify the background.
+  var mapFrameDefn = mapFrame.GetDefinition() as CIMMapFrame;
+
+  //Construct the polygon symbol to use to create a background
+  var polySymbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+                 ColorFactory.Instance.BlueRGB, SimpleFillStyle.Solid);
+
+  //Set the background
+  mapFrameDefn.GraphicFrame.BackgroundSymbol =
+                                   polySymbol.MakeSymbolReference();
+
+  //Set the map frame definition
+  mapFrame.SetDefinition(mapFrameDefn);
 });
 ```
   
@@ -1067,8 +2111,9 @@ QueuedTask.Run(() =>
   
 ### Lock an element
 ```cs
-// The Locked property is displayed in the TOC as a lock symbol next to each element.  
-// If locked the element can't be selected in the layout using the graphic selection tools.
+// The Locked property is displayed in the TOC as a lock symbol next
+// to each element.  If locked the element can't be selected in the layout
+// using the graphic selection tools.
 
 //Perform on the worker thread
 QueuedTask.Run(() =>
@@ -1108,7 +2153,7 @@ QueuedTask.Run(() =>
     {
       // Modify the Transparency property that exists only in the CIMGraphic class.
       CIMGraphic CIMGraphic = graphicElement.GetGraphic() as CIMGraphic;
-      CIMGraphic.Transparency = 50;             // mark it 50% transparent
+      CIMGraphic.Transparency = 50; // mark it 50% transparent
       graphicElement.SetGraphic(CIMGraphic);
     }
   }
@@ -1127,7 +2172,8 @@ QueuedTask.Run(() =>
   if (layout != null)
   {
     // Reference a graphic element by name
-    GraphicElement graphicElement = layout.FindElement("MyElement") as GraphicElement;
+    GraphicElement graphicElement = 
+                        layout.FindElement("MyElement") as GraphicElement;
     if (graphicElement != null)
     {
 
@@ -1287,7 +2333,8 @@ var mapFrame = layout.FindElement("New Map Frame") as MapFrame;
 //Get a point in the center of the Map frame
 var mapFrameCenterPoint = mapFrame.GetBounds().CenterCoordinate;
 //Convert to MapPoint
-var pointInMapFrame = MapPointBuilder.CreateMapPoint(mapFrameCenterPoint);
+//At 2.x - var pointInMapFrame = MapPointBuilder.CreateMapPoint(mapFrameCenterPoint);
+var pointInMapFrame = MapPointBuilderEx.CreateMapPoint(mapFrameCenterPoint);
 
 //Find the corresponding point in the MapView
 var pointOnMap = mapFrame.PageToMap(pointInMapFrame);
@@ -1332,7 +2379,15 @@ internal class GetMapCoordinates : MapTool
         Location = pointOnLayoutFrame,
         Symbol = pointSymbol.MakeSymbolReference()
       };
-      LayoutElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement);
+      //Or use GraphicFactory
+      var cimGraphicElement2 = GraphicFactory.Instance.CreateSimpleGraphic(
+              pointOnLayoutFrame, pointSymbol);
+
+      //At 2.x - LayoutElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement);
+
+      ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement);
+      ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement2);
+
     });
     
   }
@@ -1421,12 +2476,21 @@ if (PDF.ValidateOutputFilePath())
 
 //Create JPEG format with appropriate settings
 //BMP, EMF, EPS, GIF, PDF, PNG, SVG, TGA, and TFF formats are also available for export
+//at 2.x - JPEGFormat JPG = new JPEGFormat()
+//{
+//  HasWorldFile = true,
+//  Resolution = 300,
+//  OutputFileName = filePath,
+//  JPEGColorMode = JPEGColorMode.TwentyFourBitTrueColor,
+//  Height = 800,
+//  Width = 1200
+//};
 JPEGFormat JPG = new JPEGFormat()
 {
   HasWorldFile = true,
   Resolution = 300,
   OutputFileName = filePath,
-  JPEGColorMode = JPEGColorMode.TwentyFourBitTrueColor,
+  ColorMode = JPEGColorMode.TwentyFourBitTrueColor,
   Height = 800,
   Width = 1200
 };
@@ -1528,10 +2592,10 @@ TIFFFormat TIFF = new TIFFFormat()
 {
   OutputFileName = filePath,
   Resolution = 300,
-  ColorMode = ColorMode.TwentyFourBitTrueColor,
+  ColorMode = TIFFColorMode.TwentyFourBitTrueColor,
   HasGeoTiffTags = true,
   HasWorldFile = true,
-  TIFFImageCompression = TIFFImageCompression.LZW
+  ImageCompression = TIFFImageCompression.LZW
 };
 
 //Set up map series export options
@@ -1644,6 +2708,258 @@ QueuedTask.Run(() =>
   ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPolygonSymbol(polySymbol2);
   ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
 });
+
+```
+  
+
+## MapFrame_Display_Constraints
+
+### SetAutoCameraNone
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.None;
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraFixedExtent
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.Fixed;
+autoCamera.AutoCameraType = AutoCameraType.Extent;
+
+var mf_extent = mf.GetViewExtent();
+
+var extent = EnvelopeBuilderEx.CreateEnvelope(
+  400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
+autoCamera.Extent = extent;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraFixedCenter
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.Fixed;
+autoCamera.AutoCameraType = AutoCameraType.Center;
+
+var camera = mf.GetMapView(LayoutView.Active).Camera;
+var center = mf.GetViewCenter();
+
+//var extent = EnvelopeBuilderEx.CreateEnvelope(
+//    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
+//autoCamera.Extent = extent;
+
+var camera2 = new CIMViewCamera()
+{
+  Heading = 0,
+  Pitch = -90,
+  Roll = 0,
+  Scale = 21169571,
+  X = 855708,
+  Y = 1112409,
+  Z = double.NaN
+};
+autoCamera.Camera = camera2;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraFixedCenterAndScale
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.Fixed;
+autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
+
+var camera = mf.GetMapView(LayoutView.Active).Camera;
+var center = mf.GetViewCenter();
+
+//var extent = EnvelopeBuilderEx.CreateEnvelope(
+//    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
+//autoCamera.Extent = extent;
+
+var camera2 = new CIMViewCamera()
+{
+  Heading = 0,
+  Pitch = -90,
+  Roll = 0,
+  Scale = 21169571,
+  X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+  Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+  Z = double.NaN
+};
+autoCamera.Camera = camera2;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+//autoCamera.IntersectLayerPath = states.URI;
+
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraFixedScale
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.Fixed;
+autoCamera.AutoCameraType = AutoCameraType.Scale;
+
+var camera = mf.GetMapView(LayoutView.Active).Camera;
+var center = mf.GetViewCenter();
+
+//var extent = EnvelopeBuilderEx.CreateEnvelope(
+//    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
+//autoCamera.Extent = extent;
+
+var camera2 = new CIMViewCamera()
+{
+  Heading = 0,
+  Pitch = -90,
+  Roll = 0,
+  Scale = 20000571,
+  X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+  Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+  Z = double.NaN
+};
+autoCamera.Camera = camera2;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+//autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedExtent
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapFrameLink;
+autoCamera.AutoCameraType = AutoCameraType.Extent;
+autoCamera.MapFrameLinkName = mapFrameLink;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedCenter
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapFrameLink;
+autoCamera.AutoCameraType = AutoCameraType.Center;
+autoCamera.MapFrameLinkName = mapFrameLink;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedCenterAndScale
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapFrameLink;
+autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
+autoCamera.MapFrameLinkName = mapFrameLink;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedScale
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapFrameLink;
+autoCamera.AutoCameraType = AutoCameraType.Scale;
+autoCamera.MapFrameLinkName = mapFrameLink;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedMapSeriesShape
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapSeriesLink;
+autoCamera.AutoCameraType = AutoCameraType.Extent;
+//autoCamera.MapFrameLinkName = mapFrameLink;
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
+
+```
+  
+### SetAutoCameraLinkedMapSeriesCenter
+```cs
+var layout = LayoutView.Active.Layout;
+var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+  .First(mf => mf.Name == mapFrame);
+var autoCamera = mf.GetAutoCamera();
+autoCamera.Source = AutoCameraSource.MapSeriesLink;
+autoCamera.AutoCameraType = AutoCameraType.Center;
+
+var states = mf.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+autoCamera.IntersectLayerPath = states.URI;
+
+if (mf.ValidateAutoCamera(autoCamera) &&
+  !mf.IsMapSeriesMapFrame())
+  mf.SetAutoCamera(autoCamera);
 
 ```
   

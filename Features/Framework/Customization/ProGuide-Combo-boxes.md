@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide explains the step by step process on how to declare a combo box. However this is for reference only. **The recommended approach is to run the [combo box item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -16,7 +16,7 @@ This ProGuide explains the step by step process on how to declare a combo box. H
 * [Populating a Combo box](#populating-a-combo-box)<br>
 * [Determine when a selection occurs](#determine-when-a-selection-occurs)
 * [Customizing Content with a Data Template File](#customizing-content-with-a-data-template-file)
-<br>
+
 ### How to declare a Combo box
 Combo box controls are similar to Edit box controls, but also provide a drop-down list. They are declared in DAML using the _comboBox_ element within the _controls_ container. 
 
@@ -246,4 +246,4 @@ internal class PickAColorCombo : ComboBox {
 
 The final product:
 
-![Color Picker Combo](https://Esri.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")
+![Color Picker Combo](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")

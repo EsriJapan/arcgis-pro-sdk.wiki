@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/29/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          6/8/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
 <tr>
@@ -61,8 +61,11 @@ Visual Studio: 2017, 2019
 <tr><td>dataset_fgdb</td><td>Dataset, FGDB, Workspace, Container</td></tr>
 <tr><td>dataset_mgdb</td><td>Dataset, MGDB, Workspace, Container</td></tr>
 <tr><td>egdb_cadastral</td><td>EGDB, AddToMap, Container</td></tr>
-<tr><td>egdb_diagram_dataset</td><td>EGDB, Diagram, Dataset, DontBrowseFiles</td></tr>
+<tr><td>egdb_cdw_table</td><td>EGDB, Table, AddToMap</td></tr>
+<tr><td>egdb_db_table</td><td>EGDB, Table, AddToMap</td></tr>
 <tr><td>egdb_fc_annotation</td><td>EGDB, Annotation, FeatureClass</td></tr>
+<tr><td>egdb_fc_cdw</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
+<tr><td>egdb_fc_db</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
 <tr><td>egdb_fc_dimension</td><td>EGDB, Dimension, FeatureClass</td></tr>
 <tr><td>egdb_fc_general</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
 <tr><td>egdb_fc_line</td><td>EGDB, Line, FeatureClass, AddToMap</td></tr>
@@ -72,7 +75,6 @@ Visual Studio: 2017, 2019
 <tr><td>egdb_fc_polygon</td><td>EGDB, Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>egdb_gn</td><td>EGDB, AddToMap</td></tr>
 <tr><td>egdb_network</td><td>EGDB, Network, AddToMap</td></tr>
-<tr><td>egdb_network_diagram</td><td>EGDB, Network, Diagram, AddToMap</td></tr>
 <tr><td>egdb_parcel_dataset</td><td>EGDB, AddToMap, Container</td></tr>
 <tr><td>egdb_relationship</td><td>EGDB, Relationship</td></tr>
 <tr><td>egdb_table</td><td>EGDB, Table, AddToMap</td></tr>
@@ -88,7 +90,6 @@ Visual Studio: 2017, 2019
 <tr><td>esri_browsePlaces_OnlineSearch</td><td></td></tr>
 <tr><td>excel_table</td><td>Table, AddToMap</td></tr>
 <tr><td>fgdb_cadastral</td><td>FGDB, AddToMap, Container</td></tr>
-<tr><td>fgdb_diagram_dataset</td><td>FGDB, Diagram, Dataset, DontBrowseFiles</td></tr>
 <tr><td>fgdb_fc_annotation</td><td>FGDB, Annotation, FeatureClass</td></tr>
 <tr><td>fgdb_fc_dimension</td><td>FGDB, Dimension, FeatureClass</td></tr>
 <tr><td>fgdb_fc_general</td><td>UnspecifiedGeometry, FGDB, FeatureClass, General, AddToMap</td></tr>
@@ -99,7 +100,6 @@ Visual Studio: 2017, 2019
 <tr><td>fgdb_fc_polygon</td><td>FGDB, Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>fgdb_gn</td><td>FGDB, AddToMap</td></tr>
 <tr><td>fgdb_network</td><td>FGDB, Network, AddToMap</td></tr>
-<tr><td>fgdb_network_diagram</td><td>FGDB, Network, Diagram, AddToMap</td></tr>
 <tr><td>fgdb_parcel_dataset</td><td>FGDB, AddToMap, Container</td></tr>
 <tr><td>fgdb_relationship</td><td>FGDB, Relationship</td></tr>
 <tr><td>fgdb_table</td><td>FGDB, Table, AddToMap</td></tr>
@@ -153,6 +153,7 @@ Visual Studio: 2017, 2019
 <tr><td>file_lxp</td><td>File</td></tr>
 <tr><td>file_lyrx</td><td>File, Layer, LayerX, AddToMap</td></tr>
 <tr><td>file_m21</td><td>File, Video</td></tr>
+<tr><td>file_mfc</td><td>File, Workspace, MFC, DontBrowseFiles, Container</td></tr>
 <tr><td>file_mkv</td><td>File, Video</td></tr>
 <tr><td>file_mov</td><td>File, Video</td></tr>
 <tr><td>file_mp2</td><td>File, Video</td></tr>
@@ -231,6 +232,11 @@ Visual Studio: 2017, 2019
 <tr><td>map_pagx</td><td>Map</td></tr>
 <tr><td>map_rptx</td><td>Map</td></tr>
 <tr><td>map_sxd</td><td>Map</td></tr>
+<tr><td>mfc_fc_general</td><td>File, MFC, FeatureClass, AddToMap</td></tr>
+<tr><td>mfc_fc_point</td><td>File, MFC, FeatureClass, Point, AddToMap</td></tr>
+<tr><td>mfc_fc_polygon</td><td>File, MFC, FeatureClass, Polygon, AddToMap</td></tr>
+<tr><td>mfc_fc_polyline</td><td>File, MFC, FeatureClass, Line, AddToMap</td></tr>
+<tr><td>mfc_table</td><td>File, MFC, Table, AddToMap</td></tr>
 <tr><td>mgdb_fc_annotation</td><td>MGDB, Annotation, FeatureClass</td></tr>
 <tr><td>mgdb_fc_dimension</td><td>MGDB, Dimension, FeatureClass</td></tr>
 <tr><td>mgdb_fc_general</td><td>UnspecifiedGeometry, MGDB, FeatureClass, General</td></tr>
@@ -268,6 +274,8 @@ Visual Studio: 2017, 2019
 <tr><td>portal_knowledge_graph_entity_type</td><td></td></tr>
 <tr><td>portal_knowledge_graph_folder</td><td>AddToMap, Container</td></tr>
 <tr><td>portal_knowledge_graph_investigation</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_meta_folder</td><td>Container</td></tr>
+<tr><td>portal_knowledge_graph_meta_provenance_type</td><td></td></tr>
 <tr><td>portal_knowledge_graph_relationship_type</td><td></td></tr>
 <tr><td>portal_livingatlas</td><td>Portal</td></tr>
 <tr><td>portal_lpk</td><td>Portal, Layer, Package, AddToMap</td></tr>
@@ -289,6 +297,7 @@ Visual Studio: 2017, 2019
 <tr><td>portal_rft</td><td>Portal</td></tr>
 <tr><td>portal_rpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_rptx</td><td>Portal</td></tr>
+<tr><td>portal_sam</td><td>Portal</td></tr>
 <tr><td>portal_spk</td><td>Portal, Package</td></tr>
 <tr><td>portal_stylx</td><td>Portal</td></tr>
 <tr><td>portal_sub_table</td><td>Portal, Table, AddToMap</td></tr>
@@ -512,6 +521,7 @@ Visual Studio: 2017, 2019
 <tr><td>raster_usgsdem</td><td>Raster</td></tr>
 <tr><td>raster_vrt</td><td>Raster</td></tr>
 <tr><td>raster_xpm</td><td>Raster</td></tr>
+<tr><td>realitymapping_workspace</td><td>Container</td></tr>
 <tr><td>rfx_definition</td><td></td></tr>
 <tr><td>rfx_definition_otb</td><td></td></tr>
 <tr><td>rfx_system_subcat</td><td></td></tr>
@@ -586,6 +596,7 @@ Visual Studio: 2017, 2019
 <tr><td>table_dbase</td><td>Table, AddToMap</td></tr>
 <tr><td>table_general</td><td>Table, General</td></tr>
 <tr><td>targetGroup_sgtargetgroup</td><td></td></tr>
+<tr><td>text_asc</td><td>Text, AddToMap</td></tr>
 <tr><td>text_cam</td><td>Text</td></tr>
 <tr><td>text_csv</td><td>Text, AddToMap</td></tr>
 <tr><td>text_psv</td><td>Text, AddToMap</td></tr>

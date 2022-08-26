@@ -3,15 +3,15 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express custom relational operations.
-In this example, you're expressing a relationship in which a polyline geometry needs to completely cross a polygon in order to test ```true```. You'll create a pattern matrix string as described in the [ProConcept](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im) to express this relationship. Imagine polygon geometries in the following configuration:
+In this example, you're expressing a relationship in which a polyline geometry needs to completely cross a polygon in order to test ```true```. You'll create a pattern matrix string as described in the [ProConcepts](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im) to express this relationship. Imagine polygon geometries in the following configuration:
 
-![ProGuide: Geometry - Custom Spatial Relationship](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_custom.png "Determine which polygon is crossed completely by the polyline.")
+![ProGuide: Geometry - Custom Spatial Relationship](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_custom.png "Determine which polygon is crossed completely by the polyline.")
 
 In the previous image, consider geometries in the context of splitting land parcels. The parcels are represented by the adjacent polygon geometries and the split line going across the polygons. However, you only want to consider splitting the polygon that is completely crossed by the line.
 
@@ -37,7 +37,7 @@ coordinatesPolygonA.Add(parcelCoordinates[0]); // top-left coordinate
 coordinatesPolygonA.Add(parcelCoordinates[1]); // top-right coordinate
 coordinatesPolygonA.Add(parcelCoordinates[6]); // bottom-right coordinate
 coordinatesPolygonA.Add(parcelCoordinates[7]); // bottom-left coordinate
-Polygon polygonA = PolygonBuilder.CreatePolygon(coordinatesPolygonA, SpatialReferences.WebMercator);
+Polygon polygonA = PolygonBuilderEx.CreatePolygon(coordinatesPolygonA, SpatialReferences.WebMercator);
 
 // create polygon B by creating a list of the corner coordinates
 List<Coordinate2D> coordinatesPolygonB = new List<Coordinate2D>();
@@ -45,7 +45,7 @@ coordinatesPolygonB.Add(parcelCoordinates[1]); // top-left coordinate
 coordinatesPolygonB.Add(parcelCoordinates[2]); // top-right coordinate
 coordinatesPolygonB.Add(parcelCoordinates[5]); // bottom-right coordinate
 coordinatesPolygonB.Add(parcelCoordinates[6]); // bottom-left coordinate
-Polygon polygonB = PolygonBuilder.CreatePolygon(coordinatesPolygonB, SpatialReferences.WebMercator);
+Polygon polygonB = PolygonBuilderEx.CreatePolygon(coordinatesPolygonB, SpatialReferences.WebMercator);
 
 // create polygon C by creating a list of the corner coordinates
 List<Coordinate2D> coordinatesPolygonC = new List<Coordinate2D>();
@@ -53,10 +53,10 @@ coordinatesPolygonC.Add(new Coordinate2D(-13046432, 4036372)); // top-left coord
 coordinatesPolygonC.Add(new Coordinate2D(-13046420, 4036372)); // top-right coordinate
 coordinatesPolygonC.Add(new Coordinate2D(-13046420, 4036360)); // bottom-right coordinate
 coordinatesPolygonC.Add(new Coordinate2D(-13046432, 4036360)); // bottom-left coordinate
-Polygon polygonC = PolygonBuilder.CreatePolygon(coordinatesPolygonC, SpatialReferences.WebMercator);
+Polygon polygonC = PolygonBuilderEx.CreatePolygon(coordinatesPolygonC, SpatialReferences.WebMercator);
 
 // create the cut line 
-Polyline cutLine = PolylineBuilder.CreatePolyline(new[] { new Coordinate2D(-13046450, 4036395), new Coordinate2D(-13046425, 4036395) });
+Polyline cutLine = PolylineBuilderEx.CreatePolyline(new[] { new Coordinate2D(-13046450, 4036395), new Coordinate2D(-13046425, 4036395) });
 ```
 
 ### Test the spatial relationship

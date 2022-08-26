@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Voxel Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/12/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -34,32 +34,13 @@ Visual Studio: 2017, 2019
 <br/><br/>  
 ## Background
 
-Voxel layers were added to ArcGIS Pro at version 2.6 and are now added to the public API at version 2.7. Voxel layers can be created from any volumetric data stored in a <a href="https://pro.arcgis.com/en/pro-app/help/data/multidimensional/what-is-netcdf-data.htm">netCDF</a> formatted data file. To be compliant as a data source for a voxel layer, the netCDF data must be regularily gridded and follow the Climate and Forecast (CF) convention. These regularly gridded cubes, are "voxels". Each voxel cube represents a location in x,y,z where the z dimension can be either elevation/depth in real-world units, or level which is a derived elevation/depth value like isobaric pressure, or time.  
+Voxel layers were added to ArcGIS Pro at version 2.6 and were added to the public API at version 2.7. Voxel layers can be created from any volumetric data stored in a <a href="https://pro.arcgis.com/en/pro-app/latest/help/data/multidimensional/what-is-netcdf-data.htm">netCDF</a> formatted data file. To be compliant as a data source for a voxel layer, the netCDF data must be regularly gridded and follow the Climate and Forecast (CF) convention. These regularly gridded cubes, are "voxels". Each voxel cube represents a location in x,y,z where the z dimension can be either elevation/depth in real-world units, or level which is a derived elevation/depth value like isobaric pressure, or time.  
 
-The spacing between voxel cubes, also referred to as "voxels", in a voxel layer is identical but can vary between the different axes. In other words, the length of each voxel in the X dimension will always be the same and the width of each voxel in the Y dimension will always be the same but the lengths and widths can be different. The values associated with each voxel are stored as variables, each with a name, description, and data type. Variable data can be continuous (i.e. "quantitative") or discrete (i.e. "qualitative"). Continuous data is floating point and can represent analog values such as temperatures, gas concentrations, or isobaric pressure readings. Discrete data is categorical, and is any value type other than floating point, such as an integer classification scheme for soil or rock types. There can be many variables stored per voxel of both types, continuous and discrete. Refer to <a href="https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/what-is-a-voxel-layer-.htm">What is a voxel layer?</a> for more information.
+The spacing between voxel cubes (also referred to as "voxels), in a voxel layer is identical but can vary between the different axes. In other words, the length of each voxel in the X dimension will always be the same and the width of each voxel in the Y dimension will always be the same but the lengths and widths can be different. The values associated with each voxel are stored as variables, each with a name, description, and data type. Variable data can be continuous (i.e. "quantitative") or discrete (i.e. "qualitative"). Continuous data is floating point and can represent analog values such as temperatures, gas concentrations, or isobaric pressure readings. Discrete data is categorical, and is any value type other than floating point, such as an integer classification scheme for soil or rock types. There can be many variables stored per voxel of both types, continuous and discrete. Refer to <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/what-is-a-voxel-layer-.htm">What is a voxel layer?</a> for more information.
 
 ### Requirements
 
-Working with voxel layers and the voxel api requires ArcGIS Pro version 2.7 or later. It also requires use of an <a href="https://pro.arcgis.com/en/pro-app/get-started/license-levels.htm">advanced license level</a>. When exploring 3D volumetric information, it is important that data is not distorted. Consequently, a voxel layer can only be added to a <b>local</b> scene with the same coordinate system as the voxel layer. If a voxel layer _is_ added to a global scene or 2D map, the voxel layer will be unavailable in the Contents pane and will not draw. Likewise, if a local scene, containing a voxel layer, is converted to a global scene or map, the voxel layer will still show in the table of contents but will not draw.
-
-Determining Voxel layer API requirements:
-
-```cs
- //In the Add-in config.daml - desktopVersion should be set to 2.7 or better
- <AddInInfo id="{...}" version="1.0" desktopVersion="2.7">
-
- //Map must be a local scene and license level must be advanced
- bool canCreateVoxel = false;
- if (MapView.Active.ViewingMode == MapViewingMode.SceneLocal) {
-   //license level must be advanced
-   canCreateVoxel = (ArcGIS.Core.Licensing.LicenseInformation.Level == 
-       ArcGIS.Core.Licensing.LicenseLevels.Advanced);
- }
-
- if (canCreateVoxel) {
-   //use the API
- }
-```
+When exploring 3D volumetric information, it is important that data is not distorted. Consequently, a voxel layer can only be added to a <b>local</b> scene with the same coordinate system as the voxel layer. If a voxel layer _is_ added to a global scene or 2D map, the voxel layer will be unavailable in the Contents pane and will not draw. Likewise, if a local scene, containing a voxel layer, is converted to a global scene or map, the voxel layer will still show in the table of contents but will not draw.
 
 ## Layer Creation via the API
 
@@ -80,7 +61,7 @@ Layer creation for voxel layers follows the same general pattern(s) used for oth
 
 Even though voxels within the voxel layer can contain more than one variable profile, only one variable profile can be rendered at any given time. The initial variable used for rendering, or "visualization", is called the _default_ or the _default (variable) profile_. When creating the voxel layer, the default variable profile can be specified up-front via the `VoxelLayerCreationParams.SetDefault(variable)` method. The default variable will automatically be set as the [selected variable profile](#selected-variable-profile) when the layer is created.
 
-The VoxelLayerCreationParams provides a `IReadOnlyList<VoxelVariableCreationParams> Variables` property that returns the list of all variable profiles available within the netCDF data source being used to create the voxel layer &#40;the list of variables corresponds to the same list of variables populated on the <a href="https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/add-a-voxel-layer-to-a-local-scene.htm"> Add Multidimensional Voxel Layer</a> dialog box in the Pro UI&#41;. Unless otherwise specified, the first variable in the list of variables will be used as the default variable profile when the voxel layer is created.
+The VoxelLayerCreationParams provides a `IReadOnlyList<VoxelVariableCreationParams> Variables` property that returns the list of all variable profiles available within the netCDF data source being used to create the voxel layer &#40;the list of variables corresponds to the same list of variables populated on the <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/add-a-voxel-layer-to-a-local-scene.htm"> Add Multidimensional Voxel Layer</a> dialog box in the Pro UI&#41;. Unless otherwise specified, the first variable in the list of variables will be used as the default variable profile when the voxel layer is created.
 
 ```cs
  //Must be on the QueuedTask.Run()
@@ -123,9 +104,9 @@ When a voxel layer is added to a scene, assuming its visibility is set to true, 
 
 On the Pro UI, when a voxel layer is selected in the TOC, the "Voxel Layer" tab group is activated which includes an "Appearance" tab. The appearance tab provides a number of different options to configure vertical offset, vertical exaggeration, and various lighting options. These same properties are likewise accessible via the api and are described in this section.
 
-![voxel_tab.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/voxel_tab.png)
+![voxel1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/voxel1.png)
 
-&#40;Refer to <a href="https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/change-the-appearance-of-a-voxel-layer.htm">Change the appearance of a voxel layer</a> for use of these settings from the Pro UI.&#41;
+&#40;Refer to <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/change-the-appearance-of-a-voxel-layer.htm">Change the appearance of a voxel layer</a> for use of these settings from the Pro UI.&#41;
 
 **Elevation**
 
@@ -150,7 +131,7 @@ Vertical exaggeration is used to scale the height of the voxels. This can be use
  //apply an exaggeration - increase by 100
  voxelLayer.SetVerticalExaggeration(exaggeration + 100.0);
 
- //Change the mode - this must be done via the CIM
+ //Change the mode - this must be done via the CIM on the QueuedTask
  var def = voxelLayer.GetDefinition() as CIMVoxelLayer;
  def.Layer3DProperties.ExaggerationMode = ExaggerationMode.ScaleZ;
 
@@ -191,9 +172,9 @@ Voxels, beyond their dimensions and location, can have both quantitative and/or 
 
 ## Voxel Volume
 
-The voxel volume is determined by the extent of its x, y and z dimensions. The voxel volume represents the extent of the voxel layer in "voxel space". Voxel space ranges from (0, 0, 0) to (max X, max Y, max Z) dimension values respectively - as specified by `voxelLayer.GetVolumeSize()`. The x and y dimensions always represent **coordinate** values (in voxel space) however, the Z dimension can be an elevation or time value associated with the voxel. 
+The voxel volume is determined by the extent of its x, y and z dimensions. The voxel volume represents the extent of the voxel layer in "voxel space". Voxel space ranges from (0, 0, 0) to (max X, max Y, max Z) dimension values respectively - as specified by `volume.GetVolumeSize()`. The x and y dimensions always represent **coordinate** values (in voxel space) however, the Z dimension can be an elevation or time value associated with the voxel. 
 
-The voxel volume retrieved via `voxelLayer.GetVolumeSize()` returns a `tuple<double, double, double>` representing the max x, y, and z dimension value respectively. Voxels are _always_ spaced at regular intervals along their x and y dimensions (albeit the x and y dimensions may differ). The z dimension can often be irregular. When rendering the voxel layer, the z dimension is "regularized" by dividing the total height of the volume by the number of voxels. The number of voxels is determined from the number of z intervals in the data. As mentioned above, the minimum voxel location is always at (0, 0, 0):
+Voxel volumes are associated with variable profiles. Each variable profile in the voxel layer has an associated volume. The voxel volume is retrieved via the `voxelVariableProfile.Volume` [property](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76987.html). The volume size is a `tuple<double X, double Y, double Z>` representing the max x, y, and z dimension value respectively. Access the voxel volume size via `volume.GetVolumeSize()`, [topic 77012](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77012.html). Voxels are _always_ spaced at regular intervals along their x and y dimensions (albeit the x and y dimensions may differ). The z dimension can often be irregular. When rendering the voxel layer, the z dimension is "regularized" by dividing the total height of the volume by the number of voxels. The number of voxels is determined from the number of z intervals in the data. The minimum voxel location is always at (0, 0, 0):
 
 ```cs
 
@@ -203,8 +184,10 @@ The voxel volume retrieved via `voxelLayer.GetVolumeSize()` returns a `tuple<dou
     return;
  QueuedTask.Run(() => {
     //access the volume
-    (double x, double y, double z) = voxelLayer.GetVolumeSize();
+    var volume = voxelLayer.SelectedVariableProfile;
+    var vol_size = volume.GetVolumeSize(); //(double X, double Y, double Z)
     //TODO - use the dimensions
+    //vol_size.X, vol_size.Y, vol_size.Z
     ...
 
 ```
@@ -232,15 +215,19 @@ To create a slice, an add-in creates a `SliceDefinition` with a name, position w
     voxelLayer.SetSliceContainerVisibility(true);
 
     //Create a slice that cuts the volume in two
-    (double x, double y, double z) = voxelLayer.GetVolumeSize();
-    var slice_pos = new Coordinate3D(x / 2, y / 2, z / 2);
+    var volume = voxelLayer.SelectedVariableProfile.Volume;
+    var vol_size = volume.GetVolumeSize();
+
+    var slice_pos = new Coordinate3D(vol_size.X / 2, vol_size.Y / 2,																				 
+                                      vol_size.Z / 2);
 
     //Create a normal unit vector w/ orientation and tilt of 0.0 degrees
     //The slice will be vertical and oriented along the North/South plane...
     var normal = voxelLayer.GetNormal(0.0, 0.0);
  
-    //Create the slice definition and apply it to the voxel layer
-    voxelLayer.CreateSlice(new SliceDefinition() {
+    //Create the slice definition and apply it to the volume of the relevant
+    //variable profile (typically, the selected one - i.e. SelectedVariableProfile)
+    volume.CreateSlice(new SliceDefinition() {
       Name = "Mid Slice",
       VoxelPosition = slice_pos,
       Normal = normal,
@@ -249,12 +236,11 @@ To create a slice, an add-in creates a `SliceDefinition` with a name, position w
  });
 
 ```
-&#42;Recall: Voxel space ranges from (0, 0, 0) to (max X, max Y, max Z) as specified by `voxelLayer.GetVolumeSize()`.  
-
+&#42;Recall: Voxel space ranges from (0, 0, 0) to (max X, max Y, max Z) as specified by `volume.GetVolumeSize()`.  
 
 There is no limit to the number of slices that can be created. Slices can be used to visualize areas of interest for all variable profiles.
 
-The collection of slices on a given voxel layer can be retrieved via `voxelLayer.GetSlices()`. The slice currently selected in the TOC can be retrieved via `mapView.GetSelectedSlices().FirstOrDefault()`. To change the properties of a slice, such as its orientation and/or tilt, retrieve the slice definition via `GetSlices()`, apply the relevant updated value(s) to the slice definition, and apply the change(s) by calling `voxelLayer.UpdateSlice(slice)`. 
+The collection of slices on a given voxel layer is retrieved off each respective volume via `volume.GetSlices()`. The slice currently selected in the TOC can be retrieved via `mapView.GetSelectedSlices().FirstOrDefault()`. To change the properties of a slice, such as its orientation and/or tilt, retrieve the slice definition via `volume.GetSlices()`, apply the relevant updated value(s) to the slice definition, and apply the change(s) by calling `volume.UpdateSlice(slice)`. 
 
 In the following code snippet, the selected slice has its existing orientation changed by +10 degrees and the tilt is changed to 45 degrees:
 
@@ -264,7 +250,8 @@ In the following code snippet, the selected slice has its existing orientation c
   //Must be on the QueuedTask.Run(); Visualization should be Volume
 
   //Retrieve the slice to be updated
-  var slice = voxelLayer.GetSlices().First(s => s.Name == "My slice");
+  var volume = voxelLayer.SelectedVariableProfile.Volume;
+  var slice = volume.GetSlices().First(s => s.Name == "My slice");
   //or if it is selected in the TOC use: mapView.GetSelectedSlices().FirstOrDefault()
 
   //Compute an updated normal - convert the normal into orientation and tilt first...
@@ -273,20 +260,21 @@ In the following code snippet, the selected slice has its existing orientation c
   slice.Normal = voxelLayer.GetNormal(orientation + 10.0, 45.0);
 
   //Commit the change
-  voxelLayer.UpdateSlice(slice);
+  volume.UpdateSlice(slice);
 
 ```
 
-To delete a slice, retrieve the relevant slice definition and call `voxelLayer.DeleteSlice(slice)`. In this snippet, all the slices currently defined on the layer, are deleted:
+To delete a slice, retrieve the relevant slice definition and call `volume.DeleteSlice(slice)`. In this snippet, all the slices currently defined on the layer, are deleted:
 
 ```cs
  var voxelLayer = ...;
  QueuedTask.Run(()=> {
    
-    //Delete all slices
-    var slices = voxelLayer.GetSlices();
+    //Delete all slices for a given volume
+    var volume = voxelLayer.SelectedVariableProfile.Volume;
+    var slices = volume.GetSlices();
     foreach (var slice in slices)
-      voxelLayer.DeleteSlice(slice);
+      volume.DeleteSlice(slice);
     
   ...
 ```
@@ -295,7 +283,7 @@ To delete a slice, retrieve the relevant slice definition and call `voxelLayer.D
 
 By default, whenever a voxel slice, section, or surface is created - whether via the UI or API - the voxel exploration pane is activated to make the properties of the slice, section, or surface immediately editable. This allows users to fine-tune and adjust the given object's position within the voxel layer, as well as its orientation, and tilt. 
 
-![voxel_exploration.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/voxel_exploration.png)
+![voxel2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/voxel2.png)
 
 If your add-in has a custom dockpane, that is currently the active dockpane, you may not wish to have the voxel exploration pane automatically activate -  especially if its activation results in the exploration pane covering _your_ dockpane on the Pro UI. To prevent the voxel exploration pane automatically activating, set the `voxelLayer.AutoShowExploreDockPane` property to **false**. This setting cannot be overridden in the UI. To revert to the default activation behavior, set `voxelLayer.AutoShowExploreDockPane` back to **true**.
 
@@ -439,7 +427,7 @@ Note: the corresponding color assigned to a given value by the stretch renderer 
 
 ## Isosurfaces
 
-[Isosurfaces](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/voxel-layer-isosurface.htm) allow for the preservation of a single data value within the voxel layer which can be visualized, and compared against, the currently selected variable profile. An isosurface can be created for any specific value within a **_continuous_** variable data type. All voxels represented in an isosurface have the same value (i.e. the surface is homogenous). Up to `variable.MaxNumberOfIsosurfaces` isosurfaces can be created per variable profile (currently, MaxNumberOfIsosurfaces is set at 4). Isosurfaces **cannot** be created for discrete variable data types though isosurfaces for discrete data are not necessary. Each discrete value can be visualized independently (just like isosurfaces) by manipulating the visibility of the discrete values within the renderer.
+[Isosurfaces](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/voxel-layer-isosurface.htm) allow for the preservation of a single data value within the voxel layer which can be visualized, and compared against, the currently selected variable profile. An isosurface can be created for any specific value within a **_continuous_** variable data type. All voxels represented in an isosurface have the same value (i.e. the surface is homogenous). Up to `variable.MaxNumberOfIsosurfaces` isosurfaces can be created per variable profile (currently, MaxNumberOfIsosurfaces is set at 4). Isosurfaces **cannot** be created for discrete variable data types though isosurfaces for discrete data are not necessary. Each discrete value can be visualized independently (just like isosurfaces) by manipulating the visibility of the discrete values within the renderer.
 
 To create an isosurface, add-ins call `variable.CreateIsosurface(...)` with an IsosurfaceDefinition that has been assigned the specific data value to be visualized. The layer visualization mode must be set to `VoxelVisualization.Surface`. By default, a color is assigned to the surface based on the current color theme. Add-ins can also assign their own color to the isosurface as needed (e.g. to differentiate the isosurface from (locked) sections defined on the variable). The isosurface color can be color-locked to prevent it from being changed if the color scheme of the stretch renderer (of the parent variable) is changed. 
 
@@ -525,9 +513,9 @@ An isosurface can be deleted via `variable.DeleteIsoSurface(...)`.
 
 ## Sections
 
-A [section](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/voxel-layer-sections.htm) creates a two-sided vertical or horizontal plane cutting through the voxel layer. Sections are not tied to a variable &#40;unless they are [locked](#locked-sections)&#41;, like isosurfaces are, but to their specific location within (or "across") the voxel layer. Sections can reveal valuable information, such as aquifers across a subsurface profile or methane distribution within a riverine water column. Sections can only be visualized and created when the visualization mode is set to `VoxelVisualization.Surface`. 
+A [section](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/voxel-layer-sections.htm) creates a two-sided vertical or horizontal plane cutting through the voxel layer. A permanent snapshot of the section can be created by locking a section. [Locked](#locked-sections) sections save the variable that was defined at the time the section was created and allows you to compare sections from different variables. Sections can reveal valuable information, such as aquifers across a subsurface profile or methane distribution within a riverine water column. Sections can only be visualized and created when the visualization mode is set to `VoxelVisualization.Surface`. 
 
-The creation process for a section is identical to the creation process of a [slice](#voxel-slices) except that the add-in creates a `SectionDefinition` rather than a `SliceDefinition` and calls `voxelLayer.CreateSection(...)`. Same as for slices, the position of a section is specified in voxel-space coordinates and its orientation and tilt are specified as a unit vector normal. As mentioned, developers can use `voxelLayer.GetNormal(orientation, tilt)` and `voxelLayer.GetOrientationAndTilt(unit_vector)` to convert back and forth between orientation and tilt and a unit normal vector. 
+The creation process for a section is identical to the creation process of a [slice](#voxel-slices) except that the add-in creates a `SectionDefinition` rather than a `SliceDefinition` and calls `volume.CreateSection(...)` on the relevant volume. Same as for slices, the position of a section is specified in voxel-space coordinates and its orientation and tilt are specified as a unit vector normal. As mentioned, developers can use `voxelLayer.GetNormal(orientation, tilt)` and `voxelLayer.GetOrientationAndTilt(unit_vector)` to convert back and forth between orientation and tilt and a unit normal vector. 
 
 The symbology of a section will match whatever is the current symbology of the volume &#40;unless the section is [locked](#locked-sections)&#41;. Sections are added to the sections container within the voxel layer TOC and each section is uniquely identified with a "system assigned" id, generated when the section is created. Developers can prevent the voxel exploration dockpane from activating when a section is created by setting `voxelLayer.AutoShowExploreDockPane` to false. Refer to [Voxel Exploration Dockpane](#voxel-exploration-dockpane) for more information.
 
@@ -547,13 +535,15 @@ The symbology of a section will match whatever is the current symbology of the v
  voxelLayer.AutoShowExploreDockPane = false;
 
  //Create a section that cuts the volume in two on the vertical plane
- var volume = voxelLayer.GetVolumeSize();
+ var volume = voxelLayer.SelectedVariableProfile.Volume;
+ var vol_size = volume.GetVolumeSize();
 
  //Orientation 90 degrees (due West), Tilt 0 degrees (vertical)
  var normal = voxelLayer.GetNormal(90, 0.0);
- voxelLayer.CreateSection(new SectionDefinition() {
+ volume.CreateSection(new SectionDefinition() {
    Name = "Middle Section",
-   VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+   VoxelPosition = new Coordinate3D(vol_size.X / 2,
+                        vol_size.Y / 2, vol_size.Z / 2),
    Normal = normal,
    IsVisible = true
  });
@@ -566,7 +556,8 @@ In the next example, 3 sections are created. Two are vertical and perpendicular 
  //var voxelLayer = ... ;
  //Must be on the QueuedTask.Run()
 
- var volume = voxelLayer.GetVolumeSize();
+ var volume = voxelLayer.SelectedVariableProfile.Volume;
+ var vol_size = volume.GetVolumeSize();
 
  //Make the Normals - each is a Unit Vector (x, y, z)
  var north_south = new Coordinate3D(1, 0, 0);
@@ -577,22 +568,24 @@ In the next example, 3 sections are created. Two are vertical and perpendicular 
  foreach (var normal in new List<Coordinate3D> { north_south, east_west, horizontal }) {
    voxelLayer.CreateSection(new SectionDefinition() {
      Name = $"Cross {++n}",
-     VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+     VoxelPosition = new Coordinate3D(vol_size.X / 2,
+                        vol_size.Y / 2, vol_size.Z / 2),
      Normal = normal,
      IsVisible = true
    });
  }
 ```
 
-The collection of sections for a voxel layer can be retrieved via `voxelLayer.GetSections()`. The section currently selected in the TOC can be retrieved via `mapView.GetSelectedSections().FirstOrDefault()`. 
+The collection of sections for a voxel layer can be retrieved via `volume.GetSections()` for each volume (on each variable profile). The section currently selected in the TOC can be retrieved via `mapView.GetSelectedSections().FirstOrDefault()`. 
 
 ```cs
  var voxelLayer = ...;
- var section = voxelLayer.GetSections().FirstOrDefault();
- var section2 = voxelLayer.GetSections().First(sec => sec.Id == my_section_id);
+ var volume = voxelLayer.SelectedVariableProfile.Volume;
+ var section = volume.GetSections().FirstOrDefault();
+ var section2 = volume.GetSections().First(sec => sec.Id == my_section_id);
 ```
 
-The voxel layer containing the selected section (in the TOC) can be retrieved via the `sectionDefinition.Layer` property. This is useful if there is more than one voxel layer in the TOC _and_ the add-in does not have the context of which voxel layer contains the selected section (slice definitions and isosurface definitions have an identical `Layer` property). To change the properties of a section, including its orientation and/or tilt, update the relevant value(s) and apply the change by calling `voxelLayer.UpdateSection(section)`. In the following code snippet, the selected section has its existing orientation and tilt updated to 45 degrees:
+The voxel layer containing the selected section (in the TOC) can be retrieved via the `sectionDefinition.Layer` property. This is useful if there is more than one voxel layer in the TOC _and_ the add-in does not have the context of which voxel layer contains the selected section (slice definitions and isosurface definitions have an identical `Layer` property). To change the properties of a section, including its orientation and/or tilt, update the relevant value(s) and apply the change by calling `volume.UpdateSection(section)` on the relevant volume. In the following code snippet, the selected section has its existing orientation and tilt updated to 45 degrees:
 
 ```cs
   //Must be on the QueuedTask.Run(); Visualization should be Surface
@@ -605,10 +598,10 @@ The voxel layer containing the selected section (in the TOC) can be retrieved vi
   section.Normal = section.Layer.GetNormal(45.0, 45.0);
 
   //Apply the change
-  section.Layer.UpdateSection(section);
+  section.SelectedVariableProfile.Volume.UpdateSection(section);
 ```
 
-To delete a section, retrieve the section definition and call `voxelLayer.DeleteSection(section)`.
+To delete a section, retrieve the section definition and call `volume.DeleteSection(section)`.
 
 ```cs
 
@@ -617,13 +610,13 @@ To delete a section, retrieve the section definition and call `voxelLayer.Delete
  //Delete it
  QueuedTask.Run(()=> {
     //Delete the selected section
-    section.Layer.DeleteSection(section);
+    section.Layer.SelectedVariableProfile.Volume.DeleteSection(section);
   ...
 ```
 
 ### Locked Sections
 
-To create a permanent snapshot of a specific variable, in space and time, a section can be locked. Sections are locked by calling `voxelLayer.LockSection(section)` which adds a new "locked" section entry to the voxel layer `LockedSection` container. The LockedSection container is a child container within the voxel layer legend on the TOC. When a section is locked, its corresponding "dynamic" section entry is deleted and removed from the collection of sections. Check if a section can be locked by calling `voxelLayer.CanLockSection(section)`.
+To create a permanent snapshot of a specific variable, in space and time, a section can be locked. Sections are locked by calling `volume.LockSection(section)` which adds a new "locked" section entry to the voxel layervolume's `LockedSection` container. The LockedSection container is a child container within the voxel layer legend on the TOC. When a section is locked, its corresponding "dynamic" section entry is deleted and removed from the collection of sections. Check if a section can be locked by calling `volume.CanLockSection(section)`.
 
 ```cs
  //var voxelLayer = ... ;
@@ -635,13 +628,14 @@ To create a permanent snapshot of a specific variable, in space and time, a sect
  voxelLayer.SetLockedSectionContainerExpanded(true);
  voxelLayer.SetLockedSectionContainerVisibility(true);
 
- //lock the currently selected section
- var section = MapView.Active.GetSelectedSections().First();
+ //lock the first section in the current volume
+ var volume = voxelLayer.SelectedVariableProfile.Volume;
+ var section = volume.GetSections().First();
 
  //Locking the section creates a locked section, and deletes
  //the section entry.
- if (voxelLayer.CanLockSection(section))
-   voxelLayer.LockSection(section);
+ if (volume.CanLockSection(section))
+   volume.LockSection(section);
 ```
 
 Once a section is locked, its position and normal cannot be changed. Additionally, A locked section has its symbology “fixed” to the symbology of the selected variable profile when the section was created. The selected variable profile when the section was created is associated with the locked section via its `lockedSectionDefinition.VariableName` property and is referred to as the locked section’s _parent variable_. Changing the currently selected variable, after the section has been locked, will not change the locked section's symbology. Only changing the symbology of the originally selected variable, i.e. the parent variable, will change the symbology of the locked section. As the locked section's symbology does not change when different variables are selected, locked section "snapshots" can be visually compared across different variable profiles. 
@@ -702,7 +696,3 @@ To delete a locked section entry directly, add-ins can use `voxelLayer.DeleteSec
  voxelLayer.DeleteSection(voxelLayer.GetLockedSections().Last());
 
 ```
-
-
-
-

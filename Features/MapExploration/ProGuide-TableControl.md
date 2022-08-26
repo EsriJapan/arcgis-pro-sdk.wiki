@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
@@ -34,7 +34,8 @@ Scroll to the bottom of the file and notice a new button and new dockpane elemen
   <!-- add your controls here -->
   <button id="TableControl_TableControlDockpane_ShowButton" caption="Show Preview" 
              className="TableControlDockpane_ShowButton" loadOnClick="true" 
-             smallImage="Images\GenericButtonPurple16.png" largeImage="Images\GenericButtonPurple32.png">
+             smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonPurple16.png" 
+             largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonPurple32.png">
     <tooltip heading="Show Preview">Show the preview dockpane<disabledText /></tooltip>
   </button>
 </controls>
@@ -48,10 +49,10 @@ Scroll to the bottom of the file and notice a new button and new dockpane elemen
 
 **Step 2**
 
-Open the TableControlDockpane.xaml file. We will modify this file to add a TableControl to the dockpane.  Add a reference to the editing namespace by including the following at the top of the file following the extensions namespace declaration. 
+Open the TableControlDockpane.xaml file. We will modify this file to add a TableControl to the dockpane.  Add a reference to the Editing.Controls namespace by including the following at the top of the file following the extensions namespace declaration. 
 
 ```xml
-xmlns:editing="clr-namespace:ArcGIS.Desktop.Editing;assembly=ArcGIS.Desktop.Editing"
+xmlns:editing="clr-namespace:ArcGIS.Desktop.Editing.Controls;assembly=ArcGIS.Desktop.Editing"
 ```
 
 Then replace the entire contents of the `<grid>` tag with the following 
@@ -70,7 +71,7 @@ Then replace the entire contents of the `<grid>` tag with the following
 
 Our dockpane has a DockPanel at the top followed by the TableControl.  We will add items to the DockPanel in a later step. 
 
-The entire file should look as follows:
+The entire xaml file should look as follows:
 ```xml
 <UserControl x:Class="TableControl.TableControlDockpaneView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -79,7 +80,7 @@ The entire file should look as follows:
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"   
              xmlns:ui="clr-namespace:TableControl"
              xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
-             xmlns:editing="clr-namespace:ArcGIS.Desktop.Editing;assembly=ArcGIS.Desktop.Editing"
+             xmlns:editing="clr-namespace:ArcGIS.Desktop.Editing.Controls;assembly=ArcGIS.Desktop.Editing"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300"
              d:DataContext="{Binding Path=ui.TableControlDockpaneViewModel}">
@@ -107,7 +108,7 @@ The entire file should look as follows:
 
 **Step 3**
 
-The [TableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic22246.html) can be used to display content from layers or tables within a map or from data within the Catalog view. It's content is determined by the **TableContent** property.  This is created using the static [TableControlContentFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic22328.html) class with the **Create** method. When creating table content it is also recommended to use the **IsMapMemberSupported** or **IsItemSupported** functions prior to the `Create` method to determine if the mapMember or item can be displayed in the TableControl. 
+The [TableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76197.html) can be used to display content from layers or tables within a map or from data within the Catalog view. It's content is determined by the **TableContent** property.  This is created using the static [TableControlContentFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76302.html) class with the **Create** method. When creating table content it is also recommended to use the **IsMapMemberSupported** or **IsItemSupported** functions prior to the `Create` method to determine if the mapMember or item can be displayed in the TableControl. 
 
 Open the TableControlDockpaneViewModel.cs file to begin customization of the ViewModel.  Remove the **Heading** property and the private variable **_heading**.
 
@@ -122,7 +123,7 @@ Add a new private variable and public property to perform the binding of the tab
     }
 ```
 
-Next we will create and assign content to the table.  In this example we will display data from the selected item in the Catalog pane, so will use the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic19249.html) to determine when a selection occurs within the Catalog window.  
+Next we will create and assign content to the table.  In this example we will display data from the selected item in the Catalog pane, so will use the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19249.html) to determine when a selection occurs within the Catalog window.  
 
 In the TableControlDockpaneViewModel constructor subscribe to the ProjectWindowSelectedItemsChangedEvent. 
 
@@ -159,11 +160,11 @@ Within the OnProjectWindowSelectedItem method we will create the TableControlCon
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Open a new Map project.  Validate the UI by activating the Add-In tab. 
 
-![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/Ribbon.png "Show Preview")
+![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/Ribbon.png "Show Preview")
 
 Click the Show Preview button and see the Preview dockpane appear at the bottom of the ArcGIS Pro window.   Navigate to the Catalog pane. Add a new folder connection to the Community Samples Data you previously downloaded by right clicking on Folders and choose Add Folder Connection. Save your project after the connection is made. Navigate to one of the geodatabases in the folder and highlight one of the feature classes.  You should see the data populated in the TableControl. 
 
-![tableControl](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_1.png "Table Control")
+![tableControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_1.png "Table Control")
 
 Explore the default capabilities of the TableControl including the Row and Column context menus.  Explore other datasets in the Community Samples Data.  Stop debugging and return to Visual Studio when you are ready to continue. 
 
@@ -185,12 +186,12 @@ Return to the TableControlDockpane.xaml file. We will add some buttons to the Do
               CommandTarget="{Binding ElementName=tableControl}"
               Style="{DynamicResource Esri_Button}"/>
 
-      <Button Content="Test" Command="{Binding AddToMapCommand}"
+      <Button Content="Add To Map" Command="{Binding AddToMapCommand}"
               Style="{DynamicResource Esri_Button}"/>
     </DockPanel>
 ```
 
-There are a predefined set of [TableControlCommands](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic22301.html) which are available for use with the TableControl. They can be referenced in xaml. In the above code snippet you can see we are referencing the **SwitchSelection**, **SelectAll** and **ClearSelection** commands.  Take particular note of the `CommandTarget` property.  When referencing these TableControlCommands in xaml it is important to also use the CommandTarget property to reference the TableControl's `Name` property, otherwise the command does not have the correct context and will not execute. 
+There are a predefined set of [TableControlCommands](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76276.html) which are available for use with the TableControl. They can be referenced in xaml. In the above code snippet you can see we are referencing the **SwitchSelection**, **SelectAll** and **ClearSelection** commands.  Take particular note of the `CommandTarget` property.  When referencing these TableControlCommands in xaml it is important to also use the CommandTarget property to reference the TableControl's `Name` property, otherwise the command does not have the correct context and will not execute. 
 
 **Step 5**
 
@@ -220,11 +221,17 @@ Open the TableControlDockpaneViewModel.cs file and copy the following code.
             {
               // test if the selected Catalog item can create a layer
               if (LayerFactory.Instance.CanCreateLayerFrom(_selectedItem))
-                Module1.SelectedMapMember = LayerFactory.Instance.CreateLayer(_selectedItem, map);
+              {
+                var creationParams = new LayerCreationParams(_selectedItem);
+                Module1.SelectedMapMember = LayerFactory.Instance.CreateLayer<FeatureLayer>(creationParams, map);
+              }
 
               // test if the selected Catalog item can create a table
               else if (StandaloneTableFactory.Instance.CanCreateStandaloneTableFrom(_selectedItem))
-                Module1.SelectedMapMember = StandaloneTableFactory.Instance.CreateStandaloneTable(_selectedItem, map);
+              {
+                var creationParams = new StandaloneTableCreationParams(_selectedItem);
+                Module1.SelectedMapMember = StandaloneTableFactory.Instance.CreateStandaloneTable(creationParams, map);
+              }
 
               else
                 Module1.SelectedMapMember = null;
@@ -237,13 +244,13 @@ Open the TableControlDockpaneViewModel.cs file and copy the following code.
     }
 ```
 
-This command uses the [LayerFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11795.html) and [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12275.html) static classes to check the selected Catalog item before adding it to the active map.  The resulting mapMember is stored in the `Module1.SelectedMapMember` variable that we will use in a future step. 
+This command uses the [LayerFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11795.html) and [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) static classes to check the selected Catalog item before adding it to the active map. Use the [LayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26485.html) and [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73843.html) classes to configure the item by defining properties such as Name and position on the TOC when it is added to the Map. The resulting mapMember is stored in the `Module1.SelectedMapMember` variable that we will use in a future step. 
 
 Debug the add-in and start ArcGIS Pro.  Open your previous project.  Return to the Catalog window and your data connection folder to populate the table with content. 
 
-![TableControlButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_2.png "Table Control with Buttons")
-
 Now test the buttons added to the toolbar.  Note that because the table control has been loaded from the Catalog item, any table selection will be independent of the map selection even if you add the loaded data to the map. 
+
+![TableControlButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_2.png "Table Control with Buttons")
 
 When finished, close Pro and return to Visual Studio. 
 
@@ -306,8 +313,8 @@ private void TableControlDockpaneView_Loaded(object sender, RoutedEventArgs e)
 In the TableControlDockpaneViewModel.cs file, add the following methods which appends our custom 'Zoom to Row' menu item to the context menus when the TableControl is assigned. 
 
 ```cs
-    private ArcGIS.Desktop.Editing.TableControl _tableControl = null;
-    internal void SetTable(ArcGIS.Desktop.Editing.TableControl tableControl)
+    private ArcGIS.Desktop.Editing.Controls.TableControl _tableControl = null;
+    internal void SetTable(ArcGIS.Desktop.Editing.Controls.TableControl tableControl)
     {
       _tableControl = tableControl;
       UpdateContextMenu();
@@ -363,7 +370,7 @@ This block of code uses the **GetObjectIdAsync** method passing the **ActiveRowI
  
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Open the previous project.  Load data from the Community Samples Data.  Click the 'Add to Map' button for your data to be added to the active map.  When you right click on a row in the TableControl you should see the custom context menu.  Choose the 'Zoom to Row' option and the map will zoom to that record. 
 
-![TableControlContextMenu](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_ContextMenu.png "Table Control with Context Menu")
+![TableControlContextMenu](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_ContextMenu.png "Table Control with Context Menu")
 
 Stop debugging and return to Visual Studio. 
 
@@ -403,7 +410,7 @@ The entire DockPanel tag should look like the following.
               CommandTarget="{Binding ElementName=tableControl}"
               Style="{DynamicResource Esri_Button}"/>
 
-      <Button Content="Test" Command="{Binding AddToMapCommand}"
+      <Button Content="Add To Map" Command="{Binding AddToMapCommand}"
               Style="{DynamicResource Esri_Button}"/>
 
       <Button Content="Find" Command="editing:TableControlCommands.Find"
@@ -414,7 +421,7 @@ The entire DockPanel tag should look like the following.
 
 Compile and debug the add-in.  Open the previous project and load data from the Community Samples Data.   Click the Find button and see the Find UI display.  Highlight a field header, type in the Find text field and click Enter to execute the Find functionality. 
 
-![tableControlFind](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/tableControl_Find.png "TableControl Find")
+![tableControlFind](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/tableControl_Find.png "TableControl Find")
 
 **Step 8**
 
@@ -425,7 +432,8 @@ Open the config.daml file and update the tool definition. Change the following
 * Change the tool tooltip heading to "Identify Tool"" and the tooltip text to "Identify a feature" 
 
 ```xml
-        <tool id="TableControl_IdentifyTool" caption="Identify Tool" className="IdentifyTool" loadOnClick="true" 
+        <tool id="TableControl_IdentifyTool" caption="Identify Tool" 
+                    className="IdentifyTool" loadOnClick="true" 
                     smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
                     largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
                     condition="esri_mapping_mapPane">
@@ -477,9 +485,9 @@ Open the IdentifyTool.cs file.  Add the following code to the OnSketchCompleteAs
   }
 ```
 
-When the sketch is completed, a new **SpatialQueryFilter** is created and defined to filter for geometries that Intersect with the sketch geometry. This spatial filter is used to **Search** the layer that exists in the Module1.SelectedMapMember variable. The objectID of the first row returned from the query is passed to the MoveTo method of the TableControlDockpaneViewModel which we will add next. 
+When the sketch is completed, a new **SpatialQueryFilter** is created and defined to filter for geometries that Intersect with the sketch geometry. This spatial filter is used to **Search** the layer that exists in the Module1.SelectedMapMember variable. The objectID of the first row returned from the query is passed to the MoveTo method of the TableControlDockpaneViewModel. The TableControlDockpaneViewModel is retrieved using the **FrameworkApplication.DockPaneManager.Find** method with the daml identifier of the dock pane and then casting to the view model class. 
 
-Open the TableControlDockpaneViewModel.cs file and insert the following code.
+Open the TableControlDockpaneViewModel.cs file and insert the following code to add the MoveTo method.
 
 ```cs
   internal Task MoveTo(long oid)  
@@ -513,6 +521,6 @@ Open the TableControlDockpaneViewModel.cs file and insert the following code.
 
 In this method we translate the objectID into a row index using the **GetRowIndex** method. We pass a value of false in the second parameter to ensure that the entire table is searched to find the objectID.  The **BringIntoView** method is then called to scroll to that row and make it the active row. We also select the row in the table.  The feature will not automatically be selected in the map because the table control was loaded originally from the Catalog item, so any table selection will be independent of the map selection.
 
-Compile the solution and fix any errors that you find.  Debug the solution and open your previous project. Load data from the Community Samples Data into the table control and click the 'Add to Map' button to also have the data loaded in the map. Zoom into an area of the data.  Navigate to the add-in tab and click the Identify tool. Sketch a rectangle onto the map around one of the features and see the table control scroll to and activate the row containing that feature. The row will also be selected.  Experiment with different features to verify that the add-in is working as expected. 
+Compile the solution and fix any errors that you find.  Debug the solution and open your previous project. Load data from the Community Samples Data into the table control and click the 'Add to Map' button to also have the data loaded in the map. Zoom into an area of the data.  Navigate to the add-in tab and click the Identify tool. Sketch a rectangle onto the map around one of the features and see the table control scroll to and activate the row containing that feature. The row will also be selected in the table.  Experiment with different features to verify that the add-in is working as expected. 
 
 Stop debugging and return to Visual Studio.

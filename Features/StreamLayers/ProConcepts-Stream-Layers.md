@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -108,10 +108,7 @@ Uris can be either service connections (as shown above) or portal item Uris. If 
                                                     .MakeSymbolReference();
      var sl_params = new FeatureLayerCreationParams(new Uri(air_traffic_url)) {
           IsVisible = false,
-          DefinitionFilter = new CIMDefinitionFilter() {
-            DefinitionExpression = "RWY = '29L'",
-            Name = "Runway"
-          },
+          DefinitionQuery = new DefinitionQuery("RWY = '29L'", "Runway"),
           RendererDefinition = new SimpleRendererDefinition(symbol)
         };
      var streamLayer = LayerFactory.Instance.CreateLayer<StreamLayer>(
@@ -241,7 +238,7 @@ Although service capability does not affect the functionality of the stream laye
 
 Service capabilities are also visible on the "Source" tab of the layer properties within the Pro UI.
 
-![StreamLayerProps.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/StreamLayerProps.png)
+![StreamLayerProps.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/StreamLayerProps.png)
 
 ## Track Aware 
  
@@ -342,7 +339,7 @@ Definition query expressions can be applied in three different ways:
 
 Definition queries (whether set on the layer or feature class) are applied on the connection to the stream service. If the stream layer **is currently streaming** its underlying connection is closed and a new connection is established with the query string from the definition query applied. In other words, if a layer or feature class **is** streaming when the query is applied, streaming is automatically stopped and restarted. When streaming is (re)started all previously retrieved observations are always automatically **deleted** from the feature class &#40;see [Start Streaming](#start-streaming)&#41;. Therefore, applying a definition query to a streaming layer (or feature class) truncates all existing rows. This is why, in the UI, the definition query tab shows a warning to the user if the layer is streaming.
 
-![LABus_properties.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/LABus_properties.png)
+![LABus_properties.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/LABus_properties.png)
 
 If a definition query is applied to the feature class, via `realTimeFC.SetFilterWhereClause(query)`, the query is _not_ persisted in the layer and is **not** reflected in the layer UI (same as changing any setting on the feature class). Assuming the feature class was retrieved via a `GetFeatureClass()` call off a stream layer, and a query applied: when the Pro project is closed and reopened, the layer connection will be reestablished either with the _layer's_ definition query, if it had one (persisted in the project) or with no definition query. It will not be reestablished with the query that was set on its feature class.
 
@@ -672,7 +669,7 @@ Note: The connection state of the cursor can be tested with `rc.GetState()`. Thi
 
 ### Cancellation
 
-An ongoing WaitForRowsAsync call can be cancelled via its `CancellationToken` parameter. Use of a [CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/how-to-cancel-a-task-and-its-children) is a standard Microsoft pattern for cancelling Tasks. The CancellationToken can be cancelled explicitly by calling its parent [CancellationTokenSource](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource?view=netframework-4.8)'s `Cancel()` method or by specifying a timeout in the constructor of the CancellationTokenSource which cancels the token once the duration has expired. When a Task is cancelled, it completes immediately and a [TaskCanceledException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcanceledexception?view=netframework-4.8) is thrown indicating that the awaited method is cancelled. The `task.IsCanceled` property can also be checked to determine if the task was canceled or completed successfully. Add-ins are responsible for catching the `TaskCanceledException`.
+An ongoing WaitForRowsAsync call can be cancelled via its `CancellationToken` parameter. Use of a [CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/how-to-cancel-a-task-and-its-children) is a standard Microsoft pattern for cancelling Tasks. The CancellationToken can be cancelled explicitly by calling its parent [CancellationTokenSource](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource?view=net-6.0&viewFallbackFrom=net6.0)'s `Cancel()` method or by specifying a timeout in the constructor of the CancellationTokenSource which cancels the token once the duration has expired. When a Task is cancelled, it completes immediately and a [TaskCanceledException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcanceledexception?view=netframework-4.8) is thrown indicating that the awaited method is cancelled. The `task.IsCanceled` property can also be checked to determine if the task was canceled or completed successfully. Add-ins are responsible for catching the `TaskCanceledException`.
 
 ```cs
  //handle cancellation

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 
@@ -53,7 +53,7 @@ Use the ArcGIS Pro Map Tool item template to add a map tool to your addin. Add i
 
 Create the map tool context menu. Use the ArcGIS Pro Menu item template. Add it to the "Menus" project folder. Name the menu "ToolContextMenu".
 
-![Menu Item Template](https://Esri.github.io/arcgis-pro-sdk/images/Common/MenuItemTemplate.png)
+![Menu Item Template](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/MenuItemTemplate.png)
 
 Check your addin project. Open the Config.daml. Verify the menu Item template added a definition for a menu containing (arbitrarily) three menu items - each of which is a button:
 
@@ -172,7 +172,7 @@ Open the source file containing the definition of your map tool (`ContextMenuToo
 
 Compile and run your add-in in the debugger. Open any project in Pro. If you do not have any projects previously opened, create a new one using the "Map" template. On the "Add-in" tab, activate your tool. **_Right click_** anywhere on the map. Observe that your context menu, daml id "ContextMenu_Menus_ToolContextMenu", is shown.
 
-![Context Menu](https://Esri.github.io/arcgis-pro-sdk/images/Common/contextmenu1.png)
+![Context Menu](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/contextmenu1.png)
 
 ## Part 2. Manual Context Menu Popup
 
@@ -180,7 +180,7 @@ There may be occasions where your tool needs to capture the right-click event _b
 
 ### Step 5. Popup the Context Menu Manually
 
-Add the new map tool to the "Ribbon" project folder using the map tool item template. Name the new tool "ContextMenuTool2".
+Add another map tool to the "Ribbon" project folder using the map tool item template. Name the new tool "ContextMenuTool2".
 
 ### Step 6. Add the Right Click Handler Logic
 
@@ -224,7 +224,7 @@ Second, within the HandleMouseDownAsync overload, assign the (right) clicked loc
   }
 ```
 
-Third, add code to show the context menu in a custom method called "ShowContextMenu". Call the "ShowContextMenu" method from within the HandleMouseDownAsync handler. To show the context menu, we must instantiate a context menu instance via the static api method `FrameworkApplication.CreateContextMenu(...)`. It takes as its first parameter the id of the menu we wish to create. To its second parameter, we pass in a delegate that returns the client location at which the menu is to be shown (`ClientPoint` in this case). The context menu's `IsOpen` property must also be set to **true**. When it is closed, the Framework will change it back to false.
+Third, add code to show the context menu in a custom method called "ShowContextMenu". Call the "ShowContextMenu" method from within the HandleMouseDownAsync handler. To show the context menu, we must instantiate a context menu instance via the static API method `FrameworkApplication.CreateContextMenu(...)`. It takes as its first parameter the id of the menu we wish to create. To its second parameter, we pass in a delegate that returns the client location at which the menu is to be shown (`ClientPoint` in this case). The context menu's `IsOpen` property must also be set to **true**. When it is closed, the Framework will change it back to false.
 
 ```cs
   protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e) {
@@ -261,7 +261,7 @@ If the menu does not show, ensure you are passing the correct menu id to Framewo
 
 In the final scenario, the map tool intends to define its context menu item content on the fly by adding menu item options to its context menu programmatically. To add menu item content programmatically, the addin must use a "dynamic menu". 
 
-Dynamic menus _can either be shown using the `ContextMenuID` map tool property, as described in Part 1., or, more typically, with a custom right-click handler, as described in Part 2. This is the scenario that is described here.
+Dynamic menus can either be shown using the `ContextMenuID` map tool property (as described in Part 1.) or, more typically, with a custom right-click handler (as described in Part 2). The second scenario is described here.
 
 ### Step 9. Dynamic Menu Workflow
 
@@ -279,7 +279,7 @@ There is no item template for a dynamic menu so it must be added manually. First
 
 ```cs
 namespace ContextMenu.Menus {
-  class LineFeaturesDynamicMenu {
+  internal class LineFeaturesDynamicMenu {
   }
 }
 ```
@@ -290,7 +290,7 @@ Modify the class declaration to derive from the `DynamicMenu` contract. You will
  using ArcGIS.Desktop.Framework.Contracts;
  ...
  namespace ContextMenu.Menus {
-   class LineFeaturesDynamicMenu {
+   internal class LineFeaturesDynamicMenu : DynamicMenu {
    }
  }
 ```
@@ -343,7 +343,7 @@ In the OnToolActivateAsync override, populate the `_lineFeatureInfo` with the la
       _lineFeatureInfo = null;
        //Get all (visible) features within the extent of the active 2D map
        var select = MapView.Active.GetFeatures(MapView.Active.Extent);
-       foreach(var kvp in select)  {
+       foreach(var kvp in select.ToDictionary<FeatureLayer>())  {
           //Look for the first line feature class in the TOC
           if (kvp.Key.ShapeType == esriGeometryType.esriGeometryPolyline) {
              //Get the intersecting line features
@@ -380,7 +380,7 @@ First, we add a static method and class instance variables to the dynamic menu t
 
 ```
 
-Second, in the right-click handler, in the map tool, add the following code to convert the right-click point to map coordinates and to retrieve the current sketch geometry:
+Second, in the right-click handler, in the map tool, add the following code to convert the right-click point to map coordinates and to retrieve the current sketch geometry.  Note the method definition needs to change to become `async override Task HandleMouseDownAsync`.
 
 ```cs
   protected async override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e) {
@@ -478,7 +478,7 @@ In the implementation, the relevant line feature shape (for the clicked menu ite
 
    QueuedTask.Run(() => {
       //Use inspector to retrieve the feature shape
-      var insp = new Inspector(false);
+      var insp = new Inspector();
       insp.Load(fl, _featureInfo.Item2[index]);
       //Project
       var temp_line = GeometryEngine.Instance.Project(insp["SHAPE"] as Polyline, 
@@ -499,7 +499,7 @@ In the implementation, the relevant line feature shape (for the clicked menu ite
       //assumes single part polyline here...append it to the sketch
       var points = ((Polyline)_sketch).Points.ToList();
       points.AddRange(finalLine.Points);
-      var bldr = new PolylineBuilder(points.Select(p => p.Coordinate3D).ToList(), 
+      var bldr = new PolylineBuilderEx(points.Select(p => p.Coordinate3D).ToList(), 
 					   _sketch.SpatialReference);
 
       //ensure the geometry is Z enabled to be used with the sketch
@@ -514,7 +514,7 @@ In the implementation, the relevant line feature shape (for the clicked menu ite
 
 Compile and run the code. Right click and select a menu item. The feature geometry associated with the clicked item will be appended to the sketch at the right-click location. Pan the map to show different content. Deactivate/reactivate the tool (click any other tool to deactivate) to refresh the retrieved line features. On the right click, notice how the list of menu items will be different when the menu is constructed using different line feature content (retrieved from the view).
 
-![Context Menu 2](https://Esri.github.io/arcgis-pro-sdk/images/Common/contextmenu2.png)
+![Context Menu 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/contextmenu2.png)
 
 If there are no line features visible in the map view when the tool is activated then a "No Features Found" menu item is displayed.
 

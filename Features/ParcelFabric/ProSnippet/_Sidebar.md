@@ -20,5 +20,5 @@
 * [Get point, connection, and record feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-point-connection-and-record-feature-classes-from-the-parcel-fabric-dataset)<br>
 * [Get parcel type feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-parcel-type-feature-classes-from-the-parcel-fabric-dataset)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
-* [Get Parcel Fabric from Table](ProSnippets-ParcelFabric#get-parcel-fabric-from-table)<br>
+* [Get parcel fabric from table](ProSnippets-ParcelFabric#get-parcel-fabric-from-table)<br>
 

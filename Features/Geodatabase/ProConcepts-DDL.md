@@ -8,9 +8,9 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          09/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          05/19/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 <!-- Do not remove this sub-title -->
@@ -99,13 +99,13 @@ ArcGIS Pro SDK は、限られたジオデータベースの DDL（データ定�
 <!--
 No DDL operations are supported on other geodatabase or datastore types.  
 
-Our intention is to expand these capabilities in subsequent releases. 
+Our intention is to expand these capabilities in subsequent releases. Until then, additional DDL operations must be performed using the [Geoprocessing API](ProConcepts-Geoprocessing).
 
 All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` namespace.
 -->
 他のジオデータベースやデータストア タイプに対する DDL 操作はサポートされていません。 
 
-今後のリリースでは、これらの機能を拡張していく予定です。
+今後のリリースでは、これらの機能を拡張していく予定です。それまでは、[Geoprocessing API](ProConcepts-Geoprocessing) を使用して追加の DDL 操作を実行する必要があります。
 
 ここで説明するすべてのクラスは、`ArcGIS.Core.Data.DDL` 名前空間で見つけることができます。
 
@@ -117,11 +117,11 @@ All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` nam
 <!--
 As with most of the geodatabase API, the classes and methods detailed here are intended to be called on the Main CIM Thread (MCT) as described in [ProConcepts-Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
-The DDL routines follow a common pattern.  A `Description` class is used to specify the schema object to be created or deleted.  For example, a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) describes a table.  One of the properties of a table description is a list of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects to specify the fields.
+The DDL routines follow a common pattern.  A `Description` class is used to specify the schema object to be created or deleted.  For example, a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) describes a table.  One of the properties of a table description is a list of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) objects to specify the fields.
 -->
 ほとんどのジオデータベース API と同様に、ここで詳述されているクラスとメソッドは、[ProConcepts-ジオデータベース](https://github.com/esrijapan/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) で説明されているように、メイン CIM スレッド（MCT）で呼び出されることを意図しています。
 
-DDL ルーチンは共通のパターンに従います。`Description` クラスは，作成または削除されるスキーマオブジェクトを指定するために使用されます。例えば，[`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) はテーブルを記述します。テーブルの記述のプロパティの1つは、フィールドを指定するための [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) オブジェクトのリストです。
+DDL ルーチンは共通のパターンに従います。`Description` クラスは，作成または削除されるスキーマオブジェクトを指定するために使用されます。例えば，[`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) はテーブルを記述します。テーブルの記述のプロパティの1つは、フィールドを指定するための [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) オブジェクトのリストです。
 ```
 // Create a FieldDescription for the InspectionDate field
 FieldDescription inspectionDateFieldDescription = new FieldDescription("InspectionDate", FieldType.Date)
@@ -132,12 +132,15 @@ FieldDescription inspectionDateFieldDescription = new FieldDescription("Inspecti
 
 <!--
 Generally, Description objects are either hand-created using a set of properties, or are created using an existing schema object.
-
-Schema objects are created and deleted using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40912.html) object, which is constructed with a `Geodatabase`.  Only file, enterprise, and memory geodatabases are supported.
 -->
 一般的に、Description オブジェクトはプロパティのセットを使用して手作業で作成されるか、既存のスキーマオブジェクトを使用して作成されます。
 
-スキーマオブジェクトは [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40912.html) オブジェクトを使用して作成および削除されますが、このオブジェクトは `Geodatabase` を用いて構築されます。 サポートされているのはファイル、エンタープライズ、およびメモリのジオデータベースのみです。
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram")
+
+<!--
+Schema objects are created and deleted using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) object, which is constructed with a `Geodatabase`.  The file, mobile, enterprise, and memory geodatabases are supported for the schema creation.
+-->
+スキーマオブジェクトは [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) オブジェクトを使用して作成および削除されますが、このオブジェクトは `Geodatabase` を用いて構築されます。スキーマの作成は、ファイル、モバイル、エンタープライズ、メモリー ジオデータベースに対応しています。
 
 ```
 // Create a SchemaBuilder object
@@ -152,9 +155,9 @@ schemaBuilder.Create(tableDescription);
 ```
 
 <!--
-The set of DDL operations is then executed with a call to [`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html).  If the process fails, the [`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40935.html) property can be queried to find out what went wrong.
+The set of DDL operations is then executed with a call to [`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html).  If the process fails, the [`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40935.html) property can be queried to find out what went wrong.
 -->
-その後、[`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html) を呼び出すことで、一連の DDL 操作が実行されます。処理が失敗した場合には、[`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40935.html) プロパティをクエリして、何が問題だったのかを知ることができます。
+その後、[`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) を呼び出すことで、一連の DDL 操作が実行されます。処理が失敗した場合には、[`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40935.html) プロパティをクエリして、何が問題だったのかを知ることができます。
 
 ```
 // Execute the DDL
@@ -174,15 +177,19 @@ DDL ルーチンは、同等のジオプロセシングツールと同じ理由�
 
 同じ `SchemaBuilder` オブジェクトを複数の DDL 操作に使用することができ、それぞれ `Build` の呼び出しによって実行されます。`Build` が複数回呼び出された場合、`ErrorMessages` プロパティを使用して、最新の呼び出しからのメッセージのみを取得することができます。
 
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
+
+
+
 <!--
 ### Tokens
 -->
 ### トークン
 
 <!--
-Each `Create` method returns a `Token` object.  These tokens are used when you need to specify dependencies between DDL operations.  For example, the [`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) routine returns a [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html).  A developer could then create one or more feature classes, using [`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html).  The `FeatureDatasetDescription` would be created from the `FeatureDatasetToken`.  In this way, a single call to `SchemaBuilder.Build` could create two tables and a relationship class between them. See the [Feature Datasets](#feature-datasets) section below for a code example of this scenario.
+Each `Create` method returns a `Token` object.  These tokens are used when you need to specify dependencies between DDL operations.  For example, the [`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40926.html) routine returns a [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40863.html).  A developer could then create one or more feature classes, using [`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40923.html).  The `FeatureDatasetDescription` would be created from the `FeatureDatasetToken`.  In this way, a single call to `SchemaBuilder.Build` could create two tables and a relationship class between them. See the [Feature Datasets](#feature-datasets) section below for a code example of this scenario.
 -->
-各 `Create` メソッドは `Token` オブジェクトを返します。これらのトークンは、DDL 操作間の依存関係を指定する必要がある場合に使用されます。例えば，[`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) ルーチンは [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html) を返します。開発者は、[`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html) を用いて、1つまたは複数のフィーチャクラスを作成することができます。`FeatureDatasetDescription` は `FeatureDatasetToken ` から生成されます。このようにして、`SchemaBuilder.Build` を1回呼び出すだけで、2つのテーブルとそれらの間のリレーションクラスを作成することができます。このシナリオのコード例については、以下の [フィーチャ データセット](#フィーチャ-データセット) セクションを参照してください。
+各 `Create` メソッドは `Token` オブジェクトを返します。これらのトークンは、DDL 操作間の依存関係を指定する必要がある場合に使用されます。例えば，[`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40926.html) ルーチンは [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40863.html) を返します。開発者は、[`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40923.html) を用いて、1つまたは複数のフィーチャクラスを作成することができます。`FeatureDatasetDescription` は `FeatureDatasetToken ` から生成されます。このようにして、`SchemaBuilder.Build` を1回呼び出すだけで、2つのテーブルとそれらの間のリレーションクラスを作成することができます。このシナリオのコード例については、以下の [フィーチャ データセット](#フィーチャ-データセット) セクションを参照してください。
 
 <!--
 ## Tables and Feature Classes
@@ -195,11 +202,11 @@ Each `Create` method returns a `Token` object.  These tokens are used when you n
 ### テーブルとフィーチャクラスの作成
 
 <!--
-The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects.  
+The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) objects.  
 -->
-Pro SDK を使ってテーブルやフィーチャクラスを作成することができます。まず始めに、一連の [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) オブジェクトを作成します。 
+Pro SDK を使ってテーブルやフィーチャクラスを作成することができます。まず始めに、一連の [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) オブジェクトを作成します。 
 
- ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 <!--
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
@@ -219,16 +226,16 @@ inspectionResultsFieldDescription.AliasName = "Inspection Results";
 ```
 
 <!--
-After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) object representing the definition of the table itself.
+After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) object representing the definition of the table itself.
 -->
-必要な `FieldDescription` オブジェクトのセットを作成した後、次のステップとして、テーブル自体の定義を表す [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) オブジェクトを作成します。
+必要な `FieldDescription` オブジェクトのセットを作成した後、次のステップとして、テーブル自体の定義を表す [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) オブジェクトを作成します。
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 <!--
-The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html) is used to actually create the table.
+The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) is used to actually create the table.
 -->
-`TableDescription` は [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40921.html) に渡され、[`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html) を使って実際にテーブルを作成します。
+`TableDescription` は [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40921.html) に渡され、[`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) を使って実際にテーブルを作成します。
 
 ```
 // Assemble a list of all of our field descriptions
@@ -251,18 +258,20 @@ bool success = schemaBuilder.Build();
 <!--
 Although shown above, an ObjectID field is automatically added if one is not passed in.
 
-Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40936.html) object to represent the defintion of the shape field.
+Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40936.html) object to represent the defintion of the shape field.
 -->
 上の図では、ObjectID フィールドが渡されていない場合は、自動的に追加されます。
 
-フィーチャクラスの作成は、テーブルの作成とほぼ同じ原理です。ただし、shape フィールドの定義を表すために、[`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40936.html) オブジェクトを作成する必要があります。
+フィーチャクラスの作成は、テーブルの作成とほぼ同じ原理です。ただし、shape フィールドの定義を表すために、[`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40936.html) オブジェクトを作成する必要があります。
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
+
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 <!--
-`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html) of an existing feature class.
+`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
 -->
-`ShapeDescription` オブジェクトは、プロパティのセットから作成するか、既存のフィーチャクラスの [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html) を使用して作成することができます。
+`ShapeDescription` オブジェクトは、プロパティのセットから作成するか、既存のフィーチャクラスの [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) を使用して作成することができます。
 
 ```
 // Create a ShapeDescription object
@@ -273,9 +282,9 @@ ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeat
 ```
 
 <!--
-The final step is to create a [`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40833.html) and build the feature class using the same pattern described above.
+The final step is to create a [`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40833.html) and build the feature class using the same pattern described above.
 -->
-最終的には、[`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40833.html) を作成し、上述したのと同じパターンでフィーチャクラスを構築します。
+最終的には、[`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40833.html) を作成し、上述したのと同じパターンでフィーチャクラスを構築します。
 
 ```
 // Create a FeatureClassDescription object to describe the feature class to create
@@ -340,10 +349,11 @@ if (!modifyStatus)
   IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
 }
 ```
+
 <!--
-To rename a table or feature class, create a `Description` object that matches the table you wish to rename.  Then call the [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) method on the SchemaBuilder class, as shown below:
+To rename a table or feature class, create a `Description` object that matches the table you wish to rename.  Then call the [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html) method on the SchemaBuilder class, as shown below:
 -->
-テーブルやフィーチャクラスの名前を変更するには、名前を変更したいテーブルに一致する `Description` オブジェクトを作成します。そして、以下のように、SchemaBuilder クラスの [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) メソッドを呼び出します。
+テーブルやフィーチャクラスの名前を変更するには、名前を変更したいテーブルに一致する `Description` オブジェクトを作成します。そして、以下のように、SchemaBuilder クラスの [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html) メソッドを呼び出します。
 
 ```
 // Renaming a table from 'Original_Table' to 'Renamed_Table'
@@ -360,15 +370,16 @@ schemaBuilder.Rename(new TableDescription(tableDefinition), tableRenameAs);
 schemaBuilder.Build();
 ```
 
+
 <!--
 ### Deleting Tables and Feature Classes
 -->
 ### テーブルとフィーチャクラスの削除
 
 <!--
-Tables and feature classes can be deleted. To do this, create a  `Description` and pass it to the [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40928.html) method.  `TableDescription` and `FeatureClassDescription` objects can be easily constructed by passing in the defintion of an existing table or feature class.
+Tables and feature classes can be deleted. To do this, create a  `Description` and pass it to the [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40928.html) method.  `TableDescription` and `FeatureClassDescription` objects can be easily constructed by passing in the defintion of an existing table or feature class.
 -->
-テーブルやフィーチャクラスは削除することができます。これを行うには、`Description` を作成し、それを [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40928.html) メソッドに渡します。`TableDescription` や `FeatureClassDescription` オブジェクトは、既存のテーブルやフィーチャクラスの定義を渡すことで簡単に作成できます。
+テーブルやフィーチャクラスは削除することができます。これを行うには、`Description` を作成し、それを [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40928.html) メソッドに渡します。`TableDescription` や `FeatureClassDescription` オブジェクトは、既存のテーブルやフィーチャクラスの定義を渡すことで簡単に作成できます。
 
 ```
 // Create a TableDescription object
@@ -408,10 +419,11 @@ SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(codedValueDomainDescription);
 schemaBuilder.Build();
 ```
+
 <!--
-Likewise, domains can be deleted using `SchemaBuilder.Delete`, passing in a [`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40797.html) or [`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40891.html).  Domains to be deleted cannot be in use by any fields in the geodatabase.
+Likewise, domains can be deleted using `SchemaBuilder.Delete`, passing in a [`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40797.html) or [`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40891.html).  Domains to be deleted cannot be in use by any fields in the geodatabase.
 -->
-同様に、ドメインは、[`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40797.html) または[`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40891.html) を渡して、`SchemaBuilder.Delete` を使用して削除できます。削除するドメインは、ジオデータベースのどのフィールドでも使用できません。
+同様に、ドメインは、[`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40797.html) または[`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40891.html) を渡して、`SchemaBuilder.Delete` を使用して削除できます。削除するドメインは、ジオデータベースのどのフィールドでも使用できません。
 
 <!--
 ## Feature Datasets
@@ -482,16 +494,17 @@ if (!buildStatus)
 ```
 
 <!--
-Existing feature classes can be added and removed from a feature dataset using [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40918.html) and [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40933.html) respectively.
+Existing feature classes can be added and removed from a feature dataset using [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40918.html) and [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40933.html) respectively.
 
-Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html).
+Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html).
 -->
-既存のフィーチャクラスをフィーチャ データセットに追加したり削除したりするには、それぞれ [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40918.html) と [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40933.html) を使います。
+既存のフィーチャクラスをフィーチャ データセットに追加したり削除したりするには、それぞれ [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40918.html) と [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40933.html) を使います。
 
-最後に、[`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) を使って、フィーチャ データセットの名前を変更することができます。
+最後に、[`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html) を使って、フィーチャ データセットの名前を変更することができます。
 
 <!--
 ## Annotation
+
 -->
 ## アノテーション
 <!--
@@ -503,7 +516,7 @@ The DDL API also supports the creation of annotation feature classes. Similar to
 -->
 DDL API はアノテーション フィーチャークラスの作成もサポートしています。[テーブルとフィーチャクラスの作成](#テーブルとフィーチャクラスの作成)と同様に、アノテーション フィーチャークラスの作成は、`FieldDescription` オブジェクトと `ShapeDescription` オブジェクトのリストから始まります。
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
 
 ```
 // Create fields
@@ -606,7 +619,7 @@ MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
 };
 ```
 <!--
-Create additional `CIMLabelClass` objects as needed, and add them to a list ([This snippet](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class) shows a longer example).
+Create additional `CIMLabelClass` objects as needed, and add them to a list ([This snippet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class) shows a longer example).
 -->
 必要に応じて追加の `CIMLabelClass` オブジェクトを作成し、リストに追加します（[こちらのスニペット](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class)により長いサンプルがあります）。
 
@@ -616,9 +629,9 @@ List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, bl
 ```
 
 <!--
-Finally, create an [`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73181.html) and build the annotation feature class using the same DDL create operation pattern described above:
+Finally, create an [`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73181.html) and build the annotation feature class using the same DDL create operation pattern described above:
 -->
-最後に、[`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73181.html) を作成し、上述の DDL 作成操作と同じパターンでアノテーション フィーチャクラスを構築します。
+最後に、[`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73181.html) を作成し、上述の DDL 作成操作と同じパターンでアノテーション フィーチャクラスを構築します。
 
 ```
 // Create an annotation feature class description object to describe the annotation feature class to create
@@ -703,11 +716,11 @@ schemaBuilder.Build();
 ### ファイル ジオデータベース
 
 <!--
-Creating and deleting file geodatabases follow a slightly different pattern than the other DDL operations.  Static routines on the `SchemaBuilder` class called [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) are used to create and delete file geodatabases. Both routines take a [`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) as an argument.
+Creating and deleting file geodatabases follow a slightly different pattern than the other DDL operations.  Static routines on the `SchemaBuilder` class called [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72611.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72613.html) are used to create and delete file geodatabases. Both routines take a [`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14990.html) as an argument.
 
 If a file geodatabase is in use, it cannot be deleted.  All geodatabase objects that refer to the file geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 -->
-ファイル ジオデータベースの作成と削除は、他の DDL 操作とは若干異なるパターンで行われます。ファイル ジオデータベースの作成と削除には、[`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) と [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) という SchemaBuilder クラスの静的ルーチンが使用されます。両方のルーチンは、[`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) を引数として取ります。
+ファイル ジオデータベースの作成と削除は、他の DDL 操作とは若干異なるパターンで行われます。ファイル ジオデータベースの作成と削除には、[`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72611.html) と [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72613.html) という SchemaBuilder クラスの静的ルーチンが使用されます。両方のルーチンは、[`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14990.html) を引数として取ります。
 
 ファイル ジオデータベースが使用されている場合、それを削除することはできません。 ファイル ジオデータベース、またはその中のデータセットや行を参照するすべてのジオデータベース オブジェクトは、削除する前に破棄しなければなりません。
 
@@ -716,11 +729,11 @@ If a file geodatabase is in use, it cannot be deleted.  All geodatabase objects 
 -->
 ### モバイル ジオデータベース
 <!--
-Creating and deleting mobile geodatabases follow a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72301.html) as an argument.
+Creating and deleting mobile geodatabases follow a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) as an argument.
 
 Like a file geodatabase, a mobile geodatabase cannot be deleted if it is in use. All geodatabase objects that refer to the mobile geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 -->
-モバイル ジオデータベースの作成と削除は、[ファイル ジオデータベース](#ファイル-ジオデータベース)の作成と削除と同様のパターンに従います。[`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73433.html) と [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73434.html) という SchemaBuilder クラスの静的ルーチンがモバイル ジオデータベースの作成と削除を行います。どちらのルーチンも、[`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72301.html) を引数として取ります。
+モバイル ジオデータベースの作成と削除は、[ファイル ジオデータベース](#ファイル-ジオデータベース)の作成と削除と同様のパターンに従います。[`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73433.html) と [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73434.html) という SchemaBuilder クラスの静的ルーチンがモバイル ジオデータベースの作成と削除を行います。どちらのルーチンも、[`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) を引数として取ります。
 
 ファイル ジオデータベースのように、モバイル ジオデータベースは使用中であれば削除できません。モバイル ジオデータベース、またはその中のデータセットや行を参照するすべてのジオデータベース オブジェクトは、削除する前に破棄しなければなりません。
 
@@ -734,9 +747,9 @@ ArcGIS Pro supports a concept of memory geodatabases.  Memory geodatabases are o
 
 > Geoprocessing supports [two kinds of memory geodatabases](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm).  The Pro SDK only supports the `memory` variant, not the legacy `in_memory` workspace.
 
-To create a memory geodatabase, first create a [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html) object.  There are two constructors for this class.  The default constructor returns a pointer to the same `memory` geodatabase used by geoprocessing.  The second constructor takes a string.  Passing in “memory” also returns a pointer to the geoprocessing `memory` workspace.  Passing in another value creates a unique memory geodatabase with the specified name.  (The string “in_memory” generates an error, to avoid any possible confusion with the unsupported `in_memory` workspace.)
+To create a memory geodatabase, first create a [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72541.html) object.  There are two constructors for this class.  The default constructor returns a pointer to the same `memory` geodatabase used by geoprocessing.  The second constructor takes a string.  Passing in “memory” also returns a pointer to the geoprocessing `memory` workspace.  Passing in another value creates a unique memory geodatabase with the specified name.  (The string “in_memory” generates an error, to avoid any possible confusion with the unsupported `in_memory` workspace.)
 
-Once the `MemoryConnectionProperties` object is created, static routines on the `SchemaBuilder` class, [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72612.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72614.html), can be used to create and delete the memory geodatabase.
+Once the `MemoryConnectionProperties` object is created, static routines on the `SchemaBuilder` class, [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72612.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72614.html), can be used to create and delete the memory geodatabase.
 
 After the geodatabase is created, tables and feature classes can be created inside it using the regular DDL routines.
 
@@ -746,9 +759,9 @@ ArcGIS Pro は、メモリ ジオデータベースの概念をサポートし�
 
 > ジオプロセシングは [2種類のメモリ ジオデータベース](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm) をサポートしています。Pro SDK は、従来の  `in_memory` ワークスペースではなく、`memory` バリアントのみをサポートします。
 
-メモリ ジオデータベースを作成するには、最初に [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html) オブジェクトを作成します。このクラスには2つのコンストラクターがあります。デフォルトのコンストラクターは、ジオプロセシングで使用されるのと同じ `memory` ジオデータベースへのポインタを返します。2番目のコンストラクターは文字列を取ります。「memory」を渡すと、ジオプロセシングの `memory` ワークスペースへのポインタも返されます。別の値を渡すと、指定した名前で一意のメモリ ジオデータベースが作成されます。（文字列の「in_memory」は、サポートされていない `in_memory` ワークスペースとの混同を避けるために、エラーを生成します。）
+メモリ ジオデータベースを作成するには、最初に [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72541.html) オブジェクトを作成します。このクラスには2つのコンストラクターがあります。デフォルトのコンストラクターは、ジオプロセシングで使用されるのと同じ `memory` ジオデータベースへのポインタを返します。2番目のコンストラクターは文字列を取ります。「memory」を渡すと、ジオプロセシングの `memory` ワークスペースへのポインタも返されます。別の値を渡すと、指定した名前で一意のメモリ ジオデータベースが作成されます。（文字列の「in_memory」は、サポートされていない `in_memory` ワークスペースとの混同を避けるために、エラーを生成します。）
 
-`MemoryConnectionProperties` オブジェクトが作成されると、`SchemaBuilder` クラスの静的ルーチン [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72612.html) および [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72614.html) を使用して、メモリ ジオデータベースを作成および削除できます。
+`MemoryConnectionProperties` オブジェクトが作成されると、`SchemaBuilder` クラスの静的ルーチン [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72612.html) および [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72614.html) を使用して、メモリ ジオデータベースを作成および削除できます。
 
 ジオデータベースが作成された後、通常の DDL ルーチンを使用して、ジオデータベース内にテーブルとフィーチャクラスを作成できます。
 

@@ -3,15 +3,15 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express existing relational operations.
-In this example, you're expressing the ```Overlap``` method by creating a pattern matrix string as described in the [Geometry ProConcept ](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). Imagine polygon geometries in the following configuration:
+In this example, you're expressing the ```Overlap``` method by creating a pattern matrix string as described in the [Geometry ProConcepts](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). Imagine polygon geometries in the following configuration:
 
-![ProGuide: Geometry - Spatial Relationship Overlap](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_Overlap.png "Polygon arrangement for investigating the overlap spatial relationship.")
+![ProGuide: Geometry - Spatial Relationship Overlap](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_Overlap.png "Polygon arrangement for investigating the overlap spatial relationship.")
 
 In this example of testing the relationship between geometries, you're expressing the relationship where A-B evaluates to ```true``` and A-C evaluates to ```false```.
 
@@ -27,7 +27,7 @@ coordinatesPolygonA.Add(new Coordinate2D(-13046423, 4036405)); // top-right coor
 coordinatesPolygonA.Add(new Coordinate2D(-13046423, 4036380)); // bottom-right coordinate
 coordinatesPolygonA.Add(new Coordinate2D(-13046461, 4036380)); // bottom-left coordinate
 
-Polygon polygonA = PolygonBuilder.CreatePolygon(coordinatesPolygonA, SpatialReferences.WebMercator);
+Polygon polygonA = PolygonBuilderEx.CreatePolygon(coordinatesPolygonA, SpatialReferences.WebMercator);
 
 // create polygon B by creating a list of the corner coordinates
 List<Coordinate2D> coordinatesPolygonB = new List<Coordinate2D>();
@@ -36,7 +36,7 @@ coordinatesPolygonB.Add(new Coordinate2D(-13046410, 4036421)); // top-right coor
 coordinatesPolygonB.Add(new Coordinate2D(-13046410, 4036395)); // bottom-right coordinate
 coordinatesPolygonB.Add(new Coordinate2D(-13046436, 4036395)); // bottom-left coordinate
 
-Polygon polygonB = PolygonBuilder.CreatePolygon(coordinatesPolygonB, SpatialReferences.WebMercator);
+Polygon polygonB = PolygonBuilderEx.CreatePolygon(coordinatesPolygonB, SpatialReferences.WebMercator);
 
 // create polygon C by creating a list of the corner coordinates
 List<Coordinate2D> coordinatesPolygonC = new List<Coordinate2D>();
@@ -45,7 +45,7 @@ coordinatesPolygonC.Add(new Coordinate2D(-13046420, 4036372)); // top-right coor
 coordinatesPolygonC.Add(new Coordinate2D(-13046420, 4036360)); // bottom-right coordinate
 coordinatesPolygonC.Add(new Coordinate2D(-13046432, 4036360)); // bottom-left coordinate
 
-Polygon polygonC = PolygonBuilder.CreatePolygon(coordinatesPolygonC, SpatialReferences.WebMercator);
+Polygon polygonC = PolygonBuilderEx.CreatePolygon(coordinatesPolygonC, SpatialReferences.WebMercator);
 ```
 
 ### Test the spatial relationship

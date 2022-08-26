@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -20,14 +20,14 @@ Visual Studio:         2017, 2019
 var projectReports = Project.Current.GetItems<ReportProjectItem>();
 foreach (var reportItem in projectReports)
 {
-    //Do Something with the report
+  //Do Something with the report
 }
 ```
   
 ### Get a specific report
 ```cs
 ReportProjectItem reportProjItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(item => item.Name.Equals(reportName));
-Report report =  reportProjItem?.GetReport();
+Report report = reportProjItem?.GetReport();
 ```
   
 ### Open a Report project item in a new view
@@ -53,7 +53,7 @@ if (reportPane == null)
   return;
 //Activate the pane
 (reportPane as ArcGIS.Desktop.Framework.Contracts.Pane).Activate();
-         //Get the "ReportView" associated with the Report Pane.
+//Get the "ReportView" associated with the Report Pane.
 ReportView reportView = reportPane.ReportView;
 ```
   
@@ -70,7 +70,7 @@ if (activeReportView != null)
 ### Refresh the report view
 ```cs
 if (reportView == null)
-      return;
+  return;
 QueuedTask.Run(() => reportView.Refresh());
 ```
   
@@ -90,7 +90,7 @@ ReportView.Active.ZoomTo(bounds);
 ### Zoom to page width
 ```cs
 //Process on worker thread
-QueuedTask.Run(() => reportView.ZoomToPageWidth());     
+QueuedTask.Run(() => reportView.ZoomToPageWidth());
 ```
   
 
@@ -102,11 +102,11 @@ QueuedTask.Run(() => reportView.ZoomToPageWidth());
 //The fields in the datasource used for the report
 //This uses a US Cities dataset
 var listFields = new List<CIMReportField> {
-    //Grouping should be the first field
-    new CIMReportField{Name = "STATE_NAME", FieldOrder = 0, Group = true, SortInfo = FieldSortInfo.Desc}, //Group cities using STATES
-    new CIMReportField{Name = "CITY_NAME", FieldOrder = 1},
-    new CIMReportField{Name = "POP1990", FieldOrder = 2, },
-};
+          //Grouping should be the first field
+          new CIMReportField{Name = "STATE_NAME", FieldOrder = 0, Group = true, SortInfo = FieldSortInfo.Desc}, //Group cities using STATES
+          new CIMReportField{Name = "CITY_NAME", FieldOrder = 1},
+          new CIMReportField{Name = "POP1990", FieldOrder = 2, },
+      };
 //Definition query to use for the data source
 var defQuery = "STATE_NAME LIKE 'C%'";
 //Define the Datasource
@@ -115,13 +115,13 @@ var reportDataSource = new ReportDataSource(featureLayer, defQuery, false, listF
 //The CIMPage defintion - page size, units, etc
 var cimReportPage = new CIMPage
 {
-    Height = 11,
-    StretchElements = false,
-    Width = 6.5,
-    ShowRulers = true,
-    ShowGuides = true,
-    Margin = new CIMMargin { Bottom = 1, Left = 1, Right = 1, Top = 1 },
-    Units = LinearUnit.Inches
+  Height = 11,
+  StretchElements = false,
+  Width = 6.5,
+  ShowRulers = true,
+  ShowGuides = true,
+  Margin = new CIMMargin { Bottom = 1, Left = 1, Right = 1, Top = 1 },
+  Units = LinearUnit.Inches
 };
 
 //Report template
@@ -134,9 +134,9 @@ var reportStyle = reportStyles.Where(s => s == "Cool Tones").First();
 
 //Field Statistics
 var fieldStatisticsList = new List<ReportFieldStatistic> {
-    new ReportFieldStatistic{ Field = "POP1990", Statistic = FieldStatisticsFlag.Sum}
-    //Note: NoStatistics option for FieldStatisticsFlag is not supported.
-};
+          new ReportFieldStatistic{ Field = "POP1990", Statistic = FieldStatisticsFlag.Sum}
+          //Note: NoStatistics option for FieldStatisticsFlag is not supported.
+      };
 var report = ReportFactory.Instance.CreateReport("USAReport", reportDataSource, cimReportPage, fieldStatisticsList, reportTemplate, reportStyle);
 ```
   
@@ -146,8 +146,8 @@ var report = ReportFactory.Instance.CreateReport("USAReport", reportDataSource, 
 //Define Export Options
 var exportOptions = new ReportExportOptions
 {
-    ExportPageOption = ExportPageOptions.ExportAllPages,
-    TotalPageNumberOverride = 0
+  ExportPageOption = ExportPageOptions.ExportAllPages,
+  TotalPageNumberOverride = 0
 
 };
 //Create PDF format with appropriate settings
@@ -172,7 +172,7 @@ ReportProjectItem reportItem = Project.Current.GetItems<ReportProjectItem>().Fir
 
 //Check for report item
 if (reportItem == null)
-    return Task.FromResult<bool>(false);
+  return Task.FromResult<bool>(false);
 
 //Delete the report from the project
 return Task.FromResult<bool>(Project.Current.RemoveItem(reportItem));
@@ -188,14 +188,14 @@ ReportProjectItem reportProjItem = Project.Current.GetItems<ReportProjectItem>()
 reportProjItem.GetReport().SetName("RenamedReport");
 ```
   
-### Modify the Report datasource
+### Modify the Report DefinitionQuery
 ```cs
 //Note: Call within QueuedTask.Run()
 //Remove Groups
 // The fields in the datasource used for the report
 var listFields = new List<string> {
- "STATE_NAME"
-};
+       "STATE_NAME"
+      };
 report.RemoveGroups(listFields);
 
 //Add Group
@@ -211,13 +211,13 @@ report.SetDefinitionQuery(defQuery);
 //Note: Call within QueuedTask.Run()
 var cimReportPage = new CIMPage
 {
-    Height = 12,
-    StretchElements = false,
-    Width = 6.5,
-    ShowRulers = true,
-    ShowGuides = true,
-    Margin = new CIMMargin { Bottom = 1, Left = 1, Right = 1, Top = 1 },
-    Units = LinearUnit.Inches
+  Height = 12,
+  StretchElements = false,
+  Width = 6.5,
+  ShowRulers = true,
+  ShowGuides = true,
+  Margin = new CIMMargin { Bottom = 1, Left = 1, Right = 1, Top = 1 },
+  Units = LinearUnit.Inches
 };
 report.SetPage(cimReportPage);
 //Change only the report's page height
@@ -290,7 +290,8 @@ var reportFooter = mainReportSection?.Elements.OfType<ReportFooter>().FirstOrDef
 ### Select elements
 ```cs
 //ReportDetailsSection contains the "Fields"
-var elements = reportDetailsSection.GetElementsAsFlattenedList();
+
+var elements = reportDetailsSection.Elements;
 reportDetailsSection.SelectElements(elements);
 ```
   
@@ -326,12 +327,12 @@ var textReportElements = report.FindElements(reportElementsToFind);
   
 ### Delete Elements
 ```cs
-report.DeleteElements(textReportElements);
+QueuedTask.Run(() => report.DeleteElements(textReportElements));
 ```
   
 ### Create a new field in the report
 ```cs
-//This is the gap between two fields.
+//This is the gap between two fields
 double fieldIncrement = 0.9388875113593206276389;
 //On the QueuedTask
 //New field to add.
@@ -366,9 +367,14 @@ var yMinOfFieldEnvelope = graphicBounds.YMin;
 var xMaxOfFieldEnvelope = graphicBounds.XMax;
 var YMaxOfFieldEnvelope = graphicBounds.YMax;
 //create the new Envelope to be offset from the existing field
-MapPoint newMinPoint = MapPointBuilder.CreateMapPoint(xMinOfFieldEnvelope + fieldIncrement, yMinOfFieldEnvelope);
-MapPoint newMaxPoint = MapPointBuilder.CreateMapPoint(xMaxOfFieldEnvelope + fieldIncrement, YMaxOfFieldEnvelope);
-Envelope newFieldEnvelope = EnvelopeBuilder.CreateEnvelope(newMinPoint, newMaxPoint);
+//At 2.x
+//MapPoint newMinPoint = MapPointBuilder.CreateMapPoint(xMinOfFieldEnvelope + fieldIncrement, yMinOfFieldEnvelope);
+//MapPoint newMaxPoint = MapPointBuilder.CreateMapPoint(xMaxOfFieldEnvelope + fieldIncrement, YMaxOfFieldEnvelope);
+//Envelope newFieldEnvelope = EnvelopeBuilder.CreateEnvelope(newMinPoint, newMaxPoint);
+
+MapPoint newMinPoint = MapPointBuilderEx.CreateMapPoint(xMinOfFieldEnvelope + fieldIncrement, yMinOfFieldEnvelope);
+MapPoint newMaxPoint = MapPointBuilderEx.CreateMapPoint(xMaxOfFieldEnvelope + fieldIncrement, YMaxOfFieldEnvelope);
+Envelope newFieldEnvelope = EnvelopeBuilderEx.CreateEnvelope(newMinPoint, newMaxPoint);
 
 //Create field
 GraphicElement fieldGraphic = ReportElementFactory.Instance.CreateFieldValueTextElement(reportDetailsSection, newFieldEnvelope, newReportField);

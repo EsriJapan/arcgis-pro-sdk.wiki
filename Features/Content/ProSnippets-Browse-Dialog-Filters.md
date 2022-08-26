@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/29/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          6/8/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
 
@@ -18,12 +18,13 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 ```
 
 
-<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: 2D Vector Files (EMF, SVG)<br/>ID: esri_browseDialogFilters_2dVector_files</td></tr>
-<tr><td>Name: 3D Model Files (3DS, DAE, DWG, FBX, FLT, GLB, glTF, OBJ)<br/>ID: esri_browseDialogFilters_3dModel_files</td></tr>
+<tr><td>Name: 3D Model Files (3DS, DAE, FLT, OBJ, glTF, GLB))<br/>ID: esri_browseDialogFilters_3dModel_files</td></tr>
+<tr><td>Name: 3D Model Files (3DS, DAE, DWG, FBX, FLT, GLB, glTF, OBJ)<br/>ID: esri_browseDialogFilters_3dobject_files</td></tr>
 <tr><td>Name: 3D Studio File (3DS)<br/>ID: esri_browseDialogFilters_3dsFiles</td></tr>
 <tr><td>Name: Cloud Storage Connections<br/>ID: esri_browseDialogFilters_acsFiles</td></tr>
 <tr><td>Name: ArcGIS Server Connections<br/>ID: esri_browseDialogFilters_agsFiles</td></tr>
@@ -119,9 +120,11 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Tables (Hosted)<br/>ID: esri_browseDialogFilters_featureservices_hosted_table</td></tr>
 <tr><td>Name: Tables (Hosted)<br/>ID: esri_browseDialogFilters_featureservices_hosted_table_admin</td></tr>
 <tr><td>Name: Feed Files (FEED)<br/>ID: esri_browseDialogFilters_feed_localAndOnline</td></tr>
+<tr><td>Name: File or Enterprise Geodatabases<br/>ID: esri_browseDialogFilters_file_or_enterprise_geodatabases</td></tr>
 <tr><td>Name: Open Flight File (FLT)<br/>ID: esri_browseDialogFilters_fltFiles</td></tr>
 <tr><td>Name: FME Workbench Files (FMW)<br/>ID: esri_browseDialogFilters_fmw_files</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders</td></tr>
+<tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_and_mycontent</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_portal</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_withCloudStorage</td></tr>
 <tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_FrameCamera</td></tr>
@@ -149,6 +152,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Topologies<br/>ID: esri_browseDialogFilters_geodatabaseItems_topology</td></tr>
 <tr><td>Name: Trace Networks<br/>ID: esri_browseDialogFilters_geodatabaseItems_traceNetwork</td></tr>
 <tr><td>Name: Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases</td></tr>
+<tr><td>Name: Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_default</td></tr>
 <tr><td>Name: Enterprise Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_egdb</td></tr>
 <tr><td>Name: Database Connection Files<br/>ID: esri_browseDialogFilters_geodatabases_egdb_file</td></tr>
 <tr><td>Name: Database Connection Files<br/>ID: esri_browseDialogFilters_geodatabases_egdb_file_project</td></tr>
@@ -157,6 +161,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Mobile Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_mobile</td></tr>
 <tr><td>Name: Mobile Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_mobile_add_new</td></tr>
 <tr><td>Name: GeoPackage and SQLite Databases<br/>ID: esri_browseDialogFilters_geodatabases_sqlite</td></tr>
+<tr><td>Name: Geodata Services and Geodatabases<br/>ID: esri_browseDialogFilters_geodataServicesGeodatabases</td></tr>
 <tr><td>Name: GeoJSON File (GeoJSON)<br/>ID: esri_browseDialogFilters_geojson_file</td></tr>
 <tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_glft_tables</td></tr>
 <tr><td>Name: All Types<br/>ID: esri_browseDialogFilters_gp_all</td></tr>
@@ -210,6 +215,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Map Documents (MXD)<br/>ID: esri_browseDialogFilters_maps_mxd</td></tr>
 <tr><td>Name: Maps<br/>ID: esri_browseDialogFilters_maps_project</td></tr>
 <tr><td>Name: Scene Documents (SXD)<br/>ID: esri_browseDialogFilters_maps_sxd</td></tr>
+<tr><td>Name: Multifile Feature Connections<br/>ID: esri_browseDialogFilters_mfcFiles</td></tr>
 <tr><td>Name: Tools<br/>ID: esri_browseDialogFilters_modelTools</td></tr>
 <tr><td>ID: esri_browseDialogFilters_mosaic_selectable</td></tr>
 <tr><td>Name: Mosaic Datasets and Image Services<br/>ID: esri_browseDialogFilters_mosaics_imageServices</td></tr>
@@ -263,11 +269,13 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: R Script Files (R)<br/>ID: esri_browseDialogFilters_r_file</td></tr>
 <tr><td>Name: Raster Bands<br/>ID: esri_browseDialogFilters_rasterBands</td></tr>
 <tr><td>Name: Raster Functions<br/>ID: esri_browseDialogFilters_RasterFunctions</td></tr>
+<tr><td>Name: Raster Products (All Local Types)<br/>ID: esri_browseDialogFilters_rasterProducts</td></tr>
 <tr><td>Name: Rasters (All Local Types)<br/>ID: esri_browseDialogFilters_rasters</td></tr>
 <tr><td>Name: Raster Layers (All Types)<br/>ID: esri_browseDialogFilters_rasters_GPrasterLayer</td></tr>
 <tr><td>Name: Spatial Analysis GeoDatasets (All Types)<br/>ID: esri_browseDialogFilters_rasters_GPSAGeoData</td></tr>
 <tr><td>Name: Spatial Analysis GeoDatasets (All Types)<br/>ID: esri_browseDialogFilters_rasters_GPSAGeoData_Sqlite</td></tr>
 <tr><td>Name: Rasters And Image Services<br/>ID: esri_browseDialogFilters_rasters_imageServices</td></tr>
+<tr><td>Name: Reality Mapping Workspaces<br/>ID: esri_browseDialogFilters_RealityMappingWorkspaces</td></tr>
 <tr><td>Name: Report Files (RPTX)<br/>ID: esri_browseDialogFilters_reports_rptx</td></tr>
 <tr><td>Name: Tables and Attribute Tables (All Types)<br/>ID: esri_browseDialogFilters_reportSourcesMap</td></tr>
 <tr><td>Name: BIM File Workspaces<br/>ID: esri_browseDialogFilters_revit_workspace</td></tr>
@@ -290,6 +298,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Web Layers and Services<br/>ID: esri_browseDialogFilters_services_addToStereoMap</td></tr>
 <tr><td>Name: Web Layers and Services<br/>ID: esri_browseDialogFilters_services_all</td></tr>
 <tr><td>Name: Elevation Layers<br/>ID: esri_browseDialogFilters_services_elevation</td></tr>
+<tr><td>Name: Elevation Services (All Types)<br/>ID: esri_browseDialogFilters_services_elevation_all</td></tr>
 <tr><td>Name: Feature Layers and Services<br/>ID: esri_browseDialogFilters_services_feature</td></tr>
 <tr><td>Name: Geocoding Services<br/>ID: esri_browseDialogFilters_services_geocoding</td></tr>
 <tr><td>Name: Geodata Services<br/>ID: esri_browseDialogFilters_services_geodata</td></tr>
@@ -349,6 +358,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: TIN Datasets<br/>ID: esri_browseDialogFilters_tinDatasets</td></tr>
 <tr><td>Name: Toolboxes (All Types)<br/>ID: esri_browseDialogFilters_toolboxes</td></tr>
 <tr><td>Name: Toolboxes (ATBX)<br/>ID: esri_browseDialogFilters_toolboxes_atbx</td></tr>
+<tr><td>Name: Toolboxes (All Types)<br/>ID: esri_browseDialogFilters_toolboxes_default</td></tr>
 <tr><td>Name: Toolboxes (All Types)<br/>ID: esri_browseDialogFilters_toolboxes_new</td></tr>
 <tr><td>Name: Python Toolboxes (PYT)<br/>ID: esri_browseDialogFilters_toolboxes_pyt</td></tr>
 <tr><td>Name: Toolboxes (TBX)<br/>ID: esri_browseDialogFilters_toolboxes_tbxFile</td></tr>

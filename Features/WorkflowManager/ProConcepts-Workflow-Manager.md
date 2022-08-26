@@ -11,9 +11,9 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -30,7 +30,7 @@ Visual Studio: 2017, 2019
 A workflow connection provides access to the jobs and configuration elements within a Workflow Manager enterprise geodatabase. 
 
 A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow connection must be set up in the project in advance. For more information on how to configure a workflow connection, see
-[Workflow connection](http://pro.arcgis.com/en/pro-app/help/workflow-manager/workflow-connection.htm).
+[Workflow connection](https://pro.arcgis.com/en/pro-app/help/workflow-manager/workflow-connection.htm).
 
 An ArcGIS Pro project only supports one workflow connection at a time, so the active workflow connection can be accessed directly using the ```ConnectAsync``` method from the WorkflowModule class.
 
@@ -69,7 +69,7 @@ If the desired job's ID is unknown, you can use job queries to find it in the Wo
 
 ### Queries
 
-Queries are SQL statements that filter the Workflow Manager jobs based on predefined criteria such as who the job is assigned to or the priority of the job. Queries can be executed by using their name or their ID from the ```Jobs Manager``` class as methods ```ExecuteQuery``` and ```ExecuteQueryXML```.
+Queries are SQL statements that filter the Workflow Manager jobs based on predefined criteria such as who the job is assigned to or the priority of the job. Queries can be executed by using their name or their ID from the ```Jobs Manager``` class within the methods ```ExecuteQuery``` and ```ExecuteQueryXML```.
 
 ```c#
 // Execute "All Jobs" Query 
@@ -110,7 +110,7 @@ Other methods contained in this class include ```GetAllUsers```, ```GetAllGroups
 ## Job
 The ```Job``` class provides access to a Workflow Manager job. A ```Job```  may have one or many people working on it. It can be associated with a single dataset, multiple datasets, or no data at all. It is created from a job type, and many of its properties (e.g., assignment) and components (e.g., attachments) can be obtained and set in the ```Job``` class. Once a value has been changed for a job, it must be saved using the ```Save``` method for the change to be committed to the Workflow Manager database.
 
-For more information on what a job is, see [Workflow jobs.](http://pro.arcgis.com/en/pro-app/help/workflow-manager/job-view.htm).
+For more information on what a job is, see [Workflow jobs.](https://pro.arcgis.com/en/pro-app/help/workflow-manager/job-view.htm).
 
 ```c#
 // Get a job and change its description 

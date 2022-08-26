@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -39,10 +39,10 @@ Visual Studio: 2017, 2019
 
 ## Report class
 
-The [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18662.html) class provides access to basic report properties, report elements, and export methods. Reports are stored within projects as report items (visible in the Catalog pane) and a project can contain many reports. Existing reports appear in the Catalog pane as individual project items, or as open (report) views. There can be multiple views open for a single report, though, same as with all other view types, only one report view can be active at any one time. 
+The [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18662.html) class provides access to basic report properties, report elements, and export methods. Reports are stored within projects as report items (visible in the Catalog pane) and a project can contain many reports. Existing reports appear in the Catalog pane as individual project items, or as open (report) views. There can be multiple views open for a single report, though, same as with all other view types, only one report view can be active at any one time. 
 
 ## Reference an existing report
-There are a two ways to reference an existing report in a project:  First, reference a report associated with an active report view, assuming there is one open and active in the application. The report is accessible off the ReportView's [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30928.html) property (eg `ReportView.Active.Report`). If there is no active report view then "ReportView.Active" will be null.
+There are a two ways to reference an existing report in a project:  First, reference a report associated with an active report view, assuming there is one open and active in the application. The report is accessible off the ReportView's [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30928.html) property (eg `ReportView.Active.Report`). If there is no active report view then "ReportView.Active" will be null.
 
 ```C#
 //Reference a report associated with an active report view
@@ -53,7 +53,7 @@ if (activeReportView != null)
 }
 ```
 
-Second, reports can be accessed via their associated [ReportProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18672.html), located in the Catalog pane. Use [ReportProjectItem.GetReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18677.html) to return the underlying Report. To activate the report (i.e. open a report view), call `ProApp.Panes.CreateReportPaneAsync(report);`. This is also covered in the [Activate a Report View](#activate-a-report-view) sub-section.
+Second, reports can be accessed via their associated [ReportProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18672.html), located in the Catalog pane. Use [ReportProjectItem.GetReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18677.html) to return the underlying Report. To activate the report (i.e. open a report view), call `ProApp.Panes.CreateReportPaneAsync(report);`. This is also covered in the [Activate a Report View](#activate-a-report-view) sub-section.
 
 ```C#
 //Reference a report associated with a report project item
@@ -72,9 +72,9 @@ if (reportItem != null)
 ## Create a new report
 
 ### Summary
-Reports are created programmatically via the various [ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26301.html) method overloads. When a report is created a report project item is added to the Contents pane but it is not automatically opened in a new report view.  Call `FrameworkApplication.Panes.CreateReportPaneAsync(report)` to activate a new report view, as needed. FrameworkApplication.Panes.CreateReportPaneAsync must be called on the UI thread.
+Reports are created programmatically via the various [ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26301.html) method overloads. When a report is created a report project item is added to the Contents pane but it is not automatically opened in a new report view.  Call `FrameworkApplication.Panes.CreateReportPaneAsync(report)` to activate a new report view, as needed. FrameworkApplication.Panes.CreateReportPaneAsync must be called on the UI thread.
 
-To create a new report with minimum parameters, use the overload that accepts a report name (string) and the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic26274.html). Use the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic26274.html) class to define properties such as the fields to be displayed in the report as well as a definition query that filters the underlying data. This is described in further detail in the [Report Datasource](#report-datasource) section:
+To create a new report with minimum parameters, use the overload that accepts a report name (string) and the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26274.html). Use the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26274.html) class to define properties such as the fields to be displayed in the report as well as a definition query that filters the underlying data. This is described in further detail in the [Report Datasource](#report-datasource) section:
 
 ```C#
 //Create a new report using minimum properties
@@ -102,7 +102,7 @@ Refer to the [Sorting and Grouping data](#sorting-and-grouping-data) section on 
 
 ### Report Datasource
 
-A Report is generated as a well-formatted, multipage representation of your data.  The [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26274.html) class represents the data source for a report. Use the [Report.DataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26272.html) property to access its ReportDataSource.
+A Report is generated as a well-formatted, multipage representation of your data.  The [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26274.html) class represents the data source for a report. Use the [Report.DataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26272.html) property to access its ReportDataSource.
 
 ```C#
 var reportProjItem = Project.Current.GetItems<ReportProjectItem>().First(item => item.Name.Equals("USAReports"));
@@ -110,7 +110,7 @@ Report report = reportProjItem.GetReport();
 ReportDataSource dataSource = report.DataSource;
 ```
 
-To create a ReportDatasource, use one of two available constructors. The first constructor requires: a MapMember, an optional string definition query for features selection in the MapMember (pass an empty string if there is no definition query), a boolean that specifies if the existing selection (on the map member) should be used, and a collection of [CIMReportFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16932.html) to include in the Report. The map member should point to either a standalone table or a feature layer.
+To create a ReportDatasource, use one of two available constructors. The first constructor requires: a MapMember, an optional string definition query for features selection in the MapMember (pass an empty string if there is no definition query), a boolean that specifies if the existing selection (on the map member) should be used, and a collection of [CIMReportFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16932.html) to include in the Report. The map member should point to either a standalone table or a feature layer.
 
 ```C#
 //Get the MapMember whose datasource you want to use for the report
@@ -127,7 +127,7 @@ var listOfFields = new List<CIMReportField>
 var reportDataSource = new ReportDataSource(featureLayerToUse, "", false, listOfFields);
 ```
 
-The second constructor is similar, but takes a [CIMDataConnection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic943.html) instead of a standalone table or feature layer map member. In this example, a CIMDataConnection is defined for a feature class "NewCities" within a local file geodatabase "TestingReports.gdb".
+The second constructor is similar, but takes a [CIMDataConnection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic943.html) instead of a standalone table or feature layer map member. In this example, a CIMDataConnection is defined for a feature class "NewCities" within a local file geodatabase "TestingReports.gdb".
 
 ```C#
  //Get the file geodatabase
@@ -163,7 +163,7 @@ ReportDataSource reportDataSource = new ReportDataSource(cimDataConnection, "", 
 ReportFactory.Instance.CreateReport(reportName, reportDataSource);
 ```
 
-Use the [Report.SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26265.html) to apply changes to the underlying report data source:
+Use the [Report.SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26265.html) to apply changes to the underlying report data source:
 
 ```C#
 //On the QueuedTask
@@ -192,9 +192,9 @@ report.SetDataSource(rdsrc);
 
 #### Sorting and Grouping data
 
-Sorting organizes report records in alphabetical or numerical order based on the values in one or more fields. Grouping gathers together report records using a common value. Sorting and Grouping information is configured on each individual [CIMReportField](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16932.html) added to the CIMReportField collection. Use the [CIMReportField.SortInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17046.html) and [CIMReportField .SortOrder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17047.html) properties
+Sorting organizes report records in alphabetical or numerical order based on the values in one or more fields. Grouping gathers together report records using a common value. Sorting and Grouping information is configured on each individual [CIMReportField](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16932.html) added to the CIMReportField collection. Use the [CIMReportField.SortInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17046.html) and [CIMReportField .SortOrder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17047.html) properties
 
-The collection is either passed to a ReportDataSource when it is being created or applied to an existing report via [Report.SetDataSourceFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26266.html):
+The collection is either passed to a ReportDataSource when it is being created or applied to an existing report via [Report.SetDataSourceFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26266.html):
 
 ```C#
 //Must be on the QueuedTask
@@ -216,7 +216,7 @@ var existingReport = ...;
 existingReport.SetDataSourceFields(listOfFields);
 ```
 
-Grouping is defined similarly. Report data can be grouped on a common (repeating) value within the given field and is specified via the [CIMReportField.Group](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16932.html) property. For example, this snippet is grouping a list of cities together based on which State they are in. As before, provide the list of CIMReportFields either as the parameter to a ReportDataSource when creating it or to an existing report via its SetDataSourceFields method:
+Grouping is defined similarly. Report data can be grouped on a common (repeating) value within the given field and is specified via the [CIMReportField.Group](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16932.html) property. For example, this snippet is grouping a list of cities together based on which State they are in. As before, provide the list of CIMReportFields either as the parameter to a ReportDataSource when creating it or to an existing report via its SetDataSourceFields method:
 
 ```C#
  var listOfFields = new List<CIMReportField>
@@ -237,7 +237,7 @@ existingReport.SetDataSourceFields(listOfFields);
 
 Note: when a field is grouped, it is automatically sorted.
 
-Fields on an existing report can also be grouped via the [Report.AddGroup](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26261.html) method. Grouping can be removed via [Report.RemoveGroups](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26264.html) passing in a list of one or more field names for which grouping will be removed. An overload of RemoveGroups allows you to specify a/the ReportSection(s) containing the group(s):
+Fields on an existing report can also be grouped via the [Report.AddGroup](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26261.html) method. Grouping can be removed via [Report.RemoveGroups](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26264.html) passing in a list of one or more field names for which grouping will be removed. An overload of RemoveGroups allows you to specify a/the ReportSection(s) containing the group(s):
 
 ```C# 
  //On the QueuedTask
@@ -253,7 +253,7 @@ Predefined field placement and text color can be used to define the initial layo
 
 #### ReportTemplate
 
-Use the [ReportTemplateManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26327.html) class to dictate the location of elements within a report. ReportTemplateManager is a static class that allows you to access five pre-determined [ReportTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26318.html) available for use with Pro. Use the [GetTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26332.html) method, or its asynchronous equivalent [GetTemplatesAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26333.html), to access them. Any one of these ReportTemplate choices can be passed as a parameter to ReportFactory.Instance.CreateReport.
+Use the [ReportTemplateManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26327.html) class to dictate the location of elements within a report. ReportTemplateManager is a static class that allows you to access five pre-determined [ReportTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26318.html) available for use with Pro. Use the [GetTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26332.html) method, or its asynchronous equivalent [GetTemplatesAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26333.html), to access them. Any one of these ReportTemplate choices can be passed as a parameter to ReportFactory.Instance.CreateReport.
 
 
 The five templates available with Pro are:  
@@ -273,7 +273,7 @@ ReportFactory.Instance.CreateReport(
 
 #### Report Styling
 
-With the Reports SDK, it is possible to designate the appearance properties of elements with one of four style options. Any one of these style options can be passed as a "string" to ReportFactory.Instance.CreateReport. The [ReportStylingManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26312.html) static class provides a [GetStylings](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26316.html) and a [GetStylingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26317.html) method to access Pro's pre-determined styles. These are the four literal strings to use for the pre-determined styles:  
+With the Reports SDK, it is possible to designate the appearance properties of elements with one of four style options. Any one of these style options can be passed as a "string" to ReportFactory.Instance.CreateReport. The [ReportStylingManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26312.html) static class provides a [GetStylings](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26316.html) and a [GetStylingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26317.html) method to access Pro's pre-determined styles. These are the four literal strings to use for the pre-determined styles:  
 
  1. No Styling  
  1. Black and White  
@@ -287,7 +287,7 @@ ReportFactory.Instance.CreateReport(
 ```
 
 #### Report Page
-You can modify the report page's height, width, units, or margins using the [CIMPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic3893.html) class. Pass in the configured [CIMPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic3893.html) object as a parameter to [ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26307.html):
+You can modify the report page's height, width, units, or margins using the [CIMPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic3893.html) class. Pass in the configured [CIMPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic3893.html) object as a parameter to [ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26307.html):
 
 ```C#
 //Create report using a custom CIMPage configuration.
@@ -316,7 +316,7 @@ Summary Statistics that you can include in the report are:
  * **Mode**: The most common value of all field values.
  * **StandardDeviation**:  The standard deviation of the field values.
 
-[ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26307.html) method provides an overload for including summary statistics in your report. By default, summary statistics will be added to a ReportFooter or ReportGroupFooter section (depending on whether the summary statistics are being computed on a field that is grouped or not). 
+[ReportFactory.Instance.CreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26307.html) method provides an overload for including summary statistics in your report. By default, summary statistics will be added to a ReportFooter or ReportGroupFooter section (depending on whether the summary statistics are being computed on a field that is grouped or not). 
 
 ```C#
 public Report CreateReport( 
@@ -329,7 +329,7 @@ public Report CreateReport(
 )
 ```
 
-The IEnumerable&lt;[ReportFieldStatistic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26254.html)&gt; parameter controls the statistic to generate for a given field. For each field that you need to generate a summary statistic for, a corresponding ReportFieldStatistic item must be provided in the ReportFieldStatistic collection parameter. Use [ReportFieldStatistic.Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26259.html) to define the field name and [ReportFieldStatistic.Statistic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26260.html) to define the type of summary statistic to display. Statistic an enum is of type [FieldStatisticsFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16831.html). 
+The IEnumerable&lt;[ReportFieldStatistic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26254.html)&gt; parameter controls the statistic to generate for a given field. For each field that you need to generate a summary statistic for, a corresponding ReportFieldStatistic item must be provided in the ReportFieldStatistic collection parameter. Use [ReportFieldStatistic.Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26259.html) to define the field name and [ReportFieldStatistic.Statistic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26260.html) to define the type of summary statistic to display. Statistic an enum is of type [FieldStatisticsFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16831.html). 
 
 In the code snippet below, a summary statistic is being generated for the POP2000 field in a report on USA state information.
 
@@ -345,7 +345,7 @@ ReportFactory.Instance.CreateReport(ReportName, reportDataSource, null, reportFi
 							reportTemplate, SelectedReportStyle);
 ```
 
-To add summary statistics for a field to an _existing_ report, use [ReportElementFactory.Instance.CreateFieldStatisticTextElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30837.html). The parameters required for this method are:
+To add summary statistics for a field to an _existing_ report, use [ReportElementFactory.Instance.CreateFieldStatisticTextElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30837.html). The parameters required for this method are:
 
  * A ReportFooter section of the report (see next section on report sections)
  * An envelope geometry that specifies the location at which to place statistic element on the report view
@@ -370,7 +370,7 @@ var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFoo
 
 Reports are divided into sections and subsections. When created, a report has a single report section containing subsections. Each subsection identifies a particular area of the report section and helps provide structure. Common report subsections include Report Header, Report Footer, Page Header, and Page Footer. 
 
-All reports contain a main [ReportSection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30896.html) which can be accessed via the [Report.Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30821.html) property. Retrieve the first element of type "ReportSection":
+All reports contain a main [ReportSection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30896.html) which can be accessed via the [Report.Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30821.html) property. Retrieve the first element of type "ReportSection":
 
 
 ```C#
@@ -383,22 +383,22 @@ All reports contain a main [ReportSection](https://pro.arcgis.com/en/pro-app/lat
 
 The ReportSection contains a collection of child sections including:
 
- * A [ReportHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30861.html)
- * A [ReportPageHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30877.html)
- * A [ReportDetails](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30822.html)
- * A [ReportPageFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30872.html)
- * a [ReportFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30844.html). 
+ * A [ReportHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30861.html)
+ * A [ReportPageHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30877.html)
+ * A [ReportDetails](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30822.html)
+ * A [ReportPageFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30872.html)
+ * a [ReportFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30844.html). 
 
 These five sections are available in the ReportSection by default. The ReportDetails section is where the attribute contents will be displayed.
 
-![UnGroupedReport](https://Esri.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
+![UnGroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
 
 If the report is _grouped_ on an attribute, the following two sections also exist in the report:  
 
- * [ReportGroupHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30855.html) 
- * [ReportGroupFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30849.html)
+ * [ReportGroupHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30855.html) 
+ * [ReportGroupFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30849.html)
 	
-![GroupedReport](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
+![GroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
 
 Summary statistics for a report are added to either the ReportFooter or the ReportGroupFooter sections. See [Sorting and Grouping data](#sorting-and-grouping-data) for how to group fields in a report and [Summary Statistics](#summary-statistics) for how to apply summary statistics.
 
@@ -429,14 +429,14 @@ Summary statistics for a report are added to either the ReportFooter or the Repo
 
 After obtaining a reference to a report, it can be modified by adding new content elements such as fields and statistics. It is important to understand the structure of a report and the report sections so that content elements can be added to the appropriate section(s). Report elements can be **static** (such as title or column header text) or **dynamic** (such as field values and statistics, chart frames, dynamic pictures, or attachments). Dynamic elements update with each report record or groups of records. 
 
-Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30827.html) (a singleton). The _elementContainer_ parameter on the various ReportElementFactory methods identifies the section within which a particular element will be created. In all cases, when constructing an element, an Envelope that specifies the location of the element on the report must be provided. The ReportElementFactory.Instance provides the following methods for element creation:
+Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30827.html) (a singleton). The _elementContainer_ parameter on the various ReportElementFactory methods identifies the section within which a particular element will be created. In all cases, when constructing an element, an Envelope that specifies the location of the element on the report must be provided. The ReportElementFactory.Instance provides the following methods for element creation:
 
- * [CreateAttachmentFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30832.html): Creates an attachment frame element on a report from an envelope geometry.  If the report data source contains attachments, add an [AttachmentFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27690.html) to the ReportDetails section. Attachments are stored at the database level.
- * [CreateChartFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30833.html): Creates a chartFrame element on a report from an envelope geometry. If the report data source is a map member and a chart frame already exists for the layer, insert a [ChartFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18556.html) into the Group Header, Group Footer, Report Header, or Report Footer.
- * [CreateDynamicPictureGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30834.html): Creates a dynamic picture element on a report from an envelope geometry. 
- * [CreateFieldStatisticTextElement ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30837.html): Creates a field statistic dynamic text element on a report from an envelope geometry. Field statistics are added to summarize report records (Sum, Mean, Maximum, Count, etc) in the Group or Report Footer section. 
- * [CreateFieldValueTextElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30838.html): Creates a field value dynamic text element on a report from an envelope geometry. Field values are added to the Group Header, Group Footer, or Details section.
- * [CreateRectangleParagraphGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30839.html): Creates a graphic rectangle text element on a layout from an envelope geometry. This method allows you to create static text elements to any section of a report. The value does not change as the report records change. In this example, a field will be added to the ReportDetails section:
+ * [CreateAttachmentFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30832.html): Creates an attachment frame element on a report from an envelope geometry.  If the report data source contains attachments, add an [AttachmentFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27690.html) to the ReportDetails section. Attachments are stored at the database level.
+ * [CreateChartFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30833.html): Creates a chartFrame element on a report from an envelope geometry. If the report data source is a map member and a chart frame already exists for the layer, insert a [ChartFrame](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18556.html) into the Group Header, Group Footer, Report Header, or Report Footer.
+ * [CreateDynamicPictureGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30834.html): Creates a dynamic picture element on a report from an envelope geometry. 
+ * [CreateFieldStatisticTextElement ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30837.html): Creates a field statistic dynamic text element on a report from an envelope geometry. Field statistics are added to summarize report records (Sum, Mean, Maximum, Count, etc) in the Group or Report Footer section. 
+ * [CreateFieldValueTextElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30838.html): Creates a field value dynamic text element on a report from an envelope geometry. Field values are added to the Group Header, Group Footer, or Details section.
+ * [CreateRectangleParagraphGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30839.html): Creates a graphic rectangle text element on a layout from an envelope geometry. This method allows you to create static text elements to any section of a report. The value does not change as the report records change. In this example, a field will be added to the ReportDetails section:
 
 
 ```C#
@@ -468,15 +468,15 @@ Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pr
 
 The Report and ReportView class has several methods for managing report element selection:  
 
- * [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72478.html)
- * [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72484.html)
- * [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72485.html)
- * [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72488.html)
- * [GetElementsAsFlattenedList](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72483.html)
- * [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72481.html) 
- * [FindElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72482.html)
- * [DeleteElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72479.html) 
- * [DeleteElements](https://prov.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72480.html)
+ * [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72478.html)
+ * [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72484.html)
+ * [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72485.html)
+ * [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72488.html)
+ * [GetElementsAsFlattenedList](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72483.html)
+ * [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72481.html) 
+ * [FindElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72482.html)
+ * [DeleteElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72479.html) 
+ * [DeleteElements](https://prov.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72480.html)
 
 
 Alternatively, you can access report elements through the ReportSection that they are contained in. You can access the ReportSection that contains the element and use the available methods to manipulate its element selection.
@@ -522,7 +522,7 @@ When either getting or setting the selection, a collection of one or more elemen
 ## Subreport
 As previously mentioned, reports are divided into sections and subsections. You can add multiple report sections to a report; when this is done, each report section is called a `subreport`. 
 
-To add a subreport to an existing report use the [AddSubReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73760.html) method on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18662.html) class.  This method requires the following parameters:
+To add a subreport to an existing report use the [AddSubReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73760.html) method on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18662.html) class.  This method requires the following parameters:
 * The new report that is to be added. This should be an existing report in the project. This is the "subreport".
 * Position to add the subreport. If -1, the subreport is added to the end of the report. If 0, the subreport is added to the beginning of the report.
 * A boolean value to adjust the size of the subreport to match main report.
@@ -540,11 +540,11 @@ mainReport.AddSubReport(vermontReportItem, -1, true); //  If -1, the subreport i
 ```
 
 ### Subreport datasource
-When a report has multiple subreports, use the [DataSources](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73766.html) property on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18662.html) class to retrieve the datasources for each subreport.  This property is a `IReadOnlyDictionary<string,ReportDataSource>`.  The Key is the string name of the report and the value points to the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26274.html) for that report.
+When a report has multiple subreports, use the [DataSources](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73766.html) property on the [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18662.html) class to retrieve the datasources for each subreport.  This property is a `IReadOnlyDictionary<string,ReportDataSource>`.  The Key is the string name of the report and the value points to the [ReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26274.html) for that report.
 
-You can modify the datasources of specific subreports by using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73763.html) property.  In order to modify the datasource on a subreport, the new datasource should have the same schema as the existing datasource.
+You can modify the datasources of specific subreports by using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73763.html) property.  In order to modify the datasource on a subreport, the new datasource should have the same schema as the existing datasource.
 
-In the code snippet below, the DataSources property is used to retrieve the ReportDataSources for all the subreports. The specific subreport `MyReport` is then retrieved from the dictionary using the name of the report as the key (`MyReport`). We then set the datasource for the `Report-Vermont` using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73763.html) method.
+In the code snippet below, the DataSources property is used to retrieve the ReportDataSources for all the subreports. The specific subreport `MyReport` is then retrieved from the dictionary using the name of the report as the key (`MyReport`). We then set the datasource for the `Report-Vermont` using the [SetDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73763.html) method.
 
 ```cs
 var dataSources = mainReport.DataSources;
@@ -554,14 +554,14 @@ var mainReportDatasource = dataSources["MyReport"]; //retrieve a specific dataso
 ```
 
 ## Report View class
-[Report views](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30913.html) are the primary interface used to display, navigate, select, and edit report elements in the report. The report being visualized in the view is accessed via the view's [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30928.html) property (e.g. `ReportView.Active.Report`). Note that:
+[Report views](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30913.html) are the primary interface used to display, navigate, select, and edit report elements in the report. The report being visualized in the view is accessed via the view's [Report](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30928.html) property (e.g. `ReportView.Active.Report`). Note that:
   
  * Multiple report views can reference the same report.
  * A report view may be open but may not be _active_.
  * The active view is not necessarily a report view.  
 
 ### Activate a Report View
-Assuming a report view is open, but not active, iterate through the pane collection on the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10134.html) class, isolate the report pane of interest, and then active it. To open a **new view** (either for an existing report or a newly created report) call [FrameWorkApplication.Panes.CreateReportPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30718.html) method. Pane activation must be called on the UI thread:
+Assuming a report view is open, but not active, iterate through the pane collection on the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the report pane of interest, and then active it. To open a **new view** (either for an existing report or a newly created report) call [FrameWorkApplication.Panes.CreateReportPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30718.html) method. Pane activation must be called on the UI thread:
 
 ```C#
  //Assume we want to open a view for a particular report or activate a view if one
@@ -594,23 +594,23 @@ Assuming a report view is open, but not active, iterate through the pane collect
 ```
 
 ## Report Events
-The [ArcGIS.Desktop.Reports.Events namespace](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72726.html) offers various selection and update events for reports. These events are listed in the table below.
+The [ArcGIS.Desktop.Reports.Events namespace](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72726.html) offers various selection and update events for reports. These events are listed in the table below.
 
 | Events                       | Description 						                                     | 
 | -----------------------------|---------------------------------------------------------------------------------------------| 
-|[ReportAddedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72729.html)             | Occurs when a Report is added to the project.				                     |
-|[ReportDataSourceChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72738.html)| Occurs when a property of the ReportDataSource changes for a Report or ReportRelateSection. |
-|[ReportPropertyChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72756.html)    | Occurs when a name or definition changes occur in a Report.    		             |
-|[ReportRemovedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72772.html)            | Occurs when a Report is removed.			                                     |
-|[ReportSectionChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72781.html)    | Occurs when different types of sections are added, removed, or reordered in the Report.     |
+|[ReportAddedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72729.html)             | Occurs when a Report is added to the project.				                     |
+|[ReportDataSourceChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72738.html)| Occurs when a property of the ReportDataSource changes for a Report or ReportRelateSection. |
+|[ReportPropertyChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72756.html)    | Occurs when a name or definition changes occur in a Report.    		             |
+|[ReportRemovedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72772.html)            | Occurs when a Report is removed.			                                     |
+|[ReportSectionChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72781.html)    | Occurs when different types of sections are added, removed, or reordered in the Report.     |
 
 ## Export a report
 
-To export a report to a pdf format, use [Report.ExportToPDF](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26262.html). This method requires four parameters:  
+To export a report to a pdf format, use [Report.ExportToPDF](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26262.html). This method requires four parameters:  
 
  * The name of the output pdf file.
- * [PDFFormat](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12064.html) to specify the options for the generated PDF (including full path).
- * [ReportExportOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26291.html) to define export options such as page numbering (see below). 
+ * [PDFFormat](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12064.html) to specify the options for the generated PDF (including full path).
+ * [ReportExportOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26291.html) to define export options such as page numbering (see below). 
  * A boolean parameter to specifying whether to use the current selected set of features.
 
  
@@ -637,9 +637,9 @@ To export a report to a pdf format, use [Report.ExportToPDF](https://pro.arcgis.
 
 ReportExportOptions has the following options:
 
- * [StartingPageNumberLabelOffset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26299.html) property allows you to customize the starting page number of the exported pages. The reason to customize the starting page number would be if the report PDF is going to be included in a larger report.   For instance, if you needed to include a 3 page introduction to your report, the property would be set to 4. The first page of the exported report would start with a page number of 4 instead of 1. 
- * [TotalPageNumberOverride](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26300.html) property will specify the total page number for the report, taking into account the other pages in your larger report.
- * [ExportPageOption](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26298.html) property allows you to specify the collection of report pages to be exported. Use the [ExportPageOptions Enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26362.html) to set the collection type. 
+ * [StartingPageNumberLabelOffset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26299.html) property allows you to customize the starting page number of the exported pages. The reason to customize the starting page number would be if the report PDF is going to be included in a larger report.   For instance, if you needed to include a 3 page introduction to your report, the property would be set to 4. The first page of the exported report would start with a page number of 4 instead of 1. 
+ * [TotalPageNumberOverride](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26300.html) property will specify the total page number for the report, taking into account the other pages in your larger report.
+ * [ExportPageOption](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26298.html) property allows you to specify the collection of report pages to be exported. Use the [ExportPageOptions Enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26362.html) to set the collection type. 
 
 | ExportPageOptions        	  | Description 						| 
 | ------------- 			  |-------------						| 
@@ -652,11 +652,11 @@ ReportExportOptions has the following options:
 | ExportSelectedPage	      | Export the selected page.      		|
 | ExportSelectedTOCPages	  | Export the selected TOC pages.      |
 
- * [CustomPages](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26297.html) property is used in-conjunction with ExportPageOption = ExportPageOptions.ExportByPageRange. Use a hypen "-" to delimit a page range and a comma-delimited list to include multiple pages. The two can be combined. For example, "1-3" would export pages 1-3. The value "1-3,5,9-11" would export pages 1-3, 5, and 9-11. 
+ * [CustomPages](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26297.html) property is used in-conjunction with ExportPageOption = ExportPageOptions.ExportByPageRange. Use a hypen "-" to delimit a page range and a comma-delimited list to include multiple pages. The two can be combined. For example, "1-3" would export pages 1-3. The value "1-3,5,9-11" would export pages 1-3, 5, and 9-11. 
 
 ## Related reports
 
-Data sources with defined relates or relationship classes can be added to show additional information about your main report. A report can have multiple related reports. For example, assuming a report about US states, there could be related reports for US counties and US cities included as well. The [Report.AddRelatedReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29353.html) method supports adding a related report. Adding a related report is similar to creating a report, with parameters for the related report data source, field properties, template, and styling.
+Data sources with defined relates or relationship classes can be added to show additional information about your main report. A report can have multiple related reports. For example, assuming a report about US states, there could be related reports for US counties and US cities included as well. The [Report.AddRelatedReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29353.html) method supports adding a related report. Adding a related report is similar to creating a report, with parameters for the related report data source, field properties, template, and styling.
 
 ```C#
 public void AddRelatedReport( 
@@ -672,9 +672,9 @@ public void AddRelatedReport(
 
 ## Supplemental pages
 
-Supplemental pages provide additional information for the report including a table of contents, an acknowledgment and credits page, or a map. Supplemental pages are Layout views which must already exist in the project. Use [Report.AddLayoutPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30816.html) to insert a supplemental page below the main report section.  
+Supplemental pages provide additional information for the report including a table of contents, an acknowledgment and credits page, or a map. Supplemental pages are Layout views which must already exist in the project. Use [Report.AddLayoutPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30816.html) to insert a supplemental page below the main report section.  
 
-Note: Supplemental pages are represented as report sections. When these pages are added to a report, the view updates to show a Report _Document_ view. This view shows a list of all report sections. Unlike the main report, supplemental page sections can be moved. [Report.MoveReportSectionElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30817.html) will move these sections to a new location in the report document.
+Note: Supplemental pages are represented as report sections. When these pages are added to a report, the view updates to show a Report _Document_ view. This view shows a list of all report sections. Unlike the main report, supplemental page sections can be moved. [Report.MoveReportSectionElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30817.html) will move these sections to a new location in the report document.
 
 Supplemental pages are also by-ref. Any updates made to the underlying layouts will be reflected in the final PDF export.
 

@@ -14,9 +14,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021    
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022    
+ArcGIS Pro:    3.0
+Visual Studio: 2022
  ```
 
 ********
@@ -240,7 +240,7 @@ The ArcGIS Pro add-in framework supports a host of extensibility points for add-
 ArcGIS Pro アドイン フレームワークは、アドインの多数の拡張ポイントをサポートしています。次のリストは、最も一般的なカスタマイズを示しています。
 
 * Ribbon
-        * Tabs/Contextual Tabs
+    * Tabs/Contextual Tabs
 	* Groups
 	* Controls
 		* Buttons
@@ -309,7 +309,7 @@ The underlying Geodatabase structure of a plugin is explained in [ProConcepts Pl
 
 プラグインの基礎となるジオデータベース構造は[ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) で説明されており、プラグインデータソースの実装方法に関するステップバイステップのガイドは[ProGuide Plugin Datasource](ProGuide-Plugin-Datasources) で説明されています。2.3以降のPro SDKは、プラグイン データソース.csprojを最初から生成するためのプロジェクト テンプレートを**C#でのみ**提供します。
 
-![plugin-template-vs2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
+![plugin-template-vs2019.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
 
 
 <!--
@@ -318,10 +318,10 @@ Custom plugin data sources are implemented **entirely in .NET**. They have a .es
 
 カスタム プラグイン データソースは、**完全に.NETに**実装されています。これらは.esriPlugin拡張子を持ち、1つの例外を除いて、「通常の」Proアドインと同じ既知のフォルダーの場所にデプロイされます。Proアドインはバージョンのない「ArcGISPro」フォルダーにコピーされますが、デフォルトのプラグイン展開フォルダーはバージョン管理されています（ArcGISPro2.4、ArcGISPro2.5、ArcGISPro2.6など）。ただし、プラグインには通常のアドインと同じ読み込み特性があります。たとえば、以前のバージョンは新しいバージョンのProによって読み込まれ、Proアセンブリ参照は自動的に転送され、最新バージョンのプラグインが優先されます。バージョン管理されたデフォルトのデプロイメント フォルダーは、プラグインがProにロードされる方法の特異性です。
 
-![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
+![DefaultAddinFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
 <!--
-Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
+Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 Custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, so they can be used as a data source for layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer but their source (plugin) data cannot be edited.
 
@@ -334,7 +334,7 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 
 プラグインには `Config.daml` **ではなく** `Config.xml` が含まれています。Daml要素（ボタン、ツール、ドッキングペイン、メニュー、プロパティシートなど）をプラグインに追加することはできません。それらはサポートされていません。プラグインはヘッドレスであり、カスタム プラグイン データソースの実装のみが含まれています。SDK アイテム テンプレートを介してプラグイン プロジェクトにボタン、ツール、ドッキングペインなど、またはその他のDAML要素を追加しようとすると、「無効な ArcGIS Pro アドイン プロジェクト」というエラーが発生します。
 
-![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
+![PluginErrorMessage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 <!--
 Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
@@ -352,9 +352,9 @@ Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with re
 To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed, add your EULA information to the root of the add-in .csproj or .vbproj as a EULA.rtf file. The file must be an rtf. It must be named "EULA". Set the Build Content property of the Eula.rtf to AddInContent. When the add-in is installed using RegisterAddin.exe (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation
 -->
 
-アドインまたは構成のインストール時にエンドユーザー使用許諾契約書（EULA）を表示するには、EULA情報をアドイン .csproj または .vbproj のルートに EULA.rtf ファイルとして追加します。ファイルは rtf である必要があります。「EULA」という名前にする必要があります。Eula.rtf の Build Content プロパティを AddInContent に設定します。アドインが RegisterAddin.exe を使用してインストールされると（単にコピーするのではなく）、EULAファイルがアドインメタデータから抽出され、Esri ArcGIS アドイン インストール ユーティリティ ダイアログに表示されます。エンドユーザーは、[アドインのインストール] ボタンを有効にしてインストールを続行するために、[同意する] チェックボックスをクリックする必要があります。
+アドインまたは構成のインストール時にエンドユーザー使用許諾契約書（EULA）を表示するには、EULA情報をアドイン .csproj または .vbproj のルートに EULA.rtf ファイルとして追加します。ファイルは rtf である必要があります。「EULA」という名前にする必要があります。Eula.rtf の Build Content プロパティを Content に設定します。アドインが RegisterAddin.exe を使用してインストールされると（単にコピーするのではなく）、EULAファイルがアドインメタデータから抽出され、Esri ArcGIS アドイン インストール ユーティリティ ダイアログに表示されます。エンドユーザーは、[アドインのインストール] ボタンを有効にしてインストールを続行するために、[同意する] チェックボックスをクリックする必要があります。
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
 <br/>
 <br/>  
 
@@ -389,7 +389,7 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
 		file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
 
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
-             version="1.0" desktopVersion="2.4.2829">
+             version="1.0" desktopVersion="3.0.34791">
     <Name>Acme</Name>
     <Description>Acme Extension</Description>
     <Image>Images\AddinDesktop32.png</Image>
@@ -429,10 +429,10 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
 ```
 
 <!--
-Note: DAML elements within one file can alter or remove elements in other files. For example, an add-in may simply inject a single button into a ribbon group defined by another add-in. The following example shows a button being added to an existing tab beside a specific control:  
+Note: DAML elements within one file can alter or remove elements in other files. For example, an add-in may simply inject a single button into a ribbon group defined by another add-in. The following example shows a button being added to a group in an existing tab in the mapping module.  The button is positioned before a specific control:  
 -->
 
-注：1つのファイル内のDAML要素は、他のファイル内の要素を変更または削除できます。たとえば、別のアドインによって定義されたリボングループに1つのボタンを挿入するだけのアドインです。次の例は、特定のコントロールの横にある既存のタブにボタンが追加されることを示しています。
+注：1つのファイル内のDAML要素は、他のファイル内の要素を変更または削除できます。たとえば、別のアドインによって定義されたリボングループに1つのボタンを挿入するだけのアドインです。次の例は、マッピングモジュールの既存のタブのグループにボタンを追加するものです。ボタンは特定のコントロールの前に配置されます。
 
 ```xml
 <updateModule refID="esri_mapping">
@@ -532,7 +532,7 @@ Some customizations, such as menus, are purely declarative—their definition in
     public string Caption { get; set; }
     public string DisabledTooltip { get; set; }
     public bool Enabled { get; set; }
-    protected internal string ID { get; }
+    public string ID { get; }
     public object LargeImage { get; set; }
     public object SmallImage { get; set; }
     public string Tooltip { get; set; }
@@ -595,6 +595,7 @@ The following Pro UI elements derive from Plugin:
  * EditBox
  * Gallery
  * Pane
+ * DockPane
  * Spinner
 
 <!--
@@ -752,14 +753,14 @@ Add-ins that implement the configurable extension pattern in Pro are shown on th
 
 Proで構成可能なエクステンション パターンを実装するアドインは、ArcGIS Proアプリケーションのバックステージの[ライセンス]タブに外部エクステンションとして表示されます。
 
-![Licensing_1_Backstage.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_1_Backstage.png "Licensing backstage")  
+![Licensing_1_Backstage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
 
 <!--
 When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
 -->
 ユーザーがバックステージから構成可能なエクステンションを有効にしようとすると、サードパーティの開発者はIExtensionConfig（10.xと同じ）を介してカスタムライセンスコードを実行し、有効化アクションが許可されているかどうかを判断できます。
 
-![Licensing_2_Enabled.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_2_Enabled.png "Click to enable")
+![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable")
 
 <!--
 Implementing a configurable extension for you Add-in is a two step process:
@@ -781,7 +782,7 @@ For example, the DAML shown below results in the following External Extension li
 
 たとえば、以下に示すDAMLは、次の外部エクステンション リストエントリになります。
 
-![Licensing_3_Extension.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+![Licensing_3_Extension.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
 
 <!--
 Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
@@ -1076,9 +1077,9 @@ The framework supports a mechanism for registering components in a specific cate
 
 #### categoryRefID  
 <!--
-First, to register a DAML command (such as a button) within a Pro category use the `categoryRefID` attribute which should contain the id of the target category. In the example below, a tool is registering in the Editor construction tools category for polygons:
+To register a DAML command (such as a button) within a Pro category use the `categoryRefID` attribute which should contain the id of the target category. In the example below, a tool is registering in the Editor construction tools category for polygons:
 --> 
-まず、Pro カテゴリ内にDAMLコマンド（ボタンなど）を登録するには、ターゲットカテゴリのIDを含む必要がある`categoryRefID`属性を使用します。以下の例では、ツールがポリゴンの編集作図ツールカテゴリに登録されています。
+Pro カテゴリ内にDAMLコマンド（ボタンなど）を登録するには、ターゲットカテゴリのIDを含む必要がある`categoryRefID`属性を使用します。以下の例では、ツールがポリゴンの編集作図ツールカテゴリに登録されています。
 
 ```xml
  <controls>
@@ -1097,7 +1098,7 @@ At runtime, the editor will scan its construction tool categories (for point, po
 ![Editor construction tool sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_1.png)
 
 <!--
-A particular category may also allow participants in the category to provide custom data in the form of a `<content .../>` xml subelement. What that custom data is and its format is _category dependent_. Returning to our Editor construction tool example, construction tool commands can provide a `toolOptionsID` via the (category) "content" subelement. The Editor will launch (your) construction tool options view (assuming your provided one) using the provided `toolOptionsID` to lookup the view in its `esri_editing_tool_options` category. The DAML entry in the Config.daml looks similar to this:
+A particular category may also allow participants in the category to provide custom data in the form of a `<content .../>` xml subelement. What that custom data is and its format is _category dependent_. Returning to our Editor construction tool example, construction tool commands can provide a `toolOptionsID` via the (category) "content" subelement. The Editor will launch (your) construction tool options view (assuming you provided one) using the provided `toolOptionsID` to lookup the view in its `esri_editing_tool_options` category. The DAML entry in the Config.daml looks similar to this:
 -->
 特定のカテゴリでは、カテゴリの参加者が`<content .../>`xmlサブ要素の形式でカスタムデータを提供することもできます。そのカスタムデータは何か、その形式はカテゴリによって異なります。編集作図ツールの例に戻ると、作図ツールコマンドは`toolOptionsID`、（カテゴリ）「content」サブ要素を介して提供されます。編集は、提供された `toolOptionsID`を使用して（提供されたものを想定して）作図ツールオプションビューを起動し、その `esri_editing_tool_options` カテゴリでビューを検索します。Config.damlのDAMLエントリは次のようになります。
 
@@ -1215,11 +1216,11 @@ The completed MapContainer class in our add-in is registered with the category i
 </categories>
 ```
 <!--
-At run time, the creator of the ProjectContainers category enumerates all registered components using the framework provided [Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10080.html) method. The components can be in the same or different add-ins. The `Categories.GetComponentElements` is typically called early in an add-in's lifecycle (eg within Module.Initialize) and _should only be called **once**_. Components cannot dynamically register themselves within a category so there is no point calling this method repeatedly within a session. Pass in the id to your component category as the parameter to the GetComponentElements method ("ProjectContainers" in this case). GetComponentElements returns a  `ArcGIS.Desktop.Framework.ComponentElement` instance &#40;api reference [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10086.html)&#41; for each entry it finds within the given category.
+At run time, the creator of the ProjectContainers category enumerates all registered components using the framework provided [Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) method. The components can be in the same or different add-ins. The `Categories.GetComponentElements` is typically called early in an add-in's lifecycle (eg within Module.Initialize) and _should only be called **once**_. Components cannot dynamically register themselves within a category so there is no point calling this method repeatedly within a session. Pass in the id to your component category as the parameter to the GetComponentElements method ("ProjectContainers" in this case). GetComponentElements returns a  `ArcGIS.Desktop.Framework.ComponentElement` instance &#40;api reference [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html)&#41; for each entry it finds within the given category.
 
 Test each returned component element for the presence of your contract (whether interface or abstract class or both). When a component is returned, you can also call `ComponentElement.GetContent()` to get a `Systm.DAML.Linq.XElement` for the content subelement node (if present) or use `component.ReadAttribute` to read an attribute value directly off the content element. Call `ComponentElement.CreateComponent()` to instantiate a new instance of the component (in this case an instance of our "MapContainer" class). If the CreateComponent call fails, an exception will be thrown.
 -->
-実行時に、ProjectContainersカテゴリの作成者は、フレームワークが提供する[Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10080.html) メソッドを使用して、登録されているすべてのコンポーネントを列挙します。コンポーネントは、同じまたは異なるアドインに含めることができます。`Categories.GetComponentElements`は通常、アドインのライフサイクルの早い段階（Module.Initialize内など）で呼び出され、_**1回**だけ呼び出す必要があります_。コンポーネントはカテゴリ内で動的に登録できないため、セッション内でこのメソッドを繰り返し呼び出す意味はありません。GetComponentElementsメソッド（この場合は「ProjectContainers」）のパラメーターとして、IDをコンポーネントカテゴリに渡します。GetComponentElementsは、指定されたカテゴリ内で見つかったエントリごとに、`ArcGIS.Desktop.Framework.ComponentElement`インスタンス &#40;api リファレンス [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10086.html) &#41; を返します。
+実行時に、ProjectContainersカテゴリの作成者は、フレームワークが提供する[Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) メソッドを使用して、登録されているすべてのコンポーネントを列挙します。コンポーネントは、同じまたは異なるアドインに含めることができます。`Categories.GetComponentElements`は通常、アドインのライフサイクルの早い段階（Module.Initialize内など）で呼び出され、_**1回**だけ呼び出す必要があります_。コンポーネントはカテゴリ内で動的に登録できないため、セッション内でこのメソッドを繰り返し呼び出す意味はありません。GetComponentElementsメソッド（この場合は「ProjectContainers」）のパラメーターとして、IDをコンポーネントカテゴリに渡します。GetComponentElementsは、指定されたカテゴリ内で見つかったエントリごとに、`ArcGIS.Desktop.Framework.ComponentElement`インスタンス &#40;api リファレンス [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html) &#41; を返します。
 
 返された各コンポーネント要素をテストして、コントラクトの存在を確認します（インターフェイスまたは抽象クラス、あるいはその両方）。コンポーネントが返されるときに、`ComponentElement.GetContent()`を呼び出して`Systm.DAML.Linq.XElement`コンテンツサブ要素ノード（存在する場合）を取得するか、`component.ReadAttribute`を使用してコンテンツ要素から直接属性値を読み取ることもできます。コンポーネントの新しいインスタンス（この場合は「MapContainer」クラスのインスタンス）をインスタンス化するために`ComponentElement.CreateComponent()`を呼び出します。CreateComponent呼び出しが失敗した場合、例外がスローされます。
 
@@ -1254,9 +1255,9 @@ Two fully worked examples of custom categories are available in the Pro SDK Samp
  * [Configure Gallery](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigureGallery)
  * [Custom Categories](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomCategories)
 <!--
-**Configure Gallery** shows implementation of a custom category to configure (the loading of) buttons and tools into a gallery on Pro's ribbon. **Custom Categories** shows implementation of a custom category to configure a Pro Window.
+**Configure Gallery** shows implementation of a custom category to configure the loading of buttons and tools into a gallery on Pro's ribbon. **Custom Categories** shows implementation of a custom category to configure a Pro Window.
 -->
-**Configure Gallery** は、ボタンとツールをProのリボンのギャラリーに構成（ロード）するためのカスタムカテゴリの実装を示しています。**Custom Categories**は、Pro Pro ウィンドウを構成するためのカスタムカテゴリの実装を示しています。
+**Configure Gallery** は、ボタンとツールをProのリボンのギャラリーに構成ロードするためのカスタムカテゴリの実装を示しています。**Custom Categories**は、Pro Pro ウィンドウを構成するためのカスタムカテゴリの実装を示しています。
 
 <!--
 ## Daml Elements  
@@ -1272,9 +1273,9 @@ Backstage is a full-screen user interface view that exposes additional functiona
 -->
 バックステージは、アプリケーションと現在のプロジェクトの追加機能を公開するフルスクリーンのユーザーインターフェイス ビューです。バックステージはタブとボタンで構成されています。各タブは特定のタスクにスコープされ、独自のユーザーインターフェイスを表示します。ボタンは、操作を実行する単なるコマンドであり、バックステージに追加のユーザーインターフェイスはありません。
 
-![BackstageNew.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
+![BackstageNew.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
 <!-- 
-Backstage tabs are also contextual and will appear disabled in they specify a condition that has not been satisfied.  
+Backstage tabs are also contextual and will appear disabled if they specify a condition that has not been satisfied.  
 
 Like panes, dock panes, and property pages, a custom backstage tab has two components: a component class that derives from *BackstageTab* and a view class that derives from *FrameworkElement*, typically a UserControl. Backstage tabs must be defined in DAML.  
 -->
@@ -1317,13 +1318,13 @@ The following image shows the Basemap drop-down gallery:
 
 次の画像は、ベースマップのドロップダウン ギャラリーを示しています。
 
-![Basemap2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
+![Basemap2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
 <!--
 Galleries can present a condensed grid on the ribbon using the in-line gallery representation. The items presented in this fashion are often either the most common or most recently used items depending on the implementation. The following image shows the Layer Templates in-line gallery:  
 -->
 ギャラリーは、インライン ギャラリー表現を使用して、リボン上に凝縮されたグリッドを表示できます。この方法で提示されるアイテムは、実装に応じて、最も一般的なアイテムまたは最近使用されたアイテムのいずれかであることがよくあります。次の画像は、レイヤー テンプレートのインライン ギャラリーを示しています。
 
-![LayerTemplates2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
+![LayerTemplates2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
 <!--
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
 -->
@@ -1651,7 +1652,7 @@ Context menus can access context ("what is selected") from the Catalog Pane, Cat
 -->
 コンテキスト メニューは、カタログ ペイン、カタログ ビュー、およびコンテンツ ペイン（別名「TOC」）からコンテキスト（「選択されたもの」）にアクセスできます。[コンテンツ]ペインには、マップとシーンのコンテキストのみが表示されます。レイアウト コンテキストは現在サポートされていません。
 
-![ContextPanes.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
+![ContextPanes.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
 <!--
 To get the catalog context, first retrieve the active window from the framework application. This will be whichever dockpane or view pane currently has focus. Cast the window to `IProjectWindow` (using "as"). If the active window is either the Catalog Pane or a Catalog View, the cast will succeed otherwise the window will be null. 
 `var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;`
@@ -1707,7 +1708,7 @@ Split buttons group related buttons together. The associated group is displayed 
 -->
 分割ボタンは、関連するボタンをグループ化します。分割ボタンの矢印部分をクリックすると、関連するグループが表示されます。リストされている最初のボタンは、コレクションで最も一般的に使用されているボタンであり、リボンに直接表示されます。残りのボタンはあまり使用されておらず、ドロップダウンメニューに追加されます。分割ボタンは純粋に宣言型であり、関連するアクション部分はありません。コントロールに参加している各ボタンにはアクティブな部分がありますが、分割ボタン自体はありません。
 
-![Paste.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
+![Paste.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
 
 ```xml
   <splitButtons>
@@ -1723,7 +1724,7 @@ Instead of a collection of less commonly used buttons, split buttons can instead
 -->
 あまり使用されないボタンのコレクションの代わりに、分割ボタンでギャラリーを表示できます。最初の要素はまだボタンです。後で見るように、ギャラリーはさらに独自のボタンメニューを表示できます。
 
-![gallery1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
+![gallery1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
 
 ```xml 
   <splitButtons>
@@ -1806,7 +1807,7 @@ ToolTipsは、ToolTipサブ要素を使用して定義され、必要な数の�
 
 次の画像は、サポートされている3つのサイズの3つのボタン（赤い四角）を示しています。
 
-![Ribbon2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
+![Ribbon2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
 
 ```xml
 
@@ -1900,9 +1901,9 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
 ### ボタン
 
 <!--
-Buttons are simple controls that respond to an *OnClick* event. Use the Checked property for a checked appearance.  
+Buttons are simple controls that respond to an *OnClick* event.  
 -->
-ボタンは、*OnClick*イベントに応答する単純なコントロールです。チェックされた外観には、Checkedプロパティを使用します。
+ボタンは、*OnClick*イベントに応答する単純なコントロールです。
 ```xml
   <button id="acme_AddFromFileButton"
       className=" AddFromFile"
@@ -1936,9 +1937,9 @@ Buttons are implemented by deriving from the Button base class.
 -->
 ### チェックボックス
 <!--
-Check boxes work exactly the same as buttons.  
+Check boxes work exactly the same as buttons.  They are defined using a checkbox tag in the DAML and derive from the CheckBox base class. Use the IsChecked property to give a checked appearance.
 -->
-チェックボックスはボタンとまったく同じように機能します。
+チェックボックスはボタンとまったく同じように機能します。DAML の checkbox タグを使用して定義され、CheckBox ベースクラスから派生しています。IsChecked プロパティを使用すると、チェックされた外観を与えることができます。
 
 ```xml
   <checkBox id="acme_AutoSave"
@@ -1948,6 +1949,20 @@ Check boxes work exactly the same as buttons.
     <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits
     </tooltip>
   </checkBox
+```
+```C#
+  internal class AutoSave: ArcGIS.Desktop.Framework.Contracts.CheckBox
+  {
+    public AutoSave()
+    {
+      IsChecked = true;
+    }
+
+    protected override void OnClick()
+    {
+      // TODO - add specific customization here as necessary
+    }
+  }
 ```
 
 <!--
@@ -2110,9 +2125,9 @@ To create a custom control, write a general WPF System.Windows.Controls.UserCont
 
 ```
 <!--
-and in the Add-in add the following UserControl xaml:
+and in the Add-in add the custom control ViewModel and View that are referenced in the DAML (CustomControlViewModel and CustomControlView in the above example). For example, this would be the definition of the CustomControlView xaml:
 -->
-アドインに次のUserControlxamlを追加します。
+アドイン内にDAMLで参照されているカスタムコントロールのViewModelとViewを追加します（上記の例ではCustomControlViewModelとCustomControlView）。例えば、これはCustomControlView xamlの定義になります。
 
 ```xml
   <UserControl x:Class="CustomControlView"
@@ -2254,7 +2269,7 @@ If you just want to add a string to the ribbon, you can use LabelControl.
                 caption="the quick brown fox jumps over the lazy dog" 
                 hasTwoLines="true"/>
 ```
-![AddinTab2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
+![AddinTab2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
 
 
 <!--
@@ -2262,11 +2277,11 @@ If you just want to add a string to the ribbon, you can use LabelControl.
 -->
 ### スピナー
 <!--
-The Spinner control edits doubles like an edit box, except it additionally provides increment and decrement buttons and supports a range established with *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the format attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
+The Spinner control is like an edit box, except it additionally provides increment and decrement buttons and supports a range established with *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the *format* attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
 
 Spinners do not support delay loading with *loadOnClick*, they are instantiated when they become visible.
 -->
-Spinnerコントロールは、編集ボックスのように倍精度浮動小数点数を編集しますが、インクリメント ボタンとデクリメント ボタンを追加で提供し、*minimum*属性と*maximum*属性で確立された範囲をサポートします。デフォルト値と増分値を指定することもできます。format属性を使用して、倍精度浮動小数点数の表示方法を制御します。たとえば、「C」を使用して通貨を表示したり、F4を使用して小数点以下4桁の倍精度浮動小数点数を表示したりします。さらに、*suffix*属性を使用して、パーセント記号（％）などの末尾の文字列にタグを付けます。
+Spinnerコントロールは、編集ボックスのようですが、インクリメント ボタンとデクリメント ボタンを追加で提供し、*minimum*属性と*maximum*属性で確立された範囲をサポートします。デフォルト値と増分値を指定することもできます。*format*属性を使用して、倍精度浮動小数点数の表示方法を制御します。たとえば、「C」を使用して通貨を表示したり、F4を使用して小数点以下4桁の倍精度浮動小数点数を表示したりします。さらに、*suffix*属性を使用して、パーセント記号（％）などの末尾の文字列にタグを付けます。
 
 スピナーは、*loadOnClick*による遅延ロードをサポートしていません。スピナーは、表示されるとインスタンス化されます。
 
@@ -2286,7 +2301,7 @@ Spinnerコントロールは、編集ボックスのように倍精度浮動小�
     </tooltip>
   </spinner>
 ```
-![Spinner.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
+![Spinner.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
 <!--
 Spinner controls are implemented by deriving from the Spinner base class.
 -->
@@ -2420,11 +2435,11 @@ All dock panes must derive from the *DockPane* base class which in turn inherits
 ## ペイン
 
 <!--
-The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated.   
+The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated - but only interactively. Panes cannot be placed programmatically.  
 -->
-フレームワークは複数のペインをサポートしているため、ユーザーは複数のサブジェクトを表示して操作できます。一度にアクティブにできるペインは1つだけです。アクティブなペインは、リボンで使用できるものを確立します。異なるペインを切り替えると、使用可能なタブとコントロールが変更される可能性があります。アクティブなペインは、いつでもユーザーが操作しているものを表します。したがって、アプリケーションのプライマリコンテキストを提供します。同時に多くのペインを開くことができ、それらはグループ化、タイル化（水平または垂直）、またはフロートすることができます。
+フレームワークは複数のペインをサポートしているため、ユーザーは複数のサブジェクトを表示して操作できます。一度にアクティブにできるペインは1つだけです。アクティブなペインは、リボンで使用できるものを確立します。異なるペインを切り替えると、使用可能なタブとコントロールが変更される可能性があります。アクティブなペインは、いつでもユーザーが操作しているものを表します。したがって、アプリケーションのプライマリコンテキストを提供します。同時に多くのペインを開くことができ、それらはグループ化、タイル化（水平または垂直）、またはフロートすることができます(ただし、インタラクティブな操作のみ)。
 
-![DockPane2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
+![DockPane2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
 <!--
 Panes are declared within a panes collection element:  
 -->
@@ -2499,7 +2514,7 @@ Property sheets hold a collection of individual unrelated property pages. Each p
 -->
 プロパティシートには、関連のない個々のプロパティページのコレクションが含まれています。各ページには、関連するプロパティのグループを設定するためのコントロールが含まれています。プロパティシートは、モーダルまたはモードレスで表示できます。
 
-![Layerproperties2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
+![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
 <!--
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 -->
@@ -2560,12 +2575,12 @@ ArcGIS Proは、新しいバージョンのMicrosoftOfficeで普及している�
 
 各タブは1つ以上のグループで構成され、小さな長方形の領域にはキャプションがあり、1つ以上のコントロールが含まれています。グループ内のコントロールの表現は、コントロールが使用されると予想される頻度によって異なり、DAMLで宣言的に構成されます。頻繁に使用するコントロールは大きくてわかりやすいものにする必要がありますが、あまり使用しないツールは小さくする必要があります。さらに、コントロールは通常、機能をより明確にするためにキャプションとペアになっています。
 
-![Tabs2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
+![Tabs2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
  
 <!--
-Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. Groups are declared as lists of controls within a *groups* container element.  
+Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. This is specified using the *launcherButtonID* attribute. Groups are declared as lists of controls within a *groups* container element.  
 -->
-グループは、オプションで「ダイアログ ランチャー」ボタン（グループ キャプションの横にある小さなリンク ウィジェット）をサポートできます。このボタンは、見えない機能にアクセスできるダイアログ ボックスを表示するために使用されます。グループは、*groups*コンテナ要素内のコントロールのリストとして宣言されます。
+グループは、オプションで「ダイアログ ランチャー」ボタン（グループ キャプションの横にある小さなリンク ウィジェット）をサポートできます。このボタンは、見えない機能にアクセスできるダイアログ ボックスを表示するために使用されます。これは、*launcherButtonID* 属性で指定します。グループは、*groups*コンテナ要素内のコントロールのリストとして宣言されます。
 
 ```xml
  <groups>
@@ -2634,9 +2649,9 @@ Like controls, existing groups can be modified in DAML. The following example in
 ```
 
 <!--
-Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, the previously declared groups are added to a new tab labeled “Home”:  
+Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, the previously declared groups are added to a new tab with an id “esri_mapping_homeTab”:  
 -->
-グループが宣言されると、それを参照してタブに配置できます。タブは、タブのコレクション要素内のグループのリストとして宣言されます。次の例では、以前に宣言されたグループが「Home」というラベルの付いた新しいタブに追加されます。
+グループが宣言されると、それを参照してタブに配置できます。タブは、タブのコレクション要素内のグループのリストとして宣言されます。次の例では、以前に宣言されたグループが、idが「esri_mapping_homeTab」の新しいタブに追加されています。 
 
 ```xml
   <tabs>
@@ -2657,24 +2672,22 @@ Once a group is declared, it can be referenced and placed on tabs. Tabs are decl
 <!--
 Like controls, a tab’s relevance can be governed using a condition. The condition attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab will always be visible.  
 
-Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. On the ribbon displayed below, there is a tab group containing three tabs:   
+Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. On the ribbon displayed below, there is a tab group containing three tabs:   
 -->
 コントロールと同様に、タブの関連性はコンディションを使用して管理できます。コンディション属性は、タブが表示され、使用可能かどうかを制御するために使用されます。コンディションはタブのアクティブ化を制御するために使用されるのではなく、タブの可用性のみを制御します。コンディションが指定されていない場合、タブは常に表示されます。
 
-関連するタブのコレクションは、わかりやすくするために、色付きの名前付きグループにグループ化できます。これらのコレクションはタブ グループと呼ばれます。以下に表示されるリボンには、3つのタブを含むタブ グループがあります。
+関連するタブのコレクションは、わかりやすくするために、グループ化できます。これらのコレクションはタブ グループと呼ばれます。以下に表示されるリボンには、3つのタブを含むタブ グループがあります。
 
-![FeatureLayer2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/FeatureLayer2.png "Tab group")  
+![TabGroup.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
 
 <!--
-Tab groups are declared within a *tabGroups* collection element and consist of an id, color, and caption. Tabs are associated with a tab group using the *tabGroupID* attribute.  
+Tab groups are declared within a *tabGroups* collection element and consist of an id. Tabs are associated with a tab group using the *tabGroupID* attribute.  Previously at 2x the tab groups supported a caption and a background color, now they have a background color of Esri_White.
 -->
-タブ グループは、*tabGroups*コレクション要素内で宣言され、ID、色、およびキャプションで構成されます。タブは、*tabGroupID*属性を使用してタブ グループに関連付けられます。
+タブ グループは、*tabGroups*コレクション要素内で宣言され、IDで構成されます。タブは、*tabGroupID*属性を使用してタブ グループに関連付けられます。以前は 2.x タブグループはキャプションと背景色をサポートしていましたが、現在は Esri_White の背景色に変更されています。
 
 ```xml
   <tabGroups>
-    <tabGroup caption="FEATURE LAYER" id="esri_mapping_featureLayerTabGroup">
-      <color A="255" R="238" G="170" B="90" />
-      <borderColor A="0" R="251" G="226" B="195" />
+    <tabGroup id="esri_mapping_featureLayerTabGroup">
     </tabGroup>
   </tabGroups>
   
@@ -2766,10 +2779,14 @@ verticalAlignment は、「Center」または「Top」（デフォルト）を�
 | MediumThenSmallWhenMedium           | リボン サイズが *Large* の場合、子コントロールは *Medium* 可変サイズを使用します。リボン サイズが *Medium* または *Small* の場合、それらは *Small* 可変サイズに変更されます。 																																			| 
 | MediumThenSmallWhenSmall            | リボン サイズが *Large* または *Medium* の場合、子コントロールは *Medium* 可変サイズを使用します。リボン サイズが　*Small* である場合、*Small* 可変サイズに変更されます。   																																				| 
 
-![Subgroups.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
-![Subgroups2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
-![Subgroups3.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
-![Subgroups4.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
+Large  
+![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+
+Medium  
+![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+
+Small   
+![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 <!--
 Multiple subgroups can be declared within a group.
@@ -2850,7 +2867,7 @@ In the DAML code snippet below, 3 groups are defined.  The group element with id
         ...
 ```
 
-![sizePriorities](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
+![sizePriorities](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
 
 <!--	
 ## Toolbar
@@ -2900,7 +2917,7 @@ This DAML example shows the definition for the geodatabase "New Feature Class" w
   </wizards>
 ```
 
-![wizard](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
+![wizard](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
 
 Use the static `FrameworkApplication.ShowWizard` method to open a wizard. Pass the id as well as any data you want the pages to work with. If the wizard is cancelled, false is returned; Finish returns true.
 
@@ -2928,19 +2945,19 @@ You create pages for the wizard by inheriting from WizardPage
 ## コマンドの検索
 
 <!--
-The "Command Search control" located at the top right corner of ArcGIS Pro’s ribbon can be used to quickly find and execute commands by typing keywords into the edit box located on the control.  
+The "Command Search control" located next to the applciation title in ArcGIS Pro’s ribbon can be used to quickly find and execute commands by typing keywords into the edit box located on the control.  
 
-The command search control can also find buttons and tools defined in an Add-in. When plugins such as a button or tool control are added to Pro's UI using an add-in, they are automatically "discoverable" by the Command Search control on the application's ribbon.  
+ When plugins such as a button or tool control are added to Pro's UI using an add-in, they are automatically "discoverable" by the Command Search control on the application's ribbon.  
 
 In the screenshot below, "Create Multi-Point Graphics" button has been added to the SDK tab on Pro's ribbon using an add-in. The button control is listed in the Command Search control's result when a search string (DAML button ID in this case) is supplied to the control. _**Note:**_ The plugin's DAML ID, Caption or Tooltip can be used as search strings in the Command Search control.
 -->
-ArcGIS Pro のリボンの右上隅にある「コマンド検索コントロール」を使用して、コントロールにある編集ボックスにキーワードを入力することで、コマンドをすばやく見つけて実行できます。
+ArcGIS Pro のリボン内のアプリケーションタイトルの横にある「コマンド検索コントロール」を使用して、コントロールにある編集ボックスにキーワードを入力することで、コマンドをすばやく見つけて実行できます。
 
-コマンド検索コントロールは、アドインで定義されたボタンとツールを検索することもできます。 ボタンやツール コントロールなどのプラグインがアドインを使用して Pro の UI に追加されると、それらはアプリケーションのリボンのコマンド検索コントロールによって自動的に「検索可能」になります。
+ ボタンやツール コントロールなどのプラグインがアドインを使用して Pro の UI に追加されると、それらはアプリケーションのリボンのコマンド検索コントロールによって自動的に「検索可能」になります。
 
 下のスクリーンショットでは、アドインを使用して、Pro のリボンの SDK タブに「Create Multi-Point Graphics」ボタンが追加されています。 ボタン コントロールは、検索文字列（この場合は DAML ボタン ID）がコントロールに提供されると、コマンド検索コントロールの結果にリストされます。 _**注:**_ プラグインの DAML ID、キャプション、またはツールチップは、コマンド検索コントロールの検索文字列として使用できます。
 
-![command-search.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
+![command-search.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
 
 <!--
 To exclude commands from appearing in the Command Search results, use the daml attribute `hidden="true"`. This is an optional attribute, the default value is "false". Button and tools created by an add-in are automatically "discoverable" by the Command Search control.
@@ -2957,9 +2974,9 @@ To exclude commands from appearing in the Command Search results, use the daml a
 ```
 
 <!--
-Refer to the [Pro Guide Command Search](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) for more information on Command Search.
+Refer to the [Pro Guide Command Search](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) for more information on Command Search.
 -->
-コマンド検索の詳細については、[Pro Guide Command Search](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) を参照してください。
+コマンド検索の詳細については、[Pro Guide Command Search](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) を参照してください。
 
 <!--
 ### Suggested Commands
@@ -2971,18 +2988,18 @@ When focus is initially shifted to within the Command Search control by clicking
 -->
 クリックまたはタブでコマンド検索コントロール内に最初にフォーカスを移動すると、最近使用したコマンドと提案されたコマンドの複合リストが表示されます。リストされているサジェスト項目は、現在アクティブなタブによって異なります。
 
-![suggested-commands.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands.png)
+![suggested-commands2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands2.png)
 
 <!--
 The list of suggested commands is determined at runtime rather than statically using DAML in order to provide a more appropriately tuned list to the state the application is within. Each ribbon tab is declared within the scope of a module, and it is the parent module that determines the suggested command list. While a particular tab may contain groups associated with a diverse array of functionality (associated with other modules), it remains the responsibility of the module that initially _declared_ the tab to act as a representative of all the groups and provide an appropriate list.
 
-Modules are coded to provide the suggested command list through the [GetSuggestedCMDIDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72395.html) override on the Module class; the method is called on the appropriate module whenever the user switches the active ribbon tab. If the module associated with the currently active tab does not implement this override, the global default list (statically defined by the application) will be presented to the user. For a better user experience, it is important for developers to provide an appropriate list by implementing this override.
+Modules are coded to provide the suggested command list through the [GetSuggestedCMDIDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72395.html) override on the Module class; the method is called on the appropriate module whenever the user switches the active ribbon tab. If the module associated with the currently active tab does not implement this override, the global default list (statically defined by the application) will be presented to the user. For a better user experience, it is important for developers to provide an appropriate list by implementing this override.
 
 The example below demonstrates a module which provides different lists of suggestions depending on the specified tab ID.
 -->
 サジェストされるコマンドのリストは、アプリケーションが置かれている状態により適切に調整されたリストを提供するために、DAML を静的に使用するのではなく、実行時に決定されます。各リボン タブはモジュールのスコープ内で宣言され、サジェストされるコマンド リストを決定するのは親モジュールです。特定のタブには、さまざまな機能（他のモジュールに関連付けられている）に関連付けられたグループが含まれている場合がありますが、すべてのグループの代表として機能し、適切なリストを提供することは、を最初にタブを _宣言_ したモジュールの責任です。
 
-モジュールは、モジュール クラスの [GetSuggestedCMDIDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72395.html) オーバーライドを通じてサジェスト コマンド リストを提供するようにコーディングされています。このメソッドは、ユーザーがアクティブなリボン タブを切り替えるたびに、適切なモジュールで呼び出されます。現在アクティブなタブに関連付けられているモジュールがこのオーバーライドを実装していない場合、（アプリケーションによって静的に定義された）グローバル デフォルト リストがユーザーに表示されます。ユーザー エクスペリエンスを向上させるには、開発者がこのオーバーライドを実装して適切なリストを提供することが重要です。
+モジュールは、モジュール クラスの [GetSuggestedCMDIDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72395.html) オーバーライドを通じてサジェスト コマンド リストを提供するようにコーディングされています。このメソッドは、ユーザーがアクティブなリボン タブを切り替えるたびに、適切なモジュールで呼び出されます。現在アクティブなタブに関連付けられているモジュールがこのオーバーライドを実装していない場合、（アプリケーションによって静的に定義された）グローバル デフォルト リストがユーザーに表示されます。ユーザー エクスペリエンスを向上させるには、開発者がこのオーバーライドを実装して適切なリストを提供することが重要です。
 
 以下の例は、指定されたタブ ID に応じて異なるサジェスト リストを提供するモジュールを示しています。
 
@@ -3012,25 +3029,25 @@ The example below demonstrates a module which provides different lists of sugges
 <!--
 ArcGIS Pro has a few UI controls that can be used in your add-ins and configurations.  They are listed below:
 
-The [burger button](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15037.html) is a menu for settings or advanced features. It is typically in the right-hand corner of dockpanes. This control has a dependency on `ArcGIS.Desktop.Shared.WPF.dll` from {ArcGIS Pro Installation folder}\bin folder.
+The [burger button](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15037.html) is a menu for settings or advanced features. It is typically in the right-hand corner of dockpanes. This control has a dependency on `ArcGIS.Desktop.Shared.WPF.dll` from {ArcGIS Pro Installation folder}\bin folder.
 -->
 ArcGIS Proには、アドインと構成で使用できるUIコントロールがいくつかあります。それらは以下にリストされています：
 
-[ハンバーガー ボタン](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15037.html)は、設定や高度な機能のためのメニューです。通常、ドッキングペインの右隅にあります。このコントロールは、{ArcGIS Pro インストール フォルダー}\bin フォルダーの `ArcGIS.Desktop.Shared.WPF.dll` に依存しています。
+[ハンバーガー ボタン](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15037.html)は、設定や高度な機能のためのメニューです。通常、ドッキングペインの右隅にあります。このコントロールは、{ArcGIS Pro インストール フォルダー}\bin フォルダーの `ArcGIS.Desktop.Shared.WPF.dll` に依存しています。
 
 ```xml
 xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-            <frameworkControls:Button_Burger>
-                <frameworkControls:Button_Burger.PopupMenu>
+            <frameworkControls:BurgerButton>
+                <frameworkControls:BurgerButton.PopupMenu>
                     <ContextMenu>
                         <MenuItem Header="Item 1"/>
                         <MenuItem Header="Item 2"/>
                     </ContextMenu>
-                </frameworkControls:Button_Burger.PopupMenu>
-     </frameworkControls:Button_Burger>
+                </frameworkControls:BurgerButton.PopupMenu>
+     </frameworkControls:BurgerButton>
 ```
 
-![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+![burgercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 <!--
 ### WebViewBrowser control
@@ -3038,7 +3055,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ### WebViewBrowser コントロール
 
 <!--
-ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. WebViewBrowser is also the replacement control for any existing usages of `ChromiumWebBrowser` and the CefSharp browser in general. To use the control:  
+ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. WebViewBrowser is also the replacement control for any existing usages of `ChromiumWebBrowser` and the CefSharp browser in general. To use the control:  
  * Add references to the following **ArcGIS Pro** Microsoft WebView2 assemblies (do not use the WebView2 NuGet):
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
@@ -3047,7 +3064,7 @@ Set Copy Local = **false** on the assembly references. Note: Consult the WebView
 
  * Add a reference to the Pro WebViewBrowser control in your add-in UI xaml where needed (eg on a dockpane):
 -->
-ArcGIS Pro の [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74182.html) コントロールは、Microsoft の WebView2 コントロールをベースにした薄いラッパーであり、アドインの UI で使用するために提供されます。また、WebViewBrowser は、既存の `ChromiumWebBrowser` や CefSharp のブラウザの代替コントロールでもあります。このコントロールを使用するには、以下のようにします。 
+ArcGIS Pro の [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) コントロールは、Microsoft の WebView2 コントロールをベースにした薄いラッパーであり、アドインの UI で使用するために提供されます。また、WebViewBrowser は、既存の `ChromiumWebBrowser` や CefSharp のブラウザの代替コントロールでもあります。このコントロールを使用するには、以下のようにします。 
  * 以下の **ArcGIS Pro** Microsoft WebView2 アセンブリへの参照を追加します (WebView2 NuGet は使用しないでください)。
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
@@ -3124,71 +3141,20 @@ WebViewBrowser コントロールを使用したサンプルは、[WebViewBrowse
 -->
 #### ChromiumWebBrowser: 2.9 での非推奨
 <!--
-The ChromiumWebBrowser Control has been deprecated starting with ArcGIS Pro release 2.9.  Please use the [WebViewBrowser control](#webviewbrowser-control) instead.
+This control has been removed at 3.0.  Please use the [WebViewBrowser control](#webviewbrowser-control) instead.
 -->
-ChromiumWebBrowser コントロールは、ArcGIS Pro リリース 2.9 から非推奨となりました。 代わりに [WebViewBrowser コントロール](#webviewbrowser-control) を使用してください。
-
-<!--
-ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27858.html) control provides a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control for use on your add-in UIs. To use the control:
- * Add references to the following **ArcGIS Pro** CEF sharp assemblies (do not use the CefSharp.Wpf NuGet):
-   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.dll
-   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Core.dll
-   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Wpf.dll
-
-Set Copy Local = **false** on the assembly references. Note: You can find the current version of CEF used by Pro under [Third party assemblies](https://github.com/Esri/arcgis-pro-sdk#third-party-assemblies) Pro Requirement section.
-
- * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml where needed (eg on a dockpane):
--->
-ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27858.html)  コントロールは、アドイン UI で使用するために、基盤となるChromium Embedded Framework、CEF、CefSharp WPF Web ブラウザー コントロールのラッパーを提供します。コントロールを使用するには：
-
- * 次の **ArcGIS Pro** CEF Sharp アセンブリへの参照を追加します（CefSharp.Wpf NuGetは使用しないでください）。：
-   * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.dll
-   * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.Core.dll
-   * &lt;ArcGIS Pro インストール フォルダ&gt;\bin\cef\CefSharp.Wpf.dll
-
-アセンブリ参照で Copy Local = **false** を設定します。注：Proで使用されているCEFの現在のバージョンは、[開発要件](https://github.com/EsriJapan/arcgis-pro-sdk/wiki#%E3%82%B5%E3%83%BC%E3%83%89%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC-%E3%82%A2%E3%82%BB%E3%83%B3%E3%83%96%E3%83%AA) の サードパーティー アセンブリ セクションにあります。
-
- * 必要に応じて、アドイン UI xaml に Pro ChromiumWebBrowser コントロールへの参照を追加します（ドッキングペインなど）:
-
-```xml
- <UserControl x:Class="..."
-   ...
-   xmlns:fwk="clr-namespace:ArcGIS.Desktop.Framework.Controls;
-                                    assembly=ArcGIS.Desktop.Framework">
-   <UserControl.Resources>...</UserControl.Resources>
-   <Grid>
-     <Border BorderBrush="Red" BorderThickness="2,2">
-       <fwk:ChromiumWebBrowser x:Name="webBrowser" Address="www.esri.com">       
-       </fwk:ChromiumWebBrowser>
-     </Border>
-     </Grid>
- </UserControl>
-```
-<!--
-The Visual Studio designer will "complain" that it _cannot_ locate the `ChromiumWebBrowser` control from the ArcGIS.Desktop.Framework assembly _unless_ you change your solution build configuration to **x64**. You must also change the Platform on the project properties (build tab or via the configuration manager) to x64 as well. The compiler, in addition to the designer, will also complain about the Cef assembly references- however, your Add-in will still build and run just fine if you choose _not_ to change the build settings to `x64`.
--->
-Visual Studio デザイナーは、ソリューションビルド構成を**x64**に変更しない限り、ArcGIS.Desktop.Frameworkアセンブリから`ChromiumWebBrowser`コントロールを見つけることができないとエラーを出すでしょう。また、プロジェクトプロパティ（ビルド タブまたは構成マネージャーを介して）のプラットフォームもx64に変更する必要があります。コンパイラーは、デザイナーに加えて、Cefアセンブリ参照についてもエラーを出しますが、ビルド設定を`x64`に変更しないことを選択した場合でも、アドインはビルドされ、正常に実行されます。
-
-![BuildSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/BuildSettings.png)
-<!--
-You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown is handled automatically for you by the control. If you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on your CefSharp assembly references and make sure they are set to **false** on each CefSharp assembly.
-
-If `/enablediagnostics` is specified as a [command line argument](ProGuide-Command-line-switches-for-ArcGISPro.exe) when using the Pro ChromiumWebBrowser control, a debug log file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory.
--->
-Pro ChromiumWebBrowserコントロールを使用する場合、CEFフレームワークを明示的に [初期化またはシャットダウン](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) する必要はありません。CEF Frameworkの初期化とシャットダウンは、コントロールによって自動的に処理されます。UIの`InitializeComponent()`呼び出し内から例外が発生した場合は、CefSharpアセンブリ参照の Copy Local 設定を確認し、各CefSharpアセンブリでそれらが**false**に設定されていることを確認してください。
-
-Pro ChromiumWebBrowserコントロールを使用するときに [コマンドライン引数](ProGuide-Command-line-switches-for-ArcGISPro.exe) として`/enablediagnostics`が指定されている場合、デバッグログファイル「CEF.log」が &lt;UserName&gt;\Documents\ArcGIS\Diagnostics ディレクトリに書き込まれます。
+ChromiumWebBrowser コントロールは、ArcGIS Pro 3.0 で削除されました。 代わりに [WebViewBrowser コントロール](#webviewbrowser-control) を使用してください。
 
 <!--
 **Using the CefSharp ChromiumWebBrowser control**
 -->
 **CefSharp ChromiumWebBrowser コントロールの使用**
 <!--
-If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
+If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
 
 Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, do set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framework being prematurely shutdown when your add-in UI is closed.
 -->
-_Pro_ ChromiumWebBrowser コントロール ラッパーの代わりに CefSharp ChromiumWebBrowser コントロールを使用する場合は、CEFフレームワークが初期化されていることを確認する必要があります。この目的のために、Pro アプリケーションは[InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27857.html) メソッドを提供します。ユーザー コントロール InitializeComponent()（CefSharp ブラウザー コントロールを参照）が実行される前に、アドインのUI スレッドで InitializeCef を呼び出します。アドインで`Cef.Initialize(...)`を使用しないでください。常にProが提供する`InitializeCef()`メソッドを使用してください。InitializeCefを呼び出すと、Pro内で使用するために必要な設定でCEFフレームワークが正しく初期化されます。CEFがすでに初期化されている場合（別のProモジュールまたはアドインでの先行する初期化呼び出しによって）、後続のInitializeCef呼び出しはno-opsとして扱われます。
+_Pro_ ChromiumWebBrowser コントロール ラッパーの代わりに CefSharp ChromiumWebBrowser コントロールを使用する場合は、CEFフレームワークが初期化されていることを確認する必要があります。この目的のために、Pro アプリケーションは[InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27857.html) メソッドを提供します。ユーザー コントロール InitializeComponent()（CefSharp ブラウザー コントロールを参照）が実行される前に、アドインのUI スレッドで InitializeCef を呼び出します。アドインで`Cef.Initialize(...)`を使用しないでください。常にProが提供する`InitializeCef()`メソッドを使用してください。InitializeCefを呼び出すと、Pro内で使用するために必要な設定でCEFフレームワークが正しく初期化されます。CEFがすでに初期化されている場合（別のProモジュールまたはアドインでの先行する初期化呼び出しによって）、後続のInitializeCef呼び出しはno-opsとして扱われます。
 
 アドイン内では、`Cef.Shutdown()` またはProの同等を呼び出す必要はありません。ただし、CefSharp Web ブラウザー コントロール インスタンス`CleanupElement`を Pro アプリケーションのメインウィンドウに設定して、アドイン UI が閉じられたときに CEF フレームワークが途中でシャットダウンされないようにしてください。
 
@@ -3217,7 +3183,7 @@ If your control constructor `InitializeComponent();` call throws a *System.Windo
 -->
 コントロール コンストラクターの `InitializeComponent();` 呼び出しが、内部例外 `FileNotFoundException: CefSettings BrowserSubprocessPath not found.` を含む *System.Windows.Markup.XamlParseException* をスローする場合は、CefSharp アセンブリ参照の Copy Local 設定を確認してください。 Copy Local は **false** に設定する必要があります。
 
-![CefSharpException](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/cefsharp_exception.png)
+![CefSharpException](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/cefsharp_exception.png)
 
 <!--
 #### Custom Schemes
@@ -3288,9 +3254,9 @@ and documents that specify schemes must do so with lowercase letters.
 ### 円形アニメーション
 
 <!--
-The [circular animation control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
+The [circular animation control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
 -->
- [円形アニメーション コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15043.html) は、単純なアニメーションコントロールです。異なる透明度の円の輪です。リングを回転させるとアニメーションが発生します。
+ [円形アニメーション コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) は、単純なアニメーションコントロールです。異なる透明度の円の輪です。リングを回転させるとアニメーションが発生します。
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
@@ -3298,16 +3264,16 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![CircularAnimation](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
 <!--
 ### Info button
 -->
 ### Info ボタン
 <!--
-The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74500.html) is a 'more information' button showing a simple tooltip. 
+The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) is a 'more information' button showing a simple tooltip. 
 -->
-[Info ボタン コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74500.html) は、シンプルなツールチップを表示する「詳細情報」ボタンです。
+[Info ボタン コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) は、シンプルなツールチップを表示する「詳細情報」ボタンです。
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
@@ -3316,7 +3282,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![InfoButton](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
+![InfoButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
 
 
 
@@ -3326,9 +3292,9 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ### メッセージ ラベル
 
 <!--
-[ArcGIS message label control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
+[ArcGIS message label control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
 -->
-[ArcGIS メッセージ ラベル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15049.html) は、エラー、警告、確認、および情報メッセージを表示するためのカスタム ラベル コントロールです。
+[ArcGIS メッセージ ラベル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) は、エラー、警告、確認、および情報メッセージを表示するためのカスタム ラベル コントロールです。
 
 ```xml
 xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
@@ -3338,7 +3304,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 
 ```
 
-![MessageLabel](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
+![MessageLabel](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
 
 
 <!--
@@ -3347,37 +3313,37 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 ### 検索テキストボックス
 
 <!--
-The [Search TextBox control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides an optional search history menu.
+The [Search TextBox control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides an optional search history menu.
 -->
- [検索テキストボックス コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15061.html) はオプションの検索履歴メニューを提供する ArcGIS.Desktop.Framework.dll のカスタム検索コントロールです。
+ [検索テキストボックス コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) はオプションの検索履歴メニューを提供する ArcGIS.Desktop.Framework.dll のカスタム検索コントロールです。
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 <controls:SearchTextBox InfoText="Search features" SearchMode="Manual" Search="SearchTextBox_Search" Width="200"/>
 ```
-![SearchTextBox-Manual](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
+![SearchTextBox-Manual](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 <controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
 ```
 
-![SearchTextBox-Auto](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+![SearchTextBox-Auto](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
 ### TabIndicator
 <!--
-Pro uses the TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
+Pro uses the TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
 -->
-Proは、コンテンツペインで TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20582.html) を使用して、画像のコレクションを表示します。これらの画像は、カスタム インジケーターの装飾が施されたドッキングペインの上部に水平方向のビューで表示されます。画像をクリックすると、その選択肢のオプションが表示されます。
+Proは、コンテンツペインで TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) を使用して、画像のコレクションを表示します。これらの画像は、カスタム インジケーターの装飾が施されたドッキングペインの上部に水平方向のビューで表示されます。画像をクリックすると、その選択肢のオプションが表示されます。
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
 
 <!--
 You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
 -->
 独自のコンテンツペイン（ドッキングペインなど）を作成し、TabIndicator カスタム コントロールを含めて、ArcGIS Pro と同じルックアンドフィールを取得できます。TabIndicator は、アイテムのコレクションを画像とともに表示します。
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
 
 
 ```xml
@@ -3412,15 +3378,15 @@ You can create your own content panes (Dockpane, etc..) and include the TabIndic
 -->
 ### 待機カーソル
 <!--
-The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
+The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
 -->
-[待機カーソル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15067.html) は ArcGIS.Desktop.Framework.dll のカスタム待機インジケータ コントロールです。アニメーションは、コントロールがロードされると開始し、非表示またはアンロードされると停止します。
+[待機カーソル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) は ArcGIS.Desktop.Framework.dll のカスタム待機インジケータ コントロールです。アニメーションは、コントロールがロードされると開始し、非表示またはアンロードされると停止します。
 
 ```xml
 ```
 
 
-![WaitingCursor](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
+![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
 <!--
 ## XAML Icons
@@ -3434,7 +3400,7 @@ The following steps describe how to use vector xaml icons in your add-ins for th
 
 1.	Create your icons as vector based xaml icons – Example: EvilGenius16.xaml and EvilGenius32.xaml in the [XAML-Icons sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml). These are the icons you want to use on your custom button on ArcGIS Pro’s ribbon.  You will need 2 versions of the xaml icons to support ArcGIS Pro dark and light themes. 
 2.	Add your dark theme xaml icons to the DarkImages folder. Add your light theme xaml icons to the Images folder (An Add-In or Configuration project in Visual Studio contains both an Images and a DarkImages folder.)  You should add regular pngs as well to support lower resolution scenarios.
-3.	Set the Build Action property of these xaml files to be “AddInContent”.
+3.	Set the Build Action property of these xaml files to be “Content”.
 4.	In your project’s Config.daml, locate the button element.  Change the button element’s smallImage and largeImage attributes from the default set by the SDK template to your `Images\<YourVectorImage><16 or 32>.xaml` (note: reference your xaml icons in the _**Images**_ folder not the DarkImages folder - also note the use of a backslash `\` for the path separator).
 -->
 高解像度モニターをより適切にサポートするために、ラスターよりもはるかに優れたスケーリングを行うため、ArcGIS Proはベクター アイコン イメージ（xaml）を使用して、リボンにコンテンツを表示します。高解像度モニターは、使用可能な場合は常にxamlアイコンを使用しますが、低解像度モニターは、スケーリングが125％以上に設定されている場合、xamlアイコンを使用します。アドイン開発者は、通常どおり、ArcGIS ProリボンのUIコントロールのアイコンとしてpng（ラスター）画像を引き続き使用できます。
@@ -3444,7 +3410,7 @@ The following steps describe how to use vector xaml icons in your add-ins for th
 
 1.	ベクターベースのxamlアイコンとしてアイコンを作成します。例：[XAML-Icons サンプル](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) の EvilGenius16.xaml と EvilGenius32.xaml。これらは、ArcGIS Proのリボンのカスタムボタンで使用するアイコンです。ArcGIS Proの暗色テーマと淡色テーマをサポートするには、2つのバージョンのxamlアイコンが必要です。
 2.	暗色テーマのxamlアイコンをDarkImagesフォルダーに追加します。淡色テーマのxamlアイコンをImagesフォルダーに追加します（Visual Studioのアドインまたは構成プロジェクトにはImagesフォルダーとDarkImagesフォルダーの両方が含まれます）。低解像度のシナリオをサポートするには、通常のpngも追加する必要があります。
-3.	これらのxamlファイルのビルド アクション プロパティを「AddInContent」に設定します。
+3.	これらのxamlファイルのビルド アクション プロパティを「Content」に設定します。
 4.	プロジェクトのConfig.damlで、button要素を見つけます。ボタン要素のsmallImage属性とlargeImage属性をSDKテンプレートで設定されたデフォルトから `Images\<ベクター イメージ><16 または 32>.xaml` に変更します（注：DarkImagesフォルダーではなく _**Images**_ フォルダーのxamlアイコンを参照してください。パス区切り文字に `\` を使用していることにも注意してください）。
 
 ```xml     
@@ -3535,11 +3501,11 @@ If the system contains no addins then the returned list can contain a single _nu
 <!--
 The framework provides an event mechanism that enables communication between loosely coupled components in the application. This mechanism allows publishers and subscribers to communicate through events without having a direct reference to each other. This helps with application modularization.  
 
-The framework maintains a weak delegate reference to the subscriber’s handler on subscription. This means the reference that the framework holds to the subscriber will not prevent garbage collection of the subscriber. The weak delegate reference relieves the subscriber from the need to unsubscribe to enable proper garbage collection. This should be regarded as a safety net; however, subscribers should unsubscribe.  
+The framework maintains a weak delegate reference to the subscriber’s handler on subscription. This means the reference that the framework holds to the subscriber will not prevent garbage collection of the subscriber. The weak delegate reference relieves the subscriber from the need to unsubscribe to enable proper garbage collection. This should be regarded as a safety net; however, it is recommended thatsubscribers should unsubscribe.  
 -->
 フレームワークは、アプリケーション内の疎結合コンポーネント間の通信を可能にするイベントメカニズムを提供します。このメカニズムにより、パブリッシャーとサブスクライバーは、相互に直接参照することなく、イベントを介して通信できます。これは、アプリケーションのモジュール化に役立ちます。
 
-フレームワークは、サブスクリプション時にサブスクライバーのハンドラーへの弱いデリゲート参照を維持します。これは、フレームワークがサブスクライバーに対して保持する参照が、サブスクライバーのガベージコレクションを妨げないことを意味します。弱いデリゲート参照により、サブスクライバーは、適切なガベージコレクションを有効にするためにサブスクライブを解除する必要がなくなります。これはセーフティネットと見なされるべきです。しかしながら、サブスクライバーはサブスクライブを解除する必要があります。
+フレームワークは、サブスクリプション時にサブスクライバーのハンドラーへの弱いデリゲート参照を維持します。これは、フレームワークがサブスクライバーに対して保持する参照が、サブスクライバーのガベージコレクションを妨げないことを意味します。弱いデリゲート参照により、サブスクライバーは、適切なガベージコレクションを有効にするためにサブスクライブを解除する必要がなくなります。これはセーフティネットと見なされるべきです。しかしながら、サブスクライバーはサブスクライブを解除することをおすすめします。
 
 <!--
 ### Publishing
@@ -3601,17 +3567,17 @@ If you're raising multiple events in a short period of time and have noticed per
 ## RelayCommand
 
 <!--
-One of the important components of the Model-View-ViewModel (MVVM) programming pattern is the Command. Commands allow a separation between the view (user interface) and the command handler method via data binding.  Commands implement Microsoft's [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) interface which is part of the .NET Framework. ArcGIS Pro framework provides the `RelayCommands` class [topic10252](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10252.html) to implement a Command's "Execute" and "CanExecute" functionality. 
+One of the important components of the Model-View-ViewModel (MVVM) programming pattern is the Command. Commands allow a separation between the view (user interface) and the command handler method via data binding.  Commands implement Microsoft's [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) interface which is part of the .NET Framework. ArcGIS Pro framework provides the `RelayCommands` class [topic10252](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10252.html) to implement a Command's "Execute" and "CanExecute" functionality. 
 
-The framework's RelayCommand implementation is different from other RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its `CanExecute` function ([topic10265](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10265.html)) will automatically be called several times a second. If you do not need this behavior, set `supportsOnUpdate` parameter to false in the appropriate constructor. If you do use this behavior, make sure you `Disconnect` ([topic10266](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10266.html)) the command from the pump when your dialog closes.
+The framework's RelayCommand implementation is different from other RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its `CanExecute` function ([topic10265](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10265.html)) will automatically be called several times a second. If you do not need this behavior, set `supportsOnUpdate` parameter to false in the appropriate constructor. If you do use this behavior, make sure you `Disconnect` ([topic10266](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10266.html)) the command from the pump when your dialog closes.
 
 RelayCommands automatically disable whenever the primary worker thread is busy. To override this behavior set `disableWhenBusy` parameter to false in the appropriate constructor.
 
 Note, RelayCommands in the message pump are automatically disabled once the Pro application begins to shutdown.
 -->
-Model-View-ViewModel（MVVM）プログラミングパターンの重要なコンポーネントの1つは、コマンドです。コマンドを使用すると、データバインディングを介して、ビュー（ユーザーインターフェイス）とコマンドハンドラーメソッドを分離できます。コマンドは、.NETFrameworkの一部であるMicrosoftの [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) インターフェイスを実装します。ArcGIS Proフレームワークは、コマンドの「Execute」と「CanExecute」機能を実装するための`RelayCommands` クラス[topic10252](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10252.html)を提供します。
+Model-View-ViewModel（MVVM）プログラミングパターンの重要なコンポーネントの1つは、コマンドです。コマンドを使用すると、データバインディングを介して、ビュー（ユーザーインターフェイス）とコマンドハンドラーメソッドを分離できます。コマンドは、.NETFrameworkの一部であるMicrosoftの [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) インターフェイスを実装します。ArcGIS Proフレームワークは、コマンドの「Execute」と「CanExecute」機能を実装するための`RelayCommands` クラス[topic10252](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10252.html)を提供します。
 
-フレームワークのRelayCommand実装は、デフォルトでProアプリケーションのメインメッセージポンプにコマンドを追加するという点で他のRelayCommand実装とは異なります。つまり、その`CanExecute`関数（[topic10265](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10265.html)）は1秒間に数回自動的に呼び出されます。この動作が必要ない場合`supportsOnUpdate`は、適切なコンストラクターでパラメーターをfalseに設定します。この動作を使用する場合は、ダイアログが閉じたときにポンプからのコマンド`Disconnect`（[topic10266](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10266.html)）を確認してください。
+フレームワークのRelayCommand実装は、デフォルトでProアプリケーションのメインメッセージポンプにコマンドを追加するという点で他のRelayCommand実装とは異なります。つまり、その`CanExecute`関数（[topic10265](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10265.html)）は1秒間に数回自動的に呼び出されます。この動作が必要ない場合`supportsOnUpdate`は、適切なコンストラクターでパラメーターをfalseに設定します。この動作を使用する場合は、ダイアログが閉じたときにポンプからのコマンド`Disconnect`（[topic10266](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10266.html)）を確認してください。
 
 RelayCommandsは、プライマリワーカースレッドがビジー状態になると自動的に無効になります。この動作をオーバーライドるには、適切なコンストラクターで`disableWhenBusy`パラメーターをfalseに設定します。
 
@@ -3622,15 +3588,15 @@ Proアプリケーションがシャットダウンを開始すると、メッ�
 -->
 ## ライセンスのチェックインとチェックアウト
 <!--
-For scenarios where the Pro application is using [concurrent use licensing](http://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) add-ins can check out and in licenses from and to the shared pool of licenses respectively.
+For scenarios where the Pro application is using [concurrent use licensing](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) add-ins can check out and in licenses from and to the shared pool of licenses respectively.
 
-License management within the concurrent use scenario is provided by the [ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8900.html) static class. Use `LicenseInformation` to check the availability of licenses, their expiration date, and to check them out and in. Calls to `LicenseInformation` to check out and in licenses in a non-concurrent use environment are ignored.
+License management within the concurrent use scenario is provided by the [ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8900.html) static class. Use `LicenseInformation` to check the availability of licenses, their expiration date, and to check them out and in. Calls to `LicenseInformation` to check out and in licenses in a non-concurrent use environment are ignored.
 
 In the following examples, all the available licenses are checked out via `LicenseInformation.CheckoutLicense` and stored in a list of licenses. A message box is opened showing the list of licenses checked out as well as any whose checkout failed. When the user acknowledges the message box all the checked out licenses are checked back in again via `LicenseInformation.CheckinLicense`.
 -->
-Proアプリケーションが[同時使用ライセンス](http://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) を使用しているシナリオの場合、ライセンスアドインは、ライセンスの共有プールとの間でそれぞれライセンスをチェックアウトおよびチェックインできます。
+Proアプリケーションが[同時使用ライセンス](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) を使用しているシナリオの場合、ライセンスアドインは、ライセンスの共有プールとの間でそれぞれライセンスをチェックアウトおよびチェックインできます。
 
-同時使用シナリオでのライセンス管理は、[ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8900.html) 静的クラスによって提供されます。`LicenseInformation`を使用して、ライセンスの可用性と有効期限を確認し、それらをチェックアウトおよびチェックインします。非同時使用環境でライセンスをチェックアウトおよびチェックインするための`LicenseInformation`の呼び出しは無視されます。
+同時使用シナリオでのライセンス管理は、[ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8900.html) 静的クラスによって提供されます。`LicenseInformation`を使用して、ライセンスの可用性と有効期限を確認し、それらをチェックアウトおよびチェックインします。非同時使用環境でライセンスをチェックアウトおよびチェックインするための`LicenseInformation`の呼び出しは無視されます。
 
 次の例では、使用可能なすべてのライセンスが`LicenseInformation.CheckoutLicense`経由でチェックアウトされ、ライセンスのリストに保存されます。チェックアウトされたライセンスのリストと、チェックアウトに失敗したライセンスのリストを示すメッセージボックスが開きます。ユーザーがメッセージボックスを確認すると、チェックアウトされたすべてのライセンスが `LicenseInformation.CheckinLicense`を介して再度チェックインされます。
 
@@ -3639,45 +3605,46 @@ Proアプリケーションが[同時使用ライセンス](http://pro.arcgis.co
 using ArcGIS.Core.Licensing;
 
 internal class CheckoutButton : Button
+{
+  protected override void OnClick()
   {
-    protected override void OnClick()
-    {
-      StringBuilder sb = new StringBuilder();
-      StringBuilder sb2 = new StringBuilder();
+    StringBuilder sb = new StringBuilder();
+    StringBuilder sb2 = new StringBuilder();
 
-      List<LicenseCodes> checkedOut = new List<LicenseCodes>();
-      foreach (LicenseCodes lc in Enum.GetValues(typeof(LicenseCodes)))
+    List<LicenseCodes> checkedOut = new List<LicenseCodes>();
+    foreach (LicenseCodes lc in Enum.GetValues(typeof(LicenseCodes)))
+    {
+      var count = LicenseInformation.GetAvailabilityCount(lc);
+      if (count > 0)
       {
-        if (LicenseInformation.IsAvailable(lc))
+        if (LicenseInformation.CheckoutLicense(lc))
         {
-          if (LicenseInformation.CheckoutLicense(lc))
-          {
-            checkedOut.Add(lc);
-            sb.AppendLine($"{lc.ToString()} successfully checked out");
-          }
-          else
-          {
-            sb2.AppendLine($"{lc.ToString()} IsAvailable but check out failed");
-          }
+          checkedOut.Add(lc);
+          sb.AppendLine($"{lc.ToString()} successfully checked out");
+        }
+        else
+        {
+          sb2.AppendLine($"{lc.ToString()} IsAvailable but check out failed");
         }
       }
-      //User must acknowledge messagebox
-      System.Windows.MessageBox.Show(sb.ToString() + "\r\n\r\n" + sb2.ToString(),
-                                                         "Extensions checked out");
-
-      //check all the licenses back in again
-      foreach (var lc in checkedOut)
-        LicenseInformation.CheckinLicense(lc);
-
     }
+    //User must acknowledge messagebox
+    System.Windows.MessageBox.Show(sb.ToString() + "\r\n\r\n" + sb2.ToString(),
+                                                       "Extensions checked out");
+
+    //check all the licenses back in again
+    foreach (var lc in checkedOut)
+      LicenseInformation.CheckinLicense(lc);
+
   }
+}
 ```
 <!--
 A message box similar to the following would be shown. It's exact content would be determined by your individual concurrent licensing setup:
 -->
 次のようなメッセージボックスが表示されます。正確な内容は、個々の同時ライセンス設定によって決定されます。
 
-![checkout_msg.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
+![checkout_msg.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
 
 
 <!--
@@ -4048,11 +4015,11 @@ Note: You can optionally change the drag adorner, which is a transparent image t
 <!--
 Toast notifications appear as transient popups in the upper right corner of the screen and are used to make the user aware of some change in the system.  Notifications can come in from multiple points within the software and will stack up to four levels deep, appearing for a short time or until the user clicks on the notification.  Notifications are queued so that even if more than four come in during a short period, they all will eventually appear.
 
-Notifications can be associated with a title, a caption, and an image.  You also handle the click notification so that the Toast performs a particular action when clicked. Create a Notification using the `ArcGIS.Desktop.Framework.Notification` class, [topic10177.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10177.html). Add the notification to Pro via the static `ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()` method, [topic10141.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10141.html).
+Notifications can be associated with a title, a caption, and an image.  You also handle the click notification so that the Toast performs a particular action when clicked. Create a Notification using the `ArcGIS.Desktop.Framework.Notification` class, [topic10177.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10177.html). Add the notification to Pro via the static `ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()` method, [topic10141.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10141.html).
 -->
 トースト通知は、画面の右上隅に一時的なポップアップとして表示され、システムの変更をユーザーに知らせるために使用されます。通知は、ソフトウェア内の複数のポイントから受信でき、最大4レベルでスタックされ、短時間またはユーザーが通知をクリックするまで表示されます。通知はキューに入れられるため、短期間に4つを超える通知が届いた場合でも、最終的にはすべて通知が表示されます。
 
-通知は、タイトル、キャプション、および画像に関連付けることができます。また、クリック通知を処理して、トーストがクリックされたときに特定のアクションを実行するようにします。 `ArcGIS.Desktop.Framework.Notification` クラス（[topic10177.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10177.html)）を使用して通知を作成します。静的な`ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()`メソッド（ [topic10141.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10141.html)）を介してProに通知を追加します。
+通知は、タイトル、キャプション、および画像に関連付けることができます。また、クリック通知を処理して、トーストがクリックされたときに特定のアクションを実行するようにします。 `ArcGIS.Desktop.Framework.Notification` クラス（[topic10177.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10177.html)）を使用して通知を作成します。静的な`ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()`メソッド（ [topic10141.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10141.html)）を介してProに通知を追加します。
 
 ```cs
   Notification toast = new Notification();
@@ -4074,19 +4041,19 @@ The Quick Access Toolbar (QAT) is a small, customizable toolbar that exposes a c
 -->
 クイックアクセスツールバー（QAT）は、アプリケーションによって指定された、またはユーザーによって選択されたコマンドのコレクションを公開する、小さくカスタマイズ可能なツールバーです。ツールバーはデフォルトでアプリケーションの左上隅に表示されますが、ユーザーはリボンの下に移動できます。QATには、ユーザーがツールバーのコマンドを非表示（または表示）できるプルダウンメニューもあります。
 
-![QAT1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")  
+![QAT1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")  
 
 <!--
 The QAT is modified interactively via the **Customize Quick Access Toolbar** QAT menu. Selecting "More Commands..." opens the Project Options property page from which you can select additional commands to be added to the QAT or remove existing ones.
 -->
 QATは、**クイック アクセス ツールバーのカスタマイズ** QAT メニューを介してインタラクティブに変更されます。[その他のコマンド...] を選択すると、プロジェクト オプション プロパティページが開き、QATに追加する追加のコマンドを選択したり、既存のコマンドを削除したりできます。
 
-![QAT2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
+![QAT2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
 
 <!--
-The QAT cannot be modified via DAML though it is possible to modify the QAT within a Configuration by overriding its [ConfigurationManager.OnCreateQuickAccessToolbar](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22373.html) callback. Please refer to the [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) for more information.
+The QAT cannot be modified via DAML though it is possible to modify the QAT within a Configuration by overriding its [ConfigurationManager.OnCreateQuickAccessToolbar](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22373.html) callback. Please refer to the [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) for more information.
 -->
- [ConfigurationManager.OnCreateQuickAccessToolbar](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22373.html) コールバックをオーバーライドすることで構成内のQATを変更することは可能ですが、QATをDAML経由で変更することはできません。詳細については、 [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) を参照してください。
+ [ConfigurationManager.OnCreateQuickAccessToolbar](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22373.html) コールバックをオーバーライドすることで構成内のQATを変更することは可能ですが、QATをDAML経由で変更することはできません。詳細については、 [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) を参照してください。
 
 <!--
 ### Notifications dockpane
@@ -4095,16 +4062,16 @@ The QAT cannot be modified via DAML though it is possible to modify the QAT with
 
 <!--
 The Notifications dockpane provides a central place for users to see application and project notifications. Notifications are used throughout Pro and include software updates, display warnings, layer and package updates, and general messages.   
-Notifications are organized into two categories: Application and Project. To submit a notification to the Notifications Dockpane, use the `ArcGIS.Desktop.Framework.NotificationItem` class, [topic18271](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18271.html), and add the NotificationItem to the `ArcGIS.Desktop.Framework.NotificationManager` via `NotificationManager.AddNotification()`, [topic18300.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18300.html).  NotificationItems can specify a message, a longer detailed message, an image, a date, an action (i.e. a callback), and even a context menu item. The custom callback (if specified) controls what happens when a notification is clicked.  
-When a notification is received by the NotificationManager, the Notifications button in the upper-right corner of the Pro application has a blue dot indicating that notifications are available. Clicking on the button will show the Notification dockpane if it is not already visible. Refer to [ArcGIS Pro Notifications](http://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm).
+Notifications are organized into two categories: Application and Project. To submit a notification to the Notifications Dockpane, use the `ArcGIS.Desktop.Framework.NotificationItem` class, [topic18271](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18271.html), and add the NotificationItem to the `ArcGIS.Desktop.Framework.NotificationManager` via `NotificationManager.AddNotification()`, [topic18300.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18300.html).  NotificationItems can specify a message, a longer detailed message, an image, a date, an action (i.e. a callback), and even a context menu item. The custom callback (if specified) controls what happens when a notification is clicked.  
+When a notification is received by the NotificationManfager, the Notifications button in the upper-right corner of the Pro application has a blue dot indicating that notifications are available. Clicking on the button will show the Notification dockpane if it is not already visible. Refer to [ArcGIS Pro Notifications](https://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm).
 -->
 通知ドッキングペインは、ユーザーがアプリケーションとプロジェクトの通知を表示するための中心的な場所を提供します。通知はPro全体で使用され、ソフトウェアの更新、表示の警告、レイヤーとパッケージの更新、および一般的なメッセージが含まれます。
-通知は、アプリケーションとプロジェクトの2つのカテゴリに分類されます。通知ドッキングペインに通知を送信するには、 `ArcGIS.Desktop.Framework.NotificationItem` クラス（[topic18271](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18271.html)）を使用し、`NotificationManager.AddNotification()`（[topic18300.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18300.html)）を介して、NotificationItemを `ArcGIS.Desktop.Framework.NotificationManager`を追加します。NotificationItemsは、メッセージ、より詳細なメッセージ、画像、日付、アクション（つまり、コールバック）、さらにはコンテキストメニュー項目を指定できます。カスタムコールバック（指定されている場合）は、通知がクリックされたときに何が起こるかを制御します。
-NotificationManagerが通知を受信すると、Proアプリケーションの右上隅にある[通知]ボタンに、通知が利用可能であることを示す青い点が表示されます。通知ドッキングペインがまだ表示されていない場合は、ボタンをクリックすると通知ドッキングペインが表示されます。[ArcGIS Pro Notifications](http://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm) を参照してください。
+通知は、アプリケーションとプロジェクトの2つのカテゴリに分類されます。通知ドッキングペインに通知を送信するには、 `ArcGIS.Desktop.Framework.NotificationItem` クラス（[topic18271](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18271.html)）を使用し、`NotificationManager.AddNotification()`（[topic18300.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18300.html)）を介して、NotificationItemを `ArcGIS.Desktop.Framework.NotificationManager`を追加します。NotificationItemsは、メッセージ、より詳細なメッセージ、画像、日付、アクション（つまり、コールバック）、さらにはコンテキストメニュー項目を指定できます。カスタムコールバック（指定されている場合）は、通知がクリックされたときに何が起こるかを制御します。
+NotificationManfagerが通知を受信すると、Proアプリケーションの右上隅にある[通知]ボタンに、通知が利用可能であることを示す青い点が表示されます。通知ドッキングペインがまだ表示されていない場合は、ボタンをクリックすると通知ドッキングペインが表示されます。[ArcGIS Pro Notifications](https://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm) を参照してください。
 
-![Notifications2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
+![Notifications2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
 
-![Notifications.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
+![Notifications.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane")  
 
 <!--
 This code example creates a project-level notification item and a custom `delegate` for when the notification item is clicked. When the notification item is clicked, the delegate will be invoked (showing a message box in this particular case).
@@ -4185,9 +4152,9 @@ Example contents of a log:
 ```
 
 <!--
-3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
+3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
 -->
-サードパーティは、`ArcGIS.Desktop.Framework.Utilities`から公開された[EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11016.html)静的クラスを使用して、独自の出力をイベントログに追加できます。`EventLog.Write()`診断モードが有効になっていない場合、呼び出しは無処理であることに注意してください。したがって、診断モードであるかどうかを判断するために、アドインにロジックを書き込む必要はありません。ログに書き込まれたイベントは、アプリケーションのシャットダウン時にディスクにフラッシュされます（例外によってアプリがダウンした場合でも）。ただし、アプリケーションの実行中にログファイルに表示する場合は、すぐに書き込むオプションがあります。
+サードパーティは、`ArcGIS.Desktop.Framework.Utilities`から公開された[EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11016.html)静的クラスを使用して、独自の出力をイベントログに追加できます。`EventLog.Write()`診断モードが有効になっていない場合、呼び出しは無処理であることに注意してください。したがって、診断モードであるかどうかを判断するために、アドインにロジックを書き込む必要はありません。ログに書き込まれたイベントは、アプリケーションのシャットダウン時にディスクにフラッシュされます（例外によってアプリがダウンした場合でも）。ただし、アプリケーションの実行中にログファイルに表示する場合は、すぐに書き込むオプションがあります。
 
 ```cs
   //class located in ArcGIS.Desktop.Framework.Utilities
@@ -4195,15 +4162,16 @@ Example contents of a log:
   {
     public enum EventType
     {
+      Debug,
       Error,
       Warning,
-      Information
+      Information 
     }
 
     public static bool IsEnabled
-    public static void Write(EventType type, string entry, bool flush = false)
-    public static void Write(EventType type, string information, uint elapsed, bool flush = false)
-    public static void Write(EventType type, string information, string func, string code, uint elapsed, bool flush = false)
+    public static void Write(EventType type, string entry, bool flush)
+    public static void Write(EventType type, string entry, uint elapsed, bool flush)
+    public static void Write(EventType type, string entry, string func, string code, uint elapsed, bool flush)
   }
 ```
 
@@ -4298,7 +4266,7 @@ Esriのエンジニアは、新しいマルチスレッドアーキテクチャ�
 
 ほとんどの場合、アドイン開発者は、ユーザーインターフェイススレッドと、アプリケーションによって提供される単一の専用ワーカースレッドの2つのスレッドとのみ競合する必要があります。内部的には、ArcGIS Proは、ラスタライズ、グラフィックレンダリング、データの読み込み、並列処理を活用して計算を高速化するジオプロセシングアルゴリズムの選択などの目的で、多数のスレッドを使用します。これらすべてのアクティビティをスムーズに、競合することなく実行し続けるには、かなりの量の調整とそれに関連する複雑さが必要です。このため、これらのスレッドは完全に内部にあり、パブリックSDKの実装内の開発者から分離されています。パブリックAPIのメソッドが呼び出されると、内部実装は、該当する場合、操作を分割し、フラグメントをこれらの特殊な内部スレッドの1つ以上に委任する場合があります。
 
-![Threadingmodel.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
+![Threadingmodel.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")   
 
 <!--
 ### Tasks and the task asynchronous pattern
@@ -4530,7 +4498,7 @@ There are cases where the use of Task.Run is acceptable—such as when executing
 -->
 ### BackgroundTask の使用
 <!--
-Introduced at 2.6 is the `ArcGIS.Core.Threading.Tasks.BackgroundTask`. [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29050.html), similar to the QueuedTask, can be used to schedule and dispatch tasks that are compatible for use with Pro's underlying COM components. However, unlike the QueuedTask, the BackgroundTask does not manage concurrency by ordering, or "sequencing", the underlying tasks. Instead, BackgroundTask gives add-in developers access to Pro's background thread pool (as opposed to the QueuedTask "managed" CIM Thread Pool) and is appropriate for non-modal operations that _must meet_ the following criteria:
+Introduced at 2.6 is the `ArcGIS.Core.Threading.Tasks.BackgroundTask`. [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html), similar to the QueuedTask, can be used to schedule and dispatch tasks that are compatible for use with Pro's underlying COM components. However, unlike the QueuedTask, the BackgroundTask does not manage concurrency by ordering, or "sequencing", the underlying tasks. Instead, BackgroundTask gives add-in developers access to Pro's background thread pool (as opposed to the QueuedTask "managed" CIM Thread Pool) and is appropriate for non-modal operations that _must meet_ the following criteria:
 
  * The operation should not rely on continual access to application or CIM state; though it can for instance, read CIM state at the beginning via a "GetDefinition()" call on the relevant model object. CIM state should be written, however, on a _QueuedTask_.
 
@@ -4540,7 +4508,7 @@ Introduced at 2.6 is the `ArcGIS.Core.Threading.Tasks.BackgroundTask`. [Backgrou
 
 Operations running within the context of a `BackgroundTask.Run` cannot make any assumptions concerning what the user may do while the background operation is running (in other words, unlike with a QueuedTask, an operation cannot assume a _static application state_). The application busy state system does *not* disable UI elements such as buttons and tools when a BackgroundTask operation is running (unlike when a QueuedTask operation is running and UI elements _are_ disabled). This means users are free to unload the current project, delete data, or make alterations to any aspect of application or CIM state. Operations running via a Background Task, therefore, must be robust enough to handle such cases. The operation should also be able to react to state changes that can logically cancel the running background task.
 -->
-2.6で導入されたのは`ArcGIS.Core.Threading.Tasks.BackgroundTask`です。[BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29050.html)は、QueuedTaskと同様に、Proの基盤となるCOMコンポーネントとの使用に互換性のあるタスクをスケジュールおよびディスパッチするために使用できます。ただし、QueuedTaskとは異なり、BackgroundTaskは、基になるタスクの順序付けまたは優先順位付けによって並行性を管理しません。代わりに、BackgroundTaskは、アドイン開発者に（QueuedTaskのマネージドCIMスレッドプールではなく）Proのバックグラウンドスレッドプールへのアクセスを提供し、次の基準を満たす必要がある非モーダル操作に適しています。
+2.6で導入されたのは`ArcGIS.Core.Threading.Tasks.BackgroundTask`です。[BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html)は、QueuedTaskと同様に、Proの基盤となるCOMコンポーネントとの使用に互換性のあるタスクをスケジュールおよびディスパッチするために使用できます。ただし、QueuedTaskとは異なり、BackgroundTaskは、基になるタスクの順序付けまたは優先順位付けによって並行性を管理しません。代わりに、BackgroundTaskは、アドイン開発者に（QueuedTaskのマネージドCIMスレッドプールではなく）Proのバックグラウンドスレッドプールへのアクセスを提供し、次の基準を満たす必要がある非モーダル操作に適しています。
 
  * 操作は、アプリケーションまたはCIMステートへの継続的なアクセスに依存するべきではありません。たとえば、関連するモデルオブジェクトの GetDefinition() 呼び出しを介して、最初にCIMステートを読み取ることができます。ただし、CIMステートはQueuedTaskに書き込む必要があります。
 
@@ -4555,11 +4523,11 @@ Operations running within the context of a `BackgroundTask.Run` cannot make any 
 <!--
 The shared background thread pool is divided into a normal and high priority part. The normal priority pool is intended for most operations and is appropriate for moderate to long running operations. The high priority pool is strictly reserved for short duration operations which are computational in nature and do not involve I/O operations. If you are unable to reliably determine if a particular request will be short or long running, assume long and use the normal priority pool. 
 
-Task priority can be specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` parameter passed as the first argument to BackgroundTask.Run(). The default, if no [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29020.html) is specified, is to use the normal priority pool. If an operation has thread affinity concerns and needs to run on a consistent background thread then `TaskPriority.single` can be used. Use of TaskPriority.single has a similar semantic to a `QueuedTask.Run` in that only one "single" operation can run on the background thread pool at any given time effectively queueing the background task operations.
+Task priority can be specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` parameter passed as the first argument to BackgroundTask.Run(). The default, if no [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) is specified, is to use the normal priority pool. If an operation has thread affinity concerns and needs to run on a consistent background thread then `TaskPriority.single` can be used. Use of TaskPriority.single has a similar semantic to a `QueuedTask.Run` in that only one "single" operation can run on the background thread pool at any given time effectively queueing the background task operations.
 -->
 共有バックグラウンドスレッドプールは、通常の部分と優先度の高い部分に分けられます。通常の優先度プールは、ほとんどの操作を対象としており、中程度から長時間実行される操作に適しています。優先度の高いプールは、本質的に計算であり、I/O操作を伴わない短期間の操作用に厳密に予約されています。特定のリクエストが短時間で実行されるのか長時間実行されるのかを確実に判断できない場合は、長時間と想定して、通常の優先度プールを使用してください。
 
-タスクの優先度はBackgroundTask.Run()の最初の引数として渡される`ArcGIS.Core.Threading.Tasks.TaskPriority`パラメーターを介して指定できます。 [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29020.html)が指定されていない場合、デフォルトでは通常の優先度プールが使用されます。操作にスレッドアフィニティの懸念があり、一貫したバックグラウンドスレッドで実行する必要がある場合は、`TaskPriority.single`を使用できます。TaskPriority.singleの使用はバックグラウンドタスク操作を効果的にキューイングするために常に1つの「単一」操作のみをバックグラウンドスレッドプールで実行できるという点で、`QueuedTask.Run`と同様のセマンティクスを持っています。
+タスクの優先度はBackgroundTask.Run()の最初の引数として渡される`ArcGIS.Core.Threading.Tasks.TaskPriority`パラメーターを介して指定できます。 [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html)が指定されていない場合、デフォルトでは通常の優先度プールが使用されます。操作にスレッドアフィニティの懸念があり、一貫したバックグラウンドスレッドで実行する必要がある場合は、`TaskPriority.single`を使用できます。TaskPriority.singleの使用はバックグラウンドタスク操作を効果的にキューイングするために常に1つの「単一」操作のみをバックグラウンドスレッドプールで実行できるという点で、`QueuedTask.Run`と同様のセマンティクスを持っています。
 
 ```cs
   Task t = BackgroundTask.Run(()=>
@@ -4580,13 +4548,13 @@ Task priority can be specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` 
   
 ```
 <!--
-BackgroundTask.Run can optionally use a [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/##topic29022.html.html). The BackgroundProgressor differs from the ArcGIS.Desktop.Framework.Threading.Task.Progressor and derived classes in that BackgroundProgressor does **not** support a progress dialog.
+BackgroundTask.Run can optionally use a [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29022.html.html). The BackgroundProgressor differs from the ArcGIS.Desktop.Framework.Threading.Task.Progressor and derived classes in that BackgroundProgressor does **not** support a progress dialog.
 
-Background operations should _never_ put the application into a modal state and so progress dialogs are not allowed. BackgroundProgressors cannot be created directly and instead are obtained from the associated source object, [BackgroundProgressorSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29033.html).
+Background operations should _never_ put the application into a modal state and so progress dialogs are not allowed. BackgroundProgressors cannot be created directly and instead are obtained from the associated source object, [BackgroundProgressorSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29033.html).
 -->
-BackgroundTask.Runは、オプションで [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/##topic29022.html.html)を使用できます。BackgroundProgressorは、ArcGIS.Desktop.Framework.Threading.Task.Progressorおよび派生クラスとは異なり、BackgroundProgressorは進行状況ダイアログをサポートしていません。
+BackgroundTask.Runは、オプションで [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29022.html.html)を使用できます。BackgroundProgressorは、ArcGIS.Desktop.Framework.Threading.Task.Progressorおよび派生クラスとは異なり、BackgroundProgressorは進行状況ダイアログをサポートしていません。
 
-バックグラウンド操作によってアプリケーションがモーダル状態になることはないため、進行状況ダイアログは許可されません。 BackgroundProgressorsは直接作成することはできず、代わりに関連するソースオブジェクト[BackgroundProgressorSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29033.html)から取得されます。
+バックグラウンド操作によってアプリケーションがモーダル状態になることはないため、進行状況ダイアログは許可されません。 BackgroundProgressorsは直接作成することはできず、代わりに関連するソースオブジェクト[BackgroundProgressorSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29033.html)から取得されます。
 
 <!--
 ### Locking Guidelines
@@ -4973,13 +4941,13 @@ The broadcast message API, provided by the Pro framework, allows message strings
 
 Messages consist of a channel, a message ID (user defined integer), and a message string. Subscribers will only receive messages associated with the channel (or channels) they have subscribed to. Developers define their own channels. 
 
-![Broadcast2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
+![Broadcast2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
 
 Messages are broadcast asynchronously, and can be both published and subscribed from any thread within the Pro process.  The process that publishes a message will not receive that same message (only other processes that are subscribed to the channel).  You cannot return information from Publish, but a subscriber can reply with its own message to accomplish two way, asynchronous communication.  
 
 ### Publishing
 
-Publishing is accomplished using the static `ArcGIS.Desktop.Framework.Utilities.Broadcast` class, [topic16039.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16039.html), and its [Publish](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16044.html) method.
+Publishing is accomplished using the static `ArcGIS.Desktop.Framework.Utilities.Broadcast` class, [topic16039.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16039.html), and its [Publish](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16044.html) method.
 
 Publishers must define their own unique channel identifier. This can be done by using a Guid or a pre-determined string identifier (whichever is preferred). Subscribers will use this same identifier to receive messages from the channel. Publishing is accomplished by specifying the channel along with the message ID and message string via the `Broadcast.Publish()` method. 
 
@@ -4995,7 +4963,7 @@ Broadcast.Publish(module1_channel, 101, "Hello There!");
 
 ### Subscribing
 
-Subscription is accomplished using the static `Broadcast.Subscribe` method, [topic16045.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16045.html).
+Subscription is accomplished using the static `Broadcast.Subscribe` method, [topic16045.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16045.html).
 
 The subscriber passes the channel id to which it will be subscribed along with a lambda to be called when a message is received on the matching channel.  The meaning of the integer and message arguments are entirely up to the implementor who defined the channel. Here is a complete implementation of publish and subscribe
 

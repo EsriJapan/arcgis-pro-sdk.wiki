@@ -8,9 +8,9 @@ Language:      C#
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/10/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 #### In this topic 
@@ -42,11 +42,11 @@ This topic walks you through the procedure for configuring your app to run ArcGI
 
 **Backstage** Authorize ArcGIS Pro to work offline
 
-![Licensing options dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/Licensing2.png)
+![Licensing options dialog](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-license.png)
 
 **ArcGIS Sign In** Sign me in automatically (for Named User License)
 
-![Sign me in automatically](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/signin.png)
+![Sign me in automatically](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-signon.png)
 
 ### Host.Initialize
 
@@ -61,11 +61,11 @@ Note: Ensure your target framework is set to 4.8&#42;.
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 
-![Visual Studio Build Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/VS_x64.png)
+![Visual Studio Build Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-vs2022.png)
 
 In your code, add the ```[STAThread]``` attribute above the console's static ```Main(string[] args)``` method. The presence of the ```STAThread``` attribute forces the application's primary thread to initialize as an STA thread the first time the application does any interoperability work with COM (for example, via the first call to a type in ArcGIS.Core.dll).
 
-![STAThread](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
+![STAThread](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
 
 Initialize the ```Host``` class before accessing any types within the ArcGIS.Core assembly. To initialize the ```Host``` class, call its static ```Initialize``` method:
 
@@ -104,7 +104,7 @@ Any failure in the initialization sequence will result in a ```System.Exception`
 
 ### Automating Pro
 
-Automating ArcGIS Pro Mapping is supported in **arcpy.mp**. You can find more information in [What is ArcPy?](http://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm).
+Automating ArcGIS Pro Mapping is supported in **arcpy.mp**. You can find more information in [What is ArcPy?](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm).
 
 ### Editing Geodatabase Datasets
 

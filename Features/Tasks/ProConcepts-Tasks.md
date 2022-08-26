@@ -8,9 +8,9 @@ Language:      C#
 Subject:       Tasks
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          04/04/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -31,7 +31,7 @@ You retrieve the task items in a project using the `Project.Current.GetItems` me
 IEnumerable<TaskProjectItem> taskItemss = Project.Current.GetItems<TaskProjectItem>();
 ```
 
-A `TaskProjectItem` has all the methods and properties inherited from its parent `ArcGIS.Desktop.Core.Item`. It also has two additional properties, `TaskItemGuid` and `IsOpen`. The TaskItemGuid property returns the unique GUID of the task item and is passed as the parameter to the OpenTaskItemAsync, CloseTaskAsync, and ExportTaskAsync methods. `IsOpen` is used to determine the task item currently open in the Tasks pane.
+A `TaskProjectItem` has all the methods and properties inherited from its parent `ArcGIS.Desktop.Core.Item`. It also has two additional properties, `TaskItemGuid` and `IsOpen`. The `TaskItemGuid` property returns the unique GUID of the task item and is passed as the parameter to the `OpenTaskItemAsync`, `CloseTaskItemAsync`, and `ExportTaskItemAsync` methods. `IsOpen` is used to determine the task item currently open in the Tasks pane.
 
 ```c#
 // get the first project task item
@@ -43,8 +43,9 @@ if (taskItem == null)
 try
 {
   // Open it  
-  System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
-
+  // At 2.x
+  //System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
+  var guid = await TaskAssistantFactory.Instance.OpenTaskItemAsync(taskItem.TaskItemGuid);
 }
 catch (OpenTaskException e)
 {
@@ -55,7 +56,7 @@ catch (OpenTaskException e)
 ## .esriTasks files
 A task item is shared by exporting the task item to an .esriTasks file. An .esriTasks file can be imported and opened in a different project. 
 
-Use the static `ExportTaskAsync` method to export a task item.
+Use the static `ExportTaskItemAsync` method to export a task item. `ExportTaskException` is in the ArcGIS.Desktop.TaskAssistant.Exceptions namespace. 
 
 ```c#
 // Get the first project task item
@@ -68,8 +69,10 @@ try
 {
   // Export the task item to the c:\Temp folder
   string exportFolder = @"c:\temp";
-  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
+  //At 2.x
+  //string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
+  string fileName = await TaskAssistantFactory.Instance.ExportTaskItemAsync(taskItem.TaskItemGuid, exportFolder);
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName); 
 }
 catch (ExportTaskException e)
 {
@@ -77,7 +80,7 @@ catch (ExportTaskException e)
 }
 ```
 
-Use the static `OpenTaskAsync` method to import an .esriTasks file.
+Use the static `OpenTaskFileAsync` method to import and open an .esriTasks file. `OpenTaskException` is in the ArcGIS.Desktop.TaskAssistant.Exceptions namespace. 
 
 ```c#
 // Open a task file
@@ -86,7 +89,9 @@ try
   // substitute your own .esriTasks file to be opened
   // retain the taskItem guid returned 
   string taskFile = @"c:\Tasks\Get Started.esriTasks";
-  System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+  //At 2.x
+  //System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+  System.Guid guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
 }
 catch (OpenTaskException e)
 {
@@ -96,7 +101,7 @@ catch (OpenTaskException e)
 ```
 
 ## Task item information
-Retrieve information from a task item using the `GetTaskItemInfoAsync` method available off the `TaskProjectItem` object. You can obtain the Name, Description and Guid of the task item along with information about the tasks within the task item.  This can be useful if you wish to open a specific task within a task item.
+Retrieve information from a task item using the `GetTaskItemInfoAsync` method available off the `TaskProjectItem` object. You can obtain the Name, Description and Guid of the task item along with information about the tasks within the task item.  This can be useful if you want to open a specific task within a task item.
 
 ```c#
 // find the first task item in the project
@@ -147,11 +152,11 @@ ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 ```
 
 
-You can obtain the same information from an .esriTasks file using the static `GetTaskItemInfoAsync` method from the TaskAssistantModule object.
+You can obtain the same information from an .esriTasks file using the static `GetTaskItemInfoAsync` method from the TaskAssistantFactory object.
 
 
 ## Task events
-Tasks supports two events; `TaskStartedEvent` and `TaskEndedEvent`.  The TaskStartedEvent is raised when execution of a task commences; the TaskEndedEvent is raised when execution of a task is completed or cancelled.  
+Tasks supports two events; `TaskStartedEvent` and `TaskEndedEvent`.  The TaskStartedEvent is raised when execution of a task commences; the TaskEndedEvent is raised when execution of a task is completed or cancelled. `TaskStartedEvent` and `TaskEndedEvent` are in the ArcGIS.Desktop.TaskAssistant.Events namespace.   
 
 ```c#
 public void MainMethodCode()

@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021  
-ArcGIS Pro:    2.9  
-Visual Studio: 2017, 2019
+Date:          5/04/2022  
+ArcGIS Pro:    3.0  
+Visual Studio: 2022
  ```
 
 ********
@@ -37,6 +37,7 @@ Visual Studio: 2017, 2019
    * [Getting Selected Items](#getting-selected-items)
    * [Selecting Items](#selecting-items)
    * [ProjectWindowSelectedItemsChangedEvent](#projectwindowselecteditemschangedevent)
+ * [Detecting Project Changes](#detecting-project-changes)
  * [Favorites](#favorites)
  * [Browse Dialog Filters](#browse-dialog-filters)
    * [Composite Filters](#composite-filters)
@@ -48,53 +49,62 @@ Visual Studio: 2017, 2019
    
 ## Overview
 
-In Pro, content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9110.html)&#41;. There are two categories of Items:
+In Pro, content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html)&#41;. There are two categories of Items:
  * Content that is stored in, or referenced by, the Project document. This content, is referred to as _project content_ (or project "items")* and includes maps, layouts, styles, toolboxes, folders, etc.
  * Content that is browsed by Pro and is external to the project. Content can be browsed from folders, portal and online, geodatabases, and toolboxes and includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc. This content, is referred to as _external content_ (or external "items").
 
-A complete list of the supported data types and items for Pro can be found [here](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm)
+A complete list of the supported data types and items for Pro can be found [here](https://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm)
 
 *Content can also be included within Favorites at 2.0.
 
 ### Project Content
 
-Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](http://pro.arcgis.com/en/pro-app/help/sharing/overview/project-package.htm)&#41;
+Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](https://pro.arcgis.com/en/pro-app/help/sharing/overview/project-package.htm)&#41;
 
-In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem`, [topic 15851](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15851.html), which is the required parameter type for adding and removing content to and from Pro: `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15951.html). Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
+In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem`, [topic 15851](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15851.html), which is the required parameter type for adding and removing content to and from Pro: `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15951.html). Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
 
 The public API currently provides the following project items:
 
 <table>
 <tr><th>Class</th><th>Namespace</th><th>Assembly</th></tr>
 
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8950.html">FolderConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8955.html">GDBProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8987.html">LocatorsConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20313.html">StatisticalDataCollectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/.html
+
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27469.html">BusinessAnalystProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8950.html">FolderConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8955.html">GDBProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27480.html">HuffModelProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8987.html">LocatorsConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27499.html">SegmentationProfileProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27507.html">SegmentationProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27512.html">SegmentationTargetGroupProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20313.html">StatisticalDataCollectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26069.html">VariableListProjectItem </a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
 <tr><td></td><td></td><td></td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9429.html">ReviewerBatchJobProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9434.html">ReviewerResultsProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9429.html">ReviewerBatchJobProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9434.html">ReviewerResultsProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
 <tr><td></td><td></td><td></td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11036.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11042.html">HistoryProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11037.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11037.html">SAModelsProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
 <tr><td></td><td></td><td></td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18673.html">ReportProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
 <tr><td></td><td></td><td></td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12322.html">StyleProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12322.html">StyleProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
 <tr><td></td><td></td><td></td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic13019.html">TaskProjectItem</a></td><td>ArcGIS.Desktop.TaskAssistant</td><td>ArcGIS.Desktop.TaskAssistant.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic13019.html">TaskProjectItem</a></td><td>ArcGIS.Desktop.TaskAssistant</td><td>ArcGIS.Desktop.TaskAssistant.dll</td></tr>
 </table>
 
 <!--
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27468.html">BusinessAnalystProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27468.html">BusinessAnalystProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
 
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#27480.html">HuffModelProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27480.html">HuffModelProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
 
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27498.html">SegmentationProfileProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27506.html">SegmentationProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27511.html">SegmentationTargetGroupProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27498.html">SegmentationProfileProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27506.html">SegmentationProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27511.html">SegmentationTargetGroupProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
 
 -->
 
@@ -290,9 +300,9 @@ In the following example, the add-in is accessing and setting `ApplicationOption
   ApplicationOptions.GeneralOptions.CustomDefaultToolbox =  null;//path back to null second*
 
   //nulling out the path isn't actually necessary to switch back to the default behavior. It is done really for
-  //completeness. If the option setting is set to use "default", then any custom path that may (still) be stored in 
-  //the companion project, gdb, toolbox path property will be ignored. However, the path(s) will be visible on the 
-  //General options UI.
+  //completeness. If the option setting is set to use "default", then any custom path that may (still) be stored 
+  //in the companion project, gdb, toolbox path property will be ignored. However, the path(s) will be visible on
+  //the General options UI.
   
 ```
 
@@ -339,7 +349,7 @@ Download options control where content being downloaded from online or staged fo
 
 For example, take the Unpacking settings for "Other Packages and Files". There are three:
 
-![UnpackOtherOptions.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/UnpackOtherOptions.png)
+![unpack-other-location.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
 
  * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
  * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
@@ -392,13 +402,13 @@ Portal content is any content that is retrieved from a portal or online. In the 
  * Folders
  * Groups
 
-Portal content derives from `ArcGIS.Desktop.Core.Portal.OnlineItem` [topic 18241](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18241.html), which, in turn, derives from `ArcGIS.Desktop.Core.Item` [topic 9109](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9109.html), the base class for all content in Pro. Note: the  `ArcGIS.Desktop.Core.Portal` namespace is in _both_ the ArcGIS.Desktop._Core_.dll and the ArcGIS.Desktop._Catalog_.dll assemblies.
+Portal content derives from `ArcGIS.Desktop.Core.Portal.OnlineItem` [topic 18241](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18241.html), which, in turn, derives from `ArcGIS.Desktop.Core.Item` [topic 9109](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9109.html), the base class for all content in Pro. Note: the  `ArcGIS.Desktop.Core.Portal` namespace is in _both_ the ArcGIS.Desktop._Core_.dll and the ArcGIS.Desktop._Catalog_.dll assemblies.
 
-&ast;Use `portal.GetSignOnUsername` to get portal user information and `portal.GetPortalInfoAsync` to get the logged on user (or anonymous) view of a portal [topic 19170](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19170.html).
+&ast;Use `portal.GetSignOnUsername` to get portal user information and `portal.GetPortalInfoAsync` to get the logged on user (or anonymous) view of a portal [topic 19170](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19170.html).
 
 #### Portal Items
 
-Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, microsoft office document files, images, mxds, add-ins, and so on &#40;see [supported data types and items](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) and [PortalItemType enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.SearchForContentAsync`.
+Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, Microsoft office document files, images, mxds, add-ins, and so on &#40;see [supported data types and items](https://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) and [PortalItemType enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.SearchForContentAsync`.
 
 ```c#
 
@@ -455,9 +465,10 @@ Portal items that represent file types such as packages, documents, style files,
 
 #### Portal Folders
 
-Users can organize their portal or online content into _folders_. Folders are represented by the `ArcGIS.Desktop.Core.Portal.PortalFolder` class [topic 18157](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18157.html) and can be retrieved via a `portal.GetUserContentAsync` method call (which can return all of a user's content including their folders and items). The corollary for `portal.GetUserContentAsync` in the Pro UI is the content retrieved for the "My Content" tab in either of the catalog pane or a catalog view.
+Users can organize their portal or online content into _folders_. Folders are represented by the `ArcGIS.Desktop.Core.Portal.PortalFolder` class [topic 18157](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18157.html) and can be retrieved via a `portal.GetUserContentAsync` method call (which can return all of a user's content including their folders and items). The corollary for `portal.GetUserContentAsync` in the Pro UI is the content retrieved for the "My Content" tab in either of the catalog pane or a catalog view.
 
 ```c#
+QueuedTask.Run(() => {
  //Retrieve all the portal folders for the active user
  var portal = ArcGISPortalManager.Current.GetActivePortal();
  var owner = portal.GetSignOnUsername();
@@ -470,9 +481,10 @@ Users can organize their portal or online content into _folders_. Folders are re
 
 #### Portal Groups
 
-Users can also participate in groups. Groups are represented by the `ArcGIS.Desktop.Core.Portal.PortalGroup` class [topic 18157](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic18157.html) and those groups visible to a particular portal user can be retrieved via a `portal.GetGroupsFromUserAsync` method call. This corresponds to the content retrieved via the "Groups" tab in the catalog pane or view.
+Users can also participate in groups. Groups are represented by the `ArcGIS.Desktop.Core.Portal.PortalGroup` class [topic 18157](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18157.html) and those groups visible to a particular portal user can be retrieved via a `portal.GetGroupsFromUserAsync` method call. This corresponds to the content retrieved via the "Groups" tab in the catalog pane or view.
 
 ```c#
+QueuedTask.Run(() => {
  //Retrieve all the groups visible to the current signed on user
  var owner = portal.GetSignOnUsername();
  var groups = await portal.GetGroupsFromUserAsync(owner);
@@ -552,11 +564,11 @@ var folderItem = ItemFactory.Instance.Create(path) as FolderConnectionProjectIte
 
 ### ItemFactory and Import
 
-Certain file types are silently imported when they are added to a project such as map packages or 10x formatted files (mxds, sxds, styles, etc.) that require conversion. External content types that support importing via the API implement `ArcGIS.Desktop.Core.IProjectMultiItem` &#40;refer to [topic 15858](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15858.html)&#41; and can be passed to `Project.Current.ImportItem` to "add" the content to the project as well using the standard `Project.Current.AddItem` call. Generally, all 10x file formats that can be imported to Pro support IProjectMultiItem as well as map packages and server connection files.
+Certain file types are silently imported when they are added to a project such as map packages or 10x formatted files (mxds, sxds, styles, etc.) that require conversion. External content types that support importing via the API implement `ArcGIS.Desktop.Core.IProjectMultiItem` &#40;refer to [topic 15858](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15858.html)&#41; and can be passed to `Project.Current.ImportItem` to "add" the content to the project as well using the standard `Project.Current.AddItem` call. Generally, all 10x file formats that can be imported to Pro support IProjectMultiItem as well as map packages and server connection files.
 
 Using either of `Project.Current.ImportItem` or `Project.Current.AddItem` with a IProjectMultiItem adds the content to the project*. However, in those cases where more than one item may be created in the project, ImportItem returns the enumeration directly whereas AddItem does not. The canonical case being an mxd that contains both a map and a layout will create two items in the project when it is added.
 
-*Internally, AddItem calls ImportItem for any IProjectMultiItems to perform the "add". Use the overloaded option of ImportItem to add the map or layout to the project _without opening a default pane to display it_ &#40;refer to [ImportItem topic22150.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic22150.html)&#41;
+*Internally, AddItem calls ImportItem for any IProjectMultiItems to perform the "add". Use the overloaded option of ImportItem to add the map or layout to the project _without opening a default pane to display it_ &#40;refer to [ImportItem topic22150.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22150.html)&#41;
 
 For example, either of these workflows can be used to import an mxd into Pro:
 
@@ -591,6 +603,8 @@ To check whether an item can use Project.Current.ImportItem, test for the presen
 
 ```
 
+For importing Layouts, the `ImportItem(IProjectMultiItem item, bool openPaneAfterImport, bool useExistingMaps = false)` overload provides a third parameter - `useExistingMaps`. Set this to **true** to connect any existing maps in the project to the relevant map frame content on the imported layout. By default, importing a layout file _copies_ all of the maps referenced by the layout. However, if the maps already exist in the project, setting useExistingMaps =true only copies maps that don't exist in the project, and reuses those that do (exist on the imported layout). This avoids duplicating maps in the project.
+
 ### Items and Factories
 
 The following factories provide "create" methods that consume Items: 
@@ -619,9 +633,9 @@ Of course, you can also use overloads on LayerFactory and StandaloneTableFactory
 
 ### Refresh Items
 
-To refresh a parent item's child item collection, [item.Refresh()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72373.html) can be called. Usually this shouldn't be necessary, however certain items can get out of sync with their child item collection. For example, between the time when new child items may be added on disk external to Pro and the parent folder item updates its child item cache.
+To refresh a parent item's child item collection, [item.Refresh()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72373.html) can be called. Usually this shouldn't be necessary, however certain items can get out of sync with their child item collection. For example, between the time when new child items may be added on disk external to Pro and the parent folder item updates its child item cache.
 
-When refreshing items, certain items can only be refreshed on the Main CIM Thread, MCT, via QueuedTask.Run whereas others can be refreshed on any thread, to include the UI. To determine if the MCT is required for an item refresh, [item.IsMainThreadRequired](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72554.html) should be called. If the property is set to **true** then `item.Refresh()` must be called within a `QueuedTask.Run()`. If `item.IsMainThreadRequired` is set to false, then any thread can be used though `BackgroundTask.Run()` is preferred over the UI:
+When refreshing items, certain items can only be refreshed on the Main CIM Thread, MCT, via QueuedTask.Run whereas others can be refreshed on any thread, to include the UI. To determine if the MCT is required for an item refresh, [item.IsMainThreadRequired](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72554.html) should be called. If the property is set to **true** then `item.Refresh()` must be called within a `QueuedTask.Run()`. If `item.IsMainThreadRequired` is set to false, then any thread can be used though `BackgroundTask.Run()` is preferred over the UI:
 
 ```cs
   //var contentItem = ...
@@ -706,7 +720,7 @@ As `GetItems<T>` returns an `IEnumerable`, the result can be extended with Linq 
 
 Content returned from GetItems are **snapshot** collections. They are not refreshed if the child content of given parent project item changes (e.g. a new file or feature class is added). Content must be re-queried.
 
-Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9205.html) in the API Reference.
+Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9205.html) in the API Reference.
 
 #### FindItems
 
@@ -731,9 +745,9 @@ If the item(s) is a project content item, it can be further cast to the relevant
 
 ### Geodatabase Content
 
-Assuming you have retrieved an item corresponding to geodatabase content, the next step is usually to access the underlying `ArcGIS.Core.Data` dataset it contains. Items corresponding to geodatabase content are usually retrieved from the browse dialog when a user browses into a geodatabase and selects one of the geodatabase objects within it or from an item selected in the Catalog window or pane.  There are many types of datasets, some examples are: a feature dataset, a feature class, a table, or a relationship class. The dataset types currently supported are defined by the ArcGIS.Core.Data enumeration [DatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6816.html) 
+Assuming you have retrieved an item corresponding to geodatabase content, the next step is usually to access the underlying `ArcGIS.Core.Data` dataset it contains. Items corresponding to geodatabase content are usually retrieved from the browse dialog when a user browses into a geodatabase and selects one of the geodatabase objects within it or from an item selected in the Catalog window or pane.  There are many types of datasets, some examples are: a feature dataset, a feature class, a table, or a relationship class. The dataset types currently supported are defined by the ArcGIS.Core.Data enumeration [DatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6816.html) 
 
-A number of methods have been added to the ItemFactory class to facilitate retrieval of dataset and data definition.  These are [GetDatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73606.html), [GetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73605.html) and [GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73607.html).  There are also the corresponding [CanGetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73603.html) and [CanGetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73604.html) properties.
+A number of methods have been added to the ItemFactory class to facilitate retrieval of dataset and data definition.  These are [GetDatasetType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73606.html), [GetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73605.html) and [GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73607.html).  There are also the corresponding [CanGetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73603.html) and [CanGetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73604.html) properties.
 
 First, lets examine how to retrieve the geodatabase content from an item chosen in the Browse dialog. 
 
@@ -779,7 +793,7 @@ First, lets examine how to retrieve the geodatabase content from an item chosen 
   });
 ```
 
-Next, lets retrieve the geodatabase content from a selection in the Catalog pane. In order to know when an item is selected in the Catalog pane, subscribe to the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19249.html).
+Next, lets retrieve the geodatabase content from a selection in the Catalog pane. In order to know when an item is selected in the Catalog pane, subscribe to the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19249.html).
 
 ```cs
 
@@ -849,7 +863,7 @@ Next, lets retrieve the geodatabase content from a selection in the Catalog pane
   });
 ```
 
-If you are using ArcGIS Pro 2.8 or previous, then accessing the underlying dataset from the item requires a different pattern
+Note: If you are using ArcGIS Pro 2.8 or previous, then accessing the underlying dataset from the item requires a different pattern
 
  1. Access the path from the Item.Path property.
  2. Parse out the geodatabase connection path from the item path (this can be a path to a file gdb, sde file, or even folder).
@@ -990,7 +1004,7 @@ This snippet shows the implementation of a GDBItemHelper class that can be used 
       }
       else if (extension == ".shp") {
          var shapePath = System.IO.Path.GetDirectoryName(gdbPath);
-         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(																																 
+         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(
                                                         new Uri(shapePath), 
                                                         FileSystemDatastoreType.Shapefile))) {
            return shape.OpenDataset<FeatureClass>(item.Name);
@@ -1005,10 +1019,10 @@ This snippet shows the implementation of a GDBItemHelper class that can be used 
 ### Item Metadata
 
 The Item class includes these two properties which provide access to the item’s metadata as an XML document in the ArcGIS metadata format.
- * [GetXml](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17180.html)
- * [SetXml](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17181.html)
+ * [GetXml](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17180.html)
+ * [SetXml](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17181.html)
 
-An item’s metadata lets you document the item’s content. For example, you can describe where the item’s data came from, how recent it is, what processes have been run on it, what information is available in the fields of its attribute table, and how the item should be used including any legal disclaimers regarding that use. Learn more about viewing and editing metadata in ArcGIS Pro: [view and edit metadata](http://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm).
+An item’s metadata lets you document the item’s content. For example, you can describe where the item’s data came from, how recent it is, what processes have been run on it, what information is available in the fields of its attribute table, and how the item should be used including any legal disclaimers regarding that use. Learn more about viewing and editing metadata in ArcGIS Pro: [view and edit metadata](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm).
 
 The item’s metadata is returned as a string representing the ArcGIS metadata XML document. Use that string to create an XML document that can be manipulated using the XML parser of your choice. For example, you can transform the provided XML to an HTML page that can be displayed outside of ArcGIS Pro. Or, you can use the XML parser’s methods to programmatically update the metadata content and save the changes back to the original item using the SetXml method. The metadata saved back to the item must be in the ArcGIS metadata format. 
 
@@ -1016,7 +1030,7 @@ The ArcGIS metadata format is documented in the **ArcGIS Metadata Toolkit**, whi
 
 ### Catalog Context
 
-The context (usually "what is selected") of either the Catalog Pane or a Catalog View can be accessed via their `ArcGIS.Desktop.Core.IProjectWindow` interface &#40;see [topic 14659](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14659.html)&#41;.
+The context (usually "what is selected") of either the Catalog Pane or a Catalog View can be accessed via their `ArcGIS.Desktop.Core.IProjectWindow` interface &#40;see [topic 14659](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14659.html)&#41;.
 
 To retrieve the catalog pane or any catalog view use:
  * `Project.GetActiveCatalogWindow()` if you want the active catalog view. If no catalog view is active, this returns null.
@@ -1058,7 +1072,7 @@ var items = catalog.SelectedItems;
 
 #### Selecting Items
 
-Selection is performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19182.html)&#41;. In no particular order:
+Selection is performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19182.html)&#41;. In no particular order:
  * Retrieve the item to be selected
  * Get the IProjectWindow (catalog pane or view) you want to select the item on
  * [Optional] Get the container you want the item selected _in_ (some items can live in more than one container)
@@ -1085,11 +1099,13 @@ When the SelectItemAsync `container` parameter is set to `null`, the first occur
 
 **Specifying a Container**  
 
-For those cases where the container within which you want a particular item selected cannot be inferred, the container must be specified. To access the container for use in selecting items, use `Project.Current.ProjectItemContainers` to enumerate through the available containers.
+For those cases where the container within which you want a particular item selected cannot be inferred, the container must be specified. To access the container for use in selecting items, use `Project.Current.ProjectItemContainers` to enumerate through the available containers*.
 
 Containers have a localizable display name (their "Name" attribute) which is shown in the catalog windows as well as a non-localizable "type" or "Path" attribute. The "Path" attribute is the preferred attribute to use when identifying a specific container. It correlates with the value for the "key" parameter for `Project.Current.GetProjectItemContainer(string key)` as well. The complete set of containers in catalog is listed below along with their display name and path. 
 
 Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is a snapshot selection. What that means is, depending on the actual content of a given project at any given point in time, the list of instantiated project containers can __vary__. In other words, depending on your project content, some containers can be null. (Databases, Folders, Layouts, Locators, Maps, Styles, and Toolboxes are always present). There are also non-visible internal project containers within the collection of containers which can be ignored.
+
+&#42; Project containers are all registered in the `esri_core_projectContainers` category in the [ADGeoDatabase.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADGeoDatabase.daml.xml#L476).
 
 #### Public Containers
 <table>
@@ -1107,16 +1123,6 @@ Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is 
 <tr><td>Tasks</td><td>Task</td><td>Tasks</td></tr>
 <tr><td>Toolboxes</td><td>GP</td><td>Toolboxes</td></tr>
 <tr><td>Workflows</td><td>WorkflowConnection</td><td>Workflows</td></tr>
-</table>
-
-**Internal Containers** (non-visible)
-<table>
-<tr><td>DisplayUnitEnvironment</td><td>DisplayUnitEnvironment</td><td>Internal use</td></tr>
-<tr><td>FindProviderSettings</td><td>FindProviderSettings</td><td>Internal use</td></tr>
-<tr><td>Geoprocessing History</td><td>GPHistory</td><td>Internal use</td></tr>
-<tr><td>Ortho Mapping</td><td>OrthoMappingWorkspace</td><td>Internal use</td></tr>
-<tr><td>Reports</td><td>Report</td><td>Internal use</td></tr>
-<tr><td>Raster Function History</td><td>RFxHistory</td><td>Internal use</td></tr>
 </table>
 
 Use the path attribute to select a given container from the collection or the key value with `GetProjectItemContainer` - depending on your project content some containers can be null:
@@ -1178,11 +1184,49 @@ ArcGIS.Desktop.Core.Events.ProjectWindowSelectedItemsChangedEvent.Subscribe((arg
     ...
 ```
 
+### Detecting Project Changes
+
+Addins needing to detect, or listen for, changes to the project should subscribe to the [ArcGIS.Desktop.Core.Events.ProjectItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9303.html) event. `ProjectItemsChangedEvent` is fired whenever the collection of project items associated with the project is changed. Addins should examine the `ProjectItemsChangedEventArgs.Action` property to determine the nature of the change (add, remove, replace, etc.) and execute whatever is their associated logic accordingly. In this example, the addin code is listening for `NotifyCollectionChangedAction.Add` associated with new maps and layouts:
+
+```cs
+ ...
+
+ ArcGIS.Desktop.Core.Events.ProjectItemsChangedEvent.Subscribe(args => {
+   //Collect the items involved in the event
+   var items = new List<Item>();
+
+   if (args.ProjectItem is Item item)//just one item
+      items.Add(item);
+   else if (args.ProjectItemsCollection != null)//more than one
+      items.AddRange(args.ProjectItemsCollection);
+
+   switch (args.Action) {
+      case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
+         var layouts = items.OfType<LayoutProjectItem>()?.ToList() ??
+		 new List<LayoutProjectItem>();
+         //TODO process new layout(s)
+         var maps = items.OfType<MapProjectItem>()?.ToList() ??
+		 new List<MapProjectItem>();
+         //TODO process new map(s)
+         break;
+      case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+         //TODO handle remove
+         break;
+      case System.Collections.Specialized.NotifyCollectionChangedAction.Replace:
+         //TODO handle replace
+         break;
+      default:
+         break;
+   }
+ });
+
+```
+
 ### Favorites
 
-Favorites is a collection of frequently used connections to folders, databases, toolboxes, servers, custom styles and statistical data collections. The [FavoritesManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15884.html) class allows developers to programmatically customize the favorites collection which are accessible in the UI via the Catalog pane or Catalog view. Any changes made to favorites are saved instantly when the change is made and is independent of project saving. 
+Favorites is a collection of frequently used connections to folders, databases, toolboxes, servers, custom styles and statistical data collections. The [FavoritesManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15884.html) class allows developers to programmatically customize the favorites collection which are accessible in the UI via the Catalog pane or Catalog view. Any changes made to favorites are saved instantly when the change is made and is independent of project saving. 
 
-The following example shows how to add a folder to the favorites collection.  First create an item using the ItemFactory class. Use the `GetFavorite` method to verify the item is not already in the collection. This function returns a non-null [Favorite](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72347.html) object if the item can be found in the favorites collection.  If the favorite doesn't exist, the `CanAddAsFavorite` function should be used before adding the item to ensure that the item type is supported by the favorites collection. 
+The following example shows how to add a folder to the favorites collection.  First create an item using the ItemFactory class. Use the `GetFavorite` method to verify the item is not already in the collection. This function returns a non-null [Favorite](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72347.html) object if the item can be found in the favorites collection.  If the favorite doesn't exist, the `CanAddAsFavorite` function should be used before adding the item to ensure that the item type is supported by the favorites collection. 
 
 ```c#
   var itemFolder = ItemFactory.Instance.Create(@"d:\data");
@@ -1275,11 +1319,11 @@ Finally the `FavoritesChangedEvent` is fired every time the favorites collection
 
 ### Browse Dialog Filters  
 
-ArcGIS Pro allows developers to programmatically create and configure browse dialog filters for use with the [`OpenItemDialog`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8992.html) and [`SaveItemDialog`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9001.html) to control what is visible and can be browsed. 
+ArcGIS Pro allows developers to programmatically create and configure browse dialog filters for use with the [`OpenItemDialog`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8992.html) and [`SaveItemDialog`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9001.html) to control what is visible and can be browsed. 
 
-To create browse dialog filters, developers can either create an instance of the [`BrowseProjectFilter class`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27531.html) configuring it with the item types they wish to filter for, or can use one of the many predefined filters, or can do both. In Pro, filters are identified by DAML ids which are registered in the _"esri_browseFilters"_ category in the respective DAML files for each Pro extension. 
+To create browse dialog filters, developers can either create an instance of the [`BrowseProjectFilter class`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27531.html) configuring it with the item types they wish to filter for, or can use one of the many predefined filters, or can do both. In Pro, filters are identified by DAML ids which are registered in the _"esri_browseFilters"_ category in the respective DAML files for each Pro extension. 
 
-To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filterName)` static method where `filterName` is the DAML id of the filter to be retrieved. Pro also provides an [ArcGIS.Desktop.Catalog.ItemFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8983.html) class which has a number of properties defined representing the DAML ids for filters for many of the most common ArcGIS Pro content types. Refer to [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters) for usage examples of every ArcGIS Pro filter. By default, a new (unconfigured) BrowseProjectFilter will browse all file types supported by Pro.
+To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filterName)` static method where `filterName` is the DAML id of the filter to be retrieved. Pro also provides an [ArcGIS.Desktop.Catalog.ItemFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8983.html) class which has a number of properties defined representing the DAML ids for filters for many of the most common ArcGIS Pro content types. Refer to [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters) for usage examples of every ArcGIS Pro filter. By default, a new (unconfigured) BrowseProjectFilter will browse all file types supported by Pro.
 
 ```cs
  //Retrieve the pre-defined filter for all file types 
@@ -1316,9 +1360,9 @@ To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filt
 
 Filters can be combined with other filters to build your own composites. Composite filters show up as multiple entries in the Open and Save ItemDialogs filter combos - with each entry representing an individual filter contained within the overall composite. For example, the screenshot below shows the names of the individual filters comprising the `esri_browseDialogFilters_composite_addToMap` filter - identified by the `ItemFilters.composite_addToMap` member (and used in the example above):
 
- ![OpenItemDialogCombo](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
+ ![OpenItemDialogCombo](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
 
-To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
+To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
 
 ```cs	
   var compositeFilter = new BrowseProjectFilter();//this will be our composite
@@ -1340,13 +1384,13 @@ To create a composite filter, add each individual filter to be used in the compo
 
 Notice that the names of both the filters show up in the browse dialog:
 
-![compositeFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
+![compositeFilter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
 
 #### Customizing Filters By Type ID
 
-At its most granular level, filters work by filtering in (or out) items based on their underlying _type id_. Type ids are string identifiers assigned to each, individual, item _type_ in Pro to uniquely identify its given content _type_. Content _types_ include file types such as mxds, layer files, package types and so forth as well as geodatabase types and online types as well. Content type ids are declared in the Pro extension daml files within the `esri_item` category. The complete Pro type id reference can be found here: [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference). The corresponding type id for a given item is accessed via its [Item.TypeID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9141.html) property.
+At its most granular level, filters work by filtering in (or out) items based on their underlying _type id_. Type ids are string identifiers assigned to each, individual, item _type_ in Pro to uniquely identify its given content _type_. Content _types_ include file types such as mxds, layer files, package types and so forth as well as geodatabase types and online types as well. Content type ids are declared in the Pro extension daml files within the `esri_item` category. The complete Pro type id reference can be found here: [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference). The corresponding type id for a given item is accessed via its [Item.TypeID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9141.html) property.
 
-Content types can be added or removed to an existing filter via the `BrowseProjectFilter` [AddCanBeTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic27539.html) and [AddMustNotBeTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic27546.html) methods. Using our previous example, instead of making a composite filter to show .lyr and .lyrx files, we will instead modify the `esri_browseDialogFilters_layers_lyrx` filter to also include .lyr files. The example uses `BrowseProjectFilter.AddCanBeTypeId("layer_general")` to add the type id "layer_general" to the filter. `layer_general` is the corresponding type id for .lyr files:
+Content types can be added or removed to an existing filter via the `BrowseProjectFilter` [AddCanBeTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27539.html) and [AddMustNotBeTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27546.html) methods. Using our previous example, instead of making a composite filter to show .lyr and .lyrx files, we will instead modify the `esri_browseDialogFilters_layers_lyrx` filter to also include .lyr files. The example uses `BrowseProjectFilter.AddCanBeTypeId("layer_general")` to add the type id "layer_general" to the filter. `layer_general` is the corresponding type id for .lyr files:
 
 ```cs
   var layerFileFilter = BrowseProjectFilter.GetFilter(
@@ -1361,7 +1405,7 @@ Content types can be added or removed to an existing filter via the `BrowseProje
 
 Notice this is a single filter for both .lyr and .lyrx files and not a composite as before:
 
-  ![BrowseFilterNamedDAMLParameter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
+  ![BrowseFilterNamedDAMLParameter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
 
 
 Type ids can also be used in-lieu of predefined filters to create your own custom browse experience from scratch. In the following example, the filter is configured to browse only for polygon features. Notice the use of `BrowseProjectFilter.AddCanBeTypeId("fgdb_fc_polygon")` to specify just polygon feature classes as the filtered type to be shown in the dialog:
@@ -1382,16 +1426,16 @@ Type ids can also be used in-lieu of predefined filters to create your own custo
 ```
 <br/>
 
- ![BrowseFilterPolygonsOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
+ ![BrowseFilterPolygonsOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
 
 
-You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic27540.html) and [AddDontBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic27542.html) respectively.
+You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27540.html) and [AddDontBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27542.html) respectively.
 
 #### Customizing Filters By Flags
 
-In conjunction with type ids, filters also allow similar customizations via predefined `BrowseProjectFilter.FilterFlags`. The complete set of available filter flags are found here: [BrowseProjectFilter.FilterFlag enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic27529.html). They work in exactly the same way as type ids except that the flags operate at a higher-level of granularity (than type ids). An individual flag typically represents the consolidation of multiple type ids where the name of the flag gives an indication of the respective content types it filters. For example the flags `BrowseProjectFilter.FilterFlag.FeatureClass`, `BrowseProjectFilter.FilterFlag.Layer`, and `BrowseProjectFilter.FilterFlag.AddToMap` represent feature class, layer file, and "all types suitable for adding to a map" content types respectively. In many cases they are synonymous with equivalent (predefined) filters declared in `ItemFilters`.
+In conjunction with type ids, filters also allow similar customizations via predefined `BrowseProjectFilter.FilterFlags`. The complete set of available filter flags are found here: [BrowseProjectFilter.FilterFlag enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27529.html). They work in exactly the same way as type ids except that the flags operate at a higher-level of granularity (than type ids). An individual flag typically represents the consolidation of multiple type ids where the name of the flag gives an indication of the respective content types it filters. For example the flags `BrowseProjectFilter.FilterFlag.FeatureClass`, `BrowseProjectFilter.FilterFlag.Layer`, and `BrowseProjectFilter.FilterFlag.AddToMap` represent feature class, layer file, and "all types suitable for adding to a map" content types respectively. In many cases they are synonymous with equivalent (predefined) filters declared in `ItemFilters`.
 
-Use flags in the same way as you use type ids. Add or Exclude content types via the [AddCanBeFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27538.html) and [AddMustNotBeFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27545.html) methods and configure the browse behavior of containers with flags via [AddDontBrowseIntoFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27541.html). 
+Use flags in the same way as you use type ids. Add or Exclude content types via the [AddCanBeFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27538.html) and [AddMustNotBeFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27545.html) methods and configure the browse behavior of containers with flags via [AddDontBrowseIntoFlag](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27541.html). 
 
 Use of flags is **not** mutually exclusive from the use of type ids. In fact, Flags can be combined with type ids to provide both a coarse and very fine grained level of filter customization. For example a flag can be used to "add" a large number of content types to a filter which can then be refined by excluding or including very specific content types via their type id. For example, here we create a browse filter to show all feature content _except_ polygon feature classes using a combination of the `BrowseProjectFilter.FilterFlag.FeatureClass` flag and `fgdb_fc_polygon` type id.
 
@@ -1413,11 +1457,11 @@ Use of flags is **not** mutually exclusive from the use of type ids. In fact, Fl
 ```
 <br/>
 
- ![BrowseFilterNoPolygons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
+ ![BrowseFilterNoPolygons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
 
 #### Browse Places
 
-Browse places are the set of available nodes shown in the treeview (in the left pane) of the Open and Save item dialogs. There are currently three available "browse places" (all shown by default): A Project, Portal (or "Online"), and Computer browse place, each of which can be expanded to browse its content. Which browse places are _included_ "in" or _excluded_ "from" the dialog can be controlled via the `BrowseProjectFilter` [Includes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27560.html) and [Excludes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27557.html) collections. Add the string identifier of the browse place to be included or excluded from the corresponding collection to the relevant "Includes" or "Excludes" collection (see below). Note: Browse Places are _**always implicitly included**_ so "including" a browse place is, in reality, equivalent to a no-op. 
+Browse places are the set of available nodes shown in the treeview (in the left pane) of the Open and Save item dialogs. There are currently three available "browse places" (all shown by default): A Project, Portal (or "Online"), and Computer browse place, each of which can be expanded to browse its content. Which browse places are _included_ "in" or _excluded_ "from" the dialog can be controlled via the `BrowseProjectFilter` [Includes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27560.html) and [Excludes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27557.html) collections. Add the string identifier of the browse place to be included or excluded from the corresponding collection to the relevant "Includes" or "Excludes" collection (see below). Note: Browse Places are _**always implicitly included**_ so "including" a browse place is, in reality, equivalent to a no-op. 
 
 The project browse place node can be further refined by including or excluding individual item containers from within it by specifying _their_ container _path_ or "**key**" in the same "Includes" or "Excludes" collections. By default, all project containers are included in the Project browse place.
 
@@ -1455,7 +1499,7 @@ In this example, the Project browse place is limited to showing just the Folders
 ```
 <br/>
 
- ![BrowsePlacesCustomized](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
+ ![BrowsePlacesCustomized](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
 
 Note: The complete list of project containers can be found in the [Public Containers](#public-containers) table in this document.
 
@@ -1517,6 +1561,6 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 ```
 <br/>
 	
-![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
+![LineFCOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
-An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.
+An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.

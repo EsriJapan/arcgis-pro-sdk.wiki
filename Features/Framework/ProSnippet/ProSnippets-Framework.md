@@ -1,44 +1,42 @@
-
+  
 ```
 Language:              C#  
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8 
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-<!-- ### How to subscribe and unsubscribe to events when the dockpane is visible or hidden -->
-### イベントのサブスクリプションとサブスクリプション解除
+### How to subscribe and unsubscribe to events when the dockpane is visible or hidden
 ```cs
 private SubscriptionToken _eventToken = null;
 // Called when the visibility of the DockPane changes.
 protected override void OnShow(bool isVisible)
 {
-    if (isVisible && _eventToken == null) //Subscribe to event when dockpane is visible
-    {
-        _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
-    }
+  if (isVisible && _eventToken == null) //Subscribe to event when dockpane is visible
+  {
+    _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
+  }
 
-    if (!isVisible && _eventToken != null) //Unsubscribe as the dockpane closes.
-    {
-        MapSelectionChangedEvent.Unsubscribe(_eventToken);
-        _eventToken = null;
-    }
+  if (!isVisible && _eventToken != null) //Unsubscribe as the dockpane closes.
+  {
+    MapSelectionChangedEvent.Unsubscribe(_eventToken);
+    _eventToken = null;
+  }
 }
 //Event handler when the MapSelection event is triggered.
 private void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
 {
-    MessageBox.Show("Selection has changed");
+  MessageBox.Show("Selection has changed");
 }
 ```
-
-<!-- ### Execute a command -->
-### コマンドの実行
+  
+### Execute a command
 ```cs
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_ShowAttributes");
 var command = wrapper as ICommand; // tool and command(Button) supports this
@@ -47,9 +45,8 @@ if ((command != null) && command.CanExecute(null))
   command.Execute(null);
 
 ```
-
-<!-- ### Set the current tool -->
-### ツールのアクティブ化
+  
+### Set the current tool
 ```cs
 // use SetCurrentToolAsync
 FrameworkApplication.SetCurrentToolAsync("esri_mapping_selectByRectangleTool");
@@ -59,37 +56,34 @@ ICommand cmd = FrameworkApplication.GetPlugInWrapper("esri_mapping_selectByRecta
 if ((cmd != null) && cmd.CanExecute(null))
   cmd.Execute(null);
 ```
-
-<!-- ### Activate a tab -->
-### タブのアクティブ化
+  
+### Activate a tab
 ```cs
 FrameworkApplication.ActivateTab("esri_mapping_insertTab");
 ```
-
-<!-- ### Activate/Deactivate a state - to modify a condition -->
-### アクティブ/非アクティブのステートの定義
+  
+### Activate/Deactivate a state - to modify a condition
 ```cs
-// Define the condition in the DAML file based on the state
+// Define the condition in the DAML file based on the state 
 if (activate)
   FrameworkApplication.State.Activate("someState");
 else
   FrameworkApplication.State.Deactivate("someState");
 ```
-
-<!-- ### Determine if the application is busy -->
-### アプリケーションがビジー状態か判定
+  
+### Determine if the application is busy
 ```cs
-// The application is considered busy if a task is currently running on the main worker thread or any
-// pane or dock pane reports that it is busy or intiializing.
+// The application is considered busy if a task is currently running on the main worker thread or any 
+// pane or dock pane reports that it is busy or intiializing.   
 
 // Many Pro styles (such as Esri_SimpleButton) ensure that a button is disabled when FrameworkApplication.IsBusy is true
 // You would use this property to bind to the IsEnabled property of a control (such as a listbox) on a dockpane or pane in order
-// to disable it from user interaction while the application is busy.
+// to disable it from user interaction while the application is busy. 
 bool isbusy = FrameworkApplication.IsBusy;
-```
 
-<!-- ### Get the Application main window -->
-### アプリケーションのメイン ウィンドウを取得
+```
+  
+### Get the Application main window
 ```cs
 System.Windows.Window window = FrameworkApplication.Current.MainWindow;
 
@@ -99,61 +93,57 @@ FrameworkApplication.Current.MainWindow.Left = rect.Left + (rect.Width - Framewo
 FrameworkApplication.Current.MainWindow.Top = rect.Top + (rect.Height - FrameworkApplication.Current.MainWindow.ActualHeight) / 2;
 
 ```
-
-<!-- ### Close ArcGIS Pro -->
-### ArcGIS Pro を閉じる
+  
+### Close ArcGIS Pro
 ```cs
 FrameworkApplication.Close();
 ```
-
-<!-- ### Get ArcGIS Pro version -->
-### ArcGIS Pro のバージョンを取得
+  
+### Get ArcGIS Pro version
 ```cs
-//"GetEntryAssembly" should be ArcGISPro.exe
-string version = System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
+//"GetEntryAssembly" should be ArcGISPro.exe 
+string version = System.Reflection.Assembly.GetEntryAssembly()
+                                       .GetName().Version.ToString();
 ```
-
-<!-- ### Close a specific pane -->
-### ドッキングペインを閉じる
+  
+### Close a specific pane
 ```cs
 string _viewPaneID = "my pane"; //DAML ID of your pane
-//You could have multiple instances (InstanceIDs) of your pane.
-//So you can iterate through the Panes to get "your" panes only
+                                //You could have multiple instances (InstanceIDs) of your pane. 
+                                //So you can iterate through the Panes to get "your" panes only
 IList<uint> myPaneInstanceIDs = new List<uint>();
 foreach (Pane pane in FrameworkApplication.Panes)
 {
-    if (pane.ContentID == _viewPaneID)
-    {
-        myPaneInstanceIDs.Add(pane.InstanceID); //InstanceID of your pane, could be multiple, so build the collection
-    }
+  if (pane.ContentID == _viewPaneID)
+  {
+    myPaneInstanceIDs.Add(pane.InstanceID); //InstanceID of your pane, could be multiple, so build the collection                    
+  }
 }
 foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
 {
-    FrameworkApplication.Panes.ClosePane(instanceID);
+  FrameworkApplication.Panes.ClosePane(instanceID);
 }
 ```
-
-<!-- ### Activate a pane -->
-### ドッキングペインのアクティブ化
+  
+### Activate a pane
 ```cs
 var mapPanes = ProApp.Panes.OfType<IMapPane>();
 foreach (Pane pane in mapPanes)
 {
-    if (pane.Caption == "MyMap")
-    {
-        pane.Activate();
-        break;
-    }
+  if (pane.Caption == "MyMap")
+  {
+    pane.Activate();
+    break;
+  }
 }
 ```
-
-<!-- ### Get Information on the Currently Installed Add-ins -->
-### インストールされているアドイン情報を取得
+  
+### Get Information on the Currently Installed Add-ins
 ```cs
 var addin_infos = FrameworkApplication.GetAddInInfos();
 StringBuilder sb = new StringBuilder();
 
-foreach(var info in addin_infos)
+foreach (var info in addin_infos)
 {
   if (info == null)
     break;//no addins probed
@@ -178,17 +168,15 @@ System.Diagnostics.Debug.WriteLine(sb.ToString());
 MessageBox.Show(sb.ToString(), "Addin Infos");
 
 ```
-
-<!-- ### Find a dockpane -->
-### ドッキングペインの取得
+  
+### Find a dockpane
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 
 ```
-
-<!-- ### Dockpane properties and methods -->
-### ドッキングペインのプロパティとメソッド
+  
+### Dockpane properties and methods
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
@@ -209,9 +197,8 @@ pane.Pin();
 pane.Hide();
 
 ```
-
-<!-- ### Dockpane undo / redo -->
-### ドッキングペインの Undo / Redo オペレーション
+  
+### Dockpane undo / redo
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_contentsDockPane");
@@ -233,15 +220,14 @@ if (manager != null)
   manager.ClearRedoCategory("Some category");
 }
 ```
-
-<!-- ### Find a dockpane and obtain its ViewModel -->
-### ドッキングペインを ViewModel として取得
+  
+### Find a dockpane and obtain its ViewModel
 ```cs
-// in order to find a dockpane you need to know it's DAML id.
+// in order to find a dockpane you need to know it's DAML id.  
 
 // Here is a DAML example with a dockpane defined. Once you have found the dockpane you can cast it
-// to the dockpane viewModel which is defined by the className attribute.
-//
+// to the dockpane viewModel which is defined by the className attribute. 
+// 
 //<dockPanes>
 //  <dockPane id="MySample_Dockpane" caption="Dockpane 1" className="Dockpane1ViewModel" dock="bottom" height="5">
 //    <content className="Dockpane1View" />
@@ -250,41 +236,40 @@ if (manager != null)
 
 Dockpane1ViewModel vm = FrameworkApplication.DockPaneManager.Find("MySample_Dockpane") as Dockpane1ViewModel;
 ```
-
-<!-- ### Open the Backstage tab -->
-### バックステージのタブを開く
+  
+### Open the Backstage tab
 ```cs
 //Opens the Backstage to the "About ArcGIS Pro" tab.
 FrameworkApplication.OpenBackstage("esri_core_aboutTab");
 ```
-
-<!-- ### Access the current theme -->
-### スキーマ情報にアクセス
+  
+### Access the current theme
 ```cs
 //Gets the application's theme
 var theme = FrameworkApplication.ApplicationTheme;
 //ApplicationTheme enumeration
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Dark) {
-    //Dark theme
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Dark)
+{
+  //Dark theme
 }
 
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.HighContrast){
-    //High Contrast
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.HighContrast)
+{
+  //High Contrast
 }
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default) {
-    //Light/Default theme
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default)
+{
+  //Light/Default theme
 }
 
 ```
-
-<!-- ### Display a Pro MessageBox -->
-### ArcGIS Pro メッセージボックスの表示
+  
+### Display a Pro MessageBox
 ```cs
 ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Some Message", "Some title", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes);
 ```
-
-<!-- ### Add a toast notification -->
-### トースト通知の追加
+  
+### Add a toast notification
 ```cs
 Notification notification = new Notification();
 notification.Title = FrameworkApplication.Title;
@@ -293,9 +278,8 @@ notification.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;compon
 
 ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification(notification);
 ```
-
-<!-- ### Change a buttons caption or image -->
-### ボタンのキャプションと画像の変更
+  
+### Change a buttons caption or image
 ```cs
 private void ChangeCaptionImage()
 {
@@ -304,7 +288,7 @@ private void ChangeCaptionImage()
   {
     wrapper.Caption = "new caption";
 
-    // ensure that T-Rex16 and T-Rex32 are included in your add-in under the images folder and have
+    // ensure that T-Rex16 and T-Rex32 are included in your add-in under the images folder and have 
     // BuildAction = Resource and Copy to OutputDirectory = Do not copy
     wrapper.SmallImage = BuildImage("T-Rex16.png");
     wrapper.LargeImage = BuildImage("T-Rex32.png");
@@ -319,40 +303,37 @@ private ImageSource BuildImage(string imageName)
 private Uri PackUriForResource(string resourceName)
 {
   string asm = System.IO.Path.GetFileNameWithoutExtension(
-      System.Reflection.Assembly.GetExecutingAssembly().CodeBase);
+      System.Reflection.Assembly.GetExecutingAssembly().Location);
   return new Uri(string.Format("pack://application:,,,/{0};component/Images/{1}", asm, resourceName), UriKind.Absolute);
 }
 
 ```
-
-<!-- ### Get a button's tooltip heading -->
-### ボタンのツールチップを取得
+  
+### Get a button's tooltip heading
 ```cs
 //Pass in the daml id of your button. Or pass in any Pro button ID.
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("button_id_from daml");
 var buttonTooltipHeading = wrapper.TooltipHeading;
 ```
-
-<!-- ### Subscribe to Active Tool Changed Event -->
-### アクティブなツールの Changed イベントをサブスクライブ
+  
+### Subscribe to Active Tool Changed Event
 ```cs
 private void SubscribeEvent()
-    {
-      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
-    }
-    private void UnSubscribeEvent()
-    {
-      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
-    }
-    private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
-    {
-      string prevTool = args.PreviousID;
-      string newTool = args.CurrentID;
-    }
+{
+  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
+}
+private void UnSubscribeEvent()
+{
+  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
+}
+private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
+{
+  string prevTool = args.PreviousID;
+  string newTool = args.CurrentID;
+}
 ```
-
-<!-- ### Progressor - Simple and non-cancelable -->
-### プロセッサ - キャンセルなし
+  
+### Progressor - Simple and non-cancelable
 ```cs
 public async Task Progressor_NonCancelable()
 {
@@ -364,9 +345,8 @@ public async Task Progressor_NonCancelable()
 }
 
 ```
-
-<!-- ### Progressor - Cancelable -->
-### プロセッサ - キャンセルあり
+  
+### Progressor - Cancelable
 ```cs
 public async Task Progressor_Cancelable()
 {
@@ -379,85 +359,87 @@ public async Task Progressor_Cancelable()
   //simulate doing some work which can be canceled
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-      cps.Progressor.Max = (uint)numSecondsDelay;
-      //check every second
-      while (!cps.Progressor.CancellationToken.IsCancellationRequested) {
-          cps.Progressor.Value += 1;
-          cps.Progressor.Status = "Status " + cps.Progressor.Value;
-          cps.Progressor.Message = "Message " + cps.Progressor.Value;
+    cps.Progressor.Max = (uint)numSecondsDelay;
+    //check every second
+    while (!cps.Progressor.CancellationToken.IsCancellationRequested)
+    {
+      cps.Progressor.Value += 1;
+      cps.Progressor.Status = "Status " + cps.Progressor.Value;
+      cps.Progressor.Message = "Message " + cps.Progressor.Value;
 
-          if (System.Diagnostics.Debugger.IsAttached) {
-              System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress Loop{0}", cps.Progressor.Value));
-          }
-          //are we done?
-          if (cps.Progressor.Value == cps.Progressor.Max) break;
-          //block the CIM for a second
-          Task.Delay(1000).Wait();
-
+      if (System.Diagnostics.Debugger.IsAttached)
+      {
+        System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress Loop{0}", cps.Progressor.Value));
       }
-      System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress: Canceled {0}",
-                                          cps.Progressor.CancellationToken.IsCancellationRequested));
+      //are we done?
+      if (cps.Progressor.Value == cps.Progressor.Max) break;
+      //block the CIM for a second
+      Task.Delay(1000).Wait();
+
+    }
+    System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress: Canceled {0}",
+                                        cps.Progressor.CancellationToken.IsCancellationRequested));
 
   }, cps.Progressor);
 }
 ```
-
-<!-- ### customize the disabedText property of a button or tool -->
-### ボタンとツールの disabedText プロパティのカスタマイズ
+  
+### customize the disabedText property of a button or tool
 ```cs
-//Set the tool's loadOnClick attribute to "false" in the config.daml.
+//Set the tool's loadOnClick attribute to "false" in the config.daml. 
 //This will allow the tool to be created when Pro launches, so that the disabledText property can display customized text at startup.
 //Remove the "condition" attribute from the tool. Use the OnUpdate method(below) to set the enable\disable state of the tool.
 //Add the OnUpdate method to the tool.
-//Note: since OnUpdate is called very frequently, you should avoid lengthy operations in this method
+//Note: since OnUpdate is called very frequently, you should avoid lengthy operations in this method 
 //as this would reduce the responsiveness of the application user interface.
 internal class SnippetButton : ArcGIS.Desktop.Framework.Contracts.Button
 {
-    protected override void OnUpdate()
+  protected override void OnUpdate()
+  {
+    bool enableSate = true; //TODO: Code your enabled state  
+    bool criteria = true;  //TODO: Evaluate criteria for disabledText  
+
+    if (enableSate)
     {
-        bool enableSate = true; //TODO: Code your enabled state
-        bool criteria = true;  //TODO: Evaluate criteria for disabledText
-
-        if (enableSate)
-        {
-            this.Enabled = true;  //tool is enabled
-        }
-        else
-        {
-            this.Enabled = false;  //tool is disabled
-                                   //customize your disabledText here
-            if (criteria)
-                this.DisabledTooltip = "Missing criteria 1";
-        }
+      this.Enabled = true;  //tool is enabled  
     }
+    else
+    {
+      this.Enabled = false;  //tool is disabled  
+                             //customize your disabledText here  
+      if (criteria)
+        this.DisabledTooltip = "Missing criteria 1";
+    }
+  }
 }
 ```
-
-<!-- ### Get an Image Resource from the Current Assembly -->
-### アセンブリから画像リソースを取得
+  
+### Get an Image Resource from the Current Assembly
 ```cs
-public static void ExampleUsage() {
-    //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
-    var img = ForImage("Dino32.png");
-    //Use the image...
+public static void ExampleUsage()
+{
+  //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
+  var img = ForImage("Dino32.png");
+  //Use the image...
 }
 
-public static BitmapImage ForImage(string imageName) {
-    return new BitmapImage(PackUriForResource(imageName));
+public static BitmapImage ForImage(string imageName)
+{
+  return new BitmapImage(PackUriForResource(imageName));
 }
-public static Uri PackUriForResource(string resourceName, string folderName = "Images") {
-    string asm = System.IO.Path.GetFileNameWithoutExtension(
-        System.Reflection.Assembly.GetExecutingAssembly().CodeBase);
-    string uriString = folderName.Length > 0
-        ? string.Format("pack://application:,,,/{0};component/{1}/{2}", asm, folderName, resourceName)
-        : string.Format("pack://application:,,,/{0};component/{1}", asm, resourceName);
-    return new Uri(uriString, UriKind.Absolute);
+public static Uri PackUriForResource(string resourceName, string folderName = "Images")
+{
+  string asm = System.IO.Path.GetFileNameWithoutExtension(
+      System.Reflection.Assembly.GetExecutingAssembly().Location);
+  string uriString = folderName.Length > 0
+      ? string.Format("pack://application:,,,/{0};component/{1}/{2}", asm, folderName, resourceName)
+      : string.Format("pack://application:,,,/{0};component/{1}", asm, resourceName);
+  return new Uri(uriString, UriKind.Absolute);
 }
 
 ```
-
-<!-- ### Prevent ArcGIS Pro from Closing -->
-### ArcGIS Pro を閉じる操作のキャンセル
+  
+### Prevent ArcGIS Pro from Closing
 ```cs
 // There are two ways to prevent ArcGIS Pro from closing
 // 1. Override the CanUnload method on your add-in's module and return false.
@@ -489,55 +471,58 @@ internal class Module1 : Module
       args.Cancel = true;
       return Task.FromResult(0);
     }
-      #region How to determine when a project is opened
-      protected override bool Initialize() //Called when the Module is initialized.
-      {
-          ProjectOpenedEvent.Subscribe(OnProjectOpened); //subscribe to Project opened event
-          return base.Initialize();
-      }
 
-      private void OnProjectOpened(ProjectEventArgs obj) //Project Opened event handler
-      {
-          MessageBox.Show($"{Project.Current} has opened"); //show your message box
-      }
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT.SUBSCRIBE
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT.UNSUBSCRIBE
+    // cref: ARCGIS.DESKTOP.FRAMEWORK.CONTRACTS.MODULE.INITIALIZE
+    // cref: ARCGIS.DESKTOP.FRAMEWORK.CONTRACTS.MODULE.UNINITIALIZE
+    #region How to determine when a project is opened
+    protected override bool Initialize() //Called when the Module is initialized.
+    {
+      ProjectOpenedEvent.Subscribe(OnProjectOpened); //subscribe to Project opened event
+      return base.Initialize();
+    }
 
-      protected override void Uninitialize() //unsubscribe to the project opened event
-      {
-          ProjectOpenedEvent.Unsubscribe(OnProjectOpened); //unsubscribe
-          return;
-      }
+    private void OnProjectOpened(ProjectEventArgs obj) //Project Opened event handler
+    {
+      MessageBox.Show($"{Project.Current} has opened"); //show your message box
+    }
+
+    protected override void Uninitialize() //unsubscribe to the project opened event
+    {
+      ProjectOpenedEvent.Unsubscribe(OnProjectOpened); //unsubscribe
+      return;
+    }
 ```
-
-<!-- ### How to position an embeddable control inside a MapView -->
-### MapView に埋め込み可能なコントロールを配置
+  
+### How to position an embeddable control inside a MapView
 ```cs
 public ProSnippetMapTool()
 {
-    //Set the MapTool base class' OverlayControlID to the DAML id of your embeddable control in the constructor
-    this.OverlayControlID = "ProAppModule1_EmbeddableControl1";
+  //Set the MapTool base class' OverlayControlID to the DAML id of your embeddable control in the constructor
+  this.OverlayControlID = "ProAppModule1_EmbeddableControl1";
 }
 
 protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
 {
-    if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
-        e.Handled = true;
+  if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
+    e.Handled = true;
 }
 
 protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
 {
-    return QueuedTask.Run(() =>
-    {
-        //assign the screen coordinate clicked point to the MapTool base class' OverlayControlLocation property.
-        this.OverlayControlPositionRatio = e.ClientPoint;
+  return QueuedTask.Run(() =>
+  {
+    //assign the screen coordinate clicked point to the MapTool base class' OverlayControlLocation property.
+    this.OverlayControlPositionRatio = e.ClientPoint;
 
-    });
+  });
 }
 
 ```
-
-<!-- ### Suggested command options in CommandSearch when a tab is activated. -->
-### タブのアクティブ化時の CommandSearch で推奨されるコマンド オプション
-
+  
+### Suggested command options in CommandSearch when a tab is activated.
 ```cs
 //In the module class..
 public override string[] GetSuggestedCMDIDs(string activeTabID)
@@ -558,19 +543,20 @@ public override string[] GetSuggestedCMDIDs(string activeTabID)
   return new string[] { "" };
 }
 ```
+  
+
 
 <!-- Manually modify page only after this tag -->
-<!-- ### Start ArcGIS Pro from the command line -->
-### コマンド ラインから ArcGIS Pro を起動
+### Start ArcGIS Pro from the command line
 
 ```c#
 C:\>"C:\Program Files\ArcGIS Pro\bin\ArcGISPro.exe"
 ```
 
-<!-- ### Get Command Line Arguments -->
-### コマンド ライン引数の取得
-<!-- If your Add-in requires the use of custom command line arguments your arguments must be of the form "/argument" - note the forward slash "/". There must be no white space. If the command line contains a project to be opened (see Open project from command line) then custom arguments or switches must be placed before the project filename argument. -->
-アドインでカスタム コマンド ライン引数を使用する必要がある場合、引数は「/argument」の形式で入力する必要があります。スラッシュ「/」にスペースが含まれないよう注意してください。コマンド ラインからプロジェクトを開く場合、カスタム引数またはスイッチをプロジェクトファイル名の引数の前に配置する必要があります。
+### Get Command Line Arguments
+
+If your Add-in requires the use of custom command line arguments your arguments must be of the form "/argument" - note the forward slash "/". There must be no white space. If the command line contains a project to be opened (see Open project from command line) then custom arguments or switches must be placed before the project filename argument.
+
 ```c#
    string[] args = System.Environment.GetCommandLineArgs();
    foreach (var arg in args)
@@ -579,10 +565,9 @@ C:\>"C:\Program Files\ArcGIS Pro\bin\ArcGISPro.exe"
    }
 ```
 
-<!-- ### Application Accelerators (Shortcut Keys) -->
-### アプリケーション アクセラレータ (ショートカットキー)
-<!-- Application accelerators can be added to your Add-in config.daml using an accelerators/insertAccelerator DAML element with the refID of the element to which you are associating the accelerator (i.e. short cut). -->
-アプリケーション アクセラレータは、accelerators / insertAccelerator DAML要素とアクセラレータを関連付ける要素の refID (ショートカット) を使用して、アドインの config.daml に追加できます。
+### Application Accelerators (Shortcut Keys)
+
+Application accelerators can be added to your Add-in config.daml using an accelerators/insertAccelerator DAML element with the refID of the element to which you are associating the accelerator (i.e. short cut).
 
 ```xml
 <accelerators>
@@ -591,17 +576,15 @@ C:\>"C:\Program Files\ArcGIS Pro\bin\ArcGISPro.exe"
     <insertAccelerator refID="esri_core_undoButton" flags="Ctrl" key="Z" />
 </accelerators>
 ```
-<!-- Note: Use the deleteAccelerator and updateAccelerator DAML elements within an updateModule element to remove or alter application accelerators respectively.
-Flags can be one of: Shift, Ctrl, Alt, Ctrl+Shift, Alt+Shift, Ctrl+Alt, Ctrl+Alt+Shift -->
-注記：updateModule 要素内の deleteAccelerator / updateAccelerator DAML要素を使用して、アプリケーション アクセラレータを削除または変更します。フラグは、Shift、Ctrl、Alt、Ctrl + Shift、Alt + Shift、Ctrl + Alt、Ctrl + Alt + Shift のいずれかです。
+Note: Use the deleteAccelerator and updateAccelerator DAML elements within an updateModule element to remove or alter application accelerators respectively.
+Flags can be one of: Shift, Ctrl, Alt, Ctrl+Shift, Alt+Shift, Ctrl+Alt, Ctrl+Alt+Shift
 
-<!-- ### Defining controls in DAML with Pro Styles -->
-### Pro Styles を使用した DAML でのコントロールの定義
-<!-- There are many ArcGIS Pro styles defined which can be applied to buttons, labels and other controls on your panes and dockpanes to make your add-ins look and feel seamless with ArcGIS Pro.  Some of the most common styles are listed below.  For more styles and colors see the Styling-With-ArcGIS-Pro sample in the Community Samples repo. -->
-ArcGIS Pro には多くのスタイルが定義されており、ペインやドッキング ペインのボタン、ラベル、その他のコントロールに適用することで、アドインの外観や操作性を ArcGIS Pro とシームレスにすることができます。最も一般的なスタイルのいくつかを以下に示します。その他のスタイルと色については、CommunitySamples リポジトリのStyling-With-ArcGIS-Pro サンプルを参照してください。
 
-<!-- Button styles -->
-ボタン スタイル
+### Defining controls in DAML with Pro Styles
+
+There are many ArcGIS Pro styles defined which can be applied to buttons, labels and other controls on your panes and dockpanes to make your add-ins look and feel seamless with ArcGIS Pro.  Some of the most common styles are listed below.  For more styles and colors see the Styling-With-ArcGIS-Pro sample in the Community Samples repo.
+
+Button styles
 ```xml
 <Button Content="Button" Style="{StaticResource Esri_SimpleButton}" ToolTip="Button">
 <Button Content="Button" Style="{StaticResource Esri_BackButton}" ToolTip="Button">
@@ -609,9 +592,11 @@ ArcGIS Pro には多くのスタイルが定義されており、ペインやド
 <Button Content="Button" Style="{StaticResource Esri_CloseButton}" ToolTip="Button">
 ```
 
-<!-- Dockpane heading style -->
-ドッキングペインのヘディング スタイル
+Dockpane heading style
 ```xml
-<TextBlock Text="MyDockPane" Style="{StaticResource DockPaneHeading}"
+<TextBlock Text="MyDockPane" Style="{StaticResource DockPaneHeading}" 
                    VerticalAlignment="Center" HorizontalAlignment="Center"/>
 ```
+
+
+

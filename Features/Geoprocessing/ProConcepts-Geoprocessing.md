@@ -7,9 +7,9 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/20/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 
@@ -20,6 +20,7 @@ Visual Studio: 2017, 2019
 * [Before calling the ExecuteToolAsync method](#before-calling-the-executetoolasync-method)
    * [Refer to the tool documentation page](#refer-to-the-tool-documentation-page)
    * [Create the array of parameter values](#create-the-array-of-parameter-values)
+     * [Create the array of parameter values using Geometries](#create-the-array-of-parameter-values-using-geometries)
    * [Create an array of environment settings - (optional)](#create-an-array-of-environment-settings)
    * [Supported native objects as parameter values](#supported-native-objects-as-parameter-values)
    * [Decide which ExecuteToolAsync to use](#decide-which-executetoolasync-to-use)
@@ -61,7 +62,7 @@ If you need to run a sequence of tools with inputs from the users between the ca
 
 Follow these preparatory steps before calling ExecuteToolAsync to avoid pitfalls and simple mistakes. 
 
-##### Refer to the tool documentation page
+### Refer to the tool documentation page
 Note down the following:
 * Tool name and toolbox alias. Both are case sensitive.
 * Syntax for the correct parameter sequence. Note which parameters are required and which are optional.
@@ -69,7 +70,27 @@ Note down the following:
 * Names of the environments honored by the tool.
 * Example of using the tool by examining the Python code samples.
 
-##### Create the array of parameter values 
+So, for referencing _System_ toolbox tools, either specifying the full path to the Toolbox or using the convention "ToolboxName.ToolName" are equivalent.
+For example, these are both equivalent:
+
+```cs
+var path = @"C:\<ArcGIS Pro Install Path>\Resources\ArcToolBox\Toolboxes\Analysis Tools.tbx";
+var long_tool_name = System.IO.Path.Combine(path, "Buffer");
+
+var short_tool_name = "analysis.Buffer";
+```
+
+For custom tools, as they are _not_ System toolbox tools, then the fully qualified path to the toolbox should always be provided. So, for example,
+given a custom toolbox called "DeepThought.tbx" containing a python script tool called 'Answer", installed to a folder `C:\Data\DeepThought-ProAddin\Toolboxes\toolboxes` on a particular machine, the tool name would be specified as:
+
+```cs
+
+var path = @"C:\Data\DeepThought-ProAddin\Toolboxes\toolboxes\DeepThought.tbx";
+var long_tool_name = System.IO.Path.Combine(path, "Answer");
+
+```
+
+### Create the array of parameter values 
 Use the MakeValueArray method to create an array to be passed to the ExecuteToolAsync method. Using MakeValueArray ensures that the parameter values are properly handled by ExecuteToolAsync. The following is a code example of creating an array of parameter values:
 
 ```csharp
@@ -82,6 +103,57 @@ var sr = await QueuedTask.Run(() => {
 });
 // must maintain the sequence and position of each parameter value
 var parameters = Geoprocessing.MakeValueArray(outpath, fcname, "POINT", "", "", "", sr);
+```
+
+#### Create the array of parameter values using Geometries
+
+Many tools consume arbitrary geometries as part of their input parameters lists (eg a clip or buffer polygon). All geometries and Envelopes can be passed to `Geoprocessing.MakeValueArray` to create parameter values compatible with `Geoprocessing.ExecuteToolAsync` and `Geoprocessing.OpenToolDialog`.
+
+Here are two examples of creating parameter value arrays that include arbitrary geometries. Note that the geometry/geometries to be parameterized must be added to a `List` before being parameterized by Geoprocessing.MakeValueArray:
+
+```cs
+ var mv = MapView.Active;
+ var tool_name = "analysis.Buffer";
+
+ var val_array = await QueuedTask.Run(() =>  {
+
+    var center_pt = MapPointBuilderEx.CreateMapPoint(mv.Camera.X, mv.Camera.Y, mv.Camera.SpatialReference);
+    var poly = GeometryEngine.Instance.Buffer(center_pt, 2000);
+    //add the geometry to a list before parameterizing
+    var geom_values = new List<object>() { poly };
+     return Geoprocessing.MakeValueArray(new object[] { geom_values, null, @"1000 Meters" });
+
+ });
+ //execute the tool with ExecuteToolAsync
+ //Geoprocessing.ExecuteToolAsync(tool_name, val_array,
+ //                      null, null, null, GPExecuteToolFlags.InheritGPOptions);
+
+ //Invoke on the UI - show the tool dialog pre-populated with the parameter values
+ Geoprocessing.OpenToolDialog(tool_name, val_array, null, false);
+```
+
+```cs
+ var tool_name = "analysis.Clip";
+ var extent = MapView.Active.Extent;
+ var sel_layer = MapView.Active.Map.GetLayersAsFlattenedList()
+                        .OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "GreatLakes");
+ if (sel_layer == null) return;
+
+ var gdb = Project.Current.DefaultGeodatabasePath;
+ var out_fc = System.IO.Path.Combine(gdb, "clipped_lakes_out");
+
+ var val_array = await QueuedTask.Run(() => {
+   var rect = GeometryEngine.Instance.Scale(extent, extent.Center, 0.5, 0.5) as Envelope;
+   var clip_poly = PolygonBuilderEx.CreatePolygon(rect, rect.SpatialReference);
+
+   //Add the geometry to a list before calling MakeValueArray
+   //Envelope and Geometry types are supported
+   var geom = new List<object>() { clip_poly };
+   return Geoprocessing.MakeValueArray(new object[] { sel_layer, geom, out_fc });
+ });
+ Geoprocessing.ExecuteToolAsync(tool_name, val_array,
+        null, null, null, GPExecuteToolFlags.InheritGPOptions);
+
 ```
 
 ##### Create an array of environment settings
@@ -164,7 +236,7 @@ var result = Geoprocessing.ExecuteToolAsync(tool_path, args, null, _cts.Token,
     });
 ```
 
-##### Executing a tool with the progress dialog
+### Executing a tool with the progress dialog
 This example uses CancelableProgressorSource with a Cancel option so that a user can terminate the execution before it completes.
 
 ```csharp
@@ -175,7 +247,8 @@ protected override async void OnClick()
 
     var progSrc = new CancelableProgressorSource(progDlg);
     string infc = @"D:\data\california\california.gdb\ca_highways";
-    string outfc = System.IO.Path.Combine(ArcGIS.Desktop.Core.Project.Current.DefaultGeodatabasePath, "Clipped_points");
+    string outfc = System.IO.Path.Combine(ArcGIS.Desktop.Core.Project.Current.DefaultGeodatabasePath, 
+                                                                        "Clipped_points");
     var parameters = Geoprocessing.MakeValueArray(infc, outfc);
     await Geoprocessing.ExecuteToolAsync("management.CopyFeatures", parameters,
         null, new CancelableProgressorSource(progDlg).Progressor, GPExecuteToolFlags.Default);
@@ -184,7 +257,7 @@ protected override async void OnClick()
 }
 ```
 
-##### Executing model and script tools
+### Executing model and script tools
 
 Creating your own geoprocessing custom tool using .NET is no longer available. However, you can create your custom tool in Python leveraging the power of an ArcPy package. You can also create a model by knitting together a series of systems tools and calling the model tool in .NET.
 
@@ -204,7 +277,7 @@ var args = Geoprocessing.MakeValueArray(input_roads, buff_dist_field, input_vege
 return Geoprocessing.ExecuteToolAsync(tool_path, args);
 ```
 
-##### Executing a geoprocessing service
+### Executing a geoprocessing service
 First create an *.ags file in ArcGIS Pro, and pass the full path of the service.
 ```csharp
 // pass the full path of the service
@@ -213,7 +286,7 @@ string in_point = @"C:\MyProject\MyProject.gdb\apoint";
 
 var result = await Geoprocessing.ExecuteToolAsync(tool_path, Geoprocessing.MakeValueArray(in_point, "3 9 12"));
 ```
-##### Adding results to Map and Project history
+### Adding results to Map and Project history
 The type of the last parameter of the ExecuteToolAsync method is GPExecuteToolFlags. Use one of the following values as needed. Using GPExecuteToolFlags.Default adds outputs to map and refreshes project items.
 ```csharp
 GPExecuteToolFlags.AddOutputsToMap
@@ -221,12 +294,14 @@ GPExecuteToolFlags.AddToHistory
 GPExecuteToolFlags.RefreshProjectItems
 GPExecuteToolFlags.Default
 ```
-##### Open the tool dialog in the Geoprocessing pane
+### Open the tool dialog in the Geoprocessing pane
 
-The OpenToolDialog method opens the tool dialog in the Geoprocessing pane, allowing the user to enter the input values and run the tool manually. You can fill in the parameter values calculated within the add-in code before opening the tool dialog, open the dialog, and let the users fill in the other values. The following are three examples:
+The OpenToolDialog method opens the tool dialog in the Geoprocessing pane, allowing the user to enter the input values and run the tool manually. You can fill in the parameter values calculated within the add-in code before opening the tool dialog, open the dialog, and let the users fill in the other values. OpenToolDialog should always be called on the UI thread. The following are three examples:
 
 This code opens the Buffer dialog with all three required values filled in:
-```csharp
+```cs
+
+//On the UI thread
 string input_points = @"C:\data\ca_ozone.gdb\ozone_points";
 string output_polys = @"C:\data\ca_ozone.gdb\ozone_buff";
 string buffer_dist = "2000 Meters";
@@ -236,7 +311,9 @@ Geoprocessing.OpenToolDialog("analysis.Buffer", param_values);
 ```
 
 This code opens the Buffer dialog with the first two parameter values filled in:
-```csharp
+```cs
+
+//On the UI thread
 string input_points = @"C:\data\ca_ozone.gdb\ozone_points";
 string output_polys = @"C:\data\ca_ozone.gdb\ozone_buff";
 string buffer_dist = "";
@@ -245,13 +322,36 @@ var param_values = Geoprocessing.MakeValueArray(input_points, output_polys, buff
 Geoprocessing.OpenToolDialog("analysis.Buffer", param_values);
 ```
 This code opens the Buffer dialog with no value for any of the parameters, letting the user have full control over what values to use:
-```csharp
+```cs
+
+//On the UI
 string input_points = "";
 string output_polys = "";
 string buffer_dist = "";
 var param_values = Geoprocessing.MakeValueArray(input_points, output_polys, buffer_dist);
  
 Geoprocessing.OpenToolDialog("analysis.Buffer", param_values);
+```
+
+In this example, the tool parameters are configured on the QueuedTask and passed to OpenToolDialog on the UI thread:
+
+```cs
+ var mv = MapView.Active;
+
+ //configure parameters on the QueuedTask
+ var val_array = await QueuedTask.Run(() =>  {
+
+    var center_pt = MapPointBuilderEx.CreateMapPoint(mv.Camera.X, mv.Camera.Y, mv.Camera.SpatialReference);
+    var poly = GeometryEngine.Instance.Buffer(center_pt, 2000);
+    //add the geometry to a list before parameterizing
+    var geom_values = new List<object>() { poly };
+     return Geoprocessing.MakeValueArray(new object[] { geom_values, null, @"1000 Meters" });
+
+ });
+
+ //show the tool dialog pre-populated with the parameter values on the UI thread
+ Geoprocessing.OpenToolDialog("analysis.Buffer", val_array, null, false);
+
 ```
 
 ## After execution of the geoprocessing tools is complete
@@ -271,7 +371,8 @@ The test1.py script (in C:\scripts folder) runs a geoprocessing tool and returns
 
 ```csharp
 object myCommand = "python " + @"C:\scripts\test1.py";
-System.Diagnostics.ProcessStartInfo procStartInfo = new System.Diagnostics.ProcessStartInfo("cmd", "/c" + myCommand );
+System.Diagnostics.ProcessStartInfo procStartInfo = 
+               new System.Diagnostics.ProcessStartInfo("cmd", "/c" + myCommand );
 
 procStartInfo.RedirectStandardOutput = true;
 procStartInfo.UseShellExecute = false;
@@ -324,7 +425,7 @@ Geoprocessing options corresponding to a subset of the options on the Pro option
 
 ```
 
-Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9375.html) parameter.
+Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9375.html) parameter.
 
 ```cs
  //Get the current option values

@@ -1,86 +1,117 @@
-The Mapping functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Mapping assembly. The ArcGIS.Desktop.Mapping namespace provides classes and members to author maps. This includes creating maps, opening web maps in ArcGIS Online, adding content—such as layers—to maps, creating and editing symbols, assigning renderers to layers, and supporting map annotation and dynamic labeling. The ArcGIS.Desktop.Mapping namespace also provides the ability to manage styles and style items in an ArcGIS Pro project.
-
-* ArcGIS.Desktop.Core.dll
-* ArcGIS.Desktop.Mapping.dll
-
-
+Mapping functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Mapping assembly. The ArcGIS.Desktop.Mapping namespace provides classes and members to author maps. This includes creating maps, opening web maps in ArcGIS Online, adding content—such as layers—to maps, creating and editing symbols, assigning renderers to layers, and supporting map annotation and dynamic labeling. The ArcGIS.Desktop.Mapping namespace also provides the ability to manage styles and style items in an ArcGIS Pro project.
 
 ```
 Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/20/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- * [Creating and displaying maps](#creating-and-displaying-maps)
+ * [Map class](#map-class)
+    * [Creating and displaying maps](#creating-and-displaying-maps)
+    * [Retrieving and displaying existing maps](#retrieving-and-displaying-existing-maps)
+    * [Creating basemaps](#creating-basemaps)
     * [Working with web maps](#working-with-web-maps)
-    * [Creating basemaps](#create-basemaps)
  * [Map metadata](#map-metadata)
  * [Generating Offline Maps](#generating-offline-maps)
     * [Taking Map Content Offline](#taking-map-content-offline)
     * [Synchronizing and Removing Replicas](#synchronizing-and-removing-replicas)
  * [Working with MapMembers](#working-with-mapmembers)
     * [MapMember metadata](#mapmember-metadata)
- * [Working with layers](#working-with-layers)
- * [Working with feature layers](#working-with-feature-layers)
+ * [Working with Layers](#working-with-layers)
+ * [Working with Feature Layers](#working-with-feature-layers)
     * [Renderers](#renderers)
     * [Labeling](#labeling)
- * [Working with raster layers](#working-with-raster-layers)
- * [Working with mosaic layers](#working-with-mosaic-layers)
- * [Working with image service layers](#working-with-image-service-layers)
+ * [Working with Raster Layers](#working-with-raster-layers)
+ * [Working with Mosaic Layers](#working-with-mosaic-layers)
+ * [Working with Image Service Layers](#working-with-image-service-layers)
    * [Colorizers](#colorizers)
- * [Working with tables](#working-with-tables)
+ * [Working with Elevation Surface Layers](#working-with-elevation-surface-layers)
+ * [Working with Tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
- * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
+ * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
+ * [SelectionSet](#selectionset)
  * [Display Filters](#display-filters)
     * [Modifying Display Filters](#modifying-display-filters)
  * [Replacing data sources](#replacing-data-sources)
+ * [Display and Feature Cache](#display-and-feature-cache)
  * [Styles](#styles)
     * [Favorite Style](#favorite-style)
     * [Upgrading styles](#upgrading-styles)
-    * [Working with style items](#style-item)
+    * [Style Items](#style-items)
  * [Creating and editing symbols](#creating-and-editing-symbols)
  * [Using symbols with renderers](#using-symbols-with-renderers)
  * [Device Location API, GNSS/GPS Data](#device-location-api-gnssgps-data)
     * [Connect to a GNSS device](#connect-to-a-gnss-device)
     * [Accessing GNSS data](#accessing-gnss-data)
-    * [Create features using GNSS data](#create-features-using-gnss-data)
     * [Interacting with the map](#interacting-with-the-map)
+ * [Map Tray Buttons](#map-tray-buttons)
  * [UI controls](#ui-controls)
     * [Coordinate System Picker](#coordinate-system-picker)
     * [Coordinate System Details](#coordinate-system-details)
     * [Symbol Searcher Control](#symbol-searcher-control)
     * [Symbol Picker Control](#symbol-picker-control)
     * [Color Picker Control](#color-picker-control)
-    * [Query Builder](#query-builder)
-    * [Geocode](#geocode-control)
+    * [Query Builder Control](#query-builder-control)
+    * [Geocode Control](#geocode-control)
 
-## Creating and displaying maps
-The `Map` object is the primary object used for the organization of geographic data in ArcGIS Pro. It is a container of layers and stand-alone tables. Typical tasks with a map object include adding a new layer, changing the spatial reference, obtaining the currently selected features, and managing spatiotemporal bookmarks. To view and interact with maps or features, use the `MapView` object.
+## Map Class
+The [Map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11850.html) class is the primary object used for the organization of geographic data in ArcGIS Pro. It is a container of layers and stand-alone tables. The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers and stand-alone tables. Typical tasks with the `Map` object include adding a new layer, setting a basemap, changing the spatial reference, obtaining the currently selected features and elements and managing spatio-temporal bookmarks. 
 
-You can use the `Map` object to access the map and the data it contains. The `Map` object is a primary point for customization tasks because it not only manages layers of data, but it is also a view and has to manage the drawing of its data. Typical tasks with the `Map` object include adding a new layer, setting a basemap, changing the spatial reference, and obtaining the currently selected features and elements.
+Within the application, existing maps appear in the Catalog pane as individual project items, or as open views. Map views are associated with a single map. You can have multiple views for a single map. For a project, only one view can be active at a time. The active view may, or may not be a map view.  
 
-The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers. Layers can, if required, handle drawing operations for their associated data, but it is more common for layers to have an associated renderer object. The properties of the renderer object control how the data is displayed in the map. Renderers use symbols for the actual drawing—the renderer matches a particular symbol with the properties of the entity that is to be drawn.
-
-Because of the asynchronize nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. To create a map object, you need to use methods from `MapFactory.Instance`. Methods such as `MapFactory.Instance.CreateMap()` add the newly created map into the current project. You do not need to write additional code for adding a map to a project.
+### Creating and displaying maps
+Because of the asynchronous nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. Use the [MapFactory.Instance.CreateMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11914.html) method to create and add the newly created map into the current project. .
 
 ```c#
 // create a new map with an ArcGIS Online basemap
-Map map = MapFactory.Instance.CreateMap("World Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Streets);
+QueuedTask.Run(( )=> 
+{
+  Map map = MapFactory.Instance.CreateMap(
+      "World Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Streets);
+  ...
+}
 ```
+
+At the conclusion of the MapFactory.Instance.CreateMap(), a map has been created and added to the Maps folder collection in the Catalog window, however the map has not been opened. To open a map, create a [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html) to host the map using [`FrameworkApplication.Panes.CreateMapPaneAsync(map)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11256.html). The map view pane will open and display its associated map. The TOC will be populated with the map content. 
+
+```c#
+// create and open a new map
+Map world_map = await QueuedTask.Run(() =>
+{
+  // create a new map with an ArcGIS Online basemap
+  Map map = MapFactory.Instance.CreateMap(
+        "World Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Streets);
+
+  return map;
+});
+//should be called on the UI
+await ProApp.Panes.CreateMapPaneAsync(world_map);
+```
+
+&#42;CreateMapPaneAsync should be called on the UI thread.
+
+### Retrieving and displaying existing maps
+To retrieve a map stored in a project (and open it) use [`Project.Current.GetItems<T>()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [MapProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11937.html). Use LINQ to filter the returned collection to just the map item you are looking for. Next, call mapProjectItem.GetMap() to retrieve the map and load it. The map, once retrieved, can be passed to FrameworkApplication.Panes.CreateMapPaneAsync to open the map.
 
 ```c#
 // open an existing map 
 var mapProjectItems = Project.Current.GetItems<MapProjectItem>();
 var mapProjectItem = mapProjectItems.FirstOrDefault(mpi => mpi.Name.Equals("World Map"));
-Map map = mapProjectItem.GetMap();
-ProApp.Panes.CreateMapPaneAsync(map);
+await QueuedTask.Run(async () =>
+{
+  Map map = mapProjectItem.GetMap();
+  await ProApp.Panes.CreateMapPaneAsync(map);
+});
+
 ```
+
+Once a map is open and a map view is the active view, addins can use the application context via the [MapView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12030.html) static property to get a handle to the current active map view (or null if there is no active map view) and MapView.Active.Map to access the map:
 
 ```c#
 // access the currently active map
@@ -89,45 +120,53 @@ Map map = MapView.Active.Map;
 
 ```c#
 // set or change the basemap layer of the active map
-Map map = MapView.Active.Map;
-map.SetBasemapLayers(Basemap.Gray);
+QueuedTask.Run(() => 
+{
+  Map map = MapView.Active.Map;
+  map.SetBasemapLayers(Basemap.Gray);
+});
+```
+
+### Creating basemaps
+A `basemap` is a non-editable layer that provides background, or reference information, in your map. It is typically designed to provide a visual reference for other layers to help orient the user of the map. Aerial imagery, terrain, and streets from ArcGIS Online are examples of basemap layers you can add to your map. In addition, you can create custom basemap layers for your project by creating a map of basemap type and authoring it as if it were a regular map. The map appears in the basemap layer gallery on the ribbon as well as in the Catalog pane with a different icon.
+
+```c#
+// create custom basemap in your current project
+Map map = await QueuedTask.Run(() =>
+{
+  Map basemap = MapFactory.Instance.CreateLocalBasemap("My basemap");
+  // create and add layer to the basemap using LayerFactory.Instance
+  string url = @"c:\temp\roads.shp"; 
+  Uri uri = new Uri(url);
+  Layer lyr = LayerFactory.Instance.CreateLayer(uri, basemap);
+
+  return basemap;
+});
 ```
 
 ### Working with web maps
 ArcGIS Pro supports seamless integration with ArcGIS Online or your organization portal. You can add and open an existing web map in your project, add an existing portal layer item to a map, or publish a map from your project as a web map to share within your organization or with a wider audience.
 
-
-### Create basemaps
-A `basemap` is a non-editable layer that provides background, or reference information, in your map. It is typically designed to provide a visual reference for other layers to help orient the user of the map. Aerial imagery, terrain, and streets from ArcGIS Online are examples of basemap layers you can add to your map. In addition, you can create custom basemap layers for your project by creating a map of basemap type and authoring it as if it were a regular map. The map appears in the basemap layer gallery on the ribbon as well as in the Content pane with a different icon.
-
-```c#
-// create custom basemap in your current project
-Map basemap = MapFactory.Instance.CreateMap("My basemap", MapType.Basemap);
-// create and add layer to the basemap using LayerFactory.Instance
-string url = @"c:\temp\roads.shp"; 
-Uri uri = new Uri(url);
-Layer lyr = LayerFactory.Instance.CreateLayer(uri, basemap);
-```
-
 ## Map Metadata
 
-Map implements the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to its metadata&#42;. Map metadata is saved with the map in the .aprx. Metadata retrieved from the map will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that what the rules associated with the current metadata style are met when editing metadata.
+Map implements the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to its metadata&#42;. Map metadata is saved with the map in the .aprx. Metadata retrieved from the map will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
  //Supports access and update of metadata
- public interface IMetadataInfo {
+ public interface IMetadataInfo 
+ {
    // Returns true if the metadata can be edited otherwise false
    bool GetCanEditMetadata();
-  // Returns the xml formatted metadata
-  string GetMetadata();
- //Set the metadata xml. The requirements of the current style
- //should be met
- void SetMetadata(string metadataXml);
-}
+   // Returns the xml formatted metadata
+   string GetMetadata();
+   // Set the metadata xml. The requirements of the current style
+   //should be met
+   void SetMetadata(string metadataXml);
+ }
 ```
 
-In this example, the map metadata is retrieved and "set" without any changes if the map metadata is editable. As a minimum, for map metadata to be editable, the project access permissions must be read/write.
+In this example, the map metadata is retrieved and "set" without any changes if the map metadata is editable. For map metadata to be editable, at a minimum the project access permissions must be read/write.
 
 ```cs
  var map = MapView.Active.Map; //Assume null check...
@@ -146,12 +185,12 @@ In this example, the map metadata is retrieved and "set" without any changes if 
 
 ## Generating Offline Maps
 
-Maps in Pro containing sync-enabled feature service content can be taken "offline". Offline content refers to content that can be accessed in the map even in the absence of a network connection. Taking a map offline  requires generating a local copy, or replica, of the feature service content and, optionally, exporting any relevant raster and/or vector tile cache content to the local machine as well. 
+Maps in Pro containing sync-enabled feature service content can be taken "offline". Offline content refers to content that can be accessed in the map even in the absence of a network connection. Taking a map offline requires generating a local copy, (or replica), of the feature service content and, optionally, exporting any relevant raster and/or vector tile cache content to the local machine as well. 
 
 Once on the local machine, offline feature service content can be edited and sync'd back with the service. Synchronization via the API is currently limited to bi-directional [synchronization](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-synchronization.htm) meaning that any pending changes (saved edits since the last sync) on the client are pushed to the service and any pending changes on the service (any edits and/or changes sync'd with the parent from other child replicas) are pulled to the client within a single synchronization call in the API. 
-Underlying replica(s) generated by the API are [two-way](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/replication-types.htm) replicas. When editing is finished or the client replicas are to be discarded, the replicas can be unregistered on the service. The relevant operations in the API to create, sync, and remove replicas as well as to export tile cache content are exposed via the [GenerateOfflineMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72584.html) and associated classes in the `ArcGIS.Desktop.Mapping.Offline` namespace.
+Underlying replica(s) generated by the API are [two-way](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/replication-types.htm) replicas. When editing is finished or the client replicas are to be discarded, the replicas can be unregistered on the service. The relevant operations in the API to create, sync, and remove replicas as well as to export tile cache content are exposed via the [GenerateOfflineMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72584.html) and associated classes in the `ArcGIS.Desktop.Mapping.Offline` namespace.
 
-Documentation on equivalent Pro UI functionality can be found in [Take a map offline](https://pro.arcgis.com/en/pro-app/latest/help/projects/take-a-map-offline.htm). [Work with offline maps and branch versioned data](https://enterprise.arcgis.com/en/server/latest/publish-services/windows/offline-maps-and-branch-versioned-data.htm) in the ArcGIS Server documentation may also be helpfull. Properties of the local replicas, created when a map is taken offline, can also be reviewed via the [Pro UI replica management capabilities](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/a-quick-tour-of-replica-management.htm). 
+Documentation on equivalent Pro UI functionality can be found in [Take a map offline](https://pro.arcgis.com/en/pro-app/latest/help/projects/take-a-map-offline.htm). The additional [Work with offline maps and branch versioned data](https://enterprise.arcgis.com/en/server/latest/publish-services/windows/offline-maps-and-branch-versioned-data.htm) in the ArcGIS Server documentation may also be helpfull. Properties of the local replicas, created when a map is taken offline, can also be reviewed via the [Pro UI replica management capabilities](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/a-quick-tour-of-replica-management.htm). 
 
 ### Taking Map Content Offline
 
@@ -178,75 +217,81 @@ At the conclusion of a `GenerateReplicas` call, feature layers sourced on the sy
 
 The quality/detail of the exported tile cache is controlled via a **_MaximumUserDefinedScale_** property set on the `ExportTileCacheParams` passed into "Export". The `MaximumUserDefinedScale` is compared against the respective Level Of Details, LODs, for the given raster or vector tile service, to determine which LOD (within the specified extent) will be exported. The chosen LOD will be the maximum (coarsest) LOD possible that contains the specified scale. To get a list of available scales, relevant to the available LODs of the raster and/or vector tile cache content, addins can call `GetExportRasterTileCacheScales(map, extent)` and `GetExportVectorTileCacheScales(map, extent)` respectively. `MaximumUserDefinedScale` should be selected from one of the scales in the list. The first scale in the given list represents the most detailed LOD available, the last scale in the list represents the coarsest, or least detailed LOD available. 
 
-LOD increases with decreasing `MaximumUserDefinedScale` value, however, so too does the number of tiles (covering the area to be exported). If the combined size of the exported tiles exceeds 1 or 2 GBs (or less if network speed is poor), then export can take **minutes**. `MaximumUserDefinedScale` **_and_** the export extent parameters should be set accordingly. Note: The extent used to determine the list of scales should be the same extent that is used for the export.
+LOD increases with decreasing `MaximumUserDefinedScale` values, however, so too does the number of tiles (covering the area to be exported). If the combined size of the exported tiles exceeds 1 or 2 GBs (or less if network speed is poor), then export can take **minutes**. `MaximumUserDefinedScale` **_and_** the export extent parameters should be set accordingly. Note: The extent used to determine the list of scales should be the same extent that is used for the export.
 
 Both the `GenerateReplicaParams` and `ExportTileCacheParams` classes contain a `DestinationFolder` property that is used to determine the output location to which the replica and/or exported tile package(s) will be copied. If the property is left blank, the destination folder defaults to whatever is the current Offline Maps location specified for the current project. Typically, this is the current project folder. Specifying a folder that does not exist will throw an `ArgumentException`. 
 
 The following code example illustrates how to take map content offline:
-
 
 ```cs
 
   var extent = MapView.Active.Extent;
   var map = MapView.Active.Map;
 
-  await QueuedTask.Run(()=> {
+  await QueuedTask.Run(() => 
+  {
     
-     //Check map for sync-enabled content
-     var canGenReplicas = GenerateOfflineMap.Instance.GetCanGenerateReplicas(map);
-     if (canGenReplicas) {
+    //Check map for sync-enabled content
+    var canGenReplicas = GenerateOfflineMap.Instance.GetCanGenerateReplicas(map);
+    if (canGenReplicas) 
+    {
 
-        //Calling GenerateReplicas on a map with no sync-enabled content throws
-        //an InvalidOperationException.
-        GenerateOfflineMap.Instance.GenerateReplicas(map, new GenerateReplicaParams() {
-           //The area to be exported
-           Extent = extent,//clip extent - must be in the same SR as the map
+      //Calling GenerateReplicas on a map with no sync-enabled content throws
+      //an InvalidOperationException.
+      GenerateOfflineMap.Instance.GenerateReplicas(map, new GenerateReplicaParams() 
+      {
+        //The area to be exported
+        Extent = extent,//clip extent - must be in the same SR as the map
 
-           //Note: DestinationFolder is _not_ set in this case. Therefore it will default 
-           //to the current offline maps location set in the project properties UI. If 
-           //none is set, it defaults to the current project folder
-         });
-      }
+        //Note: DestinationFolder is _not_ set in this case. Therefore it will default 
+        //to the current offline maps location set in the project properties UI. If 
+        //none is set, it defaults to the current project folder
+      });
+    }
 
-      //Check for raster tile cache content
-      var canExport = GenerateOfflineMap.Instance.GetCanExportRasterTileCache(map);
-      if (canExport) {
+    //Check for raster tile cache content
+    var canExport = GenerateOfflineMap.Instance.GetCanExportRasterTileCache(map);
+    if (canExport) 
+    {
 
-         //Get a list of available scales. Calling this method on a map with no raster
-         //tile cache content returns an empty list
-         var scales = GenerateOfflineMap.Instance.GetExportRasterTileCacheScales(map, extent);
-         var max_scale = scales[scales.Count() - 1];//pick a scale - in this case the coarsest
+      //Get a list of available scales. Calling this method on a map with no raster
+      //tile cache content returns an empty list
+      var scales = GenerateOfflineMap.Instance.GetExportRasterTileCacheScales(map, extent);
+      var max_scale = scales[scales.Count() - 1];//pick a scale - in this case the coarsest
                                                     //so the fastest but least detail
 
-         //Export the raster tile caches in the map. Calling ExportRasterTileCache on a map
-         //with no raster tile cache content will throw an InvalidOperationException
-         GenerateOfflineMap.Instance.ExportRasterTileCache(map, new ExportTileCacheParams() {
+      //Export the raster tile caches in the map. Calling ExportRasterTileCache on a map
+      //with no raster tile cache content will throw an InvalidOperationException
+      GenerateOfflineMap.Instance.ExportRasterTileCache(map, new ExportTileCacheParams() 
+      {
 
-           Extent = extent,//clip extent - must be in the same SR as the map
-           MaximumUserDefinedScale = max_scale, //Controls the exported LOD 
-                                                //(and, hence, download performance)
-           DestinationFolder = @"C:/Data/Exports" //target folder - must exist
-          });
-      }
+        Extent = extent,//clip extent - must be in the same SR as the map
+        MaximumUserDefinedScale = max_scale, //Controls the exported LOD 
+                                             //(and, hence, download performance)
+        DestinationFolder = @"C:/Data/Exports" //target folder - must exist
+       });
+    }
 
-      //Check for vector tile cache content
-      canExport = GenerateOfflineMap.Instance.GetCanExportVectorTileCache(map);
-      if (canExport) {
+    //Check for vector tile cache content
+    canExport = GenerateOfflineMap.Instance.GetCanExportVectorTileCache(map);
+    if (canExport) 
+    {
 
-         //Get a list of available scales. Calling this method on a map with no vector
-         //tile cache content returns an empty list
-         scales = GenerateOfflineMap.Instance.GetExportVectorTileCacheScales(map, extent);
-         max_scale = scales[scales.Count() - 1];//pick a scale - in this case the coarsest
+      //Get a list of available scales. Calling this method on a map with no vector
+      //tile cache content returns an empty list
+      var scales = GenerateOfflineMap.Instance.GetExportVectorTileCacheScales(map, extent);
+      var max_scale = scales[scales.Count() - 1];//pick a scale - in this case the coarsest
 
-         //Export the vector tile caches in the map. Calling ExportVectorTileCache on a map
-         //with no vector tile cache content will throw an InvalidOperationException
-         GenerateOfflineMap.Instance.ExportVectorTileCache(map, new ExportTileCacheParams() {
+      //Export the vector tile caches in the map. Calling ExportVectorTileCache on a map
+      //with no vector tile cache content will throw an InvalidOperationException
+      GenerateOfflineMap.Instance.ExportVectorTileCache(map, new ExportTileCacheParams() 
+      {
 
-           Extent = extent,//clip extent - must be in the same SR as the map
-           MaximumUserDefinedScale = max_scale,
-           DestinationFolder = @"C:/Data/Exports"
-          });
-      }
+        Extent = extent,//clip extent - must be in the same SR as the map
+        MaximumUserDefinedScale = max_scale,
+        DestinationFolder = @"C:/Data/Exports"
+       });
+    }
   });
 
 ```
@@ -286,7 +331,6 @@ To remove the local replicas from the map (as well as the corresponding database
 
 Any pending changes saved in the local replica will _not_ be synchronized with the parent when performng the `RemoveReplicas`. To synchronize any pending changes, addins should save (or discard) any unsaved edits and call `SynchronizeReplicas` first.
 
-
 ```cs
 
   var map = MapView.Active.Map;
@@ -309,14 +353,13 @@ Any pending changes saved in the local replica will _not_ be synchronized with t
      }
   });
 
-
 ```
 
 &#42;`GetCanRemoveReplicas` does not detect if local sync replicas present in the map have already been unregistered. Calling `RemoveReplicas` on previously unregistered replica content results in a no-op.
 
 ## Working with MapMembers  
 
-`MapMember` is an abstract class and represents items contained within a map. It contains common methods and properties that are shared by layers and stand-alone tables. The `Layer` and `StandaloneTable` classes inherit from the `MapMember` class. To get a list of available layers and stand-alone tables in a map, use the `Map.Layers` and `Map.StandaloneTables` properties. The result from `Map.Layers` maintains the group layer structure. Should you need to get a list without group layers hierarchy, use `Map.GetLayersAsFlattenedList()` method.
+`MapMember` is an abstract class and represents items contained within a map. It contains common methods and properties that are shared by layers and stand-alone tables. The `Layer` and `StandaloneTable` classes inherit from the `MapMember` class. To get a list of available layers and stand-alone tables in a map, use the `Map.Layers` and `Map.StandaloneTables` properties. The results from these properties maintains any group layer structure; use the `Map.GetLayersAsFlattenedList()` or `Map.GetStandaloneTablesAsFlattenedList()` methods to get a list without group layer hierarchy.
 
 ```
 //Generic MapMember class hierarchy
@@ -335,16 +378,35 @@ Any pending changes saved in the local replica will _not_ be synchronized with t
 AnnotationLayer    FeatureLayer  RasterLayer  ImageServiceLayer    GroupLayer  MosaicLayer  (etc.)
 ```
 
-To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. The `FindLayer` method is a member of the `ILayerContainer` interface, which is implemented by `GroupLayer` and `CompositeLayer`, so you can find a layer from a map or a composite layer.  Use the 'FindLayers' or 'FindStandaloneTables' methods to find layers or standalone tables by name.
+To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. There is also a 'FindLayers' and 'FindStandaloneTables' method to find layers or standalone tables by name.  Because the map supports nested grouping of layers and standalone tables use the `GetLayersAsFlattenedList` and `GetStandaloneTablesAsFlattenedList` methods to recursively obtain the layers and standalone tables from the map. The GroupLayer and CompositeLayer classes provide similar methods to find layers and standalone tables within that context. 
 
-These functions do not support partial searches, but you can achieve that by using the .NET lambda expression.
+These functions do not support partial searches, but you can achieve that by using the .NET lambda expression.  You can also use the `OfType<T>` construct to restrict the return list to layers of a specified type.  A number of examples are below. 
+
 ```c#
 //find all layers from the active map that contain 'world' in their name
 Map map = MapView.Active.Map;
 IEnumerable<Layer> layers = map.GetLayersAsFlattenedList().Where(l => l.Name.Contains("world"));
+
+// find the layer with the specified Uri from the map
+Layer layer = map.FindLayer(layerURI);
+
+// find the standalone table with the specified name from the map
+StandaloneTable table = map.FindStandaloneTables(tableName);
+
+// find the first group layer in the map
+GroupLayer groupLayer = map.GetLayersAsFlattenedList().OfType<GroupLayer>().FirstOrDefault();
+
+// find the layers and standalone tables from the group Layer
+var layers = groupLayer.Layers;
+var tables = groupLayer.StandaloneTables;
+
+// find all layers standalone tables from a group layer (recursively)
+var layers = groupLayers.GetLayersAsFlattenedList();
+var tables = groupLayer.GetStandaloneTablesAsFlattenedList();
+
 ```
 
-To get the selected layers or tables, you need to use MapView class, not Map.
+To get the layers or tables highlighted (selected) in the TOC, you need to use the MapView class, not Map.
 ```c#
 MapView mapView = MapView.Active;
 IReadOnlyList<Layer> selectedLayers = mapView.GetSelectedLayers();
@@ -353,9 +415,9 @@ IReadOnlyList<StandaloneTable> selectedTables = mapView.GetSelectedStandaloneTab
 
 ### MapMember metadata
 
-Layers and standalone tables implement the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to their metadata&#42;. By default, new map layers and tables created by adding a data source to the map reference will utilize the metadata associated with the underlying _data source_. For example, when a new feature layer is added to a map, the feature layer will use the feature class metadata by default. Layer and table metadata can be switched between their own (independent) full metadata and (dependent) data source metadata via the [IMetadataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic30930.html) interface. MapMember metadata being accessed off the source is **read-only** and `mapMember.GetCanEditMetadata()` will return **false**.
+Layers and standalone tables implement the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to their metadata&#42;. By default, new map layers and tables created by adding a data source to the map reference will utilize the metadata associated with the underlying _data source_. For example, when a new feature layer is added to a map, the feature layer will use the feature class metadata by default. Layer and table metadata can be switched between their own (independent) full metadata and (dependent) data source metadata via the [IMetadataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30930.html) interface. MapMember metadata being accessed off the source is **read-only** and `mapMember.GetCanEditMetadata()` will return **false**.
 
-MapMember metadata is saved with the map member in the .aprx. Metadata will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that what the rules associated with the current metadata style are met when editing metadata.
+MapMember metadata is saved with the map member in the .aprx. Metadata will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
@@ -410,22 +472,23 @@ In this example, a layer's metadata is retrieved and "set" without any changes i
 &#42; _Sub_layers do **not** support metadata. Check the `layer.SupportsMetadata` property for true|false depending on whether metadata is supported or not. Sublayers include: AnnotationSubLayer, ServiceCompositeSubLayer, ServiceSubLayer, and WMSSubLayer. Attempting to access metadata off a sublayer (where SupportsMetadata is false) will throw a `NotSupportedException`.
 
 
-## Working with layers
-Layers display geographic information on a map. A layer does not store the actual geographic data; rather, it references the data contained in shapefiles, geodatabases, images, and so on, then defines how to display this geographic data. Most often, a layer references to a single shapefile, table, or a view in the database. Sometimes the source of a layer is a joined table made of two or more tables. Some layers do not refer to geographic data. For example, a `GroupLayer` refers to other layers, and an `AnnotationLayer` stores text or graphic elements.
+## Working with Layers
+Layers display geographic information on a map. A layer does not store the actual geographic data; rather, it references the data contained in shapefiles, geodatabases, images, and so on, then defines how to display this geographic data. Most often, a layer references a single shapefile, table, or a view in the database. Sometimes the source of a layer is a joined table made of two or more tables. Some layers do not refer to geographic data. For example, a `GroupLayer` refers to other layers, and an `AnnotationLayer` stores text or graphic elements.
 
 Each type of layer object represents different types of data. Examples of layer objects include the following:
 * FeatureLayer
 * RasterLayer
 * GroupLayer
-
-All layers inherit from an abstract class called `Layer`, which inherits from `MapMember`. Layers do not have a public constructor; you cannot create them with a `new` keyword. Instead, you need to use one of the methods from `LayerFactory.Instance` to create one. The `LayerFactory.Instance` provides methods, such as `CreateLayer()`, to create any layer and returns an object of `Layer` type or a method such as `CreateFeatureLayer()` or `CreateGroupLayer()` to create specific layers such as `FeatureLayer` or `GroupLayer` respectively.
+* FeatureSceneLayer
+* StreamLayer
+* Graphicslayer
 
 Layer create methods allow you to use the following:
 * Local or shared paths to shapefiles, FeatureClasses, and so on
 * URLs to map or feature services
 * `Item` objects
 
-A layer must be part of a `LayerContainer`. Therefore you need to pass in a LayerContainer (for example, a map or a group layer that implements the `ILayerContainer` interface) to the create method.
+All layers inherit from an abstract class called `Layer`, which inherits from `MapMember`. Layers do not have a public constructor; you cannot create them with a `new` keyword. Instead, you need to use one of the methods from `LayerFactory.Instance` to create one. The `LayerFactory.Instance` provides a few CreateLayer methods; the first allows you to simply specify the path to the data.
 
 ```c#
 //create a layer from a shapefile
@@ -445,23 +508,63 @@ string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
 Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(urlLyrx), grpLayer);
 ```
 
+However, perhaps you need more control when creating the layer in order to set certain prroperties prior to adding the layer to the map. For example you may wish to add a layer to a map but have it invisible by default. The `LayerCreationParams` class was created with this purpose and can be used in conjunction with the `LayerFactory.Instance.CreateLayer<T>(LayerCreationParams, ILayerContainerEdit)` method.  There are many types of LayerCreationParams each with properties specific to that layer type.  For example the FeatureLayerCreationParams allow you to also set the DefinitionQuery and Renderer prior to adding the layer.  
 
-When creating a layer, there may be certain parameters you wish to set prior to adding it to the map.  The `LayerCreationParams` class was created with this purpose. For example you may wish to add a layer to a map but have it invisible by default.  
+Below are some examples of this particular CreateLayer call. Note the use of the Template in the calls which matches the usage of a specific descendent of the LayerCreationParams class. 
 
 ```c#
+
+// create a layer from a uri
+//    set the name and visibility
 var uri = new Uri(@"c:\MyDataConnections\MySDE.sde\LANDUSE_polygon");
 var createParams = new LayerCreationParams(uri)
 {
    Name = "Landuse",
    IsVisible = false,
 };
+Layer layer = LayerFactory.Instance.CreateLayer<Layer>(createParams, MapView.Active.Map);
 
-var layer = LayerFactory.Instance.CreateLayer<Layer>(createParams, MapView.Active.Map);
+
+// create a layer from a feature class
+//    use the FeatureLayerCreationParams since I want to 
+//    set name, visibility and definition query
+var featureCreateParams = new FeatureLayerCreationParams(featureClass)
+{
+  Name = "Cities",
+  IsVisible = false,
+  DefinitionQuery = new DefinitionQuery("My Query", "ObjectID > 3"), 
+};
+// use the FeatureLayer template to match the FeatureLayerCreationParams
+FeatureLayer featurelayer = 
+         LayerFactory.Instance.CreateLayer<FeatureLayer>(featureCreateParams, MapView.Active.Map);
+
+
+// create a group layer - use GroupLayerCreationParams
+//     set the name and scale
+var groupCreateParams = new GroupLayerCreationParams()
+{
+  Name="GroupLayer", 
+  MinimumScale = 1000, 
+  MaximumScale = 1000000,
+};
+// use GroupLayer to match GroupLayerCreationParams
+GroupLayer grouplayer = 
+       LayerFactory.Instance.CreateLayer<GroupLayer>(groupCreateParams, MapView.Active.Map);
+
+
+// create a graphics layer
+//    set the name
+var graphicscreateParams = new GraphicsLayerCreationParams()
+{
+  Name = "My Graphics Layer",
+};
+GraphicsLayer graphicsLayer = 
+    LayerFactory.Instance.CreateLayer<GraphicsLayer>(graphicscreateParams, MapView.Active.Map);
 ```
 
-Note the use of the Template `<Layer>` in the above `CreateLayer` call. 
+Note, you can also use the `Layerfactory.Instance.CreateGroupLayer` to create a GroupLayer. 
 
-Map Notes can be added to the map.  Map Notes are available as a collection of layer template packages. Each of these Map Notes can be addded to the map as an "item" object using the LayerCreationParams.
+Map Notes can be added to the map.  Map Notes are available as a collection of layer template packages. Each of these Map Notes can be added to the map as an "item" object using the LayerCreationParams.
 
 ```cs
 //Gets the collection of layer template packages installed with Pro for use with maps
@@ -479,58 +582,54 @@ foreach (var item in items)
 }
 ```
 
-## Working with feature layers
-A FeatureLayer is a layer that is based on vector geographic data, which is typically a geodatabase, shapefile feature class, or sublayer off a map or feature service. It allows you to draw and/or edit the underlying features. A `DefinitionQuery` can be used to draw a subset of all features.
+## Working with Feature Layers
+A FeatureLayer is a layer that is based on vector geographic data, which is typically a geodatabase, shapefile feature class, or sublayer off a map or feature service. It allows you to draw and/or edit the underlying features. A `DefinitionQuery` can be used to draw a subset of all features. You can also define a `RendererDefinition` to display the data with the desired symbology instead of with the default symbology.
+
+As shown above, use the LayerFactory.Instance.CreateLayer methods to create feature layers. Here are some code snippets. 
 
 ```c#
 //create a feature layer to ONLY cities in California
-FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(new Uri(strUri), map);
+FeatureLayer flyr = LayerFactory.Instance.CreateLayer(new Uri(strUri), map) as FeatureLayer;
 flyr.SetDefinitionQuery("state_name = 'California'");
-```
 
-`LayerFactory.Instance.CreateFeatureLayer()` allows you to pass in a `RendererDefinition` to create a feature layer with the desired symbology instead of with the default symbology.
 
-```c#
-//create a feature layer with a graduated color renderer on a numeric field
-RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
-FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(uri, myMap, layerName: "Population Density", rendererDefinition: rd);
-```
-
-You can also accomplish the same using the CreateLayer call with the `FeatureLayerCreationParams` class. 
-
-```c#
-RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
-
-var createParams = new FeatureLayerCreationParams(uri)
+// or use the FeatureLayerCreationParams
+var featureCreateParams = new FeatureLayerCreationParams(new Uri(strUri))
 {
-   Name = "Population Density",
-   RendererDefinition = rd
+  Name = "States",
+  DefinitionQuery = new DefinitionQuery("California State", "state_name = 'California'"), 
 };
-
-FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams, myMap);
+// use the FeatureLayer template to match the FeatureLayerCreationParams
+FeatureLayer featurelayer = 
+        LayerFactory.Instance.CreateLayer<FeatureLayer>(featureCreateParams, MapView.Active.Map);
 ```
 
-The `FeatureLayerCreationParams` class also allows you to set a `DefinitionFilter` on the layer. 
+```cs
+//create a feature layer with a graduated color renderer on a numeric field
+var featureCreateParams = new FeatureLayerCreationParams(new Uri(strUri))
+{
+  Name = "Population Density",
+  RendererDefinition = new GraduatedColorsRendererDefinition("POP10_SQMI"),  
+};
+// use the FeatureLayer template to match the FeatureLayerCreationParams
+FeatureLayer featurelayer = 
+     LayerFactory.Instance.CreateLayer<FeatureLayer>(featureCreateParams, MapView.Active.Map);
+```
 
 ```c#
+//create a feature layer with a graduated color renderer and a definition query
 RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
-
 var createParams = new FeatureLayerCreationParams(uri)
 {
    Name = "Population Density",
    RendererDefinition = rd,
-   DefinitionFilter = new CIMDefinitionFilter()
-   {
-     DefinitionExpression = "POP > 1000",
-     Name = "Population greater than 1000"
-   }
+   DefinitionQuery = new DefinitionQuery("Population greater than 1000", "POP > 1000"), 
 };
-
 FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams, myMap);
 ```
 
 ### Renderers
-Renderers are objects that store symbolization for feature layers and draw this data based on the stored symbolization rules. To create a renderer in ArcGIS Pro, it is recommended that you create a `RendererDefinition` and delegate the task to a feature layer by calling the `CreateRenderer` method. You get a `CIMRenderer` object. If you need to, you can modify that and assign it to the feature layer by calling the `SetRenderer` method. You can get hold of the current renderer assigned to a feature layer—for example, if you want to modify a symbol used in the renderer—by calling the `GetRenderer` method.
+Renderers are objects that store symbolization for feature layers and draw this data based on the stored symbolization rules. To create a renderer in ArcGIS Pro, it is recommended that you create a `RendererDefinition`, call the `CreateRenderer` method which returns a `CIMRenderer` object. If you need to, you can modify that before assigning it to the feature layer by calling the `SetRenderer` method. You can get hold of the current renderer assigned to a feature layer—for example, if you want to modify a symbol used in the renderer—by calling the `GetRenderer` method.
 
 ```c#
 //assign a graduated color renderer with 6 breaks and exclusion clause
@@ -549,36 +648,39 @@ CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
 
-There are more examples of Renderers in the [Map Authoring](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
+There are more examples of Renderers in the [Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.
 
 
-## Working with raster layers
+## Working with Raster Layers
 `RasterLayer` represents an image or pixel data on disk or in a geodatabase.
 
 ```C#
 // Create a RasterLayer from an image on disk.
 string url = @"C:\Images\Italy.tif";
-RasterLayer rasterLayer = (RasterLayer)LayerFactory.Instance.CreateLayer(new Uri(url), map);
+RasterLayer rasterLayer =  LayerFactory.Instance.CreateLayer(new Uri(url), map) as RasterLayer;
 ```
 
-`LayerFactory.Instance.CreateRasterLayer()` allows you to pass in `RasterColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
+Use the `RasterLayerCreationParams` class and define the `ColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
 
 ```C#
 // Create a new stretch colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
 await QueuedTask.Run(() =>
 {
+  var rasterCreationParams = new RasterLayerCreationParams(new Uri(url));
+  rasterCreationParams.Name = layerName;
+  rasterCreationParams.MapMemberIndex = 0;
+  rasterCreationParams.ColorizerDefinition = stretchColorizerDef;
   // Create a raster layer using the colorizer definition created above.
   // Note: You can create a raster layer from a url, project item, or data connection.
-  RasterLayer rasterLayerfromURL =
-    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as RasterLayer;
+  RasterLayer rasterLayerfromURL = LayerFactory.Instance.CreateLayer<RasterLayer>(rasterCreationParams, map); 
 });
 ```
 
-## Working with mosaic layers
+## Working with Mosaic Layers
 `MosaicLayer` is a group layer that represents a mosaic dataset. A mosaic dataset is a collection of images that have been seamlessly mosaicked together so that they look like one image. The mosaic layer group layer can contain up to four different sublayers:
 
 * Boundary—Feature layer that represents the boundary of the mosaic.
@@ -598,21 +700,25 @@ FeatureMosaicSubLayer mosaicBoundarySubLayer = mosaiclayer.GetBoundaryLayer();
 // Get the Seamline sublayer of the mosaic layer.
 FeatureMosaicSubLayer mosaicSeamlineSubLayer = mosaiclayer.GetSeamlineLayer();
 ```
-`LayerFactory.Instance.CreateMosaicLayer()` allows you to pass in `RasterColorizerDefinition` to create a mosaic layer with the desired colorizer instead of with the default colorizer.
+`LayerFactory.Instance.CreateLayer()` allows you to pass in a  `RasterColorizerDefinition` to create a mosaic layer with the desired colorizer instead of with the default colorizer.
 
 ```C#
 // Create a new colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
 await QueuedTask.Run(() =>
 {
-  // Create a mosaic layer using the colorizer definition created above.
   // Note: You can create a mosaic layer from a url, project item, or data connection.
-  MosaicLayer newMosaicLayer =
-    LayerFactory.Instance.CreateMosaicLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as MosaicLayer;
+  var mosaicCreationParams = new MosaicLayerCreationParams(new Uri(url));
+  mosaicCreationParams.Name = layerName;
+  mosaicCreationParams.MapMemberIndex = 0;
+  mosaicCreationParams.ColorizerDefinition = stretchColorizerDef;
+
+  // Create a mosaic layer using the colorizer definition created above.  
+  MosaicLayer newMosaicLayer = LayerFactory.Instance.CreateLayer<MosaicLayer>(mosaicCreationParams, map);
 });
 ```
 
-## Working with image service layers
+## Working with Image Service Layers
 `ImageServiceLayer` represents pixel data coming from an image service or a mosaic dataset. Image service layers allow users to change the order in which images are mosaicked together (called the mosaic method) and how the overlapping portions of the images are displayed (called the mosaic operator). The image service layer also allows users to control the compression of the image being transmitted.
 
 ```C#
@@ -624,23 +730,28 @@ mosaicRule.MosaicMethod = RasterMosaicMethod.Center;
 isLayer.SetMosaicRule(mosaicRule);
 ```
 
-`LayerFactory.Instance.CreateRasterLayer()` allows you to pass in `RasterColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
+Use the `LayerFactory.Instance.CreateLayer()` method with a RasterLayerCreationParams to specify a `ColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
 
 ```C#
 // Create a new colorizer definition using default constructor.
 StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
 await QueuedTask.Run(() =>
 {
+  var rasterCreationParams = new RasterLayerCreationParams(new Uri(url));
+  rasterCreationParams.Name = "my image layer";
+  rasterCreationParams.MapMemberIndex = 0;
+  rasterCreationParams.ColorizerDefinition = stretchColorizerDef;
+
   // Create an image service layer using the colorizer definition created above.
   ImageServiceLayer imageServiceLayer =
-    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as ImageServiceLayer;
+            LayerFactory.Instance.CreateLayer<BasicRasterLayer>(rasterCreationParams, map) as ImageServiceLayer;
 });
 ```
 
 ### Colorizers
-Raster, mosaic, and image service layers are drawn based on properties stored in colorizers. Use the `GetColorizer` method on the raster and image service layers to get a `CIMRasterColorizer` object and make modifications accordingly. Use the `SetColorizer` method to apply the changes.
+Raster, mosaic, and image service layers are drawn based on properties stored in colorizers.  To modify a colorizer, use the `GetColorizer` method on the raster and image service layers to get a `CIMRasterColorizer` object, make modifications accordingly, then use the `SetColorizer` method to apply the changes.
 
-To create colorizers in ArcGIS Pro, it is recommended that you create a `RasterColorizerDefinition` first and then delegate the task of creating the colorizer to a raster, mosaic or image service layer by calling the `CreateColorizer` method.
+To create colorizers in ArcGIS Pro, it is recommended that you create a `RasterColorizerDefinition`, call the `CreateColorizer` method to return the CIMRasterColorizer then assign it to the layer using the SetColorizer method. 
 
 ```c#
 // Get the colorizer from the raster layer.
@@ -651,6 +762,93 @@ rasterColorizer.Contrast = -5;
 rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 // Update the raster layer with the changed colorizer.
 rasterLayer.SetColorizer(rasterColorizer);
+```
+
+## Working with Elevation Surface Layers
+Starting at 3.0, Elevation surfaces and sources are represented by the [ElevationSurfaceLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76646.html) class. An ElevationSurfaceLayer is derived from [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11534.html) and can contain zero, one or more child elevation source layers (eg a raster, TIN, etc.).  For example, the following TOC shows 3 elevation surface layers. The first is the ground elevation surface layer ("Ground") and it contains 2 elevation source layers.  The second elevation surface layer ("Surface1") contains a single elevation source layer and the third elevation surface layer ("Surface2") contains 0 elevation source layers. 
+
+![ElevationSurfaceLayers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
+
+You can retrieve the elevation surface layers in the map using `Map.GetElevationSurfaceLayers`. Note that the Map.Layers or Map.GetLayersAsFlattenedList methods will not retrieve elevation surface layers; you must use Map.GetElevationSurfaceLayers. There is an additional method `Map.GetGroundElevationSurfaceLayer` to retrieve the elevation surface layer specified as ground.  There is always only one ground elevation surface layer in the map. The individual elevation source layers are retrieved by accessing the Layers property of the ElevationSurfaceLayer class. 
+
+```cs
+ // retrieve the elevation surface layers in the map including the Ground
+ var surfaceLayers = map.GetElevationSurfaceLayers();
+
+ // retrieve the single ground elevation surface layer in the map
+ var groundSurfaceLayer = map.GetGroundElevationSurfaceLayer();
+ // determine the number of elevation sources in the ground elevation surface layer
+ int numberGroundSources = groundSurfaceLayer.Layers.Count;
+ // get the first elevation source layer from the ground elevation surface layer
+ var groundSourceLayer = groundSurfaceLayer.Layers.FirstOrDefault();
+
+```
+
+You can find a particular elevation surface layer using Map.FindElevationSurfaceLayer(LayerUri) or Map.GetElevationSurfaceLayers with a LINQ query
+
+```cs
+  var surfaceLayers = map.GetElevationSurfaceLayers();
+  var surfaceLayer = surfaceLayers.FirstOrDefault(l => l.Name == "Surface2");
+
+  var surfaceLayer = map.FindElevationSurfaceLayer(layerUri);
+```
+
+As with all the other layer types, there is an [ElevationLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76633.html) class to use with the LayerFactory.Instance.CreateLayer method to add an elevation surface layer to a map. Specify the ElevationSurfaceLayer type as the Template parameter. The surface layer will be created with an ElevationMode of ElevationMode.CustomSurface.  
+
+```cs
+  var map = MapView.Active.Map;
+
+  await QueuedTask.Run(() =>
+  {
+    string uri = "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer";
+    var createParams = new ElevationLayerCreationParams(new Uri(uri));
+    createParams.Name = "My custom elevation surface";
+    // adds a new elevation surface layer to the map with the specified elevation source
+    var eleSurfaceLayer = LayerFactory.Instance.CreateLayer<ElevationSurfaceLayer>(createParams, map);
+  });
+```
+
+To add an elevation source to an existing elevation surface layer use the same CreateLayer method, but specify the Layer type as the Template, and the elevation surface layer as the container rather than the map. 
+
+```cs
+  var surfaceLayers = map.GetElevationSurfaceLayers();
+  var surfaceLayer = surfaceLayers.FirstOrDefault(l => l.Name == "Surface2");
+
+  // surfaceLayer could also be the ground layer
+  // var surfaceLayer = map.GetGroundElevationSurfaceLayer();
+
+  await QueuedTask.Run(() =>
+  {
+    string uri = "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer";
+    var createParams = new ElevationLayerCreationParams(new Uri(uri));
+    createParams.Name = "Terrain 3D";
+    var eleSourceLayer = LayerFactory.Instance.CreateLayer<Layer>(createParams, surfaceLayer);
+  });
+```
+
+To add a new ground elevation surface layer to a map, use the MapFactory.Instance.CreateScene method. 
+
+```cs
+ //Or create a new scene from scratch with a ground elevation source
+ var scene = MapFactory.Instance.CreateScene("My scene", groundSourceUri, MapViewingMode.SceneGlobal);
+```
+
+To remove elevation surface layers from the map using the RemoveLayer, RemoveLayers or ClearElevationSurfaceLayers methods. Noe that you cannot remove the ground elevation surface layer using these calls. 
+
+```cs
+ map.RemoveLayer(surfaceLayer);//Cannot remove ground
+ map.RemoveLayers(map.GetElevationSurfaceLayers()); //Ground will not be removed
+
+ map.ClearElevationSurfaceLayers();   //Ground will not be removed
+```
+
+Remove the individual elevation source layers from an elevation surface layer by using the RemoveLayer and RemoveLayers methods from the ElevationSurfaceLayer object. 
+
+```cs
+  await QueuedTask.Run(() =>
+  {
+    eleSurfaceLayer.RemoveLayer(eleSurfaceLayer.Layers.FirstOrDefault());
+  });
 ```
 
 ## Working with Tables
@@ -672,23 +870,29 @@ For example:
  //var container =  MapView.Active.Map.GetLayersAsFlattenedList()
  //                                  .OfType<GroupLayer>().First();
 
-  QueuedTask.Run(() => {
-     //use a local path
-     var table = StandaloneTableFactory.Instance.CreateStandaloneTable(
+ QueuedTask.Run(() => 
+ {
+   // use a local path
+   var table = StandaloneTableFactory.Instance.CreateStandaloneTable(
             new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage_Table", UriKind.Absolute),container);
-     //use a URI to a feature service table endpoint
-     var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(
+
+   //use a URI to a feature service table endpoint
+   var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(
           new Uri(@"https://bexdog.esri.com/server/rest/services/FeatureServer" + "/2", UriKind.Absolute),
           container);
-     //Use an item
-     var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
-     var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, container);
 
+   //Use an item and StandaloneTableCreationParams
+   //   StandaloneTableCreationParams allows you to set name, position, DefinitionQuery
+   var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
+   var tableCreationParams = new StandaloneTableCreationParams(item);
+   tableCreationParams.Name = "Parcel Owners";
+   tableCreationParams.MapMemberPosition = MapMemberPosition.AddToTop;
+   var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(tableCreationParams, container);
  });
 
 ```
 
-Once added to the map, tables can be retrieved from their respective container and a view opened with `FrameworkApplication.Panes.OpenTablePane(...)`. OpenTablePane _must_ be called from the **UI** thread:
+Once added to the map, tables can be retrieved from their respective container.  A table view can be opened with `FrameworkApplication.Panes.OpenTablePane(...)`. Note that OpenTablePane _must_ be called from the **UI** thread:
 
 ```cs
 
@@ -709,22 +913,23 @@ Once added to the map, tables can be retrieved from their respective container a
 
 ```
 
-Tables can be moved with their container, or to another container, using the `MoveStandaloneTable` method on the respective container (map or group layer) where the "position" is specified as a zero-based index (within the target container) to which the table should be moved. Position 0 is the top of the container, position n-1 or any invalid index such as -1 would be the bottom. To move a table _between_ group layer containers, or from the map to a group layer, use the `MoveStandaloneTable(StandaloneTable table, CompositeLayerWithTables targetLayer, int position)` overload specifying the target container as the `targetLayer` parameter. 
+Tables can be moved within their container, or to another container, using the `MoveStandaloneTable` method on the respective container (map or group layer) where the "position" is specified as a zero-based index (within the target container) to which the table should be moved. Position 0 is the top of the container, position n-1 or any invalid index such as -1 would be the bottom. To move a table _between_ group layer containers, or from the map to a group layer, use the `MoveStandaloneTable(StandaloneTable table, CompositeLayerWithTables targetLayer, int position)` overload specifying the target container as the `targetLayer` parameter. 
 
-To move a table from a group layer _to_ the map is a special case. The map cannot be specified as the target container in the MoveStandaloneTable() overload, only a group layer can. Instead, simply use `map.MoveStandaloneTable(table, index)` specifying the table to be moved and the index to move it to (in the map table container). Because, in this case, the specified table is contained in a group layer but MoveStandaloneTable is being invoked on the _map_, the map is assumed to be the target container.
+To move a table from a group layer _to_ the map is a special case. The map cannot be specified as the target container in the MoveStandaloneTable() overload, only a group layer can. Instead, simply use `map.MoveStandaloneTable(table, index)` method specifying the table to be moved and the index to move it to (in the map table container). Because, in this case, the specified table is contained in a group layer but MoveStandaloneTable is being invoked on the _map_, the map is assumed to be the target container.
 
 ```cs
+//get the current map
+var map = MapView.Active.Map;//assumes non-null
 //get the first group layer that has at least one table
 var grp_layer = MapView.Active.Map.GetLayersAsFlattenedList()
    .OfType<GroupLayer>().First(g => g.StandaloneTables.Count > 0);//we assume there is one
 var grp_layer2 = ....;//get another group layer from the map
-//get the current map
-var map = MapView.Active.Map;//assumes non-null
 
 QueuedTask.Run(() =>
 {
   //move the first table in the group layer to the bottom of the container
   grp_layer.MoveStandaloneTable(grp_layer.StandaloneTables.First(), -1);
+
 
   //move the last table in the map standalone tables to a group
   //layer and place it at position 3. If 3 is invalid, the table
@@ -737,6 +942,7 @@ QueuedTask.Run(() =>
   //move a table from one group layer to another
   grp_layer.MoveStandaloneTable(table, grp_layer2, 0);//move it to group layer "2"
 
+
   //move a table from a group layer to the map standalone tables
   //collection - assumes a table called 'Earthquakes' exists - 
   //special case - call MoveStandaloneTable() on the map...
@@ -745,17 +951,18 @@ QueuedTask.Run(() =>
   map.MoveStandaloneTable(table2, 0);//will be placed at the top
 });
 
-
 ```
 
 Tables can be removed from their respective container via `RemoveStandaloneTable(...)` or, to remove multiple, via `RemoveStandaloneTables(...)`.
 
 ```cs
-  QueuedTask.Run(()=> {
+  QueuedTask.Run(()=> 
+  {
     //get the tables from the map container
     var tables = map.GetStandaloneTablesAsFlattenedList();
     //delete the first...
-    if (tables.Count() > 0) {
+    if (tables.Count() > 0) 
+    {
       map.RemoveStandaloneTable(tables.First());
       //or delete all of them
       map.RemoveStandaloneTables(tables);
@@ -797,7 +1004,7 @@ FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams
 
 ```
 
-The `LayerDocument` class provides functionality to access and modify the contents of a layer file.  Use this pattern to alter the layer file properties prior to adding it to the map.   The following example alters the visibility and symbology of a layer file before adding it to a map.
+The `LayerDocument` class provides functionality to access and modify the contents of a layer file.  Use this pattern to alter the layer file properties prior to adding it to the map. The following example alters the visibility and symbology of a layer file before adding it to a map.
 
 ```c#
 string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
@@ -857,26 +1064,120 @@ if (fLayer != null)
 
 ```
 
-## Querying features or rows using IDisplayTable
-`FeatureLayers` and `StandaloneTables` are often entry points to accessing and selecting features and data. Both of these classes implement the `IDisplayTable` interface to support accessing, querying, and selecting features or rows. `IDisplayTable` also allows you to get the field list, set or get definition query, and so on. Note that (1) all `IDisplayTable` members are available directly from the `FeatureLayer` and `StandaloneTable` classes, you do not need to cast them to the `IDiplayTable` interface, and (2) these methods work properly when dealing with joined data.
+## Querying and Selecting features or rows 
+`FeatureLayers` and `StandaloneTables` are often entry points to accessing and selecting data. Both of these classes implement the `IDisplayTable` interface to support accessing, querying, and selecting features or rows. `IDisplayTable` also allows you to get the field list, get the definition query, and so on. You can also get and set the selectability and editability of the layer or table using `IsSelectable`, `SetSelectable`, `IsEditable` and `SetEditable` methods. Note that (1) all `IDisplayTable` members are available directly from the `FeatureLayer` and `StandaloneTable` classes, you do not need to cast them to the `IDiplayTable` interface, and (2) these methods work properly when dealing with joined data.
 
 To access the base table including joined tables, you need to use the `GetTable` method.
 
 There is also a `Search` method for performing a search on a layer or a stand-alone table. This method returns a cursor of features or rows from the layer or the stand-alone table that meet a given search criteria. If there is a definition query set, `Search` will work on the subset that meets the definition criteria. Note that the `Search` method will not work on joined fields and returned values from joined fields; you do not need to anything special.
 
-You can use the `Select` method to highlight features or rows on the map view or in the attribute table window.
-
 ```c#
 //searching and returning number of features where value in 'Class' field in 'city'
 QueryFilter qf = new QueryFilter()
-  {
-	WhereClause = "Class = 'city'"
-  };
+{
+  WhereClause = "Class = 'city'"
+};
 
-RowCursor rows = aFeatureLayer.Search(qf);
+using (RowCursor rows = aFeatureLayer.Search(qf))
+{
+  int i = 0;
+  while (rows.MoveNext()) i++;
+}
 
-int i = 0;
-while (rows.MoveNext()) i++;
+```
+
+You can use the `Select` method to highlight features or rows on the map view or in the attribute table window.
+
+```c#
+//selecting features in two layers where value in 'Class' field in 'city'
+QueryFilter qf = new QueryFilter()
+{
+  WhereClause = "Class = 'city'"
+};
+
+Selection selection = aFeatureLayer.Select(qf, SelectionCombinationMethod.New);
+Selection selection2 = aFeatureLayer2.Select(qf, SelectionCombinationMethod.Add);
+
+```
+
+## SelectionSet
+
+At 2.x, operations such as [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html) on the MapView returned a set of MapMembers along with a corresponding list of objectIDs of the form Dictionary<BasicFeatureLayer, List<long>> and Dictionary<Layer, List<long>> respectively.
+
+Various methods in the public API at 2.x consumed the returned set - for example MapView.ZoomTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...), MapView.PanTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...), and many of the EditOperation methods such as EditOperation.Move(IEnumerable<KeyValuePair<MapMember,List<long>>>,...), EditOperation.Reshape(IEnumerable<KeyValuePair<MapMember,List<long>>>,...), EditOperation.Rotate(IEnumerable<KeyValuePair<MapMember,List<long>>>,...) etc. 
+
+At 3.0, this collection of MapMembers and objectIDs has been replaced with a [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) class. The corresponding methods in the public API that consumed the 2.x set, have been changed to consume the new SelectionSet class. 
+
+For those addins that were using LINQ to filter the returned set Dictionary at 2.x, the SelectionSet class provides a [ToDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76777.html) conversion method. ToDictionary() converts the SelectionSet into a LINQ Dictionary collection which can then be manipulated via LINQ the same as was possible at 2.x. There is also a [FromDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76773.html) method to create a SelectionSet from a set collection. Some examples follow:
+
+```cs
+ QueuedTask.Run(() => 
+ {
+   var sel_poly = .... ;//Polygon to use for selection
+
+   // get the set of features intersecting sel_poly
+   //  2x returned Dictionary<BasicFeatureLayer,List<long>>
+   var selSet = MapView.Active.GetFeatures(sel_poly);
+
+   // convert to the dictionary
+   var selSetDict = selSet.ToDictionary();
+
+   // convert to the dictionary and only include those that are of type FeatureLayer
+   var selSetDict = selSet.ToDictionary<FeatureLayer>();
+
+
+
+   //zoom to the extent of the retrieved set of features - No change
+   MapView.Active.ZoomTo(MapView.Active.GetFeatures(sel_poly));
+
+
+   //move the selected set of features - No change
+   var editOp = new EditOperation() { ..... };
+   editOp.Move(MapView.Active.SelectFeatures(sel_poly), 500.0, 500.0);
+   editOp.Execute();
+
+
+   //rotate - no change
+   var editOp = new EditOperation() { ..... };
+   editOp.Rotate(MapView.Active.SelectFeatures(sel_poly), origin, 35.0);
+   editOp.Execute();
+   
+
+   //get the geometry of the first selected feature. 
+   // Use ToDictionary() to apply LINQ
+   var selSet = MapView.Active.GetFeatures(sel_poly);
+   var selSetDict = selSet.ToDictionary();
+   var insp = new Inspector();
+   insp.Load(selSetDict.Keys.First(), selSetDict.Values.First());
+   var selGeom = insp.Shape;
+
+
+   //Get the list of object ids from SelectFeaturesEx for a particular layer. 
+   // Use ToDictionary() to apply LINQ
+   var sname = "Points of Interest";
+   var selSet = MapView.Active.SelectFeaturesEx(env);
+   var oids1 = selSet.ToDictionary().Where(kvp => kvp.Key.Name == sname).First().Value;
+   //TODO - use the object ids
+
+
+    //Create a selection set from a list of object ids
+    //using FromDictionary
+    var addToSelection = new Dictionary<MapMember, List<long>>(); 
+    addToSelection.Add(us_zips, new List<long> { 1506, 2696, 2246, 1647, 948 }); 
+    var sset = SelectionSet.FromDictionary(addToSelection); 
+    //TODO - use sset
+
+
+    // get the objectIDs from mapMember in the features intersected by sel_poly
+    var selSet = MapView.Active.GetFeatures(sel_poly);
+    if (selSet.Contains(mapMember))
+    {
+      var oids = selSet[mapMember;
+    }
+
+
+    //etc
+ });
 ```
 
 ## Display Filters
@@ -891,23 +1192,23 @@ Note: Some general information about Display Filters can be found here: [ArcGIS 
 
 You can create and apply Display Filters to a feature layer using `CIMDisplayFilter`, part of the feature layer CIM (Cartographic Information Model) definition. Create a `CIMDisplayFilter` for each scale range that will be filtered. Set the`MinScale` and `MaxScale` properties of the CIMDisplayFilter to specify the scale range of the filter and provide a `WhereClause` to do the actual filtering (of features). Display filter scale ranges should not overlap.
 
-In the following code snippet, a display filter is configured with an array of `CIMDisplayFilters` specifying different flow rates to show at different, consecutive, scale ranges for a hydrology dataset. The display filters are controlling the feature density at different scales without impacting the symbology or the underlying features:
+In the following code snippet, an array of `CIMDisplayFilters` are defined, specifying flow rates to show at different consecutive scale ranges for a hydrology dataset. The display filters are controlling the feature density at different scales without impacting the symbology or the underlying features:
 
 ```cs
      //Create a list of Display Filters
      var arrayDisplayFilters = new List<CIMDisplayFilter>()
      {
-          new CIMDisplayFilter{ Name = "StreamOrder > 6", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 6", 
                   WhereClause = "StreamOrder > 6", MinScale= 0, MaxScale=50000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 5", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 5", 
                   WhereClause = "StreamOrder > 5", MinScale= 50000000, MaxScale=20000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 4", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 4", 
                   WhereClause = "StreamOrder > 4", MinScale= 20000000, MaxScale=5000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 3", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 3", 
                   WhereClause = "StreamOrder > 3", MinScale= 5000000, MaxScale=1000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 2", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 2", 
                   WhereClause = "StreamOrder > 2", MinScale= 1000000, MaxScale=100000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 1", 
+       new CIMDisplayFilter{ Name = "StreamOrder > 1", 
                   WhereClause = "StreamOrder > 1", MinScale= 100000, MaxScale=24000},
      };
 ```
@@ -918,37 +1219,37 @@ The display filters are applied via the layer CIM Definition `CIMFeatureLayer.Di
 ```cs
   //Get the Hydrology layer from the TOC
   var hydrologyLyr = MapView.Active.Map.FindLayers("Hydrology").First() as FeatureLayer;
-  await QueuedTask.Run(() => {
+  await QueuedTask.Run(() => 
+  {
 
-     //Get the CIM Definition
-     var cimDefn = hydrologyLyr.GetDefinition() as CIMFeatureLayer;
+    //Get the CIM Definition
+    var cimDefn = hydrologyLyr.GetDefinition() as CIMFeatureLayer;
 
-     //Create a list of Display Filters
-     var arrayDisplayFilters = new List<CIMDisplayFilter>()
-     {
-          new CIMDisplayFilter{ Name = "StreamOrder > 6", 
+    //Create a list of Display Filters
+    var arrayDisplayFilters = new List<CIMDisplayFilter>()
+    {
+      new CIMDisplayFilter{ Name = "StreamOrder > 6", 
                   WhereClause = "StreamOrder > 6", MinScale= 0, MaxScale=50000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 5", 
+      new CIMDisplayFilter{ Name = "StreamOrder > 5", 
                   WhereClause = "StreamOrder > 5", MinScale= 50000000, MaxScale=20000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 4", 
+      new CIMDisplayFilter{ Name = "StreamOrder > 4", 
                   WhereClause = "StreamOrder > 4", MinScale= 20000000, MaxScale=5000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 3", 
+      new CIMDisplayFilter{ Name = "StreamOrder > 3", 
                   WhereClause = "StreamOrder > 3", MinScale= 5000000, MaxScale=1000000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 2", 
+      new CIMDisplayFilter{ Name = "StreamOrder > 2", 
                   WhereClause = "StreamOrder > 2", MinScale= 1000000, MaxScale=100000},
-          new CIMDisplayFilter{ Name = "StreamOrder > 1", 
+      new CIMDisplayFilter{ Name = "StreamOrder > 1", 
                   WhereClause = "StreamOrder > 1", MinScale= 100000, MaxScale=24000},
-     };
+    };
 
-     //apply the display filter collection to the CIM definition
-     cimDefn.DisplayFilters = arrayDisplayFilters.ToArray();
-     //make sure display filters are enabled
-     cimDefn.EnableDisplayFilters = true;
+    //apply the display filter collection to the CIM definition
+    cimDefn.DisplayFilters = arrayDisplayFilters.ToArray();
+    //make sure display filters are enabled
+    cimDefn.EnableDisplayFilters = true;
 
-     //apply the change to the CIM - note "filtered" features still show up in the attribute
-     //table view and are available for query and selection...
-     hydrologyLyr.SetDefinition(cimDefn);
-
+    //apply the change to the CIM - note "filtered" features still show up in the attribute
+    //table view and are available for query and selection...
+    hydrologyLyr.SetDefinition(cimDefn);
   });
 ```
 
@@ -960,34 +1261,188 @@ To remove display filters, delete the relevant CIMDisplayFilter(s) from the laye
 
 The below screenshots show the same USA hydrology dataset, from the snippet above, being drawn at different scale ranges and symbolized by flow volume with no display filter. Notice that the feature density obscures any meaningful information on the map at small scales:
 
-![DetailedHydrology](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
+![DetailedHydrology](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
 
 With the display filters applied, more and more features are progressively displayed as the map scale changes (and is "zoomed in"). At the smallest scales, only the rivers with the largest flow rates are displayed ("StreamOrder > 6"):
   
-![MajorRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
+![MajorRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
 
 At larger scales, the query of the relevant display filter (for "that" scale range) allows smaller flow-rate rivers to be draw, progressively adding to the map detail as the map is "zoomed in" ("StreamOrder > 4"):
 
-![SmallerRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
+![SmallerRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
 
 Finally, at the largest scales, the display filters allow all features to draw, regardless of their flow rate attribution:  
 
-![allRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
+![allRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
 
-A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
+A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
 ## Replacing data sources
 There are numerous reasons why data sources need to be repaired or redirected to different locations. The idea of making these changes manually in every affected map document can be overwhelming. Methods are available with Map, Layer, and StandaloneTable classes to make these changes programmatically. You have control of updating data sources for individual map members, or you can update those that have a common workspace all at once.
 
 `FindAndReplaceWorkspacePath`, available on Map, Layer, and StandaloneTable classes, allows you to substitute an entire or partial string for a layer or table's workspace path. It can't be used if the workspace type or dataset name has changed. It is ideal for scenarios where drive letters change, switch to UNC paths, update SDE connection file information, and so on.
 
-`ReplaceDatasource` allows you to change the entire workspace path for all layers and tables that share the workspace path.
+`ReplaceDatasource` (also on the Map, Layer and StandaloneTable classes) allows you to change the entire workspace path for all layers and tables that share the workspace path.
 
 The `Map` class also provides the `ChangeVersion` method to switch and view data from a different geodatabase version.
 
 
+## Display and Feature Cache
+ArcGIS Pro uses a cache to optimize performance when working in previously visited extents. This cache is refreshed when changes are made to a map, layer properties, or the data therein, such as when the features in a map are edited.  This is known as the display cache. In most cases, caching options can be set to invalidate the cache frequently, or to not use the cache at all. The [DisplayCacheType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11781.html) property controls this setting for each layer. 
+
+For [web feature layers](https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/understanding-services-layers-and-maps.htm), a feature cache is used to improve performance and common tasks by storing features in a temporary folder. The cache is automatically managed and as features are cached, the number of queries needed to retrieve data is reduced and drawing time is improved. This can be useful when working with large or complex datasets, in a specific map extent, or when numerous users are using the same service. This also reduces strain on the server as it reduces the number of service requests.  The [FeatureCacheType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76624.html) property controls the setting for whether a layer will participate in the feature cache. Only certain types of layers (BasicFeatureLayer, SubtypeGroupLayer) support the FeatureCacheType property. 
+
+You can update the cache options for a layer by using [SetCacheOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76683.html). If the layer's feature class supports feature caching, then both the display cache and feature cache are set otherwise only the display cache is set. The Following table shows the mapping between the LayerCacheType and DisplayCacheType and FeatureCacheType enumerations. 
+
+<table>
+<tr><th>LayerCacheType</th><th>DisplayCacheType</th><th>FeatureCacheType</th><th>Notes</th></tr>
+<tr><td>None</td><td>None</td><td>None</td><td>Don't cache the layer locally. If the layer supports feature caching, then any existing cache is also cleared.</td></tr>
+<tr><td>Session</td><td>InSession</td><td>Session</td><td>Cache will be cleared when the session ends.</td></tr>
+<tr><td>MaxAge</td><td>MaxAge</td><td>N/A</td><td>
+
+Cache will be kept between sessions and cleared every [Layer.MaxDisplayCacheAge](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11786.html) minutes. Use [Layer.SetDisplayCacheMaxAge](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11770.html) to set the cache age. Not supported for layers that support feature caching (i.e. feature service layers).
+
+</td></tr>
+<tr><td>Permanent</td><td>Permanent</td><td>N/A</td><td>Cache will be kept between sessions and invalidated when the data is updated.  Not supported for layers that support feature caching (i.e. feature service layers).</td></tr>
+</table>  
+
+
+Here's a code snippet showing the `SetCacheOptions` methods. 
+
+```cs
+  DisplayCacheType currentDCT = featureLayer.DisplayCacheType;
+  FeatureCacheType currentFCT = featureLayer.FeatureCacheType;
+
+  await QueuedTask.Run(() =>
+  {
+    featureLayer.SetCacheOptions(LayerCacheType.None);
+  });
+```
+
+
+By default, the feature cache is filled automatically by the application. However you can manage the cache manually to take advantage of the performance benefits provided by the cache. Use the [AutoFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76714.html) and [SetAutoFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76711.html) routines to control this setting. 
+
+The feature cache must be filled before it can be used.  You can choose to fill the cache for the entire map (only applies to the web feature layers in the map) or for a specified set of layers. The rules for when a cache is filled for a layer are outlined [here](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/manage-feature-cache.htm). Note that the layer's FeatureCacheType must be set to FeatureCacheType.Session (along with meeting the other rules) for the feature cache to be generated for that layer. 
+
+Use the [CanFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76695.html) method to determine whether the application is currently fulfilling an existing fill cache request before calling one of the [FillFeatureCacheAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76700.html) methods. The FillFeatureCacheAsync methods will throw an `InvalidOperationException` if the application is fulfilling an existing fill cache request when called. For this reason it is recommended to wrap the cache methods in a try/catch. Use the `showToast` parameter to signify whether a toast notification is to be displayed in the application during execution of the operation.
+
+![FeatureCacheToast](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
+
+
+```cs  
+  var map = MapView.Active.Map;
+  if (map.CanFillFeatureCache())
+  {
+    var msg = await QueuedTask.Run(() =>
+    {
+      try
+      {
+        map.FillFeatureCacheAsync(showToast);
+        // or specify a set of web feature layers
+        // map.FillFeatureCacheAsync(layers, showToast);
+
+        return "";
+      }
+      catch (Exception ex)
+      {
+        return ex.Message;
+      }
+    });
+  }
+```
+
+Clear the feature cache with the [ClearFeatureCacheAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76697.html) methods. As with the fill methods, you can clear the cache for the entire set of web feature layers (feature services) in the map or for a subset of layers. 
+
+```cs
+  var msg = await QueuedTask.Run(async () =>
+  {
+    try
+    {
+      await MapView.Active.Map.ClearFeatureCacheAsync(showToast);
+      //or a set of layers
+      // await MapView.Active.Map.ClearFeatureCacheAsync(layers, showToast);
+      return "";
+    }
+    catch (Exception ex)
+    {
+      return ex.Message;
+    }
+  });
+
+```
+
+You can cancel any existing cache requests via the [CancelFeatureCacheRequestsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76694.html) method.
+
+```cs
+  var msg = await QueuedTask.Run(() =>
+  {
+    try
+    {
+      MapView.Active.Map.CancelFeatureCacheRequestsAsync(showToast);
+      return "";
+    }
+    catch (Exception ex)
+    {
+      return ex.Message;
+    }
+  });
+```
+
+
+The [FeatureCacheEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76947.html) provides information when feature cache operations are being executed.  Subscribe to this event if you wish to be informed. For example, the following snippet will allow you to show your own toast notification message when cache operations are started, completed, canceled etc.  Use the [FeatureCacheEventArgs.EventHint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76956.html) to determine the event hint. 
+
+```cs
+FeatureCacheEvent.Subscribe(OnFeatureCacheHint);
+...
+
+internal void OnFeatureCacheHint(FeatureCacheEventArgs args)
+{
+  _ = ArcGIS.Desktop.Internal.Mapping.Utilities.StartOnUIThread(() =>
+  {
+    string msg = "";
+    switch (args.EventHint)
+    {
+      case FeatureCacheEventHint.NoLayers:
+        msg = "There are no layers to cache";
+        break;
+      case FeatureCacheEventHint.Started:
+        msg = "Cache Fill operation started";
+        break;
+      case FeatureCacheEventHint.Completed:
+        msg = "Cache fill operation completed";
+        break;
+      case FeatureCacheEventHint.Clear_Started:
+        msg = "Cache clear operation started";
+        break;
+      case FeatureCacheEventHint.Clear_Completed:
+        msg = "Cache clear operation completed";
+        break;
+      case FeatureCacheEventHint.Canceled:
+        msg = "Cache Fill operation canceled";
+        break;
+      case FeatureCacheEventHint.Error:
+        msg = "An error in the cache operation.";
+        break;
+    }
+
+    Notification toast = new Notification
+    {
+      Title = "My notification",
+      Message = msg,
+    };
+
+    toast.ImageSource = BitmapUtil.GetImageSource(
+          "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/Success_Toast48.png");
+
+    FrameworkApplication.AddNotification(toast);
+  });
+}
+
+```
+
+
 ## Styles
-`StyleProjectItem` represents a style in an ArcGIS Pro project. Styles are project items that contain reusable things such as symbols, colors, color schemes, and layout elements. The styles in a project can be retrieved as follows:
+Styles are project items that contain reusable things such as symbols, colors, color schemes, and layout elements. They are represented by the `StyleProjectItem` class. The styles in a project can be retrieved as follows:
 
 ```C#
 //Get all styles in the project
@@ -998,15 +1453,17 @@ StyleProjectItem style = styles.First(x => x.Name == "NameOfTheStyle");
 
 ```
 
-ArcGIS Pro includes system styles that are installed and available to add to a project. These are read-only; you cannot modify their contents. In addition to the system styles, you can also create new custom styles and add these to your project as follows:
+ArcGIS Pro includes system styles that are installed and available to add to a project. These are read-only; you cannot modify their contents. When a new project is created, four system styles (ArcGIS 2D, ArcGIS 3D, ArcGIS Colors, and ColorBrewer Schemes RGB) are added to the project to ensure galleries of versatile symbols, colors, color schemes, and layout elements. 
+
+In addition to the system styles, you can create new custom styles and add these to your project as follows:
 
 ```C#
- //Full path for the new style file (.stylx) to be created
+ //Full path for the new style file (.stylx) to be created and added to the project
  string styleToCreate = @"C:\Temp\NewStyle.stylx";
  Project.Current.CreateStyle(styleToCreate);
 ```
 
-When a new project is created, four system styles (ArcGIS 2D, ArcGIS 3D, ArcGIS Colors, and ColorBrewer Schemes RGB) are added to the project to ensure galleries of versatile symbols, colors, color schemes, and layout elements. You can also add other system styles or custom styles to a project. Galleries include items from all styles added to a project. Styles can be added to a project as follows:
+Or if the style file already exists, use the following to add new styles (system or custom) to your project. 
 
 ```C#
 //For ArcGIS Pro system styles, just pass in the name of the style to add to the project
@@ -1016,11 +1473,12 @@ Project.Current.AddStyle("3D Vehicles");
 string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
 Project.Current.AddStyle(customStyleToAdd);
 ```
+
 Removing a style from a project does not delete or otherwise change the style or its contents. Styles can be removed from a project as follows: 
 
 ```C#
 //For core ArcGIS Pro styles, just pass in the name of the style to remove from the project
-roject.Current.RemoveStyle("3D Vehicles");
+Project.Current.RemoveStyle("3D Vehicles");
 
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToRemove = @"C:\Temp\CustomStyle.stylx";
@@ -1028,15 +1486,19 @@ Project.Current.RemoveStyle(customStyleToRemove);
 ```
 
 ### Favorite Style  
-In addition to the 4 system styles, a "Favorites" style is also added to each new project. By default, this style is empty. However style items can be added to "Favorites" via either the UI or the public api in the usual way (eg `AddItem(...)`, `RemoveItem(...)`). Accessing the favorites style is a little different than accessing one of the system styles as it is not stored in the project items collection. Instead, it is stored in the _Style_ container's items collection and is provisioned when the project is opened (or is being created if this is a new project). To access the Favorites style, use the following snippet:
+In addition to the 4 system styles, a "Favorites" style is also added to each new project. By default, this style is empty. However style items can be added to "Favorites" via either the UI or the public API using `AddItem(...)`. Accessing the favorites style is a little different than accessing one of the system styles as it is not stored in the project items collection. Instead, it is stored in the _Style_ container's items collection and is provisioned when the project is opened (or is being created if this is a new project). To access the Favorites style, use the following snippet:
 
 ```cs
-  //note: we must be on the QTR to call "GetItems" on the style container
-  var fav_style_item = await QueuedTask.Run(() => {
-    var style_container = Project.Current.GetProjectItemContainer("Style");
-    return container.GetItems().OfType<StyleProjectItem>().First(item => item.TypeID == "personal_style");
-  });
-
+//note: we must be on the MCT to call "GetItems" on the style container
+var fav_style_item = await QueuedTask.Run(() => 
+{
+  var style_container = Project.Current.GetProjectItemContainer("Style");
+  return style_container.GetItems().OfType<StyleProjectItem>().First(item => item.TypeID == "personal_style");
+});
+if (fav_style_item != null)
+{
+  ...
+}
 ```
 
 ### Upgrading styles
@@ -1049,9 +1511,10 @@ Project.Current.AddStyle(customStyleToAdd);
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
 
 //returns true if style matches the current Pro version
-bool isCurrent = style.IsCurrent();  
+bool isCurrent = style.IsCurrent;  
 ```
-If a style is not current, it can be upgraded. Upgrading will allow you to add, delete, and modify contents of the style.
+
+If a style is not current, it can be upgraded. Upgrading will allow you to add, delete, and modify the contents of the style.
 
 ```C#
 //For custom styles, pass in the full path to the style file on disk
@@ -1060,12 +1523,13 @@ Project.Current.AddStyle(customStyleToAdd);
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
 
 //Upgrade style
-if (style.CanBeUpgraded())
+if (style.CanUpgrade)
 {
  StyleHelper.UpgradeStyle(style);
 }
 ```
-### Style Item
+
+### Style Items
 `StyleItem` represents an item contained in a style. A style can contain the following types of style items:
 
 * `SymbolStyleItem`—Can be of the following types:
@@ -1083,13 +1547,15 @@ if (style.CanBeUpgraded())
 
 * `ScaleBarStyleItem`—Layout element that graphically indicates map scale.
 
+* `MapSurroundStyleItem `—Layout element that graphically indicates a map surround.
+
 * `LabelPlacementStyleItem`—Can be of the following types:
 
     * Standard label placement—Set of rules based on the standard label engine determining how labels will be placed in relation to features.
     * Maplex label placement—Set of rules based on the Maplex label engine determining how labels will be placed in relation to features.
 
 
-You can search for a specific type of style items in a style. For example, this is how to search for point symbols in a style:
+You can search for a specific type of style items in a style. For example, this example shows how to search for point symbols in a style:
 
 ```C#
 //Get all point symbols in a style - pass in an empty string for the searchString parameter
@@ -1112,9 +1578,9 @@ Each style item in a style has a unique key, and this key can be used to retriev
 //Get a specific style item from a style based on the KEY of the style item
 //In this example, "Cone_Volume_3" is the KEY of the Cone symbol in the "ArcGIS 3D" system style
 SymbolStyleItem redCone = await QueuedTask.Run<SymbolStyleItem>(() =>
-    {
-         return (SymbolStyleItem) style.LookupItem(StyleItemType.PointSymbol, "Cone_Volume_3");
-    });
+{
+  return style.LookupItem(StyleItemType.PointSymbol, "Cone_Volume_3") as SymbolStyleItem;
+});
 ```
 
 Style items can be added or removed from a style as follows:
@@ -1123,36 +1589,36 @@ Style items can be added or removed from a style as follows:
 //Add a style item to a style
 await QueuedTask.Run(() =>
 {
-      style.AddItem(styleItemToAdd);
+  style.AddItem(styleItemToAdd);
 });
 
 //Remove a style item from a style
 await QueuedTask.Run(() =>
 {
-      style.RemoveItem(styleItemToRemove);
+  style.RemoveItem(styleItemToRemove);
 });
 ```
 
-Symbol in a `SymbolStyleItem` can be retrieved as follows:
+Once you have the StyleItem, it is easy to retrieve it's content.  For example retrieve a symbol from a `SymbolStyleItem` as follows:
 
 ```C#
 
 //Get symbol from SymbolStyleItem
 CIMSymbol symbol = await QueuedTask.Run<CIMSymbol>(() =>
 {
-      return symbolStyleItem.Symbol;
+  return symbolStyleItem.Symbol;
 });
 
 ```
 
-Similarly, you can also retrieve color, color ramp, north arrow, and so on, from their respective style items. For example, this is how you can get a north arrow from `NorthArrowStyleItem`:
+Similarly, you can retrieve color, color ramp, north arrow, and so on, from their respective style items. For example, this is how you retrieve the north arrow from a `NorthArrowStyleItem`:
 
 ```C#
 
 //Get north arrow from NorthArrowStyleItem
 CIMNorthArrow northArrow = await QueuedTask.Run<CIMNorthArrow>(() =>
 {
-      return northArrowItem.NorthArrow;
+  return northArrowItem.NorthArrow;
 });
 
 ```
@@ -1167,14 +1633,17 @@ The `StyleItem` class is designed to support data binding, which helps in creati
 //Construct a point symbol of a specific color, size and shape
 CIMPointSymbol pointSymbol = await QueuedTask.Run<CIMPointSymbol>(() =>
 {
-      return SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
+  return SymbolFactory.Instance.ConstructPointSymbol(
+          ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
 });
 
 //Construct a polygon symbol of specific color and fill style
-CIMPolygonSymbol polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
+CIMPolygonSymbol polygonSymbol = 
+   SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
 
 //Construct a line symbol of specific color, size and line style
-CIMLineSymbol lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
+CIMLineSymbol lineSymbol = 
+   SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
 ```
 
 Methods are also provided for editing some properties of symbols. For example:
@@ -1194,32 +1663,32 @@ In 3D scenes, point, line and polygon symbols can be displayed either in real-wo
 ```C#
 
 //Set real world setting of symbol to be the same as that of the feature layer
-pointSymbol.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
+pointSymbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
 
 ```
 
-### Using symbols with renderers
-To update the symbol of a feature layer, you first get the feature layer's current renderer by calling the `GetRenderer` method, set the renderer's symbol reference to the symbol reference of the new symbol, and update the feature layer renderer by calling the `SetRenderer` method. For example, here is how the symbol can be updated for a feature layer symbolized with a simple renderer:
+## Using symbols with renderers
+To update the symbol of a feature layer, you need to first get the feature layer's current renderer by calling the `GetRenderer` method, set the renderer's symbol reference to the symbol reference of the new symbol, and update the feature layer renderer by calling the `SetRenderer` method. For example, here is how the symbol can be updated for a feature layer symbolized with a simple renderer:
 
 ```C#
 
 //Get simple renderer from the feature layer
-CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
+CIMSimpleRenderer currentRenderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
 //Set the symbol's real world setting to be the same as that of the feature layer
-symbolToApply.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
+symbolToApply.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
 
 //Update the symbol reference of the current simple renderer
 currentRenderer.Symbol = symbolToApply.MakeSymbolReference();
 
 //Update the feature layer renderer
-ftrLayer.SetRenderer(currentRenderer);
+featureLayer.SetRenderer(currentRenderer);
 
 ```
 
 ## Device Location API, GNSS/GPS Data
 
-You can connect a global navigation device, such as a GNSS receiver, to ArcGIS Pro, via the Device Location API, to view your current location in a map or scene. GNSS, or Global Navigation Satellite System, is the standard generic term used for satellite navigation systems that provide autonomous geo-spatial positioning with global coverage. The Device Location API allows you to connect to, and visualize and access data from, a connected GNSS device. 
+You can connect a global navigation device, such as a GNSS receiver, to ArcGIS Pro, to view your current location in a map or scene. GNSS, or Global Navigation Satellite System, is the standard generic term used for satellite navigation systems that provide autonomous geo-spatial positioning with global coverage. The Device Location API allows you to connect to, visualize, and access data from a connected GNSS device. 
 
 ### Connect to a GNSS Device
 
@@ -1256,12 +1725,14 @@ Add-ins can call `DeviceLocationService.Instance.IsDeviceConnected()` to determi
 
 ```cs
 
-  if (DeviceLocationService.Instance.IsDeviceConnected()) {
+  if (DeviceLocationService.Instance.IsDeviceConnected()) 
+  {
     var src = DeviceLocationService.Instance.GetSource();
     //Get the connection source properties
-    if (src is SerialPortDeviceLocationSource serialPortSrc) {
-          var port = serialPortSrc.ComPort;
-          ... //etc
+    if (src is SerialPortDeviceLocationSource serialPortSrc) 
+    {
+      var port = serialPortSrc.ComPort;
+      ... //etc
 
 ```
 
@@ -1278,7 +1749,7 @@ Add-ins can disconnect from the current GNSS device by calling the `DeviceLocati
 
 ### Accessing GNSS data
 
-The current snapshot data can be retrieved via the `DeviceLocationSource.Instance.GetCurrentSnapshot()` method. Snapshots are of type `NMEASnapshot`; a data structure used to represent a feed from a device that conforms to the NMEA spectifications.
+The current snapshot data can be retrieved via the `DeviceLocationSource.Instance.GetCurrentSnapshot()` method. Snapshots are of type `NMEASnapshot`; a data structure used to represent a feed from a device that conforms to the NMEA specifications.
 
 In the following snippet, the latest snapshot is being retrieved and added to a graphics layer:
 
@@ -1287,7 +1758,7 @@ In the following snippet, the latest snapshot is being retrieved and added to a 
   // ensure there is a device
   var source = DeviceLocationService.Instance.GetSource();
   if (source == null)
-     return
+     return;
 
   bool validPoint = await QueuedTask.Run(() =>
   {
@@ -1336,20 +1807,20 @@ In addition to the current snapshot, add-ins can subscribe to the `SnapshotChang
 
       //TODO - use returned point
     });
-  };
+  }
 
 ```
 
-Note: Use the editing api `EditOperation.Create` to create features with the current device location coordinates.
+Note: Use the editing API `EditOperation.Create` to create features with the current device location coordinates.
 
 ### Interacting with the map
 
-To start tracking the location updates, or "snapshots", on the active view, the open device location source **must be enabled** (on the current map). Add-ins enable (and disable) the open device location source via `MapDeviceLocationService.Instance` singleton object calling `MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true | false)`. Before enabling the device location source, add-ins should check that there is an active view and map _and_ there is an open device location source or an InvalidOperationException will be thrown.
+To start tracking the location updates, or "snapshots", on the active view, the open device location source **must be enabled** (on the current map). Add-ins enable (and disable) the open device location source via the `MapDeviceLocationService.Instance` singleton object calling `MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true | false)`. Before enabling the device location source, add-ins should check that there is an active view and map _and_ there is an open device location source or an InvalidOperationException will be thrown.
 
 ```cs
- //Enable the current device location source...
+  //Enable the current device location source...
 
- //There must be an active map or an InvalidOperationException will be thrown
+  //There must be an active map or an InvalidOperationException will be thrown
   if (MapView.Active?.Map == null)
      return;
   //There must be an open device location source or an InvalidOperationException will be thrown
@@ -1359,7 +1830,7 @@ To start tracking the location updates, or "snapshots", on the active view, the 
   QueuedTask.Run(() => MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true));
 ```
 
-Once the device location source has been enabled on the current map, [various options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31192.html) associated with how the snapshots can be tracked can be set on the map via `MapDeviceLocationService.Instance.SetDeviceLocationOptions(options)`. The map will automatically track the incoming location snapshots (once enabled) depending on how the [MapDeviceLocationOptions](https://pro.arcgis.com/en/pro-app/sdk/2.7/api-reference/#topic31192.html) have been configured. The map can also be explicitly panned or zoomed to the most recent snapshot via `MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true | false)` to zoom or pan respectively. 
+Once the device location source has been enabled on the current map, [various options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31192.html) associated with how the snapshots can be tracked can be set on the map via `MapDeviceLocationService.Instance.SetDeviceLocationOptions(options)`. The map will automatically track the incoming location snapshots (once enabled) depending on how the [MapDeviceLocationOptions](https://pro.arcgis.com/en/pro-app/sdk/2.7/api-reference/topic31192.html) have been configured. The map can also be explicitly panned or zoomed to the most recent snapshot via `MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true | false)` to zoom or pan respectively. 
 Calling either SetDeviceLocationOptions or ZoomOrPanToCurrentLocation with no device location source enabled will throw an InvalidOperationException. 
 
 Configuring the display of the current feed and then zooming to the current snapshot location is shown in the following example:
@@ -1379,24 +1850,76 @@ Configuring the display of the current feed and then zooming to the current snap
   //Configure...
   options.DeviceLocationVisibility = true; // show the device location
   options.NavigationMode = MappingDeviceLocationNavigationMode.KeepAtCenter;
-  options.TrackUpNavigation = LocationOptions_TrackUp;
+  options.TrackUpNavigation = true;;
 
   // update the options
-QueuedTask.Run(() => {
+  QueuedTask.Run(() => 
+  {
+    MapDeviceLocationService.Instance.SetDeviceLocationOptions(options);
+    //zoom to the most recent snapshot location
+    MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true);
 
-  MapDeviceLocationService.Instance.SetDeviceLocationOptions(options);
-  //zoom to the most recent snapshot location
-  MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true);
-
-});
+  });
 
 ```
+## Map Tray Buttons
+
+There are a number of standard map tray buttons (Snapping, Grid, Constraints, Inference, Corrections) that can be found at the bottom of a map view.  The number of visible map tray buttons is configurable according to view type (2D, 3D Scene etc). The following screenshot shows the tray button area and the standard map tray buttons for a 2D map. 
+
+![mapTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
+
+At 3.0, there is a Visual Studio template (ArcGIS Pro Map Tray Button) to allow you to create your own custom map tray buttons. A Map Tray Button is defined and registered in the `esri_mapping_MapTrayButtons` category in the config.daml file. 
+
+```xaml
+    <updateCategory refID="esri_mapping_MapTrayButtons">
+      <insertComponent id="TrayButtons_MyTrayButton" className="MyTrayButton">
+        <content L_name="My TrayButton" 
+         largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+         smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png"
+         L_tooltipHeading="My TrayButton" L_tooltip="This is a sample tray button"></content>
+      </insertComponent>
+```
+
+Each Map Tray Button class inherits from [MapTrayButton](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76722.html) and has a `ButtonType` property that can be set to Button, ToggleButton or PopupToggleButton. Each button type allows for different configurable behavior. Set the `ClickCommand` property when ButtonType is Button to execute some action when the button is clicked. Override the `OnButtonChecked` method to configure behavior when the button state is changed if ButtonType is ToggleButton or PopupToggleButton. Override the `ConstructPopupContent` method to provide your own UI to be displayed when the button is hovered over and the ButtonType is PopupToggleButton. 
+
+Custom tray buttons can be positioned using the `placeWith` and `insert` attributes in the config.daml file. You can also add a separator before your tray button by adding the `separator` attribute and setting it to true.
+
+```xaml
+    <updateCategory refID="esri_mapping_MapTrayButtons">
+      <insertComponent id="TrayButtons_MyTrayButton" className="MyTrayButton">
+        <content L_name="My TrayButton" 
+          largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+          smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png"
+          placeWith="esri_mapping_SnappingTrayButton" insert="before"
+          L_tooltipHeading="My TrayButton" L_tooltip="This is a sample tray button"></content>
+      </insertComponent>
+```
+
+This image shows the map tray area containing 2 custom map tray buttons, one inserted before Snapping, and the other (of type PopupToggleButton) preceded with a separator. 
+
+![maptraybutton_popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
+
+Override the [IsVisibleOnView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76724.html) to customize the visibility of the tray button according to view type or other scenarios. 
+
+```cs
+ public override bool IsVisibleOnView()
+ {
+   return Is2DMap;
+
+  // another example
+  //  show the tray button only when the map name is "MyMap"
+  // return (this.MapView?.Map?.Name == "MyMap");
+ }
+```
+
+A sample [MapTrayButton](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapTrayButton) exists to illustrate the different map tray buttons available. The [ProGuide MapTrayButton](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons) provides additional documentation and accompanies the sample.
+
 
 ## UI controls
 
 ### Coordinate System Picker
 
-The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15092.html) object
+The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15092.html) object
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -1407,13 +1930,13 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 </Border>
 ```
 
-![coordinatesystempicker](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
+![coordinatesystempicker](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
 
 A sample using the Coordinate System Picker can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
 ### Coordinate System Details
 
-The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
+The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -1423,25 +1946,89 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
          ShowVerticalCSDetails="true"/>
 ```
 
-![coordinatesystemdetails](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
+![coordinatesystemdetails](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
 ### Symbol Searcher Control
 
-The [Symbol Searcher Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31140.html) is used to search for StyleItems (Point/Line/Polygon symbols, colors, text symbols, etc.).  The Symbol Searcher Control can be used in conjunction with the [Symbol Picker Control](#symbol-picker-control) or as a stand alone control.
+The [Symbol Searcher Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31140.html) is used to search for StyleItems (Point/Line/Polygon symbols, colors, text symbols, etc.).  The Symbol Searcher Control can be used as a stand alone control or in conjunction with the [Symbol Picker Control](#symbol-picker-control).
 
-To add a 'Symbol Searcher Control' to an add-in DockPane you have to add the following snippets to your View (XAML).  Note that the properties: SearchOutputOptions, SearchFilterStyle, and SearchFilterType are all optional.
+#### Symbol Searcher Standalone Control
+
+To add a 'Symbol Searcher Control' to an add-in DockPane and have it operate in a standalone manner, add the following snippets to your View (XAML). 
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<StackPanel Orientation="Vertical">
+  <controls:SymbolSearcherControl x:Name="SymbolSearch"
+	       HorizontalAlignment="Stretch"
+               VerticalAlignment="Top"/>
+  <ListBox x:Name="SymbolPicker"
+	       ItemsSource="{Binding Path=SearchResultStyleItems, ElementName=SymbolSearch, Mode=OneWay}"
+               SelectedItem="{Binding SelectedPickerStyleItem}"
+               DisplayMemberPath="Name"
+	       HorizontalAlignment="Stretch"
+               VerticalAlignment="Top" MaxHeight="450"/>
+</StackPanel>
+```
+
+and add the corresponding properties to your ViewModel class:
+
+```cs
+using ArcGIS.Desktop.Mapping;
+using ArcGIS.Desktop.Mapping.Controls;
+
+private StyleItem _selectedPickerStyleItem;
+public StyleItem SelectedPickerStyleItem
+{
+  get => _selectedPickerStyleItem;
+  set
+  {
+    SetProperty(ref _selectedPickerStyleItem, value);
+    MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
+  }
+}
+```
+
+![SymbolSearcherStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
+
+As you can see, the default search filter type is to search for Point symbols.  To search for a different symbol type, add the SearchFilterType property in the xaml - either with a hardcoded value or binding to a property in the view model.
+
+Here's the same example with the Symbol Searcher Control hard coded in the xaml to search for colors. 
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<StackPanel Orientation="Vertical">
+  <controls:SymbolSearcherControl x:Name="SymbolSearch"
+               SearchFilterType="Color"
+	       HorizontalAlignment="Stretch"
+               VerticalAlignment="Top"/>
+  <ListBox x:Name="SymbolPicker"
+	       ItemsSource="{Binding Path=SearchResultStyleItems, ElementName=SymbolSearch, Mode=OneWay}"
+               SelectedItem="{Binding SelectedPickerStyleItem}"
+               DisplayMemberPath="Name"
+	       HorizontalAlignment="Stretch"
+               VerticalAlignment="Top" MaxHeight="450"/>
+</StackPanel>
+```
+
+Additional properties on the Symbol Searcher control that can optionally be specified are 
+- SearchFilterStyle - Defines the style of symbology to be searched for a style item of the given SearchFilterType.  The default value is All Styles. 
+- SearchOutputOptions - The default value is null (i.e. no search output options).
+- SearchPauseAutoSearchProperty - Allows automatic searching to be paused when the search filter changes. The default value is true. 
 
 #### Symbol Searcher/Picker Control
+
+To use the Symbol Searcher Control with the SymbolPickerControl, add the following to a dockpane. 
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
 
 <StackPanel Grid.Row="1" Orientation="Vertical">
   <controls:SymbolSearcherControl x:Name="SymbolSearch" 
-    SearchOutputOptions="{Binding SearchOutputOptions}"
-    SearchFilterStyle="{Binding SearchFilterStyle}"
     SearchFilterType="{Binding SearchFilterType}"
     SearchPauseAutoSearch="{Binding SearchPauseSearching}" />
   <controls:SymbolPickerControl x:Name="SymbolPicker" 
@@ -1449,12 +2036,11 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.De
     SelectedPickerStyleItem="{Binding SelectedPickerStyleItem, Mode=TwoWay}"
     ViewingOption="{Binding PickerViewOption, Mode=TwoWay}"
     GroupingOption="{Binding PickerGroupOption, Mode=TwoWay}"
-    ShowOptionsDropDown="{Binding Path=IsChecked, ElementName=ShowOptionsCheckBox, Mode=OneWay}"
     HorizontalAlignment="Stretch"/>
 </StackPanel>
 ```
 
-and the corresponding properties that are added to your ViewModel code behind class:
+and add the corresponding properties to your ViewModel code behind class:
 
 ```cs
 using ArcGIS.Desktop.Mapping;
@@ -1463,18 +2049,23 @@ using ArcGIS.Desktop.Mapping.Controls;
 protected CTOR_for_ViewModel()
 {
   SearchPauseSearching = false;
+  SearchFilterType = StyleItemType.PointSymbol;
+}
+
+private StyleItemType _searchFilterType;
+public StyleItemType SearchFilterType
+{
+  get =>  _searchFilterType; 
+  set => SetProperty(ref _searchFilterType, value);
 }
 
 private bool _searchPauseSearching = true; 
 public bool SearchPauseSearching
 {
-  private get
-  {
-    return _searchPauseSearching;
-  }
+  private get => _searchPauseSearching;
   set
   {
-    SetProperty(ref _searchPauseSearching, value, () => SearchPauseSearching);
+    SetProperty(ref _searchPauseSearching, value);
     System.Diagnostics.Debug.WriteLine($@"==== SearchPauseSearching setter: {_searchPauseSearching}");
   }
 }
@@ -1482,73 +2073,39 @@ public bool SearchPauseSearching
 private StyleItem _selectedPickerStyleItem;
 public StyleItem SelectedPickerStyleItem
 {
-  get
-  {
-    return _selectedPickerStyleItem;
-  }
+  get => _selectedPickerStyleItem;
   set
   {
-    SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
+    SetProperty(ref _selectedPickerStyleItem, value);
     MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
   }
 }
-```
 
-![SymbolSearcherPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
-
-#### Symbol Searcher Standalone Control
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
-
-<StackPanel Orientation="Vertical">
-  <controls:SymbolSearcherControl x:Name="SymbolSearch"
-				    HorizontalAlignment="Stretch"
-            VerticalAlignment="Top"/>
-  <ListBox x:Name="SymbolPicker"
-		  ItemsSource="{Binding Path=SearchResultStyleItems, ElementName=SymbolSearch, Mode=OneWay}"
-      SelectedItem="{Binding SelectedPickerStyleItem}"
-      DisplayMemberPath="Name"
-		  HorizontalAlignment="Stretch"
-      VerticalAlignment="Top" MaxHeight="450"/>
-</StackPanel>
-```
-
-and the corresponding properties that are added to your ViewModel code behind class:
-
-```cs
-using ArcGIS.Desktop.Mapping;
-using ArcGIS.Desktop.Mapping.Controls;
-
-protected CTOR_for_ViewModel()
+private SymbolPickerViewOption _viewingOption = SymbolPickerViewOption.Icons;
+public SymbolPickerViewOption PickerViewOption
 {
-  SearchPauseSearching = false;
+  get => _viewingOption;
+  set => SetProperty(ref _viewingOption, value);
 }
 
-private StyleItem _selectedPickerStyleItem;
-public StyleItem SelectedPickerStyleItem
+private SymbolPickerGroupOption _groupingOption = SymbolPickerGroupOption.None;
+public SymbolPickerGroupOption PickerGroupOption
 {
-  get
-  {
-    return _selectedPickerStyleItem;
-  }
-  set
-  {
-    SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
-    MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
-  }
+  get => _groupingOption;
+  set => SetProperty(ref _groupingOption, value);
 }
 ```
 
-![SymbolSearcherStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
+![SymbolSearcherPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
+
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
 
 ### Symbol Picker Control
 
-The [Symbol Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
+The [Symbol Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
 
-![SymbolPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
+![SymbolPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
 
 See the SymbolPickerControl used in conjunction with the SymbolSearcherControl here: [Symbol Searcher/Picker Control](#symbol-searcherpicker-control).
 
@@ -1571,72 +2128,60 @@ and the corresponding properties that are added to your ViewModel code behind cl
 ```cs
 protected override Task InitializeAsync()
 {
-	return QueuedTask.Run(() =>
-	{
-		//Search for symbols in the selected style
-		StyleProjectItem si = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault();
-		if (si != null)
-		{
-			var lstStyleItems = si.SearchSymbols(StyleItemType.PointSymbol, string.Empty).Select((s) => s as StyleItem);
-			RunOnUIThread(() =>
-			{
-				_pickerStyleItems = new ObservableCollection<StyleItem>();
-				_pickerStyleItems.AddRange(lstStyleItems);
-				NotifyPropertyChanged(() => PickerStyleItems);
-			});
-		}
-	});
+  return QueuedTask.Run(() =>
+  {
+    //Search for symbols in the selected style
+    StyleProjectItem si = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault();
+    if (si != null)
+    {  
+      var lstStyleItems = si.SearchSymbols(StyleItemType.PointSymbol, string.Empty).Select((s) => s as StyleItem);
+      RunOnUIThread(() =>
+      {
+        _pickerStyleItems = new ObservableCollection<StyleItem>();
+        _pickerStyleItems.AddRange(lstStyleItems);
+        NotifyPropertyChanged(() => PickerStyleItems);
+      });
+    } 
+  });
 }
 
 private ObservableCollection<StyleItem> _pickerStyleItems;
 public ObservableCollection<StyleItem> PickerStyleItems
 {
-	get { return _pickerStyleItems; }
-	set
-	{
-		SetProperty(ref _pickerStyleItems, value, () => PickerStyleItems);
-	}
+  get => _pickerStyleItems; 
+  set => SetProperty(ref _pickerStyleItems, value);
 }
 
 private StyleItem _selectedPickerStyleItem;
 public StyleItem SelectedPickerStyleItem
 {
-	get { return _selectedPickerStyleItem; }
-	set
-	{
-		SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
-		MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
-	}
+  get => _selectedPickerStyleItem; 
+  set
+  {
+    SetProperty(ref _selectedPickerStyleItem, value);
+    MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
+  }
 }
 
-private PickerViewOption _viewingOption;
-public PickerViewOption ViewingOption
+private SymbolPickerViewOption _viewingOption;
+public SymbolPickerViewOption ViewingOption
 {
-	get { return _viewingOption; }
-	set
-	{
-		SetProperty(ref _viewingOption, value, () => ViewingOption);
-	}
+  get => _viewingOption; 
+  set => SetProperty(ref _viewingOption, value);
 }
 
-private PickerGroupOption _groupingOption;
-public PickerGroupOption GroupingOption
+private SymbolPickerGroupOption _groupingOption;
+public SymbolPickerGroupOption GroupingOption
 {
-	get { return _groupingOption; }
-	set
-	{
-		SetProperty(ref _groupingOption, value, () => GroupingOption);
-	}
+  get => _groupingOption; 
+  set => SetProperty(ref _groupingOption, value);
 }
 
 private bool _showOptionsDropDown;
 public bool ShowOptionsDropDown
-{
-	get { return _showOptionsDropDown; }
-	set
-	{
-		SetProperty(ref _showOptionsDropDown, value, () => ShowOptionsDropDown);
-	}
+{ 
+  get =>  _showOptionsDropDown; 
+  set => SetProperty(ref _showOptionsDropDown, value);
 }
 
 #region Helpers
@@ -1648,13 +2193,14 @@ public bool ShowOptionsDropDown
 /// <returns></returns>
 internal static Task RunOnUIThread(Action action)
 {
-	if (OnUIThread)
-	{
-		action();
-		return Task.FromResult(0);
-	}
-	else
-		return Task.Factory.StartNew(action, System.Threading.CancellationToken.None, TaskCreationOptions.None, QueuedTask.UIScheduler);
+  if (OnUIThread)
+  {
+    action();
+    return Task.FromResult(0);
+  }
+  else
+    return Task.Factory.StartNew(
+       action, System.Threading.CancellationToken.None, TaskCreationOptions.None, QueuedTask.UIScheduler);
 }
 
 /// <summary>
@@ -1662,26 +2208,26 @@ internal static Task RunOnUIThread(Action action)
 /// </summary>
 private static bool OnUIThread
 {
-	get
-	{
-		if (FrameworkApplication.TestMode)
-			return QueuedTask.OnWorker;
-		else
-			return System.Windows.Application.Current.Dispatcher.CheckAccess();
-	}
+  get
+  {
+    if (FrameworkApplication.TestMode)
+      return QueuedTask.OnWorker;
+    else
+      return System.Windows.Application.Current.Dispatcher.CheckAccess();
+  }
 }
 
 #endregion Helpers
 
 ```
 
-![SymbolPickerStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
+![SymbolPickerStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
 
 ### Color Picker Control
 
-The [Color Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic73877.html) is a UI component similar to the core Color Picker Control on the ArcGIS Pro Symbology dockpane under the properties tab. Use this control within an Add-in to allow users to pick a color using the ArcGIS Pro color picker control.  Configure the control using a [CIMColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic815.html) object as the SelectedColor property:
+The [Color Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73877.html) is a UI component similar to the core Color Picker Control on the ArcGIS Pro Symbology dockpane under the properties tab. Use this control within an Add-in to allow users to pick a color using the ArcGIS Pro color picker control.  Configure the control using a [CIMColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic815.html) object as the SelectedColor property:
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -1697,19 +2243,19 @@ and the corresponding SelectedColor property in your ViewModel code behind class
 private CIMColor _SelectedColor = CIMColor.CreateRGBColor(255, 0, 0);
 public CIMColor SelectedColor
 {
-	get => _SelectedColor;
-	set => SetProperty(ref _SelectedColor, value, () => SelectedColor);
+  get => _SelectedColor;
+  set => SetProperty(ref _SelectedColor, value);
 }
 ```
 
-![colorpickercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
+![colorpickercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
 
 A sample using the Color Picker Control can be found at [Color Picker Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ColorPickerControl).
 
 
-### Query Builder
+### Query Builder Control
 
-The [Query Builder control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18808.html) object.
+The [Query Builder control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18808.html) object.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -1718,14 +2264,14 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
                                ConfigureControl="{Binding Path=ControlProperties}"/>
 ```
 
-![querybuilder](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
+![querybuilder](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
 
 
 A sample using the Query Builder control can be found at [QueryBuilderControl](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/QueryBuilderControl).
 
-### Geocode control
+### Geocode Control
 
-The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
+The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -1733,10 +2279,8 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 <mappingControls:LocatorControl x:Name="locator" />
 ```
 
-![locatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
+![locatorControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
 
 
 A sample using the Geocode Locator control can be found at [GeocodingTools](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
-
-
 

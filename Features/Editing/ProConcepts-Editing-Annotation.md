@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 ### In this topic
@@ -30,15 +30,15 @@ Visual Studio: 2017, 2019
 
 ## Overview
 
-This concepts document augments the overall annotation concepts covered in [ProConcepts Annotation](ProConcepts-Annotation). Annotation features differ from other geodatabase features in a few small but fundamental ways.  It is important to keep these in mind when developing custom annotation editing tools. 
+This concepts document augments the overall annotation concepts covered in [ProConcepts Annotation](ProConcepts-Annotation). Annotation features differ from other geodatabase features in a few small but fundamental ways.  It is important to keep these in mind when developing custom editing tools that create or modify annotation features.
 
 Firstly an annotation feature class stores polygon geometry.  This polygon is the bounding box of the text of the annotation feature.  The bounding box is calculated from the text string, font, font size, angle orientation and other text formatting attributes of the feature.  It is automatically updated by the application each time the annotation attributes are modified.  You should never need to access or modify an annotation feature's polygon shape. 
 
-The text attributes of an annotation feature are represented as a [CIMTextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic5720.html).  The CIMTextGraphic contains the text string, text formatting attributes (such as alignment, angle, font, color, etc), and other information (such as callouts and leader lines).  It also has a shape which represents the baseline geometry that the annotation text string sits upon.  For annotation features this CIMTextGraphic shape can be a point, polyline (typically a two point line or Bezier curve), multipoint or geometryBag.  It is this shape that you will typically interact with when developing annotation tools. For example when creating annotation features, the geometry passed to the `EditOperation.Create` method is the CIMTextGraphic geometry. 
+The text attributes of an annotation feature are represented as a [CIMTextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic5720.html).  The CIMTextGraphic contains the text string, text formatting attributes (such as alignment, angle, font, color, etc), and other information (such as callouts and leader lines).  It also has a shape which represents the baseline geometry that the annotation text string sits upon.  For annotation features this CIMTextGraphic shape can be a point, polyline (typically a two point line or Bezier curve), multipoint or geometryBag.  It is this shape that you will typically interact with when developing annotation tools. For example when creating annotation features, the geometry passed to the `EditOperation.Create` method is the CIMTextGraphic geometry. 
 
-Another key concept when interacting with annotation is the annotation feature class schema. By default, annotation feature classes are created with a series of fields with descriptive information about the feature and its symbolization. While these fields are created for new feature classes, not all fields are required. In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID** or **FeatureGlobalID** (if using a GlobalID relationship), **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. _All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are **optional**_. They are **not** guaranteed to exist in the physical schema. Additionally, the ArcGIS Pro annotation model no longer has _Bold_ and _Italic_ fields. They have been replaced with a **FontStyle** field. When the annotation descriptive fields exist, they are kept in sync with the contents of the CIMTextGraphic of the AnnotationFeature. Updating the CIMTextGraphic will update the field in the row corresponding to the property. Likewise, updating the field value will update the CIMTextGraphic. If you update both the field and the CIMTextGraphic in one operation and they conflict, the CIMTextGraphic will take precedence. If you are writing tools that create or modify annotation features, it is essential to take these changes and important concept into account. Note: In ArcGIS Pro, optional text formatting attributes can be deleted by the user if they exist; they are no longer designated as protected or system fields.
+Another key concept when interacting with annotation is the annotation feature class schema. By default, annotation feature classes are created with a series of fields with descriptive information about the feature and its symbolization. While these fields are created for new feature classes, not all these fields are required. Optional text formatting attributes can be deleted by the user if they exist; they are no longer designated as protected or system fields. In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID** or **FeatureGlobalID** (if using a GlobalID relationship), **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. _All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are **optional**_. They are **not** guaranteed to exist in the physical schema. Additionally, the ArcGIS Pro annotation model no longer has _Bold_ and _Italic_ fields. They have been replaced with a **FontStyle** field. When the annotation descriptive fields exist, they are kept in sync with the contents of the CIMTextGraphic of the AnnotationFeature. Updating the CIMTextGraphic will update the field in the row corresponding to the property. Likewise, updating the field value will update the CIMTextGraphic. If you update both the field and the CIMTextGraphic in one operation and they conflict, the CIMTextGraphic will take precedence.  
 
-Due to the complexities of having to cater for possible differences in the annotation schema, the recommended way to access or modify annotation features is to use the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20389.html) class which is obtained from an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9684.html) object.
+Due to the complexities of having to cater for possible differences in the annotation schema, the recommended way to access or modify annotation features is to use the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) class which is obtained from an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) object.
 
 
 ### Annotation Label and Symbol Classes
@@ -81,7 +81,7 @@ Note that AnnotationFeatureClassDefinition properties can designate that overrid
 
 ## Accessing Annotation
 
-Since so many of the text formatting fields in the data schema for an annotation feature class are optional, you should **not** use the `Inspector[fieldName]` methodology for accessing and updating annotation data. Instead, use the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20389.html) class to access the baseline geometry and other text formatting properties of an annotation feature.  The AnnotationProperties class is retrieved via the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20519.html) method.  If you are modifying the annotation attributes, update the required properties on the AnnotationProperties object, then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html) method to assign any altered properties back on to the Inspector object.
+Since so many of the text formatting fields in the data schema for an annotation feature class are optional, you should **not** use the `Inspector[fieldName]` methodology for accessing and updating annotation data. Instead, use the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) class to access the baseline geometry and other text formatting properties of an annotation feature.  The AnnotationProperties class is retrieved via the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20519.html) method.  If you are modifying the annotation attributes, update the required properties on the AnnotationProperties object, then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20520.html) method to assign any altered properties back on to the Inspector object.
 
 Use this pattern for creating annotation features which require attributes different from default template values, modifying annotation attributes and also for creating annotation templates.  Snippets covering all three scenarios are displayed below.
 
@@ -91,7 +91,7 @@ This code snippets below assume that annoFeatureClassDef.AreSymbolOverridesAllow
 
 ### Creating Annotation Features
 
-If you wish to create construction tools for annotation features which assign attribute overrides then use the overload on the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20420.html) method.  This takes an Inspector object as a parameter, allowing you to override the default properties of an annotation template.  The general pattern for creating features in this scenario should be as follows: obtain the inspector object from the **CurrentTemplate**, assign the AnnotationClassID and SymbolID fields (required fields), retrieve the AnnotationProperties class, update the necessary attributes including the shape, assign the AnnotationProperties back to the inspector and call EditOperation.Create.  The following code illustrates this. 
+If you wish to create construction tools for annotation features which assign attribute overrides then use the overload on the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76072.html) method.  This takes an Inspector object as a parameter, allowing you to override the default properties of an annotation template.  The general pattern for creating features in this scenario should be as follows: obtain the inspector object from the **CurrentTemplate**, assign the AnnotationClassID and SymbolID fields (required fields), retrieve the AnnotationProperties class, update the necessary attributes including the shape, assign the AnnotationProperties back to the inspector and call EditOperation.Create.  The following code illustrates this. 
 
 ```cs
    // must be executed on the MCT - wrap in a QueuedTask.Run
@@ -176,11 +176,14 @@ Modifying annotation features should follow similar patterns to modifying point,
    
    // call modify
    op.Modify(insp);
+
+   // call execute
+
 ```
 
 Similar to editing of other geometry types, you can load multiple annotation features into the inspector, assign values via the AnnotationProperties class and have those values be applied to all features loaded in the inspector. 
 
-If the property you are wishing to modify does not exist on the AnnotationProperties class - for example you wish to add a callout or leader line or modify some more specific text formatting attribute you can still access the CIMTextGraphic itself by using the [TextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20413.html) property.   Once you have modified the CIMTextGraphic, use the [AnnotationProperties.LoadFromTextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20394.html) method to assign the text graphic back to the AnnotationProperties, followed by setting the annotation properties back on the Inspector.
+If the property you are wishing to modify does not exist on the AnnotationProperties class - for example you wish to add a callout or leader line or modify some more specific text formatting attribute you can still access the CIMTextGraphic itself by using the [TextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20413.html) property.   Once you have modified the CIMTextGraphic, use the [AnnotationProperties.LoadFromTextGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20394.html) method to assign the text graphic back to the AnnotationProperties, followed by setting the annotation properties back on the Inspector.
 
 ```cs
    // must be executed on the MCT - wrap in a QueuedTask.Run
@@ -219,11 +222,14 @@ If the property you are wishing to modify does not exist on the AnnotationProper
    
    // call modify
    op.Modify(insp);
+
+   // call execute
+
 ```
 
 ### Creating Annotation Templates
 
-The Inspector and AnnotationProperties classes are also the recommended pattern for creating annotation templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  This extension method can be used for all geometry types; it is not specifically for creation of annotation templates. 
+The Inspector and AnnotationProperties classes are also the recommended pattern for creating annotation templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73928.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  This extension method can be used for all geometry types; it is not specifically for creation of annotation templates. 
 
 
 ```cs
@@ -271,7 +277,7 @@ Two sets of code follow - the first shows how to access an annotation feature an
 
 ### Accessing the CIMTextGraphic for read-only  
 
-This code snippet references the [BasicFeatureLayer.Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11391.html) method which uses a recycling cursor in the search. This is acceptable as we are only accessing the CIMTextGraphic attributes. Cast the search result to an [AnnotationFeature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17399.html) and use the [GetGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17405.html) method to retrieve the CIMTextGraphic.
+This code snippet references the [BasicFeatureLayer.Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11391.html) method which uses a recycling cursor in the search. This is acceptable as we are only accessing the CIMTextGraphic attributes. Cast the search result to an [AnnotationFeature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17399.html) and use the [GetGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17405.html) method to retrieve the CIMTextGraphic.
 
 ```cs
    // must be executed on the MCT - wrap in a QueuedTask.Run
@@ -317,9 +323,9 @@ This code snippet references the [BasicFeatureLayer.Search](https://pro.arcgis.c
 
 ### Accessing the CIMTextGraphic for read-write
 
-As with standard editing, any edits to annotation features need to wrapped in an EditOperation; at ArcGIS Pro 2.1 you must use the [EditOperation.Callback](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9494.html) method when modifying the CIMTextGraphic.  This methodology also requires the use of a **non-recycling** cursor via [Table.Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7715.html). After the CIMTextGraphic attributes have been modified, don't forget to call [SetGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17409.html) on the annotation feature to set the feature with the updated CIMTextGraphic, [Store](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7606.html) to commit the change and finally to invalidate the context to refresh the display cache. 
+As with standard editing, any edits to annotation features need to wrapped in an EditOperation; at ArcGIS Pro 2.1 you must use the [EditOperation.Callback](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9494.html) method when modifying the CIMTextGraphic.  This methodology also requires the use of a **non-recycling** cursor via [Table.Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7715.html). After the CIMTextGraphic attributes have been modified, don't forget to call [SetGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17409.html) on the annotation feature to set the feature with the updated CIMTextGraphic, [Store](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7606.html) to commit the change and finally to invalidate the context to refresh the display cache. 
 
-Note: The AnnotationFeatureClassDefinition [AreSymbolOverridesAllowed()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17424.html) method can be accessed to verify if symbol overrides are _allowed_ on the given annotation feature class. If symbol override are **not** allowed, edits to the annotation text graphic via the SetGraphic method will fail with a GeodatabaseException.   Similarly the AnnotationFeatureClassDefinition [IsSymbolIDRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17432.html) method should also be checked to determine if all symbolds must reference a symbol collection symbol.  If symbol IDs **are** required, edits to the annotation text graphic via the SetGraphic method which cause a disconnect from the symbol collection will fail with a GeodatabaseException. 
+Note: The AnnotationFeatureClassDefinition [AreSymbolOverridesAllowed()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17424.html) method can be accessed to verify if symbol overrides are _allowed_ on the given annotation feature class. If symbol override are **not** allowed, edits to the annotation text graphic via the SetGraphic method will fail with a GeodatabaseException.   Similarly the AnnotationFeatureClassDefinition [IsSymbolIDRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17432.html) method should also be checked to determine if all symbolds must reference a symbol collection symbol.  If symbol IDs **are** required, edits to the annotation text graphic via the SetGraphic method which cause a disconnect from the symbol collection will fail with a GeodatabaseException. 
 
 This code snippet assumes that `annoFeatureClassDef.AreSymbolOverridesAllowed()` is true and `annoFeatureClassDef.IsSymbolIDRequired()` is false.
 

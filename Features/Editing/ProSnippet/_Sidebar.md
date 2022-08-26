@@ -28,6 +28,7 @@
 * [Edit Operation Scale Features](ProSnippets-Editing#edit-operation-scale-features)<br>
 * [Edit Operation Split Features](ProSnippets-Editing#edit-operation-split-features)<br>
 * [Edit Operation Transform Features](ProSnippets-Editing#edit-operation-transform-features)<br>
+* [Edit Operation Rubbersheet Features](ProSnippets-Editing#edit-operation-rubbersheet-features)<br>
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
@@ -38,12 +39,23 @@
 * [Enable Editing](ProSnippets-Editing#enable-editing)<br>
 * [Disable Editing](ProSnippets-Editing#disable-editing)<br>
 
+#### [Map Topology](ProSnippets-Editing#map-topology)
+
+* [Build Map Topology](ProSnippets-Editing#build-map-topology)<br>
+
 #### [Row Events](ProSnippets-Editing#row-events)
 
-* [Stop a delete](ProSnippets-Editing#stop-a-delete)<br>
-* [Determine if Geometry Changed while editing](ProSnippets-Editing#determine-if-geometry-changed-while-editing)<br>
+* [Subscribe to Row Events](ProSnippets-Editing#subscribe-to-row-events)<br>
+* [Create a record in a separate table in the Map within Row Events](ProSnippets-Editing#create-a-record-in-a-separate-table-in-the-map-within-row-events)<br>
 * [Create a record in a separate table within Row Events](ProSnippets-Editing#create-a-record-in-a-separate-table-within-row-events)<br>
-* [Modify a record within Row Events](ProSnippets-Editing#modify-a-record-within-row-events)<br>
+* [Modify a record within Row Events - using Row.Store](ProSnippets-Editing#modify-a-record-within-row-events---using-rowstore)<br>
+* [Modify a record within Row Events - using EditOperation.Modify](ProSnippets-Editing#modify-a-record-within-row-events---using-editoperationmodify)<br>
+* [Determine if Geometry Changed while editing](ProSnippets-Editing#determine-if-geometry-changed-while-editing)<br>
+* [Cancel a delete](ProSnippets-Editing#cancel-a-delete)<br>
+
+#### [EditCompletedEvent](ProSnippets-Editing#editcompletedevent)
+
+* [Subscribe to EditCompletedEvent](ProSnippets-Editing#subscribe-to-editcompletedevent)<br>
 
 #### [Inspector](ProSnippets-Editing#inspector)
 
@@ -51,6 +63,8 @@
 * [Load map selection into Inspector](ProSnippets-Editing#load-map-selection-into-inspector)<br>
 * [Get selected feature's attribute value](ProSnippets-Editing#get-selected-features-attribute-value)<br>
 * [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
+* [Get a layers schema using Inspector](ProSnippets-Editing#get-a-layers-schema-using-inspector)<br>
+* [Inspector.AddValidate](ProSnippets-Editing#inspectoraddvalidate)<br>
 
 #### [Accessing Blob Fields](ProSnippets-Editing#accessing-blob-fields)
 
@@ -59,9 +73,9 @@
 
 #### [Accessing Raster Fields](ProSnippets-Editing#accessing-raster-fields)
 
+* [Read from a raster field](ProSnippets-Editing#read-from-a-raster-field)<br>
 * [Write an image to a raster field](ProSnippets-Editing#write-an-image-to-a-raster-field)<br>
 * [Write a compressed image to a raster field](ProSnippets-Editing#write-a-compressed-image-to-a-raster-field)<br>
-* [Read from a raster field](ProSnippets-Editing#read-from-a-raster-field)<br>
 
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
@@ -89,6 +103,7 @@
 
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Find table templates belonging to a standalone table](ProSnippets-Editing#find-table-templates-belonging-to-a-standalone-table)<br>
+* [Current template](ProSnippets-Editing#current-template)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
@@ -105,6 +120,8 @@
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
+* [ProSnippet Group : Ground to Grid](ProSnippets-Editing#prosnippet-group--ground-to-grid)<br>
+* [G2G Settings](ProSnippets-Editing#g2g-settings)<br>
 
 #### [EditingOptions](ProSnippets-Editing#editingoptions)
 

@@ -5,7 +5,6 @@
 
 #### [Create Voxel Layer](ProSnippets-VoxelLayers#create-voxel-layer)
 
-* [Check Licensing Level for Advanced](ProSnippets-VoxelLayers#check-licensing-level-for-advanced)<br>
 * [Check if a Voxel Layer can be created](ProSnippets-VoxelLayers#check-if-a-voxel-layer-can-be-created)<br>
 * [Create Voxel Layer](ProSnippets-VoxelLayers#create-voxel-layer)<br>
 
@@ -45,7 +44,7 @@
 #### [Slices](ProSnippets-VoxelLayers#slices)
 
 * [Get the Collection of Slices](ProSnippets-VoxelLayers#get-the-collection-of-slices)<br>
-* [Get a Slice- s](ProSnippets-VoxelLayers#get-a-slice--s)<br>
+* [Get a Slice](ProSnippets-VoxelLayers#get-a-slice)<br>
 * [Get Selected Slice in TOC](ProSnippets-VoxelLayers#get-selected-slice-in-toc)<br>
 * [Get Voxel Layer for the Selected Slice in TOC](ProSnippets-VoxelLayers#get-voxel-layer-for-the-selected-slice-in-toc)<br>
 * [Create a Slice](ProSnippets-VoxelLayers#create-a-slice)<br>

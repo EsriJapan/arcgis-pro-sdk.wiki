@@ -1,6 +1,6 @@
 
 Code snippets listed in this guide are also used by the following sample code:
-[OpenItemDialogBrowseFilter sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/OpenItemDialogBrowseFilter)
+[OpenItemDialogBrowseFilter sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/OpenItemDialogBrowseFilter)
 
   
 ```
@@ -9,12 +9,12 @@ Subject:               Content
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
 Date:                  1/10/2020  
-ArcGIS Pro:            2.5  
-Visual Studio:         2017, 2019  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022 
 .NET Target Framework: 4.8  
 ```
 
-This guide demonstrates how to create a custom browse dialog filter which is used with an OpenItemDialog and SaveItemDialog. These filters allow browsing to specific file types. See the [ProConcepts: Project Items, Browse Dialog Filters topic](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information.
+This guide demonstrates how to create a custom browse dialog filter which is used with an OpenItemDialog and SaveItemDialog. These filters allow browsing to specific file types. See the [ProConcepts: Project Items, Browse Dialog Filters topic](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information.
 
 This topic demonstrates how to make the following browse dialog filters:
 
@@ -29,13 +29,13 @@ This topic demonstrates how to make the following browse dialog filters:
 ### Prerequisites
 
 * Download and install the sample data required for this guide as instructed in ArcGIS Pro SDK Community Samples Releases.
-* Create a new ArcGIS Pro Module Add-in, and name the project CustomBrowseDialogFilters. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project CustomBrowseDialogFilters. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
 #### Browse filter to view polygon feature classes in a file geodatabase
 
 This filter will allow you to browse for polygon feature classes in a file geodatabase.
 
-![Polygon FGDB](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/PolygonFGDB.png)
+![Polygon FGDB](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/browse-filter1.png)
 
 1. Add a new ArcGIS Pro button item to the add-in project.  Name the button class file OpenPolygonFeatureClasses.cs.
 1. Add the following snippet into the OnClick method of the OpenPolygonFeatureClasses.cs.
@@ -76,7 +76,7 @@ This filter will allow you to browse for polygon feature classes in a file geoda
 
 This filter will display line feature classes in a file geodatabase.  The filter is configured in DAML. The BrowseProjectFilter instance is created by passing in the DAML id to the constructor.
 
-![Line FGDB](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/lineFGDB.png)
+![Line FGDB](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/browse-filter2.png)
  
  
 1. In the add-in's config.daml file, add the following code snippet after the "`<modules>`" tag.  This snippet configures a filter with id "NewLineFeatures_Filter" that displays line feature classes in a file geodatabase.
@@ -129,7 +129,7 @@ This filter will display line feature classes in a file geodatabase.  The filter
 #### Use Pro's Geodatabase filter
 
 This browse filter uses an existing Pro "esri_browseDialogFilters_geodatabases" filter.
-![Geodatabase](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/Geodatabase.png)
+![Geodatabase](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/browse-filter3.png)
 
 1. Add a new ArcGIS Pro button item to the add-in project.  Name the button class file OpenGeodatabases.cs.
 1. Add the following snippet into the OnClick method of the OpenGeodatabases.cs.
@@ -158,7 +158,7 @@ This browse filter uses an existing Pro "esri_browseDialogFilters_geodatabases" 
 
 This browse filter modifies Pro's "esri_browseDialogFilters_layers_lyrx" browse filter to display lyr files also.
 
-![Lyr and Lyrx](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/LyrLyrx.png)
+![Lyr and Lyrx](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/browse-filter4.png)
 
 1. Add a new ArcGIS Pro button item to the add-in project.  Name the button class file OpenLayerAndLayerXFiles.cs.
 1. Add the following snippet into the OnClick method of the OpenLayerAndLayerXFiles.cs.
@@ -200,7 +200,7 @@ This browse filter modifies Pro's "esri_browseDialogFilters_layers_lyrx" browse 
 
 In an OpenItemDialog, you can add multiple filters to the filter dropdown list. This creates a browse experience that allows you to pick the type of file you want to browse for in that dialog. This composite filter example will allow you to view "lyr" or "lyrx" files.
 
-![Composite Filter](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/compositeFilter.png)
+![Composite Filter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/browse-filter5.png)
 
 1. Add a new ArcGIS Pro button item to the add-in project.  Name the button class file OpenLayerOrLayerXFiles.cs.
 1. Add the following snippet into the OnClick method of the OpenLayerOrLayerXFiles.cs. 
@@ -232,16 +232,16 @@ In an OpenItemDialog, you can add multiple filters to the filter dropdown list. 
 1. Build the solution and click start to launch Pro.
 1. Open any project.
 1. Click the Add-in tab and click the OpenLayerOrLayerXFiles button.
-1. The OpentItemDialog will be displayed.  Notice the file filter drop down at the bottom right.  You will notice two choices to filter files with - Layer Files (LYRX) and Layer Files (LYR).
+1. The OpenItemDialog will be displayed.  Notice the file filter drop down at the bottom right.  You will notice two choices to filter files with - Layer Files (LYRX) and Layer Files (LYR).
 1. Browse to a folder that has any ".lyr" and ".lyrx" files to view them.
 
 #### Browse filter to view a custom item
 
 This filter will allow you to view a custom item.<br/>
-**Note:** Custom items are a special type of item that allows 3rd parties to add (or "include") their proprietary file types into Pro and to define the custom behavior, context menu items, etc. for "that" particular content type.  In this example, "customItem" is a type that registered with Pro. [ProConcepts: Custom Items](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)
+**Note:** Custom items are a special type of item that allows 3rd parties to add (or "include") their proprietary file types into Pro and to define the custom behavior, context menu items, etc. for "that" particular content type.  In this example, "customItem" is a type that registered with Pro. [ProConcepts: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)
 
 
-![Custom Item](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/CustomItem.png)
+![Custom Item](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/CustomItem.png)
  
 1. Add a new ArcGIS Pro button item to the add-in project.  Name the button class file OpenCustomItem.cs.
 1. Add the following snippet into the OnClick method of the OpenCustomItem.cs.
@@ -277,7 +277,7 @@ This filter will allow you to view a custom item.<br/>
 #### Display custom item in "add to map" dialog
 This demonstrates how to view a custom item in Pro's "Add To Map" dialog.
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/AddToMapCustomItem.png">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/AddToMapCustomItem.png">
 
 1. Add an "ArcGIS Pro Custom Item" to the add-in project using the ArcGIS Pro SDK templates.  Name the class file ProGPXItem.cs.
 1. The template adds the following snippet that registers the `CustomBrowseDialogFilters_ProGPXItem` item with the `esri_customItems` category. Locate this code snippet in your add-in's config.daml. **Note:** In this example below, the add-in project name is "CustomBrowseDialogFilters". The Custom item component id stubbed out by Visual Studio is "CustomBrowseDialogFilters_ProGPXItem".

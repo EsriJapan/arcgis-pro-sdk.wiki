@@ -3,18 +3,19 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide explains the command line switches that can be used with ArcGISPro.exe. The command line switches can be used in any order or combination with the exception of project filename. If a project file name is specified, it must be last:
 
 ```c#
-ArcGISPro.exe [/config:config_name] [/enablediagnostics] [/dumpcombineddaml] [/disableaddins] [project filename]
+ArcGISPro.exe [/config:config_name] [/enablediagnostics {/loglevel=debug|information|warning|error}] 
+              [/dumpcombineddaml] [/disableaddins] [project filename]
 
 /config:config_name   Runs the named Managed Configuration on Pro startup (must be **first** argument)
-/enablediagnostics    Launches ArcGIS Pro in diagnostic mode
+/enablediagnostics    Launches ArcGIS Pro in diagnostic mode (default loglevel=information)
 /dumpcombineddaml     Consolidates the DAML from all extensions and add-ins into one representation of the UI 
 /disableaddins        Blocks all configurations and add-ins from loading.
 project filename      Fullpath to an .aprx file to be opened by default
@@ -50,9 +51,13 @@ ArcGIS Pro supports a diagnostic mode that is enabled either by opening the Diag
 
 ```
 ArcGISPro.exe /enablediagnostics
+
+ArcGISPro.exe /enablediagnostics /loglevel=debug
 ```
 
-The mode provides a simple, single application wide logging facility (file based). Each logged event is simply a string with a time stamp and a type: warning, error, or information.  The log format and usage is similar to the Windows Event log but stored within an independent XML file.  Event strings can contain carriage returns and will be formatted neatly within the XML log file accordingly (see example below).
+The mode provides a simple, single application wide logging facility (file based). An (optional) log level can also be specified from one of four values from most verbose (debug) to least verbose (error) - `/loglevel=debug`, `/loglevel=information`, `/loglevel=warning`, or `/loglevel=error`. The default loglevel, if one is not specified, is `/loglevel=information`. 
+
+Each logged event is a string with a time stamp and a type: warning, error, or information.  The log format and usage is similar to the Windows Event log but stored within an independent XML file.  Event strings can contain carriage returns and will be formatted neatly within the XML log file accordingly (see example below).
 
 NOTE: When Diagnostic Mode is enabled and regardless of how you enabled it, Diagnostic Mode will remain enabled until ArcGIS Pro is closed. 
 
@@ -87,7 +92,7 @@ Example contents of a log:
 </EventLog>
 ```
 
-3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
+3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
 
 ```cs
   //class located in ArcGIS.Desktop.Framework.Utilities
@@ -95,13 +100,30 @@ Example contents of a log:
   {
     public enum EventType
     {
+      /// <summary>
+      /// An event that indicates a significant problem such as loss of data or loss of functionality. 
+      /// </summary>
       Error,
+
+      /// <summary>
+      /// An event that is not necessarily significant, but may indicate a possible future problem. 
+      /// </summary>
       Warning,
-      Information
+
+      /// <summary>
+      /// An event that describes the successful operation within the application.
+      /// </summary>
+      Information,
+
+      /// <summary>
+      /// An event that includes detailed information about an operation within the application.
+      /// </summary>
+      Debug
     }
 
     public static bool IsEnabled
-    public static void Write(EventType type, string entry, string func, string code, unit elapsed, bool flush = false)
+    public static void Write(EventType type, string entry, string func, string code, unit elapsed, 
+                               bool flush = false)
   }
 ```
 
@@ -110,9 +132,6 @@ Example contents of a log:
    String.Format(
        "Add-In {0} disabled due to an exception during component initialization.", id));
 ```
-#### Diagnostic mode with Pro's ChromiumWebBrowser
-
-When running Pro in Diagnostic Mode with the command line switch, a debug file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory (in addition to the `ArcGISProLog.xml` log file). Use CEF.log to debug Chromium web browser control issues.
 
 #### Diagnostic Counters
 
@@ -143,7 +162,7 @@ ArcGISPro.exe /disableaddins
 ArcGIS Pro project files (.aprx) can be opened via command line.
 
 ```
-ArcGISPro.exe "C:\Documents\Project1.aprx"
+ArcGISPro.exe "C:\data\Project1.aprx"
 ```
 
 ### Custom command line arguments  

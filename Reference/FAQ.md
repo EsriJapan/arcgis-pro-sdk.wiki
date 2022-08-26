@@ -3,6 +3,8 @@
 * [Installation](#installation)
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
+* [Migrating to 3.0](#migrating-to-30)
+* [Diagnosing Issues in ArcGIS Pro 2.8 and 2.9](#diagnosing-issues-in-arcgis-pro-28-and-29)
 * [Migration from 10x](#migration-from-10x)
 
 ### General
@@ -13,11 +15,7 @@ No development license is required for the Pro SDK itself, although a licensed i
 
 #### How do I provide feedback for the ArcGIS Pro SDK?
 
-Please post to the [ArcGIS Pro SDK Group on GeoNet](https://geonet.esri.com/groups/arcgis-pro-sdk).
-
-#### Where can I find general resources on the Pro SDK?
-
-Please refer to [ProConcepts Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro#learning-the-arcgis-pro-sdk) for links to resources on learning the Pro SDK.
+Please post to the [ArcGIS Pro SDK Group on ESRI Community](https://community.esri.com/t5/arcgis-pro-sdk-questions/bd-p/arcgis-pro-sdk-questions).
 
 #### Can a namespace with an Internal subpath be used to create add-ins?
 
@@ -29,7 +27,7 @@ It is found at [https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/](htt
 
 #### Where can I find a complete list of the latest API changes?
 
-Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
+Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) page, API Changes section for the current release.
 
 #### Which Pro assemblies are supported for the Pro SDK?
 
@@ -40,23 +38,23 @@ Any assembly with publicly scoped code that is not in this list is not supported
 #### What are the ways that ArcGIS Pro can be extended?
 
 ArcGIS Pro can be extended with:
- * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](http://pro.arcgis.com/en/pro-app/sdk/)
+ * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](https://pro.arcgis.com/en/pro-app/sdk/)
  * [Plugin data sources](ProConcepts-Plugin-Datasources)
  * [CoreHost](proconcepts-CoreHost) for custom apps or console programs
- * [Python scripting](http://pro.arcgis.com/en/pro-app/arcpy/get-started/installing-python-for-arcgis-pro.htm)
- * [ArcGIS Pro Tasks](http://pro.arcgis.com/en/pro-app/help/tasks/whatistask.htm)
+ * [Python scripting](https://pro.arcgis.com/en/pro-app/arcpy/get-started/installing-python-for-arcgis-pro.htm)
+ * [ArcGIS Pro Tasks](https://pro.arcgis.com/en/pro-app/help/tasks/whatistask.htm)
 
 #### What is an add-in?
 
 An add-in is an archive file containing an add-in assembly that references the Pro API. The assembly, along with a companion Config.daml file, can customize the Pro UI as well as add custom functionality to Pro (to automate a repetitive workflow or procedure, to add a custom tool or function, etc.).
 
-Add-ins follow the same deployment model as was used at 10x, even though the underlying framework is different. The add-in package (".esriAddInX") is deployed to a well-known folder. By default, this is C:\\Users\\\<Username\>\\Documents\\ArcGIS\\AddIns\\ArcGISPro. There is an add-in manager utility for ArcGIS Pro the same as there is for 10x.
+Add-ins follow the same deployment model as was used at 10x, even though the underlying framework is different. The add-in package (".esriAddInX") is deployed to a well-known folder. By default, this is C:\\Users\\\<Username\>\\Documents\\ArcGIS\\AddIns\\ArcGISPro. There is an add-in manager utility for ArcGIS Pro the same as there was for 10x.
 
 Consult [ProConcepts Framework](ProConcepts-Framework) for more information.
 
 #### Where do I manage my installed add-ins?
 
-Go to the [Add-in Manager](http://pro.arcgis.com/en/pro-app/get-started/manage-add-ins.htm) page on the backstage of Pro.
+Go to the [Add-in Manager](https://pro.arcgis.com/en/pro-app/get-started/manage-add-ins.htm) page on the backstage of Pro.
 
 #### What is a configuration?
 
@@ -73,7 +71,7 @@ Yes, but only one configuration can be loaded during startup. Consult [ProConcep
 
 #### I have Configurations already installed in my Public User Documents Folder and they won't load.
 
-Prior to 2.2, the default location for Configurations was `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations folder` which has since been changed to `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. To configure Pro to use the legacy default location for Configurations, add the admin key `HKLM\Software\ESRI\ArcGISPro\Settings\UsePublicConfigurationFolders` to your registry.
+The default location for Configurations is `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`.
 
 Consult [ArcGIS Pro Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Registry-Keys#usepublicconfigurationfolders) for more information.
 
@@ -81,13 +79,13 @@ Consult [ArcGIS Pro Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Reg
 
 No. Only one configuration can be loaded per session. Consult [ProConcepts Configurations](ProConcepts-Configurations) for more information.
 
-#### Does the ArcGIS Pro SDK support stand-alone applications?
+#### Does the ArcGIS Pro SDK for .NET support stand-alone applications?
 
 Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer to [ProConcepts CoreHost](../wiki/proconcepts-CoreHost) for more information.
 
-#### Does the ArcGIS Pro SDK support automation?
+#### Does the ArcGIS Pro SDK for .NET support automation?
 
-Yes. Automation is supported via Python and the arcpy.mp module.
+No. Automation is supported via Python and the arcpy.mp module.
 
 #### Can I include document content with my add-in
 
@@ -99,7 +97,7 @@ Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-r
 
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
-No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons)
+No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons)
 
 #### How do I use one of the ArcGIS Pro icons in my custom add-in? 
 
@@ -147,13 +145,7 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
 
 #### Where can I find the wiki documentation for a previous release of the SDK?  
-Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
-
-<!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
-<!--
-#### Why are my Custom Application and Project Settings not saved when I migrate my add-in from Pro 1.x to 2.x?
-
-Custom settings are not converted from ArcGIS Pro 1.x to ArcGIS 2.x.
+Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/Esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, v3.0.0.xxxx, etc. branches.
 
 #### Is it possible to run geoprocessing tools using the Pro SDK?
 
@@ -162,7 +154,6 @@ Yes. Consult the [ProConcepts Geoprocessing](ProConcepts-Geoprocessing) document
 #### Is there a central location where I can distribute and sell my add-ins?
 
 Yes, the [ArcGIS Marketplace](https://marketplace.arcgis.com/) provides this capability to registered Marketplace providers.
--->
 
 ### Installation
 
@@ -173,19 +164,6 @@ The Pro SDK templates and utilities are available as Visual Studio extensions (V
 #### How do I upgrade to the latest version of the Pro SDK?
 
 Please consult the [ProGuide Installation and Upgrade](ProGuide-Installation-and-Upgrade#upgrade-arcgis-pro-sdk-for-net) document's upgrade section.
-	
-<!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
-<!--
-####  Why do I get the message "ArcGIS Pro 2.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
-
-Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 2.2 SDK for .NET requires ArcGIS Pro **2.2** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 2.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 2.x is detected and this message is seen.  
-
-Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
-
- ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
-
-In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
- -->
 
 #### How do I revert back to an older version of ArcGIS Pro SDK?
 
@@ -201,18 +179,9 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 #### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
 
-As of ArcGIS Pro 2.5, ArcGIS Pro SDK requires .NET Framework 4.8 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.8 or higher.
+As of ArcGIS Pro 3.0, ArcGIS Pro SDK requires .NET 6.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 6.0 or higher.
 
 Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
-
-#### How can I create a new ArcGIS Pro SDK Visual Studio project with Visual Studio 2019?
-
-The workflow to create new projects in Visual Studio 2019 has changed.   
-* Access the **Create New Project** option from the Visual Studio start window.   
-    ![CreateNewProject_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject_VS2019.png "Create New Project")  
-* Filter all the available Project templates by using custom **ArcGIS Pro SDK** _Project Type_ Filter.  You should see ArcGIS Pro SDK templates. 
-
-    ![ArcGIS_Pro_Addins_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
@@ -222,45 +191,17 @@ Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a pri
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2017 and Visual Studio 2019. Please refer to the [Requirements](../wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022. Please refer to the [Requirements](../wiki#requirements) section for details.
 
-#### What is the minimum target .NET Framework?
+#### What is the minimum target .NET?
 
-.NET version 4.8
+.NET version 6.0
 
 #### What version of C# is supported?
 
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (December 2019), the latest version of C# using the .NET Framework, 4.8, available with Visual Studio 2019, is version 7.3. Note: C# 7.3 requires update 7 with Visual Studio 2017.
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (April 2022), the latest version of C# using .NET 6.0, available with Visual Studio 2022, is version 10.0.
 
 ### Diagnosing Issues
-
-#### Why do I get this compiler warning about mismatched processor architecture when I build my existing add-ins with ArcGIS Pro 2.8 or higher?
-
-"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
-
-Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
-
-#### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
-
-* Starting at ArcGIS Pro 2.8, when recompiling add-ins made with previous versions, it is recommended that you change the Platform Target in Visual Studio from "Any CPU" to "x64". Starting at ArcGIS Pro 2.8, a number of the ArcGIS Pro extensions are now being built x64 to accommodate the latest CEF upgrade. This means that if you continue to compile previous add-ins with "Any CPU"  you will receive compilation warnings similar to:<br/>
-
-    _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
-  
-  ![warnings-platform.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
-
-  These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8 or higher. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
-
-   Refer to the links below on how to change the build configuration to use x64 platform.
-    * How to: Configure projects to target platforms: 
-        * [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2019)  
-        * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
-
-* Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
-    ![XAMLDesignerIssue](https://Esri.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
-This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
-Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
-
-Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543) for more information.
 
 #### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
 
@@ -299,25 +240,116 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
 
+####  Why do I get the message "ArcGIS Pro 3.x SDK for .NET cannot be installed over ArcGIS Pro 3.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
+
+Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. If you are seeing this error then you have installed the latest ArcGIS Pro 3.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 3.x is detected and this message is seen.  
+
+Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
+
+ ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+
+In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
+
+
+### Migrating to 3.0
+
+_Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
+
+#### Why did my 2.x add-ins and configurations stop working at ArcGIS Pro 3.0?
+
+ArcGIS Pro 3.0 was a breaking change release. To get your add-ins and configurations working again at 3.0 or later you must follow the steps outlined in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
+
+You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
+
+![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
+
+#### Why do I get a warning message saying my 2.x add-ins and configurations wouldn't register
+
+ArcGIS Pro 3.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "2.x" to "3.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 2.x add-ins and configurations at 3.x you must migrate them to 3.x first. The migration steps are outlined in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
+
+![IncompatibleAddin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+
+#### Are there breaking changes in the Pro API at 3.0?
+
+Yes. The ArcGIS Pro 3.0 API changed or deleted types and members previously available at 2.x. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) and [What's New for Developers at 3.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) section in the API Reference for the breaking changes.
+
+#### Will my 2.x add-ins and configurations work with ArcGIS Pro 3.0?
+
+No. ArcGIS Pro 3.0 was a breaking change release. You must migrate your 2.x add-ins and configurations to 3.x. They will **not** load in Pro 3.x. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) for more details.
+
+#### How do I migrate my 2.x add-in and configuration code?
+
+A detailed procedure is provided in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
+
+#### Why do I get compiler errors when I compile my 2.x add-in or configuration with Pro 3.x?
+
+ArcGIS Pro 3.0 was a breaking change release. Some of its types and members were changed and deprecated types and members were deleted. You will need to fix any compiler errors in your code. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) for more details.
+
+#### Because ArcGIS Pro strong names its .NET assemblies do I need to strong name my add-in or configuration?
+
+No. A weak-named assembly can reference other weak-named _or_ strong named assemblies.
+
+#### Do I need to change my Pro assembly references in my Visual Studio project?
+
+Yes. We recommend you run the [Pro Migrate Project](ProConcepts-3.0-Migration-Guide#step-1-conversion) utility that is provided with the Pro SDK at v3.0. However, you can change the assembly references by hand too if that is your preference.
+
+#### I recompiled my add-in and it still doesn't load. Why?
+
+Please check that you changed the `desktopVersion` attribute of the `AddinInfo` xml element in your config.daml. The `desktopVersion` must be changed to "3.0". Consult [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) for more details.
+
+#### Are my Custom Application and Project Settings saved when I migrate my add-in from Pro 2.x to 3.x?
+
+Yes. Consult [ProConcepts 3.0 Migration-Guide, Additional Migration Notes](ProConcepts-3.0-Migration-Guide#additional-migration-notes) for more details
+
+#### Can add-ins use different versions of external assemblies with the same name?
+
+Generally, yes, as long as the different versions of the assemblies you reference can be [resolved by the .NET](https://msdn.microsoft.com/en-us/library/yx7xezcf(v=vs.110).aspx) (this assumes the referenced assemblies are [strong named](https://msdn.microsoft.com/en-us/library/k8xx4k69(v=vs.110).aspx)).
+
+### Diagnosing Issues in ArcGIS Pro 2.8 and 2.9
+
+#### Why do I get this compiler warning about mismatched processor architecture when I build my existing add-ins with ArcGIS Pro 2.8 or ArcGIS Pro 2.9?
+
+"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
+
+Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+
+#### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
+
+* At ArcGIS Pro 2.8 and ArcGIS Pro 2.9, when recompiling add-ins made with previous versions, it is recommended that you change the Platform Target in Visual Studio from "Any CPU" to "x64". Starting at ArcGIS Pro 2.8, a number of the ArcGIS Pro extensions are now being built x64 to accommodate the latest CEF upgrade. This means that if you continue to compile previous add-ins with "Any CPU"  you will receive compilation warnings similar to:<br/>
+
+    _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
+  
+  ![warnings-platform.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
+
+  These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8 or higher. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
+
+   Refer to the links below on how to change the build configuration to use x64 platform.
+    * How to: Configure projects to target platforms: 
+        * [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2019)  
+        * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
+
+* Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
+    ![XAMLDesignerIssue](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
+This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
+Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
+
+Refer to the following KB [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543) for more information.
+
 #### Why does a Build-All operation in my Visual Studio solution skip some projects?
 
-Starting with release 2.8, if you add a Module Add-in project to a Visual Studio solution that already contains a Plug-in Datasource project, or a solution created before release 2.8, a 'build all' action on the solution can skip some projects during the build or rebuild process. To fix this issue, open the solution's 'Configuration Manager' dialog and check the build check box(es) for all projects in the solution.
+At release 2.8 and 2.9, if you add a Module Add-in project to a Visual Studio solution that already contains a Plug-in Datasource project, or a solution created before release 2.8, a 'build all' action on the solution can skip some projects during the build or rebuild process. To fix this issue, open the solution's 'Configuration Manager' dialog and check the build check box(es) for all projects in the solution.
 
 ### Migration from 10x
 
-#### Is the ArcGIS Pro SDK a replacement for ArcObjects?
+#### Is the ArcGIS Pro SDK for .NET a replacement for ArcObjects?
 
 No. There will continue to be an ArcObjects SDK for customizing and extending ArcMap, ArcCatalog, and ArcScene. The Pro SDK is only for the the ArcGIS Pro application.
 
-#### Where can I find information on migrating to ArcGIS Pro?
-
-Please refer to the [ProConcepts Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro) document for information on migrating customizations from ArcMap, as well as other resources.  Also, information on overall migration to Pro can be found on the [Migrating to ArcGIS Pro page](https://www.esri.com/en-us/arcgis/products/arcgis-pro/migrate). 
-
-#### Is the ArcGIS Pro SDK a replacement for ArcGIS Engine?
+#### Is the ArcGIS Pro SDK for .NET a replacement for ArcGIS Engine?
 
 No. The ArcGIS Engine Developer Kit is available as part of the Desktop .NET SDK through the 10.8.x releases (it is not available at 10.9)
 
@@ -344,71 +376,3 @@ No.
 #### Are custom ArcObjects raster functions supported in Pro?
 
 No. The pattern in Pro is to use python to develop your custom functions. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
-
-<!--
-### 2.0 Migration
-
-_Note:_  ArcGIS Pro 2.0 was a breaking change release.
-
-#### Why did my 1.x add-ins and configurations stop working at ArcGIS Pro 2.0?
-
-ArcGIS Pro 2.0 was a breaking change release. To get your add-ins and configurations working again at 2.0 or later you must follow the steps outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
-
-You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
-
-![Add-inManager.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
-
-#### Why do I get a warning message saying my 1.x add-ins and configurations wouldn't register
-
-ArcGIS Pro 2.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "1.x" to "2.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 1.x add-ins and configurations at 2.1 you must migrate them to 2.1 first. The migration steps are outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
-
-![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
-
-#### Are there breaking changes in the Pro API at 2.0?
-
-Yes. The ArcGIS Pro 2.0 API changed or deleted types and members previously available at 1.x. Please consult the 2.0 Migration topics in the Table of Contents.
-
-#### Will my 1.x add-ins and configurations work with ArcGIS Pro 2.0?
-
-No. ArcGIS Pro 2.0 was a breaking change release. You must migrate your 1.x add-ins and configurations to 2.0 or 2.1. They will **not** load in Pro 2.x. Please consult the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide) for more details.
-
-#### How do I migrate my 1.x add-in and configuration code?
-
-A step by step procedure is provided in the [ProConcepts 2.0 Migration Guide migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure). Further examples are provided in the [ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0)
-
-#### Why do I get compiler errors when I compile my 1.x add-in or configuration with Pro 2.0?
-
-ArcGIS Pro 2.0 was a breaking change release. Some of its types and members were changed and deprecated types and members were deleted. You will need to fix any compiler errors in your code. There are many resources available to you to help you migrate your 1.x add-ins and configurations. They can be accessed from the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
-
-#### Are the ArcGIS Pro .NET assemblies strong named at 2.0?
-
-Yes. Changing the Pro assemblies to strong named was a breaking change. You must recompile your 1.x add-ins and configurations. The complete migration procedure is documented [here](ProConcepts-2.0-Migration-Guide#migration-procedure).
-
-#### Why did Pro 2.0 strong name its .NET assemblies?
-
-Pro strong named its assemblies to support those 3rd parties who needed to strong name their own 3rd party assemblies (that reference Pro APIs). For example, developers may need to deploy multiple versions of their own proprietary assemblies (that reference Pro APIs) with their add-ins.
-
-#### Because Pro 2.0+ strong named its .NET assemblies do I need to strong name my add-in or configuration?
-
-No. A weak-named assembly can reference other weak-named _or_ strong named assemblies.
-
-#### Do I need to change my Pro assembly references in my Visual Studio project?
-
-No but you **must** recompile. Recompilation will update the metadata of your add-in assembly to reflect the fact that it uses _specific_ versions of the Pro assemblies (the version, in this case being the current version of Pro you have installed).
-
-#### I recompiled my add-in and it still doesn't load. Why?
-
-Please check that you changed the `desktopVersion` attribute of the `AddinInfo` xml element in your config.daml. The `desktopVersion` must be changed to "2.0". Consult [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide#migration-procedure) for more details.
-
-#### Will I need to recompile my add-ins and configurations when the version of the Pro assemblies change in the future?
-
-Yes, it is possible. An assembly that references a particular version of an assembly must be recompiled to change its reference to a different version. _However_ ArcGIS Pro will distribute an assembly redirection file (ArcGISPro.exe.config located in the bin folder) that will redirect .NET from the previous version of a given Pro assembly to the current version of a given Pro assembly. This is the same as we currently do for Arcmap and server add-ins at 10.x.
-
-#### Can add-ins use different versions of external assemblies with the same name?
-
-Generally, yes, as long as the different versions of the assemblies you reference can be [resolved by the .NET](https://msdn.microsoft.com/en-us/library/yx7xezcf(v=vs.110).aspx) (this assumes the referenced assemblies are [strong named](https://msdn.microsoft.com/en-us/library/k8xx4k69(v=vs.110).aspx)). Similar to 10.x add-ins, ArcGIS Pro can use an app configuration file to auto forward assembly references.
-
-#### Have the Pro WPF styles, brushes, and colors changed at 2.0?
-
-Yes. The previous Pro WPF styles, brushes, and colors are still present in the ArcGIS Pro resources but they are **no longer supported** and should be considered internal for use by ArcGIS Pro only. You must change your UI styling that uses the Pro 1.x WPF resources to now reference the new Pro WPF styles, brushes, and colors made available for SDK use at 2.0. Please refer to the [ProGuide Style Guide](Proguide-style-guide) for more information.
--->

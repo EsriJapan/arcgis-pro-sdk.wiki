@@ -3,9 +3,9 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/19/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
@@ -64,11 +64,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### BlockMajorUpdateNotifications
 
@@ -84,7 +84,6 @@ REG_DWORD. Set to 0x01 (True) to check for Pro Updates at start up and 0x0 (Fals
 
 A string value (REG_SZ) whose value is the path to a local directory or share to search for configurations (.proConfigX). `ConfigurationFolder` will always be searched first before the default folder location at `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`.    
 **Note:** 
-1. This registry key is deprecated and will be removed at the 3.0 release.  Use the [Configuration Folders](#configuration-folders) registry key to set additional well-known folders to load Configurations from.
 1. Only one path can be specified in `ConfigurationFolder`.  
 
 #### ConfigurationName
@@ -120,7 +119,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Configuration folders have been added: `C:\Data\ConfigurationFolder1` and `C:\Data\ConfigurationFolder2`
 
-<div><span title="Configuration Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
+<div><span title="Configuration Folders Registry Key"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>
@@ -148,14 +147,14 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 REG_STRING
 
 ArcGIS Pro user.config setting's file "local" path.
-Example: `C:\Users\user-name\AppData\Local\Esri\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\2.9.0.0\user.config`
+Example: `C:\Users\user-name\AppData\Local\Esri\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\3.0.0.0\user.config`
 
 #### UserConfigLocationRoaming
 
 REG_STRING
 
 ArcGIS Pro user.config setting's file "roaming" path.
-Example: `C:\Users\uma2526\AppData\Roaming\Esri\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\2.9.0.0\user.config`
+Example: `C:\Users\user-name\AppData\Roaming\Esri\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\3.0.0.0\user.config`
 
 ### Settings <u>_Keys_</u>
 
@@ -171,13 +170,13 @@ Note: Plugin registry keys can only be set by hand. They **cannot** be set via t
 
 ### Versioned Registry keys
 
-Plugin registry keys follow the general pattern of:
+Plugin datasource registry keys follow the general pattern of:
 
 `HKLM or HKCU\Software\ESRI\ArcGISPro<version>\Settings`  
 
-Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to or less than the current version of ArcGIS Pro installed. For example, if your current version of Pro is 2.4 then the key would be `ArcGISPro2.4`. If your current version of Pro is 2.3 then the key would be `ArcGISPro2.3` and so on.
+Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to or less than the current version of ArcGIS Pro installed. For example, if your current version of Pro is 3.0 then the key would be `ArcGISPro3.0`. If your current version of Pro is 3.1 then the key would be `ArcGISPro3.1` and so on.
 
-Pro Plugins are forwards compatible same as Add-ins so 2.3 settings are read by 2.3 and 2.4, 2.2 settings are read by 2.2, 2.3, and 2.4 and so on. The same holds true for registry keys. In other words a `ArcGISPro2.3` registry key will be read by both 2.3 _and_ 2.4. So there is no need to add duplicate registry keys under a "ArcGISPro2.4" key for use by ArcGIS Pro 2.4 if an "ArcGISPro2.3" key has already been established. 2.4 will simply use the 2.3 keys. The same will be true with a 2.5, a 2.6 and so on. They would also read the 2.3 keys (and any 2.4 keys for that matter).
+Pro Plugins are forwards compatible same as Add-ins so 3.0 settings will be read by 3.0, 3.1, 3.2, etc. and so on. The same holds true for registry keys. In other words a `ArcGISPro3.0` registry key will be read by a 3.0 _and_ 3.1, 3.2, etc. So there is no need to add duplicate registry keys under a "ArcGISPro3.1" key for use by ArcGIS Pro 3.1 if an "ArcGISPro3.0" key has already been established. 3.1 will simply use the 3.0 keys. The same will be true with a 3.2, a 3.3 and so on.
 
 ### HKLM
 

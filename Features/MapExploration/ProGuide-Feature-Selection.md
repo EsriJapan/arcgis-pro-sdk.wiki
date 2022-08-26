@@ -4,20 +4,18 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This guide demonstrates how to create a simple map tool for feature selection. See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project MapToolSelect. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolSelect.  
-![1MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool.png "Add MapTool Item") 
-
 
 **Step 1**
 
@@ -28,8 +26,10 @@ Modify the Config.daml file tool item as follows:
 ```xml
 ...
 <tool id="MapToolSelect_MapToolSelect" caption="Select Features" className="MapToolSelect" 
-      loadOnClick="true" smallImage="Images\GenericButtonRed16.png"
-      largeImage="Images\GenericButtonRed32.png" condition="esri_mapping_mapPane">
+      loadOnClick="true" 
+      smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+      largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+      condition="esri_mapping_mapPane">
   <tooltip heading="Select Features">
     Select features on the current map using a rectangular sketch.<disabledText /></tooltip>
 </tool>
@@ -39,7 +39,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![1Tooltip.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1Tooltip.png "Validate MapTool Ribbon UI") 
+![1Tooltip.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1Tooltip.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -89,8 +89,46 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains a 3D map with feature data.
 Try the selection tool on the 3D scene as shown here:
 
-![1MapTool3D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D.png "MapTool 3D Selection") 
+![1MapTool3D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D.png "MapTool 3D Selection") 
 
-Verify the updated feature selection.
+Close Pro and return to Visual Studio. 
 
-![1MapTool3D_2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D_2.png "MapTool 3D Selection Completed") 
+**Step 5**
+
+Return to the OnSketchCompleteAsync routine.  Replace the ActiveMapView.SelectFeatures(geometry); line with the following code
+
+```cs
+  protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+  {
+    return ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+      // Using the active map view to select
+      // the features that intersect the sketch geometry
+      SelectionSet selection = ActiveMapView.SelectFeatures(geometry);
+
+      var numFeatures = selection.Count;
+
+      // iterate the set of features returned
+      var selectionDict = selection.ToDictionary();
+      foreach (var kvp in selectionDict)
+      {
+        MapMember mapMember = kvp.Key;
+        List<long> oids = kvp.Value;
+
+        // OR use the dictionary w mapMember as the key
+        // oids = selectionDict[mapMember];
+      }
+
+      return true;
+    });
+  }
+```
+
+The [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) object is new at 3.0.  It replaces the generic .NET collection of `IEnumerable<KeyValuePair<MapMember,List<long>>>` which methods such as MapView.SelectFeatures returned or consumed.  You can return to this enumeration structure by referencing the [ToDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76777.html) method as shown above.  Similarly, a SelectionSet can be constructed from an enumeration by using the [FromDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76773.html) static method.  For example
+
+```cs
+      SelectionSet selection = SelectionSet.FromDictionary(enumFeatures);
+```
+
+Place a breakpoint in this method, start ArcGIS Pro, activate the tool and sketch on the map to select features.  Step through the lines of code to verify the features that are returned.   Close Pro when finished. 
+

@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This guide demonstrates how to create a map tool that uses a custom pop-up. You use the tool to select a set of features and display their feature content using HTML5/JavaScript in the custom pop-up control. See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
@@ -28,7 +28,8 @@ Modify the Config.daml file tool item as follows:
 ...
 <tool id="CustomPopup_CustomPopupTool" caption="Pop-up (Customized)" 
      className="CustomPopupTool" loadOnClick="true" 
-     smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png" 
+     smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
+     largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
      condition="esri_mapping_mapPane" keytip="z2">
   <tooltip heading="Pop-up (Customized)">
     Shows a custom pop-up for features in the map.<disabledText /></tooltip>
@@ -39,7 +40,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![5MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool.png "Validate MapTool Ribbon UI") 
+![5MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -58,7 +59,7 @@ public CustomPopupTool()
 
 Note: If IsSketchTool is not set to true, a sketch is not produced.
 
-The OnSketchCompleteAsync method can be overwritten to implement the required custom pop-up functionality. Since you "await" functions within your identify implementation, you have to add the "async" keyword to the OnSketchCompleteAsync method declaration. The MapTool base class provides an ActiveMapView property that provides a link to the current active map view. The MapView, in turn, provides a method that can be used to get all features that intersect a given geometry.  The resulting features' **BasicFeatureLayer** and **object id** are then used to create a list of **PopupContent** objects (see next step).  The list of **PopupContent** objects is used when calling the ActiveMapView's **ShowCustomPopup** method.
+The OnSketchCompleteAsync method can be overwritten to implement the required custom pop-up functionality. Since you "await" functions within your identify implementation, you have to add the "async" keyword to the OnSketchCompleteAsync method declaration. The MapTool base class provides an ActiveMapView property that provides a link to the current active map view. The MapView, in turn, provides a method that can be used to get all features that intersect a given geometry.  The resulting features' **BasicFeatureLayer** and **object ID** are then used to create a list of **DynamicPopupContent** objects (we will define this in the next step).  This list of objects is used when calling the ActiveMapView's **ShowCustomPopup** method.
 
 ```cs
 protected override async Task<bool> OnSketchCompleteAsync(ArcGIS.Core.Geometry.Geometry 
@@ -72,7 +73,7 @@ protected override async Task<bool> OnSketchCompleteAsync(ArcGIS.Core.Geometry.G
     // For each feature in the result create a new instance of our 
     // custom pop-up content class.
     List<PopupContent> popups = new List<PopupContent>();
-    foreach (var kvp in result)
+    foreach (var kvp in result.ToDictionary<BasicFeatureLayer>())
     {
       kvp.Value.ForEach(id => popups.Add(new DynamicPopupContent(kvp.Key, id)));
     }
@@ -92,15 +93,18 @@ protected override async Task<bool> OnSketchCompleteAsync(ArcGIS.Core.Geometry.G
 
 **Step 3**
 
-Add the pop-up content page that is used to display the feature records. This is implemented by the **DynamicPopupContent** class that implements **PopupContent**.  Add a new CSharp class file to the project, name the class **DynamicPopupContent**, and copy the content shown below into the class body.  The ArcGIS Pro FrameworkApplication uses a list of **PopupContent** objects in its **ShowCustomPopup** method.  Each **PopupContent** object references one feature. The **DynamicPopupContent** class below overrides **OnCreateHtmlContent**, which is called when each feature is displayed.  **OnCreateHtmlContent** expects that the HTML content for the current selected feature is returned.  The implementation queries the attributes for the selected feature, reads the template HTML page, and replaces the **//data.addColumn** string place holder in the template HTML string with the feature's attribute data (formatted as a JavaScript string).
+Add a new CSharp class file to the project, name the class **DynamicPopupContent**, and copy the content shown below into the class body. The DynamicPopupContent will inherit from the **PopupContent** class found in ArcGIS.Desktop.Mapping. Each **PopupContent** object references one feature which are defined by its MapMember and ObjectID properties. 
+
+Override the **OnCreateHtmlContent** method, which is called when each feature is displayed.  **OnCreateHtmlContent** expects that the HTML content for the current selected feature is returned.  This implementation queries the visible numeric attributes of the feature, reads the template HTML page, and replaces the **//data.addColumn** string place holder in the template HTML string with the feature's attribute data (formatted as a JavaScript string).  We will add the template.html file to our project in the next step. 
 
 ```cs
 internal class DynamicPopupContent : PopupContent
 {
   private Dictionary<FieldDescription, double> _values = 
             new Dictionary <FieldDescription, double>();
+
   /// <summary>
-  /// Constructor initializing the base class with the layer and object id associated 
+  /// Constructor initializing the base class with the mapMember and object id associated 
   /// with the pop-up content.
   /// </summary>
   public DynamicPopupContent(MapMember mapMember, long id) : base(mapMember, id)
@@ -109,6 +113,7 @@ internal class DynamicPopupContent : PopupContent
     // the content is viewed.
     IsDynamicContent = true;
   }
+
   /// <summary>
   /// Called the first time the pop-up content is viewed. This is good practice 
   /// when you may show a pop-up for multiple items at a time. 
@@ -120,21 +125,27 @@ internal class DynamicPopupContent : PopupContent
     return QueuedTask.Run(() =>
     {
       var invalidPopup = "<p>Pop-up content could not be generated for this feature.</p>";
+
       var layer = MapMember as BasicFeatureLayer;
       if (layer == null) return invalidPopup;
+
       // Get all the visible numeric fields for the layer.
       var fields = layer.GetFieldDescriptions().
                 Where(f => IsNumericFieldType(f.Type) && f.IsVisible);
+
       // Create a query filter using the fields found above and a where clause for 
       // the object id associated with this pop-up content.
       var tableDef = layer.GetTable().GetDefinition();
       var oidField = tableDef.GetObjectIDField();
-      var qf = new QueryFilter() { WhereClause = $"{oidField} = {ID}", 
+      var qf = new QueryFilter() { WhereClause = $"{oidField} = {ObjectID}", 
               SubFields = string.Join(",", fields.Select(f => f.Name)) };
+
+      // search
       var rows = layer.Search(qf);
       // Get the first row, there should only be 1 row.
       if (!rows.MoveNext()) return invalidPopup;
       var row = rows.Current;
+
       // Loop through the fields, extract the value for the row, and add to a dictionary.
       foreach (var field in fields)
       {
@@ -146,6 +157,7 @@ internal class DynamicPopupContent : PopupContent
         _values.Add(field, value);
       }
       if (_values.Count == 0) return invalidPopup;
+
       // Construct a new html string that we will use to update our html template.
       StringBuilder sb = new StringBuilder();
       sb.AppendLine("data.addColumn('string', 'Votes')");
@@ -154,13 +166,15 @@ internal class DynamicPopupContent : PopupContent
       sb.AppendLine("data.addRows([");
 
       //Add each value to the html string.
+      var total = _values.Sum(kvp => kvp.Value);
       foreach (var v in _values)
       {
-        var percentage = (v.Value / _values.Sum(kvp => kvp.Value)) * 100;
+        var percentage = (v.Value / total) * 100;
         sb.AppendLine(string.Format("['{0}', {{v: {1} }}, {{v: {2} }}],", 
                 v.Key.Alias, v.Value, percentage));
       }
       sb.AppendLine("]);");
+
       //Get the html from the template file on disk that we have packaged with our add-in.
       var htmlPath = Path.Combine(Path.GetDirectoryName
             (Assembly.GetExecutingAssembly().Location), "template.html");
@@ -171,6 +185,7 @@ internal class DynamicPopupContent : PopupContent
       return html;
     });
   }
+
   private bool IsNumericFieldType(FieldType type)
   {
     switch (type)
@@ -189,8 +204,9 @@ internal class DynamicPopupContent : PopupContent
 
 **Step 4**
 
-Add the pop-up content page used to display the feature records.  Add a new html file to the project, and name it **template.html**. Paste the content below into the newly added file, and select **Content** as the build action for that file.
-Note: The **//data.addColumn** text is a place holder for the real data, which is substituted for each page of feature content that is displayed.  
+Now we will add the pop-up content page used to display the feature records.  Add a new file to the project, and name it **template.html**. Make sure the build action for the file is set to **Content** and the Set Copy to Output Directory is **Copy always**.   
+
+Paste the content below into the newly added file.   Note: The **//data.addColumn** text is a place holder for the real data, which is substituted for each page of feature content that is displayed.  
 
 ```html
 <!DOCTYPE html>
@@ -274,6 +290,6 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\ElectionData\Election.aprx project that contains a dataset that works the custom pop-up.
 Try the custom pop-up tool, and select some states as shown here:
 
-![5MapTool2D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D.png "MapTool 2D Custom Pop-up") 
+![5MapTool2D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D.png "MapTool 2D Custom Pop-up") 
 
-![5MapTool2D_2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D_2.png "MapTool 2D Custom Pop-up Complete") 
+![5MapTool2D_2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D_2.png "MapTool 2D Custom Pop-up Complete") 

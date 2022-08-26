@@ -8,9 +8,9 @@ Language:      C#
 Subject:       COGO
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/07/2021
-ArcGIS Pro:    2.7
-Visual Studio: 2017, 2019
+Date:          05/18/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 ### In this topic
@@ -66,7 +66,7 @@ bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
 
 You can run the Enable COGO geoprocessing tool to add these fields to a line feature class. Here is some code to make a line feature class COGO-enabled via the Geoprocessing API:
 ```C#
-var parameters = Geoprocessing.MakeValueArray("C:\MyFGDB.gdb\MyFDS\MyLineFC");
+var parameters = Geoprocessing.MakeValueArray("C:\\MyFGDB.gdb\\MyFDS\\MyLineFC");
 await Geoprocessing.ExecuteToolAsync("management.EnableCOGO", parameters);
 ```
 
@@ -77,6 +77,79 @@ There are specific rules for the content in these fields. For example:
 * Combinations of null and non-null values in the COGO fields for a line feature define the type of line (straight line, circular arc, or spiral). 
 
 These rules are covered in more detail in the following section.
+
+When a COGO enabled line is added to the map in Pro, the software detects that it is COGO-enabled and assigns specialized properties to the layer that are useful for COGO lines such as symbology, labeling and a pre-configured feature template. These properties are retrieved from a file called `COGO_Lines.lyrx` in the Pro install location: `%ProgramFiles%\ArcGIS\Pro\Resources\LayerTemplates\COGO\en-US`
+
+The following code will COGO-enable the line feature class of a layer selected in the table of contents, and will then remove and re-add the layer to use the COGO layer template properties:
+```C#
+protected async override void OnClick()
+{
+  string sReportResult = "";
+      string errorMessage = await QueuedTask.Run(async () =>
+      {
+    //first get the feature layer that's selected in the table of contents
+    var destLineL = MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
+    var LineFC = destLineL.GetFeatureClass();
+    var fcDefinition = LineFC.GetDefinition();
+    if (fcDefinition.GetShapeType() != GeometryType.Polyline)
+      return "Please select a line layer in the table of contents.";
+    bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
+    if (bIsCOGOEnabled)
+      return "This line layer is already COGO Enabled.";
+
+
+    var sPathToGDB = LineFC.GetDatastore().GetConnectionString().Replace("DATABASE=", "");
+    var pFDS = LineFC.GetFeatureDataset();
+    var sPathToLineFC = "";
+    if (pFDS == null)
+      sPathToLineFC = sPathToLineFC = Path.Combine(sPathToGDB, LineFC.GetName());
+    else
+      sPathToLineFC = Path.Combine(sPathToGDB, pFDS.GetName(), LineFC.GetName());
+
+    try
+    {
+      await EnableCOGOAsync(sPathToLineFC);
+      //Remove and then re-add layer
+      //remove layer
+      var map = MapView.Active.Map;
+      map.RemoveLayer(destLineL);
+
+      var featureClassUri = new Uri(sPathToLineFC);
+      //Define the Feature Layer's parameters.
+      var layerParams = new FeatureLayerCreationParams(featureClassUri)
+      {
+        //Set visibility
+        IsVisible = true,
+      };
+      var createdLayer = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParams, MapView.Active.Map);
+
+    }
+    catch (Exception ex)
+    { return ex.Message; }
+        return "";
+  });
+  if (!string.IsNullOrEmpty(errorMessage))
+    MessageBox.Show(errorMessage, "COGO Enable Line Features");
+  else if (!string.IsNullOrEmpty(sReportResult))
+    MessageBox.Show(sReportResult, "COGO Enable Line Features");
+
+}
+
+protected async Task EnableCOGOAsync(string LineFCPath)
+{
+  var progDlg = new ProgressDialog("Enable COGO for line feature class", "Cancel", 100, true);
+  progDlg.Show();
+
+  //GP Enable COGO
+  GPExecuteToolFlags flags = GPExecuteToolFlags.Default | GPExecuteToolFlags.GPThread;
+  var progSrc = new CancelableProgressorSource(progDlg);
+  var parameters = Geoprocessing.MakeValueArray(LineFCPath);
+  await Geoprocessing.ExecuteToolAsync("management.EnableCOGO", parameters,
+      null, progSrc.Progressor, flags);
+
+  progDlg.Hide();
+}
+```
 
 ## Rules for COGO values
 ### Units
@@ -93,9 +166,9 @@ if (fcDefinition.GetSpatialReference().IsProjected)
 This conversion factor is meters per unit. For example if the projection is in International Feet, then this value will be returned as `0.3048`.
 
 Values stored in the `Direction` field are in decimal degrees, from `0°` to `360°`. The direction format is North Azimuth, meaning `0°` points north, and angles increase clockwise. For example, northwest is `45°`, south is `180°` and northeast is `315°`.
->Note: ArcGIS Pro presents these directions in the user interface in the formats that have been configured for the fields via arcade expressions, labeling and so on.
+>Note: ArcGIS Pro presents these directions in the user interface in the formats that have been configured for the fields via arcade expressions for use in labeling, pop-ups, and so on.
 
-When passing direction values into functions in the geometry engine, these direction units need to be converted. In most parts of the geometry engine the polar cartesian direction system is used. The polar cartesian system uses angles in radians, with values ranging from `-PI` to `PI` (or `0` to `2PI`), `0 radians` points east and angles increase counter-clockwise. For example, northeast is `PI/4`, south is `-PI/2` (or `3PI/2`) and northwest is `3PI/4`. To learn more about different direction systems see the help topic [Direction formats for editing](https://pro.arcgis.com/en/pro-app/latest/help/editing/direction-formats-for-editing.htm).
+When passing direction values into functions in the geometry engine, these direction units need to be converted. In most parts of the geometry engine the polar cartesian direction system is used. For the directions' angle units, the geometry engine uses radians, with values ranging from `-PI` to `PI` (or `0` to `2PI`), `0 radians` points east and angles increase counter-clockwise. For example, northeast is `PI/4`, south is `-PI/2` (or `3PI/2`) and northwest is `3PI/4`. To learn more about different direction systems see the help topic [Direction formats for editing](https://pro.arcgis.com/en/pro-app/latest/help/editing/direction-formats-for-editing.htm).
 
 To see more API information for direction format conversion see the section topic [Convert direction formats and distance units](#convert-direction-formats-and-distance-units).
 
@@ -164,10 +237,10 @@ Another important property of a spiral is that either the start or the end of th
 
 As noted in the section about circular arcs, the sign of the radius value defines whether the curve is turning to the left (counter-clockwise) or turning to the right (clockwise). For spirals, since there are two radius values and since one or the other may be a zero value, the left turning spiral is defined if _either_ radius value is negative, _or if both_ values are negative. For example, if one of the values is greater than zero and the other is less than zero, then the spiral is turning to the left (counter-clockwise). Similarly, if both radii are negative then that spiral is also turning left.
 
-For more information about the properties of the clothoid and the API see the reference guide for the [PolyLineBuilder constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20307.html).
+For more information about the properties of the clothoid and the API see the reference guide for the [PolyLineBuilder constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20307.html).
 
 ## Convert direction formats and distance units
-The geometry  engine’s direction format is polar(cartesian) radians whereas the COGO base unit for directions is north azimuth decimal degrees. The code below shows a commonly used direction format conversion function:
+The geometry engine’s direction format is polar(cartesian) in radians, whereas the COGO attribute base unit for directions is north azimuth in decimal degrees. The code below shows a commonly used direction format conversion function:
 
 ```C#
 private static double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRadians)
@@ -258,9 +331,9 @@ if (cimG2G == null)
 ```
 
 The primary properties of the ground to grid correction are the distance factor and the direction offset. These properties may be turned on or off individually, and the whole correction object may also be activated or deactivated for each map.
-In ArcGIS Pro the ground to grid corrections can be seen on the user interface from the Edit ribbon, and also on the status bar located at the bottom of the active map.
+In ArcGIS Pro the ground to grid corrections can be accessed in the user interface from the Edit ribbon, and also from the status bar located at the bottom of the active map.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground to grid corrections")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground to grid corrections")
 
 For more about using this correction in the user interface see [Set ground to grid correction](https://pro.arcgis.com/en/pro-app/latest/help/data/parcel-editing/setgroundtogridcorrection.htm).
 
@@ -292,181 +365,300 @@ In standard COGO workflows, line features are created from the directions and di
 The most commonly used COGO feature is the single segment two point line. The following code applies the information from the preceding topics to create a straight line COGO feature. Unit conversions and ground to grid corrections are included.
 
 ```C#
-//Example scenario. Make a straight line that has N10°E bearing, and 100 feet.
-//=====================================================
-//User Entry Values
-//=====================================================
-string QuadrantBearingDirection = "n10-00-0e";
-double dDistance = 100; //in International feet
-//=====================================================
-
-double dMetersPerUnit = 1;
-if (fcDefinition.GetSpatialReference().IsProjected)
-  dMetersPerUnit = fcDefinition.GetSpatialReference().Unit.ConversionFactor;
-
-//we know the incoming value is in feet, but since we don’t know what the user’s target linear unit is
-//we first convert to metric and then use the metric converter to get the value for the target linear unit
-dDistance *= 0.3048; //first convert to metric 
-//dDistance is now in meters, so divide by meters per unit
-//to get the base distance to be stored in the Distance field
-dDistance /= dMetersPerUnit;
-
-#region get the ground to grid corrections
-//Get the active map view.
-var mapView = MapView.Active;
-if (mapView?.Map == null)
-  return;
-
-var cimDefinition = mapView.Map?.GetDefinition();
-if (cimDefinition == null) return;
-var cimG2G = cimDefinition.GroundToGridCorrection;
-
-//These extension methods automatically check if ground to grid is active, etc.
-double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
-double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180;
-//this property is in decimal degrees. Converted to radians for use in circular arc creation
-#endregion
-
-double dDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingDirection);
-//using DirectionUnitFormatConversion class
-
-//Now apply the ground to grid corrections
-double dGridDistance = dDistance * dG2G_ScaleFactor;
-double dGridDirection = dDirection + dG2G_DirectionOffsetCorrection;
-
-var lineStartPoint = MapView.Active.Extent.Center.Coordinate2D; //using the center of the map as a starting point
-if (lineStartPoint.IsEmpty)
-  return;
-
-double vecDirn = PolarRadiansToNorthAzimuthRadians(dGridDirection); //vector constructor uses NorthAzimuth radians
-
-Coordinate3D pVec1 = new Coordinate3D(lineStartPoint.X, lineStartPoint.Y, 0);
-Coordinate3D pVec2 = new Coordinate3D();
-pVec2.SetPolarComponents(vecDirn, 0, dGridDistance);
-Coordinate2D coord2 = new Coordinate2D(pVec1.AddCoordinate3D(pVec2));
-var pLine = LineBuilder.CreateLineSegment(lineStartPoint, coord2);
-
-//Create the line geometry
-var newPolyline = PolylineBuilder.CreatePolyline(pLine);
-
-Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
-MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
-
-//check to make sure line is COGO enabled
-if (fcDefinition.IsCOGOEnabled())
+protected async override void OnClick()
 {
-  //storing the entered direction in northazimuth decimal degrees
-  MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dDirection));
-  MyAttributes.Add("Distance", dDistance);
+  await QueuedTask.Run( () =>
+  {
+    var featLyr = MapView.Active.GetSelectedLayers().FirstOrDefault() as FeatureLayer;
+    if (featLyr == null)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+
+    var LineFC = featLyr.GetFeatureClass();
+
+    var fcDefinition = LineFC.GetDefinition();
+    if (fcDefinition.GetShapeType() != GeometryType.Polyline)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+    bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
+    if (!bIsCOGOEnabled)
+    {
+      MessageBox.Show("This line layer is not COGO Enabled.");
+      return;
+    }
+    //Example scenario. Make a straight line that has N10°E bearing, and 100 feet.
+    //=====================================================
+    //User Entry Values
+    //=====================================================
+    string QuadrantBearingDirection = "n10-00-0e";
+    double dDistance = 100; //in International feet
+    //=====================================================
+
+    double dMetersPerUnit = 1;
+    if (fcDefinition.GetSpatialReference().IsProjected)
+      dMetersPerUnit = fcDefinition.GetSpatialReference().Unit.ConversionFactor;
+
+    //we know the incoming value is in feet, but since we don’t know what the user’s target linear unit is
+    //we first convert to metric and then use the metric converter to get the value for the target linear unit
+    dDistance *= 0.3048; //first convert to metric 
+                          //dDistance is now in meters, so divide by meters per unit
+                          //to get the base distance to be stored in the Distance field
+    dDistance /= dMetersPerUnit;
+
+    #region get the ground to grid corrections
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView?.Map == null)
+      return;
+
+    var cimDefinition = mapView.Map?.GetDefinition();
+    if (cimDefinition == null) return;
+    var cimG2G = cimDefinition.GroundToGridCorrection;
+
+    //These extension methods automatically check if ground to grid is active, etc.
+    double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
+    double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180;
+    //this property is in decimal degrees. Converted to radians for use in circular arc creation
+    #endregion
+
+    double dDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingDirection);
+    //using DirectionUnitFormatConversion class
+
+    //Now apply the ground to grid corrections
+    double dGridDistance = dDistance * dG2G_ScaleFactor;
+    double dGridDirection = dDirection + dG2G_DirectionOffsetCorrection;
+
+    var lineStartPoint = MapView.Active.Extent.Center.Coordinate2D; //using the center of the map as a starting point
+    if (lineStartPoint.IsEmpty)
+      return;
+
+    double vecDirn = PolarRadiansToNorthAzimuthRadians(dGridDirection); //vector constructor uses NorthAzimuth radians
+
+    Coordinate3D pVec1 = new Coordinate3D(lineStartPoint.X, lineStartPoint.Y, 0);
+    Coordinate3D pVec2 = new Coordinate3D();
+    pVec2.SetPolarComponents(vecDirn, 0, dGridDistance);
+    Coordinate2D coord2 = new Coordinate2D(pVec1.AddCoordinate3D(pVec2));
+    var pLine = LineBuilderEx.CreateLineSegment(lineStartPoint, coord2);
+
+    //Create the line geometry
+    var newPolyline = PolylineBuilderEx.CreatePolyline(pLine);
+
+    Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
+    MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
+
+    //check to make sure line is COGO enabled
+    if (fcDefinition.IsCOGOEnabled())
+    {
+      //storing the entered direction in northazimuth decimal degrees
+      MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dDirection));
+      MyAttributes.Add("Distance", dDistance);
+    }
+
+    var op = new EditOperation
+    {
+      Name = "Construct Line",
+      SelectNewFeatures = true
+    };
+    op.Create(featLyr, MyAttributes);
+    op.Execute();
+  });
+}
+private double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRadians)
+{
+  var AngConv = DirectionUnitFormatConversion.Instance;
+  var ConvDef = new ConversionDefinition()
+  {
+    DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.Polar,
+    DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.Radians,
+    DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.NorthAzimuth,
+    DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.DecimalDegrees
+  };
+  return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
 }
 
-var op = new EditOperation
+private double PolarRadiansToNorthAzimuthRadians(double InPolarRadians)
 {
-  Name = "Construct Line",
-  SelectNewFeatures = true
-};
-op.Create(featLyr, MyAttributes);
-op.Execute();
+  var AngConv = DirectionUnitFormatConversion.Instance;
+  var ConvDef = new ConversionDefinition()
+  {
+    DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.Polar,
+    DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.Radians,
+    DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.NorthAzimuth,
+    DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.Radians
+  };
+  return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
+}
+
+private double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
+{
+  var AngConv = DirectionUnitFormatConversion.Instance;
+  var ConvDef = new ConversionDefinition()
+  {
+    DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.QuadrantBearing,
+    DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.DegreesMinutesSeconds,
+    DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.Polar,
+    DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.Radians
+  };
+  return AngConv.ConvertToDouble(InQuadBearingDMS, ConvDef);
+}
 ```
 
 ### Create a circular arc
 Circular arcs can be created via the API using the `EllipticArcSegment` class and the `EllipticArcBuilder`. This seems strange at first, but since a circular arc is a special form of an elliptical arc the `EllipticArcBuilder` has overloads specifically for creating circular arcs. In the following code we're using a chord length, a chord bearing, a radius and counterclockwise curve (to the left) to create the circular arc.
 
 ```C#
-//Example scenario. Make a circular arc that has 30 meter radius and 30 meter chord, N10°E chord bearing
-//=====================================================
-//User Entry Values
-//=====================================================
-double dRadius = 30;  //in meters
-double dChord = 30; //in meters
-string QuadrantBearingChord = "n10-00-0e";
-bool curveLeft = true; //curve turning towards the left when traveling from start point towards end point.
-//=====================================================
-
-double dMetersPerUnit = 1;
-if (fcDefinition.GetSpatialReference().IsProjected)
-  dMetersPerUnit = fcDefinition.GetSpatialReference().Unit.ConversionFactor;
-
-//We know the incoming length values are already metric, but we don’t know what the user’s target linear unit is.
-//We can use the metric converter to get the value for the target linear unit
-//These values are the "ground" Radius and Chord values
-
-dRadius /= dMetersPerUnit;  //30 meters divided by meters per unit
-dChord /= dMetersPerUnit;
-
-double dChordDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingChord);
-
-esriArcOrientation CCW = curveLeft ? esriArcOrientation.esriArcCounterClockwise : esriArcOrientation.esriArcClockwise;
-
-#region get the ground to grid corrections
-//Get the active map view.
-var mapView = MapView.Active;
-if (mapView?.Map == null)
-  return;
-
-var cimDefinition = mapView.Map?.GetDefinition();
-if (cimDefinition == null) return;
-var cimG2G = cimDefinition.GroundToGridCorrection;
-
-//These extension methods automatically check if ground to grid is active, etc.
-double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
-double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180;
-//this property is in decimal degrees. Converted to radians for use in circular arc creation
-
-#endregion
-
-double dGridRadius = dRadius * dG2G_ScaleFactor;
-double dGridChord = dChord * dG2G_ScaleFactor;
-double dGridChordDirection = dChordDirection + dG2G_DirectionOffsetCorrection;
-var circArcStartPoint = MapView.Active.Extent.Center;
-if (circArcStartPoint == null)
-  return;
-
-//Create the circular arc geometry
-EllipticArcSegment pCircArc = null;
-
-try
+protected async override void OnClick()
 {
-  pCircArc = EllipticArcBuilder.CreateEllipticArcSegment(circArcStartPoint, dGridChord, dGridChordDirection,
-    dGridRadius, CCW, MinorOrMajor.Minor);
+  await QueuedTask.Run(() =>
+  {
+    var featLyr = MapView.Active.GetSelectedLayers().FirstOrDefault() as FeatureLayer;
+    if (featLyr == null)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+
+    var LineFC = featLyr.GetFeatureClass();
+
+    var fcDefinition = LineFC.GetDefinition();
+    if (fcDefinition.GetShapeType() != GeometryType.Polyline)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+    bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
+    if (!bIsCOGOEnabled)
+    {
+      MessageBox.Show("This line layer is not COGO Enabled.");
+      return;
+    }
+
+    //Example scenario. Make a circular arc that has 30 meter radius and 30 meter chord, N10°E chord bearing
+    //=====================================================
+    //User Entry Values
+    //=====================================================
+    double dRadius = 30;  //in meters
+    double dChord = 30; //in meters
+    string QuadrantBearingChord = "n10-00-0e";
+    bool curveLeft = true; //curve turning towards the left when traveling from start point towards end point.
+    //=====================================================
+
+    double dMetersPerUnit = 1;
+    var spatRef = fcDefinition.GetSpatialReference();
+    if (spatRef.IsProjected)
+      dMetersPerUnit = spatRef.Unit.ConversionFactor;
+
+    //We know the incoming length values are already metric, but we don’t know what the user’s target linear unit is.
+    //We can use the metric converter to get the value for the target linear unit
+    //These values are the "ground" Radius and Chord values
+
+    dRadius /= dMetersPerUnit;  //30 meters divided by meters per unit
+    dChord /= dMetersPerUnit;
+
+    double dChordDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingChord);
+
+    ArcOrientation CCW = curveLeft ? ArcOrientation.ArcCounterClockwise : ArcOrientation.ArcClockwise;
+
+    #region get the ground to grid corrections
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView?.Map == null)
+      return;
+
+    var cimDefinition = mapView.Map?.GetDefinition();
+    if (cimDefinition == null) return;
+    var cimG2G = cimDefinition.GroundToGridCorrection;
+
+    //These extension methods automatically check if ground to grid is active, etc.
+    double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
+    double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180;
+    //this property is in decimal degrees. Converted to radians for use in circular arc creation
+
+    #endregion
+
+    double dGridRadius = dRadius * dG2G_ScaleFactor;
+    double dGridChord = dChord * dG2G_ScaleFactor;
+    double dGridChordDirection = dChordDirection + dG2G_DirectionOffsetCorrection;
+    var circArcStartPoint = MapView.Active.Extent.Center;
+    if (circArcStartPoint == null)
+      return;
+
+    //Create the circular arc geometry
+    EllipticArcSegment pCircArc = null;
+
+    try
+    {
+      pCircArc = EllipticArcBuilderEx.CreateCircularArc(circArcStartPoint, dGridChord, dGridChordDirection,
+        dGridRadius, CCW, MinorOrMajor.Minor);
+    }
+    catch
+    {
+      System.Windows.MessageBox.Show("Circular arc parameters not valid.", "Construct Circular Arc");
+      return;
+    }
+
+    var newPolyline = PolylineBuilderEx.CreatePolyline(pCircArc);
+
+    Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
+    MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
+
+    //check to make sure line is COGO enabled
+    if (fcDefinition.IsCOGOEnabled())
+    {
+      //storing the entered direction in north azimuth decimal degrees
+      MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dChordDirection));
+
+      if (curveLeft)
+        dRadius = -dRadius; //store curves to the left with negative radius.
+
+      MyAttributes.Add("Radius", dRadius);
+      //the arclength on the geometry is grid, so convert to ground
+      MyAttributes.Add("Arclength", pCircArc.Length / dG2G_ScaleFactor);
+    }
+
+    var op = new EditOperation
+    {
+      Name = "Construct Circular Arc",
+      SelectNewFeatures = true
+    };
+    op.Create(featLyr, MyAttributes);
+    op.Execute();
+  });
+
 }
-catch
+private double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRadians)
 {
-  System.Windows.MessageBox.Show("Circular arc parameters not valid.", "Construct Circular Arc");
-  return;
+  var AngConv = DirectionUnitFormatConversion.Instance;
+  var ConvDef = new ConversionDefinition()
+  {
+    DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.Polar,
+    DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.Radians,
+    DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.NorthAzimuth,
+    DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.DecimalDegrees
+  };
+  return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
 }
-
-var newPolyline = PolylineBuilder.CreatePolyline(pCircArc);
-
-Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
-MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
-
-//check to make sure line is COGO enabled
-if (fcDefinition.IsCOGOEnabled())
+private double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
 {
-  //storing the entered direction in north azimuth decimal degrees
-  MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dChordDirection));
-
-  if (curveLeft)
-    dRadius = -dRadius; //store curves to the left with negative radius.
-
-  MyAttributes.Add("Radius", dRadius);
-  //the arclength on the geometry is grid, so convert to ground
-  MyAttributes.Add("Arclength", pCircArc.Length / dG2G_ScaleFactor);
+  var AngConv = DirectionUnitFormatConversion.Instance;
+  var ConvDef = new ConversionDefinition()
+  {
+    DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.QuadrantBearing,
+    DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.DegreesMinutesSeconds,
+    DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.Polar,
+    DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.Radians
+  };
+  return AngConv.ConvertToDouble(InQuadBearingDMS, ConvDef);
 }
-
-var op = new EditOperation
-{
-  Name = "Construct Circular Arc",
-  SelectNewFeatures = true
-};
-op.Create(featLyr, MyAttributes);
-op.Execute();
 ```
 
 Note in the code above that even though the circular arc is defined by the user with a chord distance, the arclength is used when writing the COGO attributes. Regardless of the entry parameters used to construct the circular arc, the mathematical equivalent for the arclength, radius and chord direction are always written as COGO attributes using full precision of the double fields. In this manner any other circular arc value can be recovered. For example, if the original circular was created by the user with a delta angle, that same delta angle value can be re-computed from the stored COGO attributes.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png "Circular arc parameters")
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png" height="350"></a>
 
 Similarly, when constructing the geometry for the circular arc you can get the different parameter combinations by using first principle circular arc geometry. For example, in the code below we're creating a circular arc using a delta, arclength and the chord direction. The radius and chord length are pre-computed from the arc length and delta (also called the central angle). These are then used in the circular arc constructor.
 ```C#
@@ -474,7 +666,7 @@ Similarly, when constructing the geometry for the circular arc you can get the d
 MyRadius = MyArcLength / MyDelta;
 MyChordDistance = 2 * MyRadius * Math.Sin(MyDelta / 2);
 MinorOrMajor MinMaj = MyDelta  > Math.PI ? MinorOrMajor.Major : MinorOrMajor.Minor;
-MyCircularArcSegment = EllipticArcBuilder.CreateEllipticArcSegment(MyStartPoint, MyChordDistance, MyChordDirection, MyRadius, CCW, MinMaj, null);
+MyCircularArcSegment = EllipticArcBuilderEx.CreateCircularArc(MyStartPoint, MyChordDistance, MyChordDirection, MyRadius, CCW, MinMaj);
 ```
 
 The following code snippet calculates the radius from the chord length and delta:
@@ -483,9 +675,9 @@ dRadius = 0.5 * dChord / Math.Sin(dDelta / 2);
 MinorOrMajor MinMaj = dDelta > Math.PI ? MinorOrMajor.Major : MinorOrMajor.Minor;
 ```
 
-The orientaion of circular arcs are usually defined using one of three types of directions: tangent direction, chord direction, or radial direction.
+The orientation of circular arcs are usually defined using one of three types of directions: tangent direction, chord direction, or radial direction.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png "Circular arc directions")
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png" height="350"></a>
 
 This code snippet shows how to get the chord direction from the tangent direction, chord length and radius:
 ```C#
@@ -513,7 +705,7 @@ MinorOrMajor MinMaj = dHalfDelta > Math.PI / 2 ? MinorOrMajor.Major : MinorOrMaj
 The creation of a spiral feature follows a similar pattern as described above. The key difference with the spiral is that the geometry engine is only able to approximate the shape by a connected sequence of straight line segments. The nature of the approximation is defined during the construction of the spiral. Since the spiral is approximated by a polyline, the `PolylineBuilder` object is used.
 
 ```C#
-  Polyline mySpiral = PolylineBuilder.CreatePolyline(StartPoint, TangentDirection, StartRadius,
+  Polyline mySpiral = PolylineBuilderEx.CreatePolyline(StartPoint, TangentDirection, StartRadius,
         EndRadius, orientation, createMethod, ArcLength, densifyMethod, densifyParameter, spatialReference);
 ```
 
@@ -526,21 +718,21 @@ For further explanation of this code, see the note that follows.
 ```C#
 private bool QuerySpiralParametersByArclength(double queryLength, MapPoint constructorStartPoint, double constructorTangentDirection,
           double constructorStartRadius, double constructorEndRadius, double constructorArcLength, SpatialReference spatRef,
-   out MapPoint tangentPointOnPath, out double radiusCalculated, out double tangentDirectionCalculated, out double lengthCalculated,
-   out double deltaAngleCalculated)
+    out MapPoint tangentPointOnPath, out double radiusCalculated, out double tangentDirectionCalculated, out double lengthCalculated,
+    out double deltaAngleCalculated)
 {//Returns a point on a constructed spiral that is at the given distance along that constructed spiral.
- //Returns the following at this station: tangent point, tangent direction, radius, delta angle
+  //Returns the following at this station: tangent point, tangent direction, radius, delta angle
 
-  esriArcOrientation orientation = esriArcOrientation.esriArcClockwise;
+  ArcOrientation orientation = ArcOrientation.ArcClockwise;
   if (constructorStartRadius < 0 || constructorEndRadius < 0)
-    orientation = esriArcOrientation.esriArcCounterClockwise;
+    orientation = ArcOrientation.ArcCounterClockwise;
 
-  esriClothoidCreateMethod createMethod = esriClothoidCreateMethod.ByLength;
-  esriCurveDensifyMethod densifyMethod = esriCurveDensifyMethod.ByLength;
+  ClothoidCreateMethod createMethod = ClothoidCreateMethod.ByLength;
+  CurveDensifyMethod densifyMethod = CurveDensifyMethod.ByLength;
 
   double densifyParameter = constructorArcLength / 5000; //densification has an upper limit of 5000 vertices
 
-  Polyline mySpiral = PolylineBuilder.CreatePolyline(constructorStartPoint, constructorTangentDirection, constructorStartRadius,
+  Polyline mySpiral = PolylineBuilderEx.CreatePolyline(constructorStartPoint, constructorTangentDirection, constructorStartRadius,
         Math.Abs(constructorEndRadius), orientation, createMethod, constructorArcLength, densifyMethod, densifyParameter, spatRef);
 
   int numPoints = mySpiral.PointCount; //this has an upper limit with small densify parameter methods. 5000 points
@@ -556,11 +748,11 @@ private bool QuerySpiralParametersByArclength(double queryLength, MapPoint const
   MapPoint queryPointAtArcLength = mySpiral.Points[idxOfClosestQueryPoint]; //query point at arclength query distance
 
   double radius01_Calculated, tangentDirection01_Calculated, length01_Calculated, deltaAngle01_Calculated;
-  MapPoint tangentPointOnPath01=null, tangentPointOnPath02=null;
+  MapPoint tangentPointOnPath01 = null, tangentPointOnPath02 = null;
 
-  PolylineBuilder.QueryClothoidParameters(queryPointAtArcLength, constructorStartPoint, constructorTangentDirection,
+  PolylineBuilderEx.QueryClothoidParameters(queryPointAtArcLength, constructorStartPoint, constructorTangentDirection,
                 Math.Abs(constructorStartRadius), Math.Abs(constructorEndRadius), orientation, createMethod, constructorArcLength,
-    out tangentPointOnPath01, out radius01_Calculated, out tangentDirection01_Calculated, 
+    out tangentPointOnPath01, out radius01_Calculated, out tangentDirection01_Calculated,
     out length01_Calculated, out deltaAngle01_Calculated, spatRef);
 
   //test out arc length of this first densification point against our requested arc length
@@ -568,24 +760,24 @@ private bool QuerySpiralParametersByArclength(double queryLength, MapPoint const
   if (length01_Calculated < queryLength) //should always be the case, unless they're exactly equal
     smallArcLength = queryLength - length01_Calculated;
 
-  if (smallArcLength > 0 && ((numPoints-1) != idxOfClosestQueryPoint))
+  if (smallArcLength > 0 && ((numPoints - 1) != idxOfClosestQueryPoint))
   {
     queryPointAtArcLength = mySpiral.Points[idxOfClosestQueryPoint + 1];
 
-    PolylineBuilder.QueryClothoidParameters(queryPointAtArcLength, constructorStartPoint, constructorTangentDirection,
+    PolylineBuilderEx.QueryClothoidParameters(queryPointAtArcLength, constructorStartPoint, constructorTangentDirection,
             Math.Abs(constructorStartRadius), Math.Abs(constructorEndRadius), orientation, createMethod, constructorArcLength,
         out tangentPointOnPath02, out radiusCalculated, out tangentDirectionCalculated, out lengthCalculated, out deltaAngleCalculated, spatRef);
 
     //go smallArcLength distance from tangentPointOnPath01 in the direction tangentDirection01_Calculated
     Coordinate3D TangPt01 = new Coordinate3D(tangentPointOnPath01);
     Coordinate3D TangPt02 = new Coordinate3D();
-    TangPt02.SetPolarComponents(PolarRadiansToNorthAzimuthDecimalDegrees(tangentDirection01_Calculated) * Math.PI/180, 0, smallArcLength);
+    TangPt02.SetPolarComponents(PolarRadiansToNorthAzimuthDecimalDegrees(tangentDirection01_Calculated) * Math.PI / 180, 0, smallArcLength);
     MapPoint queryPointRefined = TangPt01.AddCoordinate3D(TangPt02).ToMapPoint(spatRef);
 
     double SmallSpiralArcLength = (lengthCalculated - queryLength) + smallArcLength;
-        
+
     //construct and query the small refined spiral between the 2 densification points
-    PolylineBuilder.QueryClothoidParameters(queryPointRefined, tangentPointOnPath01, tangentDirection01_Calculated,
+    PolylineBuilderEx.QueryClothoidParameters(queryPointRefined, tangentPointOnPath01, tangentDirection01_Calculated,
             Math.Abs(radius01_Calculated), Math.Abs(radiusCalculated), orientation, createMethod, SmallSpiralArcLength,
         out tangentPointOnPath, out radiusCalculated, out tangentDirectionCalculated, out lengthCalculated, out deltaAngleCalculated, spatRef);
 
@@ -596,7 +788,7 @@ private bool QuerySpiralParametersByArclength(double queryLength, MapPoint const
 
     //NOTE: input tangent point on path is updated on out parameter
 
-    PolylineBuilder.QueryClothoidParameters(tangentPointOnPath, constructorStartPoint, constructorTangentDirection,
+    PolylineBuilderEx.QueryClothoidParameters(tangentPointOnPath, constructorStartPoint, constructorTangentDirection,
                   Math.Abs(constructorStartRadius), Math.Abs(constructorEndRadius), orientation, createMethod, constructorArcLength,
         out tangentPointOnPath, out radiusCalculated, out tangentDirectionCalculated, out lengthCalculated, out deltaAngleCalculated, spatRef);
   }
@@ -608,88 +800,192 @@ private bool QuerySpiralParametersByArclength(double queryLength, MapPoint const
     deltaAngleCalculated = deltaAngle01_Calculated;
     tangentPointOnPath = tangentPointOnPath01;
   }
- return true;
+  return true;
 }
 ```
 Note that the vertices on the geometry are exactly on the mathematical course of the spiral, but the line segments between the vertices are not.
-Using the distance along the spiral, the two closest vertices on either side of the station length are used to query the radius values at each of those locations so that another mini-spiral can be contructed between those same two known points along the spiral curve, and this allows a "concentrated" densely defined spiral to get the most precision possible.
+Using the distance along the spiral, the two closest vertices on either side of the station length are used to query the radius values at each of those locations so that another mini-spiral can be constructed between those same two known points along the spiral curve, and this allows a "concentrated" densely defined spiral to get the most precision possible.
 
 ## Calculate COGO from geometry
-In certain COGO workflows such as copying line work from CAD, you can have two-point lines in a COGO-enabled feature class without COGO attributes. This means that rather than creating the geometry and assigning COGO attributes in the same operation, the COGO attributes are assigned using the geometry of the already stored line feature. In the Pro UI this is done by running the editing tool called `Update COGO`. To do this work in code the following function can be used to calculate the COGO attribute values from the geometry:
+In certain COGO workflows such as copying line work from CAD, you can have two-point lines in a COGO-enabled feature class without COGO attributes. This means that rather than creating the geometry and assigning COGO attributes in the same operation, the COGO attributes are assigned using the geometry of the already stored line feature. In the Pro UI this is done by running the editing tool called `Update COGO`. To do this work in code the following code can be used to calculate the COGO attribute values of selected features using the polyline geometry:
 
 ```C#
-private bool GetCOGOFromGeometry(Polyline myLineFeature, SpatialReference MapSR, double ScaleFactor, 
-     double DirectionOffset, out object[] COGODirectionDistanceRadiusArcLength)
+internal class UpdateCOGO : Button
 {
-  COGODirectionDistanceRadiusArcLength = new object[4] { DBNull.Value,DBNull.Value,DBNull.Value, DBNull.Value };
-  try
+  protected async override void OnClick()
   {
-    COGODirectionDistanceRadiusArcLength[0] = DBNull.Value;
-    COGODirectionDistanceRadiusArcLength[1] = DBNull.Value;
-
-    var GeomSR= myLineFeature.SpatialReference;
-    if (GeomSR.IsGeographic && MapSR.IsGeographic)
-      return false; //Future work: Make use of API for Geodesics.
-    double UnitConversion = 1;
-
-    if (GeomSR.IsGeographic && MapSR.IsProjected)
-    { //only need to project if dataset is in a GCS.
-      UnitConversion = MapSR.Unit.ConversionFactor; // Meters per unit. Only need this for converting to metric for GCS datasets.
-      myLineFeature = GeometryEngine.Instance.Project(myLineFeature, MapSR) as Polyline;
-    }
-    EllipticArcSegment pCircArc;
-    ICollection<Segment> LineSegments = new List<Segment>();
-    myLineFeature.GetAllSegments(ref LineSegments);
-    int numSegments = LineSegments.Count;
-
-    IList<Segment> iList = LineSegments as IList<Segment>;
-    Segment FirstSeg = iList[0];
-    Segment LastSeg = iList[numSegments - 1];
-    var pLine = LineBuilder.CreateLineSegment(FirstSeg.StartCoordinate, LastSeg.EndCoordinate);
-    COGODirectionDistanceRadiusArcLength[0] =
-    PolarRadiansToNorthAzimuthDecimalDegrees(pLine.Angle - DirectionOffset*Math.PI/180);
-    COGODirectionDistanceRadiusArcLength[1] = pLine.Length * UnitConversion / ScaleFactor;
-    //check if the last segment is a circular arc
-    var pCircArcLast = LastSeg as EllipticArcSegment;
-    if (pCircArcLast == null)
-      return true; //we already know there is no circluar arc COGO
-                   //Keep a copy of the center point
-    var LastCenterPoint = pCircArcLast.CenterPoint;
-    COGODirectionDistanceRadiusArcLength[2] = pCircArcLast.IsCounterClockwise ?
-            -pCircArcLast.SemiMajorAxis : Math.Abs(pCircArcLast.SemiMajorAxis); //radius
-    double dArcLengthSUM = 0;
-    //use 30 times xy tolerance for circular arc segment tangency test
-    double dTangencyToleranceTest = MapSR.XYTolerance * 30; //around 3cms if using default XY Tolerance - recommended
-    for (int i = 0; i < numSegments; i++)
+    await QueuedTask.Run(async () =>
     {
-      pCircArc = iList[i] as EllipticArcSegment;
-      if (pCircArc == null)
+      var lineLayer = MapView.Active.GetSelectedLayers().FirstOrDefault() as FeatureLayer;
+      if (lineLayer == null)
       {
-        COGODirectionDistanceRadiusArcLength[2] = DBNull.Value; //radius
-        COGODirectionDistanceRadiusArcLength[3] = DBNull.Value; //arc length
-        return true;
+        MessageBox.Show("Please select a COGO line layer in the table of contents.");
+        return;
       }
-      var tolerance = LineBuilder.CreateLineSegment(LastCenterPoint, pCircArc.CenterPoint).Length;
-      if (tolerance > dTangencyToleranceTest)
+
+      var LineFC = lineLayer.GetFeatureClass();
+
+      var fcDefinition = LineFC.GetDefinition();
+      if (fcDefinition.GetShapeType() != GeometryType.Polyline)
       {
-        COGODirectionDistanceRadiusArcLength[2] = DBNull.Value; //radius
-        COGODirectionDistanceRadiusArcLength[3] = DBNull.Value; //arc length
-        return true;
+        MessageBox.Show("Please select a COGO line layer in the table of contents.");
+        return;
       }
-      dArcLengthSUM += pCircArc.Length; //arc length sum
-    }
-    //now check to see if the radius and arclength survived and if so, clear the distance
-    if (COGODirectionDistanceRadiusArcLength[2] != DBNull.Value)
+      bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
+      if (!bIsCOGOEnabled)
+      {
+        MessageBox.Show("This line layer is not COGO Enabled.");
+        return;
+      }
+      var spatRef = MapView.Active.Map.SpatialReference;
+      var ids = new List<long>(lineLayer.GetSelection().GetObjectIDs());
+      if (ids.Count == 0)
+      {
+        MessageBox.Show("No selected lines found. Please select lines and try again.");
+        return;
+      }
+
+      //collect ground to grid correction values
+      var mapView = MapView.Active;
+      if (mapView?.Map == null)
+        return;
+      var cimDefinition = mapView.Map?.GetDefinition();
+      if (cimDefinition == null) return;
+      var cimG2G = cimDefinition.GroundToGridCorrection;
+
+      double scaleFactor = cimG2G.GetConstantScaleFactor();
+      double directionOffsetCorrection = cimG2G.GetDirectionOffset();
+      Dictionary<string, object> ParcelLineAttributes = new Dictionary<string, object>();
+      var editOper = new EditOperation()
+      {
+        Name = "Update COGO",
+        ProgressMessage = "Update COGO...",
+        ShowModalMessageAfterFailure = true
+      };
+
+      foreach (long oid in ids)
+      {
+        var insp = lineLayer.Inspect(oid);
+        //check for valid feature
+        var lineGeom = insp["SHAPE"];
+        if (lineGeom is not Polyline)
+          continue;
+
+        //check for spiral, and skip
+        var r2 = insp["Radius2"];
+        if (r2 != DBNull.Value)
+          continue;
+
+        object[] COGODirectionDistanceRadiusArcLength;
+
+        if (!GetCOGOFromGeometry((Polyline)lineGeom, spatRef, scaleFactor, directionOffsetCorrection, out COGODirectionDistanceRadiusArcLength))
+        {
+          editOper.Abort();
+          return;
+        }
+        ParcelLineAttributes.Add("Direction", COGODirectionDistanceRadiusArcLength[0]);
+        ParcelLineAttributes.Add("Distance", COGODirectionDistanceRadiusArcLength[1]);
+        ParcelLineAttributes.Add("Radius", COGODirectionDistanceRadiusArcLength[2]);
+        ParcelLineAttributes.Add("ArcLength", COGODirectionDistanceRadiusArcLength[3]);
+        ParcelLineAttributes.Add("Rotation", directionOffsetCorrection);
+        ParcelLineAttributes.Add("Scale", scaleFactor);
+        ParcelLineAttributes.Add("IsCOGOGround", 1);
+
+        editOper.Modify(lineLayer, oid, ParcelLineAttributes);
+        ParcelLineAttributes.Clear();
+      }
+      editOper.Execute();
+
+    });
+  }
+
+  private bool GetCOGOFromGeometry(Polyline myLineFeature, SpatialReference MapSR, double ScaleFactor,
+    double DirectionOffset, out object[] COGODirectionDistanceRadiusArcLength)
+  {
+    COGODirectionDistanceRadiusArcLength = new object[4] { DBNull.Value, DBNull.Value, DBNull.Value, DBNull.Value };
+    try
+    {
+      COGODirectionDistanceRadiusArcLength[0] = DBNull.Value;
       COGODirectionDistanceRadiusArcLength[1] = DBNull.Value;
 
-    COGODirectionDistanceRadiusArcLength[3] = dArcLengthSUM * UnitConversion / ScaleFactor;
-    COGODirectionDistanceRadiusArcLength[2] = (double)COGODirectionDistanceRadiusArcLength[2] * UnitConversion / ScaleFactor;
-   
-    return true;
+      var GeomSR = myLineFeature.SpatialReference;
+      if (GeomSR.IsGeographic && MapSR.IsGeographic)
+        return false; //Future work: Make use of API for Geodesics.
+      double UnitConversion = 1;
+
+      if (GeomSR.IsGeographic && MapSR.IsProjected)
+      { //only need to project if dataset is in a GCS.
+        UnitConversion = MapSR.Unit.ConversionFactor; // Meters per unit. Only need this for converting to metric for GCS datasets.
+        myLineFeature = GeometryEngine.Instance.Project(myLineFeature, MapSR) as Polyline;
+      }
+      EllipticArcSegment pCircArc;
+      ICollection<Segment> LineSegments = new List<Segment>();
+      myLineFeature.GetAllSegments(ref LineSegments);
+      int numSegments = LineSegments.Count;
+
+      IList<Segment> iList = LineSegments as IList<Segment>;
+      Segment FirstSeg = iList[0];
+      Segment LastSeg = iList[numSegments - 1];
+        
+      var pLine = LineBuilderEx.CreateLineSegment(FirstSeg.StartCoordinate, LastSeg.EndCoordinate);
+      COGODirectionDistanceRadiusArcLength[0] =
+      PolarRadiansToNorthAzimuthDecimalDegrees(pLine.Angle - DirectionOffset * Math.PI / 180);
+      COGODirectionDistanceRadiusArcLength[1] = pLine.Length * UnitConversion / ScaleFactor;
+      //check if the last segment is a circular arc
+      var pCircArcLast = LastSeg as EllipticArcSegment;
+      if (pCircArcLast == null)
+        return true; //we already know there is no circluar arc COGO
+                      //Keep a copy of the center point
+      var LastCenterPoint = pCircArcLast.CenterPoint;
+      COGODirectionDistanceRadiusArcLength[2] = pCircArcLast.IsCounterClockwise ?
+              -pCircArcLast.SemiMajorAxis : Math.Abs(pCircArcLast.SemiMajorAxis); //radius
+      double dArcLengthSUM = 0;
+      //use 30 times xy tolerance for circular arc segment tangency test
+      double dTangencyToleranceTest = MapSR.XYTolerance * 30; //around 3cms if using default XY Tolerance - recommended
+      for (int i = 0; i < numSegments; i++)
+      {
+        pCircArc = iList[i] as EllipticArcSegment;
+        if (pCircArc == null)
+        {
+          COGODirectionDistanceRadiusArcLength[2] = DBNull.Value; //radius
+          COGODirectionDistanceRadiusArcLength[3] = DBNull.Value; //arc length
+          return true;
+        }
+        var tolerance = LineBuilderEx.CreateLineSegment(LastCenterPoint, pCircArc.CenterPoint).Length;
+        if (tolerance > dTangencyToleranceTest)
+        {
+          COGODirectionDistanceRadiusArcLength[2] = DBNull.Value; //radius
+          COGODirectionDistanceRadiusArcLength[3] = DBNull.Value; //arc length
+          return true;
+        }
+        dArcLengthSUM += pCircArc.Length; //arc length sum
+      }
+      //now check to see if the radius and arclength survived and if so, clear the distance
+      if (COGODirectionDistanceRadiusArcLength[2] != DBNull.Value)
+        COGODirectionDistanceRadiusArcLength[1] = DBNull.Value;
+
+      COGODirectionDistanceRadiusArcLength[3] = dArcLengthSUM * UnitConversion / ScaleFactor;
+      COGODirectionDistanceRadiusArcLength[2] = (double)COGODirectionDistanceRadiusArcLength[2] * UnitConversion / ScaleFactor;
+
+      return true;
+    }
+    catch
+    {
+      return false;
+    }
   }
-  catch
+
+  private static double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRadians)
   {
-    return false;
+    var AngConv = DirectionUnitFormatConversion.Instance;
+    var ConvDef = new ConversionDefinition()
+    {
+      DirectionTypeIn = ArcGIS.Core.SystemCore.DirectionType.Polar,
+      DirectionUnitsIn = ArcGIS.Core.SystemCore.DirectionUnits.Radians,
+      DirectionTypeOut = ArcGIS.Core.SystemCore.DirectionType.NorthAzimuth,
+      DirectionUnitsOut = ArcGIS.Core.SystemCore.DirectionUnits.DecimalDegrees
+    };
+    return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
   }
 }
 ```

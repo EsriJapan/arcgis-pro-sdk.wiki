@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -20,7 +20,7 @@ Visual Studio: 2017, 2019
  * [Add Elements](#add-elements)
     * [CIMGraphic](#cimgraphic)
  * [Select and UnSelect Elements](#select-and-unselect-elements)
- * [ElementSelectionChangedEvent](#elementselectionchangedevent)
+ * [Element Selection Changed](#element-selection-changed)
  * [Group and Ungroup Elements](#group-and-ungroup-elements)
  * [Remove Elements](#remove-elements)
  * [Copy Elements](#copy-elements)
@@ -29,15 +29,15 @@ Visual Studio: 2017, 2019
 
 ## Background
 
-[Graphics layers](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/graphics-layers.htm) are a special kind of layer designed to work with [graphic elements](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/work-with-graphic-elements-in-a-map.htm). Graphics elements can contain a geometry or a picture and provide a way to include a simple annotation or highlight on a given map. Graphics elements can be used to visualize a map _without_ the need to create features. Graphics elements derive from [ArcGIS.Desktop.Layout.GraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11072.html) and are identical in their implementation to graphics elements added to a layout for similar purposes.
+[Graphics layers](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/graphics-layers.htm) are a special kind of layer designed to work with [graphic elements](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/work-with-graphic-elements-in-a-map.htm). Graphics elements can contain a geometry or a picture and provide a way to include a simple annotation or highlight on a given map. Graphics elements can be used to visualize a map _without_ the need to create features. Graphics elements derive from [ArcGIS.Desktop.Layout.GraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11072.html) and are identical in their implementation to graphics elements added to a layout for similar purposes.
 
 Each element in a graphics layer will have its own unique name across all graphics layers in the map. A graphic element's name acts as the primary key for all the elements within a map (or layout). Their visibility is controlled by the graphics layer. If the coordinate system of the map container changes, graphics elements will remain in their assigned geographic position. However, because graphic elements are not features, they do not have associated attributes and cannot be queried.
 
-As of **2.6** graphics layers are supported in 2D only. Multipatch geometry is not supported at **2.6**. When dealing with multipatches, developers should use the existing [mapview add overlay methods](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9965.html) instead.
+As of **2.6** graphics layers are supported in 2D only. Multipatch geometry is not supported. When dealing with multipatches, developers should use the existing [mapview add overlay methods](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9965.html) instead.
 
 ## Creating Graphics Layer
 
-To create a [GraphicsLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29442.html) use the `LayerFactory.Instance.CreateLayer<T>()` templated "flavor", [topic26527.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26527.html), and set the templated type to be `GraphicsLayer`. For the layer creation params use [GraphicsLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29454.html). Graphics layers, same as other layers, can be added directly to the TOC or as a child of a group layer. By default, Graphics layers are added to the top of the TOC unless otherwise specified. Their drawing order is controlled by their position in the TOC also the same as other layer (this is different than the behavior of graphics in the map overlay which always renders on top of all other map content). In the following example we are adding a graphics layer called "Graphics Layer" to the currently active map. We are checking the map type to ensure it is 2D.
+To create a [GraphicsLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29442.html) use the `LayerFactory.Instance.CreateLayer<T>()` templated "flavor", [topic26527.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26527.html), and set the templated type to be `GraphicsLayer`. For the layer creation params use [GraphicsLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29454.html). Graphics layers, same as other layers, can be added directly to the TOC or as a child of a group layer. By default, Graphics layers are added to the top of the TOC unless otherwise specified. Their drawing order is controlled by their position in the TOC also the same as other layer (this is different than the behavior of graphics in the map overlay which always renders on top of all other map content). In the following example we are adding a graphics layer called "Graphics Layer" to the currently active map. We are checking the map type to ensure it is 2D.
 
 ```cs
 
@@ -51,12 +51,12 @@ To create a [GraphicsLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-ref
    var grahicsLayer = LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map);
 
    //or add to the bottom of the TOC
-   //LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map, 
-   //                                                   LayerPosition.AddToBottom);
+   gl_param.MapMemberPosition = MapMemberPosition.AddToBottom;
+   LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map);
 
    //or add a graphics layer to a group layer...
-   //var group_layer = map.GetLayersAsFlattenedList().OfType<GroupLayer>().First();
-   //LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, group_layer);
+   var group_layer = map.GetLayersAsFlattenedList().OfType<GroupLayer>().First();
+   LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, group_layer);
 
    //TODO...use the graphics layer
 
@@ -79,7 +79,7 @@ Graphics layers are retrieved from the Map's layers collection in the same way a
 
 ### TargetGraphicsLayer
 
-The ["TargetGraphicsLayer"](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29486.html) is a special property on the map. It points to the graphics layer that will act as the target for the interactive drawing tools (used to create new map graphics). If the TargetGraphicsLayer has not been set when the Graphics tab is activated on the UI, it will default to the selected graphics layer in the TOC. If no graphics layer is selected in the TOC, it will default to the first Graphics Layer (in the TOC). To set it programatically, retrieve the desired graphics layer instance from the map and set it as the TargetGraphicsLayer: `map.TargetGraphicsLayer = graphicsLayer;`. Users can interactively change the TargetGraphicsLayer via the "Target layer:" combo on Graphics tab.
+The ["TargetGraphicsLayer"](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29486.html) is a special property on the map. It points to the graphics layer that will act as the target for the interactive drawing tools (used to create new map graphics). If the TargetGraphicsLayer has not been set when the Graphics tab is activated on the UI, it will default to the selected graphics layer in the TOC. If no graphics layer is selected in the TOC, it will default to the first Graphics Layer (in the TOC). To set it programatically, retrieve the desired graphics layer instance from the map and set it as the TargetGraphicsLayer: `map.TargetGraphicsLayer = graphicsLayer;`. Users can interactively change the TargetGraphicsLayer via the "Target layer:" combo on Graphics tab.
 
 ## CIM Definition
 
@@ -87,9 +87,9 @@ Like all layers, Graphics Layers contain a CIM Definition, in this case `CIMGrap
 
 ## Add Elements
 
-Graphics layer provides a number of [AddElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29311.html) overloads for adding elements as CIMGraphics. Point, multi-point, line, envelope, polygon, text, and picture graphics can currently be added to a graphics layer. Multipatch geometry is currently not supported.
+Graphics layer provides a number of [AddElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29311.html) overloads for adding elements as CIMGraphics. Point, multi-point, line, envelope, polygon, text, and picture graphics can currently be added to a graphics layer. Multipatch geometry is currently not supported.
 
-To add an element either provide the "raw" geometry and a (optional) symbol or create the [CIMGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1903.html) first within add-in code. Internally, when a geometry is provided, the graphics layer itself creates a CIMGraphic using the symbol that was provided or a default if the provided symbol was null. When a graphics element is created it is given a unique name - unique across all element content in all layers for the given map - and its top-level parent is set as the graphics layer to which it was added. The returned [GraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11072.html) will contain the original CIMGraphic that was used to create it.
+To add an element either provide the "raw" geometry and a (optional) symbol or create the [CIMGraphic](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1903.html) first within add-in code. Internally, when a geometry is provided, the graphics layer itself creates a CIMGraphic using the symbol that was provided or a default if the provided symbol was null. When a graphics element is created it is given a unique name - unique across all element content in all layers for the given map - and its top-level parent is set as the graphics layer to which it was added. The returned [GraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11072.html) will contain the original CIMGraphic that was used to create it.
 
 The geometry of the graphics elements should always be in the **same spatial reference as the map** (containing the graphics layer).
 
@@ -122,6 +122,40 @@ The geometry of the graphics elements should always be in the **same spatial ref
 
 ```
 
+Starting at 3.0, developers can also use the new [GraphicFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76438.html) to create CIMGraphics:
+
+```cs
+var graphicsLayer = MapView.Active.Map.GetLayersAsFlattenedList()
+	.OfType<ArcGIS.Desktop.Mapping.GraphicsLayer>().FirstOrDefault();
+			if (graphicsLayer == null)
+				return;
+
+  //create graphics using GraphicFactory
+  QueuedTask.Run(() =>  {
+    var location = MapPointBuilderEx.CreateMapPoint(...);
+    var line = PolylineBuilderEx.CreatePolyline(...);
+    var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(...);
+    var poly_symbol = SymbolFactory.Instance.ConstructPolygonSymbol(...);
+
+    //Use GraphicsFactory
+    var ptGraphic = GraphicFactory.Instance.CreateSimpleGraphic(location);
+    var ptGraphic2 = GraphicFactory.Instance.CreateSimpleGraphic(location, pt_symbol);
+    var lineGraphic = GraphicFactory.Instance.CreateSimpleGraphic(line);
+
+    //use custom, predefined shapes
+    var cloudGraphic = GraphicFactory.Instance.CreatePredefinedShapeGraphic(
+                              PredefinedShape.Cloud, location, 10, 10, poly_symbol);
+    //arrow graphic
+    var arrowGraphic = GraphicFactory.Instance.CreateArrowGraphic(line, new ArrowInfo() {
+                                ArrowOnBothEnds = true,
+                                ArrowSizePoints = 10,
+                                LineWidthPoints = 2
+                        });
+    //etc
+    ...
+
+```
+
 Note: there are two limits for adding elements to a graphics layer (or layout):
  * A maximum graphics count of **4000 elements** (to include group elements) per map
  * A total combined size limit of **10MB per map** (meaning the combined size of all elements cannot exceed the size limit)
@@ -130,7 +164,7 @@ Whichever limit is hit first (if a limit is hit) will result in a `InValidOperat
 
 ### CIMGraphic
 
-Each `GraphicElement` contains the original `CIMGraphic` used to create it. To access and update the contained CIMCGraphic use the [GraphicElement.GetGraphic()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29298.html), [SetGraphic(cimGraphic)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11077.html) method pair. For example, use the contained graphic to retrieve all text elements within a graphics layer:
+Each `GraphicElement` contains the original `CIMGraphic` used to create it. To access and update the contained CIMCGraphic use the [GraphicElement.GetGraphic()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29298.html), [SetGraphic(cimGraphic)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11077.html) method pair. For example, use the contained graphic to retrieve all text elements within a graphics layer:
 
 ```cs
   
@@ -156,13 +190,11 @@ Changes can be made to symbology and/or geometry of the graphic element and appl
   }
 ```
 
-Note: The `GraphicElement.Graphic` property is deprecated at 2.6. Use [GetGraphic()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29298.html) instead.
-
 ## Select and UnSelect Elements
 
 When a graphics element or group element is selected, it means its bounding box is displayed on the view and grab handles are also shown. Selected elements can be moved and resized interactively with any of the COTS graphics tools.
 
-Setting elements as selected can be done programmatically or graphically on the view. Programmatic selection takes the element or elements to be selected and highlights them on the screen. Use [SelectElement(element)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29339.html) and [SelectElements(list_of_elements)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29340.html) accordingly. Graphic selection uses the selection geometry to intersect the geometries of those elements (graphic or group) that will be selected and then highlights them. In this example, all the elements with a name beginning with "Text" are selected programmatically:
+Setting elements as selected can be done programmatically or graphically on the view. Programmatic selection takes the element or elements to be selected and highlights them on the screen. Use [SelectElement(element)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29339.html) and [SelectElements(list_of_elements)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29340.html) accordingly. Graphic selection uses the selection geometry to intersect the geometries of those elements (graphic or group) that will be selected and then highlights them. In this example, all the elements with a name beginning with "Text" are selected programmatically:
 
 ```cs
 
@@ -187,8 +219,8 @@ When selecting elements programmatically, only a group element or its children c
 <table>
 <tr><th>Group can be selected...or</th><th>Its children can be selected....but not both</th></tr>
 <tr>
-  <td><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
-  <td><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
+  <td><img src="https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
+  <td><img src="https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
 </table>
 
 In this example, a group element and its children are being specified for selection. The selection logic will filter out the children selecting only the (top most) parent - the group element in this case.
@@ -205,7 +237,7 @@ In this example, a group element and its children are being specified for select
 				
 ```
 
-Unselecting elements is the same as programmatic selection only in reverse. The list of elements provided as the argument to [UnSelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29350.html) are unselected &#40;or [UnSelectElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29349.html) if a single element is unselected&#41;. Their highlight on the view is cleared. Specifying an empty or null list of elements as the parameter results in all elements for the graphics layer being unselected. Specify a null element as the element to be unselected via UnSelectElement (singular) will throw a `ArgumentNullException`.
+Unselecting elements is the same as programmatic selection only in reverse. The list of elements provided as the argument to [UnSelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29350.html) are unselected &#40;or [UnSelectElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29349.html) if a single element is unselected&#41;. Their highlight on the view is cleared. Specifying an empty or null list of elements as the parameter results in all elements for the graphics layer being unselected. Specify a null element as the element to be unselected via UnSelectElement (singular) will throw a `ArgumentNullException`.
 
 ```cs
   //On the QueuedTask...
@@ -218,50 +250,52 @@ Unselecting elements is the same as programmatic selection only in reverse. The 
   graphicsLayer.UnSelectElements();//equivalent to graphicsLayer.ClearSelection()
 ```
 
-### ElementSelectionChangedEvent
+### Element Selection Changed
 
-Whenever the selection on a graphics layer changes (elements are selected or unselected), the [ArcGIS.Desktop.Mapping.Events.ElementSelectionChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29597.html) is fired. The [event args](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29606.html) contain the container whose selection changed and the count of elements selected. If the selection change was an unselect or clear select, the count of selected elements will be zero. The event can fire more than once per selection. For example, assume a map contains two graphics layers with some elements already selected on one of the layers. Another selection is made (eg with the COTS select elements tool) in the layer with no elements selected. The ElementSelectionChangedEvent fires twice. Once for the graphics layer whose selection changed because elements were selected (via the tool) and once for the graphics layer whose selection got _cleared_ because no elements were selected (by the tool). Subscribing to the event is shown below:
+Whenever the selection on a graphics layer changes (elements are selected or unselected), the [ArcGIS.Desktop.Layout.Events.ElementEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76571.html) is fired with an [ElementEventArgs.Hint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76582.html) of type [ElementEventHint.SelectionChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76600.html). The [ElementEventArgs.Container](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76580.html) contains the container whose selection changed and the count of elements selected. The container can be either a `Layout` or a `GraphicsLayer`. If the selection change was an unselect or clear select, the count of selected elements will be zero. The event can fire more than once per selection. For example, assume a map contains two graphics layers with some elements already selected on one of the layers. Another selection is made (eg with the COTS select elements tool) in the layer with no elements selected. The ElementEvent fires twice. Once for the graphics layer whose selection changed because elements were selected (via the tool) and once for the graphics layer whose selection got _cleared_ because no elements were selected (by the tool). Subscribing to the event is shown below:
 
 ```cs
- //subscribe to the ElementSelectionChangedEvent event
- ArcGIS.Desktop.Mapping.Events.ElementSelectionChangedEvent.Subscribe((args) => {
-    //check the container is a graphics layer - could be a Layout (or even map view)
-    if (args.ElementContainer is GraphicsLayer graphicsLayer) {
-         //get the total selection count for the container
-	 var count = args.SelectedElementCount;
-         //Check count - could have been an unselect or clearselect
-	 if (count > 0) {
-            //this is a selection or add to selection
-	    var elems = graphicsLayer.GetSelectedElements();
-	     //TODO process the selection...
-	 }
-         else {
-            //This is an unselect or clear select
-           //TODO process the unselect or clear select
-	}
-     }
-   });
+ //subscribe to the ElementEvent event
+ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
+{
+  if (args.Hint == ArcGIS.Desktop.Layouts.Events.ElementEventHint.SelectionChanged) {
+    //elements have been selected - get the container on which
+    //the selection has occured
+    if (args.Container is Layout layout) {
+      //get the selected elements
+      //var sel_elems = layout.GetSelectedElements();
+
+    }
+    else if (args.Container is GraphicsLayer graphicsLayer) {
+      //get the selected elements
+      var sel_elems = graphicsLayer.GetSelectedElements();
+      if (sel_elems.Count > 0) {
+        //TODO - process selected elements
+      }
+      //else an unselect or clear select
+    }
+  }
+});
 ```
 
 ## Group and Ungroup Elements
 
-To add or remove elements to a group use the [GroupElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29336.html) and [UnGroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29347.html) or [UnGroupElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29348.html) methods respectively.
+To add or remove elements to a group use the [GroupElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29336.html) and [UnGroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29347.html) or [UnGroupElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29348.html) methods respectively.
 
-When elements are grouped (to include other group elements) a new group element is created that contains the "grouped" elements. The elements' [parent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11084.html) is set to the newly created Group Element. Elements can be grouped in any number of nested hierarchies (groups contained within groups contained within groups ....) as required. Ungrouping elements ungroups the elements within the specified group element hierarchy. Elements should be ungrouped from the _top down_ **not** the bottom up. To ungroup multiple hierarchies, UnGroupElement(s) should be called multiple times starting with the top most group element in the hierarchy. 
+When elements are grouped (to include other group elements) a new group element is created that contains the "grouped" elements. The elements' [parent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11084.html) is set to the newly created Group Element. Elements can be grouped in any number of nested hierarchies (groups contained within groups contained within groups ....) as required. Ungrouping elements ungroups the elements within the specified group element hierarchy. Elements should be ungrouped from the _top down_ **not** the bottom up. To ungroup multiple hierarchies, UnGroupElement(s) should be called multiple times starting with the top most group element in the hierarchy. 
 
-The bounding box of a group element will be set to the union of the bounding boxes of all its contained elements. Child elements are accessed via the group element [Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11084.html) property.
+The bounding box of a group element will be set to the union of the bounding boxes of all its contained elements. Child elements are accessed via the group element [Elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11084.html) property. To get a flattened list of elements from a group element use `group_elem.GetElementsAsFlattenedList()`. 
 
-Accessing elements contained within a nested hierarchy requires recursing the `Elements` collection of each Group Element in a given element's parent hierarchy. Note: the top most parent of _all_ elements is always its container - either a layout of GraphicsLayer.
+Note: the top most parent of _all_ elements is always its container - either a Layout or GraphicsLayer. 
 
 ```cs
 
  //on the QueuedTask
  //group some elements
  var group_elem = graphicsLayer.GroupElements(graphicsLayer.GetSelectedElements());
+ //flattened list
+ var flat_list = group_elem.GetElementsAsFlattenedList()
 
- //flattening the element collection of a GroupElement
- var flat_list = new List<Element>();
- Flatten(group_elem.Elements, flat_list);
  ...
  
  //check the parent
@@ -269,7 +303,11 @@ Accessing elements contained within a nested hierarchy requires recursing the `E
  //top-most parent
  var top_most = group_elem.Elements.First().GetParent(true);//will be the GraphicsLayer
 
- //flatten the list of elements
+ //Do your own recursion of group_elem.Elements...eg "Flatten"...
+ var flat_list = new List<Element>();
+ Flatten(group_elem.Elements, flat_list);
+ ...
+
  private static void Flatten(IEnumerable<Element> elements, IList<Element> flattened) {
       foreach (var element in elements)
       {
@@ -295,7 +333,7 @@ graphicsLayer.UnGroupElements(elementsToUnGroup);
 
 ## Remove Elements
 
-Use [RemoveElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29337.html) or [RemoveElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29338.html) specifying the element or elements to be removed. Removing a Group Element will remove all of its children. Specifying null or an empty list as the list of elements to be removed results in a no-op.
+Use [RemoveElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29337.html) or [RemoveElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29338.html) specifying the element or elements to be removed. Removing a Group Element will remove all of its children. Specifying null or an empty list as the list of elements to be removed results in a no-op.
 
 ```cs
  //on the QueuedTask
@@ -318,7 +356,7 @@ Elements from one graphics layer can be copied to any other graphics layer in th
 
 Z-Order controls the order of display of individual graphics within their respective containers. Z-order runs from 0 to n-1 where 0 is the bottom of the z-order and this element draws first, and n-1 is the top of the z-order and this element draws last. Z-order of a given element can only be changed within that element's respective parent container. For example, if an element is a child of a group element, then it can be moved up or down in the z-order of children in _that_ group element. The group element can be moved up or down in the z-order of children within _its_ parent and so-on. This is not that much different than the way z-order works for layers in the map TOC or for elements in the Layout TOC. Layers at the bottom of the TOC (low z-order) draw first, layers at the top of the TOC (high z-order) draw last. Ditto for elements in the layout TOC.  
 
-To change the z-order of an element or elements use [BringForward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29315.html) and [SendBackward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29341.html). To move an element or elements to the top or bottom of their z-order use [BringToFront](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29318.html) and [SendToBack](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29344.html) respectively. If more than one element is specified then all elements must have the same parent (eg be children of the same group element or all be immediate children of the graphics layer). If elements do not have the same parent then an `ArgumentException` will be thrown. To check whether an element or elements' z-order can be changed call [CanBringForward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29321.html) and [CanSendBackward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29324.html).
+To check the current z-order of an element, use [elem.ZOrder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76395.html). To change the z-order of an element or elements use [BringForward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29315.html) and [SendBackward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29341.html). To move an element or elements to the top or bottom of their z-order use [BringToFront](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29318.html) and [SendToBack](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29344.html) respectively. If more than one element is specified then all elements must have the same parent (eg be children of the same group element or all be immediate children of the graphics layer). If elements do not have the same parent then an `ArgumentException` will be thrown. To check whether an element or elements' z-order can be changed call [CanBringForward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29321.html) and [CanSendBackward](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29324.html).
 
 
 ```cs
@@ -341,12 +379,12 @@ To change the z-order of an element or elements use [BringForward](https://pro.a
 
  //list out the z order
  foreach(var elem in sel_elems)
-   System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.GetZOrder()}");
+   System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
 ```
 
 ## Move Elements
 
-Elements can be moved programmatically by applying a new anchor point via [element.SetAnchorPoint()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29297.html). The element will automatically move its location such that its anchor point is re-positioned at the new position specified. The relative position of the anchor point does not change &#40;to change the anchor use [element.SetAnchor(anchor)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic16071.html) where [anchor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic57.html) can be one of 9 relative positions&#41;
+Elements can be moved programmatically by applying a new anchor point via [element.SetAnchorPoint()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29297.html). The element will automatically move its location such that its anchor point is re-positioned at the new position specified. The relative position of the anchor point does not change &#40;to change the anchor use [element.SetAnchor(anchor)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16071.html) where [anchor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic57.html) can be one of 9 relative positions&#41;
 
 Elements can also be moved interactively once they are selected by using the built-in element selection tool (which changes to "move" mode whenever the cursor is over or "hittests" against a selected element). 
 
@@ -396,7 +434,3 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
 
 
 ```
-
-
-
-

@@ -4,10 +4,10 @@ Language:              C#
 Subject:               GraphicsLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -25,14 +25,18 @@ QueuedTask.Run(() =>
   var graphicsLayer = LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map);
 
   //Add to the bottom of the TOC
-  LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map,
-                                                     LayerPosition.AddToBottom);
+  gl_param.MapMemberIndex = -1; //bottom
+  LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map);
 
   //Add a graphics layer to a group layer...
   var group_layer = map.GetLayersAsFlattenedList().OfType<GroupLayer>().First();
   LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, group_layer);
 
-  //TODO...use the graphics layer        
+  //TODO...use the graphics layer
+  //
+
+  // or use the specific CreateGroupLayer method
+  LayerFactory.Instance.CreateGroupLayer(map, -1, "Graphics Layer");
 });
 ```
   
@@ -99,7 +103,7 @@ var pointFromCoordinates = new Coordinate2D(extent.XMin, extent.YMin);
 var pointToCoordinates = new Coordinate2D(extent.XMax, extent.YMax);
 List<Coordinate2D> points = new List<Coordinate2D> { pointFromCoordinates, pointToCoordinates };
 //create the polyline
-var lineSegment = PolylineBuilder.CreatePolyline(points);
+var lineSegment = PolylineBuilderEx.CreatePolyline(points);
 
 //specify a symbol
 var line_symbol = SymbolFactory.Instance.ConstructLineSymbol(
@@ -122,7 +126,7 @@ var extent = MapView.Active.Extent;
 //Contract the extent
 var polygonEnv = extent.Expand(-100000, -90000, false);
 //create a polygon using the envelope
-var polygon = PolygonBuilder.CreatePolygon(polygonEnv);
+var polygon = PolygonBuilderEx.CreatePolygon(polygonEnv);
 
 //specify a symbol
 var poly_symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -145,9 +149,9 @@ var extent = MapView.Active.Extent;
 //Contract the extent
 var polygonEnv = extent.Expand(-100000, -90000, false);
 //create a polygon using the envelope
-var polygon = PolygonBuilder.CreatePolygon(polygonEnv);
+var polygon = PolygonBuilderEx.CreatePolygon(polygonEnv);
 //Create MultipPoints from the polygon
-var multiPoints = MultipointBuilder.CreateMultipoint(polygon);
+var multiPoints = MultipointBuilderEx.CreateMultipoint(polygon);
 //specify a symbol
 var point_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                       ColorFactory.Instance.GreenRGB);
@@ -196,7 +200,7 @@ QueuedTask.Run(() =>
   var text_symbol = SymbolFactory.Instance.ConstructTextSymbol
   (ColorFactory.Instance.BlackRGB, 8.5, "Corbel", "Regular");
 
-  graphicsLayer.AddElement(location, "Text Example", text_symbol);
+  graphicsLayer.AddElement(location, text_symbol, "Text Example");
 });
 ```
   
@@ -342,12 +346,12 @@ QueuedTask.Run( () => {
 
 ### Subscribe to ElementSelectionChangedEvent
 ```cs
-ArcGIS.Desktop.Mapping.Events.ElementSelectionChangedEvent.Subscribe((args) => {
+ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) => {
   //check if the container is a graphics layer - could be a Layout (or even map view)
-  if (args.ElementContainer is ArcGIS.Desktop.Mapping.GraphicsLayer graphicsLayer)
+  if (args.Container is ArcGIS.Desktop.Mapping.GraphicsLayer graphicsLayer)
   {
     //get the total selection count for the container
-    var count = args.SelectedElementCount;
+    var count = args.Elements.Count();
     //Check count - could have been an unselect or clearselect
     if (count > 0)
     {
@@ -395,7 +399,7 @@ if (selectedElements.Count() == selectedElements.OfType<GroupElement>().Count())
 if (elementsToUnGroup.Count() == 0)
   return;
 //UnGroup
-graphicsLayer.UnGroupElements(elementsToUnGroup); 
+graphicsLayer.UnGroupElements(elementsToUnGroup);
 ```
   
 ### Parent of GroupElement
@@ -433,7 +437,7 @@ else if (graphicsLayer.CanSendBackward(sel_elems))
 var selElementsZOrder = graphicsLayer.GetSelectedElements();
 //list out the z order
 foreach (var elem in selElementsZOrder)
-  System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.GetZOrder()}");
+  System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
 ```
   
 
@@ -448,7 +452,7 @@ if (selElements.Count == 0) return;
 foreach (var selElement in selElements)
 {
   //Get the element's bounds
-  var elementPoly = PolygonBuilder.CreatePolygon(selElement.GetBounds());
+  var elementPoly = PolygonBuilderEx.CreatePolygon(selElement.GetBounds());
   //get the coordinates of the element bounding envelope.
   var pointsList = elementPoly.Copy2DCoordinatesToList();
   //Move the element's Anchor point to the upper right.

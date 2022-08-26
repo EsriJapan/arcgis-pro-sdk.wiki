@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -72,13 +72,21 @@ ArcGIS.Desktop.Core.Events.ArcGISPortalRemovedEvent.Subscribe((args) =>
   //etc
 });
 
+ArcGIS.Desktop.Core.Events.PortalSignOnChangedEvent.Subscribe((args) =>
+{
+  var portal = args.Portal;
+  var isSignedOn = args.IsSignedOn;
+  //etc
+});
+
 ```
   
 ### Portal: Get the Current signed in User from the active portal
 ```cs
 var portal = ArcGISPortalManager.Current.GetActivePortal();
 //Force login
-if (!portal.IsSignedOn()) {
+if (!portal.IsSignedOn())
+{
   portal.SignIn();
 }
 var user = portal.GetSignOnUsername();
@@ -86,15 +94,6 @@ var user = portal.GetSignOnUsername();
 ```
   
 ### Portal: Get the "online" portal view for the current user
-```cs
-//If no-one is signed in, this will be the default view for
-//the anonymous user.
-var online = ArcGISPortalManager.Current.GetPortal(new Uri("http://www.arcgis.com"));
-var portalInfo = await online.GetPortalInfoAsync();
-
-```
-  
-### Portal: Get the portal view of online for the current user
 ```cs
 //If no-one is signed in, this will be the default view for
 //the anonymous user.
@@ -120,13 +119,15 @@ var userContent = await portal.GetUserContentAsync(owner);
 //var userContent = await portal.GetUserContentAsync(owner, folderId);
 
 //Get all the folders
-foreach (var pf in userContent.PortalFolders) {
+foreach (var pf in userContent.PortalFolders)
+{
   //Do something with the folders
 
 }
 
 //Get all the content items
-foreach (var pi in userContent.PortalItems) {
+foreach (var pi in userContent.PortalItems)
+{
   //Do something with the portal items
 }
 
@@ -150,7 +151,8 @@ var packages = new List<PortalItemType>
   PortalItemType.VectorTilePackage
 };
 var folder = @"E:\Temp\PortalAPITest\";
-foreach (var di in userContent.PortalItems.Where(pi => packages.Contains(pi.PortalItemType))) {
+foreach (var di in userContent.PortalItems.Where(pi => packages.Contains(pi.PortalItemType)))
+{
   var path = System.IO.Path.Combine(folder, di.Name);
   await di.GetItemDataAsync(path);
 }
@@ -162,7 +164,8 @@ foreach (var di in userContent.PortalItems.Where(pi => packages.Contains(pi.Port
 //elsewhere...
 //var owner = portal.GetSignOnUsername();
 var groups = await portal.GetGroupsFromUserAsync(owner);
-foreach (var group in groups) {
+foreach (var group in groups)
+{
   //Do something with the portal groups
 }
 
@@ -188,7 +191,8 @@ query2.Limit = 100;
 
 //Loop until done
 var portalItems = new List<PortalItem>();
-while (query2 != null) {
+while (query2 != null)
+{
   //run the search
   PortalQueryResultSet<PortalItem> results = await portal.SearchForContentAsync(query2);
   portalItems.AddRange(results.Results);
@@ -196,7 +200,8 @@ while (query2 != null) {
 }
 
 //process results
-foreach (var pi in portalItems) {
+foreach (var pi in portalItems)
+{
   //Do something with the portal items
 }
 
@@ -213,12 +218,12 @@ UriBuilder selfURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePortal(
 };
 EsriHttpResponseMessage response = new EsriHttpClient().Get(selfURL.Uri.ToString());
 
-  dynamic portalSelf = JObject.Parse(await response.Content.ReadAsStringAsync());
-  // if the response doesn't contain the user information then it is essentially
-  // an anonymous request against the portal
-  if (portalSelf.user == null)
-      return;
-    string userName = portalSelf.user.username;
+dynamic portalSelf = JObject.Parse(await response.Content.ReadAsStringAsync());
+// if the response doesn't contain the user information then it is essentially
+// an anonymous request against the portal
+if (portalSelf.user == null)
+  return;
+string userName = portalSelf.user.username;
 
 ```
   
@@ -231,9 +236,9 @@ UriBuilder groupsURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   Query = "f=json"
 };
 var groupResponse = new EsriHttpClient().Get(groupsURL.Uri.ToString());
-    dynamic portalGroups = JObject.Parse(await groupResponse.Content.ReadAsStringAsync());
+dynamic portalGroups = JObject.Parse(await groupResponse.Content.ReadAsStringAsync());
 
-    string groups = portalGroups.groups.ToString();
+string groups = portalGroups.groups.ToString();
 
 ```
   
@@ -247,24 +252,25 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   Query = "q=owner:esri&f=json"
 };
 EsriHttpClient httpClient = new EsriHttpClient();
-    var searchResponse = httpClient.Get(searchURL.Uri.ToString());
-    dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
+var searchResponse = httpClient.Get(searchURL.Uri.ToString());
+dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
 
-    long numberOfTotalItems = resultItems.total.Value;
-    long currentCount = 0;
+long numberOfTotalItems = resultItems.total.Value;
+long currentCount = 0;
 
-    List<dynamic> resultItemList = new List<dynamic>();
-    // store the first results in the list
-    resultItemList.AddRange(resultItems.results);
-    currentCount = currentCount + resultItems.num.Value;
-    //Up to 50
-    while (currentCount < numberOfTotalItems && currentCount <= 50) {
-        searchURL.Query = String.Format("q=owner:esri&start={0}&f=json", resultItems.nextStart.Value);
-        searchResponse = httpClient.Get(searchURL.Uri.ToString());
-        resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
-        resultItemList.AddRange(resultItems.results);
-        currentCount = currentCount + resultItems.num.Value;
-    }
+List<dynamic> resultItemList = new List<dynamic>();
+// store the first results in the list
+resultItemList.AddRange(resultItems.results);
+currentCount = currentCount + resultItems.num.Value;
+//Up to 50
+while (currentCount < numberOfTotalItems && currentCount <= 50)
+{
+  searchURL.Query = String.Format("q=owner:esri&start={0}&f=json", resultItems.nextStart.Value);
+  searchResponse = httpClient.Get(searchURL.Uri.ToString());
+  resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
+  resultItemList.AddRange(resultItems.results);
+  currentCount = currentCount + resultItems.num.Value;
+}
 
 ```
   
@@ -276,38 +282,39 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   Query = "f=json"
 };
 EsriHttpClient httpClient = new EsriHttpClient();
-    EsriHttpResponseMessage response = httpClient.Get(searchURL.Uri.ToString());
+EsriHttpResponseMessage response = httpClient.Get(searchURL.Uri.ToString());
 
-    dynamic portalSelf = JObject.Parse(await response.Content.ReadAsStringAsync());
-    // if the response doesn't contain the user information then it is essentially
-    // an anonymous request against the portal
-    if (portalSelf.user == null)
-        return;
-    string userName = portalSelf.user.username;
+dynamic portalSelf = JObject.Parse(await response.Content.ReadAsStringAsync());
+// if the response doesn't contain the user information then it is essentially
+// an anonymous request against the portal
+if (portalSelf.user == null)
+  return;
+string userName = portalSelf.user.username;
 
-    searchURL.Path = "sharing/rest/search";
-    string webMaps = "(type:\"Web Map\" OR type:\"Explorer Map\" OR type:\"Web Mapping Application\" OR type:\"Online Map\")";
-    searchURL.Query = string.Format("q=owner:{0} {1}&f=json", userName, webMaps);
+searchURL.Path = "sharing/rest/search";
+string webMaps = "(type:\"Web Map\" OR type:\"Explorer Map\" OR type:\"Web Mapping Application\" OR type:\"Online Map\")";
+searchURL.Query = string.Format("q=owner:{0} {1}&f=json", userName, webMaps);
 
-    var searchResponse = httpClient.Get(searchURL.Uri.ToString());
-    dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
+var searchResponse = httpClient.Get(searchURL.Uri.ToString());
+dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
 
-    long numberOfTotalItems = resultItems.total.Value;
-    if (numberOfTotalItems == 0)
-        return;
+long numberOfTotalItems = resultItems.total.Value;
+if (numberOfTotalItems == 0)
+  return;
 
-    List<dynamic> resultItemList = new List<dynamic>();
-    resultItemList.AddRange(resultItems.results);
-    //get the first result
-    dynamic item = resultItemList[0];
+List<dynamic> resultItemList = new List<dynamic>();
+resultItemList.AddRange(resultItems.results);
+//get the first result
+dynamic item = resultItemList[0];
 
-    string itemID = item.id;
-    Item currentItem = ItemFactory.Instance.Create(itemID, ItemFactory.ItemType.PortalItem);
+string itemID = item.id;
+Item currentItem = ItemFactory.Instance.Create(itemID, ItemFactory.ItemType.PortalItem);
 
-    if (MapFactory.Instance.CanCreateMapFrom(currentItem)) {
-        Map newMap = MapFactory.Instance.CreateMapFromItem(currentItem);
-        await ProApp.Panes.CreateMapPaneAsync(newMap);
-    }
+if (MapFactory.Instance.CanCreateMapFrom(currentItem))
+{
+  Map newMap = MapFactory.Instance.CreateMapFromItem(currentItem);
+  await ProApp.Panes.CreateMapPaneAsync(newMap);
+}
 
 ```
   
@@ -318,33 +325,35 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   Path = "sharing/rest/search"
 };
 string layers = "(type:\"Map Service\" OR type:\"Image Service\" OR type:\"Feature Service\" OR type:\"WMS\" OR type:\"KML\")";
-    //any public layer content
-    searchURL.Query = string.Format("q={0}&f=json", layers);
+//any public layer content
+searchURL.Query = string.Format("q={0}&f=json", layers);
 
-    EsriHttpClient httpClient = new EsriHttpClient();
+EsriHttpClient httpClient = new EsriHttpClient();
 
-    var searchResponse = httpClient.Get(searchURL.Uri.ToString());
-    dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
+var searchResponse = httpClient.Get(searchURL.Uri.ToString());
+dynamic resultItems = JObject.Parse(await searchResponse.Content.ReadAsStringAsync());
 
-    long numberOfTotalItems = resultItems.total.Value;
-    if (numberOfTotalItems == 0)
-        return;
+long numberOfTotalItems = resultItems.total.Value;
+if (numberOfTotalItems == 0)
+  return;
 
-    List<dynamic> resultItemList = new List<dynamic>();
-    resultItemList.AddRange(resultItems.results);
-    //get the first result
-    dynamic item = resultItemList[0];
+List<dynamic> resultItemList = new List<dynamic>();
+resultItemList.AddRange(resultItems.results);
+//get the first result
+dynamic item = resultItemList[0];
 
-    string itemID = item.id;
-    Item currentItem = ItemFactory.Instance.Create(itemID, ItemFactory.ItemType.PortalItem);
+string itemID = item.id;
+Item currentItem = ItemFactory.Instance.Create(itemID, ItemFactory.ItemType.PortalItem);
 
-    await QueuedTask.Run(() =>
-    {
+await QueuedTask.Run(() =>
+{
+      //Create a LayerCreationParam
+      var layerParam = new LayerCreationParams(currentItem);
       // if we have an item that can be turned into a layer
       // add it to the map
       if (LayerFactory.Instance.CanCreateLayerFrom(currentItem))
-        LayerFactory.Instance.CreateLayer(currentItem, MapView.Active.Map);
-    });
+    LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParam, MapView.Active.Map);
+});
 
 ```
   

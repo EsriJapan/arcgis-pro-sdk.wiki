@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          9/28/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!--
 ##### In this topic
@@ -50,7 +50,7 @@ ArcGIS Pro は、Microsoft Office の新しいバージョンで普及したリ�
 各タブは、1つ以上のグループから構成され、小さな長方形の領域にキャプションと1つ以上のコントロールが含まれます。グループ内のコントロールの表現は、コントロールが使用される頻度によって異なり、DAML カスタマイズ ファイルで宣言的に構成されます。使用頻度の高いコントロールは大きくて分かりやすく、使用頻度の低いツールは小さくする必要があります。さらに、コントロールは通常、機能をより明確にするためにキャプションとペアになっています。
 
 サイズや相対的な配置など、リボン内のコントロールの位置は、グループ要素とタブ要素を使用して設定されます。
-![Sample Group](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
+![Sample Group](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
 
 <!--
 ### Groups
@@ -82,6 +82,7 @@ Groups are declared as lists of controls within a _groups_ container element wit
    </group>
 </groups>
 ```
+
 <!--
 In the example above, four groups are declared. Note that the button elements refer to previously declared buttons. While the button image is supplied elsewhere in the button declaration, the size of the button is specified on the group. Note that the same button could appear in more than one group. Any control can be added to the group; label controls, checkboxes, editboxes, and so on.  The **separator** attribute can be used to segregate multiple controls in the same group.  
 
@@ -111,7 +112,7 @@ Groups may optionally support a “more” button—a small link widget located 
 </group>
 ```
 
-![Group With Popup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
+![Group With Popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
 
 <!--
 ### How to modify the contents of a group
@@ -184,45 +185,53 @@ A subgroup has two attributes: `size` and `verticalAlignment`.  `verticalAlignme
 | MediumThenSmallWhenMedium           | リボン サイズが *Large* の場合、子コントロールは *Medium* 可変サイズを使用します。リボン サイズが *Medium* または *Small* の場合、それらは *Small* 可変サイズに変更されます。 																																			| 
 | MediumThenSmallWhenSmall            | リボン サイズが *Large* または *Medium* の場合、子コントロールは *Medium* 可変サイズを使用します。リボン サイズが　*Small* である場合、*Small* 可変サイズに変更されます。   																																				| 
 
-![Subgroups.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
-![Subgroups2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
-![Subgroups3.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
-![Subgroups4.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
+<!--
+The Layer group on the Map tab is defined using multiple subGroups within the group. 
+-->
+[マップ] タブの [レイヤー] グループは、グループ内で複数のサブグループを使用して定義されています。
+
+![subGroups1_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
 
 <!--
-Multiple subgroups can be declared within a group. 
+Here is the group definition.  
 -->
-グループ内で複数のサブグループを宣言できます。
-
+以下は、グループの定義です。
 ```xml
-<subgroups>
-	  	  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup1" verticalAlignment="Top" size="Default">
-			<button refID="esri_datasourcesraster_georefAutoFitToRefButton"/>
-			<button refID="esri_datasourcesraster_georefImportControlPointsButton"/>
-			<button refID="esri_datasourcesraster_georefAddControlPointsButton" separator="false" />
-		  </subgroup>
-		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup2" verticalAlignment="Center" size="LargeThenSmallWhenMedium">
-			<gallery refID="esri_datasourcesraster_georefXformTypesGallery"/>
-			<button refID="esri_datasourcesraster_georefAutoAdjustButton" separator="false" />	
-		  </subgroup>        
-		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup3" verticalAlignment="Top" size="MediumThenSmallWhenSmall">
-			<button refID="esri_datasourcesraster_georefUpdateDisplayButton"/>
-			<button refID="esri_datasourcesraster_georefResetXformButton"/>	
-		  </subgroup> 
-</subgroups>
+        <group id="esri_mapping_layerGroup" caption="Layer" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/AddContent16.png" keytip="L">
+          <subgroup refID="esri_mapping_firstLayerSubGroup"/>
+          <subgroup refID="esri_mapping_secondLayerSubGroup"/>
+        </group>
 ```
+
 <!--
-Each of the subgroup can then be placed in a desired group(s).
+and the subGroup definitions. 
 -->
-次に、各サブグループを目的のグループに配置できます。
-
+そして、サブグループの定義です。
 ```xml
-<group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
-	        <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
-			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
-			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
-</group>
+        <subgroup id="esri_mapping_firstLayerSubGroup" >
+          <gallery refID="esri_mapping_basemapGallery" inline="false" size="large" />
+          <splitButton refID="esri_mapping_addDataSplitButton" />
+        </subgroup>
+        <subgroup id="esri_mapping_secondLayerSubGroup" size="MediumThenSmallWhenSmall">
+          <button refID="esri_mapping_newGraphicsLayerButton" />
+        </subgroup>    
 ```
+
+<!--
+You can use the size attribute on the subGroups to manipulate the look and feel of the group. 
+-->
+サブグループの size 属性を使用して、グループの見た目を操作することができます。
+
+Large  
+![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+
+Medium  
+![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+
+Small   
+![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
+
+
 
 <!--
 ### Tabs
@@ -232,6 +241,7 @@ Each of the subgroup can then be placed in a desired group(s).
 Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, previously declared groups are added to a new tab labeled “Map”.
 -->
 グループが宣言されると、それを参照してタブに配置できます。タブは、タブのコレクション要素内のグループのリストとして宣言されます。次の例では、以前に宣言されたグループが「Map」というラベルの付いた新しいタブに追加されます。
+
 ```xml
 <tabs>
    <tab id="esri_core_MapTab" caption="Map" condition="esri_core_MapPane" keytip="M">
@@ -244,6 +254,7 @@ Once a group is declared, it can be referenced and placed on tabs. Tabs are decl
    </tab>
 </tabs>
 ```
+
 <!--
 Like controls, a tab’s relevance can be governed using a condition. The **condition** attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab is always visible.
 
@@ -257,35 +268,36 @@ To support accessibility, an appropriate **keytip** should be supplied for each 
 ### Tab groups
 -->
 ### タブグループ
-
 <!--
-Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs called FEATURE LAYER. 
+Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs.   Previously at 2x the tab groups supported a caption and a background color.  
 -->
 関連するタブのコレクションは、色分けされた名前の付いたグループにまとめてグループ化して、明確にすることができます。これらのコレクションはタブ グループと呼ばれます。下に表示されているリボンには、FEATURE LAYER という3つのタブを含むタブ グループがあります。
 
-![TabGroup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/FeatureLayer2.png)
+関連するタブのコレクションをグループ化することで、より分かりやすくすることができます。このようなタブの集まりをタブグループと呼びます。下図のリボンでは、3つのタブを含むタブグループがあります。2.x 以前は、タブグループはキャプションと背景色をサポートしていました。 
+
+![TabGroup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)
 
 <!--
-Tab groups are declared within a tabGroups collection element and consist of an **ID**, a **color**, and a **caption**. Tabs are associated with a tab group using the **tabGroupID** attribute. The DAML below creates the tabs and tab group as displayed above. 
+Tab groups are declared within a tabGroups collection element and consist of an **ID**.  The Tabs are associated with a tab group using the **tabGroupID** attribute. The DAML below creates the tabs and tab group as displayed above. 
 -->
-タブ グループは tabGroups コレクション要素内で宣言され、ID、色、およびキャプションで構成されます。タブは、tabGroupID 属性を使用してタブ グループに関連付けられます。以下の DAML は、上に表示されているようなタブとタブ グループを作成します。
+タブ グループは tabGroups コレクション要素内で宣言され、**ID** で構成されます。タブは、tabGroupID 属性を使用してタブ グループに関連付けられます。以下の DAML は、上に表示されているようなタブとタブ グループを作成します。
 
 ```xml
 <tabGroups>
-   <tabGroup caption="Feature Layer" id="esri_mapping_featureLayerTabGroup">
-      <color A="255" R="238" G="170" B="90" />
-      <borderColor A="0" R="251" G="226" B="195" />
+   <tabGroup id="esri_mapping_featureLayerTabGroup">
    </tabGroup>
 </tabGroups>
 <tabs>
-   <tab id="esri_mapping_featureLayerAppearanceTab" caption="Appearance" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup">
+   <tab id="esri_mapping_featureLayerAppearanceTab" caption="Feature Layer" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup" activationCategory="esri_Appearance">
       <group refID="esri_mapping_layerScaleVisibilityGroup"/>
       <group refID="esri_mapping_layerEffectsGroup" />
-      <group refID="esri_mapping_layerSymbology" />
+      <group refID="esri_mapping_layerCompareGroup"/>
+     <group refID="esri_mapping_layerSymbology" />
       <group refID="esri_mapping_layerExtrusion" />
       <group refID="esri_mapping_layer3DGroup" />
+      <group refID="esri_mapping_lightingAndShadingGroup" />
    </tab>
-   <tab id="esri_mapping_labelingTab" caption="Labeling" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup">
+   <tab id="esri_mapping_labelingTab" caption="Labeling" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup" activationCategory="esri_Label">
       <group refID="esri_mapping_labelingLayerGroup" />
       <group refID="esri_mapping_labelingLabelClassGroup" />
       <group refID="esri_mapping_labelingScalesGroup" />
@@ -293,13 +305,15 @@ Tab groups are declared within a tabGroups collection element and consist of an 
       <group refID="esri_mapping_labelingPlacementStyleGroup" />
       <group refID="esri_mapping_labelingMapGroup" />
    </tab>
-   <tab id="esri_mapping_featureLayerDataTab" caption="Data" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup">
+   <tab id="esri_mapping_featureLayerDataTab" caption="Data" condition="esri_mapping_onlyFeatureLayersSelectedCondition" tabGroupID="esri_mapping_featureLayerTabGroup" activationCategory="esri_Data">
       <group refID="esri_mapping_layerDefQueryGroup" />
       <group refID="esri_mapping_featureLayerAttributeGroup" />
       <group refID="esri_mapping_layerSelectionGroup"/>
       <group refID="esri_mapping_designViewGroup"/>
+      <group refID="esri_mapping_archiveGroup"/>
       <group refID="esri_mapping_layerRelationshipsGroup"/>
       <group refID="esri_mapping_layerToolsGroup"/>
+      <group refID="esri_mapping_localFeatureCache"/>
    </tab>
 </tabs>
 ```
@@ -318,23 +332,23 @@ The ribbon group supports an inner collection and grouping of buttons into a too
 -->
 リボン グループは、ツールバーへのボタンの内部コレクションとグループ化をサポートします。ツールバーは純粋に宣言型であり、複数のグループをサポートしています。グループ定義は、ツールバーの外観を設定します。適切なコントロール要素を refID とともに使用して、ツールバーに表示する要素を指定します。以下の例は、いくつかのコンボボックスとボタンを備えたツールバーを示しています。
 
-![Toolbar](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
+![Toolbar](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
 
 ```xml
 <toolbars>
    <toolbar id="esri_mapping_labelTextSymbolFontToolbar">
-      <group>
-         <comboBox refID="esri_mapping_labelTextSymbolFontFamilyComboBox" />
-         <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox" size="small" />
-         <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton" size="small" />
-         <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" size="small" />
-      </group>
-      <group>
-         <customControl refID="esri_mapping_labelTextSymbolColorPicker" size="small" />
-         <button refID="esri_mapping_labelTextSymbolBoldButton" size="small" />
-         <button refID="esri_mapping_labelTextSymbolItalicButton" size="small" />
-         <button refID="esri_mapping_labelTextSymbolUnderlineButton" size="small" />
-      </group>
+     <group>
+       <customControl refID="esri_mapping_labelClassFontControl"/>
+       <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox" size="small" />
+       <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton" size="small" />
+       <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" size="small" />
+     </group>
+     <group>
+       <comboBox refID="esri_mapping_labelTextSymbolFontStyleComboBox" />
+       <customControl refID="esri_mapping_labelTextSymbolVariableFontSettings" size="small" />
+       <customControl refID="esri_mapping_labelTextSymbolColorPicker" size="small" />
+     </group>
    </toolbar>
+
 </toolbars>
 ```

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 <!-- This ProGuide explains the step by step process on how to declare a button. However this is for reference only. **The recommended approach is to run the [button item template](home#arcgis-pro-sdk-for-net-templates).**  -->
@@ -121,7 +121,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 </controls>
 ```
 
-![Disabled tooltip](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
+![Disabled tooltip](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
 
 <!-- ### Set the extended caption for a button -->
 ### ボタンの拡張キャプションを設定
@@ -154,11 +154,11 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
 
 <!-- Key tips for the application (using ALT) -->
 アプリケーションのキー チップ (ALT を使用)
-![keytips](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
+![keytips](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
 
 <!-- Key tips for the View tab (using ALT+V)<br> -->
 [Project] タブのキー チップ (ALT + V を使用)<br>
-![keytips_ViewTab](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
+![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 <!-- ### Preload a button -->
 ### ボタンのプリロード
@@ -261,14 +261,15 @@ internal class Module1 : Module {
 ### 別のモジュールが所有するグループにボタンを配置
 
 <!-- Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module; as this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group.  -->
-_updateGroup_ 要素と _insertButton_ 要素を使用して、別のモジュールが所有するグループにボタンを追加します。これは更新操作のため、DAML にはグループが属する適切なモジュールを参照する _updateModule_ 要素が必要です。**placeWith** と **insert** 属性を使用すると、グループ内の別のアイテムを基準にしてアイテムを配置できます。
+_updateGroup_ 要素と _insertButton_ 要素を使用して、別のモジュールが所有するグループにボタンを追加します。これは更新操作のため、DAML にはグループが属する適切なモジュールを参照する _updateModule_ 要素が必要です。**placeWith** と **insert** 属性を使用すると、グループ内の別のアイテムを基準にしてアイテムを配置できます。insert 属性は、"before" または "after" の値を持つことができます。
 
 ```xml
 <modules>
    <updateModule refID="esri_mapping">
       <groups>
          <updateGroup refID="esri_mapping_selectionGroup">
-            <insertButton refID="esri_editing_ShowAttributes" placeWith="esri_mapping_clearSelectionButton" insert="before" size="middle" />
+            <insertButton refID="esri_editing_ShowAttributes" size="middle"
+                                placeWith="esri_mapping_clearSelectionButton" insert="before" />
          </updateGroup>      
       </groups>    
    </updateModule>    
@@ -279,7 +280,7 @@ _updateGroup_ 要素と _insertButton_ 要素を使用して、別のモジュ�
 ### プラグラム実行時にボタンにアクセス
 
 <!-- All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function. -->
-**FrameworkApplication.GetPlugInWrapper** 関数を使用して、実行時にすべてのコントロールにアクセスして更新できます。
+**FrameworkApplication.GetPlugInWrapper** 関数とコントロール識別子を使用して、実行時にすべてのコントロールにアクセスして更新できます。
 
 ```c#
 protected override void OnClick()
@@ -324,6 +325,8 @@ internal class MyCheckedButton : Button
       Caption = "Lock";
       SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
  @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor16.png"));
+      LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor32.png"));
    }
 
    protected override void OnClick()
@@ -333,15 +336,18 @@ internal class MyCheckedButton : Button
       if (IsChecked)
       {
          Caption = "Unlock";
-         Uri uriSource = new Uri(
- "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png");
-         SmallImage = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+         SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png"));
+         LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor32.png"));
       }
       else
       {
          Caption = "Lock";
          SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
 @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor16.png"));
+         LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+@"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor32.png"));
       }
    }      
 }

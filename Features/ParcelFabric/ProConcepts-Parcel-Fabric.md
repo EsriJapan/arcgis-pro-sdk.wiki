@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          07/07/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019  
+Date:          04/07/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -57,6 +57,7 @@ Visual Studio: 2017, 2019
 
 * [Querying parcels](#querying-parcels)
   * [Get parcel features](#get-parcel-features)
+  * [Get clockwise-sequenced parcel edge information](#get-clockwise-sequenced-parcel-edge-information)
 
 # Introduction
 ## Overview
@@ -64,7 +65,7 @@ Visual Studio: 2017, 2019
 * The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 * In a multi-user environment a parcel fabric is accessed via services and not client-server. As such the parcel fabric API is designed to support a service-oriented architecture. The parcel fabric also has a single-use model that works directly on a file geodatabase.
 
@@ -91,7 +92,7 @@ if (lic < ArcGIS.Core.Licensing.LicenseLevels.Standard)
 
 The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of attribute rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and evaluating attribute rules may result in the creation of error features that report on rules that are outside their defined limits. To learn more see the help topic [Parcel fabric data model.](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/aboutparcelfabricschema.htm)
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
 # ParcelFabric class
 The `ParcelFabric` class provides an abstraction of the controller dataset. Methods on this class provide an entry point to the other areas of the parcel fabric API, including the topology, the system tables, the definition, and the parcel type information.
@@ -148,9 +149,10 @@ string msg = "Parcel Fabric Schema Version: " + pfDefinition.GetSchemaVersion();
 ## Topology
 You can determine if the parcel fabric's topology is enabled, and then get the topology controller dataset used with the parcel fabric as follows:
 ```C#
+Topology topoDS = null;
 var pfDefinition = myParcelFabricDataset.GetDefinition();
 if (pfDefinition.GetTopologyEnabled())
-  Topology topoDS = myParcelFabricDataset.GetParcelTopology();
+  topoDS = myParcelFabricDataset.GetParcelTopology();
 ```
 
 ## ParcelTypeInfo
@@ -181,21 +183,21 @@ You can check if a feature layer is controlled by a fabric as follows:
 ```C#
 // Check if a layer has a parcel fabric source
 var myFeatureLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
-bool bIsControlledByFabric = await myFeatureLayer.IsControlledByParcelFabric(ParcelFabricType.ParcelFabric);
+bool bIsControlledByFabric = await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabric);
 ```
 
 **_NOTE:_** There are two different types of parcel fabrics, the type created by ArcMap, and the new type created when using ArcGIS Pro. In ArcGIS Pro the parcel fabrics from ArcMap are read-only. You can test if a layer's source is pointing to a legacy ArcMap parcel fabric by using the following code:
 ```C#
 // Check if a layer has a source that is a parcel fabric for ArcMap 
-var myLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
-bool bIsControlledByFabric = await myLayer.IsControlledByParcelFabric(ParcelFabricType.ParcelFabricForArcMap);
+var myFeatureLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
+bool bIsControlledByFabric = await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabricForArcMap);
 ```
 
 To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see [Upgrade an ArcMap parcel fabric](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/upgradeparcelfabric.htm).
 
 # Extension methods
 The fabric's parcel layer has extension methods to get and set the active record. Note that nearly all the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 # Parcel editing concepts
 
@@ -228,7 +230,7 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectModifiedFeatures = false
     };
     RecordAttributes.Add("Name", sNewRecord);
-    editOper.CreateEx(recordsLayer.FirstOrDefault(), RecordAttributes);
+    editOper.Create(recordsLayer.FirstOrDefault(), RecordAttributes);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
     await myParcelFabricLayer.SetActiveRecordAsync(sNewRecord);
@@ -269,7 +271,7 @@ string errorMessage = await QueuedTask.Run( async () =>
     return "";
   try
   {
-    var typeNamesEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeName(sTargetParcelType);
+    var typeNamesEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sTargetParcelType);
     if (typeNamesEnum.Count() == 0)
       return "Target parcel type " + sTargetParcelType + " not found. Please try again.";
     
@@ -325,18 +327,18 @@ If polygons in a parcel type exist without corresponding lines around its perime
 The list of parcel types controlled by a parcel fabric can be returned through the following code:
 ```C#
 var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
-IEnumerable<string> parcelTypeNames = await myParcelFabricLayer.GetParcelTypeNames();
+IEnumerable<string> parcelTypeNames = await myParcelFabricLayer.GetParcelTypeNamesAsync();
 ```
 
 In the map view a parcel type is represented by a line and polygon feature layer. By default these are presented in a group layer in the table of contents. There is also a sub-group layer called Historic that holds the historic lines and historic parcels for the same type. The historic layers are used to show the parcel features that have been retired by a later record in the parcel lineage.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-parceltype-toc.png "Parcel type in table of contents ")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-parceltype-toc30.png "Parcel type in table of contents ")
 
 In addition to being able to check if a given feature layer is controlled by a fabric, as described in the Parcel layer section above, you can also get the feature layer for a particular parcel type. For example, the following code returns the polygon feature layer for a parcel type called 'Lot' :
 
 ```C#
 var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
-var polygonLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeName("Lot");
+var polygonLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync("Lot");
 if (polygonLyrEnum.Count() == 0)
   return;
 var myLotParcelPolygonLyr = polygonLyrEnum.FirstOrDefault();
@@ -348,7 +350,7 @@ Note that the code above returns an `IEnumerable` for the polygon layer. The rea
 
 Conceptually, seeds are the preliminary geometries for parcels. The seeds are used to help the user work with the parcel by maintaining the parcel's attributes in a compact geometry that is easy to move and place while in its un-built state. A seed is usually a small circular polygon geometry that is inside a closed loop of lines. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-seeds.png "Parcel seeds ")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-seeds.png "Parcel seeds ")
 
 A seed is a row in the feature class table of a parcel type’s polygon feature class. 
 
@@ -357,7 +359,8 @@ You can modify the attributes of the parcel seed or move it to a different close
 The following code reduces an existing parcel back into a seed and, as part of the same edit operation, alters the original parcel name:
 
 ```C#
-var MyParcelEditToken = editOper.ShrinkParcelsToSeeds(myParcelFabricLayer, sourceParcelFeatures);
+var MyParcelEditToken = editOper.ShrinkParcelsToSeeds(myParcelFabricLayer, 
+  SelectionSet.FromDictionary(sourceFeatures));
 editOper.Execute();
 var editOperation2 = editOper.CreateChainedOperation();
 Dictionary<string, object> ParcelAttributes = new Dictionary<string, object>();
@@ -365,7 +368,7 @@ var FeatSetModified = MyParcelEditToken.ModifiedFeatures;
 string sReportResult = "";
 if (FeatSetModified != null)
 {
-  foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetModified)
+  foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetModified.ToDictionary())
   {
     foreach (long oid in kvp.Value)
     {
@@ -459,7 +462,7 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectModifiedFeatures = false
     };
     RecordAttributes.Add("Name", sNewRecord);
-    editOper.CreateEx(recordsLayer.FirstOrDefault(), RecordAttributes);
+    editOper.Create(recordsLayer.FirstOrDefault(), RecordAttributes);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
     await myParcelFabricLayer.SetActiveRecordAsync(sNewRecord);
@@ -512,7 +515,7 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    editOper.CreateEx(pointLyr, newPoint, PointAttributes);
+    editOper.Create(pointLyr, newPoint, PointAttributes);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
   }
@@ -565,12 +568,14 @@ editOper.Execute();
 In addition to copying the source parcel's lines into the target parcel type's line layer, the following code will also create parcel seeds at the centroid locations of the original source parcel polygons:
 
 ```C#
-var ids = new List<long>(srcParcelTypePolygonFeatLyr.GetSelection().GetObjectIDs());
-var kvp = new KeyValuePair<MapMember, List<long>>(srcParcelTypePolygonFeatLyr, ids);
-var sourceParcelPolygonFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp };
-editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, sourceParcelPolygonFeatures, 
-             destParcelTypeLineLayer, destParcelTypePolygonLayer, true, false, true);
-editOper.Execute();
+var ids = new List<long>(srcParcelFeatLyr.GetSelection().GetObjectIDs());
+if (ids.Count == 0)
+  return "No selected parcels found. Please select parcels and try again.";
+var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+sourceParcFeats.Add(srcParcelFeatLyr, ids);
+var editOper = new EditOperation();
+editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcFeats),
+    destLineL, destPolygonL, true,false,true);
 ```
 
 The last two parameters, `useSourceLineAttributes` and `useSourcePolygonAttributes` specify whether or not to copy across the values of extended attributes from the source features to the target features. The field mapping is done automatically based on name matching. The regular parcel fabric schema field values for attributes like direction and distance are always carried across regardless of how these last two parameters are set.
@@ -605,9 +610,9 @@ string errorMessage = await QueuedTask.Run( async () =>
     List<string> sParcelTypes = new List<string> { "Tax", "Lot" };
     foreach (string sParcTyp in sParcelTypes)
     {
-      IEnumerable<FeatureLayer> lyrs = await myParcelFabricLayer.GetParcelPolygonLayerByTypeName(sParcTyp);
+      IEnumerable<FeatureLayer> lyrs = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcTyp);
       parcelLayers.Add(lyrs.FirstOrDefault());
-      lyrs = await myParcelFabricLayer.GetParcelLineLayerByTypeName(sParcTyp);
+      lyrs = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sParcTyp);
       parcelLayers.Add(lyrs.FirstOrDefault());
     }
     editOper.CreateParcelSeedsByRecord(myParcelFabricLayer, guid, MapView.Active.Extent, parcelLayers);
@@ -677,14 +682,14 @@ string errorMessage = await QueuedTask.Run( async () =>
     var ids = new List<long>(sourceParcelTypePolygonLayer.GetSelection().GetObjectIDs());
     if (ids.Count == 0)
       return "No selected " + parcelPolygonType + " parcels found. Please select parcels and try again.";
-    var targetFeatLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeName(sTargetParcelType);
+    var targetFeatLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sTargetParcelType);
     if (targetFeatLyrEnum.Count()== 0)
       return "No parcel type " + sTargetParcelType + " found.";
     var targetFeatLyr = targetFeatLyrEnum.FirstOrDefault();
     if (targetFeatLyr == null)
       return "";
-    var kvp00 = new KeyValuePair<MapMember, List<long>>(sourceParcelTypePolygonLayer, ids);
-    var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp00 };
+    var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+    sourceParcFeats.Add(sourceParcelTypePolygonLayer, ids);
     var pRec = myParcelFabricLayer.GetActiveRecord();
     if (pRec == null)
       return "There is no Active Record. Please set the active record and try again.";
@@ -696,7 +701,7 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    editOper.DuplicateParcels(myParcelFabricLayer, sourceFeatures, pRec, targetFeatLyr);
+    editOper.DuplicateParcels(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcFeats), pRec, targetFeatLyr);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
   }
@@ -734,8 +739,9 @@ string errorMessage = await QueuedTask.Run( async () =>
     if (pRec == null)
       return "There is no Active Record. Please set the active record and try again.";
     var ids = new List<long>(srcFeatLyr.GetSelection().GetObjectIDs());
-    var kvp00 = new KeyValuePair<MapMember, List<long>>(srcFeatLyr, ids);
-    var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp00 };
+    // ------- get the selected parcels ---------
+    var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+    sourceParcFeats.Add(srcFeatLyr, ids);
     var editOper = new EditOperation()
     {
       Name = "Assign Features to Record",
@@ -744,7 +750,8 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    editOper.AssignFeaturesToRecord(myParcelFabricLayer, sourceFeatures, pRec);
+    editOper.AssignFeaturesToRecord(myParcelFabricLayer, 
+      SelectionSet.FromDictionary(sourceParcFeats), pRec);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
   }
@@ -801,8 +808,8 @@ string errorMessage = await QueuedTask.Run( async () =>
       return "There is no Active Record. Please set the active record and try again.";
 
     var ids = new List<long>(destPolygonL.GetSelection().GetObjectIDs()); 
-    var kvp00 = new KeyValuePair<MapMember, List<long>>(destPolygonL, ids);
-    var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp00 };
+    var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+    sourceParcFeats.Add(destPolygonL, ids);
     var editOper = new EditOperation()
     {
       Name = "Set Parcels Historic",
@@ -811,7 +818,8 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    editOper.SetParcelHistoryRetired(myParcelFabricLayer, sourceFeatures, theActiveRecord);
+    editOper.SetParcelHistoryRetired(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcFeats),
+      theActiveRecord);
     if (!editOper.Execute())
       return editOper.ErrorMessage;
   }
@@ -853,8 +861,8 @@ string errorMessage = await QueuedTask.Run( async () =>
     if (myParcelFabricLayer == null || sourcePolygonLotTypeLayer == null)
       return "";
     var ids = new List<long>(sourcePolygonLotTypeLayer.GetSelection().GetObjectIDs());
-    var kvp00 = new KeyValuePair<MapMember, List<long>>(sourcePolygonLotTypeLayer, ids);
-    var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp00 };
+    var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+    sourceParcFeats.Add(sourcePolygonLotTypeLayer, ids);
     var opCpToPT = new EditOperation()
     {
       Name = "Change Parcel Type",
@@ -863,7 +871,8 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    opCpToPT.ChangeParcelType(myParcelFabricLayer, sourceFeatures, targetParcelTypeFeatLyr);
+    opCpToPT.ChangeParcelType(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcFeats),
+      targetParcelTypeFeatLyr);
     if (!opCpToPT.Execute())
       return opCpToPT.ErrorMessage;
   }
@@ -921,9 +930,9 @@ string errorMessage = await QueuedTask.Run( async () =>
       SelectModifiedFeatures = false
     };
     var ids = new List<long>(parcelPolygonLyr.GetSelection().GetObjectIDs());
-    var kvp00 = new KeyValuePair<MapMember, List<long>>(parcelPolygonLyr, ids);
-    var sourceParcelFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp00 };
-    editOper.ShrinkParcelsToSeeds(myParcelFabricLayer, sourceParcelFeatures);
+    var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+    sourceParcFeats.Add(sourcePolygonLotTypeLayer, ids);
+    editOper.ShrinkParcelsToSeeds(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcFeats));
     if (!editOper.Execute())
       return editOper.ErrorMessage;
   }
@@ -976,15 +985,20 @@ await QueuedTask.Run( () =>
 });
 ```
 # Using a parcel edit token
-When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
+When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
 
-The two patterns of using the function are:
-1. `var peToken = editOper.BuildParcelsByRecord(myParcelFabricLayer, guid, parcelLayers);`
-2. `editOper.BuildParcelsByRecord(myParcelFabricLayer, guid);`
+Using `BuildParcelsByRecord` as an example, there are two patterns for using these functions: the first without a parcel edit token, and the second with a token.
+1. No parcel edit token:
+  ```C#
+  editOper.BuildParcelsByRecord(myParcelFabricLayer, guid);
+  ```
+2. Using a parcel edit token requires the parcel feature layers `IEnumerable` on the (otherwise optional) third parameter:
+```C#
+var peToken = editOper.BuildParcelsByRecord(myParcelFabricLayer, guid, parcelLayers);
+```
 
-If you don’t specify anything for the third parameter, then you receive an empty ParcelEditToken, with Count =0 for both modified and created features.
-
-The parcelLayers that you pass in are the ones that you are interested in working with thereafter.
+As shown in the first snippet above, if a parcel edit token is not required, then you don’t specify anything for the third parameter.
+On the other hand, if you want to use a parcel edit token then the parcel layers that you pass in for the third parameter are the ones that you are interested in working with thereafter. If your code declares a return token but excludes the third parameter, then the code will compile and run, but at runtime you will recieve an empty `ParcelEditToken`, with Count=0 for both modified and created features.
 
 In the following code snippets the parcel edit token is used to do some additional work on the parcel features that are created or modified after executing `BuildParcelByRecord`.
 
@@ -1005,7 +1019,7 @@ The chained edit operation is created and the additional work is done as follows
 var editOperation2 = editOper.CreateChainedOperation();
 string sReportResult="";
 Dictionary<string, object> ParcelAttributes = new Dictionary<string, object>();
-foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetModified)
+foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetModified.ToDictionary())
 {
   foreach (long oid in kvp.Value)
   {
@@ -1016,7 +1030,7 @@ foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetModified)
   sReportResult += "There were " + kvp.Value.Count().ToString() + " " + kvp.Key.Name + " features modified." +
       Environment.NewLine;
 }
-foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetCreated)
+foreach (KeyValuePair<MapMember, List<long>> kvp in FeatSetCreated.ToDictionary())
 {
   foreach (long oid in kvp.Value)
   {
@@ -1042,13 +1056,14 @@ Note that not all of the Parcel API functions will return both Modified as well 
 | CreateParcelSeedsByRecord | ☑|  |
 | DeleteParcels | -- | -- |
 | DuplicateParcels | ☑|  |
+| ReassignFeaturesToRecord |  | ☑|
 | RetireFeaturesToRecord |  | ☑|
 | SetParcelHistoryRetired |  | ☑|
 | SetParcelHistoryCurrent |  | ☑|
 | ShrinkParcelsToSeeds|  | ☑|
 
 # Querying parcels
-Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. This command will select parcel boundary lines and points based on the selected parcel polygons. There is a code equivalent of this button, as demonstrated in the code snippet below.
+Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. Clicking this button will select parcel boundary lines and points based on the selected parcel polygons. A code equivalent of this button is demonstrated in the first section below. In addition to being able to get lines and points from a parcel polygon, you can also programmatically get the lines returned in a clockwise sequence from a given starting location. This is described in the section below called Get clockwise sequenced parcel edge information. 
 
 ## Get parcel features
 The following code snippet is an example showing how to get back the lines and points from the selected polygons that belong to the parcel type called `tax`.
@@ -1067,7 +1082,7 @@ protected async override void OnClick()
       return "There is no fabric layer in the map.";
 
     //first get the parcel type feature layer
-    var featSrcLyr = myParcelFabricLayer.GetParcelPolygonLayerByTypeName(sParcelTypeName).Result.FirstOrDefault();
+    var featSrcLyr = myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcelTypeName).Result.FirstOrDefault();
 
     if (featSrcLyr.SelectionCount == 0)
       return "There is no selection on the " + sParcelTypeName + " layer.";
@@ -1079,11 +1094,11 @@ protected async override void OnClick()
     {
       // ------- get the selected parcels ---------
       var ids = new List<long>((featSrcLyr as FeatureLayer).GetSelection().GetObjectIDs());
-      var myKVP = new KeyValuePair<MapMember, List<long>>(featSrcLyr, ids);
-      var sourceParcels = new List<KeyValuePair<MapMember, List<long>>> { myKVP };
+      var sourceParcFeats = new Dictionary<MapMember, List<long>>();
+      sourceParcFeats.Add(featSrcLyr, ids);
       //---------------------------------------------
       ParcelFeatures parcFeatures =
-                      await myParcelFabricLayer.GetParcelFeatures(sourceParcels);
+        await myParcelFabricLayer.GetParcelFeaturesAsync(SelectionSet.FromDictionary(sourceParcFeats));
       //since we know that we want to report on Tax lines only, and for this functionality 
       // we can use any of the Tax line layer instances (if there happens to be more than one)
       // we can get the first instance as follows
@@ -1156,3 +1171,276 @@ protected async override void OnClick()
     MessageBox.Show(sReportResult, "Get Parcel Features");
 }
 ```
+
+## Get clockwise-sequenced parcel edge information
+The preceding section shows how to return a parcel's line and point features for use in simple customizations that do not require any specific sequence or order for the returned features. However, custom tools that need functionality like calculating a misclosure, or reporting a parcel's information in a line table or boundary layout need to order the lines into a connected sequence, often starting and ending at a known point of beginning. This section describes the Parcel API and the concepts used for the geometric relationships between a parcel's polygon geometry and its parcel boundary lines. The terms used or defined in this section include: _parcel edges_, _geometry segments_, _parcel line-to-edge relationships_, _clockwise sequence_, _next line connectivity_, _previous line connectivity_, and _closing line_.
+ 
+### Parcel edges
+Parcel edges are derived from the geometry of the polygon's segments and are established based on segment tangency. Each sequence of tangent segments defines a single parcel edge.
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments1.png" height="350"></a>
+
+The illustration above shows a polygon geometry that has four edges. The east side of the polygon has two tangent segments that define one of the parcel edges. If this same polygon geometry were edited with additional vertices on the eastern side to result in multiple tangent segments there, then the parcel still has the same number of parcel edges, depicted as follows:
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments2.png" height="350"></a>
+
+For circular arcs the segments that define a single parcel edge must be tangent and must also have the same radius. In the following illustration the polygon geometry has four circular arc segments, and they are all tangent to one another. However there are two parcel edges here because the northern-most segment has a different radius to the others.
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments3.png" height="350"></a>
+
+The parcel edges returned via the function `GetSequencedParcelEdgeInfoAsync` in the snippet below will always follow a clockwise sequence. By using a hint-point to specify the nearest point-of-beginning you can dictate the first parcel edge in the clockwise sequence.
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point2.png" height="320"></a>
+
+***
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point1.png" height="320"></a>
+
+Note also that the line features returned by the function will always be in the same [parcel type](#parcel-types) as the parcel polygon layer passed in for the first parameter.
+
+```C#
+ParcelEdgeCollection myEdgeCollection = await 
+   myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(MyPolygonLyr, myParceloid, pointOfBeginning);
+```
+If your implementation does not require a point of beginning; for example if you are only computing a parcel misclose, then the hint-point parameter can be set to `null` and the sequence will be returned with an arbitrary start point.
+
+The hint-point is a point that’s close to the your desired point of beginning and it could also be an exact match. When you use the hint-point the function will look for the closest line’s start or end vertex, and this dictates the starting parcel edge for the clockwise sequence.
+
+### Parcel line-to-edge relationships
+The parcel and boundary lines depicted in the following illustration are used to describe the relationships in this section:
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+
+The `GetSequencedParcelEdgeInfoAsync` function uses the clockwise parcel edges and queries each one to get the relationships between the edge and the set of boundary line features. The line features that are returned are any that have full or partial overlap with the parcel edge.
+
+For example the following image depicts the two lines 'A' and 'B' returned for the western parcel edge:
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="450"></a>
+
+These lines are shown graphically separated for visualization purposes. They are exactly coincident, and otherwise differ only in that their geometry is reversed from one another by 180°.
+
+There are two overall forms of these relationships, they are _qualitative_ and _quantitive_. The _qualitative_ realtionships are defined using four boolean flags and an enumeration. The enumeration below is used to describe a boundary line's start and end points in relation to the parcel edge that it overlaps.
+
+```C#
+  public enum ParcelLineToEdgeRelationship
+  {
+    StartVertexOnAnEdge = 1,
+    EndVertexOnAnEdge = 2,
+    StartVertexMatchesAnEdgeEnd = 4,
+    EndVertexMatchesAnEdgeEnd = 8,
+    BothVerticesMatchAnEdgeEnd = 16,
+    NoEndVerticesTouchAnEdge = 32,
+    All = -1
+  }
+```
+
+The four boolean flags that define the other qualitative line properties are as follows:
+1. `IsReversed`: if the flag is `true` then the line direction is oriented in the opposite direction to the edge that it's on.
+2. `IsClosing`: if the flag is `true` then the line is on the final parcel edge that connects back to the starting edge within the clockwise sequence.
+3. `HasNextLineConnectivity` : if the flag is `true` then there is a line feature on the same parcel edge, or on the next parcel edge within the clockwise sequence, that is connected to the current line's end vertex.
+4. `HasPreviousLineConnectivity` : if the flag is `true` then there is a line feature on the same parcel edge, or on the previous parcel edge within the clockwise sequence, that is connected to the current line's end vertex.
+
+The function also returns _quantitative_ properties based on the geometry of each parcel edge. It assigns a value of 0 at the parcel edges start and a value of 1 at its end. Then for each line feature that is on an edge, its start and end points' proportional positions are returned.
+
+For example the following image depicts the `0` and `1` positions on the north parcel edge:
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200"></a>
+
+Introducing the three lines that are fully or partially coincident with this edge reveals that the line feature called 'A' has its start position at `0`, and its end poistion at `1`:
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275"></a>
+
+The following code generates a report with these line-to-edge relationships:
+
+```C#
+foreach (var edge in myEdgeCollection.Edges)
+{
+  sReportResult += "Edge: " + edge.EdgeId.ToString() + " Geometry: ";
+  sReportResult += edge.EdgeGeometry == null ? "NULL\n\n" : edge.EdgeGeometry.Length.ToString("F2") + " Length\n\n";
+  foreach (var myLineInfo in edge.Lines)
+  {
+    sReportResult += "*Line-OID:" + myLineInfo.ObjectID;
+    sReportResult += "\nFromPnt:" + ListToString(myLineInfo.FromPointObjectID);
+    sReportResult += " ToPnt:" + ListToString(myLineInfo.ToPointObjectID);
+    sReportResult += "\nRecord:" + myLineInfo.RecordGUID.ToString();
+    sReportResult += "\nEdge IDs:" + ListToString(myLineInfo.EdgeId);
+    sReportResult += "\nRelation:" + myLineInfo.EdgeRelationship.ToString();
+    sReportResult += "\nReversed:" + myLineInfo.IsReversed;
+    sReportResult += " Closing:" + myLineInfo.IsClosing;
+    sReportResult += " NextCon:" + myLineInfo.HasNextLineConnectivity;
+    sReportResult += " PrevCon:" + myLineInfo.HasPreviousLineConnectivity;
+    sReportResult += "\nStart:" + myLineInfo.StartPositionOnParcelEdge.ToString("F2");
+    sReportResult += " End:" + myLineInfo.EndPositionOnParcelEdge.ToString("F2");
+    sReportResult += "\nAttributes:" + (myLineInfo.FeatureAttributes == null ? "NULL" : myLineInfo.FeatureAttributes.Count.ToString());
+    sReportResult += "\nGeometry:" + (myLineInfo.FeatureGeometry == null ? "NULL" : myLineInfo.FeatureGeometry.Length.ToString("F2") + " Length");
+    sReportResult += "\n\n";
+  }
+}
+
+private static string ListToString<T>(IReadOnlyList<T> ids)
+{
+  string ret = "";
+  foreach (var id in ids)
+  {
+    if (ret.Count() > 0)
+      ret += ",";
+    ret += id;
+  }
+  return ret;
+}
+```
+
+### Natural boundary line edges
+For natural boundaries and other types of line feature data, there may be multiple edges for a single line boundary as shown in this illustration:
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-natural-boundary-line-edges.png" height="300"></a>
+
+In this scenario the EdgeID property in `ParcelLineInfo` returns a list of ids, and this list is repeated for each parcel edge that is shared by the same line feature. The following shows a portion of the returned report for two consecutive edges for a line feature that has multiple parcel edges:
+
+```C#
+.
+.
+.
+#Edge:2 Geometry: 100.19 Length
+
+*Line-OID:16753
+FromPnt:10548 ToPnt:10546
+Edge IDs:2
+Relation:BothVerticesMatchAnEdgeEnd
+Reversed:False Closing:False NextCon:False PrevCon:True
+Start:0.00 End:1.00
+Attributes:29
+Geometry:100.19 Length
+
+#Edge:3 Geometry: 29.11 Length
+
+*Line-OID:16751
+FromPnt:10550 ToPnt:10551
+Edge IDs:3,4,5,6,7,8,9,10,11,12,13,14
+Relation:NoEndVerticesTouchAnEdge
+Reversed:True Closing:False NextCon:False PrevCon:False
+Start:8.59 End:-1.75
+Attributes:18
+Geometry:363.19 Length
+
+#Edge:4 Geometry: 18.51 Length
+
+*Line-OID:16751
+FromPnt:10550 ToPnt:10551
+Edge IDs:3,4,5,6,7,8,9,10,11,12,13,14
+Relation:NoEndVerticesTouchAnEdge
+Reversed:True Closing:False NextCon:False PrevCon:False
+Start:13.81 End:-3.22
+Attributes:18
+Geometry:363.19 Length
+.
+.
+.
+```
+From the information shown in this report it can be determined that the line oid:16751 has 11 parcel edges, and the first two edges have lengths of 29.11 and 18.51, respectively.
+
+### Filtering the results
+The `GetSequencedParcelEdgeInfoAsync` function has an overload that allows you to specify the lines to return based on their properties. For example, if I am interested only in the lines that have both end vertices on a parcel edge, then I can use the following code, passing in the `BothVerticesMatchAnEdgeEnd` value for the fourth parameter:
+
+```C#
+ParcelEdgeCollection parcelEdgeCollection = await
+  myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(myPolygonLayer, oid, null, ParcelLineToEdgeRelationship.BothVerticesMatchAnEdgeEnd);
+```
+
+### Returning the parcel's points
+The following code snippet shows how to access the geometry coordinates of the points after using the `GetSequencedParcelEdgeInfoAsync` function:
+
+```C#
+ParcelEdgeCollection parcelEdgeCollection =
+  await myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(myPolygonLayer, oid, null);
+  //get the point layer
+  var pointLyrEnum = await myParcelFabricLayer.GetPointsLayerAsync();
+  if (pointLyrEnum.Count() == 0)
+    return "No point layer found.";
+  var myPointLyr = pointLyrEnum.FirstOrDefault();
+
+  foreach (var myPoint in parcelEdgeCollection.Points)
+  {
+    var id = (myPointLyr.Inspect(myPoint).ObjectID).ToString();
+    var x = (myPointLyr.Inspect(myPoint).Shape as MapPoint).X.ToString("F2");
+    var y = (myPointLyr.Inspect(myPoint).Shape as MapPoint).Y.ToString("F2");
+    sReportResult += id + ", X: " + x;
+    sReportResult += ", Y: " + y + "\n";
+  }
+
+```
+
+### Parcel line-to-edge relationships conceptual example
+
+This section uses the same example as used earlier in this topic, with a detailed break-down of each of the line features' parcel edge relationships. The parcel and its lines are shown again here:
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+
+***
+
+#### Edge 1
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="400"></a>
+
+|Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
+|----|-----------------------|---------------|---------------|---------------|---------------|
+| A | BothVerticesMatchAnEdgeEnd |  |  | ☑ |☑ |
+| B | BothVerticesMatchAnEdgeEnd | ☑|  | ☑ |☑ |
+
+
+|Line Feature | StartPositionOnParcelEdge | EndPositionOnParcelEdge |
+|----|---------------|---------------|
+| A | 0.000000 | 1.000000 |
+| B | 1.000000 | 0.000000 |
+
+***
+
+#### Edge 2
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge2.png" height="400"></a>
+
+
+|Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
+|----|-----------------------|---------------|---------------|---------------|---------------|
+| A | BothVerticesMatchAnEdgeEnd |  |  | ☑ |☑ |
+| B | EndVertexMatchesAnEdgeEnd | ☑|  |  |☑ |
+| C | StartVertexMatchesAnEdgeEnd | ☑|  | ☑ | |
+
+
+|Line Feature | StartPositionOnParcelEdge | EndPositionOnParcelEdge |
+|----|---------------|---------------|
+| A | 0.000000 | 1.000000 |
+| B | 2.349436 | 0.000000 |
+| C | 1.000000 | -1.349436 |
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion3.png" height="300"></a>
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion4.png" height="300"></a>
+
+***
+
+#### Edge 3
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge3.png" height="400"></a>
+
+|Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
+|----|-----------------------|---------------|---------------|---------------|---------------|
+| A | BothVerticesMatchAnEdgeEnd | | | ☑ |☑|
+| B | StartVertexMatchesAnEdgeEnd | | | ☑|☑|
+| C | EndVertexMatchesAnEdgeEnd | | | ☑|☑|
+
+
+|Line Feature | StartPositionOnParcelEdge | EndPositionOnParcelEdge |
+|----|---------------|---------------|
+| A | 0.000000 | 1.000000 |
+| B | 0.000000 | 0.499446 |
+| C | 0.500554 | 1.000000|
+
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion5.png" height="300"></a>
+
+***
+
+#### Edge 4
+<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge4.png" height="400"></a>
+
+|Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
+|----|-----------------------|---------------|---------------|---------------|---------------|
+| A | BothVerticesMatchAnEdgeEnd | |  ☑| ☑ |☑|
+
+|Line Feature | StartPositionOnParcelEdge | EndPositionOnParcelEdge |
+|----|---------------|---------------|
+| A | 0.000000 | 1.000000 |

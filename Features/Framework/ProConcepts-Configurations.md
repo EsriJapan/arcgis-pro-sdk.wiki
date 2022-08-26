@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9  
-Visual Studio: 2017, 2019
+Date:          4/28/2022
+ArcGIS Pro:    3.0  
+Visual Studio: 2022
  ```
 
 **トピック**
@@ -71,9 +71,9 @@ Some of the key things you can do with configurations include:
 -->
 *	カスタムスプラッシュスクリーンとカスタムスタートページの作成
 <!--
-*	Change the application title and icon
+*	Change the application icon, application name, and title bar text
 -->
-*	アプリケーションのタイトルやアイコンの変更
+*	アプリケーション アイコン、名前、タイトルバーテキストの変更
 <!--
 *	Rearrange or remove infrequently-used controls; insert new controls
 -->
@@ -130,7 +130,7 @@ The ArcGIS Pro SDK Managed Configuration project template generates a configurat
 -->
 ArcGIS Pro 構成管理プロジェクト テンプレートは、DAML、構成管理およびモジュール クラス ファイルを含む構成管理プロジェクトを生成します。プロジェクトをビルドして構成管理アーカイブファイル (例：ProConfiguration1.proConfigX) を生成し、デフォルトの既知のフォルダ (C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations) にインストールします。ほとんどの場合、構成管理の DAML は、アドインに使用される ArcGIS Pro SDK アイテム テンプレートと同じセットを使用して作成されます (たとえば、ボタン、マップ ツール、ドックパネルなどを構成管理に追加する場合など)。
 
-![ManagedConfiguration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template2.png "Managed Configuration project template")
+![ManagedConfiguration](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration1.png "Managed Configuration project template")
 
 ## 実行時
 
@@ -156,7 +156,7 @@ Configurations use the same installation pattern as add-ins. Double-click the .p
 構成管理は、アドインと同じインストールパターンです。.proConfigX ファイルをダブルクリックして "RegisterAddin.exe" を実行します。"RegisterAddin.exe" は、構成管理を検証し、構成管理が保存されているフォルダにコピーします。C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations.ユーザーは、先に進める前に、構成管理の作成者、説明、バージョン、デジタル署名の情報を確認する機会が与えられます。同じフォルダー (デフォルトフォルダーまたは既存のフォルダー) にインストールされている既存の構成管理と同じ名前の構成管理がある場合、既存の構成管理が上書きされます。
 
 
-![install-configx](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/install-configx.png "Configuration Installation Utility")
+![configuration-install.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-install.png "Configuration Installation Utility")
 
 ## DAML スキーマ
 
@@ -182,7 +182,8 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
       <AdditionalWellKnownFolder>\\NetworkShare\public\add-ins</AdditionalWellKnownFolder>
     </AddIns>
   </Configuration>
-
+  <modules>
+    <insertModule id="...." ... >
 ```
 
 ### Configuration 要素
@@ -198,7 +199,7 @@ DAML ごとに存在できる構成管理の要素は1つしかありません�
 `blockCustomizeDialog` 属性が true に設定されると、ArcGIS Pro の [オプション] から [リボンのカスタマイズ] オプションが削除されます。これにより、[オプション] の [リボンのカスタマイズ] ページから行ったユーザーレベルのカスタマイズがすべてブロックされます。
 
 
-![customize-ribbon.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/customize-ribbon.png "Customize the ribbon options")
+![configuration-options.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-options.png "Customize the ribbon options")
 
 <!-- "Customize the Ribbon" will be removed when `blockCustomizeDialog="true"`. -->
 `blockCustomizeDialog="true"`の場合、"リボンのカスタマイズ"は削除されます。
@@ -232,7 +233,7 @@ ConfigurationManger 要素には、1つの必須属性 className があります
 デフォルト値：none
 <!-- Default value: none -->
 
-<!-- Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) contract class. -->
+<!-- Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10384.html) contract class. -->
 ConfigurationManager クラスを指定します。ConfigurationManager クラスは、[ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) コントラクト クラスを継承する必要があります。
 
 ```xml
@@ -310,6 +311,9 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
 
     //Gets the new application name
     protected internal virtual string ApplicationName { get; }
+
+    //Gets the title bar text (New at 3.0)
+    protected internal virtual string TitleBarText { get; }
 
     //Gets the new application icon
     protected internal virtual ImageSource Icon { get; }
@@ -398,10 +402,11 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
  2. コールバックの初期化
     *  OnApplicationInitializing
     *  OnCreateDaml
-    *  ApplicationName
+    *  ApplicationName&#42;
     *  OnUpdateDatabase
     *  Icon
     *  OnValidateLicense
+    *  TitleBarText&#42;
     *  OnShowStartPage  
       <!-- --- the application window becomes visible here --- -->
       --- アプリケーションウィンドウがここに表示されます ---
@@ -415,8 +420,8 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
     * OnCanExecuteCommand (not ordered*)
     * OnExecuteCommand (not ordered*)
 
-<!-- &#42;occurs in response to a UI event. May be invoked multiple times per session. -->
-&#42;UIイベントに応答して発生します。1回のセッションで複数回起動することができます。
+<!-- &#42;occurs in response to a UI event. May be invoked multiple times per session, `TitleBarText` in particular. -->
+&#42;UIイベントに応答して発生します。特に `TitleBarText` は1回のセッションで複数回起動することができます。
 
 <!-- The transition between the three application states is demarcated by two callbacks: `OnApplicationInitializing` and `OnApplicationReady`. `OnApplicationInitializing` marks the transition from Pre-initializing to Initializing. `OnApplicationReady` marks the transition from Initializing to Ready. -->
 3 つのアプリケーションの状態の遷移は、`OnApplicationInitializing` と `OnApplicationReady` の 2 つのコールバックによって区別されます。`OnApplicationInitializing` は初期化前から初期化への移行を示します。`OnApplicationReady` は初期化から準備完了への移行を示します。
@@ -448,7 +453,7 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
 <!-- Override this function to display a custom splash screen on startup. The splash screen should be a borderless WPF window. The ArcGIS Pro SDK Configuration template adds a splash screen window to your Configuration that can be customized. If a null Window is returned Pro’s default splash screen is displayed. -->
 この関数をオーバーライドして、起動時にカスタムスプラッシュスクリーンを表示します。スプラッシュスクリーンは、ボーダーレスの WPF ウィンドウでなければなりません。ArcGIS Pro SDK 構成管理テンプレートは、カスタマイズ可能なスプラッシュ スクリーン ウィンドウを構成管理に追加します。null のウィンドウが返された場合は、Pro のデフォルトのスプラッシュスクリーンが表示されます。
 
-![custom-splash](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/custom-splash.png "Custom splash screen")
+![configuration-splash.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-splash.png "Custom splash screen")
 
 #### RuntimeDamlFile 
 <!-- Override this function if you want your configuration’s DAML to come from a different XML file (than the default Config.daml). DAML returned from `RunTimeDamlFile` superseeds any DAML read from the default Config.daml (it is a replace, not a "combine"). If you want to supply DAML content based on logic that requires the Pro API you should use `OnCreateDAML` instead. -->
@@ -466,8 +471,26 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
 <!-- Initializing begins with the `OnApplicationInitializing` callback. Initializing is the first time you get access to the Pro API but it is still limited. You can safely call `EsriHttpClient`, `ArcGISPortalManager`, and `ArcGISPortal` in the API but that's about it. You can use the `OnApplicationInitializing` callback as a convenient location to consolidate your code for accessing portal and online. For example, if your configuration needs to access portal content or portal settings, roles, etc. to influence the configuration of the upcoming Pro session. -->
 初期化は `OnApplicationInitializing` コールバックで始まります。初期化することで、初めて Pro API にアクセスできるようになりますが、まだ制限があります。API では、`EsriHttpClient`、`ArcGISPortalManager`、`ArcGISPortal`を安全に呼び出すことができますが、それだけのことです。ポータルやオンラインにアクセスするためのコードを集約する便利な場所として、`OnApplicationInitializing`コールバックを使うことができます。例えば、構成管理がポータルのコンテンツやポータルの設定、ロールなどにアクセスして、今後の Pro セッションの構成管理に影響を与える必要がある場合です。
 
-<!-- None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" has not been started yet either so `QueuedTask` should not be used to wrap any portal calls or this will crash the app. As you are not on the UI thread during Initializing, calls to the portal API classes in any of the Initializing callbacks can be made safely without being wrapped in a `QueuedTask.Run`. -->
-Pro の他の機能は初期化中にはインスタンス化されず (この時点ではマップ、レイヤー、プロジェクトなどは存在しません)、親のWPF アプリケーションもまだありませんが、初期化中に作成され、`OnShowStartPage` コールバックの直後に表示されます。Pro のメインバックグラウンドスレッドまたは "MCT" もまだ開始されていないため、`QueuedTask` を使用してポータルコールをラップしないでください。使用するとアプリがクラッシュします。初期化中は UI　スレッドを使用していないため、初期化コールバックのポータル API クラスへの呼び出しは、`QueuedTask.Run` でラップされることなく、安全に行うことができます。
+<!-- None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" or `QueuedTask` **must not** be used to wrap any portal calls related to sign in/sign out or this will hang the app. This is indicated in the summary comments for the relevant methods. For example, note the comment for `portal.SignIn()`.-->
+Pro の他の機能は初期化中にはインスタンス化されず (この時点ではマップ、レイヤー、プロジェクトなどは存在しません)、親のWPF アプリケーションもまだありませんが、初期化中に作成され、`OnShowStartPage` コールバックの直後に表示されます。Pro のメインバックグラウンドスレッド"MCT" または `QueuedTask` は、サインイン/サインアウトに関連するポータル呼び出しをラップするために使用しないでください。このことは関連するメソッドの概要コメントに記載されています。例えば、`portal.SignIn()`のコメントに注目してください。
+
+![configuration-sign-in.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-sign-in.png "Sign in uses the Main Thread")
+
+<!--Notice the instruction to call SignIn on the Main Thread and not the QueuedTask when within the OnApplicationInitializing callback of a configuration. This is the same code snippet as shown in the screen shot. It will cause the OAuth dialog to "pop" if the current user is **_not_** signed in and his/her credentials are not cached.-->
+
+構成管理の OnApplicationInitializing コールバック内で、SignIn を QueuedTask ではなくMain Thread で呼び出すように指示していることに注目してください。これはスクリーンショットに示したのと同じコードスニペットです。このコードでは、現在のユーザーがサインインしておらず、資格情報がキャッシュされていない場合、OAuth ダイアログが "pop" されます。
+
+```cs
+protected override void OnApplicationInitializing(CancelEventArgs cancelEventArgs) {
+  var portal = ArcGISPortalManager.Current.GetActivePortal();
+  if (portal != null)
+  {
+     if (!portal.IsSignedOn())
+        portal.SignIn();
+  }
+}
+
+```
 
 <!-- In general, no custom UI should be shown _during_ Pro Initializing as it can hang the app. There are some exceptions, for example: you require a login be made to a resource (database, website, etc.) and failure to login requires your configuration to terminate the app (Similarly, the underlying Pro licensing and portal classes can trigger an OAuth popup during startup whenever authentication is required). You can show your UI during Initializing as long as it does not use Pro WPF resources in the xaml. -->
 一般的に、アプリが停止する可能性があるため、Pro の初期化中にカスタム UI を表示しないでください。例えば、リソース (データベース、ウェブサイトなど) へのログインが必要で、ログインに失敗するとアプリを終了させるような設定が必要な場合です (同様に、基盤となる Pro ライセンスやポータルクラスは、認証が必要な場合はいつでも起動時に OAuth ポップアップをトリガーすることができます)。xaml の Pro WPF リソースを使用していない限り、初期化中にUIを表示することができます。xaml で Pro WPF リソースを使用していない限り、初期化中に UI を表示することができます。
@@ -493,6 +516,7 @@ Pro の他の機能は初期化中にはインスタンス化されず (この�
  <!-- * Call any Pro API aspect in your start page logic (using the QueuedTask when required) -->
  * スタート ページのロジックで任意の Pro API アスペクトを呼び出す (必要に応じて QueuedTask を使用)。
 
+<!--During Initializing, do not:-->
 初期化時は以下を行わないでください。
  <!-- * Call **any** Pro API method not in `ArcGIS.Desktop.Core` to include `QueuedTask.Run`. -->
  * `ArcGIS.Desktop.Core` 以外の Pro API メソッド (`QueuedTask.Run` を含む) の呼び出し
@@ -502,7 +526,7 @@ Pro の他の機能は初期化中にはインスタンス化されず (この�
  * すべての Pro イベントに登録
  <!-- * Access any Pro WPF resource (style, brush, color, icon, image) except in your start page. -->
  * スタート ページ以外の Pro WPF リソース (スタイル、ブラシ、カラー、アイコン、イメージ) へのアクセス
- * Make **any** WPF call that depends on a UI thread (eg `Dispatcher.Invoke`).
+ <!--* Make **any** WPF call that depends on a UI thread (eg `Dispatcher.Invoke`).-->
  * UI スレッドに依存する WPF の呼び出し (例：`Dispatcher.Invoke`)。
  <!-- * Show any custom UI -->
  * 任意のカスタム UI を表示
@@ -528,8 +552,14 @@ Pro の他の機能は初期化中にはインスタンス化されず (この�
 実行時に DAML を XML 文字列の形で提供するには、この関数をオーバーライドします。たとえば、`OnApplicationInitializing` で現在のユーザーが編集者と管理者の役割を持っていると判断した場合 (ポータルまたはオンラインへのクエリなど)、この役割には異なる DAML　を提供する必要があります。OnCreateDaml を介して提供された DAML は、以前に構成管理から読み込まれた DAML よりも優先されます (構成管理の DAML 要素自体は例外ですが、これは後から変更することはできません)。
 
 #### ApplicationName
-<!-- Override this property to specify the name for the application title bar. Application name can be called more than once. -->
+<!-- Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown.-->
 このプロパティをオーバーライドして、アプリケーションのタイトルバーの名前を指定します。ApplicationName は複数回呼び出せます。
+Note：3.0 では、タイトル文字列が存在する場合、アプリケーションのデフォルトはタイトルのみ表示されます。アプリケーション名は表示されません。
+
+![configuration-just-title.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-just-title.png "Just title in title bar")
+
+<!--By default, the title will be the current open project name. Refer to [TitleBarText](#titlebartext) for how to show the ApplicationName on the title bar at 3.0.-->
+デフォルトでは、現在開いているプロジェクト名がタイトルとして表示されます。3.0 でのタイトルバーにApplicationName を表示する方法は、[TitleBarText](#titlebartext)を参照してください。
 
 #### OnUpdateDatabase
 <!-- During startup, all of the DAML files from Pro (bin\Extensions), detected add-ins, and the configuration, are merged into one DAML database (XML). That XML database is passed as the parameter to this function. You can modify the final merged database in `OnUpdateDatabase` before it is processed to define the Pro UI. As an example, the following implementation of `OnUpdateDatabase` deletes all of the tabs from the Pro Ribbon except those of the configuration. -->
@@ -571,6 +601,45 @@ protected override void OnUpdateDatabase(XDocument database) {
 #### OnValidateLicense
 <!-- This callback gives the configuration a chance to perform its own license checking at start-up. Return false to signal a licensing problem has occurred. Returning false will terminate the application startup and the application will shut down. -->
 このコールバックは、構成管理が起動時に独自のライセンスチェックを行う機会を与えます。ライセンスの問題が発生した場合は、false を返します。false を返すと、アプリケーションの起動が終了し、アプリケーションがシャットダウンします。
+
+#### TitleBarText
+<!-- Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened.--> 
+
+このプロパティをオーバーライドして、アプリケーションのタイトルバーテキストを指定します。TitleBarTextは、アプリケーション タイトルバーのテキストを更新する必要があるたびに呼び出されます。TitleBarText は、スタートページが表示される前に (初めて) 呼び出されますが、プロジェクトが開かれるまで、アプリケーションのタイトルバーには実際にタイトルは表示されません。
+
+![configuration-notitle.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-notitle.png "No title on start page")
+
+<!-- At 2.x, all three components of the title were shown, namely: Name - Title - Subtitle. However, at **3.0**, by default _only the title is shown_. If there is no application title string or the application title string is null, the default application behavior is to default to just the Name (which, in the case of a configuration, would be `ApplicationName`).-->
+
+2.x では、Name - Title - Subtitle といったタイトルの 3 つの構成要素がすべて表示されていました。しかし、**3.0** では、デフォルトでタイトルだけが表示されます。アプリケーションのタイトル文字列がない場合、またはアプリケーションのタイトル文字列が NULLの場合、アプリケーションのデフォルトの動作は Name(設定の場合、`ApplicationName`となります) のみとなります。
+
+<!-- To show all three title components together, Name - Title - Subtitle, same as was shown at 3.0, use the following implementation of TitleBarText:-->
+
+3.0 で示したものと同じように、Name - Title - Subtitle の 3 つのタイトルの要素をまとめて表示するには、以下の TitleBarText の実装を使用します。
+
+```cs
+     protected override string ApplicationName
+     {
+       get { return "MyConfiguration"; }
+     }
+ 
+     protected override string TitleBarText
+     {
+       get 
+       {
+         string title = ApplicationName;
+         if (!string.IsNullOrEmpty(FrameworkApplication.Title))
+           title += " - " + FrameworkApplication.Title;
+         if (!string.IsNullOrEmpty(FrameworkApplication.SubTitle))
+           title += " - " + FrameworkApplication.SubTitle;
+         return title; 
+       }
+     }
+```
+
+2.x style title:
+
+![configuration-with-title.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-with-title.png "2.x style title")
 
 #### OnShowStartPage
 <!-- The custom startup page (landing page) to show once the application is ready. If a null FrameworkElement is returned Pro’s default startup page is displayed. The startup page can safely reference ArcGIS Pro resources in its xaml. -->
@@ -635,7 +704,7 @@ protected override List<Tuple<string, bool>> OnCreateQuickAccessToolbar()
 <!-- The QAT will be as shown: -->
 QAT は図のようになります。
 
-![QAT](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/QAT4_config.png "QAT")
+![configuration-qat.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-qat.png "QAT")
 
 <!-- The application will persist the following `{ApplicationName}Settings.xml` file to be used on subsequent sessions (using the given Configuration Manager): -->
 アプリケーションは次の `{ApplicationName}Settings.xml` ファイルを永続化し、(与えられた 構成管理マネージャーを使用して) 後続のセッションで使用されます。
@@ -658,7 +727,7 @@ QAT は図のようになります。
 <!-- Return a user control that will add "about" information into the application’s About page. This callback is invoked each time the Pro about page tab is accessed. The ArcGIS Pro SDK Managed Configuration template adds a user control to your Configuration that can be customized to provide your about page information. -->
 アプリケーションのバージョン情報ページに"about" 情報を追加するユーザーコントロールを返します。このコールバックは、Pro バージョン情報タブがアクセスされるたびに呼び出されます。ArcGIS Pro SDK 構成管理テンプレートは、構成管理にユーザー コントロールを追加し、カスタマイズしてバージョン情報ページを提供することができます。
 
-![about-page](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/about-page.png "About Page")
+![about-page](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration7.png "About Page")
 
 <!-- Refer to [ProGuide Configurations](ProGuide-Configurations) for an example. -->
 例については [ProGuide Configurations](ProGuide-Configurations) を参照してください。
@@ -672,7 +741,7 @@ QAT は図のようになります。
 このコールバックには、各 OnClick イベントの前に、コマンドとその親モジュールの DAML ID が渡されます。false を返すと、コマンドの実行が阻止されます (OnClick は実行されません)。
 
 <!-- Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample. -->
-注：アドインは、コマンドフィルターパターンの限定的な形式を実装することができます。[Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) のコミュニティサンプルを参照してください。
+注：アドインは、コマンドフィルターパターンの限定的な形式を実装することができます。[Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) のコミュニティサンプルを参照してください。
 
 ### アプリケーション イベントの登録
 

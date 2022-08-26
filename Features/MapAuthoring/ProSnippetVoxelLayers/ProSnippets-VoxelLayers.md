@@ -4,10 +4,10 @@ Language:              C#
 Subject:               VoxelLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,24 +15,11 @@ Visual Studio:         2017, 2019
 
 ## Create Voxel Layer
 
-### Check Licensing Level for Advanced
-```cs
-//Voxels requires an Advanced license level
-var canUseVoxels =
-    (ArcGIS.Core.Licensing.LicenseInformation.Level == ArcGIS.Core.Licensing.LicenseLevels.Advanced);
-
-```
-  
 ### Check if a Voxel Layer can be created
 ```cs
 //Map must be a local scene
-bool canCreateVoxel = false;
-if (MapView.Active.ViewingMode == MapViewingMode.SceneLocal)
-{
-    //license level must be advanced
-    canCreateVoxel = (ArcGIS.Core.Licensing.LicenseInformation.Level ==
-            ArcGIS.Core.Licensing.LicenseLevels.Advanced);
-}
+bool canCreateVoxel = (MapView.Active.ViewingMode == MapViewingMode.SceneLocal);
+
 if (canCreateVoxel)
 {
     //TODO - use the voxel api methods
@@ -69,7 +56,7 @@ foreach (var variable in variables)
 createParams.SetDefaultVariable(variables.Last());
 
 //Create the layer - map must be a local scene
-LayerFactory.Instance.CreateLayer<VoxelLayer>(createParams, map);
+VoxelLayer voxelLayer = LayerFactory.Instance.CreateLayer<VoxelLayer>(createParams, map);
 ```
   
 
@@ -177,10 +164,19 @@ voxelLayer.SetSpecularLighting(0.5); //50%
   
 ### Get the Voxel Volume Dimensions
 ```cs
-var volume = voxelLayer.GetVolumeSize();
-var x_max = volume.Item1;
-var y_max = volume.Item2;
-var z_max = volume.Item3;
+//At 2.x - var volume = voxelLayer.GetVolumeSize();
+//var x_max = volume.Item1;
+//var y_max = volume.Item2;
+//var z_max = volume.Item3;
+
+var x_max = voxelLayer.GetVolumes().Max(v => v.GetVolumeSize().X);
+var y_max = voxelLayer.GetVolumes().Max(v => v.GetVolumeSize().Y);
+var z_max = voxelLayer.GetVolumes().Max(v => v.GetVolumeSize().Z);
+
+//Get the dimensions of just one volume
+var dimensions = voxelLayer.GetVolumes().FirstOrDefault();
+//Get the dimensions of the volume associated with the selected variable
+var dimensions2 = voxelLayer.SelectedVariableProfile.Volume.GetVolumeSize();
 
 ```
   
@@ -195,7 +191,8 @@ ArcGIS.Desktop.Mapping.Events.MapMemberPropertiesChangedEvent.Subscribe((args) =
     if (voxel == null)
         return;
     //Anything changed on a voxel layer?
-    if (args.EventHints.Any(hint => hint == MapMemberEventHint.VoxelSelectedVariableProfileIndex))
+    //At 2.x - if (args.EventHints.Any(hint => hint == MapMemberEventHint.VoxelSelectedVariableProfileIndex))
+    if (args.EventHints.Any(hint => hint == MapMemberEventHint.VoxelSelectedVariable))
     {
         //Voxel variable profile selection changed
         var changed_variable_name = voxel.SelectedVariableProfile.Variable;
@@ -313,8 +310,12 @@ var variable = voxelLayer.SelectedVariableProfile;
 //or use ...voxelLayer.GetVariableProfiles()
 
 //Data range
-var min = variable.GetVariableStatistics().MinimumValue;
-var max = variable.GetVariableStatistics().MaximumValue;
+//At 2.x - 
+//var min = variable.GetVariableStatistics().MinimumValue;
+//var max = variable.GetVariableStatistics().MaximumValue;
+
+var min = variable.Statistics.MinimumValue;
+var max = variable.Statistics.MaximumValue;
 
 //Color range (Continuous only)
 double color_min, color_max;
@@ -349,10 +350,18 @@ color_min -= dif;
 color_max += dif;
 
 //make sure we do not exceed data range
-if (color_min < variable.GetVariableStatistics().MinimumValue)
-    color_min = variable.GetVariableStatistics().MinimumValue;
-if (color_max > variable.GetVariableStatistics().MaximumValue)
-    color_max = variable.GetVariableStatistics().MaximumValue;
+//At 2.x - 
+//if (color_min < variable.GetVariableStatistics().MinimumValue)
+//    color_min = variable.GetVariableStatistics().MinimumValue;
+//if (color_max > variable.GetVariableStatistics().MaximumValue)
+//    color_max = variable.GetVariableStatistics().MaximumValue;
+
+if (color_min < variable.Statistics.MinimumValue)
+    color_min = variable.Statistics.MinimumValue;
+if (color_max > variable.Statistics.MaximumValue)
+    color_max = variable.Statistics.MaximumValue;
+
+//variable.Statistics.MinimumValue
 renderer.ColorRangeMin = color_min;
 renderer.ColorRangeMax = color_max;
 
@@ -465,8 +474,12 @@ if (variable.CanCreateIsosurface)
     //will trigger an InvalidOperationException
 
     //Specify a voxel value for the iso surface
-    var min = variable.GetVariableStatistics().MinimumValue;
-    var max = variable.GetVariableStatistics().MaximumValue;
+    //At 2.x - 
+    //var min = variable.GetVariableStatistics().MinimumValue;
+    //var max = variable.GetVariableStatistics().MaximumValue;
+
+    var min = variable.Statistics.MinimumValue;
+    var max = variable.Statistics.MaximumValue;
     var mid = (max + min) / 2;
 
     //color range (i.e. values that are being rendered)
@@ -583,13 +596,19 @@ if (variable.GetIsosurfaces().Count() == 0)
 //var voxelLayer = ... ;
 //Must be on the QueuedTask.Run()
 
-var slices = voxelLayer.GetSlices();
+//At 2.x - var slices = voxelLayer.GetSlices();
+
+//Use the SelectedVariableProfile to get the slices currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var slices = volume.GetSlices();
 
 //Do something... e.g. make them visible
 foreach (var slice in slices)
 {
     slice.IsVisible = true;
-    voxelLayer.UpdateSlice(slice);
+    //at 2.x - voxelLayer.UpdateSlice(slice);
+    volume.UpdateSlice(slice);
 }
 
 //expand the slice container and make sure container visibility is true
@@ -598,13 +617,20 @@ voxelLayer.SetSliceContainerVisibility(true);
 
 ```
   
-### Get a Slice- s
+### Get a Slice
 ```cs
 //var voxelLayer = ... ;
 //Must be on the QueuedTask.Run()
 
-var slice = voxelLayer.GetSlices().FirstOrDefault();
-var slice2 = voxelLayer.GetSlices().First(s => s.Id == my_slice_id);
+//At 2.x -
+//var slice = voxelLayer.GetSlices().FirstOrDefault();
+//var slice2 = voxelLayer.GetSlices().First(s => s.Id == my_slice_id);
+
+//Use the SelectedVariableProfile to get the slices currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var slice = volume.GetSlices().FirstOrDefault();
+var slice2 = volume.GetSlices().First(s => s.Id == my_slice_id);
 
 ```
   
@@ -612,6 +638,8 @@ var slice2 = voxelLayer.GetSlices().First(s => s.Id == my_slice_id);
 ```cs
 //Must be on the QueuedTask.Run()
 
+// cref: ArcGIS.Desktop.Mapping.MapView.GetSelectedSlices()
+// cref: ArcGIS.Desktop.Mapping.Voxel.SliceDefinition
 var slice = MapView.Active?.GetSelectedSlices()?.FirstOrDefault();
 if (slice != null)
 {
@@ -648,7 +676,12 @@ voxelLayer.SetSliceContainerVisibility(true);
 voxelLayer.AutoShowExploreDockPane = false;
 //This is useful if u have your own dockpane currently activated...
 
-var volume = voxelLayer.GetVolumeSize();
+//At 2.x - var volumeSize = voxelLayer.GetVolumeSize();
+
+//Use the SelectedVariableProfile to get the slices currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
 
 //Orientation 90 degrees (West), Tilt 0.0 (vertical)
 //Convert to a normal
@@ -656,10 +689,21 @@ var normal = voxelLayer.GetNormal(90, 0.0);
 
 //Create the slice at the voxel mid-point. VoxelPosition
 //is specified in voxel-space coordinates
-voxelLayer.CreateSlice(new SliceDefinition()
+
+//At 2.x - 
+//voxelLayer.CreateSlice(new SliceDefinition()
+//{
+//    Name = "Middle Slice",
+//    VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+//    Normal = normal,
+//    IsVisible = true
+//});
+
+//Create the slice on the respective volume
+volume.CreateSlice(new SliceDefinition()
 {
     Name = "Middle Slice",
-    VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+    VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2),
     Normal = normal,
     IsVisible = true
 });
@@ -683,13 +727,19 @@ if (voxelLayer.Visualization != VoxelVisualization.Volume)
     voxelLayer.SetVisualization(VoxelVisualization.Volume);
 voxelLayer.SetSliceContainerVisibility(true);
 
-var slice = voxelLayer.GetSlices().First(s => s.Name == "Change Tilt Slice");
+//At 2.x - var slice = voxelLayer.GetSlices().First(s => s.Name == "Change Tilt Slice");
+
+//Use the SelectedVariableProfile to get the slices currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var slice = volume.GetSlices().First(s => s.Name == "Change Tilt Slice");
 
 (double orientation, double tilt) = voxelLayer.GetOrientationAndTilt(slice.Normal);
 
 //Convert orientation and tilt to a normal
 slice.Normal = voxelLayer.GetNormal(orientation, 45.0);
-voxelLayer.UpdateSlice(slice);
+//At 2.x - voxelLayer.UpdateSlice(slice);
+volume.UpdateSlice(slice);
 
 //reset if needed...Normally this might be when your dockpane
 //was de-activated (ie "closed")
@@ -702,14 +752,28 @@ voxelLayer.AutoShowExploreDockPane = true;
 //var voxelLayer = ... ;
 //Must be on the QueuedTask.Run()
 
-var last_slice = voxelLayer.GetSlices().LastOrDefault();
+//At 2.x
+//var last_slice = voxelLayer.GetSlices().LastOrDefault();
+//   if (last_slice != null)
+//     voxelLayer.DeleteSlice(last_slice);
+
+//   //Delete all slices
+//   var slices = voxelLayer.GetSlices();
+//   foreach (var slice in slices)
+//     voxelLayer.DeleteSlice(slice);
+
+//Use the SelectedVariableProfile to get the slices currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+
+var last_slice = volume.GetSlices().LastOrDefault();
 if (last_slice != null)
-    voxelLayer.DeleteSlice(last_slice);
+    volume.DeleteSlice(last_slice);
 
 //Delete all slices
-var slices = voxelLayer.GetSlices();
+var slices = volume.GetSlices();
 foreach (var slice in slices)
-    voxelLayer.DeleteSlice(slice);
+    volume.DeleteSlice(slice);
 
 ```
   
@@ -721,8 +785,16 @@ foreach (var slice in slices)
 //var voxelLayer = ... ;
 //Must be on the QueuedTask.Run()
 
-var section = voxelLayer.GetSections().FirstOrDefault();
-var section2 = voxelLayer.GetSections().First(sec => sec.Id == my_section_id);
+//At 2.x -
+//var section = voxelLayer.GetSections().FirstOrDefault();
+//var section2 = voxelLayer.GetSections().First(sec => sec.Id == my_section_id);
+
+//Use the SelectedVariableProfile to get the sections currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+
+var section = volume.GetSections().FirstOrDefault();
+var section2 = volume.GetSections().First(sec => sec.ID == my_section_id);
 
 ```
   
@@ -736,7 +808,13 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-var sections = voxelLayer.GetSections();
+//At 2.x - var sections = voxelLayer.GetSections();
+
+//Use the SelectedVariableProfile to get the sections currently in the TOC
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var sections = volume.GetSections();
+
 
 ```
   
@@ -784,16 +862,31 @@ voxelLayer.AutoShowExploreDockPane = false;
 //Normally, it would be set in your dockpane
 
 //Create a section that cuts the volume in two on the vertical plane
-var volume = voxelLayer.GetVolumeSize();
+
+//At 2.x - var volume = voxelLayer.GetVolumeSize();
+
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
 
 //Orientation 90 degrees (due West), Tilt 0 degrees
 var normal = voxelLayer.GetNormal(90, 0.0);
 
 //Position must be specified in voxel space
-voxelLayer.CreateSection(new SectionDefinition()
+
+//At 2.x -
+//voxelLayer.CreateSection(new SectionDefinition()
+//{
+//    Name = "Middle Section",
+//    VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+//    Normal = normal,
+//    IsVisible = true
+//});
+volume.CreateSection(new SectionDefinition()
 {
     Name = "Middle Section",
-    VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+    VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2),
     Normal = normal,
     IsVisible = true
 });
@@ -815,16 +908,23 @@ voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
 //Create a section that cuts the volume in two on the horizontal plane
-var volume = voxelLayer.GetVolumeSize();
+
+//At 2.x - var volumeSize = voxelLayer.GetVolumeSize();
+
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
 
 //Or use normal (0, 0, 1) or (0, 0, -1)...
 var horz_section = SectionDefinition.CreateHorizontalSectionDefinition();
 
 horz_section.Name = "Horizontal Section";
-horz_section.VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2);
 horz_section.IsVisible = true;
+horz_section.VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2);
 
-voxelLayer.CreateSection(horz_section);
+//At 2.x - voxelLayer.CreateSection(horz_section);
+volume.CreateSection(horz_section);
 
 ```
   
@@ -838,7 +938,12 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-var volume = voxelLayer.GetVolumeSize();
+//At 2.x - var volumeSize = voxelLayer.GetVolumeSize();
+
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
 
 //180 degrees orientation is due South. 90 degrees orientation is due west.
 var south = 180.0;
@@ -850,10 +955,19 @@ var spacing = 1 / (double)num_sections;
 for (int s = 0; s < num_sections; s++)
 {
     var orientation = south * (s * spacing);
-    voxelLayer.CreateSection(new SectionDefinition()
+    //At 2.x -
+    //voxelLayer.CreateSection(new SectionDefinition()
+    //{
+    //    Name = $"Circle {s + 1}",
+    //    VoxelPosition = new Coordinate3D(volumeSize.Item1 / 2, volumeSize.Item2 / 2, volumeSize.Item3 / 2),
+    //    Normal = voxelLayer.GetNormal(orientation, 0.0),
+    //    IsVisible = true
+    //});
+
+    volume.CreateSection(new SectionDefinition()
     {
         Name = $"Circle {s + 1}",
-        VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+        VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2),
         Normal = voxelLayer.GetNormal(orientation, 0.0),
         IsVisible = true
     });
@@ -871,7 +985,12 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-var volume = voxelLayer.GetVolumeSize();
+//At 2.x - var volumeSize = voxelLayer.GetVolumeSize();
+
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
 
 //Make three Normals - each is a Unit Vector (x, y, z)
 var north_south = new Coordinate3D(1, 0, 0);
@@ -883,10 +1002,19 @@ int n = 0;
 //the Z plane.
 foreach (var normal in new List<Coordinate3D> { north_south, east_west, horizontal })
 {
-    voxelLayer.CreateSection(new SectionDefinition()
+    //At 2.x -
+    //voxelLayer.CreateSection(new SectionDefinition()
+    //{
+    //    Name = $"Cross {++n}",
+    //    VoxelPosition = new Coordinate3D(volumeSize.Item1 / 2, volumeSize.Item2 / 2, volumeSize.Item3 / 2),
+    //    Normal = normal,
+    //    IsVisible = true
+    //});
+
+    volume.CreateSection(new SectionDefinition()
     {
         Name = $"Cross {++n}",
-        VoxelPosition = new Coordinate3D(volume.Item1 / 2, volume.Item2 / 2, volume.Item3 / 2),
+        VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2),
         Normal = normal,
         IsVisible = true
     });
@@ -904,13 +1032,19 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-var volume = voxelLayer.GetVolumeSize();
-//make a diagonal across the voxel
-var voxel_pos = new Coordinate3D(0, 0, volume.Item3);
-var voxel_pos_ur = new Coordinate3D(volume.Item1, volume.Item2, volume.Item3);
+//At 2.x - var volumeSize = voxelLayer.GetVolumeSize();
 
-var lineBuilder = new LineBuilder(voxel_pos, voxel_pos_ur, null);
-var diagonal = PolylineBuilder.CreatePolyline(lineBuilder.ToSegment());
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var volumeSize = volume.GetVolumeSize();
+
+//make a diagonal across the voxel
+var voxel_pos = new Coordinate3D(0, 0, volumeSize.Z);
+var voxel_pos_ur = new Coordinate3D(volumeSize.X, volumeSize.Y, volumeSize.Z);
+
+var lineBuilder = new LineBuilderEx(voxel_pos, voxel_pos_ur, null);
+var diagonal = PolylineBuilderEx.CreatePolyline(lineBuilder.ToSegment());
 
 var num_sections = 12;
 var spacing = 1 / (double)num_sections;
@@ -934,10 +1068,19 @@ for (int s = 0; s < num_sections; s++)
         end_pt = segments.First().EndCoordinate;
     }
 
-    voxelLayer.CreateSection(new SectionDefinition()
+    //At 2.x -
+    //voxelLayer.CreateSection(new SectionDefinition()
+    //{
+    //    Name = $"Diagonal {s + 1}",
+    //    VoxelPosition = new Coordinate3D(end_pt.X, end_pt.Y, volumeSize.Item3),
+    //    Normal = normal,
+    //    IsVisible = true
+    //});
+
+    volume.CreateSection(new SectionDefinition()
     {
         Name = $"Diagonal {s + 1}",
-        VoxelPosition = new Coordinate3D(end_pt.X, end_pt.Y, volume.Item3),
+        VoxelPosition = new Coordinate3D(end_pt.X, end_pt.Y, volumeSize.Z),
         Normal = normal,
         IsVisible = true
     });
@@ -955,12 +1098,18 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-foreach (var section in voxelLayer.GetSections())
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+
+//At 2.x - foreach (var section in voxelLayer.GetSections())
+foreach (var section in volume.GetSections())
 {
     //set each normal to 45.0 orientation and tilt
     section.Normal = voxelLayer.GetNormal(45.0, 45.0);
     //apply the change
-    voxelLayer.UpdateSection(section);
+    //At 2.x - voxelLayer.UpdateSection(section);
+    volume.UpdateSection(section);
 }
 
 ```
@@ -975,14 +1124,20 @@ if (voxelLayer.Visualization != VoxelVisualization.Surface)
 voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetSectionContainerVisibility(true);
 
-var sections = voxelLayer.GetSections().Where(s => !s.IsVisible);
+//At 2.x - var sections = voxelLayer.GetSections().Where(s => !s.IsVisible);
+
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+var sections = volume.GetSections().Where(s => !s.IsVisible);
 
 //Make them all visible
 foreach (var section in sections)
 {
     section.IsVisible = true;
     //apply the change
-    voxelLayer.UpdateSection(section);
+    //At 2.x - voxelLayer.UpdateSection(section);
+    volume.UpdateSection(section);
 }
 
 ```
@@ -992,8 +1147,14 @@ foreach (var section in sections)
 //var voxelLayer = ... ;
 //Must be on the QueuedTask.Run()
 
-foreach (var section in voxelLayer.GetSections())
-    voxelLayer.DeleteSection(section);
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+
+//At 2.x - foreach (var section in voxelLayer.GetSections())
+//                        voxelLayer.DeleteSection(section);
+foreach (var section in volume.GetSections())
+    volume.DeleteSection(section);
 
 //optional...
 if (voxelLayer.Visualization != VoxelVisualization.Volume)
@@ -1025,7 +1186,7 @@ var locked_sections = voxelLayer.GetLockedSections();
 
 var locked_section = voxelLayer.GetLockedSections().FirstOrDefault();
 var locked_section2 = voxelLayer.GetLockedSections()
-                                .First(lsec => lsec.Id == my_locked_section_id);
+                                .First(lsec => lsec.ID == my_locked_section_id);
 
 ```
   
@@ -1081,17 +1242,27 @@ voxelLayer.SetSectionContainerExpanded(true);
 voxelLayer.SetLockedSectionContainerExpanded(true);
 voxelLayer.SetLockedSectionContainerVisibility(true);
 
+//Use the SelectedVariableProfile to get the sections
+//via its associated volume
+var volume = voxelLayer.SelectedVariableProfile.Volume;
+
 //get the selected section
 var section = MapView.Active.GetSelectedSections().FirstOrDefault();
 if (section == null)
-    section = voxelLayer.GetSections().FirstOrDefault();
+      {
+    //At 2.x - section = voxelLayer.GetSections().FirstOrDefault();
+    section = volume.GetSections().FirstOrDefault();
+}
+
 if (section == null)
     return;
 
 //Lock the section (Creates a locked section, deletes
 //the section)
-if (voxelLayer.CanLockSection(section))
-    voxelLayer.LockSection(section);
+//if (voxelLayer.CanLockSection(section))
+//    voxelLayer.LockSection(section);
+if (volume.CanLockSection(section))
+    volume.LockSection(section);
 
 ```
   

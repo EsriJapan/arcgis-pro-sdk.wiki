@@ -5,44 +5,44 @@
 
 #### [Project](ProSnippets-Content#project)
 
-* [New project](ProSnippets-Content#new-project)<br>
-* [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
+* [Create an empty project](ProSnippets-Content#create-an-empty-project)<br>
+* [Create a new project with specified name](ProSnippets-Content#create-a-new-project-with-specified-name)<br>
 * [Create new project using Pro's default settings](ProSnippets-Content#create-new-project-using-pros-default-settings)<br>
 * [New project using a custom template file](ProSnippets-Content#new-project-using-a-custom-template-file)<br>
-* [Create project using template available with ArcGIS Pro](ProSnippets-Content#create-project-using-template-available-with-arcgis-pro)<br>
-* [Open project](ProSnippets-Content#open-project)<br>
-* [Current project](ProSnippets-Content#current-project)<br>
+* [Create a project using template available with ArcGIS Pro](ProSnippets-Content#create-a-project-using-template-available-with-arcgis-pro)<br>
+* [Open an existing project](ProSnippets-Content#open-an-existing-project)<br>
+* [Get the Current project](ProSnippets-Content#get-the-current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
 * [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
-* [Close project](ProSnippets-Content#close-project)<br>
+* [Close a project](ProSnippets-Content#close-a-project)<br>
 * [Add a new map to a project](ProSnippets-Content#how-to-add-a-new-map-to-a-project)<br>
 
 #### [Project Items](ProSnippets-Content#project-items)
 
-* [Adds item to the current project](ProSnippets-Content#adds-item-to-the-current-project)<br>
-* [Get all the project items](ProSnippets-Content#get-all-the-project-items)<br>
-* [Gets all the "MapProjectItems"](ProSnippets-Content#gets-all-the-mapprojectitems)<br>
-* [Gets a specific "MapProjectItem"](ProSnippets-Content#gets-a-specific-mapprojectitem)<br>
-* [Gets all the "StyleProjectItems"](ProSnippets-Content#gets-all-the-styleprojectitems)<br>
-* [Gets a specific "StyleProjectItem"](ProSnippets-Content#gets-a-specific-styleprojectitem)<br>
-* [Gets the "Favorites" StyleProjectItem](ProSnippets-Content#gets-the-favorites-styleprojectitem)<br>
-* [Gets all the "GDBProjectItems"](ProSnippets-Content#gets-all-the-gdbprojectitems)<br>
-* [Gets a specific "GDBProjectItem"](ProSnippets-Content#gets-a-specific-gdbprojectitem)<br>
-* [Gets all the "ServerConnectionProjectItem"](ProSnippets-Content#gets-all-the-serverconnectionprojectitem)<br>
-* [Gets a specific "ServerConnectionProjectItem"](ProSnippets-Content#gets-a-specific-serverconnectionprojectitem)<br>
-* [Gets all folder connections in a project](ProSnippets-Content#gets-all-folder-connections-in-a-project)<br>
-* [Gets a specific folder connection](ProSnippets-Content#gets-a-specific-folder-connection)<br>
+* [Add a folder connection item to the current project](ProSnippets-Content#add-a-folder-connection-item-to-the-current-project)<br>
+* [Get all project items](ProSnippets-Content#get-all-project-items)<br>
+* [Get all "MapProjectItems" for a project](ProSnippets-Content#get-all-mapprojectitems-for-a-project)<br>
+* [Get a specific "MapProjectItem"](ProSnippets-Content#get-a-specific-mapprojectitem)<br>
+* [Get all "StyleProjectItems"](ProSnippets-Content#get-all-styleprojectitems)<br>
+* [Get a specific "StyleProjectItem"](ProSnippets-Content#get-a-specific-styleprojectitem)<br>
+* [Get the "Favorite" StyleProjectItem](ProSnippets-Content#get-the-favorite-styleprojectitem)<br>
+* [Get all "GDBProjectItems"](ProSnippets-Content#get-all-gdbprojectitems)<br>
+* [Get a specific "GDBProjectItem"](ProSnippets-Content#get-a-specific-gdbprojectitem)<br>
+* [Get all "ServerConnectionProjectItems"](ProSnippets-Content#get-all-serverconnectionprojectitems)<br>
+* [Get a specific "ServerConnectionProjectItem"](ProSnippets-Content#get-a-specific-serverconnectionprojectitem)<br>
+* [Get all folder connections in a project](ProSnippets-Content#get-all-folder-connections-in-a-project)<br>
+* [Get a specific folder connection](ProSnippets-Content#get-a-specific-folder-connection)<br>
 * [Remove a specific folder connection](ProSnippets-Content#remove-a-specific-folder-connection)<br>
 * [Gets a specific "LayoutProjectItem"](ProSnippets-Content#gets-a-specific-layoutprojectitem)<br>
-* [Gets all layouts in a project:](ProSnippets-Content#gets-all-layouts-in-a-project)<br>
-* [Gets a specific "GeoprocessingProjectItem"](ProSnippets-Content#gets-a-specific-geoprocessingprojectitem)<br>
-* [Gets all GeoprocessingProjectItems in a project:](ProSnippets-Content#gets-all-geoprocessingprojectitems-in-a-project)<br>
+* [Get all layouts in a project](ProSnippets-Content#get-all-layouts-in-a-project)<br>
+* [Get a specific "GeoprocessingProjectItem"](ProSnippets-Content#get-a-specific-geoprocessingprojectitem)<br>
+* [Get all GeoprocessingProjectItems in a project](ProSnippets-Content#get-all-geoprocessingprojectitems-in-a-project)<br>
 * [Search project for a specific item](ProSnippets-Content#search-project-for-a-specific-item)<br>
 * [Get the Default Project Folder](ProSnippets-Content#get-the-default-project-folder)<br>
-* [Refresh an Item's Children](ProSnippets-Content#refresh-an-items-children)<br>
+* [Refresh the child item for a folder connection Item](ProSnippets-Content#refresh-the-child-item-for-a-folder-connection-item)<br>
 * [Get Item Categories](ProSnippets-Content#get-item-categories)<br>
 * [Using Item Categories](ProSnippets-Content#using-item-categories)<br>
 * [Create Project with Template](ProSnippets-Content#create-project-with-template)<br>

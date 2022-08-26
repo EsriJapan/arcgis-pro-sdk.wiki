@@ -4,10 +4,10 @@ Language:              C#
 Subject:               SceneLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -27,9 +27,11 @@ await QueuedTask.Run(() =>
   };
 
   //cast to specific type of scene layer being created - in this case FeatureSceneLayer
-  var sceneLayer = LayerFactory.Instance.CreateLayer<Layer>(createparams, MapView.Active.Map) as FeatureSceneLayer;
+  var sceneLayer = LayerFactory.Instance.CreateLayer<Layer>(
+           createparams, MapView.Active.Map) as FeatureSceneLayer;
   //or...specify the cast directly
-  var sceneLayer2 = LayerFactory.Instance.CreateLayer<FeatureSceneLayer>(createparams, MapView.Active.Map);
+  var sceneLayer2 = LayerFactory.Instance.CreateLayer<FeatureSceneLayer>(
+           createparams, MapView.Active.Map);
   //ditto for BuildingSceneLayer, PointCloudSceneLayer, IntegratedMeshSceneLayer
   //...
 });
@@ -55,7 +57,8 @@ public void QueryBuildingSceneLayer()
   //Overview is a FeatureSceneLayer
   //Full Model is a BuildingDisciplineSceneLayer that contains the disciplines
   
-  var fullModel = bldgLayer.FindLayers("Full Model").First() as BuildingDisciplineSceneLayer;
+  var fullModel = bldgLayer.FindLayers("Full Model").First() 
+                                 as BuildingDisciplineSceneLayer;
   CollectDisciplineLayers(fullModel, disciplines);
   
 }
@@ -65,7 +68,9 @@ internal void CollectDisciplineLayers(BuildingDisciplineSceneLayer disciplineLay
 {
   //collect information on the disciplines
   var name = disciplineLayer.Name;
-  var layerType = ((ISceneLayerInfo)disciplineLayer).SceneServiceLayerType.ToString();
+  //At 2.x - var layerType =
+  //      ((ISceneLayerInfo)disciplineLayer).SceneServiceLayerType.ToString();
+
   var discipline = disciplineLayer.GetDiscipline();
   //etc
   //TODO - use collected information
@@ -73,7 +78,8 @@ internal void CollectDisciplineLayers(BuildingDisciplineSceneLayer disciplineLay
   disciplines.Add(discipline, disciplineLayer);
 
   //Discipline layers are composite layers too
-  foreach (var childDiscipline in disciplineLayer.Layers.OfType<BuildingDisciplineSceneLayer>())
+  foreach (var childDiscipline in disciplineLayer.Layers
+                      .OfType<BuildingDisciplineSceneLayer>())
   {
     //Discipline layers can also contain FeatureSceneLayers that render the
     //individual full model contents
@@ -90,7 +96,8 @@ internal void CollectDisciplineLayers(BuildingDisciplineSceneLayer disciplineLay
 
 ### Name of BuildingSceneLayer
 ```cs
-var bsl = MapView.Active.Map.GetLayersAsFlattenedList().OfType<BuildingSceneLayer>().FirstOrDefault();
+var bsl = MapView.Active.Map.GetLayersAsFlattenedList()
+                  .OfType<BuildingSceneLayer>().FirstOrDefault();
 var scenelayerName = bsl.Name;
 ```
   
@@ -99,16 +106,20 @@ var scenelayerName = bsl.Name;
 //Must be called on the MCT
 //Retrieve the complete set of types and values for the building scene
 //var bsl = ...;
-var dict = bsl.QueryAvailableFieldsAndValues();
+//At 2.x - var dict = bsl.QueryAvailableFieldsAndValues();
+var dict = bsl.GetAvailableFieldsAndValues();
 
 //get a list of existing disciplines
-var disciplines = dict.SingleOrDefault(kvp => kvp.Key == "Discipline").Value ?? new List<string>();
+var disciplines = dict.SingleOrDefault(
+         kvp => kvp.Key == "Discipline").Value ?? new List<string>();
 
 //get a list of existing categories
-var categories = dict.SingleOrDefault(kvp => kvp.Key == "Category").Value ?? new List<string>();
+var categories = dict.SingleOrDefault(
+         kvp => kvp.Key == "Category").Value ?? new List<string>();
 
 //get a list of existing floors or "levels"
-var floors = dict.SingleOrDefault(kvp => kvp.Key == "BldgLevel").Value ?? new List<string>();
+var floors = dict.SingleOrDefault(
+         kvp => kvp.Key == "BldgLevel").Value ?? new List<string>();
 
 ```
   
@@ -132,7 +143,8 @@ var filtersCount = bsl.GetFilters().Count;
 //var bsl = ...;
 //Note: wire_frame_filters can be null in this example
 var wire_frame_filters = bsl.GetFilters().Where(
-  f => f.FilterBlockDefinitions.Any(fb => fb.FilterBlockMode == Object3DRenderingMode.Wireframe));
+  f => f.FilterBlockDefinitions.Any(
+    fb => fb.FilterBlockMode == Object3DRenderingMode.Wireframe));
 //substitute Object3DRenderingMode.None to get blocks with a solid mode (default)
 //and...
 //fb.FilterBlockMode == Object3DRenderingMode.Wireframe &&
@@ -172,15 +184,21 @@ var filter = bsl.GetFilter(filterID1);
 
 filter1.Name = "Updated Filter Name";
 filter1.Description = "Updated Filter description";
-bsl.SetFilter(filter1);
+//At 2.x - bsl.SetFilter(filter1);
+bsl.UpdateFilter(filter);
 ```
   
 ### Create a Filter using Building Level and Category
 ```cs
+//Must be called on the MCT
+
 //refer to "Query Building Scene Layer for available Types and Values"
 //...
 //var bsl = ...;
+//At 2.x
 //var dict = bsl.QueryAvailableFieldsAndValues();
+
+//var dict = bsl.GetAvailableFieldsAndValues();
 //var categories = dict.SingleOrDefault(kvp => kvp.Key == "Category").Value;
 //var floors = dict.SingleOrDefault(kvp => kvp.Key == "BldgLevel").Value;
 
@@ -208,7 +226,8 @@ var fdef = new FilterBlockDefinition()
 //Apply the block
 fd.FilterBlockDefinitions = new List<FilterBlockDefinition>() { fdef };
 //Add the filter definition to the layer
-bsl.SetFilter(fd);
+//At 2.x - bsl.SetFilter(fd);
+bsl.UpdateFilter(fd);
 //Set it active. The ID is auto-generated
 bsl.SetActiveFilter(fd.ID);
 
@@ -232,7 +251,8 @@ filterBlock.SelectedValues = selectedValues;
 
 //Overwrite
 filter1.FilterBlockDefinitions = new List<FilterBlockDefinition>() { filterBlock };
-bsl.SetFilter(filter1);
+//At 2.x - bsl.SetFilter(filter1);
+bsl.UpdateFilter(filter1);
 
 ```
   
@@ -381,7 +401,8 @@ if (featSceneLayer.HasAssociatedFeatureService)
 await QueuedTask.Run(() =>
 {
   //Get only the readonly fields
-  var readOnlyFields = featSceneLayer.GetFieldDescriptions().Where(fdesc => fdesc.IsReadOnly);
+  var readOnlyFields = featSceneLayer.GetFieldDescriptions()
+                              .Where(fdesc => fdesc.IsReadOnly);
   //etc
   
 });
@@ -407,7 +428,8 @@ await QueuedTask.Run(() =>
 {
   var result = MapView.Active.SelectFeaturesEx(geometry);
   //Get scene layers with selections
-  var scene_layers = result.Where(kvp => kvp.Key is FeatureSceneLayer);
+  //At 2.x - var scene_layers = result.Where(kvp => kvp.Key is FeatureSceneLayer);
+  var scene_layers = result.ToDictionary<FeatureSceneLayer>();
   foreach (var kvp in scene_layers)
   {
     var scene_layer = kvp.Key as FeatureSceneLayer;
@@ -446,8 +468,9 @@ if (!featSceneLayer.HasAssociatedFeatureService)
   return;//Search and Select not supported
 
 //Multipatch (Object3D) or point?
-var is3dObject = ((ISceneLayerInfo)featSceneLayer).SceneServiceLayerType 
-                                  == esriSceneServiceLayerType.Object3D;
+//var is3dObject = ((ISceneLayerInfo)featSceneLayer).SceneServiceLayerType 
+//                                  == esriSceneServiceLayerType.Object3D;
+var is3dObject = featSceneLayer.FeatureSceneLayerType == FeatureSceneLayerType.Object3D;
 await QueuedTask.Run(() =>
 {
   var queryFilter = new QueryFilter
@@ -521,7 +544,7 @@ await QueuedTask.Run(() =>
   var c_ll = new Coordinate2D(0, 0);
   var c_ur = new Coordinate2D(sz.Width, sz.Height);
   //Use screen coordinates for 3D selection on MapView
-  var env = EnvelopeBuilder.CreateEnvelope(c_ll, c_ur);
+  var env = EnvelopeBuilderEx.CreateEnvelope(c_ll, c_ur);
 
   //HasAssociatedFeatureService does not matter for SelectFeaturesEx
   //or GetFeaturesEx
@@ -529,7 +552,8 @@ await QueuedTask.Run(() =>
   //var result = MapView.Active.GetFeaturesEx(env);
 
   //The list of object ids from SelectFeaturesEx
-  var oids1 = result.Where(kvp => kvp.Key.Name == sname).First().Value;
+  //At 2.x - var oids1 = result.Where(kvp => kvp.Key.Name == sname).First().Value;
+  var oids1 = result.ToDictionary().Where(kvp => kvp.Key.Name == sname).First().Value;
   //TODO - use the object ids
 
   MapView.Active.Map.ClearSelection();
@@ -552,7 +576,7 @@ await QueuedTask.Run(() =>
   var map_pt2 = MapView.Active.ClientToMap(new System.Windows.Point(sz.Width, 0));
 
   //Convert to an envelope
-  var temp_env = EnvelopeBuilder.CreateEnvelope(map_pt1, map_pt2, MapView.Active.Map.SpatialReference);
+  var temp_env = EnvelopeBuilderEx.CreateEnvelope(map_pt1, map_pt2, MapView.Active.Map.SpatialReference);
 
   //Project if needed to the layer spatial ref
   SpatialReference sr = null;
@@ -598,15 +622,18 @@ await QueuedTask.Run(() =>
 
 ### Name of PointCloudSceneLayer
 ```cs
-var pcsl = MapView.Active.Map.GetLayersAsFlattenedList().OfType<PointCloudSceneLayer>().FirstOrDefault();
+var pcsl = MapView.Active.Map.GetLayersAsFlattenedList()
+               .OfType<PointCloudSceneLayer>().FirstOrDefault();
 var scenelayerName = pcsl?.Name;
 ```
   
 ### Get Data Source type for PointCloudSceneLayer
 ```cs
 //var pcsl = ...;
-ISceneLayerInfo slInfo = pcsl as ISceneLayerInfo;
-SceneLayerDataSourceType dataSourceType = slInfo.GetDataSourceType();
+//At 2.x - ISceneLayerInfo slInfo = pcsl as ISceneLayerInfo;
+//         SceneLayerDataSourceType dataSourceType = slInfo.GetDataSourceType();
+
+SceneLayerDataSourceType dataSourceType = pcsl.GetDataSourceType();
 if (dataSourceType == SceneLayerDataSourceType.Service)
 {
   //TODO...
@@ -621,7 +648,11 @@ else if (dataSourceType == SceneLayerDataSourceType.SLPK)
 ```cs
 //Must be called on the MCT
 //var pcsl = ...;
-Dictionary<int, string> classCodesAndLabels = pcsl.QueryAvailableClassCodesAndLabels();
+//At 2.x - Dictionary<int, string> classCodesAndLabels =
+//                    pcsl.QueryAvailableClassCodesAndLabels();
+
+Dictionary<int, string> classCodesAndLabels = 
+                pcsl.GetAvailableClassCodesAndLabels();
 ```
   
 ### Set a Filter for PointCloudSceneLayer
@@ -629,14 +660,16 @@ Dictionary<int, string> classCodesAndLabels = pcsl.QueryAvailableClassCodesAndLa
 //Must be called on the MCT
 //var pcsl = ...;
 //Retrieve the available classification codes
-var dict = pcsl.QueryAvailableClassCodesAndLabels();
+//At 2.x - var dict = pcsl.QueryAvailableClassCodesAndLabels();
+var dict = pcsl.GetAvailableClassCodesAndLabels();
 
 //Filter out low noise and unclassified (7 and 1 respectively)
 //consult https://pro.arcgis.com/en/pro-app/help/data/las-dataset/storing-lidar-data.htm
 var filterDef = new PointCloudFilterDefinition()
 {
   ClassCodes = dict.Keys.Where(c => c != 7 && c != 1).ToList(),
-  ReturnValues = new List<PointCloudReturnType> { PointCloudReturnType.FirstOfMany }
+  ReturnValues = new List<PointCloudReturnType> { 
+                         PointCloudReturnType.FirstOfMany }
 };
 //apply the filter
 pcsl.SetFilters(filterDef.ToCIM());
@@ -654,14 +687,16 @@ if (filters.Count() == 0)
   fdef = new PointCloudFilterDefinition()
   {
     //7 is "edge of flight line" - exclude
-    ClassFlags = new List<ClassFlag> { new ClassFlag(7, ClassFlagOption.Exclude) }
+    ClassFlags = new List<ClassFlag> { 
+       new ClassFlag(7, ClassFlagOption.Exclude) }
   };
 }
 else
 {
   fdef = PointCloudFilterDefinition.FromCIM(filters);
   //keep any include or ignore class flags
-  var keep = fdef.ClassFlags.Where(cf => cf.ClassFlagOption != ClassFlagOption.Exclude).ToList();
+  var keep = fdef.ClassFlags.Where(
+         cf => cf.ClassFlagOption != ClassFlagOption.Exclude).ToList();
   //7 is "edge of flight line" - exclude
   keep.Add(new ClassFlag(7, ClassFlagOption.Exclude));
   fdef.ClassFlags = keep;
@@ -718,8 +753,10 @@ PointCloudRendererType pclRendererType = pcsl.RendererType;
 ```cs
 //Must be called on the MCT
 //var pcsl = ...;
-IReadOnlyList<string> flds = pcsl.QueryAvailablePointCloudRendererFields(
-                                     PointCloudRendererType.UniqueValueRenderer);
+//At 2.x - IReadOnlyList<string> flds = pcsl.QueryAvailablePointCloudRendererFields(
+//                                     PointCloudRendererType.UniqueValueRenderer);
+IReadOnlyList<string> flds = pcsl.GetAvailablePointCloudRendererFields(
+                             PointCloudRendererType.UniqueValueRenderer);
 var fldCount = flds.Count;
 
 ```
@@ -729,16 +766,23 @@ var fldCount = flds.Count;
 //Must be called on the MCT
 //var pcsl = ...;
 
-var fields = pcsl.QueryAvailablePointCloudRendererFields(PointCloudRendererType.StretchRenderer);
-var stretchDef = new PointCloudRendererDefinition(PointCloudRendererType.StretchRenderer)
+//At 2.x - var fields = pcsl.QueryAvailablePointCloudRendererFields(
+//                           PointCloudRendererType.StretchRenderer);
+
+var fields = pcsl.GetAvailablePointCloudRendererFields(
+                         PointCloudRendererType.StretchRenderer);
+var stretchDef = new PointCloudRendererDefinition(
+                          PointCloudRendererType.StretchRenderer)
 {
   //Will be either ELEVATION or INTENSITY
   Field = fields[0]
 };
 //Create the CIM Renderer
-var stretchRenderer = pcsl.CreateRenderer(stretchDef) as CIMPointCloudStretchRenderer;
+var stretchRenderer = pcsl.CreateRenderer(stretchDef) 
+                                   as CIMPointCloudStretchRenderer;
 //Apply a color ramp
-var style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == "ArcGIS Colors");
+var style = Project.Current.GetItems<StyleProjectItem>()
+                                .First(s => s.Name == "ArcGIS Colors");
 var colorRamp = style.SearchColorRamps("").First();
 stretchRenderer.ColorRamp = colorRamp.ColorRamp;
 //Apply modulation
@@ -757,16 +801,23 @@ pcsl.SetRenderer(stretchRenderer);
 //Must be called on the MCT
 //var pcsl = ...;
 
-var fields = pcsl.QueryAvailablePointCloudRendererFields(PointCloudRendererType.ClassBreaksRenderer);
-var classBreakDef = new PointCloudRendererDefinition(PointCloudRendererType.ClassBreaksRenderer)
+//At 2.x - var fields = pcsl.QueryAvailablePointCloudRendererFields(
+//                          PointCloudRendererType.ClassBreaksRenderer);
+
+var fields = pcsl.GetAvailablePointCloudRendererFields(
+                     PointCloudRendererType.ClassBreaksRenderer);
+var classBreakDef = new PointCloudRendererDefinition(
+                          PointCloudRendererType.ClassBreaksRenderer)
 {
   //ELEVATION or INTENSITY
   Field = fields[0]
 };
 //create the renderer
-var cbr = pcsl.CreateRenderer(classBreakDef) as CIMPointCloudClassBreaksRenderer;
+var cbr = pcsl.CreateRenderer(classBreakDef) 
+                          as CIMPointCloudClassBreaksRenderer;
 //Set up a color scheme to use
-var style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == "ArcGIS Colors");
+var style = Project.Current.GetItems<StyleProjectItem>()
+                           .First(s => s.Name == "ArcGIS Colors");
 var rampStyle = style.LookupItem(
   StyleItemType.ColorRamp, "Spectrum By Wavelength-Full Bright_Multi-hue_2")
                                                             as ColorRampStyleItem;
@@ -843,7 +894,7 @@ pcsl.SetDefinition(def);
 ```cs
 //Must be called on the MCT
 //var pcsl = ...;
-//var def = pcsl.GetDefinition() as CIMPointCloudLayer;
+var def = pcsl.GetDefinition() as CIMPointCloudLayer;
 
 //Set the point shape and sizing on the renderer
 def.Renderer.PointShape = PointCloudShapeType.DiskFlat;//default
@@ -864,7 +915,6 @@ pcsl.SetDefinition(def);
 var def = pcsl.GetDefinition() as CIMPointCloudLayer;
 //PointsBudget - corresponds to Display Limit on the UI
 // - the absolute maximum # of points to display
-def = pcsl.GetDefinition() as CIMPointCloudLayer;
 def.PointsBudget = 1000000;
 
 //PointsPerInch - corresponds to Density Min --- Max on the UI

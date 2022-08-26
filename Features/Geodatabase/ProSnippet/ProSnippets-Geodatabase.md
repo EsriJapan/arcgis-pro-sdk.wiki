@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -19,17 +19,21 @@ Visual Studio:         2017, 2019
 ```cs
 public async Task OpenFileGDB()
 {
-  try {
-    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  try
+  {
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
       // Opens a file geodatabase. This will open the geodatabase if the folder exists and contains a valid geodatabase.
       using (
         Geodatabase geodatabase =
-          new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb")))) {
+          new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb"))))
+      {
         // Use the geodatabase.
       }
     });
   }
-  catch (GeodatabaseNotFoundOrOpenedException exception) {
+  catch (GeodatabaseNotFoundOrOpenedException exception)
+  {
     // Handle Exception.
   }
 
@@ -41,9 +45,11 @@ public async Task OpenFileGDB()
 ```cs
 public async Task OpenEnterpriseGeodatabase()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     // Opening a Non-Versioned SQL Server instance.
-    DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer) {
+    DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+    {
       AuthenticationMode = AuthenticationMode.DBMS,
 
       // Where testMachine is the machine where the instance is running and testInstance is the name of the SqlServer instance.
@@ -58,7 +64,8 @@ public async Task OpenEnterpriseGeodatabase()
       Version = "dbo.DEFAULT"
     };
 
-    using (Geodatabase geodatabase = new Geodatabase(connectionProperties)) {
+    using (Geodatabase geodatabase = new Geodatabase(connectionProperties))
+    {
       // Use the geodatabase
     }
   });
@@ -70,13 +77,14 @@ public async Task OpenEnterpriseGeodatabase()
 ```cs
 public async Task OpenEnterpriseGeodatabaseUsingSDEFilePath()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde")))) {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+    {
       // Use the geodatabase.
     }
   });
 }
-
 ```
   
 ### Obtaining Geodatabase from Project Item
@@ -85,9 +93,12 @@ public async Task ObtainingGeodatabaseFromProjectItem()
 {
   IEnumerable<GDBProjectItem> gdbProjectItems = Project.Current.GetItems<GDBProjectItem>();
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    foreach (GDBProjectItem gdbProjectItem in gdbProjectItems) {
-      using (Datastore datastore = gdbProjectItem.GetDatastore()) {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    foreach (GDBProjectItem gdbProjectItem in gdbProjectItems)
+    {
+      using (Datastore datastore = gdbProjectItem.GetDatastore())
+      {
         //Unsupported datastores (non File GDB and non Enterprise GDB) will be of type UnknownDatastore
         if (datastore is UnknownDatastore)
           continue;
@@ -98,7 +109,6 @@ public async Task ObtainingGeodatabaseFromProjectItem()
     }
   });
 }
-
 ```
   
 ### Getting Database Connection Properties from a Connection File
@@ -116,10 +126,13 @@ public async Task ObtainingGeodatabaseFromFeatureLayer()
 {
   IEnumerable<Layer> layers = MapView.Active.Map.Layers.Where(layer => layer is FeatureLayer);
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    foreach (FeatureLayer featureLayer in layers) {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    foreach (FeatureLayer featureLayer in layers)
+    {
       using (Table table = featureLayer.GetTable())
-      using (Datastore datastore = table.GetDatastore()) {
+      using (Datastore datastore = table.GetDatastore())
+      {
         if (datastore is UnknownDatastore)
           continue;
 
@@ -128,7 +141,6 @@ public async Task ObtainingGeodatabaseFromFeatureLayer()
     }
   });
 }
-
 ```
   
 ### Executing SQL Statements
@@ -142,7 +154,6 @@ public void ExecuteSQLOnGeodatabase(Geodatabase geodatabase, string statement)
     DatabaseClient.ExecuteStatement(geodatabase, statement);
   });
 }
-
 ```
   
 
@@ -152,7 +163,8 @@ public void ExecuteSQLOnGeodatabase(Geodatabase geodatabase, string statement)
 ```cs
 public async Task ObtainingDefinitionFromGeodatabase()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     {
       // Remember that for Enterprise databases you have to qualify your dataset names with the DatabaseName and UserName.
@@ -169,48 +181,62 @@ public async Task ObtainingDefinitionFromGeodatabase()
     }
   });
 }
-
 ```
   
 ### Obtaining List of Defintions from Geodatabase
 ```cs
 public async Task ObtainingDefinitionsFromGeodatabase()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    using (Geodatabase geodatabase = new Geodatabase(
+      new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     {
-      IReadOnlyList<FeatureClassDefinition> enterpriseDefinitions = geodatabase.GetDefinitions<FeatureClassDefinition>();
-      IEnumerable<Definition> featureClassesHavingGlobalID = enterpriseDefinitions.Where(definition => definition.HasGlobalID());
+      var enterpriseDefinitions = 
+        geodatabase.GetDefinitions<FeatureClassDefinition>();
+      IEnumerable<Definition> featureClassesHavingGlobalID = 
+        enterpriseDefinitions.Where(definition => definition.HasGlobalID());
 
-      IReadOnlyList<FeatureDatasetDefinition> featureDatasetDefinitions = geodatabase.GetDefinitions<FeatureDatasetDefinition>();
-      bool electionRelatedFeatureDatasets = featureDatasetDefinitions.Any(definition => definition.GetName().Contains("Election"));
+      var featureDatasetDefinitions = 
+        geodatabase.GetDefinitions<FeatureDatasetDefinition>();
+      bool electionRelatedFeatureDatasets = 
+        featureDatasetDefinitions.Any(
+          definition => definition.GetName().Contains("Election"));
 
-      IReadOnlyList<AttributedRelationshipClassDefinition> attributedRelationshipClassDefinitions = geodatabase.GetDefinitions<AttributedRelationshipClassDefinition>();
+      var attributedRelationshipClassDefinitions = 
+        geodatabase.GetDefinitions<AttributedRelationshipClassDefinition>();
 
-      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
+      var relationshipClassDefinitions = 
+        geodatabase.GetDefinitions<RelationshipClassDefinition>();
     }
   });
 }
-
 ```
   
 ### Obtaining Related Definitions from Geodatabase
 ```cs
 public async Task ObtainingRelatedDefinitionsFromGeodatabase()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     {
       // Remember the qualification of DatabaseName. for the RelationshipClass.
 
-      RelationshipClassDefinition enterpriseDefinition = geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
-      IReadOnlyList<Definition> enterpriseDefinitions = geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
-      FeatureClassDefinition enterpriseAddressPointDefinition = enterpriseDefinitions.First(
+      RelationshipClassDefinition enterpriseDefinition = 
+      geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
+      IReadOnlyList<Definition> enterpriseDefinitions = 
+      geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
+      FeatureClassDefinition enterpriseAddressPointDefinition = 
+      enterpriseDefinitions.First(
               defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
 
-      FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
-      IReadOnlyList<Definition> datasetsInAddressDataset = geodatabase.GetRelatedDefinitions(featureDatasetDefinition, DefinitionRelationshipType.DatasetInFeatureDataset);
-      FeatureClassDefinition addressPointInAddressDataset = datasetsInAddressDataset.First(
+      FeatureDatasetDefinition featureDatasetDefinition = 
+        geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
+      IReadOnlyList<Definition> datasetsInAddressDataset = 
+        geodatabase.GetRelatedDefinitions(featureDatasetDefinition, DefinitionRelationshipType.DatasetInFeatureDataset);
+      FeatureClassDefinition addressPointInAddressDataset = 
+        datasetsInAddressDataset.First(
               defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
 
       RelationshipClassDefinition addressPointHasSiteAddressInAddressDataset = datasetsInAddressDataset.First(
@@ -218,7 +244,6 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
     }
   });
 }
-
 ```
   
 ### Getting a Table Definition from a Layer
@@ -232,7 +257,6 @@ private TableDefinition GetDefinitionFromLayer(FeatureLayer featureLayer)
   // Determine if feature class is a join
   if (featureClass.IsJoinedTable())
   {
-
     // Get join from feature class
     Join join = featureClass.GetJoin();
 
@@ -256,32 +280,40 @@ private TableDefinition GetDefinitionFromLayer(FeatureLayer featureLayer)
 ```cs
 public async Task OpeningDatasetsFromGeodatabase()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde")))) {
-      using (Table table = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.EmployeeInfo")) {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+    {
+      using (Table table = 
+      geodatabase.OpenDataset<Table>("LocalGovernment.GDB.EmployeeInfo"))
+      {
       }
 
       // Open a featureClass (within a feature dataset or outside a feature dataset).
-      using (FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.AddressPoint")) {
+      using (FeatureClass featureClass = 
+      geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.AddressPoint"))
+      {
       }
 
       // You can open a FeatureClass as a Table which will give you a Table Reference.
-      using (Table featureClassAsTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.AddressPoint")) {
+      using (Table featureClassAsTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.AddressPoint"))
+      {
         // But it is really a FeatureClass object.
         FeatureClass featureClassOpenedAsTable = featureClassAsTable as FeatureClass;
       }
 
       // Open a FeatureDataset.
-      using (FeatureDataset featureDataset = geodatabase.OpenDataset<FeatureDataset>("LocalGovernment.GDB.Address")) {
+      using (FeatureDataset featureDataset = geodatabase.OpenDataset<FeatureDataset>("LocalGovernment.GDB.Address"))
+      {
       }
 
       // Open a RelationsipClass.  Just as you can open a FeatureClass as a Table, you can also open an AttributedRelationshipClass as a RelationshipClass.
-      using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.AddressPointHasSiteAddresses")) {
+      using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.AddressPointHasSiteAddresses"))
+      {
       }
     }
   });
 }
-
 ```
   
 ### Checking for the existence of a Table
@@ -329,7 +361,7 @@ public bool FeatureClassExists(Geodatabase geodatabase, string featureClassName)
 // When used with feature services, this routine takes layer IDs, or the names of the tables as they are exposed through the service (e.g., "L0States")
 public IReadOnlyList<RelationshipClass> OpenRelationshipClassFeatureServices(Geodatabase geodatabase, string originClass, string destinationClass)
 {
-  return geodatabase.OpenRelationshipClass(originClass, destinationClass);
+  return geodatabase.OpenRelationshipClasses(originClass, destinationClass);
 }
 ```
   
@@ -341,14 +373,19 @@ public async Task GetFeatureClassesInRelationshipClassAsync()
   {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb"))))
     {
-      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
-      foreach (var relationshipClassDefintion in relationshipClassDefinitions)
+      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = 
+        geodatabase.GetDefinitions<RelationshipClassDefinition>();
+
+      foreach (var relationshipClassDefinition in relationshipClassDefinitions)
       {
-        IReadOnlyList<Definition> definitions = geodatabase.GetRelatedDefinitions(relationshipClassDefintion,
+        IReadOnlyList<Definition> definitions = 
+          geodatabase.GetRelatedDefinitions(relationshipClassDefinition,
             DefinitionRelationshipType.DatasetsRelatedThrough);
+
         foreach (var definition in definitions)
         {
-          MessageBox.Show($"Feature class in the RelationshipClass is:{definition.GetName()}");
+          System.Diagnostics.Debug.WriteLine(
+            $"Feature class in the RelationshipClass is:{definition.GetName()}");
         }
       }
     }
@@ -360,7 +397,8 @@ public async Task GetFeatureClassesInRelationshipClassAsync()
 ```cs
 public async Task OpenShapefileFeatureClass()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     var fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\shapefiles"), FileSystemDatastoreType.Shapefile);
     using (FileSystemDatastore shapefile = new FileSystemDatastore(fileConnection))
     {
@@ -371,21 +409,21 @@ public async Task OpenShapefileFeatureClass()
     }
   });
 }
-
 ```
   
 ### Opening a CAD Datastore
 ```cs
 public async Task OpenCADFeatureClass()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     var fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\CAD"), FileSystemDatastoreType.Cad);
     using (FileSystemDatastore cadDatastore = new FileSystemDatastore(fileConnection))
     {
       // note - extension is required
       var cadDataset = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg");
       // take note of the pattern for referencing a feature class. 
-      var cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline"); 
+      var cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline");
 
       int numRows = 0;
       using (var cursor = cadfeatureClass.Search())
@@ -396,7 +434,6 @@ public async Task OpenCADFeatureClass()
     }
   });
 }
-
 ```
   
 
@@ -408,7 +445,8 @@ public async Task SearchingATable()
 {
   try
   {
-    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
       using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
       using (Table table = geodatabase.OpenDataset<Table>("EmployeeInfo"))
       {
@@ -444,7 +482,6 @@ public async Task SearchingATable()
     // logger.Error(exception.Message);
   }
 }
-
 ```
   
 ### Searching a Table for non-Latin characters
@@ -453,24 +490,22 @@ using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new 
 using (Table table = geodatabase.OpenDataset<Table>("TableWithChineseCharacters"))
 {
   // This will fail with many database systems that expect Latin characters by default
-
   string incorrectWhereClause = "颜色 = '绿'";
 
   // Correct solution is to prepend the 'National String Prefix' to the attribute value
   // For example, with SQL Server this value is 'N'
   // This value is obtained using the SQLSyntax class
-
   string nationalStringPrefix = "";
   SQLSyntax sqlSyntax = geodatabase.GetSQLSyntax();
   nationalStringPrefix = sqlSyntax.GetSupportedStrings(SQLStringType.NationalStringPrefix).First();
 
   // This Where clause will work
-
   QueryFilter queryFilter = new QueryFilter()
   {
     WhereClause = "颜色 = " + nationalStringPrefix + "'绿'"
   };
 }
+
 ```
   
 ### Searching a Table using a set of ObjectIDs
@@ -484,14 +519,14 @@ public RowCursor SearchingATable(Table table, IReadOnlyList<long> objectIDs)
 
   return table.Search(queryFilter);
 }
-
 ```
   
 ### Searching a FeatureClass using SpatialQueryFilter
 ```cs
 public async Task SearchingAFeatureClass()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.SchoolBoundary"))
     {
@@ -499,7 +534,7 @@ public async Task SearchingAFeatureClass()
       SpatialQueryFilter spatialQueryFilter = new SpatialQueryFilter
       {
         WhereClause = "DISTRCTNAME = 'Indian Prairie School District 204'",
-        FilterGeometry = new PolygonBuilder(new List<Coordinate2D>
+        FilterGeometry = new PolygonBuilderEx(new List<Coordinate2D>
         {
           new Coordinate2D(1021880, 1867396),
           new Coordinate2D(1028223, 1870705),
@@ -525,14 +560,14 @@ public async Task SearchingAFeatureClass()
     }
   });
 }
-
 ```
   
 ### Selecting Rows from a Table
 ```cs
 public async Task SelectingRowsFromATable()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
     {
@@ -560,14 +595,14 @@ public async Task SelectingRowsFromATable()
     }
   });
 }
-
 ```
   
 ### Selecting Features from a FeatureClass
 ```cs
 public async Task SelectingFeaturesFromAFeatureClass()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
     {
@@ -582,7 +617,7 @@ public async Task SelectingFeaturesFromAFeatureClass()
       SpatialQueryFilter spatialFilter = new SpatialQueryFilter
       {
         WhereClause = "FCODE = 'Park'",
-        FilterGeometry = new PolygonBuilder(newCoordinates).ToGeometry(),
+        FilterGeometry = new PolygonBuilderEx(newCoordinates).ToGeometry(),
         SpatialRelationship = SpatialRelationship.Crosses
       };
 
@@ -609,7 +644,6 @@ public async Task SelectingFeaturesFromAFeatureClass()
     }
   });
 }
-
 ```
   
 ### Gets the count of how many rows are currently in a Table
@@ -625,7 +659,7 @@ var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().F
 QueuedTask.Run(() =>
 {
   FeatureClass featureClass = lyr.GetFeatureClass();
-  int nCount = featureClass.GetCount();
+  long nCount = featureClass.GetCount();
 });
 ```
   
@@ -635,8 +669,10 @@ public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
 {
   using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
   {
-    Field countryField = featureClassDefinition.GetFields().First(x => x.Name.Equals("COUNTRY_NAME"));
-    Field cityNameField = featureClassDefinition.GetFields().First(x => x.Name.Equals("CITY_NAME"));
+    Field countryField = featureClassDefinition.GetFields()
+      .First(x => x.Name.Equals("COUNTRY_NAME"));
+    Field cityNameField = featureClassDefinition.GetFields()
+      .First(x => x.Name.Equals("CITY_NAME"));
 
     // Create SortDescription for Country field
     SortDescription countrySortDescription = new SortDescription(countryField);
@@ -649,7 +685,8 @@ public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
     citySortDescription.SortOrder = SortOrder.Ascending;
 
     // Create our TableSortDescription
-    TableSortDescription tableSortDescription = new TableSortDescription(new List<SortDescription>() { countrySortDescription, citySortDescription });
+    TableSortDescription tableSortDescription = new TableSortDescription(
+      new List<SortDescription>() { countrySortDescription, citySortDescription });
 
     return worldCitiesTable.Sort(tableSortDescription);
   }
@@ -661,24 +698,38 @@ public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
 // Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
 public void CalculateStatistics(FeatureClass countryFeatureClass)
 {
-  using (FeatureClassDefinition featureClassDefinition = countryFeatureClass.GetDefinition())
+  using (FeatureClassDefinition featureClassDefinition = 
+    countryFeatureClass.GetDefinition())
   {
     // Get fields
-    Field regionField = featureClassDefinition.GetFields().First(x => x.Name.Equals("Region"));
-    Field pop1990Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_1990"));
-    Field pop2000Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_2000"));
+    Field regionField = featureClassDefinition.GetFields()
+      .First(x => x.Name.Equals("Region"));
+    Field pop1990Field = featureClassDefinition.GetFields()
+      .First(x => x.Name.Equals("Population_1990"));
+    Field pop2000Field = featureClassDefinition.GetFields()
+      .First(x => x.Name.Equals("Population_2000"));
 
     // Create StatisticsDescriptions
-    StatisticsDescription pop1990StatisticsDescription = new StatisticsDescription(pop1990Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
-    StatisticsDescription pop2000StatisticsDescription = new StatisticsDescription(pop2000Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
+    StatisticsDescription pop1990StatisticsDescription = 
+      new StatisticsDescription(pop1990Field, 
+              new List<StatisticsFunction>() { StatisticsFunction.Sum, 
+                                                StatisticsFunction.Average });
+    StatisticsDescription pop2000StatisticsDescription = 
+      new StatisticsDescription(pop2000Field, 
+              new List<StatisticsFunction>() { StatisticsFunction.Sum, 
+                                                StatisticsFunction.Average });
 
     // Create TableStatisticsDescription
-    TableStatisticsDescription tableStatisticsDescription = new TableStatisticsDescription(new List<StatisticsDescription>() { pop1990StatisticsDescription, pop2000StatisticsDescription });
+    TableStatisticsDescription tableStatisticsDescription = 
+        new TableStatisticsDescription(new List<StatisticsDescription>() { 
+                  pop1990StatisticsDescription, pop2000StatisticsDescription });
     tableStatisticsDescription.GroupBy = new List<Field>() { regionField };
-    tableStatisticsDescription.OrderBy = new List<SortDescription>() { new SortDescription(regionField) };
+    tableStatisticsDescription.OrderBy = 
+      new List<SortDescription>() { new SortDescription(regionField) };
 
     // Calculate Statistics
-    IReadOnlyList<TableStatisticsResult> tableStatisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
+    IReadOnlyList<TableStatisticsResult> tableStatisticsResults = 
+      countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
 
     foreach (TableStatisticsResult tableStatisticsResult in tableStatisticsResults)
     {
@@ -707,7 +758,8 @@ public void CalculateStatistics(FeatureClass countryFeatureClass)
 ```cs
 public async Task SimpleQueryDef()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     {
       QueryDef adaCompilantParksQueryDef = new QueryDef
@@ -741,14 +793,14 @@ public async Task SimpleQueryDef()
     }
   });
 }
-
 ```
   
 ### Evaluating a QueryDef on a Join using WHERE Clause
 ```cs
 public async Task JoiningWithWhereQueryDef()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     {
       QueryDef municipalEmergencyFacilitiesQueryDef = new QueryDef
@@ -777,14 +829,14 @@ public async Task JoiningWithWhereQueryDef()
     }
   });
 }
-
 ```
   
 ### Evaluating a QueryDef on a OUTER JOIN
 ```cs
 public async Task EvaluatingQueryDefWithOuterJoin()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     {
       QueryDef queryDefWithLeftOuterJoin = new QueryDef
@@ -810,7 +862,6 @@ public async Task EvaluatingQueryDefWithOuterJoin()
     }
   });
 }
-
 ```
   
 ### Evaluating a QueryDef on a INNER join
@@ -840,7 +891,6 @@ public async Task EvaluatingQueryDefWithInnerJoin()
     }
   });
 }
-
 ```
   
 ### Evaluating a QueryDef on a nested - INNER  and  OUTER join
@@ -849,7 +899,8 @@ public async Task EvaluatingQueryDefWithNestedJoin()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
+    using (Geodatabase geodatabase = new Geodatabase(
+      new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     {
       QueryDef queryDef = new QueryDef()
       {
@@ -870,15 +921,16 @@ public async Task EvaluatingQueryDefWithNestedJoin()
     }
   });
 }
-
 ```
   
 ### Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription
 ```cs
 public async Task DefaultQueryDescription()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    DatabaseConnectionProperties databaseConnectionProperties = 
+    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -898,15 +950,16 @@ public async Task DefaultQueryDescription()
     }
   });
 }
-
 ```
   
 ### Create QueryDescription from a custom query for a Database table
 ```cs
 public async Task CustomQueryDescription()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    DatabaseConnectionProperties databaseConnectionProperties = 
+    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -926,15 +979,16 @@ public async Task CustomQueryDescription()
     }
   });
 }
-
 ```
   
 ### Create QueryDescription from a join query where there is no non-nullable unique id column
 ```cs
 public async Task JoinQueryDescription()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    DatabaseConnectionProperties databaseConnectionProperties = 
+    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -956,14 +1010,14 @@ public async Task JoinQueryDescription()
     }
   });
 }
-
 ```
   
 ### Create QueryDescription from a query for a Database table which has more than one shape type
 ```cs
 public async Task MultiGeometryQueryDescription()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
@@ -991,14 +1045,14 @@ public async Task MultiGeometryQueryDescription()
     }
   });
 }
-
 ```
   
 ### Create QueryDescription from a query for an SQLite Database table
 ```cs
 public async Task SqliteQueryDescription()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Database database = new Database(new SQLiteConnectionPath(new Uri("Path\\To\\Sqlite\\Database\\USA.sqlite"))))
     {
       QueryDescription washingtonCitiesQueryDescription = database.GetQueryDescription("select OBJECTID, Shape, CITY_FIPS, CITY_NAME, STATE_FIPS, STATE_CITY, TYPE, CAPITAL from main.cities where STATE_NAME='Washington'", "WashingtonCities");
@@ -1010,14 +1064,14 @@ public async Task SqliteQueryDescription()
     }
   });
 }
-
 ```
   
 ### Using SQLSyntax to form platform agnostic queries
 ```cs
 public async Task UsingSqlSyntaxToFormPlatformAgnosticQueries()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("C:\\Data\\LocalGovernment.gdb"))))
     using (FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("FacilitySite"))
     {
@@ -1037,16 +1091,17 @@ public async Task UsingSqlSyntaxToFormPlatformAgnosticQueries()
     }
   });
 }
-
 ```
   
 ### Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class
 ```cs
 public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("C:\\Data\\LocalGovernment.gdb"))))
-    using (Database database = new Database(new DatabaseConnectionProperties(EnterpriseDatabaseType.Oracle)
+    using (Database database = new Database(
+      new DatabaseConnectionProperties(EnterpriseDatabaseType.Oracle)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -1061,7 +1116,9 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
       Field originPrimaryKey = leftFeatureClass.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("facilityId"));
       Field destinationForeignKey = rightTable.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("hospitalID"));
 
-      VirtualRelationshipClassDescription description = new VirtualRelationshipClassDescription(originPrimaryKey, destinationForeignKey, RelationshipCardinality.OneToOne);
+      VirtualRelationshipClassDescription description = 
+      new VirtualRelationshipClassDescription(
+        originPrimaryKey, destinationForeignKey, RelationshipCardinality.OneToOne);
 
       using (RelationshipClass relationshipClass = leftFeatureClass.RelateTo(rightTable, description))
       {
@@ -1081,7 +1138,6 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
     }
   });
 }
-
 ```
   
 ### Joining two tables from different geodatabases
@@ -1129,14 +1185,14 @@ public async Task JoinTablesFromDifferentGeodatabases()
     }
   });
 }
-
 ```
   
 ### Creating a QueryTable using a query which joins two versioned tables in a geodatabase
 ```cs
 public async Task QueryTableJoinWithVersionedData()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     QueryDef queryDef = new QueryDef
     {
       Tables = "CommunityAddress JOIN MunicipalBoundary on CommunityAddress.Municipality = MunicipalBoundary.Name",
@@ -1203,6 +1259,7 @@ else
 {
   // field value is not null
 }
+
 ```
   
 ### Get domain string from a field
@@ -1223,7 +1280,7 @@ public string GetDomainStringFromField(Row row, Field field)
     {
       // Get value of subtype field for this row
       var varSubtypeCode = row[subtypeFieldName];
-      long subtypeCode = (long)varSubtypeCode ;
+      long subtypeCode = (long)varSubtypeCode;
 
       // Get subtype for this row
       subtype = tableDefinition.GetSubtypes().First(x => x.GetCode() == subtypeCode);
@@ -1243,7 +1300,6 @@ public string GetDomainStringFromField(Row row, Field field)
     }
   }
 }
-
 ```
   
 
@@ -1257,9 +1313,11 @@ public async Task CreatingARow()
   bool creationResult = false;
   EditOperation editOperation = new EditOperation();
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
 
-    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+    using (Geodatabase geodatabase = new Geodatabase(
+      new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
     {
 
@@ -1270,7 +1328,8 @@ public async Task CreatingARow()
       //var table = shapefile.OpenDataset<Table>(strShapeFileName); for a Shape file
 
       //declare the callback here. We are not executing it ~yet~
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         TableDefinition tableDefinition = enterpriseTable.GetDefinition();
         int assetNameIndex = tableDefinition.FindField("ASSETNA");
 
@@ -1308,7 +1367,6 @@ public async Task CreatingARow()
     MessageBox.Show(message);
 
 }
-
 ```
   
 ### Creating a Feature
@@ -1318,7 +1376,8 @@ public async Task CreatingAFeature()
   string message = String.Empty;
   bool creationResult = false;
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
     {
@@ -1330,7 +1389,8 @@ public async Task CreatingAFeature()
 
       //declare the callback here. We are not executing it ~yet~
       EditOperation editOperation = new EditOperation();
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         FeatureClassDefinition facilitySiteDefinition = enterpriseFeatureClass.GetDefinition();
         int facilityIdIndex = facilitySiteDefinition.FindField("FACILITYID");
 
@@ -1352,7 +1412,7 @@ public async Task CreatingAFeature()
               new Coordinate2D(1021405, 1875397)
             };
 
-          rowBuffer[facilitySiteDefinition.GetShapeField()] = new PolygonBuilder(newCoordinates).ToGeometry();
+          rowBuffer[facilitySiteDefinition.GetShapeField()] = new PolygonBuilderEx(newCoordinates).ToGeometry();
 
           using (Feature feature = enterpriseFeatureClass.CreateRow(rowBuffer))
           {
@@ -1378,7 +1438,6 @@ public async Task CreatingAFeature()
   if (!string.IsNullOrEmpty(message))
     MessageBox.Show(message);
 }
-
 ```
   
 ### Modifying a Row
@@ -1388,7 +1447,8 @@ public async Task ModifyingARow()
   string message = String.Empty;
   bool modificationResult = false;
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
     {
@@ -1399,7 +1459,8 @@ public async Task ModifyingARow()
       //var table = shapefile.OpenDataset<Table>(strShapeFileName); for a Shape file
 
       EditOperation editOperation = new EditOperation();
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         QueryFilter openCutFilter = new QueryFilter { WhereClause = "ACTION = 'Open Cut'" };
 
         using (RowCursor rowCursor = enterpriseTable.Search(openCutFilter, false))
@@ -1449,7 +1510,6 @@ public async Task ModifyingARow()
   if (!string.IsNullOrEmpty(message))
     MessageBox.Show(message);
 }
-
 ```
   
 ### Modifying a Feature
@@ -1459,7 +1519,8 @@ public async Task ModifyingAFeature()
   string message = String.Empty;
   bool modificationResult = false;
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
     {
@@ -1476,7 +1537,8 @@ public async Task ModifyingAFeature()
       int areaIndex = facilitySiteDefinition.FindField(facilitySiteDefinition.GetAreaField());
 
       EditOperation editOperation = new EditOperation();
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         QueryFilter queryFilter = new QueryFilter { WhereClause = "FCODE = 'Hazardous Materials Facility' AND OWNTYPE = 'Private'" };
 
         using (RowCursor rowCursor = enterpriseFeatureClass.Search(queryFilter, false))
@@ -1503,7 +1565,7 @@ public async Task ModifyingAFeature()
                   new Coordinate2D(1021405, 1875397)
                 };
 
-                feature.SetShape(new PolygonBuilder(newCoordinates).ToGeometry());
+                feature.SetShape(new PolygonBuilderEx(newCoordinates).ToGeometry());
               }
 
               feature.Store();
@@ -1530,7 +1592,6 @@ public async Task ModifyingAFeature()
   if (!string.IsNullOrEmpty(message))
     MessageBox.Show(message);
 }
-
 ```
   
 ### Writing a value into a Guid column
@@ -1545,11 +1606,11 @@ public async Task DeletingARowOrFeature()
   string message = String.Empty;
   bool deletionResult = false;
 
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
     {
-
       //var geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(uri)) for a File GDB
       //
       //var shapeFileConnPath = new FileSystemConnectionPath(uri, FileSystemDatastoreType.Shapefile);
@@ -1557,7 +1618,8 @@ public async Task DeletingARowOrFeature()
       //var table = shapefile.OpenDataset<Table>(strShapeFileName); for a Shape file
 
       EditOperation editOperation = new EditOperation();
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         QueryFilter openCutFilter = new QueryFilter { WhereClause = "ACTION = 'Open Cut'" };
 
         using (RowCursor rowCursor = enterpriseTable.Search(openCutFilter, false))
@@ -1590,32 +1652,14 @@ public async Task DeletingARowOrFeature()
   if (!string.IsNullOrEmpty(message))
     MessageBox.Show(message);
 }
-
-```
-  
-### Obtaining a memory stream to modify or create Attachment data
-```cs
-private MemoryStream CreateMemoryStreamFromContentsOf(String fileNameWithPath)
-{
-  MemoryStream memoryStream = new MemoryStream();
-
-  using (FileStream file = new FileStream(fileNameWithPath, FileMode.Open, FileAccess.Read))
-  {
-    byte[] bytes = new byte[file.Length];
-    file.Read(bytes, 0, (int)file.Length);
-    memoryStream.Write(bytes, 0, (int)file.Length);
-  }
-
-  return memoryStream;
-}
-
 ```
   
 ### Adding Attachments
 ```cs
 public async Task AddingAttachments()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass parkFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.Park"))
     {
@@ -1640,13 +1684,27 @@ public async Task AddingAttachments()
   });
 }
 
+private MemoryStream CreateMemoryStreamFromContentsOf(String fileNameWithPath)
+{
+  MemoryStream memoryStream = new MemoryStream();
+
+  using (FileStream file = new FileStream(fileNameWithPath, FileMode.Open, FileAccess.Read))
+  {
+    byte[] bytes = new byte[file.Length];
+    file.Read(bytes, 0, (int)file.Length);
+    memoryStream.Write(bytes, 0, (int)file.Length);
+  }
+
+  return memoryStream;
+}
 ```
   
 ### Updating Attachments
 ```cs
 public async Task UpdatingAttachments()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (FeatureClass landUseCaseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.LandUseCase"))
     {
@@ -1672,14 +1730,14 @@ public async Task UpdatingAttachments()
     }
   });
 }
-
 ```
   
 ### Deleting Attachments
 ```cs
 public async Task DeletingAttachments()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     using (Table inspectionTable = geodatabase.OpenDataset<Table>("luCodeInspection"))
     {
@@ -1707,7 +1765,6 @@ public async Task DeletingAttachments()
     }
   });
 }
-
 ```
   
 ### Writing a Blob field
@@ -1731,7 +1788,6 @@ public async Task WriteBlobField(Table table, string blobFieldName, string image
     }
   });
 }
-
 ```
   
 ### Reading a Blob field
@@ -1770,7 +1826,8 @@ public async Task ReadBlobField(Table table, QueryFilter queryFilter, string blo
 ```cs
 public async Task GettingRowsRelatedByRelationshipClass()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.luCodeViolationHasInspections"))
     using (FeatureClass violationsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.luCodeViolation"))
@@ -1821,14 +1878,14 @@ private static void Dispose(IEnumerable<Row> rows)
   foreach (Row row in rows)
     row.Dispose();
 }
-
 ```
   
 ### Creating a Relationship
 ```cs
 public async Task CreatingARelationship()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.OverviewToProject"))
     using (FeatureClass projectsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.CIPProjects"))
@@ -1838,7 +1895,8 @@ public async Task CreatingARelationship()
       string originKeyField = relationshipClass.GetDefinition().GetOriginKeyField();
 
       EditOperation editOperation = new EditOperation();
-      editOperation.Callback(context => {
+      editOperation.Callback(context =>
+      {
         // The rows are being added to illustrate adding relationships. If one has existing rows, those can be used to add a relationship.
         using (RowBuffer projectsRowBuffer = projectsFeatureClass.CreateRowBuffer())
         using (RowBuffer overviewRowBuffer = overviewFeatureClass.CreateRowBuffer())
@@ -1866,14 +1924,14 @@ public async Task CreatingARelationship()
     }
   });
 }
-
 ```
   
 ### Deleting a Relationship
 ```cs
 public async Task DeletingARelationship()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
     using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.luCodeViolationHasInspections"))
     using (FeatureClass violationsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.luCodeViolation"))
@@ -1892,7 +1950,8 @@ public async Task DeletingARelationship()
           try
           {
             EditOperation editOperation = new EditOperation();
-            editOperation.Callback(context => {
+            editOperation.Callback(context =>
+            {
               foreach (Row relatedDestinationRow in relatedDestinationRows)
               {
                 try
@@ -1918,7 +1977,6 @@ public async Task DeletingARelationship()
     }
   });
 }
-
 ```
   
 ### Using an Insert Cursor
@@ -1969,7 +2027,8 @@ public async Task CreatingAnAnnotationFeature(Geodatabase geodatabase)
       annotationFeature.SetStatus(AnnotationStatus.Placed);
 
       // Get the annotation labels from the label collection
-      IReadOnlyList<CIMLabelClass> labelClasses = annotationFeatureClassDefinition.GetLabelClassCollection();
+      IReadOnlyList<CIMLabelClass> labelClasses = 
+        annotationFeatureClassDefinition.GetLabelClassCollection();
 
       // Setup the symbol reference with the symbol id and the text symbol
       CIMSymbolReference cimSymbolReference = new CIMSymbolReference();
@@ -1979,7 +2038,7 @@ public async Task CreatingAnAnnotationFeature(Geodatabase geodatabase)
       // Setup the text graphic
       CIMTextGraphic cimTextGraphic = new CIMTextGraphic();
       cimTextGraphic.Text = "Charlotte, North Carolina";
-      cimTextGraphic.Shape = new MapPointBuilder(new Coordinate2D(-80.843, 35.234), SpatialReferences.WGS84).ToGeometry();
+      cimTextGraphic.Shape = new MapPointBuilderEx(new Coordinate2D(-80.843, 35.234), SpatialReferences.WGS84).ToGeometry();
       cimTextGraphic.Symbol = cimSymbolReference;
 
       // Set the symbol reference on the graphic and store
@@ -1988,7 +2047,6 @@ public async Task CreatingAnAnnotationFeature(Geodatabase geodatabase)
     }
   });
 }
-
 ```
   
 
@@ -2012,7 +2070,7 @@ public Geodatabase ConnectToVersion(Geodatabase geodatabase, string versionName)
 }
 ```
   
-### Reconciling and Posting a Version with its Parent
+### Reconciling and Posting a Version with its Parent in separate edit sessions
 ```cs
 public void ReconcileAndPost(Geodatabase geodatabase)
 {
@@ -2024,35 +2082,103 @@ public void ReconcileAndPost(Geodatabase geodatabase)
     using (Version parentVersion = currentVersion.GetParent())
     {
 
-      // Create a ReconcileDescription object
-      ReconcileDescription reconcileDescription = new ReconcileDescription(parentVersion);
-      reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
-      reconcileDescription.WithPost = true;
+      //// Create a ReconcileDescription object
+      //At 2.x - 
+      //ReconcileDescription reconcileDescription = new ReconcileDescription(parentVersion);
+      //reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
+      //reconcileDescription.WithPost = true;
 
-      // Reconcile and post
-      ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileDescription);
+      //// Reconcile and post
+      //ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileDescription);
 
       // ReconcileResult.HasConflicts can be checked as-needed
+
+      // Create a ReconcileOptions object
+      var reconcileOptions = new ReconcileOptions(parentVersion);
+      reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
+      reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByRow; //Default
+      reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorTargetVersion;//or FavorEditVersion
+
+      // Reconcile
+      ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileOptions);
+      if (!reconcileResult.HasConflicts)
+      {
+        //No conflicts, perform the post
+        var postOptions = new PostOptions(parentVersion);
+        //var postOptions = new PostOptions(); for default version
+        postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;//Default
+        currentVersion.Post(postOptions);
+      }
+
     }
   }
 }
+```
+  
+### Reconciling and Posting a Version with its Parent in the same edit session
+```cs
+public void ReconcileAndPost2(Geodatabase geodatabase)
+{
+  // Get a reference to our version and our parent
+  if (geodatabase.IsVersioningSupported())
+  {
+    using (VersionManager versionManager = geodatabase.GetVersionManager())
+    using (Version currentVersion = versionManager.GetCurrentVersion())
+    using (Version parentVersion = currentVersion.GetParent())
+    {
 
+      //// Create a ReconcileDescription object
+      //At 2.x - 
+      //ReconcileDescription reconcileDescription = new ReconcileDescription(parentVersion);
+      //reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
+      //reconcileDescription.WithPost = true;
+
+      //// Reconcile and post
+      //ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileDescription);
+
+      // ReconcileResult.HasConflicts can be checked as-needed
+
+      // Create a ReconcileOptions object
+      var reconcileOptions = new ReconcileOptions(parentVersion);
+      reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
+      reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByRow; //Default
+      reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorTargetVersion;//or FavorEditVersion
+      
+      var postOptions = new PostOptions(parentVersion);
+      //var postOptions = new PostOptions(); for default version
+      postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;//Default
+
+      // Reconcile
+      ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileOptions, postOptions);
+      if (reconcileResult.HasConflicts)
+      {
+        //TODO resolve conflicts
+
+      }
+
+    }
+  }
+}
 ```
   
 ### Working with Versions
 ```cs
 public async Task WorkingWithVersions()
 {
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
-    using (VersionManager versionManager = geodatabase.GetVersionManager()) {
+    using (VersionManager versionManager = geodatabase.GetVersionManager())
+    {
       IReadOnlyList<Version> versionList = versionManager.GetVersions();
 
       //The default version will have a null Parent
       Version defaultVersion = versionList.First(version => version.GetParent() == null);
 
-      IEnumerable<Version> publicVersions = versionList.Where(version => version.GetAccessType() == VersionAccessType.Public);
-      Version qaVersion = defaultVersion.GetChildren().First(version => version.GetName().Contains("QA"));
+      IEnumerable<Version> publicVersions = versionList.Where(
+        version => version.GetAccessType() == VersionAccessType.Public);
+      Version qaVersion = defaultVersion.GetChildren().First(
+        version => version.GetName().Contains("QA"));
 
       Geodatabase qaVersionGeodatabase = qaVersion.Connect();
 
@@ -2061,7 +2187,6 @@ public async Task WorkingWithVersions()
     }
   });
 }
-
 ```
   
 ### Working with the Default Version
@@ -2125,8 +2250,6 @@ public Version GetDefaultVersion(Geodatabase geodatabase)
     return defaultVersion;
   }
 }
-
-
 ```
   
 ### Creating a Version
@@ -2141,42 +2264,112 @@ public Version CreateVersion(Geodatabase geodatabase, string versionName, string
     return versionManager.CreateVersion(versionDescription);
   }
 }
+```
+  
+### Creating a Historical version
+```cs
+public HistoricalVersion CreateHistoricalVersion(Geodatabase geodatabase, string versionName)
+{
+  using (VersionManager versionManager = geodatabase.GetVersionManager())
+  {
+    HistoricalVersionDescription historicalVersionDescription = new HistoricalVersionDescription(versionName, DateTime.Now);
+    HistoricalVersion historicalVersion = versionManager.CreateHistoricalVersion(historicalVersionDescription);
 
+    return historicalVersion;
+  }
+}
+```
+  
+### Switching between versions
+```cs
+public void ChangeVersions(Geodatabase geodatabase, string toVersionName)
+{
+  using (VersionManager versionManager = geodatabase.GetVersionManager())
+  {
+   VersionBaseType versionBaseType = versionManager.GetCurrentVersionBaseType();
+
+   if (versionBaseType == VersionBaseType.Version)
+   {
+     Version fromVersion = versionManager.GetCurrentVersion();
+     Version toVersion = versionManager.GetVersion(toVersionName);
+     
+     // Switch between versions
+     MapView.Active.Map.ChangeVersion(fromVersion,toVersion);
+   }
+
+   if (versionBaseType == VersionBaseType.HistoricalVersion)
+   {
+     HistoricalVersion fromHistoricalVersion = versionManager.GetCurrentHistoricalVersion();
+     HistoricalVersion toHistoricalVersion = versionManager.GetHistoricalVersion(toVersionName);
+     
+     // Switch between historical versions
+     MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toHistoricalVersion);
+   }
+
+   // Switch from HistoricalVersion to Version and vice-versa 
+   // MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toVersion);
+   // MapView.Active.Map.ChangeVersion(fromVersion, toHistoricalVersion);
+
+  }
+}
 ```
   
 ### Partial Posting
 ```cs
-// Partial posting allows developers to post a subset of changes made in a version. One sample use case is an electric utility that uses a version to design the facilities in a new
-// housing subdivision. At some point in the process, one block of new houses have been completed, while the rest of the subdivision remains unbuilt.  Partial posting allows the user
-// to post the completed work, while leaving not yet constructed features in the version to be posted later.
-// Partial posting requires a branch-versioned feature service using ArcGIS Enterprise 10.9 and higher
+// Partial posting allows developers to post a subset of changes made in a version.
+// One sample use case is an electric utility that uses a version to design the facilities in
+// a new housing subdivision. At some point in the process, one block of new houses have been
+// completed, while the rest of the subdivision remains unbuilt.  Partial posting allows the user
+// to post the completed work, while leaving not yet constructed features in the version to be
+// posted later. Partial posting requires a branch-versioned feature service using ArcGIS
+// Enterprise 10.9 and higher
 
 // Specify a set of features that were constructed
 QueryFilter constructedFilter = new QueryFilter()
 {
   WhereClause = "ConstructedStatus = 'True'"
 };
-// This selection represents the inserts and updates to the support structure feature class that we wish to post
-using (Selection constructedSupportStructures = supportStructureFeatureClass.Select(constructedFilter, SelectionType.ObjectID, SelectionOption.Normal))
-{ 
-  // Specifying which feature deletions you wish to post is slightly trickier, since you cannot issue a query to fetch a set of deleted features
-  // Instead, a list of ObjectIDs must be used
-  using (Selection deletedSupportStructures = supportStructureFeatureClass.Select(null, SelectionType.ObjectID, SelectionOption.Empty))
+// This selection represents the inserts and updates to the support
+// structure feature class that we wish to post
+using (Selection constructedSupportStructures = 
+    supportStructureFeatureClass.Select(
+      constructedFilter, SelectionType.ObjectID, SelectionOption.Normal))
+{
+  // Specifying which feature deletions you wish to post is slightly trickier, since you cannot issue
+  // a query to fetch a set of deleted features Instead, a list of ObjectIDs must be used
+  using (Selection deletedSupportStructures = supportStructureFeatureClass.Select(
+                                      null, SelectionType.ObjectID, SelectionOption.Empty))
   {
-    deletedSupportStructures.Add(deletedSupportStructureObjectIDs);  // deletedSupportStructureObjectIDs is defined as List<long>
+    deletedSupportStructures.Add(deletedSupportStructureObjectIDs);  //deletedSupportStructureObjectIDs is
+                                                                     //defined as List<long>
 
     //Perform the reconcile with partial post
-    
-    ReconcileDescription reconcileDescription = new ReconcileDescription();
-    reconcileDescription.ConflictDetectionType = ConflictDetectionType.ByColumn;
-    reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue;
-    reconcileDescription.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
-    reconcileDescription.PartialPostSelections = new List<Selection>() { constructedSupportStructures, deletedSupportStructures };
-    reconcileDescription.WithPost = true;
+    //At 2.x - 
+    //ReconcileDescription reconcileDescription = new ReconcileDescription();
+    //reconcileDescription.ConflictDetectionType = ConflictDetectionType.ByColumn;
+    //reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue;
+    //reconcileDescription.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
+    //reconcileDescription.PartialPostSelections = new List<Selection>() { constructedSupportStructures, deletedSupportStructures };
+    //reconcileDescription.WithPost = true;
 
-    ReconcileResult reconcileResult = designVersion.Reconcile(reconcileDescription);
+    //ReconcileResult reconcileResult = designVersion.Reconcile(reconcileDescription);
+
+    var reconcileOptions = new ReconcileOptions();//reconcile against Default
+    reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByColumn;
+    reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue;
+    reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
+
+    var postOptions = new PostOptions();//post against Default
+    postOptions.PartialPostSelections = new List<Selection>() { 
+                    constructedSupportStructures, deletedSupportStructures };
+    postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;
+
+    var reconcileResult = designVersion.Reconcile(reconcileOptions, postOptions);
+
+    //TODO process result(s)
   }
 }
+
 ```
   
 
@@ -2212,7 +2405,7 @@ FieldDescription inspectionNotesFieldDescription = FieldDescription.CreateString
 inspectionNotesFieldDescription.AliasName = "Inspection Notes";
 
 // Assemble a list of all of our field descriptions
-List<FieldDescription> fieldDescriptions = new List<FieldDescription>() 
+List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
   { globalIDFieldDescription, objectIDFieldDescription, inspectionDateFieldDescription, inspectionResultsFieldDescription, inspectionNotesFieldDescription };
 
 // Create a TableDescription object to describe the table to create
@@ -2267,7 +2460,8 @@ ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spa
 ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
 
 // Create a FeatureClassDescription object to describe the feature class to create
-FeatureClassDescription featureClassDescription = new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
+FeatureClassDescription featureClassDescription = 
+  new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
 
 // Create a SchemaBuilder object
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
@@ -2316,6 +2510,21 @@ schemaBuilder.Delete(featureClassDescription);
 
 // Execute the DDL
 bool success = schemaBuilder.Build();
+```
+  
+### Opens a memory geodatabase
+```cs
+// Connects to the default memory geodatabase, if exists otherwise throws exception
+MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
+
+// Alternatively, connects to memory geodatabase named as 'InterimMemoryGeodatabase'
+// MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties("InterimMemoryGeodatabase");
+
+// Opens the memory geodatabase
+using (Geodatabase geodatabase = new Geodatabase(memoryConnectionProperties))
+{
+  // Use memory geodatabase
+}
 
 ```
   
@@ -2348,10 +2557,12 @@ SchemaBuilder.DeleteGeodatabase(memoryConnectionProperties);
 ### Creating a File Geodatabase
 ```cs
 // Create a FileGeodatabaseConnectionPath with the name of the file geodatabase you wish to create
-FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
+FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = 
+  new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
 
 // Create and use the file geodatabase
-using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(fileGeodatabaseConnectionPath))
+using (Geodatabase geodatabase = 
+  SchemaBuilder.CreateGeodatabase(fileGeodatabaseConnectionPath))
 {
   // Create additional schema here
 }
@@ -2370,7 +2581,8 @@ SchemaBuilder.DeleteGeodatabase(fileGeodatabaseConnectionPath);
 ### Creating a Mobile Geodatabase
 ```cs
 // Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to create
-MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = 
+  new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
 
 // Create and use the mobile geodatabase
 using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(mobileGeodatabaseConnectionPath))
@@ -2383,7 +2595,8 @@ using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(mobileGeodataba
 ### Deleting a Mobile Geodatabase
 ```cs
 // Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to delete
-MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = 
+  new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
 
 // Delete the mobile geodatabase
 SchemaBuilder.DeleteGeodatabase(mobileGeodatabaseConnectionPath);
@@ -2393,14 +2606,14 @@ SchemaBuilder.DeleteGeodatabase(mobileGeodatabaseConnectionPath);
 ### Creating a Range domain
 ```cs
 // Create a range description with minimum value = 0 and maximum value = 1000
-RangeDomainDescription rangeDomainDescriptionMinMax = new RangeDomainDescription("RangeDomain_0_1000", 
-  FieldType.Integer, 0, 1000) 
-  { Description = "Domain value ranges from 0 to 1000" };
+RangeDomainDescription rangeDomainDescriptionMinMax = new RangeDomainDescription("RangeDomain_0_1000",
+  FieldType.Integer, 0, 1000)
+{ Description = "Domain value ranges from 0 to 1000" };
 
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
 // Create  a range domain 
-schemaBuilder.Create(rangeDomainDescriptionMinMax); 
+schemaBuilder.Create(rangeDomainDescriptionMinMax);
 schemaBuilder.Build();
 
 ```
@@ -2409,7 +2622,7 @@ schemaBuilder.Build();
 ```cs
 // Create a CodedValueDomain description for water pipes
 CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
-  new SortedList<object, string> { { "Copper", "C_1" }, 
+  new SortedList<object, string> { { "Copper", "C_1" },
     { "Steel", "S_2" } })
 {
   SplitPolicy = SplitPolicy.Duplicate,
@@ -2431,7 +2644,8 @@ schemaBuilder.Build();
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
 // Create a FeatureDataset named as 'Parcel Information'
-FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription("Parcel_Information", SpatialReferences.WGS84);
+FeatureDatasetDescription featureDatasetDescription = 
+  new FeatureDatasetDescription("Parcel_Information", SpatialReferences.WGS84);
 schemaBuilder.Create(featureDatasetDescription);
 
 // Build status
@@ -2450,7 +2664,8 @@ if (!buildStatus)
 // Deleting a FeatureDataset named as 'Parcel_Information'
 
 FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("Parcel_Information");
-FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetDefinition);
+FeatureDatasetDescription featureDatasetDescription = 
+  new FeatureDatasetDescription(featureDatasetDefinition);
 
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
@@ -2467,15 +2682,16 @@ schemaBuilder.Build();
 string originalDatasetName = "Parcel_Information";
 string datasetRenameAs = "Parcel_Information_With_Tax_Jurisdiction";
 
-FeatureDatasetDefinition originalDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>(originalDatasetName);
-FeatureDatasetDescription originalFeatureDatasetDescription = new FeatureDatasetDescription(originalDatasetDefinition);
+FeatureDatasetDefinition originalDatasetDefinition = 
+  geodatabase.GetDefinition<FeatureDatasetDefinition>(originalDatasetName);
+FeatureDatasetDescription originalFeatureDatasetDescription = 
+  new FeatureDatasetDescription(originalDatasetDefinition);
 
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
 // Rename the existing FeatureDataset, 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
 schemaBuilder.Rename(originalFeatureDatasetDescription, datasetRenameAs);
 schemaBuilder.Build();
-
 ```
   
 ### Creating a FeatureDataset with a FeatureClass in one operation
@@ -2492,32 +2708,31 @@ FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescript
 FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
 
 // Create a FeatureClass description
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName, 
+FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName,
   new List<FieldDescription>()
   {
     new FieldDescription("Id", FieldType.Integer),
     new FieldDescription("Address", FieldType.String)
-  }, 
+  },
   new ShapeDescription(GeometryType.Point, SpatialReferences.WGS84));
 
-  // Create a FeatureClass inside a FeatureDataset
-  FeatureClassToken featureClassToken = schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), featureClassDescription);
+// Create a FeatureClass inside a FeatureDataset
+FeatureClassToken featureClassToken = schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), featureClassDescription);
 
-  // Build status
-  bool buildStatus = schemaBuilder.Build();
+// Build status
+bool buildStatus = schemaBuilder.Build();
 
-  // Build errors
-  if (!buildStatus)
-  {
-    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-  }
+// Build errors
+if (!buildStatus)
+{
+  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+}
 
 ```
   
 ### Creating a FeatureClass in existing FeatureDataset
 ```cs
 // Creating a FeatureClass named as 'Tax_Jurisdiction' in existing FeatureDataset with name 'Parcels_Information'
-
 string featureDatasetName = "Parcels_Information";
 string featureClassName = "Tax_Jurisdiction";
 
@@ -2545,7 +2760,6 @@ if (!buildStatus)
 {
   IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
 }
-
 ```
   
 ### Adding a FeatureClass to a FeatureDataset
@@ -2604,7 +2818,8 @@ schemaBuilder.Build();
 string featureClassName = "Parcels";
 
 FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
-FeatureClassDescription originalFeatureClassDescription = new FeatureClassDescription(originalFeatureClassDefinition);
+FeatureClassDescription originalFeatureClassDescription = new 
+   FeatureClassDescription(originalFeatureClassDefinition);
 
 // The four new fields to add on the 'Parcels' FeatureClass
 FieldDescription globalIdField = FieldDescription.CreateGlobalIDField();
@@ -2612,7 +2827,7 @@ FieldDescription parcelIdDescription = new FieldDescription("Parcel_ID", FieldTy
 FieldDescription taxCodeDescription = FieldDescription.CreateIntegerField("Tax_Code");
 FieldDescription addressDescription = FieldDescription.CreateStringField("Parcel_Address", 150);
 
-List<FieldDescription> fieldsToAdd = new List<FieldDescription> { globalIdField, parcelIdDescription, 
+List<FieldDescription> fieldsToAdd = new List<FieldDescription> { globalIdField, parcelIdDescription,
   taxCodeDescription, addressDescription };
 
 // Add new fields on the new FieldDescription list
@@ -2646,7 +2861,8 @@ string featureClassName = "Pipes";
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
 // Create a CodedValueDomain description for water pipes
-CodedValueDomainDescription pipeDomainDescription = new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
+CodedValueDomainDescription pipeDomainDescription = 
+  new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
   new SortedList<object, string> { { "Copper", "C_1" },
     { "Steel", "S_2" } })
 {
@@ -2666,14 +2882,16 @@ FieldDescription domainFieldDescription = new FieldDescription("PipeType", Field
 
 //Retrieve existing information for 'Pipes' FeatureClass
 FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
-FeatureClassDescription originalFeatureClassDescription = new FeatureClassDescription(originalFeatureClassDefinition);
+FeatureClassDescription originalFeatureClassDescription = 
+  new FeatureClassDescription(originalFeatureClassDefinition);
 
 // Add domain field on existing fields
 List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions) { domainFieldDescription };
 
 // Create a new description with updated fields for 'Pipes' FeatureClass 
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(originalFeatureClassDescription.Name, modifiedFieldDescriptions,
-  originalFeatureClassDescription.ShapeDescription);
+FeatureClassDescription featureClassDescription = 
+  new FeatureClassDescription(originalFeatureClassDescription.Name, modifiedFieldDescriptions,
+                                 originalFeatureClassDescription.ShapeDescription);
 
 // Update the 'Pipes' FeatureClass with domain field
 schemaBuilder.Modify(featureClassDescription);
@@ -2711,9 +2929,9 @@ FieldDescription taxFieldDescription = new FieldDescription(taxCodeField);
 FieldDescription parcelAddressFieldDescription = new FieldDescription(parcelAddressField);
 
 // Fields to retain in modified table
-List<FieldDescription> fieldsToBeRetained =new List<FieldDescription>()
+List<FieldDescription> fieldsToBeRetained = new List<FieldDescription>()
 {
-  taxFieldDescription, parcelAddressFieldDescription 
+  taxFieldDescription, parcelAddressFieldDescription
 };
 
 // New description of the 'Parcels' table with the 'Tax_Code' and 'Parcel_Address' fields
@@ -2941,7 +3159,7 @@ CIMMaplexGeneralPlacementProperties generalPlacementProperties = new CIMMaplexGe
     R = 255,
     G = 0,
     B = 0,
-    Alpha = 0.5f 
+    Alpha = 0.5f
   }
 };
 
@@ -3110,7 +3328,8 @@ using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenD
 {
 
   // Create Feature dataset description
-  FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetName, existingAnnotationFeatureClass.GetDefinition().GetSpatialReference());
+  FeatureDatasetDescription featureDatasetDescription = 
+    new FeatureDatasetDescription(featureDatasetName, existingAnnotationFeatureClass.GetDefinition().GetSpatialReference());
 
   // Add the creation of the Places dataset to DDL task
   FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
@@ -3124,7 +3343,7 @@ using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenD
   };
 
   // Add the creation of the Cities annotation feature class inside Places feature dataset
-  schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken) , annotationFeatureClassDescription);
+  schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), annotationFeatureClassDescription);
 
   // Execute the DDL
   bool success = schemaBuilder.Build();

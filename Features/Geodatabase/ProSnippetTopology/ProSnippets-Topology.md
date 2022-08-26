@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Topology  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -45,7 +45,8 @@ private void ProcessDefinition(Geodatabase geodatabase, Topology topology)
     OutputDefinition(geodatabase, definitionViaTopology);
   }
 
-  using (TopologyDefinition definitionViaGeodatabase = geodatabase.GetDefinition<TopologyDefinition>("Backcountry_Topology"))
+  using (TopologyDefinition definitionViaGeodatabase = 
+    geodatabase.GetDefinition<TopologyDefinition>("Backcountry_Topology"))
   {
     OutputDefinition(geodatabase, definitionViaGeodatabase);
   }
@@ -368,9 +369,12 @@ public void FindClosestElement()
 
       double searchRadius = 1.0;
 
-      TopologyElement topologyElementViaCampsites12 = topologyGraph.FindClosestElement<TopologyElement>(queryPointViaCampsites12, searchRadius);
+      TopologyElement topologyElementViaCampsites12 = 
+          topologyGraph.FindClosestElement<TopologyElement>(
+                    queryPointViaCampsites12, searchRadius);
 
-      System.Diagnostics.Debug.Assert(topologyElementViaCampsites12 != null, "There should be a topology element corresponding to 'queryPointViaCampsites12' within the 'searchRadius' units.");
+      System.Diagnostics.Debug.Assert(
+        topologyElementViaCampsites12 != null, "There should be a topology element corresponding to 'queryPointViaCampsites12' within the 'searchRadius' units.");
 
       IReadOnlyList<FeatureInfo> parentFeatures = topologyElementViaCampsites12.GetParentFeatures();
 
