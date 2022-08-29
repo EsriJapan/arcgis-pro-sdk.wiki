@@ -1,32 +1,32 @@
-### [Home](../wiki)
+### [Home (_ja)](../wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
-* [ProSnippets](ProSnippets)  
+* [ProSnippets (_ja)](ProSnippets)  
 
 ### Developing with ArcGIS Pro
 
-* [Overview of the ArcGIS Pro SDK](Home#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.0](Home#whats-new-for-developers-at-30)
-* [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
-* [Release notes](Home#release-notes)
-* [Resources](Home#resources)
+* [Overview of the ArcGIS Pro SDK (_ja)](Home#arcgis-pro-sdk-の概要)
+* [What's New for Developers at 3.0 (_ja)](Home#30-での開発者向けの新機能)
+* [Installing ArcGIS Pro SDK for .NET (_ja)](Home#arcgis-pro-sdk-for-net-のインストール)
+* [Release notes (_ja)](Home#リリースノート)
+* [Resources (_ja)](Home#開発リソース)
 * [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
-* [ProSnippets](ProSnippets)  
-* [ArcGIS Pro API](Home#arcgis-pro-api) 
-* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
+* [ProSnippets (_ja)](ProSnippets)  
+* [ArcGIS Pro API (_ja)](Home#arcgis-pro-api) 
+* [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
 
-* [ProConcepts: 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide)
+* [ProConcepts: 3.0 Migration Guide (_ja)](ProConcepts-3.0-Migration-Guide)
 
 --------------------------
 
 ### Framework
 
-* [ProSnippets: Framework](ProSnippets-Framework)
-* [ProSnippets: DAML](ProSnippets-DAML)
-* [ProConcepts: Framework](ProConcepts-Framework)
-* [ProConcepts: Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
+* [ProSnippets: Framework (_ja)](ProSnippets-Framework)
+* [ProSnippets: DAML (_ja)](ProSnippets-DAML)
+* [ProConcepts: Framework (_ja)](ProConcepts-Framework)
+* [ProConcepts: Asynchronous Programming in ArcGIS Pro (_ja)](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
@@ -37,25 +37,25 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
-* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
-* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+* [ProGuide: Installation and Upgrade (_ja)](ProGuide-Installation-and-Upgrade)
+* [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
-* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
+* [ProGuide: Diagnosing ArcGIS Pro Add-ins (_ja)](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
 * [ProGuide: Regression Testing](ProGuide-Regression-Testing)
 
  
 &nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
 
-* [ProConcepts: Configurations](ProConcepts-Configurations)
-* [ProGuide: Configurations](ProGuide-Configurations)
+* [ProConcepts: Configurations (_ja)](ProConcepts-Configurations)
+* [ProGuide: Configurations (_ja)](ProGuide-Configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
-* [ProGuide: The Ribbon, Tabs and Groups](ProGuide-Ribbon-Tabs-and-Groups)
-* [ProGuide: Buttons](ProGuide-Buttons)
-* [ProGuide: Label Controls](ProGuide-Label-Controls)
+* [ProGuide: The Ribbon, Tabs and Groups (_ja)](ProGuide-Ribbon-Tabs-and-Groups)
+* [ProGuide: Buttons (_ja)](ProGuide-Buttons)
+* [ProGuide: Label Controls (_ja)](ProGuide-Label-Controls)
 * [ProGuide: Checkboxes](ProGuide-Checkboxes)
 * [ProGuide: Edit Boxes](ProGuide-Edit-Boxes)
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
@@ -116,8 +116,8 @@
 ### Geodatabase
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
-* [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
-* [ProConcepts: DDL](ProConcepts-DDL)
+* [ProConcepts: Geodatabase (_ja)](ProConcepts-Geodatabase)
+* [ProConcepts: DDL (_ja)](ProConcepts-DDL)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
 
@@ -282,4 +282,4 @@
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 * [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [FAQ](FAQ)
-* [Dev Summit Tech Sessions](tech-sessions)
+* [Dev Summit Tech Sessions (_ja)](tech-sessions)
