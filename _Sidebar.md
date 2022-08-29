@@ -5,14 +5,14 @@
 
 ### Developing with ArcGIS Pro
 
-* [Overview of the ArcGIS Pro SDK (_ja)](Home#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.0 (_ja)](Home#30-での開発者向けの新機能)
-* [Installing ArcGIS Pro SDK for .NET (_ja)](Home#arcgis-pro-sdk-for-net-のインストール)
-* [Release notes (_ja)](Home#リリースノート)
-* [Resources (_ja)](Home#開発リソース)
+* [Overview of the ArcGIS Pro SDK (_ja)](#arcgis-pro-sdk-の概要)
+* [What's New for Developers at 3.0 (_ja)](#30-での開発者向けの新機能)
+* [Installing ArcGIS Pro SDK for .NET (_ja)](#arcgis-pro-sdk-for-net-のインストール)
+* [Release notes (_ja)](#リリースノート)
+* [Resources (_ja)](#開発リソース)
 * [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
 * [ProSnippets (_ja)](ProSnippets)  
-* [ArcGIS Pro API (_ja)](Home#arcgis-pro-api) 
+* [ArcGIS Pro API (_ja)](#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
