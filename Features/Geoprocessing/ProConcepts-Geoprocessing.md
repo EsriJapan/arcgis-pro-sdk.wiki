@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/20/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -91,7 +91,11 @@ var long_tool_name = System.IO.Path.Combine(path, "Answer");
 ```
 
 ### Create the array of parameter values 
-Use the MakeValueArray method to create an array to be passed to the ExecuteToolAsync method. Using MakeValueArray ensures that the parameter values are properly handled by ExecuteToolAsync. The following is a code example of creating an array of parameter values:
+Use the MakeValueArray method to create an array to be passed to the ExecuteToolAsync method. Using MakeValueArray ensures that the parameter values are properly handled by ExecuteToolAsync. 
+
+Many parameters are specified as strings, including the paths to input and output datasets. The catalog path of any dataset or workspace can be specified like the following: C:/data/Redlands.gdb/Streets. Additionally you can use data stored in memory using a path like the following: memory/CensusBlocks. [Learn more about memory data and geoprocessing](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/modelbuilder/the-in-memory-workspace.htm)
+
+The following is a code example of creating an array of parameter values:
 
 ```csharp
 // the tool to be executed has workspace as first parameter
@@ -185,12 +189,28 @@ In many scenarios, passing a Layer, geometry created while interacting with the 
 * ArcGIS.Core.Data.Dataset – Table, FeatureClass
 
 ```csharp
+
+string tool1 = "analysis.Buffer";
+
+// create multipoints
+List<MapPoint> list = new List<MapPoint>();
+list.Add(MapPointBuilderEx.CreateMapPoint(1.0, 1.0));
+list.Add(MapPointBuilderEx.CreateMapPoint(1.0, 2.0));
+Multipoint multiPoint = MultipointBuilderEx.CreateMultipoint(list);
+
+var args = await QueuedTask.Run(() =>
+{
+  return Geoprocessing.MakeValueArray(multiPoint, "memory\\Buffers", "800 meters");
+});
+
 // example of using ArcGIS.Core.Geometry.SpatialReference object
 var spatial_ref = await QueuedTask.Run(() => {
     return SpatialReferenceBuilder.CreateSpatialReference(3857);
 });
-// call MakeValueArray on spatial_ref so that ExecuteToolAsync can internally use the object
-var sr_param = Geoprocessing.MakeValueArray(spatial_ref);
+// call MakeEnvironmentArray on spatial_ref so that ExecuteToolAsync can internally use the object
+var env = Geoprocessing.MakeEnvironmentArray(outputCoordinateSystem: spatial_ref);
+
+Geoprocessing.ExecuteToolAsync(tool1, args, env);
 ```
 
 ##### Decide which ExecuteToolAsync to use
@@ -261,7 +281,7 @@ protected override async void OnClick()
 
 Creating your own geoprocessing custom tool using .NET is no longer available. However, you can create your custom tool in Python leveraging the power of an ArcPy package. You can also create a model by knitting together a series of systems tools and calling the model tool in .NET.
 
-Pass the full path of the script tool or model. Follow the preparatory steps previously described. Be sure to get the tool's syntax from its documentation.
+Pass the full path or the relative path of the script tool or model. Follow the preparatory steps previously described. Be sure to get the tool's syntax from its documentation.
 
 ```csharp
 // get the model tool's parameter syntax from the model's help 
@@ -270,6 +290,7 @@ string buff_dist_field = "Distance";   // use the distance values from a field n
 string input_vegetation = @"C:\data\Input.gdb\vegtype";
 string output_data = @"C:\data\Output.gdb\ClippedFC2";
 
+// the tool path can also be a relative path such as tool_path = @"Default.atbx\Script"
 string tool_path = @"C:\data\CompletedModels.tbx\ExtractVegetationforProposedRoads";
 
 var args = Geoprocessing.MakeValueArray(input_roads, buff_dist_field, input_vegetation, output_data);
@@ -309,7 +330,6 @@ var param_values = Geoprocessing.MakeValueArray(input_points, output_polys, buff
 
 Geoprocessing.OpenToolDialog("analysis.Buffer", param_values);
 ```
-
 This code opens the Buffer dialog with the first two parameter values filled in:
 ```cs
 
@@ -353,7 +373,11 @@ In this example, the tool parameters are configured on the QueuedTask and passed
  Geoprocessing.OpenToolDialog("analysis.Buffer", val_array, null, false);
 
 ```
-
+This code opens a script tool using a relative tool path
+```cs
+string tool_path = @"Default.atbx\Script";
+Geoprocessing.OpenToolDialogAsync(tool_path );
+```
 ## After execution of the geoprocessing tools is complete
 You can determine whether the execution was successful or not by examining the IGPResult object. The following code checks whether the execution failed by checking if gp_result.IsFailed is true or not. 
 
@@ -365,6 +389,48 @@ You can get the geoprocessing messages from the result object as shown below:
 Geoprocessing.ShowMessageBox(gp_result.Messages, "GP Messages", 
                 gp_result.IsFailed ? GPMessageBoxStyle.Error : GPMessageBoxStyle.Default);
 ```
+#### Accessing geoprocessing history item
+IGPHistoryItem is used to access Geoprocessing History in a project. There are three properties can be obtained: ToolPath, GPResult, TimeStamp for the Geoprocessing History. 
+```csharp
+// Open a project with data inside
+string openProjectPath = @"D\DATA"\IGPHistoryItemTestProject\IGPHistoryItemTestProject.aprx";
+await Project.OpenAsync(openProjectPath); 
+
+// Run  the Geoprocessing tool using the data in the project, remember to use GPExecuteToolFlags.AddToHistory to add the execution messages to History
+MapProjectItem mapProjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map", StringComparison.CurrentCultureIgnoreCase));
+var map = await QueuedTask.Run(() => mapProjItem.GetMap());
+var ftrLayer = map.Layers[0] as FeatureLayer;
+string tool1 = "management.GetCount";     
+var args1 = Geoprocessing.MakeValueArray(ftrLayer);
+var env = Geoprocessing.MakeEnvironmentArray(overwriteoutput: true);          
+GPExecuteToolFlags executeFlags = GPExecuteToolFlags.AddToHistory;
+var t = await Geoprocessing.ExecuteToolAsync(tool1, args1,env,null,null,executeFlags);
+
+// Get the IGPHistoryItem and its properties
+String hitemID="";
+String hitemToolPath="" ;
+IGPResult hitemGPResult=null;
+DateTime hitemTimeStamp;
+
+foreach (var hitem in hisItems)
+{
+    // common IGPHistoryItem and Item properties
+    hitemID = (hitem as Item).ID;
+    hitemToolPath = hitem.ToolPath;
+    hitemGPResult = hitem.GPResult;
+    hitemTimeStamp = hitem.TimeStamp;
+}
+## Handle Geoprocessing event
+ArcGIS.Desktop.Core.Events.GPExecuteToolEvent and GPExecuteToolEventArgs can be used to handle Geoprocessing event. 
+```csharp
+ArcGIS.Desktop.Core.Events.GPExecuteToolEvent.Subscribe(e =>
+            {
+                string id = e.ID;                   // Same as history ID
+                if (e.IsStarting == false)  // Execute completed
+                    _ = e.GPResult.ReturnValue;
+                System.Windows.MessageBox.Show("event triggered.");
+            });
+var t = await Geoprocessing.ExecuteToolAsync("management.GetCount", Core.Geoprocessing.Geoprocessing.MakeValueArray(@"c:\shape_file.shp"));
 
 ## Running ArcPy Python from Pro Addin
 The test1.py script (in C:\scripts folder) runs a geoprocessing tool and returns messages as a string. In .NET, you can intercept that value and use it. This mechanism offers a way to implement workflows in a simpler, yet powerful ArcPy module's methods and functions, and use them in .NET.

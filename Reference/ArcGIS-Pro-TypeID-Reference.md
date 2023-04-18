@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/8/2022
-ArcGIS Pro:    3.0
+Date:          2/8/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -64,6 +64,7 @@ Visual Studio: 2022
 <tr><td>egdb_cdw_table</td><td>EGDB, Table, AddToMap</td></tr>
 <tr><td>egdb_db_table</td><td>EGDB, Table, AddToMap</td></tr>
 <tr><td>egdb_fc_annotation</td><td>EGDB, Annotation, FeatureClass</td></tr>
+<tr><td>egdb_fc_catalog_dataset</td><td>EGDB, FeatureClass, CatalogDataset</td></tr>
 <tr><td>egdb_fc_cdw</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
 <tr><td>egdb_fc_db</td><td>UnspecifiedGeometry, EGDB, FeatureClass, General, AddToMap</td></tr>
 <tr><td>egdb_fc_dimension</td><td>EGDB, Dimension, FeatureClass</td></tr>
@@ -91,6 +92,7 @@ Visual Studio: 2022
 <tr><td>excel_table</td><td>Table, AddToMap</td></tr>
 <tr><td>fgdb_cadastral</td><td>FGDB, AddToMap, Container</td></tr>
 <tr><td>fgdb_fc_annotation</td><td>FGDB, Annotation, FeatureClass</td></tr>
+<tr><td>fgdb_fc_catalog_dataset</td><td>FGDB, FeatureClass, CatalogDataset</td></tr>
 <tr><td>fgdb_fc_dimension</td><td>FGDB, Dimension, FeatureClass</td></tr>
 <tr><td>fgdb_fc_general</td><td>UnspecifiedGeometry, FGDB, FeatureClass, General, AddToMap</td></tr>
 <tr><td>fgdb_fc_line</td><td>FGDB, Line, FeatureClass, AddToMap</td></tr>
@@ -107,9 +109,11 @@ Visual Studio: 2022
 <tr><td>fgdb_topology</td><td>FGDB, AddToMap</td></tr>
 <tr><td>fgdb_trace_network</td><td>FGDB, Network, AddToMap</td></tr>
 <tr><td>fgdb_utility_network</td><td>FGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
+<tr><td>file_000</td><td>File</td></tr>
 <tr><td>file_3ds</td><td>File</td></tr>
 <tr><td>file_aprx</td><td>File</td></tr>
 <tr><td>file_aptx</td><td>File</td></tr>
+<tr><td>file_asrx</td><td>File</td></tr>
 <tr><td>file_avi</td><td>File, Video</td></tr>
 <tr><td>file_bat</td><td>File</td></tr>
 <tr><td>file_bigdata</td><td>File, Workspace, BDC, DontBrowseFiles, Container</td></tr>
@@ -190,6 +194,8 @@ Visual Studio: 2022
 <tr><td>file_tpk</td><td>File, Package</td></tr>
 <tr><td>file_tpkx</td><td>File, Package</td></tr>
 <tr><td>file_ts</td><td>File, Video</td></tr>
+<tr><td>file_usdc</td><td>File</td></tr>
+<tr><td>file_usdz</td><td>File</td></tr>
 <tr><td>file_vtpk</td><td>File, Package</td></tr>
 <tr><td>file_wld</td><td>File</td></tr>
 <tr><td>file_wld3</td><td>File</td></tr>
@@ -197,6 +203,7 @@ Visual Studio: 2022
 <tr><td>file_xslt</td><td>File</td></tr>
 <tr><td>file_zip</td><td>File</td></tr>
 <tr><td>folder_general</td><td>Workspace, Container</td></tr>
+<tr><td>folder_wellknown</td><td>Workspace, Container</td></tr>
 <tr><td>folder_wellknownchild</td><td>Workspace, Container</td></tr>
 <tr><td>geoprocessing_gpk</td><td>Package</td></tr>
 <tr><td>geoprocessing_gpkx</td><td>Package</td></tr>
@@ -238,6 +245,7 @@ Visual Studio: 2022
 <tr><td>mfc_fc_polyline</td><td>File, MFC, FeatureClass, Line, AddToMap</td></tr>
 <tr><td>mfc_table</td><td>File, MFC, Table, AddToMap</td></tr>
 <tr><td>mgdb_fc_annotation</td><td>MGDB, Annotation, FeatureClass</td></tr>
+<tr><td>mgdb_fc_catalog_dataset</td><td>MGDB, FeatureClass, CatalogDataset</td></tr>
 <tr><td>mgdb_fc_dimension</td><td>MGDB, Dimension, FeatureClass</td></tr>
 <tr><td>mgdb_fc_general</td><td>UnspecifiedGeometry, MGDB, FeatureClass, General</td></tr>
 <tr><td>mgdb_fc_line</td><td>MGDB, Line, FeatureClass</td></tr>
@@ -271,11 +279,13 @@ Visual Studio: 2022
 <tr><td>portal_kml</td><td>Portal, KML</td></tr>
 <tr><td>portal_kmz</td><td>Portal, KML</td></tr>
 <tr><td>portal_knowledge_graph</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_collections_folder</td><td>Container</td></tr>
 <tr><td>portal_knowledge_graph_entity_type</td><td></td></tr>
 <tr><td>portal_knowledge_graph_folder</td><td>AddToMap, Container</td></tr>
 <tr><td>portal_knowledge_graph_investigation</td><td>AddToMap, Container</td></tr>
 <tr><td>portal_knowledge_graph_meta_folder</td><td>Container</td></tr>
 <tr><td>portal_knowledge_graph_meta_provenance_type</td><td></td></tr>
+<tr><td>portal_knowledge_graph_queryDefinitions_folder</td><td>Container</td></tr>
 <tr><td>portal_knowledge_graph_relationship_type</td><td></td></tr>
 <tr><td>portal_livingatlas</td><td>Portal</td></tr>
 <tr><td>portal_lpk</td><td>Portal, Layer, Package, AddToMap</td></tr>
@@ -535,6 +545,7 @@ Visual Studio: 2022
 <tr><td>serverConnection_wfs</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
 <tr><td>serverConnection_wms</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
 <tr><td>serverConnection_wmts</td><td>ServerConnection, DontBrowseFiles, Container</td></tr>
+<tr><td>service_catalog_dataset</td><td>Service, FeatureService, AddToMap, Container</td></tr>
 <tr><td>service_definition_sd</td><td>Service</td></tr>
 <tr><td>service_feature</td><td>Service, FeatureService, AddToMap, Container</td></tr>
 <tr><td>service_geocoding</td><td>Service</td></tr>
@@ -614,6 +625,9 @@ Visual Studio: 2022
 <tr><td>toolbox_fgdb</td><td>Tool, Toolbox, FGDB, DontBrowseFiles, Container</td></tr>
 <tr><td>toolbox_pyt</td><td>Tool, Toolbox, DontBrowseFiles, Container</td></tr>
 <tr><td>toolset</td><td>Tool, Toolbox, Container</td></tr>
+<tr><td>trajectory_dataset_egdb</td><td>EGDB, Dataset, Trajectory</td></tr>
+<tr><td>trajectory_dataset_fgdb</td><td>FGDB, Dataset, Trajectory</td></tr>
+<tr><td>trajectory_dataset_general</td><td>General, Dataset, Trajectory</td></tr>
 <tr><td>variableList_variablelist</td><td>File</td></tr>
 <tr><td>xml_file</td><td>File</td></tr>
 </table>

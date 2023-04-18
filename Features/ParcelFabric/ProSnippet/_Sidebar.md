@@ -2,6 +2,7 @@
 
 ### ProSnippets: ParcelFabric
 
+* [Add a Parcel Layer to the map](ProSnippets-ParcelFabric#add-a-parcel-layer-to-the-map)<br>
 * [Get the active record](ProSnippets-ParcelFabric#get-the-active-record)<br>
 * [Set the active record](ProSnippets-ParcelFabric#set-the-active-record)<br>
 * [Create a new record](ProSnippets-ParcelFabric#create-a-new-record)<br>
@@ -21,4 +22,5 @@
 * [Get parcel type feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-parcel-type-feature-classes-from-the-parcel-fabric-dataset)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
 * [Get parcel fabric from table](ProSnippets-ParcelFabric#get-parcel-fabric-from-table)<br>
+* [Check if layer is controlled by parcel fabric](ProSnippets-ParcelFabric#check-if-layer-is-controlled-by-parcel-fabric)<br>
 

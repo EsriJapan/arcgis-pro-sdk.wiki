@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -867,8 +867,9 @@ For a quick reference, think of a degenerate segment this way:
     * Exterior rings are clockwise and interior rings (holes) are counterclockwise. The order of the rings doesn’t matter.
     * If a ring touches another ring, it does so at a finite number of points.
     * If a ring is self-tangent, it does so at a finite number of points, and there are vertices at those points.
-    * All segments have length > the xy-tolerance of the spatial reference. 
-    * Vertices are either exactly coincident or further than the xy-tolerance from each other. 
+    * All segments have length >= 2 * sqrt(2) * xy-tolerance of the spatial reference. 
+    * Vertices are either exactly coincident or the distance between them is >= 2 * sqrt(2) * xy-tolerance from each other. 
+    * If a vertex is not the boundary point of a segment, then the distance between it and any segment is >= sqrt(2) * xy-tolerance.
     * Each ring has at least three non-equal vertices.
     * No empty rings.
 
@@ -938,20 +939,20 @@ In order to project the z-coordinates of a geometry, the input and output spatia
 Some transformations require grid files that are not installed by default and require a separate installation. Download the "ArcGIS Pro Coordinate Systems Data" setup from [my.esri.com](http://my.esri.com/) and choose which grid files to install. 
 
 #### Modifications to the ArcGIS.Core.Geometry namespace
-To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and you must call the ```GeometryEngine.Instance.ProjectEx``` method and pass a ProjectionTransformation object.
+To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and you must call the `GeometryEngine.Instance.ProjectEx` method and pass a `ProjectionTransformation` object.
 
-Two new classes have been added to the ```ArcGIS.Core.Geometry``` namespace, ```HVDatumTransformation``` and ```CompositeHVDatumTransformation```. A ```CompositeHVDatumTransformation``` contains one or more ```HVDatumTransformation``` objects. Either a ```HVDatumTransformation``` or a ```CompositeHVDatumTransformation``` can be used to create a ```ProjectionTransformation``` object which is then passed to the ```GeometryEngine.Instance.ProjectEx``` method. 
+Two new classes have been added to the `ArcGIS.Core.Geometry` namespace, `HVDatumTransformation` and `CompositeHVDatumTransformation`. A `CompositeHVDatumTransformation` contains one or more `HVDatumTransformation` objects. Either a `HVDatumTransformation` or a `CompositeHVDatumTransformation` can be used to create a `ProjectionTransformation` object which is then passed to the `GeometryEngine.Instance.ProjectEx` method. 
 
-If the required transformation is unknown, create the ```ProjectionTransformation``` from the input and output spatial references and, possibly, an extent of interest. A default transformation is selected based on the spatial references and extent of interest.
+If the required transformation is unknown, call `ProjectionTransformation.CreateWithVertical` to create the `ProjectionTransformation` from the input and output spatial references and, possibly, an extent of interest. A default transformation is selected based on the spatial references and extent of interest.
 
 #### Example 1
-**Project a z-enabled polyline, i.e. its ```HasZ``` property is true, and the vertical transformation is known.**<br>
+**Project a z-enabled polyline, i.e. its `HasZ` property is true, and the vertical transformation is known.**<br>
 Suppose there is a polyline in the Pacific Ocean using the horizontal coordinate system WGS 84 and the vertical coordinate system EGM 84. You want to project the polyline to the NAD 83 horizontal coordinate system and NAD 83 PA 11 vertical coordinate system. 
 
 ![Example 1 Polyline to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
 
 The transformations to use are specified in the instructions. 
-Use the inverse of ```WGS_1984_To_EGM_1984_Geoid_1``` and the forward transformation ```WGS_1984_(ITRF08)_To_NAD_1983_PA11```. 
+Use the inverse of `WGS_1984_To_EGM_1984_Geoid_1` and the forward transformation `WGS_1984_(ITRF08)_To_NAD_1983_PA11`. 
 
 Here is a code sample to perform the projection.
 
@@ -1019,6 +1020,132 @@ Output polyline:
 ```
 
 #### Example 2
+**Project a z-enabled polygon, i.e. its `HasZ` property is true, and you want the software to pick the best transformation by using the `ProjectionTransformation.CreateWithVertical` method.** <br>
+Suppose there is a polygon in Redlands, CA using the horizontal coordinate system NAD 83 horizontal and vertical coordinate systems. You want to project the polygon to the WGS 84 horizontal and vertical coordinate systems. To perform the projection, call `ProjectionTransformation.CreateWithVertical`, and the software will pick the best horizontal-vertical transformation based on the spatial references. Optionally, an envelope representing the extent of interest can be supplied to get a more relevant transformation based on the data.
+
+![Example 2 Polygon to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonRedlands.jpg)
+
+Here is a code sample to perform the projection.
+```c#
+
+// Create the input spatial reference with horizontal GCS_North_American_1983, vertical NAD_1983
+SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4269, 115702);
+
+// Create the output spatial reference with horizontal GCS_WGS_1984, vertical WGS_1984
+SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 115700);
+
+// Create a projection transformation from the spatial references. The software will pick the best
+// horizontal-vertical transformation for the spatial references.
+ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateWithVertical(inSR, outSR);
+
+// Check which transformation was chosen
+CompositeHVDatumTransformation chvTransformation = projectionTransformation.Transformation as CompositeHVDatumTransformation;
+int numTransformations = chvTransformation.Count; // numTransformations = 1
+HVDatumTransformation hvTransformation = chvTransformation.Transformations[0];
+string name = hvTransformation.Name; // name = "NAD_1983_To_WGS_1984_1"
+int wkid = hvTransformation.Wkid; // wkid = 1188
+bool isForward = hvTransformation.IsForward; // isForward = true
+
+// Create the polygon to project
+Coordinate3D[] coordinates = new Coordinate3D[]
+{
+  new Coordinate3D(-117.19561775, 34.06158972, 100),
+  new Coordinate3D(-117.19359293, 34.06162097, 90),
+  new Coordinate3D(-117.19358417, 34.06105325, 110),
+  new Coordinate3D(-117.19560899, 34.06102201, 80)
+};
+
+Polygon polygon = PolygonBuilderEx.CreatePolygon(coordinates, inSR);
+
+// Now project the polygon. Call ProjectEx to transform the z-coordinates as well as the xy-coordinates.
+Polygon projectedPolygon = GeometryEngine.Instance.ProjectEx(polygon, projectionTransformation) as Polygon;
+
+// Print the coordinates of the original and projected polygon
+Console.WriteLine("Using ProjectionTransformation from spatial references ...");
+Console.WriteLine("Input polygon: ");
+ReadOnlyPointCollection points = polygon.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+
+Console.WriteLine("");
+
+Console.WriteLine("Output polygon: ");
+points = projectedPolygon.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+
+Console.WriteLine("");
+
+// Create an envelope representing the extent of interest to use when creating the ProjectionTransformation
+// XMin = -118, YMin = 34, ZMin = 80, XMax = -117, YMax = 35, ZMax = 110
+Coordinate3D minCoordinate = new Coordinate3D(-118, 34, 80);
+Coordinate3D maxCoordinate = new Coordinate3D(-117, 35, 110);
+Envelope extentOfInterest = EnvelopeBuilderEx.CreateEnvelope(-120, 34, -117, 35);
+
+// Create the ProjectionTransformation using the extent of interest
+projectionTransformation = ProjectionTransformation.CreateWithVertical(inSR, outSR, extentOfInterest);
+
+// Check which transformation was chosen.
+chvTransformation = projectionTransformation.Transformation as CompositeHVDatumTransformation;
+numTransformations = chvTransformation.Count; // numTransformations = 1
+hvTransformation = chvTransformation.Transformations[0];
+name = hvTransformation.Name; // name = "WGS_1984_(ITRF00)_To_NAD_1983"
+wkid = hvTransformation.Wkid; // wkid = 108190
+isForward = hvTransformation.IsForward; // isForward = false
+
+// Now project the polygon. Call ProjectEx to transform the z-coordinates as well as the xy-coordinates.
+projectedPolygon = GeometryEngine.Instance.ProjectEx(polygon, projectionTransformation) as Polygon;
+
+// Print the coordinates of the original and projected polygon
+Console.WriteLine("Using ProjectionTransformation from spatial references with extent of interest ...");
+Console.WriteLine("Input polygon: ");
+points = polygon.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+
+Console.WriteLine("");
+
+Console.WriteLine("Output polygon: ");
+points = projectedPolygon.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+```
+
+Output from the code sample is the following:
+```
+Using ProjectionTransformation from spatial references ...
+Input polygon: 
+(-117.19561775, 34.06158972, 100)
+(-117.19359293, 34.06162097, 90)
+(-117.19358417, 34.06105325, 110)
+(-117.19560899, 34.06102201, 80)
+(-117.19561775, 34.06158972, 100)
+
+Output polygon: 
+(-117.19561775, 34.061589719124164, 99.99996719442285)
+(-117.19359293000001, 34.06162096912416, 89.99996719490018)
+(-117.19358417, 34.061053249124164, 109.9999671936136)
+(-117.19560899000001, 34.061022009124166, 79.99996719578466)
+(-117.19561775, 34.061589719124164, 99.99996719442285)
+
+Using ProjectionTransformation from spatial references with extent of interest ...
+Input polygon: 
+(-117.19561775, 34.06158972, 100)
+(-117.19359293, 34.06162097, 90)
+(-117.19358417, 34.06105325, 110)
+(-117.19560899, 34.06102201, 80)
+(-117.19561775, 34.06158972, 100)
+
+Output polygon: 
+(-117.19562975925349, 34.06159463605143, 99.26227334307153)
+(-117.19360493893622, 34.06162588618495, 89.26222252656491)
+(-117.19359617882895, 34.06105816608851, 109.26221116227481)
+(-117.19562099926547, 34.061026926018705, 79.26226200637458)
+(-117.19562975925349, 34.06159463605143, 99.26227334307153)
+```
+
+
+#### Example 3
 **Project only the z-coordinate of a point and the vertical transformation is unknown.**<br>
 In this case, let the system choose the best vertical transformation based on the input and output spatial references. 
 
@@ -1050,8 +1177,8 @@ Console.WriteLine("Input point: (" + point.X + ", " + point.Y + ", " + point.Z +
 Console.WriteLine("Output point: (" + projectedPoint.X + ", " + projectedPoint.Y + ", " + projectedPoint.Z + ")");
 ```
 
-```
 Output from the code sample is the following:
+```
 Input point: (50, 41, 10)
 Output point: (50, 41, 18)
 ```

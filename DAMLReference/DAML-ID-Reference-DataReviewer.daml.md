@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/8/2022
-ArcGIS Pro:    3.0
+Date:          2/8/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -55,25 +55,26 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 <tr><td><span title="esri_dataReviewer_addReviewerConnectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResourcesAdd32.png"></span></td><td>Name: Add Reviewer Results<br/>ID: esri_dataReviewer_addReviewerConnectionButton<br/>Condition: esri_datareviewer_reviewerWorkspaceCondition</td></tr>
 <tr><td><span title="esri_dataReviewer_batchJob_currentMapExtent"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksActivMap16.png"></span></td><td>Name: Active Map Extent<br/>ID: esri_dataReviewer_batchJob_currentMapExtent<br/>Condition: esri_dataReviewer_executeBatchJobCondition</td></tr>
 <tr><td><span title="esri_dataReviewer_batchJob_fullDatabase"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksFullDatabase32.png"></span></td><td>Name: Full Database<br/>ID: esri_dataReviewer_batchJob_fullDatabase<br/>Condition: esri_dataReviewer_executeBatchJobCondition</td></tr>
-<tr><td><span title="esri_dataReviewer_BatchJob_Remove"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_dataReviewer_BatchJob_Remove</td></tr>
+<tr><td><span title="esri_dataReviewer_BatchJob_Remove"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove From Project<br/>ID: esri_dataReviewer_BatchJob_Remove</td></tr>
 <tr><td><span title="esri_dataReviewer_batchJobAddToProjectButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>Name: Add To Project<br/>ID: esri_dataReviewer_batchJobAddToProjectButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_dataReviewer_CloseManageQuality"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td><td>Name: Close Manage Quality<br/>ID: esri_dataReviewer_CloseManageQuality</td></tr>
+<tr><td></td><td>ID: esri_dataReviewer_dummyButton</td></tr>
 <tr><td><span title="esri_dataReviewer_evalFeaturesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EvaluateFeatures32.png"></span></td><td>Name: Browse Features<br/>ID: esri_dataReviewer_evalFeaturesButton</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesFlash"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td><td>Name: Flash<br/>ID: esri_dataReviewer_EvalFeaturesFlash</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesPanTo"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td><td>Name: Pan To<br/>ID: esri_dataReviewer_EvalFeaturesPanTo</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesZoomTo"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToSelectedItems16.png"></span></td><td>Name: Zoom To<br/>ID: esri_dataReviewer_EvalFeaturesZoomTo</td></tr>
 <tr><td></td><td>Name: Export to Attribute Rules<br/>ID: esri_dataReviewer_ExportToAttributeRules</td></tr>
-<tr><td><span title="esri_dataReviewer_ManageQuality"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerLifecycleVerified32.png"></span></td><td>Name: Manage Quality<br/>ID: esri_dataReviewer_ManageQuality<br/>Condition: esri_mapping_mapPane</td></tr>
+<tr><td></td><td>Name: Manage Quality<br/>ID: esri_dataReviewer_ManageQuality<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_dataReviewer_OpenMetadataSelectedItems"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td><td>Name: Open<br/>ID: esri_dataReviewer_OpenMetadataSelectedItems</td></tr>
 <tr><td><span title="esri_dataReviewer_PanToSelectedItems"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td><td>Name: Pan To Results<br/>ID: esri_dataReviewer_PanToSelectedItems</td></tr>
 <tr><td><span title="esri_dataReviewer_ReviewResults_AddSession"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>Name: Add Session<br/>ID: esri_dataReviewer_ReviewResults_AddSession</td></tr>
 <tr><td><span title="esri_dataReviewer_ReviewResults_NewSession"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerSessionNew32.png"></span></td><td>Name: New Session<br/>ID: esri_dataReviewer_ReviewResults_NewSession</td></tr>
-<tr><td><span title="esri_dataReviewer_ReviewResults_RemoveConnection"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove Results Connection<br/>ID: esri_dataReviewer_ReviewResults_RemoveConnection</td></tr>
-<tr><td><span title="esri_dataReviewer_ReviewResults_UpdateConnection"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerConnection16.png"></span></td><td>Name: Update Results Connection...<br/>ID: esri_dataReviewer_ReviewResults_UpdateConnection</td></tr>
+<tr><td><span title="esri_dataReviewer_ReviewResults_RemoveConnection"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove From Project<br/>ID: esri_dataReviewer_ReviewResults_RemoveConnection</td></tr>
+<tr><td><span title="esri_dataReviewer_ReviewResults_UpdateConnection"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerConnection16.png"></span></td><td>Name: Update Results Connection<br/>ID: esri_dataReviewer_ReviewResults_UpdateConnection</td></tr>
 <tr><td><span title="esri_dataReviewer_Session_DeleteSession"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete...<br/>ID: esri_dataReviewer_Session_DeleteSession</td></tr>
 <tr><td><span title="esri_dataReviewer_Session_MakeDefault"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td><td>Name: Make Default<br/>ID: esri_dataReviewer_Session_MakeDefault</td></tr>
 <tr><td><span title="esri_dataReviewer_Session_OpenResults"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResultsShow16.png"></span></td><td>Name: Open<br/>ID: esri_dataReviewer_Session_OpenResults</td></tr>
-<tr><td><span title="esri_dataReviewer_Session_RemoveSession"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_dataReviewer_Session_RemoveSession<br/>Condition: esri_dataReviewer_RemoveSessionCondition</td></tr>
+<tr><td><span title="esri_dataReviewer_Session_RemoveSession"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove From Project<br/>ID: esri_dataReviewer_Session_RemoveSession<br/>Condition: esri_dataReviewer_RemoveSessionCondition</td></tr>
 <tr><td><span title="esri_dataReviewer_ZoomToSelectedItems"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToSelectedItems16.png"></span></td><td>Name: Zoom To Results<br/>ID: esri_dataReviewer_ZoomToSelectedItems</td></tr>
 </table>
 
@@ -140,11 +141,12 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>Name: Close<br/>ID: esri_dataReviewer_CloseGroup</td></tr>
-<tr><td>Name: Data Reviewer<br/>ID: esri_dataReviewer_DataReviewerGroup</td></tr>
-<tr><td>Name: Results<br/>ID: esri_dataReviewer_Results</td></tr>
-<tr><td>Name: Clipboard<br/>ID: esri_dataReviewer_RulesClipboardGroup</td></tr>
-<tr><td>Name: Semi-Automated Review<br/>ID: esri_dataReviewer_VisualReviewGroup</td></tr>
+<tr><td></td><td>Name: Close<br/>ID: esri_dataReviewer_CloseGroup</td></tr>
+<tr><td></td><td>Name: Data Reviewer<br/>ID: esri_dataReviewer_DataReviewerGroup</td></tr>
+<tr><td></td><td>Name: Results<br/>ID: esri_dataReviewer_Results</td></tr>
+<tr><td></td><td>Name: Clipboard<br/>ID: esri_dataReviewer_RulesClipboardGroup</td></tr>
+<tr><td></td><td>Name: Selection<br/>ID: esri_dataReviewer_Selection</td></tr>
+<tr><td></td><td>Name: Semi-Automated Review<br/>ID: esri_dataReviewer_VisualReviewGroup</td></tr>
 </table>
 
 <h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -161,6 +163,7 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 <tr><td>Name: Evaluate Features Context Menu<br/>ID: esri_dataReviewer_EvaluateFeaturesContextMenu</td></tr>
 <tr><td>Name: Execute<br/>ID: esri_dataReviewer_ExecuteBatchJobMenu</td></tr>
 <tr><td>Name: Selected Metadata Results Context Menu<br/>ID: esri_dataReviewer_MetadataResultsContextMenu</td></tr>
+<tr><td>Name: Reviewer Results Pane Menu<br/>ID: esri_dataReviewer_ResultsPaneBurgerButtonContextMenu</td></tr>
 <tr><td>Name: Reviewer Results<br/>ID: esri_dataReviewer_ReviewResultsContextMenu</td></tr>
 <tr><td>Name: Selected Results Context Menu<br/>ID: esri_dataReviewer_SelectedResultsContextMenu</td></tr>
 <tr><td>Name: Selected Rules Context Menu<br/>ID: esri_dataReviewer_SelectedRulesContextMenu</td></tr>

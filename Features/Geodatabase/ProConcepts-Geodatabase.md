@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/19/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -22,121 +22,121 @@ Visual Studio: 2022
 <!-- TO DO: Create a list of relative links for the sub-topics in this section.  For example:-->
 
 <!--
-* [Architecture](#architecture)<br>
-  * [Resource Management](#resource-management)<br>
-  * [Namespaces and Extension Methods](#namespaces-and-extension-methods)
-  * [Geodatabase Items](#geodatabase-items)
-* [Datastore](#datastore)<br>
-  * [Geodatabase](#mygeodatabase)<br>
-    * [QueryDef](#querydef) <br>
-    * [QueryTable](#querytable) <br>
+* [Architecture](#architecture)</br>
+  * [Resource Management](#resource-management)</br>
+  * [Namespaces and Extension Methods](#namespaces-and-extension-methods) </br>
+  * [Geodatabase Items](#geodatabase-items)</br>
+* [Datastore](#datastore)</br>
+  * [Geodatabase](#mygeodatabase)</br>
+    * [QueryDef](#querydef) </br>
+    * [QueryTable](#querytable) </br>
   * [Database](#database)
     * [Query layers](#query-layers)
-  * [Feature service](#feature-services)<br>
-  * [Shapefile](#shapefile)<br>
-    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
-    * [Field and index restrictions](#field-and-index-restrictions)
-  * [CAD Files](#cad-files)
-* [Working with feature data](#working-with-feature-data)<br>
-  * [Datasets](#datasets)<br>
-    * [Table](#table) <br>
-    * [Feature class](#feature-class) <br>
-    * [Feature dataset](#feature-dataset) <br>
-    * [Relationship class](#relationship-class) <br>
-    * [Attributed relationship classes](#attributed-relationship-classes) <br>
+  * [Feature service](#feature-services)</br>
+  * [Shapefile](#shapefile)</br>
+    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)</br>
+    * [Field and index restrictions](#field-and-index-restrictions)</br>
+  * [CAD Files](#cad-files) </br>
+* [Working with feature data](#working-with-feature-data)</br>
+  * [Datasets](#datasets) </br>
+    * [Table](#table) </br>
+    * [Feature class](#feature-class) </br>
+    * [Feature dataset](#feature-dataset) </br>
+    * [Relationship class](#relationship-class) </br>
+    * [Attributed relationship classes](#attributed-relationship-classes) </br>
     * [Realtime dataset](#realtime-dataset)
-  * [Definitions](#definitions)<br>
-  * [Fields](#fields)<br>
-  * [Domains](#domains)<br>
-  * [Subtypes](#subtypes)<br>
-  * [Querying data](#querying-data)<br>
-    * [QueryFilter](#queryfilter)<br>
-      * [Where clause](#where-clause)<br>
-      * [ObjectID Queries](#objectid-queries)<br>
-      * [Selection](#selection)<br>
-      * [Search](#search)<br>
-      * [Working with rows and features](#working-with-rows-and-features)
-      * [Recycling](#recycling)
-    * [SQL Syntax](#sql-syntax) <br>
-    * [Joins](#joins) <br>
-    * [Sorting Tables](#sorting-tables)<br>
-    * [Calculating Statistics](#calculating-statistics)<br>
-    * [When to use different query constructs](#when-to-use-different-query-constructs) <br>
-  * [Versioning](#versioning) <br>
-  * [Archiving and historical versions](#archiving-and-historical-versions)<br>
-  * [Working with relationship classes](#working-with-relationship-classes) <br>
-  * [Attachments](#attachments) <br>
-    * [Adding attachments](#adding-attachments) <br>
-    * [Accessing attachments](#accessing-attachments) <br>
-    * [Updating attachments](#updating-attachments) <br>
-    * [Deleting attachments](#deleting-attachments) <br>
-  * [Attribute Rules](#attribute-rules) <br>
-* [Editing datastores](#editing-datastores) <br>
-  * [Editing in add-in mode](#editing-in-addin-mode) <br>
-  * [Editing in stand-alone mode](#editing-in-stand-alone-mode) <br>
-* [Miscellaneous Topics](#miscellaneous-topics)
-  * [Executing SQL](#executing-SQL)
-  * [MCT exclusions](#mct-exclusions)
-  * [Unique instancing](#unique-instancing)
-  * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing)
+  * [Definitions](#definitions)</br>
+  * [Fields](#fields)</br>
+  * [Domains](#domains)</br>
+  * [Subtypes](#subtypes)</br>
+  * [Querying data](#querying-data)</br>
+    * [QueryFilter](#queryfilter)</br>
+      * [Where clause](#where-clause)</br>
+      * [ObjectID Queries](#objectid-queries)</br>
+      * [Selection](#selection)</br>
+      * [Search](#search)</br>
+      * [Working with rows and features](#working-with-rows-and-features) </br>
+      * [Recycling](#recycling) </br>
+    * [SQL Syntax](#sql-syntax) </br>
+    * [Joins](#joins) </br>
+    * [Sorting Tables](#sorting-tables)</br>
+    * [Calculating Statistics](#calculating-statistics)</br>
+    * [When to use different query constructs](#when-to-use-different-query-constructs) </br>
+  * [Versioning](#versioning) </br>
+  * [Archiving and historical versions](#archiving-and-historical-versions)</br>
+  * [Working with relationship classes](#working-with-relationship-classes) </br>
+  * [Attachments](#attachments) </br>
+    * [Adding attachments](#adding-attachments) </br>
+    * [Accessing attachments](#accessing-attachments) </br>
+    * [Updating attachments](#updating-attachments) </br>
+    * [Deleting attachments](#deleting-attachments) </br>
+  * [Attribute Rules](#attribute-rules) </br>
+* [Editing datastores](#editing-datastores) </br>
+  * [Editing in add-in mode](#editing-in-add-in-mode) </br>
+  * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
+* [Miscellaneous Topics](#miscellaneous-topics)</br>
+  * [Executing SQL](#executing-SQL) </br>
+  * [MCT exclusions](#mct-exclusions) </br>
+  * [Unique instancing](#unique-instancing) </br>
+  * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing) </br>
 -->
-* [アーキテクチャ](#アーキテクチャ)<br>
-  * [リソース管理](#リソース管理)<br>
-  * [名前空間と拡張メソッド](#名前空間と拡張メソッド)
-  * [ジオデータベース アイテム](#geodatabase-items)
-* [データストア](#データストア)<br>
-  * [ジオデータベース](#ジオデータベース)<br>
-    * [QueryDef](#querydef) <br>
-    * [QueryTable](#querytable) <br>
-  * [データベース](#データベース)
-    * [クエリレイヤー](#クエリレイヤー)
-  * [フィーチャ サービス](#フィーチャ-サービス)<br>
-  * [シェープファイル](#シェープファイル)<br>
-    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
-    * [フィールドとインデックスの制限](#フィールドとインデックスの制限)
-  * [CAD ファイル](#cad-ファイル)
-* [フィーチャデータの操作](#フィーチャ-データの操作)<br>
-  * [データセット](#データセット)<br>
-    * [テーブル](#テーブル) <br>
-    * [フィーチャクラス](#フィーチャクラス) <br>
-    * [フィーチャデータセット](#フィーチャデータセット) <br>
-    * [リレーションシップクラス](#リレーションシップクラス) <br>
-    * [属性付きのリレーションシップクラス](#属性付きのリレーションシップクラス) <br>
-    * [リアルタイム データセット](#リアルタイム-データセット)
-  * [Definition](#definition)<br>
-  * [フィールド](#フィールド)<br>
-  * [ドメイン](#ドメイン)<br>
-  * [サブタイプ](#サブタイプ)<br>
-  * [データのクエリ](#データのクエリ)<br>
-    * [QueryFilter](#queryfilter)<br>
-      * [Where 句](#where-句)<br>
-      * [ObjectID のクエリ](#objectid-のクエリ)<br>
-      * [選択](#選択)<br>
-      * [検索](#検索)<br>
-      * [行とフィーチャの操作](#行とフィーチャの操作)
-      * [リサイクル](#リサイクル)
-    * [SQL 構文](#sql-構文) <br>
-    * [結合](#結合) <br>
-    * [テーブルのソート](#テーブルのソート)<br>
-    * [統計計算](#統計計算)<br>
-    * [異なるクエリ構文を使用する場合](#異なるクエリ構文を使用する場合) <br>
-  * [バージョニング](#バージョニング) <br>
-  * [アーカイブと履歴管理](#アーカイブと履歴管理)<br>
-  * [リレーションシップクラスの操作](#リレーションシップクラスの操作) <br>
-  * [添付ファイル](#添付ファイル) <br>
-    * [添付ファイルの追加](#添付ファイルの追加) <br>
-    * [添付ファイルへのアクセス](#添付ファイルへのアクセス) <br>
-    * [添付ファイルの更新](#添付ファイルの更新) <br>
-    * [添付ファイルの削除](#添付ファイルの削除) <br>
-  * [属性ルール](#属性ルール) <br>
-* [データストアの編集](#データストアの編集) <br>
-  * [アドイン モードでの編集](#アドイン-モードでの編集) <br>
-  * [スタンドアロン モードでの編集](#スタンドアロン-モードでの編集) <br>
-* [その他のトピック](#その他のトピック)
-  * [SQL の実行](#sql-の実行)
-  * [MCT の除外項目](#mct-の除外項目)
-  * [ユニークなインスタンス化](#ユニークなインスタンス化)
-  * [ジオプロセシングでのジオデータベース オブジェクトの使用](#ジオプロセシングでのジオデータベース-オブジェクトの使用)
+* [アーキテクチャ](#アーキテクチャ)</br>
+  * [リソース管理](#リソース管理)</br>
+  * [名前空間と拡張メソッド](#名前空間と拡張メソッド)</br>
+  * [ジオデータベース アイテム](#geodatabase-items)</br>
+* [データストア](#データストア)</br>
+  * [ジオデータベース](#ジオデータベース)</br>
+    * [QueryDef](#querydef)</br>
+    * [QueryTable](#querytable)</br>
+  * [データベース](#データベース)</br>
+    * [クエリレイヤー](#クエリレイヤー)</br>
+  * [フィーチャ サービス](#フィーチャ-サービス)</br>
+  * [シェープファイル](#シェープファイル)</br>
+    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)</br>
+    * [フィールドとインデックスの制限](#フィールドとインデックスの制限)</br>
+  * [CAD ファイル](#cad-ファイル)</br>
+* [フィーチャデータの操作](#フィーチャ-データの操作)</br>
+  * [データセット](#データセット)</br>
+    * [テーブル](#テーブル)</br>
+    * [フィーチャクラス](#フィーチャクラス)</br>
+    * [フィーチャデータセット](#フィーチャデータセット)</br>
+    * [リレーションシップクラス](#リレーションシップクラス)</br>
+    * [属性付きのリレーションシップクラス](#属性付きのリレーションシップクラス)</br>
+    * [リアルタイム データセット](#リアルタイム-データセット)</br>
+  * [Definition](#definition)</br>
+  * [フィールド](#フィールド)</br>
+  * [ドメイン](#ドメイン)</br>
+  * [サブタイプ](#サブタイプ)</br>
+  * [データのクエリ](#データのクエリ)</br>
+    * [QueryFilter](#queryfilter)</br>
+      * [Where 句](#where-句)</br>
+      * [ObjectID のクエリ](#objectid-のクエリ)</br>
+      * [選択](#選択)</br>
+      * [検索](#検索)</br>
+      * [行とフィーチャの操作](#行とフィーチャの操作)</br>
+      * [リサイクル](#リサイクル)</br>
+    * [SQL 構文](#sql-構文)</br>
+    * [結合](#結合)</br>
+    * [テーブルのソート](#テーブルのソート)</br>
+    * [統計計算](#統計計算)</br>
+    * [異なるクエリ構文を使用する場合](#異なるクエリ構文を使用する場合)</br>
+  * [バージョニング](#バージョニング)</br>
+  * [アーカイブと履歴管理](#アーカイブと履歴管理)</br>
+  * [リレーションシップクラスの操作](#リレーションシップクラスの操作)</br>
+  * [添付ファイル](#添付ファイル)</br>
+    * [添付ファイルの追加](#添付ファイルの追加)</br>
+    * [添付ファイルへのアクセス](#添付ファイルへのアクセス)</br>
+    * [添付ファイルの更新](#添付ファイルの更新)</br>
+    * [添付ファイルの削除](#添付ファイルの削除)</br>
+  * [属性ルール](#属性ルール)</br>
+* [データストアの編集](#データストアの編集)</br>
+  * [アドイン モードでの編集](#アドイン-モードでの編集)</br>
+  * [スタンドアロン モードでの編集](#スタンドアロン-モードでの編集)</br>
+* [その他のトピック](#その他のトピック)</br>
+  * [SQL の実行](#sql-の実行)</br>
+  * [MCT の除外項目](#mct-の除外項目)</br>
+  * [ユニークなインスタンス化](#ユニークなインスタンス化)</br>
+  * [ジオプロセシングでのジオデータベース オブジェクトの使用](#ジオプロセシングでのジオデータベース-オブジェクトの使用)</br>
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -294,7 +294,7 @@ ArcGIS.Core.Data API では、[Datastore](https://pro.arcgis.com/en/pro-app/late
 
 <a id="mygeodatabase"></a>
 <!--
-### Geodatabase
+### Geodatabase 
 -->
 ### ジオデータベース
 <!--
@@ -2037,7 +2037,7 @@ The following are the five primary abilities that are provided by the API:
 * Lists the differences between Tables and FeatureClasses from different versions
 * Reconcile and post
 
-The [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) object can be accessed from the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object. [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) is only accessible if the [IsVersioningSupported](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7102.html) method on the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object returns `true`. The type of versioning in use by a particular geodatabase, branch or traditional, can be determined by calling [`VersionManager.GetVersioningType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28928.html).
+The [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) object can be accessed from the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object. [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) is only accessible if the [IsVersioningSupported](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7102.html) method on the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object returns `true`. The type of versioning in use by a particular geodatabase, branch or traditional, can be determined by calling [`VersionManager.GetVersioningType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28928.html).  
 -->
 バージョニングにより、複数のユーザーが長時間のトランザクション環境で空間データや表形式データを同時に編集することができます。ユーザーは、データの抽出やフィーチャのロックを事前に行うことなく、データベースを直接変更することができます。
 
@@ -2430,7 +2430,7 @@ The central class for dealing with attribute rules in the Pro SDK is the [`Attri
 
 There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
 
-Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
+Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
 -->
  ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使います。
 
@@ -2438,7 +2438,7 @@ Pro SDK で属性ルールを扱うための中心となるクラスは [`Attrib
 
 属性ルールにはいくつかの種類があります。 即時計算と制約ルールは、複数のジオデータベースタイプでサポートされており、行の作成、更新、削除の際に自動的に発行されます。
 
-一部のジオデータベースでは、バッチ計算および検証ルールがサポートされています。これらのルールは、`AttributeRuleManager` クラスの [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) [拡張メソッド](#名前空間と拡張メソッド) を呼び出すことで実行されます。データベースが評価をサポートしているかどうかを判断するためには、事前に [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) メソッドを呼び出す必要があります。
+一部のジオデータベースでは、バッチ計算および検証ルールがサポートされています。これらのルールは、`AttributeRuleManager` クラスの [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [拡張メソッド](#名前空間と拡張メソッド) を呼び出すことで実行されます。データベースが評価をサポートしているかどうかを判断するためには、事前に [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) メソッドを呼び出す必要があります。
 
 <!--
 #### Attribute Rule Evaluation
@@ -2446,9 +2446,9 @@ Pro SDK で属性ルールを扱うための中心となるクラスは [`Attrib
 #### 属性ルールの評価
 
 <!--
-The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
+The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
 -->
-属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) メソッドを使用します。 `EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
+属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) メソッドを使用します。 `EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
 
 <!--
 | Property  | Description  |
@@ -2478,13 +2478,13 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 <!--
 When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
 
-The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19961.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
+The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 -->
 フィーチャ サービスで呼び出されると、`EvaluateInEditOperation()` メソッドはREST エンドポイントへの呼び出しを行い、同期して実行されます。このルーチンは処理のオーバーヘッドが少ないです。残念ながら、処理に時間がかかりすぎるとサーバーのタイムアウトの影響を受けやすくなります。この問題を回避するために、Evaluate REST エンドポイントはこのルーチンの非同期バージョンを提供しています。処理は、検証サーバーからジオプロセシング サーバーにオフロードされます。これによりパフォーマンスが低下しますが、ジオプロセシング サーバは長時間実行されるジョブを処理するように設計されており、タイムアウトの影響を受けません。このサービスでは、操作が完了するまで ArcGIS Pro がサービスをポーリングします。多くの評価コールは多数のフィーチャに対して実行されるため、非同期バージョンがデフォルトとなっています。
 
-`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメータは、どのバージョンのサービスを呼び出すかを制御できます。これには2つの値を持つ[`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19961.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメータに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
+`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメータは、どのバージョンのサービスを呼び出すかを制御できます。これには2つの値を持つ[`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメータに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
 
 > [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `Evaluate()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うため，`Geodatabase.ApplyEdits()` で作成された編集操作の内部では発行できません。
 
@@ -2714,7 +2714,7 @@ Instead, an explicit reference to the table should be acquired each time and dis
 このコードは、管理された Core.Data テーブルインスタンスをインスタンス化します。このテーブルインスタンスは、ガベージコレクションされるまで、アンマネージリソースへの参照が解放されません。このコードが、破棄されずにガベージコレクションされなければならない何百万ものテーブルインスタンスを生成するループの中で呼び出されていた場合には、さらに悪い結果になる可能性もあります。
  
 その代わりに、テーブルへの明示的な参照を毎回取得し、Handle プロパティが評価された後に破棄する必要があります。
-
+ 
 ```cs
   using (Table table = row.GetTable())
   {

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/8/2022
-ArcGIS Pro:    3.0
+Date:          2/8/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -153,6 +153,7 @@ Click this link to view [TaskAssistant.daml](../blob/master/DAML/TaskAssistant.d
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td><span title="esri_task_catalogMenu"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskItem32.png"></span></td><td>Name: Task<br/>ID: esri_task_catalogMenu</td></tr>
 <tr><td><span title="esri_task_insertMenu"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskItem32.png"></span></td><td>Name: Task<br/>ID: esri_task_insertMenu</td></tr>
 <tr><td></td><td>Name: Task Options<br/>ID: esri_taskassistant_BurgerMenu</td></tr>
 <tr><td></td><td>Name: Options<br/>ID: esri_taskassistant_ContextMenu</td></tr>

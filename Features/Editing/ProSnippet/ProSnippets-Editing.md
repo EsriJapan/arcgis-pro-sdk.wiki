@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -15,6 +15,19 @@ Visual Studio:         2022
 
 ## Edit Operation Methods
 
+### Edit Operation - check for actions before Execute
+```cs
+// Some times when using EditOperation.Modify you can unknowingly be attempting to set
+//  an attribute to value 
+//  setting 
+// In this scenario the Modify action will detect that nothing is required
+// and do nothing. Because no actions have occurred, the
+// Consequently the Execute operation will fail. 
+if (!opEdit.IsEmpty)
+  opEdit.Execute();
+
+```
+  
 ### Edit Operation Create Features
 ```cs
 var createFeatures = new EditOperation();
@@ -40,7 +53,11 @@ createFeatures.Create(this.CurrentTemplate, polygon);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-createFeatures.Execute();
+
+if (!createFeatures.IsEmpty)
+{
+  createFeatures.Execute(); //Execute will return true if the operation was successful and false if not.
+}
 
 //or use async flavor
 //await createFeatures.ExecuteAsync();
@@ -55,7 +72,10 @@ var myTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
 var op = new ArcGIS.Desktop.Editing.EditOperation();
 op.Name = "Create my feature";
 op.Create(myTemplate, geometry);
-op.Execute();
+if (!op.IsEmpty)
+{
+  var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 ```
   
 ### Create feature from a modified inspector
@@ -72,7 +92,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   var createOp = new ArcGIS.Desktop.Editing.EditOperation();
   createOp.Name = "Create from insp";
   createOp.Create(insp.MapMember, insp.ToDictionary(a => a.FieldName, a => a.CurrentValue));
-  createOp.Execute();
+  if (!createOp.IsEmpty)
+  {
+    var result = createOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -108,7 +131,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   }
 
   // execute the edit (feature creation) operation
-  return createOperation.Execute();
+  if (createOperation.IsEmpty)
+  {
+    return createOperation.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
+  else
+    return false;
 });
 ```
   
@@ -119,7 +147,11 @@ var createRow = new EditOperation();
 createRow.Name = "Create a row in a table";
 //Creating a new row in a standalone table using the table template of your choice
 createRow.Create(tableTemplate);
-createRow.Execute();
+if (!createRow.IsEmpty)
+{
+  var result = createRow.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
+
 ```
   
 ### Edit Operation Clip Features
@@ -129,7 +161,10 @@ clipFeatures.Name = "Clip Features";
 clipFeatures.Clip(featureLayer, oid, clipPoly, ClipMode.PreserveArea);
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-clipFeatures.Execute();
+if (!clipFeatures.IsEmpty)
+{
+  var result = clipFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await clipFeatures.ExecuteAsync();
@@ -154,7 +189,10 @@ cutFeatures.Split(sset, cutLine);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-cutFeatures.Execute();
+if (!cutFeatures.IsEmpty)
+{
+  var result = cutFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await cutFeatures.ExecuteAsync();
@@ -179,7 +217,10 @@ deleteFeatures.Delete(selection);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-deleteFeatures.Execute();
+if (!deleteFeatures.IsEmpty)
+{
+  var result = deleteFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await deleteFeatures.ExecuteAsync();
@@ -202,13 +243,18 @@ deleteFeatures.Execute();
   var geom = insp2["SHAPE"] as Geometry;
 
   var rtoken = duplicateFeatures.Create(insp2.MapMember, insp2.ToDictionary(a => a.FieldName, a => a.CurrentValue));
-  if (duplicateFeatures.Execute())
+  if (!duplicateFeatures.IsEmpty)
   {
-    var modifyOp = duplicateFeatures.CreateChainedOperation();
-    modifyOp.Modify(featureLayer, (long)rtoken.ObjectID, GeometryEngine.Instance.Move(geom, 500.0, 500.0));
-    modifyOp.Execute();
+    if (duplicateFeatures.Execute())//Execute and ExecuteAsync will return true if the operation was successful and false if not
+    {
+      var modifyOp = duplicateFeatures.CreateChainedOperation();
+      modifyOp.Modify(featureLayer, (long)rtoken.ObjectID, GeometryEngine.Instance.Move(geom, 500.0, 500.0));
+      if (!modifyOp.IsEmpty)
+      {
+        var result = modifyOp.Execute();
+      }
+    }
   }
-
 }
 
 ```
@@ -224,7 +270,10 @@ explodeFeatures.Explode(featureLayer, new List<long>() { oid }, true);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-explodeFeatures.Execute();
+if (!explodeFeatures.IsEmpty)
+{
+  var result = explodeFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await explodeFeatures.ExecuteAsync();
@@ -258,7 +307,10 @@ mergeFeatures.Merge(featureLayer, new List<long>() { 10, 96, 12 }, inspector);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-mergeFeatures.Execute();
+if (!mergeFeatures.IsEmpty)
+{
+  var result = mergeFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await mergeFeatures.ExecuteAsync();
@@ -287,7 +339,10 @@ modifyFeature.Modify(featureLayer, oid, polygon, featureAttributes);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-modifyFeature.Execute();
+if (!modifyFeature.IsEmpty)
+{
+  var result = modifyFeature.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await modifyFeatures.ExecuteAsync();
@@ -321,7 +376,10 @@ var muultipleFeaturesInsp = new Inspector();
 muultipleFeaturesInsp.Load(featureLayer, oidSet);
 muultipleFeaturesInsp["MOMC"] = 24;
 modifyFeatures.Modify(muultipleFeaturesInsp);
-modifyFeatures.ExecuteAsync();
+if (!modifyFeatures.IsEmpty)
+{
+  var result = modifyFeatures.ExecuteAsync(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 ```
   
 ### Search for layer features and update a field
@@ -359,7 +417,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // modify and execute
   modifyOp.Modify(insp);
-  modifyOp.Execute();
+  if (!modifyOp.IsEmpty)
+  {
+    var result = modifyOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -377,8 +438,10 @@ var moveFeature = new EditOperation();
 moveFeature.Name = "Move features";
 //at 2.x - moveFeature.Move(selectionDictionary, 10, 10);  //specify your units along axis to move the geometry
 moveFeature.Move(SelectionSet.FromDictionary(selectionDictionary), 10, 10);  //specify your units along axis to move the geometry
-
-moveFeature.Execute();
+if (!moveFeature.IsEmpty)
+{
+  var result = moveFeature.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 ```
   
 ### Move feature to a specific coordinate
@@ -393,7 +456,10 @@ var moveToPoint = new MapPointBuilderEx(1.0, 2.0, 3.0, 4.0, MapView.Active.Map.S
 var modifyFeatureCoord = new EditOperation();
 modifyFeatureCoord.Name = "Move features";
 modifyFeatureCoord.Modify(abLayer, selOid, moveToPoint.ToGeometry());  //Modify the feature to the new geometry 
-modifyFeatureCoord.Execute();
+if (!modifyFeatureCoord.IsEmpty)
+{
+  var result = modifyFeatureCoord.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 ```
   
@@ -410,7 +476,10 @@ planarizeFeatures.Planarize(featureLayer, new List<long>() { oid });
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-planarizeFeatures.Execute();
+if (!planarizeFeatures.IsEmpty)
+{
+  var result = planarizeFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await planarizeFeatures.ExecuteAsync();
@@ -439,9 +508,12 @@ var parOffsetBuilder = new ParallelOffset.Builder()
 };
 
 //create editoperation and execute
-var parrallelOp = new EditOperation();
-parrallelOp.Create(parOffsetBuilder);
-parrallelOp.Execute();
+var parallelOp = new EditOperation();
+parallelOp.Create(parOffsetBuilder);
+if (!parallelOp.IsEmpty)
+{
+  var result = parallelOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 ```
   
@@ -462,7 +534,10 @@ reshapeFeatures.Reshape(MapView.Active.GetFeatures(modifyLine), modifyLine);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-reshapeFeatures.Execute();
+if (!reshapeFeatures.IsEmpty)
+{
+  var result = reshapeFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await reshapeFeatures.ExecuteAsync();
@@ -486,7 +561,10 @@ rotateFeatures.Rotate(MapView.Active.GetFeatures(polygon), origin, Math.PI / 2);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-rotateFeatures.Execute();
+if (!rotateFeatures.IsEmpty)
+{
+  var result = rotateFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await rotateFeatures.ExecuteAsync();
@@ -509,7 +587,10 @@ scaleFeatures.Scale(MapView.Active.GetFeatures(polygon), origin, 2.0, 2.0, 0.0);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-scaleFeatures.Execute();
+if (!scaleFeatures.IsEmpty)
+{
+  var result = scaleFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await scaleFeatures.ExecuteAsync();
@@ -545,7 +626,10 @@ splitFeatures.Split(featureLayer, oid, splitByVaryingDistance);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-splitFeatures.Execute();
+if (!splitFeatures.IsEmpty)
+{
+  var result = splitFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await splitAtPointsFeatures.ExecuteAsync();
@@ -578,7 +662,10 @@ transformFeatures.Transform(featureLayer, affine_transform);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
-transformFeatures.Execute();
+if (!transformFeatures.IsEmpty)
+{
+  var result = transformFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await transformFeatures.ExecuteAsync();
@@ -600,7 +687,10 @@ var rubbersheetOp = new EditOperation();
 //Performs linear rubbersheet transformation on the features belonging to "layer" that fall within the limited adjustment areas
 rubbersheetOp.Rubbersheet(layer, rubbersheetMethod);
 //Execute the operation
-rubbersheetOp.Execute();
+if (!rubbersheetOp.IsEmpty)
+{
+  var result = rubbersheetOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //Alternatively, you can also perform rubbersheet by layer
 var rubbersheetMethod2 = new RubbersheetByLayers()
@@ -613,8 +703,11 @@ var rubbersheetMethod2 = new RubbersheetByLayers()
 
 //Performs nearest neighbor rubbersheet transformation on the features belonging to "layer" that fall within the limited adjustment areas
 rubbersheetOp.Rubbersheet(layer, rubbersheetMethod2);
-//Execute the operation
-rubbersheetOp.Execute();
+if (!rubbersheetOp.IsEmpty)
+{
+  //Execute the operation
+  var result = rubbersheetOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 ```
   
@@ -628,9 +721,12 @@ clipCutPlanarizeFeatures.Clip(featureLayer, oid, clipPoly);
 clipCutPlanarizeFeatures.Split(featureLayer, oid, cutLine);
 clipCutPlanarizeFeatures.Planarize(featureLayer, oid);
 
-//Note: An edit operation is a single transaction. 
-//Execute the operations (in the order they were declared)
-clipCutPlanarizeFeatures.Execute();
+if (!clipCutPlanarizeFeatures.IsEmpty)
+{
+  //Note: An edit operation is a single transaction. 
+  //Execute the operations (in the order they were declared)
+  clipCutPlanarizeFeatures.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await clipCutPlanarizeFeatures.ExecuteAsync();
@@ -655,7 +751,10 @@ if (editOperation1.IsSucceeded)
   newFeatureID = (long)token2.ObjectID;
 }
 //Must be within a QueuedTask
-editOperation1.Execute();
+if (!editOperation1.IsEmpty)
+{
+  var result = editOperation1.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await editOperation1.ExecuteAsync();
@@ -670,7 +769,10 @@ editOperation2.AddAttachment(this.CurrentTemplate.Layer, newFeatureID, @"C:\data
 //editOperation1 and editOperation2 show up as a single Undo operation on the UI even though
 //we had two transactions
 //Must be within a QueuedTask
-editOperation2.Execute();
+if (!editOperation2.IsEmpty)
+{
+  var result = editOperation2.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 
 //or use async flavor
 //await editOperation2.ExecuteAsync();
@@ -689,7 +791,45 @@ var attachRowToken = editOpAttach.Create(this.CurrentTemplate, polygon);
 editOpAttach.AddAttachment(attachRowToken, @"c:\temp\image.jpg");
 
 //Must be within a QueuedTask
-editOpAttach.Execute();
+if (!editOpAttach.IsEmpty)
+{
+  var result = editOpAttach.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
+```
+  
+### Order edits sequentially
+```cs
+// perform an edit and then a split as one operation.
+QueuedTask.Run(() =>
+{
+  var queryFilter = new QueryFilter();
+  queryFilter.WhereClause = "OBJECTID = " + oid.ToString();
+
+  // create an edit operation and name.
+  var op = new EditOperation();
+  op.Name = "modify followed by split";
+  // set the ExecuteMOde
+  op.ExecuteMode = ExecuteModeType.Sequential;
+
+  using (var rowCursor = fc.Search(queryFilter, false))
+  {
+    while (rowCursor.MoveNext())
+    {
+      using (var feature = rowCursor.Current as Feature)
+      {
+        op.Modify(feature, "NAME", newName);
+      }
+    }
+  }
+
+  op.Split(layer, oid, splitLine);
+  if (!op.IsEmpty)
+  {
+    bool result = op.Execute();
+  }
+  // else
+  //  The operation doesn't make any changes to the database so if executed it will fail
+});
 ```
   
 ### SetOnUndone, SetOnRedone, SetOnComitted
@@ -728,8 +868,10 @@ updateTestField.SetOnComitted((bool b) => //called on edit session save(true)/di
   Debug.WriteLine("Operation is committed");
 });
 
-updateTestField.Execute();
-    }
+if (!updateTestField.IsEmpty)
+{
+  var result = updateTestField.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
 ```
   
 
@@ -781,37 +923,6 @@ if (Project.Current.IsEditingEnabled)
   Project.Current.SetIsEditingEnabledAsync(false);
 }
 
-```
-  
-
-## Map Topology
-
-### Build Map Topology
-```cs
-private async Task BuildGraphWithActiveView()
-{
-  await QueuedTask.Run(() =>
-  {
-    //Build the map topology graph
-    MapView.Active.BuildMapTopologyGraph<TopologyDefinition>(async topologyGraph =>
-    {
-      //Getting the nodes and edges present in the graph
-      var topologyGraphNodes = topologyGraph.GetNodes();
-      var topologyGraphEdges = topologyGraph.GetEdges();
-
-      foreach (var node in topologyGraphNodes)
-      {
-        // do something with the node
-      }
-      foreach (var edge in topologyGraphEdges)
-      {
-        // do something with the edge
-      }
-
-      MessageBox.Show($"Number of topo graph nodes are:  {topologyGraphNodes.Count}.\n Number of topo graph edges are {topologyGraphEdges.Count}.", "Map Topology Info");
-    });
-  });
-}
 ```
   
 
@@ -1159,7 +1270,7 @@ await inspector.LoadAsync(firstSelectionSet.Key, firstSelectionSet.Value);
 // assign the new attribute value to the field "Description"
 // if more than one features are loaded, the change applies to all features
 inspector["Description"] = "The new value.";
-// apply the changes as an edit operation - but with no undo/redo
+// apply the changes as an edit operation 
 await inspector.ApplyAsync();
 ```
   
@@ -1239,7 +1350,10 @@ QueuedTask.Run(() =>
   op.Name = "Blob Inspector";
   insp["Blobfield"] = msr;
   op.Modify(insp);
-  op.Execute();
+  if (!op.IsEmpty)
+  {
+    var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -1282,7 +1396,10 @@ QueuedTask.Run(() =>
       }
     }
   }, featLayer.GetTable());
-  editOp.Execute();
+  if (!editOp.IsEmpty)
+  {
+    var result = editOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -1318,7 +1435,10 @@ QueuedTask.Run(() =>
   var op = new EditOperation();
   op.Name = "Raster Inspector";
   op.Modify(insp);
-  op.Execute();
+  if (!op.IsEmpty)
+  {
+    var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -1348,9 +1468,113 @@ QueuedTask.Run(() =>
     var op = new EditOperation();
     op.Name = "Raster Inspector";
     op.Modify(insp);
-    op.Execute();
+    if (!op.IsEmpty)
+    {
+      var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+    }
   }
 });
+```
+  
+
+## Inspector Provider Class
+
+### How to create a custom Feature inspector provider class
+```cs
+public class MyProvider : InspectorProvider
+{
+    private System.Guid guid = System.Guid.NewGuid();
+    internal MyProvider()
+    {
+    }
+    public override System.Guid SharedFieldColumnSizeID()
+    {
+        return guid;
+    }
+
+    public override string CustomName(Attribute attr)
+    {
+        //Giving a custom name to be displayed for the field FeatureID
+        if (attr.FieldName == "FeatureID")
+            return "Feature Identification";
+
+        return attr.FieldName;
+    }
+    public override bool? IsVisible(Attribute attr)
+    {
+        //The field FontStyle will not be visible
+        if (attr.FieldName == "FontStyle")
+            return false;
+
+        return true;
+    }
+    public override bool? IsEditable(Attribute attr)
+    {
+        //The field DateField will not be editable
+        if (attr.FieldName == "DateField")
+            return false;
+
+        return true;
+    }
+    public override bool? IsHighlighted(Attribute attr)
+    {
+        //ZOrder field will be highlighted in the feature inspector grid
+        if (attr.FieldName == "ZOrder")
+            return true;
+
+        return false;
+    }
+
+    public override IEnumerable<Attribute> AttributesOrder(IEnumerable<Attribute> attrs)
+    {
+        //Reverse the order of display
+        var newList = new List<Attribute>();
+        foreach (var attr in attrs)
+        {
+            newList.Insert(0, attr);
+        }
+        return newList;
+    }
+
+    public override bool? IsDirty(Attribute attr)
+    {
+        //The field will not be marked dirty for FeatureID if you enter the value -1
+        if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "-1"))
+            return false;
+
+        return base.IsDirty(attr);
+    }
+
+    public override IEnumerable<ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError> Validate(Attribute attr)
+    {
+        var errors = new List<ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError>();
+
+        if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "2"))
+            errors.Add(ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError.Create("Value not allowed", ArcGIS.Desktop.Editing.Attributes.Severity.Low));
+
+        if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "-1"))
+            errors.Add(ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError.Create("Invalid value", ArcGIS.Desktop.Editing.Attributes.Severity.High));
+
+        return errors;
+    }
+}
+```
+  
+### Using the custom inspector provider class
+```cs
+var layer = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetLayersAsFlattenedList().OfType<ArcGIS.Desktop.Mapping.FeatureLayer>().FirstOrDefault();
+
+var provider = new MyProvider();
+Inspector _featureInspector = provider.Create();
+//Create an embeddable control from the inspector class to display on the pane
+var icontrol = _featureInspector.CreateEmbeddableControl();
+
+await _featureInspector.LoadAsync(layer, oid);
+var attribute = _featureInspector.Where(a => a.FieldName == "FontStyle").FirstOrDefault();
+var visibility = attribute.IsVisible; //Will return false
+
+attribute = _featureInspector.Where(a => a.FieldName == "ZOrder").FirstOrDefault();
+var highlighted = attribute.IsHighlighted; //Will return true
 ```
   
 
@@ -1559,6 +1783,106 @@ protected override Task OnToolActivateAsync(bool active)
 ```
   
 
+## SketchTool
+
+### Set a MiniToolbar, ContextMenuID
+```cs
+// daml entries
+// 
+// <menus>
+//  <menu id="MyMenu" caption="Nav">
+//    <button refID="esri_mapping_prevExtentButton"/>
+//    <button refID="esri_mapping_fixedZoomInButton"/>
+//  </menu>
+// </menus>
+// <miniToolbars>
+//   <miniToolbar id="MyMiniToolbar">
+//    <row>
+//      <button refID="esri_mapping_fixedZoomInButton"/>
+//      <button refID="esri_mapping_prevExtentButton"/>
+//    </row>
+//   </miniToolbar>
+// </miniToolbars>
+
+public class SketchToolWithToolbar : MapTool
+{
+  public SketchToolWithToolbar()
+  {
+    IsSketchTool = true;
+    SketchType = SketchGeometryType.Line;
+    SketchOutputMode = SketchOutputMode.Map;
+    ContextMenuID = "MyMenu";
+    ContextToolbarID = "MyMiniToolbar";
+  }
+}
+```
+  
+### Set a simple sketch tip
+```cs
+public class SketchToolWithSketchTip : MapTool
+{
+  public SketchToolWithSketchTip()
+  {
+    IsSketchTool = true;
+    SketchType = SketchGeometryType.Line;
+    SketchOutputMode = SketchOutputMode.Map;
+    SketchTip = "hello World";
+  }
+}
+```
+  
+### Set a custom UI Sketch Tip
+```cs
+// 1. Add an embeddable control using VS template.  This is the daml entry
+
+//<categories>
+//  <updateCategory refID = "esri_embeddableControls">
+//    <insertComponent id="SketchTip_EmbeddableControl1" className="EmbeddableControl1ViewModel">
+//      <content className = "EmbeddableControl1View"/>
+//    </insertComponent>
+//  </updateCategory>
+// </categories>
+
+// 2. Define UI controls on the EmbeddableControl1View
+// 3. Define properties on the EmbeddableControl1ViewModel which
+//    bind to the UI controls on the EmbeddableControl1View
+
+public class SketchToolWithUISketchTip : MapTool
+{
+  public SketchToolWithUISketchTip()
+  {
+    IsSketchTool = true;
+    SketchType = SketchGeometryType.Line;
+    SketchOutputMode = SketchOutputMode.Map;
+    SketchTipID = "SketchTip_EmbeddableControl1";
+  }
+
+
+  protected override Task<bool> OnSketchModifiedAsync()
+  {
+    var sketchTipVM = SketchTipEmbeddableControl as EmbeddableControl1ViewModel;
+    if (sketchTipVM != null)
+    {
+      // modify properties on the sketchTipVM
+      QueuedTask.Run(async () =>
+      {
+        var sketch = await GetCurrentSketchAsync();
+        var line = sketch as Polyline;
+        var count = line.PointCount;
+
+        sketchTipVM.Text = "Vertex Count " + count.ToString();
+      });
+
+
+    }
+
+    return base.OnSketchModifiedAsync();
+  }
+  
+}
+```
+  
+
 ## Snapping
 
 ### Configure Snapping - Turn Snapping on or off
@@ -1749,21 +2073,6 @@ snapOptions.SnapTipDisplayParts = (int)SnapTipDisplayPart.SnapTipDisplayLayer + 
 snapOptions.SnapTipColor = ColorFactory.Instance.RedRGB;
 
 ArcGIS.Desktop.Mapping.Snapping.SetOptions(myMap, snapOptions);
-
-```
-  
-
-## Undo / Redo
-
-### Undo/Redo the Most Recent Operation
-```cs
-//undo
-if (MapView.Active.Map.OperationManager.CanUndo)
-  MapView.Active.Map.OperationManager.UndoAsync();//await as needed
-
-//redo
-if (MapView.Active.Map.OperationManager.CanRedo)
-  MapView.Active.Map.OperationManager.RedoAsync();//await as needed
 
 ```
   
@@ -2112,8 +2421,13 @@ protected async override Task<bool> OnSketchCompleteAsync(Geometry geometry)
     // Queue feature creation
     createOperation.Create(CurrentTemplate.Layer, insp);
 
-    // Execute the operation
-    return createOperation.Execute();
+    if (!createOperation.IsEmpty)
+    {
+      // Execute the operation
+      return createOperation.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+    }
+    else
+      return false;
   });
   return result;
 }
@@ -2149,7 +2463,10 @@ await QueuedTask.Run(() =>
   EditOperation op = new EditOperation();
   op.Name = "Update annotation";
   op.Modify(insp);
-  op.Execute();
+  if (!op.IsEmpty)
+  {
+    var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 ```
   
@@ -2182,7 +2499,10 @@ await QueuedTask.Run(() =>
     EditOperation op = new EditOperation();
     op.Name = "Change annotation angle";
     op.Modify(insp);
-    op.Execute();
+    if (!op.IsEmpty)
+    {
+      var result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+    }
   }
 });
 
@@ -2226,15 +2546,164 @@ await QueuedTask.Run(() =>
   EditOperation op = new EditOperation();
   op.Name = "modify symbol";
   op.Modify(insp);
-  bool result = op.Execute();
+  if (!op.IsEmpty)
+  {
+    bool result = op.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+  }
 });
 
 ```
   
-### ProSnippet Group : Ground to Grid
+
+## Undo / Redo
+
+### Undo/Redo the Most Recent Operation
 ```cs
+//undo
+if (MapView.Active.Map.OperationManager.CanUndo)
+  MapView.Active.Map.OperationManager.UndoAsync();//await as needed
+
+//redo
+if (MapView.Active.Map.OperationManager.CanRedo)
+  MapView.Active.Map.OperationManager.RedoAsync();//await as needed
+
 ```
   
+
+## Topology Properties
+
+### Get List of available topologies in the map
+```cs
+QueuedTask.Run(async () =>
+{
+  var map = MapView.Active.Map;
+  //Get a list of all the available topologies for the map
+  var availableTopologies = await map.GetAvailableTopologiesAsync();
+
+  var gdbTopologies = availableTopologies.OfType<GeodatabaseTopologyProperties>();
+  var mapTopologies = availableTopologies.OfType<MapTopologyProperties>();
+});
+```
+  
+### Get the properties of the active topology in the map
+```cs
+var map = MapView.Active.Map;
+var activeTopologyProperties = await map.GetActiveTopologyAsync();
+var isMapTopology = activeTopologyProperties is MapTopologyProperties;
+var isGdbTopology = activeTopologyProperties is GeodatabaseTopologyProperties;
+var isNoTopology = activeTopologyProperties is NoTopologyProperties;
+```
+  
+### Get map topology properties
+```cs
+var mapTopoProperties = await map.GetTopologyAsync("Map") as MapTopologyProperties;
+var tolerance_m = mapTopoProperties.Tolerance;
+var defaultTolerance_m = mapTopoProperties.DefaultTolerance;
+```
+  
+### Get geodatabase topology properties by name
+```cs
+var topoProperties = await map.GetTopologyAsync("TopologyName") as GeodatabaseTopologyProperties;
+
+var workspace = topoProperties.WorkspaceName;
+var topoLayer = topoProperties.TopologyLayer;
+var clusterTolerance = topoProperties.ClusterTolerance;
+
+```
+  
+### Set Map Topology as the current topology
+```cs
+if (map.CanSetMapTopology())
+{
+  //Set the topology of the map as map topology
+  mapTopoProperties = await map.SetMapTopologyAsync() as MapTopologyProperties;
+}
+```
+  
+### Set 'No Tpology' as the current topology
+```cs
+if (map.CanClearTopology())
+{
+  //Clears the topology of the map - no topology
+  await map.ClearTopologyAsync();
+}
+
+```
+  
+### Set the current topology by name
+```cs
+if (map.CanSetActiveTopology("TopologyName"))
+{
+  await map.SetActiveTopologyAsync("TopologyName");
+}
+
+```
+  
+### Set the current topology by topologyProperties
+```cs
+if (map.CanSetActiveTopology(gdbTopoProperties))
+{
+  await map.SetActiveTopologyAsync(gdbTopoProperties);
+}
+
+```
+  
+
+## Map Topology
+
+### Build Map Topology
+```cs
+private async Task BuildGraphWithActiveView()
+{
+  await QueuedTask.Run(() =>
+  {
+    //Build the map topology graph
+    MapView.Active.BuildMapTopologyGraph<TopologyDefinition>(async topologyGraph =>
+    {
+      //Getting the nodes and edges present in the graph
+      var topologyGraphNodes = topologyGraph.GetNodes();
+      var topologyGraphEdges = topologyGraph.GetEdges();
+
+      foreach (var node in topologyGraphNodes)
+      {
+        // do something with the node
+      }
+      foreach (var edge in topologyGraphEdges)
+      {
+        // do something with the edge
+      }
+
+      MessageBox.Show($"Number of topo graph nodes are:  {topologyGraphNodes.Count}.\n Number of topo graph edges are {topologyGraphEdges.Count}.", "Map Topology Info");
+    });
+  });
+}
+```
+  
+
+## Attributes Pane Context MenuItems
+
+### Retrieve SelectionSet from command added to Attribute Pane Context Menu
+```cs
+await QueuedTask.Run(async () =>
+{
+  var selSet = FrameworkApplication.ContextMenuDataContextAs<SelectionSet>();
+  if (selSet == null)
+    return;
+
+  int count = selSet.Count;
+  if (count == 0)
+    return;
+
+  var op = new EditOperation();
+  op.Name = "Delete context";
+  op.Delete(selSet);
+  await op.ExecuteAsync();
+});
+```
+  
+
+## Ground to Grid
+
 ### G2G Settings
 ```cs
 CIMGroundToGridCorrection correction = null;
@@ -2295,6 +2764,21 @@ options.ShowDiscardEditsDialog = !options.ShowDiscardEditsDialog;
 options.DeactivateToolOnSaveOrDiscard = !options.DeactivateToolOnSaveOrDiscard;
 options.NewLayersEditable = !options.NewLayersEditable;
 
+```
+  
+### Get/Set Editing Annotation Options
+```cs
+var eOptions = ApplicationOptions.EditingOptions;
+
+var followLinkedLines = eOptions.AutomaticallyFollowLinkedLineFeatures;
+var followLinedPolygons = eOptions.AutomaticallyFollowLinkedPolygonFeatures;
+var usePlacementProps = eOptions.UseAnnotationPlacementProperties;
+var followMode = eOptions.AnnotationFollowMode;
+var placementMode = eOptions.AnnotationPlacementMode;
+
+     
+eOptions.AnnotationFollowMode = AnnotationFollowMode.Parallel;
+eOptions.AnnotationPlacementMode = AnnotationPlacementMode.Left;
 ```
   
 ### Get Sketch Vertex Symbology Options

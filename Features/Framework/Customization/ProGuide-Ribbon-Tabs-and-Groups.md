@@ -3,10 +3,11 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
+
 <!--
 ##### In this topic
 -->
@@ -30,7 +31,7 @@ Visual Studio: 2022
 [タブ](#タブ)<br>
 [タブグループ](#タブグループ)<br>
 [ツールバー](#ツールバー)<br>
-
+ 
 ***
 
 <!--
@@ -193,7 +194,7 @@ The Layer group on the Map tab is defined using multiple subGroups within the gr
 ![subGroups1_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
 
 <!--
-Here is the group definition.  
+Here is the group definition. 
 -->
 以下は、グループの定義です。
 ```xml
@@ -271,8 +272,6 @@ To support accessibility, an appropriate **keytip** should be supplied for each 
 <!--
 Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs.   Previously at 2x the tab groups supported a caption and a background color.  
 -->
-関連するタブのコレクションは、色分けされた名前の付いたグループにまとめてグループ化して、明確にすることができます。これらのコレクションはタブ グループと呼ばれます。下に表示されているリボンには、FEATURE LAYER という3つのタブを含むタブ グループがあります。
-
 関連するタブのコレクションをグループ化することで、より分かりやすくすることができます。このようなタブの集まりをタブグループと呼びます。下図のリボンでは、3つのタブを含むタブグループがあります。2.x 以前は、タブグループはキャプションと背景色をサポートしていました。 
 
 ![TabGroup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)

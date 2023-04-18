@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/10/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
-Tray buttons can be found at the bottom of a map view or a layout view.  There are a number of different types of tray buttons.  For more information on Map Tray Buttons, see the [Map Tray Buttons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring#map-tray-buttons) section in the Map Authoring ProConcepts. 
+Tray buttons can be found at the bottom of a map view or a layout view.  There are a number of different types of tray buttons.  For more information on Map Tray Buttons, see the [Map Tray Buttons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring#map-tray-buttons) section in the Map Authoring ProConcepts.  For Layout Tray Button information see the [Layout Tray Button](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Layouts#layout-tray-buttons) section in the Layouts ProConcepts. 
 
 This ProGuide demonstrates how to create each of the three Tray Buttons types.
 * [Map Tray Button](#map-tray-button) - will change the map extent to the visible extent of all layers in the map.
@@ -490,4 +490,6 @@ Toggling the tray button main toggle will make the editing mini toolbar no longe
 ![MiniToolbarPopup.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/MiniToolbarPopup.png "Mini Toolbar Tray Popup")
    
 With the toolbar toggled back on test out the checkboxes that control the position and size of the toolbar to verify it works. 
+
+[Controlling AutoClose Behavior](ProConcepts-Map-Authoring#controlling-autoclose-behavior)
    

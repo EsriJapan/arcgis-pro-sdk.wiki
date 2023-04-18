@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/25/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -12,6 +12,7 @@ Often you need to include content and resources within your add-in. For example,
 
 * [Image content](#image-content)
   * [Referencing Images From ArcGIS Pro](#referencing-images-from-arcgis-pro)
+  * [Referencing XAML Images from ArcGIS Pro](#referencing-xaml-images-from-arcgis-pro)
   * [Referencing Custom Images From Your Addin](#referencing-custom-images-from-your-addin)
     * [Using Images From a Custom Resource DLL](#using-images-from-a-custom-resource-dll)
   * [Embedded resources](#embedded-resources)
@@ -26,50 +27,36 @@ Often you need to include content and resources within your add-in. For example,
 
 In general, follow these guidelines:
 
-* To use a "stock" image from the ArcGIS Pro UI in your own add-in, use the [relevant Pro image pack uri](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or custom UI (e.g. a dockpane) content.
+* To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g. a dockpane) content.
 * To use a custom image deployed in the addin, use build action **Resource** and its pack uri. Set the module autoLoad attribute to **true**.
 
 Each of these options is described further.
 
 #### Referencing Images From ArcGIS Pro
 
-ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at _startup_, by the Pro application. By default, the Pro SDK item templates (e.g. for buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll using their pack Uris. Any pack uris can be used in the DAML as well as for the value of an Image's `Source` attribute in the .xaml definition of a custom WPF user control.
+Starting at 3.1, all ArcGIS Pro icons (images) are also available in XAML format. This is to provide support for 4K+ monitors where PNGs on high resolution monitors may appear (slightly) pixelated whereas vector (xaml) images do not. XAML images are provided for both light and dark Pro themes.
+ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at _startup_, by the Pro application. By default, the Pro SDK item templates (e.g. for buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll
 
-The generic pack Uri syntax to use when referencing an image from `ArcGIS.Desktop.Resources.dll` in the Config.daml (or in .xaml) is:
+In order to reference any of these ArcGIS Pro images from within a config.daml file, the following image reference syntax has to be used:  
+
+Note that only the icon/image name needs to be specified without the need of the classic '.png' suffix.
 
 ```xml
+<!-- This syntax is the only supported format starting with 4.0 -->
 <Button id="acme_module1_Button1" className="Button1" caption="Button1"
- largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonBlue32.png">
+ largeImage="GenericButtonBlue32" smallImage="GenericButtonBlue16" />
 ```
-
-where `ArcGIS.Desktop.Resources` is the name of the resource assembly (Pro's resource assembly in this case), `Images/` is the path component to their location in the resource assembly and `GenericButtonBlue32.png` is the name of the image being referenced. A complete guide to the pack Uri syntax is available here: [Pack URIs in WPF](https://docs.microsoft.com/en-us/dotnet/framework/wpf/app-development/pack-uris-in-wpf).
 
 Here is another example where an addin button is using the Pro &quot;ColorSelector&quot; image (used by the color selector button in the mapping module) within the Config.daml:
 
 ```xml
 <!-- Use a Pro image for a custom Add-in button -->
 <button id="acme_module1_Button1" className="Button1" caption="Button1"
- largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"/>
+ largeImage="ColorSelector32" largeImage="ColorSelector16" />
 
 ```
 
-As the Pro image resources are always loaded at _startup_, they can be safely referenced in the Config.daml for button and tool content without having to "autoLoad" the addin module. 
-
-Of course, the same pack Uri can be used to reference Pro Image resources within WPF (user control) .xaml content as well. The image source attribute can either be set directly to the pack Uri in the .xaml or via MVVM by binding to a corresponding property in the view model that provides the relevant Image source. In this example, the Pro &quot;ColorSelector&quot; image is being used on a button defined in a dockpane view:
-
-```xml
-<Button  Style="{DynamicResource Esri_Button}" ... MinWidth="20" HorizontalAlignment="Left">
-  <Button.Content>
-   <StackPanel Orientation="Horizontal">
-     <Image Source="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"  
-            Margin="3" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="None"/>
-     <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Settings" ... />
-   </StackPanel>
-  </Button.Content>
-</Button>
-```
-
-In this example, the same button is using MVVM to reference the Image source by binding to a custom "ContentImageSource" property in the view model:
+Referencing Pro Image resources directly from within WPF (user control) .xaml content can only be done by binding to a custom 'ContentImageSource' property in the view model:
 
 ```xml
 <Button  Style="{DynamicResource Esri_Button}" ...>
@@ -80,20 +67,18 @@ In this example, the same button is using MVVM to reference the Image source by 
    </StackPanel>
   </Button.Content>
 </Button>
-
 ```
 
-and in the view model:
+and the code-behind in the view model:
 ```cs
 public class Dockpane1ViewModel : Dockpane, ... {
- private BitmapImage _img = null;
+ private ImageSource _img = null;
 
  //retrieve the image source for the relevant pack Uri
  public ImageSource ContentImageSource {
    get {
      if (_img == null)
-        _img = new BitmapImage(new Uri(  
-          "pack://application:,,,/Module1;component/Images/ColorSelector32",UriKind.Absolute));
+        _img = System.Windows.Application.Current.Resources["ColorSelector32"] as ImageSource;
      return _img;
   }
 }    
@@ -142,6 +127,22 @@ public class Dockpane1ViewModel : Dockpane, ... {
   ...
 ```
 
+When referencing an Add-in Image Resource directly from your view (XAML) you can also use the pack Uri syntax to access the add-in resource.  Note that the image resource has to have the Build Action set to 'Resource':
+
+```xml
+<Button Grid.Row="0" Grid.Column="1" Margin="5" Width="120" VerticalAlignment="Top" 
+        HorizontalContentAlignment="Right" Style="{DynamicResource Esri_Button}">
+  <Button.Content>
+    <Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Image Source="pack://application:,,,/<name of your add-in assembly>;component/Images/AddInDesktop32.png" 
+                Margin="5" HorizontalAlignment="Center" Width="32" Height="32"></Image>
+        <TextBlock Text="Browse" VerticalAlignment="Center" Margin="10,5,5,5" />
+      </StackPanel>
+    </Border>
+  </Button.Content>
+</Button>
+```
 
 #### Using Images From a Custom Resource DLL
 When you have many image resources in your add-in development, you may want to create a separate project in your add-in solution (i.e. a "resource dll") that holds all these image resources.   

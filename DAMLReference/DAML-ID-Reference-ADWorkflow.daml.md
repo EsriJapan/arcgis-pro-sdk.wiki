@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/8/2022
-ArcGIS Pro:    3.0
+Date:          2/8/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -152,8 +152,8 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td>ID: esri_workflow_CloseJobEnabledCondition</td></tr>
 <tr><td>Name: A Workflow user is buffering points/lines while defining an LOI<br/>ID: esri_workflow_defineAOIBufferCondition</td></tr>
 <tr><td>Name: A Workflow user is defining an LOI<br/>ID: esri_workflow_defineAOICondition</td></tr>
-<tr><td>Name: A Worflow job can be deleted<br/>ID: esri_workflow_DeleteJobsEnabledCondition</td></tr>
-<tr><td>Name: A Worflow job version can be deleted<br/>ID: esri_workflow_DeleteVersionEnabledCondition</td></tr>
+<tr><td>Name: A Workflow job can be deleted<br/>ID: esri_workflow_DeleteJobsEnabledCondition</td></tr>
+<tr><td>Name: A Workflow job version can be deleted<br/>ID: esri_workflow_DeleteVersionEnabledCondition</td></tr>
 <tr><td>ID: esri_workflow_ExportCSVEnabledCondition</td></tr>
 <tr><td>Name: Map not open by step<br/>ID: esri_workflow_ExportMapCondition</td></tr>
 <tr><td>Name: The user can use workflow diagram navigation tool<br/>ID: esri_workflow_inWorkflowTabCondition</td></tr>
@@ -165,18 +165,18 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td>Name: Unimplemented functionality that should always be disabled<br/>ID: esri_workflow_unimplementedCondition</td></tr>
 <tr><td>Name: A Workflow user can update job properties<br/>ID: esri_workflow_updateJobPropertiesCondition</td></tr>
 <tr><td>Name: User has administrator privileges<br/>ID: esri_workflow_workflowAdministratorUserPrivilegeCondition</td></tr>
-<tr><td>Name: A Worflow job can be assigned<br/>ID: esri_workflow_workflowAssignAnyJobUserPrivilegeCondition</td></tr>
-<tr><td>Name: A Worflow user can subscribe to notifications<br/>ID: esri_workflow_workflowCanSubscribeToNotificationsUserPrivilegeCondition</td></tr>
-<tr><td>Name: A Worflow job can be closed<br/>ID: esri_workflow_workflowCloseJobUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job can be assigned<br/>ID: esri_workflow_workflowAssignAnyJobUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow user can subscribe to notifications<br/>ID: esri_workflow_workflowCanSubscribeToNotificationsUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job can be closed<br/>ID: esri_workflow_workflowCloseJobUserPrivilegeCondition</td></tr>
 <tr><td>Name: A Workflow (Classic) Connection exists<br/>ID: esri_workflow_workflowConnectionExistsState</td></tr>
 <tr><td>Name: A Workflow (Classic) Connection is online and the user is an administrator<br/>ID: esri_workflow_workflowConnectionOnlineAndAdminUserCondition</td></tr>
 <tr><td>Name: The user is able to open the Pro Admin<br/>ID: esri_workflow_workflowConnectionOpenAdminCondition</td></tr>
-<tr><td>Name: A Worflow job can be created<br/>ID: esri_workflow_workflowCreateJobUserPrivilegeCondition</td></tr>
-<tr><td>Name: A Worflow job map can be deleted<br/>ID: esri_workflow_workflowDeleteMXDUserPrivilegeCondition</td></tr>
-<tr><td>Name: A Worflow job can be exported<br/>ID: esri_workflow_workflowExportJobsUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job can be created<br/>ID: esri_workflow_workflowCreateJobUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job map can be deleted<br/>ID: esri_workflow_workflowDeleteMXDUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job can be exported<br/>ID: esri_workflow_workflowExportJobsUserPrivilegeCondition</td></tr>
 <tr><td>Name: Configuration has an individual data workspace<br/>ID: esri_workflow_workflowIndividualDataWorkspaceCondition</td></tr>
 <tr><td>Name: A Workflow user can update the LOI<br/>ID: esri_workflow_workflowManageAOICondition</td></tr>
-<tr><td>Name: A Worflow job can be reopened<br/>ID: esri_workflow_workflowReopenJobUserPrivilegeCondition</td></tr>
+<tr><td>Name: A Workflow job can be reopened<br/>ID: esri_workflow_workflowReopenJobUserPrivilegeCondition</td></tr>
 <tr><td>Name: A job is executing<br/>ID: esri_worklflow_jobNotExecutingCondition</td></tr>
 </table>
 

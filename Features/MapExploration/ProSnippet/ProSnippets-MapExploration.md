@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -696,6 +696,532 @@ var tablePane = FrameworkApplication.Panes.OpenTablePane(tableView);
 ```
   
 
+## TableView
+
+### Set Table ViewingMode
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// change to "selected record" mode
+tableView.SetViewMode(TableViewMode.eSelectedRecords);
+```
+  
+### Set ZoomLevel
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// change zoom level
+if (tableView.ZoomLevel > 100)
+  tableView.SetZoomLevel(100);
+else
+  tableView.SetZoomLevel(200);
+
+```
+  
+### Toggle Field Alias
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+
+// set the value
+tableView.ShowFieldAlias = true;
+
+// OR toggle it
+if (tableView.CanToggleFieldAlias)
+  tableView.ToggleFieldAlias();
+
+```
+  
+### Toggle Subtype Descriptions
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+
+// set the value
+tableView.ShowSubtypeDomainDescriptions = true;
+
+// OR toggle it
+if (tableView.CanToggleSubtypeDomainDescriptions)
+  tableView.ToggleSubtypeDomainDescriptionsAsync();
+
+```
+  
+### Get the active row
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// get the active rowindex
+int rowIndex = tableView.ActiveRowIndex;
+
+```
+  
+### Change the active row
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// get the active rowindex
+int rowIndex = tableView.ActiveRowIndex;
+
+// move to a different row
+var newIndex = 10 + rowIndex;
+await tableView.BringIntoView(newIndex);
+
+```
+  
+### Get the active object ID
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// get the active objectID
+long? OID = tableView.ActiveObjectId;
+
+```
+  
+### Translate between rowIndex and objectID
+```cs
+//Get the active table view.
+var tableView = TableView.Active;
+if (tableView == null)
+  return;
+
+// get the active rowindex
+int rowIndex = tableView.ActiveRowIndex;
+// increase
+int newIndex = rowIndex + 10;
+// get the objectID
+long newOID = await tableView.GetObjectIdAsync(newIndex);
+
+// get the rowIndex for a specific objectID
+//   2nd parameter indicates if the search only occurs for the pages loaded
+//   if pass false, then in the worst case, a full table scan will occur to 
+//    find the objectID.
+long OID = 100;
+var idx = await tableView.GetRowIndexAsync(OID, true);
+
+```
+  
+### Get selected rows  or row indexes
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+QueuedTask.Run(async () =>
+{
+  // get the set of selected objectIDs 
+  var selOids = tv.GetSelectedObjectIds();
+  // get the set of selected row indexes
+  var selRows = tv.GetSelectedRowIndexes();
+
+});
+```
+  
+### Change selected rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+QueuedTask.Run(async () =>
+{
+  // set of selected OIDS
+  var newoids = new List<long>();
+  newoids.AddRange(new List<long>() { 10, 15, 17 });
+  tv.Select(newoids, true);
+
+
+  // add to set of selected row indexes
+  var selRows = tv.GetSelectedRowIndexes();
+  var newRows = new List<long>(selRows);
+  newRows.AddRange(new List<long>() { 21, 35 });
+  tv.Select(newRows, false);
+});
+```
+  
+### Select all rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanSelectAll)
+  tv.SelectAll();
+```
+  
+### Toggle, Switch, Clear Selection
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// toggle the active rows selection
+if (tv.CanToggleRowSelection)
+  tv.ToggleRowSelection();
+
+// switch the selection
+if (tv.CanSwitchSelection)
+  tv.SwitchSelection();
+
+// clear the selection
+if (tv.CanClearSelection)
+  tv.ClearSelection();
+```
+  
+### Zoom or Pan To Selected Rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanZoomToSelected)
+  tv.ZoomToSelected();
+
+if (tv.CanPanToSelected)
+  tv.PanToSelected();
+```
+  
+### Delete Selected Rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanDeleteSelected)
+  tv.DeleteSelected(); 
+
+```
+  
+### Get highlighted row indexes
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+QueuedTask.Run(async () =>
+{
+  IReadOnlyList<long> highlightedOIDs = null;
+  if (tv.CanGetHighlightedObjectIds)
+    // get the set of selected objectIDs 
+    highlightedOIDs = tv.GetHighlightedObjectIds();
+});
+```
+  
+### Change highlighted rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  // get list of current selected objectIDs
+  var selectedObjectIds = tv.GetSelectedObjectIds();
+  var idsToHighlight = new List<long>();
+
+  // add the first two selected objectIds to highlight
+  if (selectedObjectIds.Count >= 2)
+  {
+    idsToHighlight.Add(selectedObjectIds[0]);
+    idsToHighlight.Add(selectedObjectIds[1]);
+  }
+
+  // highlight
+  if (tv.CanHighlight)
+    tv.Highlight(idsToHighlight, true);
+});
+```
+  
+### Toggle, Switch, Clear Highlights
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// toggle the active rows selection
+if (tv.CanToggleRowHighlight)
+  tv.ToggleRowHighlight();
+
+// switch highlighted rows
+if (tv.CanSwitchHighlight)
+  tv.SwitchHighlight();
+
+// clear the highlights
+if (tv.CanClearHighlighted)
+  tv.ClearHighlighted();
+```
+  
+### Zoom or Pan To Highlighted Rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanZoomToHighlighted)
+  tv.ZoomToHighlighted();
+
+if (tv.CanPanToHighlighted)
+  tv.PanToHighlighted();
+```
+  
+### Delete Highlighted Rows
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanDeleteHighlighted)
+  tv.DeleteHighlighted();
+
+```
+  
+### Field Access
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// field access
+var flds = tv.GetFields();
+var fldIdx = tv.GetFieldIndex("STATE_NAME");
+var fldDesc = tv.GetField(fldIdx);
+
+```
+  
+### Get or set the Active Field
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// get active field, active field name
+var activeFieldIdx = tv.ActiveFieldIndex;
+var fldDesc = tv.GetField(activeFieldIdx);
+var fldName = fldDesc.Name;
+
+// set active field by name
+tv.SetActiveField("STATE_NAME");
+
+// or set active field by index
+tv.SetActiveField(3);
+```
+  
+### Select Fields
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// get selected fields
+var selectedfields = tv.GetSelectedFields();
+
+// set selected fields
+tv.SetSelectedFields(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+
+```
+  
+### Set Field Order
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+if (tv.CanResetFieldOrder)
+{
+  tv.ResetFieldOrder();
+
+  var fldOrder = new List<string>();
+  fldOrder.Add("STATE_NAME");
+  fldOrder.Add("STATE_FIPS");
+  await tv.SetFieldOrderAsync(fldOrder);
+}
+
+```
+  
+### Show or Hide Fields
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// get list of hidden fields
+var hiddenFields = tv.GetHiddenFields();
+
+
+// show all fields
+if (tv.CanShowAllFields)
+  tv.ShowAllFields();
+
+
+
+// hide only "CITY_FIPS", "STATE_FIPS"
+if (tv.CanShowAllFields)
+{
+  // show all fields
+  tv.ShowAllFields();
+  tv.SetHiddenFields(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+}
+
+
+
+// add "STATE_NAME to set of hidden fields
+tv.SetHiddenFields(new List<string> { "STATE_NAME" });
+
+
+// hide selected fields
+if (tv.CanHideSelectedFields)
+  tv.HideSelectedFields();
+```
+  
+### Freeze Fields
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// get list of frozen fields
+var frozenfields = tv.GetFrozenFields();
+
+// un freeze all fields
+await tv.ClearAllFrozenFieldsAsync();
+
+
+// freeze a set of fields
+await tv.SetFrozenFieldsAsync(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+
+```
+  
+### Sort
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// sort the active field descending
+if (tv.CanSortDescending)
+  tv.SortDescending();
+
+
+// sort the active field ascending
+if (tv.CanSortAscending)
+  tv.SortAscending();
+
+
+// peform a custom sort programmatically
+if (tv.CanCustomSort)
+{
+  // sort fields
+  var dict = new Dictionary<string, FieldSortInfo>();
+  dict.Add("STATE_NAME", FieldSortInfo.Asc);
+  dict.Add("CITY_NAME", FieldSortInfo.Desc);
+  await tv.SortAsync(dict);
+}
+
+
+// perform a custom sort via the UI
+if (tv.CanCustomSort)
+  tv.CustomSort();
+```
+  
+### Find and Replace
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// launch the find UI
+if (tv.CanFind)
+  tv.Find();
+
+
+// or launch the find and replace UI
+if (tv.CanFindAndReplace)
+  tv.FindAndReplace();
+```
+  
+### GoTo
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// launch the GoTo UI
+if (tv.CanGoTo)
+  tv.GoTo();
+
+```
+  
+### Refresh
+```cs
+var tv = TableView.Active;
+if (tv == null)
+  return;
+
+// refresh
+if (tv.CanRefresh)
+  tv.Refresh();
+
+```
+  
+### Change table View caption
+```cs
+// find all the table panes (table panes hosting map data)
+var tablePanes = FrameworkApplication.Panes.OfType<ITablePane>();
+var tablePane = tablePanes.FirstOrDefault(p => (p as ITablePaneEx)?.Caption == "oldcCaption");
+var tablePaneEx = tablePane as ITablePaneEx;
+if (tablePaneEx != null)
+  tablePaneEx.Caption = "newCaption";
+
+// find all the external table panes (table panes hosting external data)
+var externalPanes = FrameworkApplication.Panes.OfType<IExternalTablePane>();
+var externalTablePane = externalPanes.FirstOrDefault(p => p.Caption == "oldcCaption");
+if (externalTablePane != null)
+  externalTablePane.Caption = "newCaption";
+```
+  
+### Get TableView from table pane
+```cs
+TableView tv = null;
+
+// find all the table panes (table panes hosting map data)
+var tablePanes = FrameworkApplication.Panes.OfType<ITablePane>();
+var tablePane = tablePanes.FirstOrDefault(p => (p as ITablePaneEx)?.Caption == "caption");
+var tablePaneEx = tablePane as ITablePaneEx;
+if (tablePaneEx != null)
+  tv = tablePaneEx.TableView;
+
+// if it's not found, maybe it's an external table pane
+if (tv == null)
+{
+  // find all the external table panes (table panes hosting external data)
+  var externalPanes = FrameworkApplication.Panes.OfType<IExternalTablePane>();
+  var externalTablePane = externalPanes.FirstOrDefault(p => p.Caption == "caption");
+  if (externalTablePane != null)
+    tv = externalTablePane.TableView;
+}
+```
+  
+
 ## Features
 
 ### Mask feature
@@ -812,7 +1338,7 @@ public void ShowCustomPopup(MapMember mapMember, long objectID)
     p => MessageBox.Show(string.Format("Map Member: {0}, ID: {1}", p.MapMember, p.IDString)),
     p => { return p != null; },
     "My custom command",
-    new BitmapImage(new Uri("pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericCheckMark16.png")) as ImageSource));
+    System.Windows.Application.Current.Resources["GenericCheckMark16"] as ImageSource));
 
   mapView.ShowCustomPopup(popups, commands, true);
 }

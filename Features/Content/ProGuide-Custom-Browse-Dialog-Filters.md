@@ -8,7 +8,7 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/10/2020  
+Date:                  12/21/2022  
 ArcGIS Pro:            3.0  
 Visual Studio:         2022 
 .NET Target Framework: 4.8  

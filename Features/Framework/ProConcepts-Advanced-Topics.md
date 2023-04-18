@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          4/20/2022 
-ArcGIS Pro:    3.0  
+Date:          12/21/2022 
+ArcGIS Pro:    3.1  
 Visual Studio: 2022 
 ```
 
@@ -13,6 +13,7 @@ This guide contains advanced concepts regarding ArcGIS Add-ins and Configuration
 * [Configure build server to build add-ins and configurations](#configure-build-server-to-build-add-ins-and-configurations)
   * [Method 1: Using ArcGIS Pro Extensions Nuget](#method-1-using-arcgis-pro-extensions-nuget)
   * [Method 2: Manual configuration of build server](#method-2-manual-configuration-of-build-server)
+* [Command line build](#command-line-build)
 * [Add-in versioning](#add-in-versioning)
   * [Plugin versioning](#plugin-versioning)
 * [Add-in loading scheme](#add-in-loading-scheme) 
@@ -56,6 +57,13 @@ Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS 
 1. If you sign your add-in or configuration during the compilation process, you will also need ArcGISSignAddIn.exe.  To sign the add-in using ArcGISSignAddIn.exe, copy ArcGISSignAddIn.exe, ArcGISSignAddIn.dll, ArcGISSignAddIn.runtimeconfig.json and DADFLib.dll to your bin folder. Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/Esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. 
 
 1. Build your Pro add-in or configuration.  The .esriAddInX, .proConfigX, or .esriPlugin file will be created in your project's output folder. It will not be installed.
+
+### Command line build
+Use MSBuild.exe to build ArcGIS Pro Add-ins, Configurations, Plugins and Core Host Applications.  Here is the command line syntax to be used to build these Pro SDK projects.
+
+```cmd
+"<Path-to-MSBuild>\MSBuild.exe" "MyAddIn.csproj" -t:rebuild
+```
 
 ### Add-in Versioning
 

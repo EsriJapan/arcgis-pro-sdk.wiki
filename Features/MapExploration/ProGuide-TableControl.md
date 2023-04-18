@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -166,7 +166,7 @@ Click the Show Preview button and see the Preview dockpane appear at the bottom 
 
 ![tableControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_1.png "Table Control")
 
-Explore the default capabilities of the TableControl including the Row and Column context menus.  Explore other datasets in the Community Samples Data.  Stop debugging and return to Visual Studio when you are ready to continue. 
+Explore the default capabilities of the TableControl including the Row and Column context menus.  Explore other datasets in the Community Samples Data by loading them into the TableControl.  Stop debugging and return to Visual Studio when you are ready to continue. 
 
 **Step 4**
 
@@ -279,7 +279,7 @@ First, define a resource for the context menu in the xaml file.  Open TableContr
   </UserControl.Resources>
 ```
 
-A new ContextMenu resource called MyRowContextMenu now exists.  It contains a single menu item that executes the ToggleRowSelection TableControl command. The second command, ZoomToRow will be added in code. 
+A new ContextMenu resource called MyRowContextMenu now exists.  It contains a single menu item that executes the ToggleRowSelection TableControl command. The second command, ZoomToRow will be added in code to illustrate an alternative approach. 
 
 Bind the RowContextMenu and SelectedRowContextMenu properties in the TableControl declaration to the MyRowContextMenu resource as follows:
 

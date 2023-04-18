@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -156,8 +156,8 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
 アプリケーションのキー チップ (ALT を使用)
 ![keytips](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
 
-<!-- Key tips for the View tab (using ALT+V)<br> -->
-[Project] タブのキー チップ (ALT + V を使用)<br>
+<!-- Key tips for the Add-Intab (using ALT+Z)<br> -->
+アドインタブのキー チップ (ALT + Z を使用)<br>
 ![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 <!-- ### Preload a button -->
@@ -260,7 +260,7 @@ internal class Module1 : Module {
 <!-- ### Position a button into a group owned by a different module -->
 ### 別のモジュールが所有するグループにボタンを配置
 
-<!-- Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module; as this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group.  -->
+<!-- Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module. As this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group. The insert attribute can have values of "before" or "after".  -->
 _updateGroup_ 要素と _insertButton_ 要素を使用して、別のモジュールが所有するグループにボタンを追加します。これは更新操作のため、DAML にはグループが属する適切なモジュールを参照する _updateModule_ 要素が必要です。**placeWith** と **insert** 属性を使用すると、グループ内の別のアイテムを基準にしてアイテムを配置できます。insert 属性は、"before" または "after" の値を持つことができます。
 
 ```xml
@@ -277,9 +277,9 @@ _updateGroup_ 要素と _insertButton_ 要素を使用して、別のモジュ�
 ```
 
 <!-- ### Access a button at runtime -->
-### プラグラム実行時にボタンにアクセス
+### プログラム実行時にボタンにアクセス
 
-<!-- All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function. -->
+<!-- All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function and the controls identifier. -->
 **FrameworkApplication.GetPlugInWrapper** 関数とコントロール識別子を使用して、実行時にすべてのコントロールにアクセスして更新できます。
 
 ```c#

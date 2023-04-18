@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/27/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -162,7 +162,7 @@ Open "ConfigurationManager1.cs". Scroll to the `Icon` and override it. By defaul
 「ConfigurationManager1.cs」を開きます。`Icon` のところまでスクロールして、上書きしてください。デフォルトでは、"new Configuration" テンプレートに付属している "favico.ico" が表示されます。タイトルバーのアイコンは変更されますが（構成が実行されていない場合はProのアイコンに戻ります）、Windowsタスクバーのアイコンは**変更されません**。タスクバーには常にProのアイコンが表示されます。アイコンの変更は任意です。Proアプリケーションのデフォルト アイコンを使用するには、このプロパティを削除してください。
 
 <!--
-The Application Icon on Startup
+The Application Icon on Startup  
 --> 
 起動時のアプリケーション アイコン
 
@@ -173,13 +173,6 @@ The Application Icon with a Project Open
 --> 
 プロジェクトを開いた状態でのアプリケーション アイコン
 ![ProGuide: Configuration Manager - The Application Icon and Name with a Project Open](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration6.png "Configuration Manager - The Application Icon and Name with a Project Open")
-
-<!--
-The Application Icon when Switching Between Apps  
--->
-アプリを切り替えるときのアプリケーション アイコン
-
-![ProGuide: Configuration Manager - The Application Icon when Switching Between Apps](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep8.png "Configuration Manager - The Application Icon when Switching Between Apps")
 
 <!--
 Note: Use the full pack URI format as shown below. Set the icon file's build action to "Resource" in your Visual Studio project:
@@ -218,7 +211,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override metho
 
 <!--
 We will use the MyConfiguration solution we created in the previous steps for Organizational Branding. A reference implementation is also provided with the following community sample:
-
+ 
  [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 -->
 組織のブランディングのために前のステップで作成したMyConfigurationソリューションを使用します。リファレンス実装は、次のコミュニティサンプルでも提供されています。
@@ -313,18 +306,6 @@ protected override void OnUpdateDatabase(XDocument database) {
 ```
 
 <!--
-Run the application from Visual Studio. From your custom start page open a project or create a new project (using Map.aptx). Note that the ArcGIS Pro Ribbon is empty.  
--->
-Visual Studioからアプリケーションを実行します。カスタムスタートページからプロジェクトを開くか、（Map.aptxを使用して）新しいプロジェクトを作成します。ArcGIS Pro リボンは空であることに注意してください。
-
-![ProGuide: Configuration Manager - Empty ArcGIS Pro ribbon UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep2.png "Configuration Manager - Empty ArcGIS Pro ribbon UI")  
-
-<!--
-Close ArcGIS Pro.  
--->
-ArcGIS Proを閉じます。
-
-<!--
 ### Step 3: Add Custom Tabs
 -->
 ### ステップ 3: カスタム タブを追加する
@@ -383,7 +364,6 @@ protected override void OnUpdateDatabase(XDocument database)
 ```
 
 <!--
-
 Save your changes and Build the project. Run the application from Visual Studio. Open a project. Verify that you see your "Test UI Tab" displayed on the Ribbon. Verify that all of Pros other standard tabs have been deleted from the ribbon. Click your custom TestUserInterface button. Your message box should be displayed.
 
 -->
@@ -395,5 +375,5 @@ Save your changes and Build the project. Run the application from Visual Studio.
 We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 -->
 構成管理を使用して、ArcGIS Proのユーザーインターフェイスと機能を変更しました。[ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)から完全なサンプルをダウンロードできます
-
+ 
 

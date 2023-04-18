@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -370,6 +370,35 @@ var graphic = GraphicFactory.Instance.CreatePictureGraphic(env.Center, picPath);
 
 //Make an element to add to GraphicsLayer or Layout
 //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+```
+  
+### Get Graphic Outline
+```cs
+//given a graphic, extract its outline geometry
+
+var graphic_outline = GraphicFactory.Instance.GetGraphicOutline(
+                        layout, cim_graphic);
+//TODO - use the geometry - eg, make another graphic
+var outline_graphic = GraphicFactory.Instance.CreateSimpleGraphic(graphic_outline);
+//... etc.
+
+```
+  
+### Get Graphic Outline from Graphic Element
+```cs
+//given a graphic, extract its outline geometry
+
+var graphic_elem = layout.GetElementsAsFlattenedList().OfType<GraphicElement>()?.FirstOrDefault();
+if (graphic_elem != null)//can be point, line, poly, or text
+  return;
+
+var outline = GraphicFactory.Instance.GetGraphicOutline(
+                        layout, graphic_elem.GetGraphic());
+//create an element using the outline
+var elem = ElementFactory.Instance.CreateGraphicElement(
+                    layout, outline);
+//... etc.
+
 ```
   
 
@@ -1692,7 +1721,7 @@ await QueuedTask.Run(() =>
 ```
   
 
-## Layout Elements  and  Selection
+## Layout Elements and Selection
 
 ### Find an element on a layout
 ```cs
@@ -2187,6 +2216,42 @@ QueuedTask.Run(() =>
 ```
   
 
+## Layout Snapping
+
+### Configure Snapping - Turn Snapping on or off
+```cs
+//enable snapping
+ArcGIS.Desktop.Layouts.LayoutSnapping.IsEnabled = true;
+
+// disable snapping
+ArcGIS.Desktop.Layouts.LayoutSnapping.IsEnabled = false;
+```
+  
+### Configure Snapping - Application SnapModes
+```cs
+// sets only the Guide snapping mode 
+ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapModes(new[] { LayoutSnapMode.Guide });
+// sets only Element and Page snapping modes
+ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapModes(new[] { LayoutSnapMode.Element, LayoutSnapMode.Page }); 
+
+// clear all snap modes
+ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapModes(null);
+
+
+// set snap modes one at a time
+ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapMode(LayoutSnapMode.Margins, true);
+ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapMode(LayoutSnapMode.Guide, true);
+/// LayoutSnapping.SetSnapModes(new[]{ LayoutSnapMode.Guide }); // sets only the Guide snapping mode 
+
+// get current snap modes
+var snapModes = ArcGIS.Desktop.Layouts.LayoutSnapping.SnapModes;
+
+// get state of a specific snap mode
+bool isOn = ArcGIS.Desktop.Layouts.LayoutSnapping.GetSnapMode(LayoutSnapMode.Guide);
+
+```
+  
+
 ## Layout Metadata
 
 ### Layout Metadata
@@ -2322,6 +2387,69 @@ await QueuedTask.Run(() =>
     }
   }
 });
+```
+  
+### Activate Map Frame
+```cs
+//The active view must be a layout view.
+var lv = LayoutView.Active;
+if (lv == null)
+  return;
+var layout = lv.Layout;
+if (layout == null)
+  return;
+
+//We can activate a map frame on the layout of the active view
+var map_frame = layout.GetElementsAsFlattenedList()
+                   .OfType<MapFrame>().FirstOrDefault(mf => mf.Name == "Map 1");
+if (map_frame == null)
+  return;
+//can we activate the map frame?
+if (lv.CanActivateMapFrame(map_frame))
+  //activate it - Note: we are on the UI thread!
+  lv.ActivateMapFrame(map_frame);
+
+```
+  
+### Deactivate Map Frame
+```cs
+//The active view must be a layout view.
+var lv = LayoutView.Active;
+if (lv == null)
+  return;
+var layout = lv.Layout;
+if (layout == null)
+  return;
+
+//Deactivate any activated map frame
+//Note: we are on the UI thread!
+lv.DeactivateMapFrame();//no-op if nothing activated
+
+//or - check if a  map frame is activated first...
+if (lv.ActivatedMapFrame != null)
+  //Note: we are on the UI thread!
+  lv.DeactivateMapFrame();
+
+```
+  
+### Get the Activated Map Frame and MapView
+```cs
+//The active view must be a layout view.
+var lv = LayoutView.Active;
+if (lv == null)
+  return;
+
+var map_view = lv.ActivatedMapView;
+if (map_view != null)
+{
+  //TODO - use activated map view
+}
+var map_frame = lv.ActivatedMapFrame;
+if (map_frame != null)
+{
+  //TODO - use activated map frame
+}
+
 ```
   
 ### Translates a point in page coordinates to a point in map coordinates.

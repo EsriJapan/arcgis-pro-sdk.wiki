@@ -3,16 +3,16 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/8/2022
-ArcGIS Pro:    3.0
+Date:          2/8/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
 
 ```cs
 
-var bpf = new BrowseProjectFilter("esri_browseDialogFilters_2dVector_files");
-bpf.Name = "2D Vector Files (EMF, SVG)";  
+var bpf = new BrowseProjectFilter("esri_browse_dialog_filter_exceptions_file_types");
+bpf.Name = "Exceptions file";  
 var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 
 ```
@@ -22,9 +22,11 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td>Name: Exceptions file<br/>ID: esri_browse_dialog_filter_exceptions_file_types</td></tr>
+<tr><td>Name: S-57 Cells (000)<br/>ID: esri_browseDialogFilters_000_files</td></tr>
 <tr><td>Name: 2D Vector Files (EMF, SVG)<br/>ID: esri_browseDialogFilters_2dVector_files</td></tr>
 <tr><td>Name: 3D Model Files (3DS, DAE, FLT, OBJ, glTF, GLB))<br/>ID: esri_browseDialogFilters_3dModel_files</td></tr>
-<tr><td>Name: 3D Model Files (3DS, DAE, DWG, FBX, FLT, GLB, glTF, OBJ)<br/>ID: esri_browseDialogFilters_3dobject_files</td></tr>
+<tr><td>Name: 3D Model Files<br/>ID: esri_browseDialogFilters_3dobject_files</td></tr>
 <tr><td>Name: 3D Studio File (3DS)<br/>ID: esri_browseDialogFilters_3dsFiles</td></tr>
 <tr><td>Name: Cloud Storage Connections<br/>ID: esri_browseDialogFilters_acsFiles</td></tr>
 <tr><td>Name: ArcGIS Server Connections<br/>ID: esri_browseDialogFilters_agsFiles</td></tr>
@@ -35,6 +37,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Annotation Datasets<br/>ID: esri_browseDialogFilters_annotation</td></tr>
 <tr><td>Name: Any<br/>ID: esri_browseDialogFilters_any_addToMap</td></tr>
 <tr><td>Name: Windows Batch Files (BAT)<br/>ID: esri_browseDialogFilters_bat_file</td></tr>
+<tr><td>Name: BDS Files<br/>ID: esri_browseDialogFilters_bdsFiles</td></tr>
 <tr><td>Name: Files<br/>ID: esri_browseDialogFilters_browseFiles</td></tr>
 <tr><td>Name: CAD Data (All Types)<br/>ID: esri_browseDialogFilters_cad</td></tr>
 <tr><td>Name: CAD Annotation Feature Classes<br/>ID: esri_browseDialogFilters_cad_annotationFeatureClasses</td></tr>
@@ -48,8 +51,10 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: World Files (WLD)<br/>ID: esri_browseDialogFilters_cad_worldFiles</td></tr>
 <tr><td>Name: Calculate Field Expression (CAL)<br/>ID: esri_browseDialogFilters_cal_file</td></tr>
 <tr><td>Name: UAV/UAS Camera Files (CAM)<br/>ID: esri_browseDialogFilters_cam_file</td></tr>
+<tr><td>Name: Catalog Datasets<br/>ID: esri_browseDialogFilters_catalogdataset</td></tr>
 <tr><td>Name: Graphics Files (SVG, PNG, JPG)<br/>ID: esri_browseDialogFilters_chartGraphics</td></tr>
 <tr><td>Name: Esri Classifier Definition files (ECD)<br/>ID: esri_browseDialogFilters_classifierDefinition</td></tr>
+<tr><td>Name: Esri Classifier Definition files (ECD)<br/>ID: esri_browseDialogFilters_classifierDefinition_remote</td></tr>
 <tr><td>Name: All filters<br/>ID: esri_browseDialogFilters_clippingGeometry</td></tr>
 <tr><td>Name: Colormap Files (CLR)<br/>ID: esri_browseDialogFilters_clr_file</td></tr>
 <tr><td>Name: Windows Command Script (CMD)<br/>ID: esri_browseDialogFilters_cmd_file</td></tr>
@@ -91,6 +96,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Excel Worksheets (XLS, XLSX)<br/>ID: esri_browseDialogFilters_excel_files</td></tr>
 <tr><td>Name: Executable Files (EXE)<br/>ID: esri_browseDialogFilters_exe_file</td></tr>
 <tr><td>Name: FDP Files (FDP)<br/>ID: esri_browseDialogFilters_fdp_file</td></tr>
+<tr><td>Name: 3D Object Feature Layers<br/>ID: esri_browseDialogFilters_featureClasses_3dobject</td></tr>
 <tr><td>Name: Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_all</td></tr>
 <tr><td>Name: Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_all_withAGS</td></tr>
 <tr><td>Name: Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_all_withPortal</td></tr>
@@ -151,6 +157,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Geodatabase Toolboxes<br/>ID: esri_browseDialogFilters_geodatabaseItems_toolbox</td></tr>
 <tr><td>Name: Topologies<br/>ID: esri_browseDialogFilters_geodatabaseItems_topology</td></tr>
 <tr><td>Name: Trace Networks<br/>ID: esri_browseDialogFilters_geodatabaseItems_traceNetwork</td></tr>
+<tr><td>Name: Geodatabase Trajectory Datasets<br/>ID: esri_browseDialogFilters_geodatabaseItems_trajectoryDataset</td></tr>
 <tr><td>Name: Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases</td></tr>
 <tr><td>Name: Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_default</td></tr>
 <tr><td>Name: Enterprise Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_egdb</td></tr>
@@ -186,6 +193,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Keyhole Markup Language Files (KML)<br/>ID: esri_browseDialogFilters_kml_filesOnly</td></tr>
 <tr><td>Name: Keyhole Markup Language Zipped Files (KMZ)<br/>ID: esri_browseDialogFilters_kmz_files</td></tr>
 <tr><td>Name: Knowledge Graph<br/>ID: esri_browseDialogFilters_knowledgeGraph</td></tr>
+<tr><td>Name: Saved Query<br/>ID: esri_browseDialogFilters_knowledgeGraphInvestigation</td></tr>
 <tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphServiceItem</td></tr>
 <tr><td>Name: LAS Datasets<br/>ID: esri_browseDialogFilters_las</td></tr>
 <tr><td>Name: LAS Files (LAS)<br/>ID: esri_browseDialogFilters_las_file</td></tr>
@@ -200,6 +208,8 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Layout Files (PAGX)<br/>ID: esri_browseDialogFilters_local_layouts_pagx</td></tr>
 <tr><td>Name: Map Files (MAPX)<br/>ID: esri_browseDialogFilters_local_maps_file</td></tr>
 <tr><td>Name: Report Files (RPTX)<br/>ID: esri_browseDialogFilters_local_reports_rptx</td></tr>
+<tr><td>Name: Locators<br/>ID: esri_browseDialogFilters_locator_can_reverse_geocode</td></tr>
+<tr><td>Name: Locators<br/>ID: esri_browseDialogFilters_locator_is_portal_non_agol</td></tr>
 <tr><td>Name: Locators<br/>ID: esri_browseDialogFilters_locator_online</td></tr>
 <tr><td>Name: Locators<br/>ID: esri_browseDialogFilters_locators_allTypes</td></tr>
 <tr><td>Name: Locators<br/>ID: esri_browseDialogFilters_locators_local</td></tr>
@@ -242,6 +252,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Map Packages (MPKX)<br/>ID: esri_browseDialogFilters_packages_map_mpkx</td></tr>
 <tr><td>Name: Map Packages (MPKX)<br/>ID: esri_browseDialogFilters_packages_map_mpkx_local</td></tr>
 <tr><td>Name: Map Packages (MPKX)<br/>ID: esri_browseDialogFilters_packages_map_mpkx_online</td></tr>
+<tr><td>Name: Mobile Scene Packages (MSPK)<br/>ID: esri_browseDialogFilters_packages_map_mspk</td></tr>
 <tr><td>Name: Project Packages (PPKX)<br/>ID: esri_browseDialogFilters_packages_project</td></tr>
 <tr><td>Name: Project Packages (PPKX)<br/>ID: esri_browseDialogFilters_packages_project_local</td></tr>
 <tr><td>Name: Project Packages (PPKX)<br/>ID: esri_browseDialogFilters_packages_project_online</td></tr>
@@ -258,11 +269,14 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates_localAndOnline</td></tr>
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates_online</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects</td></tr>
-<tr><td>Name: Projects (APRX)<br/>ID: esri_browseDialogFilters_projects_and_proprojects_aprx</td></tr>
 <tr><td>Name: Projects (APRX)<br/>ID: esri_browseDialogFilters_projects_aprx</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects_computerAndOnline</td></tr>
+<tr><td>Name: Projects (APRX, PPKX, Portal)<br/>ID: esri_browseDialogFilters_projects_computerAndOnline_create_proprojects</td></tr>
+<tr><td>Name: Projects (APRX, PPKX, Portal)<br/>ID: esri_browseDialogFilters_projects_computerAndOnline_proprojects</td></tr>
 <tr><td>Name: Projects (APRX, PPKX)<br/>ID: esri_browseDialogFilters_projects_localAndOnline</td></tr>
+<tr><td>Name: Projects (APRX, PPKX, Portal)<br/>ID: esri_browseDialogFilters_projects_localAndOnline_proprojects</td></tr>
 <tr><td>Name: Projects (PPKX)<br/>ID: esri_browseDialogFilters_projects_online</td></tr>
+<tr><td>Name: Projects (PPKX, Portal)<br/>ID: esri_browseDialogFilters_projects_online_proprojects</td></tr>
 <tr><td>Name: Python Script Files (PY)<br/>ID: esri_browseDialogFilters_py_files</td></tr>
 <tr><td>Name: Script Tool Files (BAT, CMD, EXE, PY)<br/>ID: esri_browseDialogFilters_pythonIDE</td></tr>
 <tr><td>Name: Query Expression (EXP)<br/>ID: esri_browseDialogFilters_query_expression_file</td></tr>
@@ -363,6 +377,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Python Toolboxes (PYT)<br/>ID: esri_browseDialogFilters_toolboxes_pyt</td></tr>
 <tr><td>Name: Toolboxes (TBX)<br/>ID: esri_browseDialogFilters_toolboxes_tbxFile</td></tr>
 <tr><td>Name: Tools<br/>ID: esri_browseDialogFilters_tools</td></tr>
+<tr><td>ID: esri_browseDialogFilters_trajectory_selectable</td></tr>
 <tr><td>Name: Camera Files (CAM, CSV, TXT)<br/>ID: esri_browseDialogFilters_uav_camera_files</td></tr>
 <tr><td>Name: Variable Lists<br/>ID: esri_browseDialogFilters_variablelistFiles</td></tr>
 <tr><td>Name: Video Files (AVI, MOV)<br/>ID: esri_browseDialogFilters_video_files</td></tr>

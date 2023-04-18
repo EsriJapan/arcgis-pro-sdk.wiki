@@ -3,7 +3,7 @@ Language:              cs
 Subject:               Framework
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:          Esri, http://www.esri.com
-Date:                  06/23/2022
+Date:                  12/21/2022
 ArcGIS Pro:            3.0
 Visual Studio:         2022
 .NET Target Framework: .Net 6

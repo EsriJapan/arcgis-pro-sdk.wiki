@@ -46,6 +46,40 @@
 * [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
 * [Display Table pane for Map Member](ProSnippets-MapExploration#display-table-pane-for-map-member)<br>
 
+#### [TableView](ProSnippets-MapExploration#tableview)
+
+* [Set Table ViewingMode](ProSnippets-MapExploration#set-table-viewingmode)<br>
+* [Set ZoomLevel](ProSnippets-MapExploration#set-zoomlevel)<br>
+* [Toggle Field Alias](ProSnippets-MapExploration#toggle-field-alias)<br>
+* [Toggle Subtype Descriptions](ProSnippets-MapExploration#toggle-subtype-descriptions)<br>
+* [Get the active row](ProSnippets-MapExploration#get-the-active-row)<br>
+* [Change the active row](ProSnippets-MapExploration#change-the-active-row)<br>
+* [Get the active object ID](ProSnippets-MapExploration#get-the-active-object-id)<br>
+* [Translate between rowIndex and objectID](ProSnippets-MapExploration#translate-between-rowindex-and-objectid)<br>
+* [Get selected rows  or row indexes](ProSnippets-MapExploration#get-selected-rows--or-row-indexes)<br>
+* [Change selected rows](ProSnippets-MapExploration#change-selected-rows)<br>
+* [Select all rows](ProSnippets-MapExploration#select-all-rows)<br>
+* [Toggle, Switch, Clear Selection](ProSnippets-MapExploration#toggle-switch-clear-selection)<br>
+* [Zoom or Pan To Selected Rows](ProSnippets-MapExploration#zoom-or-pan-to-selected-rows)<br>
+* [Delete Selected Rows](ProSnippets-MapExploration#delete-selected-rows)<br>
+* [Get highlighted row indexes](ProSnippets-MapExploration#get-highlighted-row-indexes)<br>
+* [Change highlighted rows](ProSnippets-MapExploration#change-highlighted-rows)<br>
+* [Toggle, Switch, Clear Highlights](ProSnippets-MapExploration#toggle-switch-clear-highlights)<br>
+* [Zoom or Pan To Highlighted Rows](ProSnippets-MapExploration#zoom-or-pan-to-highlighted-rows)<br>
+* [Delete Highlighted Rows](ProSnippets-MapExploration#delete-highlighted-rows)<br>
+* [Field Access](ProSnippets-MapExploration#field-access)<br>
+* [Get or set the Active Field](ProSnippets-MapExploration#get-or-set-the-active-field)<br>
+* [Select Fields](ProSnippets-MapExploration#select-fields)<br>
+* [Set Field Order](ProSnippets-MapExploration#set-field-order)<br>
+* [Show or Hide Fields](ProSnippets-MapExploration#show-or-hide-fields)<br>
+* [Freeze Fields](ProSnippets-MapExploration#freeze-fields)<br>
+* [Sort](ProSnippets-MapExploration#sort)<br>
+* [Find and Replace](ProSnippets-MapExploration#find-and-replace)<br>
+* [GoTo](ProSnippets-MapExploration#goto)<br>
+* [Refresh](ProSnippets-MapExploration#refresh)<br>
+* [Change table View caption](ProSnippets-MapExploration#change-table-view-caption)<br>
+* [Get TableView from table pane](ProSnippets-MapExploration#get-tableview-from-table-pane)<br>
+
 #### [Features](ProSnippets-MapExploration#features)
 
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>

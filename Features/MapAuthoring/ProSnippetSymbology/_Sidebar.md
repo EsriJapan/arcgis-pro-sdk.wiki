@@ -13,9 +13,16 @@
 * [Custom fill and outline](ProSnippets-Symbology#custom-fill-and-outline)<br>
 * [Point Symbol from a font](ProSnippets-Symbology#point-symbol-from-a-font)<br>
 ## PolygonSymbology<br>
-* [Cross hatch fill](ProSnippets-Symbology#cross-hatch-fill)<br>
 * [Diagonal cross hatch fill](ProSnippets-Symbology#diagonal-cross-hatch-fill)<br>
+* [Cross hatch](ProSnippets-Symbology#cross-hatch)<br>
 * [Dash dot fill](ProSnippets-Symbology#dash-dot-fill)<br>
-* [Gradient color fill](ProSnippets-Symbology#gradient-color-fill)<br>
+* [Gradient color fill using CIMGradientFill](ProSnippets-Symbology#gradient-color-fill-using-cimgradientfill)<br>
+* [Gradient fill between two colors](ProSnippets-Symbology#gradient-fill-between-two-colors)<br>
+* [Gradient fill using Color ramp](ProSnippets-Symbology#gradient-fill-using-color-ramp)<br>
+* [Picture fill](ProSnippets-Symbology#picture-fill)<br>
+* [Animation water](ProSnippets-Symbology#animation-water)<br>
+* [Pen and Ink: Ripple](ProSnippets-Symbology#pen-and-ink-ripple)<br>
+* [Pen and Ink: Stipple](ProSnippets-Symbology#pen-and-ink-stipple)<br>
+* [Pen and Ink: Cross Hatch](ProSnippets-Symbology#pen-and-ink-cross-hatch)<br>
 * [Procedural Symbol](ProSnippets-Symbology#procedural-symbol)<br>
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -134,6 +134,70 @@ await QueuedTask.Run(() =>
   var map = MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans);
   ProApp.Panes.CreateMapPaneAsync(map);
 });
+
+```
+  
+### Get Recent Projects
+```cs
+var recentProjects = ArcGIS.Desktop.Core.Project.GetRecentProjects();
+```
+  
+### Clear Recent Projects
+```cs
+ArcGIS.Desktop.Core.Project.ClearRecentProjects();
+```
+  
+### Remove a Recent Project
+```cs
+ArcGIS.Desktop.Core.Project.RemoveRecentProject(projectPath);
+```
+  
+### Get Pinned Projects
+```cs
+var pinnedProjects = ArcGIS.Desktop.Core.Project.GetPinnedProjects();
+```
+  
+### Clear Pinned Projects
+```cs
+ArcGIS.Desktop.Core.Project.ClearPinnedProjects();
+```
+  
+### Pin / UnPin Projects
+```cs
+ArcGIS.Desktop.Core.Project.PinProject(projectPath);
+ArcGIS.Desktop.Core.Project.UnpinProject(projectPath2);
+
+```
+  
+### Get Recent Project Templates
+```cs
+var recentTemplates = ArcGIS.Desktop.Core.Project.GetRecentProjectTemplates();
+```
+  
+### Clear Recent Project Templates
+```cs
+ArcGIS.Desktop.Core.Project.ClearRecentProjectTemplates();
+```
+  
+### Remove a Recent Project Template
+```cs
+ArcGIS.Desktop.Core.Project.RemoveRecentProjectTemplate(templatePath);
+```
+  
+### Get Pinned Project Templates
+```cs
+var pinnedTemplates = ArcGIS.Desktop.Core.Project.GetPinnedProjectTemplates();
+```
+  
+### Clear Pinned Project Templates
+```cs
+ArcGIS.Desktop.Core.Project.ClearPinnedProjectTemplates();
+```
+  
+### Pin / UnPin Project Templates
+```cs
+ArcGIS.Desktop.Core.Project.PinProjectTemplate(templatePath);
+ArcGIS.Desktop.Core.Project.UnpinTemplateProject(templatePath2);
 
 ```
   

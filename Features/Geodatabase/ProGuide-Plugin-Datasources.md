@@ -3,8 +3,8 @@ Language:      C# 7.2
 Subject:       Plugin Datasource
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/11/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -196,6 +196,12 @@ If your plugin datasource returns a valid GeometryType, it must return an extent
  * The feature class spatial reference (accessed off ArcGIS.Core.Data.FeatureClassDefinition)
  * HasZ (ditto)
  * HasM (ditto)
+
+In addition, the framework is using GetExtent() to determine the 'Full Extent' and 'Default Extent' of the plugin datasource.  The extent returned by GetExtent() is used by functions like ‘Zoom to Layer’ or setting the initial extent when a plugin datasource is added to a map.
+
+**GetLastModifiedTime()**
+
+GetLastModifiedTime() returns the timestamp of when the actual data that feeds the plugin datasource was last modified.  The default is the minimum possible date System.DateTime.MinValue.  You can use GetLastModifiedTime() to update the time of the last modification (add/delete/update) to the actual datasource.  When GetLastModifiedTime() returns a newer timestamp, the framework will refresh the full/default extent returned by GetExtent() for the plugin datasource layer.  You have to update the value returned by GetExtent() before you change the value returned by GetLastModifiedTime(). GetLastModifiedTime() was added in Release 3.1, before this addition the value returned by GetExtent() was used for the duration of the session.
 
 **IsNativeRowCountSupported() and GetNativeRowCount()**
 

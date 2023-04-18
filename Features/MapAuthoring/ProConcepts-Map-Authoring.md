@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/20/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -32,12 +32,21 @@ Visual Studio: 2022
  * [Working with Image Service Layers](#working-with-image-service-layers)
    * [Colorizers](#colorizers)
  * [Working with Elevation Surface Layers](#working-with-elevation-surface-layers)
+ * [Working with Catalog Layers](#working-with-catalog-layers)
  * [Working with Tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
  * [SelectionSet](#selectionset)
  * [Display Filters](#display-filters)
     * [Modifying Display Filters](#modifying-display-filters)
+ * [Time filters](#time-filters)
+    * [Set time properties on data](#set-time-properties-on-data)
+        * [Set time properties using attribute fields](#set-time-properties-using-attribute-fields)
+        * [Set time properties using a fixed time extent](#set-time-properties-using-a-fixed-time-extent)
+    * [Additional Temporal properties](#additional-temporal-properties)
+        * [Time Interval settings](#time-interval-settings)
+        * [Time format](#time-format)
+    * [Clear time](#clear-time)
  * [Replacing data sources](#replacing-data-sources)
  * [Display and Feature Cache](#display-and-feature-cache)
  * [Styles](#styles)
@@ -51,9 +60,11 @@ Visual Studio: 2022
     * [Accessing GNSS data](#accessing-gnss-data)
     * [Interacting with the map](#interacting-with-the-map)
  * [Map Tray Buttons](#map-tray-buttons)
+    * [Controlling AutoClose Behavior](#controlling-autoclose-behavior)
  * [UI controls](#ui-controls)
     * [Coordinate System Picker](#coordinate-system-picker)
     * [Coordinate System Details](#coordinate-system-details)
+    * [Transformations Control](#transformations-control)
     * [Symbol Searcher Control](#symbol-searcher-control)
     * [Symbol Picker Control](#symbol-picker-control)
     * [Color Picker Control](#color-picker-control)
@@ -508,9 +519,9 @@ string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
 Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(urlLyrx), grpLayer);
 ```
 
-However, perhaps you need more control when creating the layer in order to set certain prroperties prior to adding the layer to the map. For example you may wish to add a layer to a map but have it invisible by default. The `LayerCreationParams` class was created with this purpose and can be used in conjunction with the `LayerFactory.Instance.CreateLayer<T>(LayerCreationParams, ILayerContainerEdit)` method.  There are many types of LayerCreationParams each with properties specific to that layer type.  For example the FeatureLayerCreationParams allow you to also set the DefinitionQuery and Renderer prior to adding the layer.  
+However, perhaps you need more control when creating the layer in order to set certain prroperties prior to adding the layer to the map. For example you may wish to add a layer to a map but have it invisible by default. The `LayerCreationParams` class was created with this purpose and can be used in conjunction with the `LayerFactory.Instance.CreateLayer<T>(LayerCreationParams, ILayerContainerEdit)` method.  There are many types of LayerCreationParams each with properties specific to the matching layer type.  For example the FeatureLayerCreationParams allow you to also set the DefinitionQuery and Renderer prior to adding a FeatureLayer.  
 
-Below are some examples of this particular CreateLayer call. Note the use of the Template in the calls which matches the usage of a specific descendent of the LayerCreationParams class. 
+Below are some examples of this particular CreateLayer call. Note the use of the layer type Template in the calls which matches the usage of a specific descendent of the LayerCreationParams class. 
 
 ```c#
 
@@ -849,6 +860,48 @@ Remove the individual elevation source layers from an elevation surface layer by
   {
     eleSurfaceLayer.RemoveLayer(eleSurfaceLayer.Layers.FirstOrDefault());
   });
+```
+
+## Working with Catalog Layers
+[CatalogLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14784.html) is a group or "composite" layer that manages references to multiple different data types and portal items within the single "catalog" layer. The references themselves are stored within a [catalog dataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic13348.html) - which is the container for the various item references. Each individual item, within the dataset, is called a catalog data item. Catalog dataset items store a polygon outline/foot print geometry for the referenced item as well as the data path.
+
+As currently, catalog datasets can be created via the catalog pane UI or via Geoprocessing. In the catalog pane, the "New->Catalog Dataset" menu item can be used to add a catalog dataset to a geodatabase. Otherwise, via Geoprocessing, use the [Create Catalog Dataset](https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/create-catalog-dataset.htm) GP tool. Once a catalog dataset has been created, catalog dataset items can be added to it. Unrelated data items can be added to a catalog dataset. Catalog layers currently support time filtering and definition queries.
+
+When navigating around a map or scene in ArcGIS Pro the catalog layer only draws dataset items that fall within the extent and scale of the current map view.
+
+To create a catalog layer, use a `CatalogLayerCreationParams` and the URI to the relevant catalog dataset with the templated version of CreateLayer on the LayerFactory. Set the templated type to be `CatalogLayer`:
+
+```cs
+ var map = MapView.Active.Map;
+
+ //Note: Call within the lambda of QueuedTask.Run(() => {
+
+ var createParams = new CatalogLayerCreationParams(new Uri(
+                         @"C:\CatalogLayer\CatalogDS.gdb\HurricaneCatalogDS"));
+ //note: can also use a reference to a catalog dataset...
+ //var createParams = new CatalogLayerCreationParams(catalogDataset);
+
+ //Set a definition query (optional)
+ createParams.DefinitionQuery = new DefinitionQuery("Query1", "cd_itemname = 'PuertoRico'");
+ //Set name of the new Catalog Layer (optional)
+ createParams.Name = "PuertoRico";
+
+ //Create Layer adding it to the map on the current active view
+ var catalogLayer = LayerFactory.Instance.CreateLayer<CatalogLayer>(
+                                                           createParams, map);
+```
+
+Retrieve catalog layers from the map:
+
+```
+  var catalogLayer = MapView.Active.Map.GetLayersAsFlattenedList()
+                         .OfType<CatalogLayer>().FirstOrDefault();
+  if (catalogLayer != null) {
+    //get the catalog dataset from the layer
+    using(var cat_ds = catalogLayer.GetCatalogDataset()) {
+    //TODO - use the catalog dataset
+    ...
+   
 ```
 
 ## Working with Tables
@@ -1276,6 +1329,140 @@ Finally, at the largest scales, the display filters allow all features to draw, 
 ![allRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
 
 A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
+
+## Time filters
+
+A layer or stand-alone table can be configured to work with time by setting its temporal properties that indicate where the data exists in time. This configuration can be either based on attribute fields in the data, such as the date and time of earthquakes, or setting a fixed extent for the entire layer, such as an aerial image with an effective lifespan of three months. Layers and tables that have temporal properties are often referred to as time-aware. 
+
+Note: General information about working with time aware data can be found here: [Get started with time](https://pro.arcgis.com/en/pro-app/latest/help/mapping/time/overview-of-time.htm)
+
+### Set time properties on data
+
+A MapMember has to be time aware in order to be configured to work with time. To check if a map member is "time aware", use the `IsTimeSupported` method. This method returns True if the MapMember supports time.
+
+```cs
+var lyr = map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+if (!lyr.IsTimeSupported()) return; //Note: run within the context of QueuedTask.
+```
+
+The `TimeParameters` class represents a set of properties and methods that can be used to create time filters to visualize map members. As mentioned previously, you can create time filters based on attribute fields in the data or by setting a fixed extent for the entire layer.  The following sections illustrate these two scenarios.
+
+#### Set time properties using attribute fields
+
+For data that contains temporal values, the time properties available for the layer vary depending on the dataset. For feature classes, stand-alone tables, [catalog datasets](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/catalog-layers.htm), mosaic datasets, and netCDF feature layers, you can specify one field (time field) or two fields (a start time field and, optionally, an end time field). If one time field is used to visualize the data,  it means each feature in the layer exists at that instant in time. Specifying the start and end time field to visualize a layer means that each feature in the layer exists for a certain duration in time. 
+
+To visualize the data using one time field, set the `TimeParameters` class' `StartTimeFieldName` property to the single field name.  In order to visualize the data using two time fields (start and end time field), set the `StartTimeFieldName` and the `EndTimeFieldName` properties of the `TimeParameters` class.
+
+```cs
+var tParams = new TimeParameters();
+tParams.StartTimeFieldName = "StartTimeFieldName";
+tParams.EndTimeFieldName = "EndimeFieldName"; //Optional. Needed only to visualize data within a duration in time.
+``` 
+
+In order to create time filters, you will also need to set the time extent during which you want to visualize your data. In general this time extent represents the minimum and maximum dates of your data. `GetDataTimeExtent` method available on the MapMember can be used to get the time extent (minimum and maximum dates) of the data for the specified field. This method returns a `TimeExtent` object that has a `StartTime` property that stores the minimum date value of the specified field and a `EndTime` property  that stores the maximum date value of the specified field.
+
+```cs
+TimeExtent timeExtent = lyr.GetDataTimeExtent("DateField"); //Note: run within the context of QueuedTask.
+DateTime startTime = timeExtent.StartTime;
+DateTime endTime = timeExtent.EndTime;
+
+```
+
+These StartTime and EndTime property values of the `TimeExtent` class can now be used to configure the `TimeParameters` class in order to visualize the map member within the specified time frame.  The `TimeRange` property of the `TimeParameters` class gets and sets the time extent. Set the `Start` and `End` properties of the TimeParameters' `TimeRange` property with these values.  The code snippet below shows how to set the `TimeRange` property
+
+```cs
+tParams.TimeRange = new TimeRange();
+tParams.TimeRange.Start = lyr.GetDataTimeExtent("DateField").StartTime;
+tParams.TimeRange.End = lyr.GetDataTimeExtent("DateField").EndTime;
+
+```
+
+The configured `TimeParameters` object with the time filter settings can now be applied to the map member for visualization. Test the validity of the time filter settings by calling the `CanSetTime` method on the map member. Pass in the configured TimeParameter object to the CanSetTime method. If true, apply the time parameter settings by calling the `SetTime` method. This method sets the specified time parameters for the MapMember. 
+
+```cs
+if (lyr.CanSetTime(tParams)){
+       lyr.SetTime(tParams); //apply the filter
+}
+```
+
+Below is the complete code snippet for applying a time filter to a feature layer using time stamps stored in two fields.
+
+
+```cs
+ var lyr = map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+if (lyr == null) return;
+QueuedTask.Run(() =>{
+   if (!lyr.IsTimeSupported()) return;
+   //Setting the TimeParameter to use for the filter.
+   var tParams = new TimeParameters();
+   tParams.StartTimeFieldName = "ReportDate";
+   tParams.EndTimeFieldName = "EndDate";
+   //Caluclating the time extent for visualizing
+   TimeExtent startTimeExtent = lyr.GetDataTimeExtent("ReportDate");
+   TimeExtent endTimeExtent = lyr.GetDataTimeExtent("EndDate");
+   tParams.TimeRange = new TimeRange();
+   tParams.TimeRange.Start = startTimeExtent.StartTime;
+   tParams.TimeRange.End = endTimeExtent.EndTime;
+   //Testing the validity of the time filter
+   if (lyr.CanSetTime(tParams)){
+       lyr.SetTime(tParams); //apply the filter
+    }
+});
+```
+#### Set time properties using a fixed time extent
+
+Time properties for an entire layer can be set to a fixed time extent. In order to display an entire layer within a fixed time extent, the Start and End time extent properties of TimeParameter's TimeRange property have to be set. The code snippet below illustrates how to set a feature layer to display only during a specific time extent.
+
+```cs
+var lyr = map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+if (lyr == null) return;
+QueuedTask.Run(() => {
+     if (!lyr.IsTimeSupported()) return;
+     //Setting an extent time with start and end
+     var tParams = new TimeParameters();
+     tParams.TimeRange = new TimeRange();
+     tParams.TimeRange.Start = new DateTime(2013, 2, 1);
+     tParams.TimeRange.End = new DateTime(2013, 3, 1);
+     if (lyr.CanSetTime(tParams)){
+        lyr.SetTime(tParams);
+     }
+ });
+```
+
+### Additional Temporal properties
+
+#### Time Interval settings 
+The time interval used to capture the data can be set using the `TimeParameters` class.  To set the time interval, use the `TimeIntervalType` property on the TimeParameters class. Use the `TimeIntervalType` enum as possible values for the `TimeIntervalType` property.
+
+| TimeIntervalType enum| Definition| 
+| :------------- |:-------------|
+| TimeIntervalType.None      | Indicates there is no time interval| 
+| TimeIntervalType.Regular     | Indicates the data was captured at regular intervals, such as hour temperature readings.|
+| TimeIntervalType.Irregular **   | Indicates the data was captured at irregular intervals, such as earthquakes or power outages. |
+
+** Note: If TimeIntervalType is set to `TimeIntervalType.Irregular` and there are more than 1000 values present in the data, the TimeIntervalType reverts to `TimeIntervalType.None`.
+
+Use the `StepInterval` property on the `TimeParameters` class to get or set the interval value and unit when TimeIntervalType is Regular. 
+
+```cs
+ tParams.TimeIntervalType = TimeIntervalType.Regular;
+ tParams.StepInterval = new TimeDelta(49, TimeUnit.Days);
+```
+
+#### Time format
+
+The `TimeFormat` property on the `TimeParameters` class is used to get and set the time format for the data. Set this when specifying `StartTimeFieldName` or `EndTimeFieldName` properties for the `TimeParameters` class and the field type is string or numeric. Determine the best Time Format to use, based on the time stamps in the field. Use `GetSupportedTimeFormats` to verify your choice is valid for the field type.
+
+### Clear time
+You can programmatically clear time filters applied to a layer by calling the  `ClearTime` method on the MapMember.  Clearing the time filter ensures that data is always shown. This method must be called on the MCT. Use QueuedTask.Run.
+
+Note: You should always call the `CanClearTime` method on the MapMember method before calling the `ClearTime` method.
+
+```cs
+if (lyr.CanClearTime()){
+    lyr.ClearTime();
+}
+```
 
 ## Replacing data sources
 There are numerous reasons why data sources need to be repaired or redirected to different locations. The idea of making these changes manually in every affected map document can be overwhelming. Methods are available with Map, Layer, and StandaloneTable classes to make these changes programmatically. You have control of updating data sources for individual map members, or you can update those that have a common workspace all at once.
@@ -1864,7 +2051,7 @@ Configuring the display of the current feed and then zooming to the current snap
 ```
 ## Map Tray Buttons
 
-There are a number of standard map tray buttons (Snapping, Grid, Constraints, Inference, Corrections) that can be found at the bottom of a map view.  The number of visible map tray buttons is configurable according to view type (2D, 3D Scene etc). The following screenshot shows the tray button area and the standard map tray buttons for a 2D map. 
+Tray buttons can be found at the bottom of a map view or a layout view. There are a number of standard map tray buttons (Snapping, Grid, Constraints, Inference, Corrections) that are at the bottom of a map view.  The number of visible map tray buttons is configurable according to view type (2D, 3D Scene etc). The following screenshot shows the tray button area and the standard map tray buttons for a 2D map. 
 
 ![mapTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
 
@@ -1912,7 +2099,114 @@ Override the [IsVisibleOnView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-
  }
 ```
 
-A sample [MapTrayButton](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapTrayButton) exists to illustrate the different map tray buttons available. The [ProGuide MapTrayButton](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons) provides additional documentation and accompanies the sample.
+### Controlling AutoClose Behavior
+
+For tray buttons of type PopupToggleButton, the default behavior of the popup is to auto-close when the mouse travels outside the border of the window.  If the popup hosts other controls such as a combobox, DateTimePicker control or a ColorPicker control that launch UI not completely confined by the popup window, there can be situations where the popup closes too early. Typically this would occur when your mouse moves to interact with the child control and that mouse location is outside the confines of the popup window.  
+
+The MapTrayButton class and the Visual Studio MapTrayButton template provide code to help manage this situation. 
+- `TrayButton.CanAutoClose` - a flag on the Tray button to control its auto-close behavior.  
+- A property defined in the popup ViewModel class - `CanPopupAutoClose`
+- Two event handlers in the popup View code behind - `PopupOpened` and `PopupClosed`.  The PopupOpened event handler sets the CanPopupAutoClose property on the ViewModel class to false. And the PopupClosed event handler resets the CanPopupAutoClose to true. 
+- Additional code in the tray button class - the PropertyChanged event handler for the ViewModel sets the `TrayButton.CanAutoClose` when the viewModel's  CanpPopupAutoClose property changes.
+
+TrayButton developers need only ensure that the provided PopupOpened and PopupClosed event handlers are hooked to the child controls Opened and Closed events.  This means that the TrayButton.CanAutoClose is set to false when the controls Opened event occurs and is reset to true when the controls Closed event occurs. 
+
+Here is an illustration of a MapTrayButton whose popup contains a combobox. 
+
+The xaml for the view has the comboboxes DropDownOpened and DropDownClosed events hooked into the provided PopupOpened and PopupClosed handlers. 
+
+```xaml
+ <Border BorderThickness="1" BorderBrush="{DynamicResource Esri_Blue}">
+    <StackPanel
+            Margin="1"
+            Width="Auto" Height="Auto"
+            Background="Transparent">
+      <!--this is the header-->
+      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"        
+                    Foreground="{DynamicResource Esri_Blue}"
+                    Background="{DynamicResource Esri_Gray105}"
+                    IsChecked="{Binding IsChecked, Mode=TwoWay}" >
+        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}"
+              Text="{Binding Heading, Mode=OneWay}"/>
+      </CheckBox>
+      
+      <!--content-->
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Colors"/>
+        <ComboBox Margin="10,10" Grid.Row="1" Width="200" DropDownOpened="PopupOpened"  
+                                                          DropDownClosed="PopupClosed" >
+          <ComboBoxItem>red</ComboBoxItem>
+          <ComboBoxItem>green</ComboBoxItem>
+          <ComboBoxItem>b;ie</ComboBoxItem>
+          <ComboBoxItem>black</ComboBoxItem>
+          <ComboBoxItem>white</ComboBoxItem>
+        </ComboBox>
+      </Grid>
+    </StackPanel>
+  </Border>
+```
+
+Here is the definition of the PopupOpened and PopupClosed handlers in the Code behind file.  This code is supplied by the Visual Studio template. 
+
+```cs
+  //Event handlers to control auto close behavior of tray button 
+  private void PopupOpened(object sender, EventArgs e)
+  {
+    var vm = (DataContext as testtraybuttonPopupViewModel);
+    vm.CanPopupAutoClose = false;
+  }
+
+  private void PopupClosed(object sender, EventArgs e)
+  {
+    var vm = (DataContext as testtraybuttonPopupViewModel);
+    vm.CanPopupAutoClose = true;
+  }
+```
+
+The CanPopupAutoclose property is defined in the viewModel source file.  This code is supplied by the Visual Studio template. 
+
+```cs
+  //Property to control auto close behavior of tray button 
+  private bool _canPopupAutoClose;
+  public bool CanPopupAutoClose
+  {
+    get => _canPopupAutoClose;
+    set => SetProperty(ref _canPopupAutoClose, value);
+  }
+```
+
+And finally the PropertyChanged handler in the tray button source file that ensures the TrayButton.CanAutoClose property is set appropriately.  This code is also supplied by the Visual Studio template. 
+
+```cs
+    private void testtraybuttonPopupViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+      if (_popupVM == null)
+        return;
+      // make sure MapTrayButton class has correct checked state when it changes on the VM
+      if (e.PropertyName == nameof(testtraybuttonPopupViewModel.IsChecked))
+      {
+        // Since we are changing IsChecked in OnButtonChecked
+        //We don't want property notification to trigger (another) callback to OnButtonChecked
+        this.SetCheckedNoCallback(_popupVM.IsChecked);
+      }
+      //Control auto close behavior of tray button 
+      else if (e.PropertyName == nameof(testtraybuttonPopupViewModel.CanPopupAutoClose))
+      {
+        this.CanAutoClose = _popupVM.CanPopupAutoClose;
+      }
+    }
+```
+
+Now when the tray button popup is displayed and the combobox is opened, the popup will not auto-close when the mouse is moved outside the popup window.  The auto-close behavior of the tray button popup is reset when the combobox is closed. 
+
+
+
+A sample [TrayButtons](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons) exists to illustrate the different tray buttons available. The [ProGuide TrayButtons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons) provides additional documentation and accompanies the sample.
 
 
 ## UI controls
@@ -1949,6 +2243,53 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 ![coordinatesystemdetails](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
+
+
+### Transformations control
+
+The [Transformations control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15129.html) is a UI component similar to the core transformation picker displayed on the Transformations tab in the ArcGIS Pro Map property sheet. Use this control within an Add-in to allow users to choose a transformation between two spatial references for the purposes of projecting data.  
+
+Here is some sample xaml for a control.  Configure the control using a [TransformationsControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15178.html) object bound to the `ConfigureControl` dependency property. 
+
+```xml
+xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<mapping:TransformationsControl 
+          ConfigureControl="{Binding Path=TControlProperties}" />
+
+```
+
+The `TransformationsControlProperties` object can be configured in many different ways. Here is a snippet showing it configured with source and target spatial references. 
+
+```cs
+  // create the spatial references
+  SpatialReference sr4267 = SpatialReferenceBuilder.CreateSpatialReference(4267);
+  SpatialReference sr4483 = SpatialReferenceBuilder.CreateSpatialReference(4483);
+
+  // set up the transformation info object
+  var tInfo = new TransformationInfo();
+  tInfo.SourceSpatialReference = sr4267;
+  tInfo.TargetSpatialReference = sr4483;
+
+  // add it to the list
+  var tInfos = new List<TransformationInfo>();
+  tInfos.Add(tInfo);
+
+  var props = new TransformationsControlProperties()
+  {
+    CanEditCoordinateSystems = false,   // dont allow spatial references to be changed
+    CanEditTransformationCollection = false,    // dont allow additional transformations to be added
+    ShowColumnNames = true,   // show column names
+    ShowNoTransformationsMessage = true,    // show a message if no transformations are listed
+    NoTransformationsMessage = "No transformations exist",    // the message
+    TransformationsInfo = tInfos,   // the transformations to be displayed
+  };
+```
+
+![transformationscontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/TransformationsControl.png "Transformations Control")
+
+A sample using the Transformations control showing other configuration options and it's use in projecting geometries can be found at [TransformationsControl](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
+
 
 ### Symbol Searcher Control
 

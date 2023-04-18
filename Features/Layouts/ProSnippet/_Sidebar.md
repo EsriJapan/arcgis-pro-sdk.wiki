@@ -21,6 +21,8 @@
 * [Create Legend Patch Graphic](ProSnippets-Layouts#create-legend-patch-graphic)<br>
 * [Create Arrow Graphic](ProSnippets-Layouts#create-arrow-graphic)<br>
 * [Create Picture Graphic](ProSnippets-Layouts#create-picture-graphic)<br>
+* [Get Graphic Outline](ProSnippets-Layouts#get-graphic-outline)<br>
+* [Get Graphic Outline from Graphic Element](ProSnippets-Layouts#get-graphic-outline-from-graphic-element)<br>
 
 #### [Create Layout Graphic Elements](ProSnippets-Layouts#create-layout-graphic-elements)
 
@@ -85,7 +87,7 @@
 * [Creating empty group elements](ProSnippets-Layouts#creating-empty-group-elements)<br>
 * [Create a group element with elements](ProSnippets-Layouts#create-a-group-element-with-elements)<br>
 
-#### [Layout Elements  and  Selection](ProSnippets-Layouts#layout-elements--and--selection)
+#### [Layout Elements and Selection](ProSnippets-Layouts#layout-elements-and-selection)
 
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
 * [Find layout elements](ProSnippets-Layouts#find-layout-elements)<br>
@@ -121,6 +123,11 @@
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
 
+#### [Layout Snapping](ProSnippets-Layouts#layout-snapping)
+
+* [Configure Snapping - Turn Snapping on or off](ProSnippets-Layouts#configure-snapping---turn-snapping-on-or-off)<br>
+* [Configure Snapping - Application SnapModes](ProSnippets-Layouts#configure-snapping---application-snapmodes)<br>
+
 #### [Layout Metadata](ProSnippets-Layouts#layout-metadata)
 
 * [Layout Metadata](ProSnippets-Layouts#layout-metadata)<br>
@@ -132,6 +139,9 @@
 * [Zoom map frame to extent of a single layer](ProSnippets-Layouts#zoom-map-frame-to-extent-of-a-single-layer)<br>
 * [Change map frame extent to selected features in multiple layers](ProSnippets-Layouts#change-map-frame-extent-to-selected-features-in-multiple-layers)<br>
 * [Change map frame extent to single feature with 15 percent buffer](ProSnippets-Layouts#change-map-frame-extent-to-single-feature-with-15-percent-buffer)<br>
+* [Activate Map Frame](ProSnippets-Layouts#activate-map-frame)<br>
+* [Deactivate Map Frame](ProSnippets-Layouts#deactivate-map-frame)<br>
+* [Get the Activated Map Frame and MapView](ProSnippets-Layouts#get-the-activated-map-frame-and-mapview)<br>
 * [Translates a point in page coordinates to a point in map coordinates.](ProSnippets-Layouts#translates-a-point-in-page-coordinates-to-a-point-in-map-coordinates)<br>
 * [Translates a point in map coordinates to a point in page coordinates](ProSnippets-Layouts#translates-a-point-in-map-coordinates-to-a-point-in-page-coordinates)<br>
 

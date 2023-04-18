@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/29/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
  ```
 
@@ -801,7 +801,7 @@ QueuedTask には、コードが現在実行されているスレッドをチェ
 <!-- ### Updating the UI -->
 ### UI の更新
 
-<!-- In certain cases, custom methods need to update UI element content (such as controls showing progress) on the UI. In WPF, UI element content can only be updated from the UI thread*. THerefore, if our custom method is executing on a background thread (such as QueuedTask or BackgroundTask) we must properly invoke the code that does the update on the UI thread. WPF provides a [Dispatcher](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher?view=net-6.0) class specifically for this purpose. -->
+<!-- In certain cases, custom methods need to update UI element content (such as controls showing progress) on the UI. In WPF, UI element content can only be updated from the UI thread*. Therefore, if our custom method is executing on a background thread (such as QueuedTask or BackgroundTask) we must properly invoke the code that does the update on the UI thread. WPF provides a [Dispatcher](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher?view=net-6.0) class specifically for this purpose. -->
 特定のケースでは、カスタム メソッドは UI の UI 要素のコンテンツ (進行状況を表示するコントロールなど) を更新する必要があります。 WPF では、UI 要素のコンテンツは UI スレッド* からのみ更新できます。したがって、カスタム メソッドがバックグラウンド スレッド (QueuedTask や BackgroundTask など) で実行されている場合は、UI スレッドで更新を行うコードを適切に呼び出す必要があります。 WPF は、この目的のために特別に[Dispatcher](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher?view=net-6.0) クラスを提供します。
 
 <!-- A Dispatcher can be accessed off any WPF UI element but as most of our add-in code will probably be running in a non-visual class like a view model or add-in Module, it will have no ready access to a WPF UI element instance (to access a Dispatcher). However, the Pro application instance _is_ readily available via `FrameworkApplication.Current` and its Dispatcher can conveniently be used for this purpose: -->

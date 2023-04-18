@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -40,9 +40,8 @@ public static async Task<Map> FindOpenExistingMapAsync(string mapName)
     Project proj = Project.Current;
 
     //Finding the first project item with name matches with mapName
-    MapProjectItem mpi =
-        proj.GetItems<MapProjectItem>()
-            .FirstOrDefault(m => m.Name.Equals(mapName, StringComparison.CurrentCultureIgnoreCase));
+    MapProjectItem mpi = proj.GetItems<MapProjectItem>()
+      .FirstOrDefault(m => m.Name.Equals(mapName, StringComparison.CurrentCultureIgnoreCase));
     if (mpi != null)
     {
       map = mpi.GetMap();
@@ -163,7 +162,7 @@ var extent = lyrOfInterest.QueryExtent();
 var polygonForClipping = PolygonBuilderEx.CreatePolygon(extent);
 //Clip the map using the layer's extent
 map.SetClipGeometry(polygonForClipping,
-    SymbolFactory.Instance.ConstructLineSymbol(
+      SymbolFactory.Instance.ConstructLineSymbol(
       SymbolFactory.Instance.ConstructStroke(
         ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Dash)));
 ```
@@ -624,6 +623,59 @@ var layerParamsQueryDefn = new FeatureLayerCreationParams(featureClassUriDefinit
 var createdFCWithQueryDefn = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParamsQueryDefn, MapView.Active.Map);
 ```
   
+### Create TopologyLayer with an Uri pointing to a Topology dataset
+```cs
+var path = @"D:\Data\CommunitySamplesData\Topology\GrandTeton.gdb\BackCountry\Backcountry_Topology";
+var lcp = new TopologyLayerCreationParams(new Uri(path));
+lcp.Name = "GrandTeton_Backcountry";
+lcp.AddAssociatedLayers = true;
+var topoLayer = LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.TopologyLayer>(lcp, MapView.Active.Map);
+```
+  
+### Create Topology Layer using Topology dataset
+```cs
+//Note: Call within QueuedTask.Run()
+//Get the Topology of another Topology layer
+var existingTopology = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TopologyLayer>().FirstOrDefault();
+if (existingTopology != null)
+{
+  var topology = existingTopology.GetTopology();
+  //Configure the settings for a new Catalog layer using the CatalogDataset of an existing layer
+  var topologyLyrParams = new TopologyLayerCreationParams(topology);
+  topologyLyrParams.Name = "NewTopologyLayerFromAnotherTopologyLayer";
+  topologyLyrParams.AddAssociatedLayers = true;
+  LayerFactory.Instance.CreateLayer<TopologyLayer>(topologyLyrParams, MapView.Active.Map);
+}
+```
+  
+### Create Catalog Layer using Uri to a Catalag Feature Class
+```cs
+//Note: Call within QueuedTask.Run()
+var createParams = new CatalogLayerCreationParams(new Uri(@"C:\CatalogLayer\CatalogDS.gdb\HurricaneCatalogDS"));
+//Set the definition query
+createParams.DefinitionQuery = new DefinitionQuery("Query1", "cd_itemname = 'PuertoRico'");
+//Set name of the new Catalog Layer
+createParams.Name = "PuertoRico";
+//Create Layer
+var catalogLayer = LayerFactory.Instance.CreateLayer<CatalogLayer>(createParams, MapView.Active.Map);
+```
+  
+### Create Catalog Layer using CatalogDataset
+```cs
+//Note: Call within QueuedTask.Run()
+//Get the CatalogDataset of another Catalog layer
+var existingCatalogLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<CatalogLayer>().FirstOrDefault();
+if (existingCatalogLayer != null)
+{
+  var catalogDataset = existingCatalogLayer.GetCatalogDataset();
+  //Configure the settings for a new Catalog layer using the CatalogDataset of an existing layer
+  var catalogLyrParams = new CatalogLayerCreationParams(catalogDataset);
+  catalogLyrParams.Name = "NewCatalogLayerFromAnotherCatalogLayer";
+  catalogLyrParams.DefinitionQuery = new DefinitionQuery("Query1", "cd_itemname = 'Asia'");
+  LayerFactory.Instance.CreateLayer<CatalogLayer>(catalogLyrParams, MapView.Active.Map);
+}
+```
+  
 ### Add MapNotes to the active map
 ```cs
 //Gets the collection of layer template packages installed with Pro for use with maps
@@ -1034,7 +1086,7 @@ await QueuedTask.Run(() =>
 {
   //Getting the current version name from the first feature layer of the map
   FeatureLayer flyr = MapView.Active.Map.GetLayersAsFlattenedList()
-          .OfType<FeatureLayer>().FirstOrDefault();  //first feature layer
+    .OfType<FeatureLayer>().FirstOrDefault();  //first feature layer
   Datastore dataStore = flyr.GetFeatureClass().GetDatastore();  //getting datasource
   Geodatabase geodatabase = dataStore as Geodatabase; //casting to Geodatabase
   if (geodatabase == null)
@@ -1045,7 +1097,7 @@ await QueuedTask.Run(() =>
 
   //Getting all available versions except the current one
   IEnumerable<ArcGIS.Core.Data.Version> versions = versionManager.GetVersions()
-          .Where(v => !v.GetName().Equals(currentVersion.GetName(), StringComparison.CurrentCultureIgnoreCase));
+    .Where(v => !v.GetName().Equals(currentVersion.GetName(), StringComparison.CurrentCultureIgnoreCase));
 
   //Assuming there is at least one other version we pick the first one from the list
   ArcGIS.Core.Data.Version toVersion = versions.FirstOrDefault();
@@ -1068,7 +1120,7 @@ var count = await QueuedTask.Run(() =>
 
   //Getting the first selected feature layer of the map view
   var flyr = (FeatureLayer)MapView.Active.GetSelectedLayers()
-                    .OfType<FeatureLayer>().FirstOrDefault();
+              .OfType<FeatureLayer>().FirstOrDefault();
   using (RowCursor rows = flyr.Search(qf)) //execute
   {
     //Looping through to count
@@ -1149,7 +1201,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // apply the definition to the layer
   featureLayer.SetDefinition(layerDef);
 
-  if (!featureLayer.IsVisible) 
+  if (!featureLayer.IsVisible)
     featureLayer.SetVisibility(true);
   //Do a selection
 
@@ -1374,12 +1426,12 @@ await QueuedTask.Run(() =>
 {
   var fields = new List<string> { "Type" }; //field to be used to retrieve unique values
   CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
-            ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Pushpin);  //constructing a point symbol as a template symbol
+      ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Pushpin);  //constructing a point symbol as a template symbol
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
   //constructing renderer definition for unique value renderer
   UniqueValueRendererDefinition uniqueValueRendererDef =
-      new UniqueValueRendererDefinition(fields, symbolPointTemplate);
+new UniqueValueRendererDefinition(fields, symbolPointTemplate);
 
   //creating a unique value renderer
   var flyr = MapView.Active.GetSelectedLayers()[0] as FeatureLayer;
@@ -1497,7 +1549,7 @@ await QueuedTask.Run(() =>
   //all features with value >= 5,000,000 will be drawn with the upper color from the color ramp
   //all features with value <= 50,000 will be drawn with the lower color from the color ramp
   UnclassedColorsRendererDefinition unclassRndrDef = new UnclassedColorsRendererDefinition
-                              ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000)
+                        ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000)
   {
 
     //drawing features with null values with a different symbol
@@ -1824,7 +1876,7 @@ await QueuedTask.Run(async () =>
     StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
     // Create a new Stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_default =
-      await rasterLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+await rasterLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
     // Set the new colorizer on the raster layer.
     rasterLayer.SetColorizer(newStretchColorizer_default);
   }
@@ -1841,10 +1893,10 @@ await QueuedTask.Run(async () =>
     // Create a new Stretch Colorizer Definition specifying parameters 
     // for band index, stretch type, gamma and color ramp.
     StretchColorizerDefinition stretchColorizerDef_custom =
-      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
     // Create a new stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_custom =
-      await rasterLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+await rasterLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
     // Set the new colorizer on the raster layer.
     rasterLayer.SetColorizer(newStretchColorizer_custom);
   }
@@ -1949,7 +2001,7 @@ await QueuedTask.Run(async () =>
     StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
     // Create a new Stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_default =
-      await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
     // Set the new colorizer on the image sub-layer.
     mosaicImageSubLayer.SetColorizer(newStretchColorizer_default);
   }
@@ -1968,10 +2020,10 @@ await QueuedTask.Run(async () =>
     // Create a new Stretch colorizer definition specifying parameters
     // for band index, stretch type, gamma and color ramp.
     StretchColorizerDefinition stretchColorizerDef_custom =
-      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
     // Create a new stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_custom =
-      await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
     // Set the new colorizer on the image sub-layer.
     mosaicImageSubLayer.SetColorizer(newStretchColorizer_custom);
   }
@@ -2098,7 +2150,7 @@ await QueuedTask.Run(async () =>
     StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
     // Create a new Stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_default =
-      await isLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+await isLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
     // Set the new colorizer on the image service layer.
     isLayer.SetColorizer(newStretchColorizer_default);
   }
@@ -2115,10 +2167,10 @@ await QueuedTask.Run(async () =>
     // Create a new Stretch Colorizer Definition specifying parameters
     // for band index, stretch type, gamma and color ramp. 
     StretchColorizerDefinition stretchColorizerDef_custom =
-      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
     // Create a new stretch colorizer using the colorizer definition created above.
     CIMRasterStretchColorizer newStretchColorizer_custom =
-      await isLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+await isLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
     // Set the new colorizer on the image service layer.
     isLayer.SetColorizer(newStretchColorizer_custom);
   }
@@ -2182,8 +2234,8 @@ QueuedTask.Run(() =>
 {
   //use a local path
   var table = StandaloneTableFactory.Instance.CreateStandaloneTable(
-      new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage", UriKind.Absolute),
-      container);
+new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage", UriKind.Absolute),
+container);
   //use a URI to a feature service table endpoint
   var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(
     new Uri(@"https://bexdog.esri.com/server/rest/services/FeatureServer" + "/2", UriKind.Absolute),
@@ -2281,6 +2333,42 @@ QueuedTask.Run(() =>
   grp_layer.RemoveStandaloneTable(grp_layer.StandaloneTables.First());
 });
 
+```
+  
+
+## SelectionSet
+
+### Translate From Dictionary to SelectionSet
+```cs
+//Create a selection set from a list of object ids
+//using FromDictionary
+var addToSelection = new Dictionary<MapMember, List<long>>();
+addToSelection.Add(us_zips_layer, new List<long> { 1506, 2696, 2246, 1647, 948 });
+var selSet =  ArcGIS.Desktop.Mapping.SelectionSet.FromDictionary(addToSelection);
+```
+  
+### Tranlate from SelectionSet to Dictionary
+```cs
+var selSetDict = selSet.ToDictionary();
+
+// convert to the dictionary and only include those that are of type FeatureLayer
+var selSetDictFeatureLayer = selSet.ToDictionary<FeatureLayer>();
+
+```
+  
+### Get OIDS from a SelectionSet for a given MapMember
+```cs
+if (selSet.Contains(us_zips_layer))
+{
+  var oids = selSet[us_zips_layer];
+}
+
+```
+  
+### Get OIDS from a SelectionSet for a given MapMember by Name
+```cs
+var kvp = selSet.ToDictionary().Where(kvp => kvp.Key.Name == "LayerName").FirstOrDefault();
+var oidList = kvp.Value;
 ```
   
 
@@ -2402,7 +2490,7 @@ var newSrc = new SerialPortDeviceLocationSource();
 newSrc.ComPort = "Com3";
 newSrc.BaudRate = 4800;
 newSrc.AntennaHeight = 3;  // meters
-//fill in other properties as needed
+                           //fill in other properties as needed
 
 var props = new DeviceLocationProperties();
 props.AccuracyThreshold = 10;   // meters
@@ -2507,7 +2595,7 @@ private void OnDeviceLocationSourceChanged(DeviceLocationSourceChangedEventArgs 
   if (args == null)
     return;
 
-  var source = args.DeviceLocationSource; 
+  var source = args.DeviceLocationSource;
 
   //  TODO - something with the updated source properties
 }
@@ -2605,6 +2693,21 @@ if (pt != null)
   graphicsLayer.ClearSelection();
 }
 
+```
+  
+### Set map view to always be centered on the device location
+```cs
+var currentOptions = MapDeviceLocationService.Instance.GetDeviceLocationOptions();
+if (currentOptions == null)
+  return;
+
+currentOptions.DeviceLocationVisibility = true;
+currentOptions.NavigationMode = MappingDeviceLocationNavigationMode.KeepAtCenter;
+
+await QueuedTask.Run(() =>
+{
+  MapDeviceLocationService.Instance.SetDeviceLocationOptions(currentOptions);
+});
 ```
   
 ### Subscribe to Location Snapshot event

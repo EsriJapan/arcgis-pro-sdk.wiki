@@ -8,13 +8,13 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          4/11/2022 
-    ArcGIS Pro:    3.0  
+    Date:          12/21/2022 
+    ArcGIS Pro:    3.1  
     Visual Studio: 2022
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic
+#### In this topic 
 
 <!-- 
  * [Overview](#overview)
@@ -33,7 +33,7 @@ This document provides a brief introduction to development with the ArcGIS Pro S
 
 
 <!--
-## Overview
+## Overview 
 -->
 ## 概要
 <!--
@@ -272,8 +272,6 @@ _[ConfigWithStartWizard SDK サンプル](https://github.com/esri/arcgis-pro-sdk
 ### Plugin Datasource
 -->
 ### プラグイン データソース
-
- 
 <!--
 Plugin datasources provide custom data integration with Pro.  Developers can use this to bring their own custom dataset into Pro and use them like read-only feature layers or tables.  Also, plugin datasources allow developers to integrate data sources like relational databases such as MySQL, non-relational databases and other proprietary and file-based data stores such as image files and GPS data.
 
@@ -285,7 +283,7 @@ _Screenshot of the [ProDataReader SDK Sample](https://github.com/Esri/arcgis-pro
 
 For details, see the [ProConcepts Plugin Datasources](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Plugin-Datasources) and the [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) documents.
 
-You can find all the [plugin datasource samples here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin) as well. 
+You can find all the [plugin datasource samples here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin) as well.
 -->
 プラグイン データソースは、ArcGIS Pro とのカスタムデータ統合を提供します。開発者はこれを使用して、独自のカスタム データセットを ArcGIS　Pro に取り込み、読み取り専用のフィーチャ レイヤーやテーブルのように使用することができます。また、プラグイン データソースにより、開発者は MySQL などのリレーショナル データベース、非リレーショナル データベース、画像ファイルや GPS データなどの独自データやファイルベースのデータストアなどのデータソースを統合することができます。
 
@@ -331,9 +329,6 @@ _[CoreHostGDB SDK サンプル](https://github.com/Esri/arcgis-pro-sdk-community
 
 
 **4つのパターンの詳細について** -- ArcGIS Pro SDK の [ドキュメント サイト](https://github.com/EsriJapan/arcgis-pro-sdk/wiki) および [Developer Summit 2022 Technical Sessions](https://www.esri.com/arcgis-blog/products/arcgis-pro-net/developers/arcgis-pro-sdk-sessions-available-from-dev-summit-2022/) の中の [Approaches for Pro Extensibility](https://devsummit2022.esri.com/flow/esri/epcds/2022devsummitproceedings/page/proceedings/session/1645210557903001j78e) セッションを参照してください。
-
-
-
 <!--
 ## Programming Patterns
 -->

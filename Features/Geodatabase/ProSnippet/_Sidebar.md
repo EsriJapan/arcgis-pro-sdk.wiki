@@ -90,6 +90,10 @@
 * [Switching between versions](ProSnippets-Geodatabase#switching-between-versions)<br>
 * [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
 
+#### [Extension Ids](ProSnippets-Geodatabase#extension-ids)
+
+* [Table Extension Ids](ProSnippets-Geodatabase#table-extension-ids)<br>
+
 #### [DDL](ProSnippets-Geodatabase#ddl)
 
 * [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
@@ -118,4 +122,25 @@
 * [Creating an annotation feature class](ProSnippets-Geodatabase#creating-an-annotation-feature-class)<br>
 * [Creating a feature-linked annotation feature class](ProSnippets-Geodatabase#creating-a-feature-linked-annotation-feature-class)<br>
 * [Creating an annotation feature class inside feature dataset](ProSnippets-Geodatabase#creating-an-annotation-feature-class-inside-feature-dataset)<br>
+* [Creating the memory geodatabase](ProSnippets-Geodatabase#creating-the-memory-geodatabase)<br>
+* [Spatial query filter with DE9-IM spatial relationships](ProSnippets-Geodatabase#spatial-query-filter-with-de9-im-spatial-relationships)<br>
+* [Check if table is versioned](ProSnippets-Geodatabase#check-if-table-is-versioned)<br>
+* [Creating a table with index from scratch](ProSnippets-Geodatabase#creating-a-table-with-index-from-scratch)<br>
+* [Adding indexes in pre-existing dataset](ProSnippets-Geodatabase#adding-indexes-in-pre-existing-dataset)<br>
+* [Removing attribute index](ProSnippets-Geodatabase#removing-attribute-index)<br>
+* [Removing spatial index](ProSnippets-Geodatabase#removing-spatial-index)<br>
+* [Modifying domain](ProSnippets-Geodatabase#modifying-domain)<br>
+* [Rename domain](ProSnippets-Geodatabase#rename-domain)<br>
+* [Delete domain](ProSnippets-Geodatabase#delete-domain)<br>
+* [Creating table with subtypes](ProSnippets-Geodatabase#creating-table-with-subtypes)<br>
+* [Removing subtype field designation](ProSnippets-Geodatabase#removing-subtype-field-designation)<br>
+* [Modifying subtypes](ProSnippets-Geodatabase#modifying-subtypes)<br>
+* [Creating relationship class](ProSnippets-Geodatabase#creating-relationship-class)<br>
+* [Creating attributed relationship class](ProSnippets-Geodatabase#creating-attributed-relationship-class)<br>
+* [Add relationship rules to a relationship class](ProSnippets-Geodatabase#add-relationship-rules-to-a-relationship-class)<br>
+* [Deleting a relationship class](ProSnippets-Geodatabase#deleting-a-relationship-class)<br>
+* [Adding/Removing Relationship class in/out of a feature dataset](ProSnippets-Geodatabase#addingremoving-relationship-class-inout-of-a-feature-dataset)<br>
+* [Modifying annotation labels and symbols](ProSnippets-Geodatabase#modifying-annotation-labels-and-symbols)<br>
+* [Rename annotation feature class](ProSnippets-Geodatabase#rename-annotation-feature-class)<br>
+* [Modifying an existing field](ProSnippets-Geodatabase#modifying-an-existing-field)<br>
 

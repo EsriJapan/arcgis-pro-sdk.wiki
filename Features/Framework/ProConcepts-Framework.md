@@ -14,8 +14,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022    
-ArcGIS Pro:    3.0
+Date:          12/21/2022  
+ArcGIS Pro:    3.1
 Visual Studio: 2022
  ```
 
@@ -73,23 +73,21 @@ Visual Studio: 2022
   * [Property sheet and page](#property-sheet-and-page)
   * [Tab and group](#tab-and-group)
     * [Tab conditions](#tab-conditions)
-    * [Subgroups](#subgroups)    
+    * [Subgroups](#subgroups)
     * [Scaling controls using sizePriorities](#scaling-controls-using-sizepriorities)
   * [Tool bar](#toolbar)
 * [Command search](#command-search)
    * [Suggested commands](#suggested-commands)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
-  * [WebViewBrowser control](#webviewbrowser-control)
-  * [ChromiumWebBrowser](#chromiumwebbrowser)
-      * [ChromiumWebBrowser has been deprecated at 2.9](#chromiumwebbrowser-deprecated-at-29)
-    * [Custom Schemes](#custom-schemes)
+  * [DateTimePicker control](#dateTimePicker-control)
   * [Circular animation](#circular-animation)
-    * [Info button](#info-button)
+  * [Info button](#info-button)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
   * [TabIndicator](#tabindicator)
   * [Waiting cursor](#waiting-cursor)
+  * [WebViewBrowser control](#webviewbrowser-control)
 * [XAML Icons](#xaml-icons)
 * [Runtime API](#runtime-api)
   * [Add-in metadata](#add-in-metadata)
@@ -181,16 +179,14 @@ Visual Studio: 2022
    * [コマンドのサジェスト](#コマンドのサジェスト)
 * [UI コントロール](#ui-コントロール)
   * [ハンバーガー ボタン](#ハンバーガー-ボタン)
-  * [WebViewBrowser コントロール](#webviewbrowser-コントロール)
-  * [ChromiumWebBrowser](#chromiumwebbrowser)
-    * [ChromiumWebBrowser は 2.9 で非推奨になりました](#chromiumwebbrowser-29-での非推奨)
-    * [カスタム スキーム](#カスタム-スキーム)
+  * [DateTimePicker コントロール](#datetimepicker-コントロール)
   * [円形アニメーション](#円形アニメーション)
-    * [Info ボタン](#info-ボタン)
+  * [Info ボタン](#info-ボタン)
   * [メッセージ ラベル](#メッセージ-ラベル)
   * [検索テキストボックス](#検索テキストボックス)
   * [TabIndicator](#tabindicator)
   * [待機カーソル](#待機カーソル)
+  * [WebViewBrowser コントロール](#webviewbrowser-コントロール)
 * [XAML アイコン](#xaml-アイコン)
 * [Runtime API](#runtime-api)
   * [アドイン メタデータ](#アドイン-メタデータ)
@@ -230,7 +226,7 @@ Visual Studio: 2022
 
 *********
 <!--
-## Add-in extensibility points
+## Add-in extensibility points  
 -->
 ## アドインの拡張性ポイント 
 
@@ -239,8 +235,8 @@ The ArcGIS Pro add-in framework supports a host of extensibility points for add-
 -->
 ArcGIS Pro アドイン フレームワークは、アドインの多数の拡張ポイントをサポートしています。次のリストは、最も一般的なカスタマイズを示しています。
 
-* Ribbon
-    * Tabs/Contextual Tabs
+* Ribbon    
+	 * Tabs/Contextual Tabs
 	* Groups
 	* Controls
 		* Buttons
@@ -300,7 +296,7 @@ ArcGIS Pro の構成は、アプリケーションの高度なカスタマイズ
 ## プラグイン データソース
 
 <!--
-Plugin Datasource was a pattern first released in ArcObjects to allow 3rd parties to integrate custom ("unsupported") data sources into Esri software. Starting at 2.3, the Pro framework was extended to incorporate custom plugin data sources into Pro. Whereas in ArcObjects, plugin data source (or "workspace") implementations are COM dlls, in Pro, plugin data sources are **_addins_**. As _addins_ they enjoy many of the same benefits such as double-click registration via RegisterAddin.exe, xcopy-style deployment to well-known folders, forward compatibility, and, implementation in .NET using the ArcGIS.Core.Data api.
+Plugin Datasource was a pattern first released in ArcObjects to allow 3rd parties to integrate custom ("unsupported") data sources into Esri software. Starting at 2.3, the Pro framework was extended to incorporate custom plugin data sources into Pro. Whereas in ArcObjects, plugin data source (or "workspace") implementations are COM dlls, in Pro, plugin data sources are **_addins_**. As _addins_ they enjoy many of the same benefits such as double-click registration via RegisterAddin.exe, xcopy-style deployment to well-known folders, forward compatibility, and, implementation in .NET using the ArcGIS.Core.Data API.
 
 The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources). The Pro SDK, since 2.3, provides a project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
 -->
@@ -337,7 +333,7 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 ![PluginErrorMessage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 <!--
-Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
+Within the plugin itself, only the Pro ArcGIS.Core APIs can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension APIs will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension API dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` API. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 -->
 
 プラグイン自体の中では、Pro ArcGIS.Core APIのみにアクセスできます（Proアセンブリに関して）。`ArcGIS.Desktop.xxxxx` エクステンション API からクラスインスタンスにアクセスしようとすると、Proアプリケーションがクラッシュします。`ArcGIS.Desktop.xxxxx` エクステンション API dll参照をプラグインに追加して、Pro SDK NuGetを含めることはできません。プラグインにアクセスするには（たとえば、レイヤーを作成するため、プラグインから行を取得するためのクエリなど）、ArcGIS.Core.Data APIを介してプラグインをインスタンス化する別のPro アドインが必要です。このパターンを説明する完全に実装されたプラグインとアドインについては、[Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) サンプルを参照してください。
@@ -349,7 +345,7 @@ Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with re
 
 
 <!--
-To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed, add your EULA information to the root of the add-in .csproj or .vbproj as a EULA.rtf file. The file must be an rtf. It must be named "EULA". Set the Build Content property of the Eula.rtf to AddInContent. When the add-in is installed using RegisterAddin.exe (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation
+To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed, add your EULA information to the root of the add-in .csproj or .vbproj as a EULA.rtf file. The file must be an rtf. It must be named "EULA". Set the Build Content property of the Eula.rtf to Content. When the add-in is installed using RegisterAddin.exe (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation
 -->
 
 アドインまたは構成のインストール時にエンドユーザー使用許諾契約書（EULA）を表示するには、EULA情報をアドイン .csproj または .vbproj のルートに EULA.rtf ファイルとして追加します。ファイルは rtf である必要があります。「EULA」という名前にする必要があります。Eula.rtf の Build Content プロパティを Content に設定します。アドインが RegisterAddin.exe を使用してインストールされると（単にコピーするのではなく）、EULAファイルがアドインメタデータから抽出され、Esri ArcGIS アドイン インストール ユーティリティ ダイアログに表示されます。エンドユーザーは、[アドインのインストール] ボタンを有効にしてインストールを続行するために、[同意する] チェックボックスをクリックする必要があります。
@@ -365,14 +361,14 @@ Consult the [Pro Concepts Advanced Topics](ProConcepts-Advanced-Topics), Display
 詳細については、[Pro Concepts Advanced Topics](ProConcepts-Advanced-Topics)の「Display End user license Agreement、EULA、withAddin installation」セクションを参照してください。
 
 <!--
-## Introduction to DAML (Desktop Application Markup Language)
+## Introduction to DAML (Desktop Application Markup Language)  
 -->  
 ## DAML（Desktop Application Markup Language）の概要
 
 <!--
-Add-ins and configurations have declarative and active aspects. The declarative portion of an add-in and configuration is defined within a DAML file containing a collection of framework elements (mostly plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, ToolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
+Add-ins and configurations have declarative and active aspects. The declarative portion of an add-in and configuration is defined within a DAML file containing a collection of framework elements (mostly plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, toolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
 
-The following DAML shows the beginnings of a new add-in; in this case, a new tab with a single button is added to the application. 
+The following DAML shows the beginnings of a new add-in; in this case, a new tab with a single button is added to the application.  
 -->  
 
 アドインと構成には、宣言的でアクティブな側面があります。アドインと構成の宣言部分は、アプリケーション用語でカスタマイズを記述するフレームワーク要素（主にプラグイン）のコレクションを含むDAMLファイル内で定義されます。たとえば、アドインは、ドッキングペインと2つのグループとボタンのコレクションを持つ新しいタブで構成されている場合があります。これらのDAML要素は、キャプション、ツールチップ、画像、レイアウト（位置）の詳細など、コンポーネントの静的な側面も記述します。宣言部分には、必要に応じて関連オブジェクトをアクティブ化（作成）するためにフレームワークが必要とする情報も含まれています。宣言的側面とプログラム的側面へのこの分割により、柔軟性が向上し、カスタマイズの展開と配布が簡素化されます。
@@ -395,7 +391,7 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
     <Image>Images\AddinDesktop32.png</Image>
     <Company>Acme</Company>
     <Date>1/10/2020 10:28:50 AM, 2019</Date>
-	<Subject>Mapping</Subject>
+    <Subject>Mapping</Subject>
   </AddInInfo>
 
   <modules>
@@ -466,12 +462,12 @@ All DAML elements must fall under the root ArcGIS element. The first child node 
 ```
 
 <!--
-Customizations follow and are broken up into several main classifications including modules, categories, conditions, *propertySheets*, backstage, and *dropHandlers*. As you’ll see, most customizations appear under the modules element.  
+Customizations follow and are broken up into several main classifications including modules, categories, conditions, propertySheets, backstage, and dropHandlers. As you’ll see, most customizations appear under the modules element.  
 
 All root nodes perform one or more of three distinct actions: inserts, updates, and deletes. The type of operation is determined by the element name. For example, a new module is declared using the *insertModule* element; similarly, a module is updated using the *updateModule* element. Note, in cases where no other operation except inserts is valid, the insert prefix has been dropped.  
 -->
 
-カスタマイズが続き、modules, categories, conditions, *propertySheets*, backstage, *dropHandlers* などのいくつかの主要な項目に分類されます。ご覧のとおり、ほとんどのカスタマイズはmodules要素の下に表示されます。
+カスタマイズが続き、modules, categories, conditions, propertySheets, backstage, dropHandlers などのいくつかの主要な項目に分類されます。ご覧のとおり、ほとんどのカスタマイズはmodules要素の下に表示されます。
 
 すべてのルートノードは、insert, update, deleteの3つの異なるアクションの1つ以上を実行します。操作の種類は、要素名によって決まります。たとえば、新しいモジュールは、*insertModule*要素を使用して宣言されます。同様に、モジュールは*updateModule*要素を使用して更新されます。insert以外の操作が有効でない場合、insertプレフィックスは削除されていることに注意してください。
 
@@ -487,19 +483,19 @@ All root nodes perform one or more of three distinct actions: inserts, updates, 
 <!--
 Each type of customization must be assigned a unique ID by the author. IDs are established when the element is inserted; customizations are referenced by their ID when they are being updated or deleted.  
 
-In the following excerpt, the caption of a previously inserted button is updated using the *updateButton* element. Note that the id attribute is used when declaring new objects, while the *refID* attribute is used to reference existing elements.   
+In the following excerpt, the caption of a previously inserted button is updated using the *updateButton* element. Note that the *id* attribute is used when declaring new objects, while the *refID* attribute is used to reference existing elements.  
 -->
 
 カスタマイズの種類ごとに、作成者が一意のIDを割り当てる必要があります。IDは、要素が挿入されるときに確立されます。カスタマイズは、更新または削除されるときにIDによって参照されます。
 
-次の抜粋では、以前に挿入されたボタンのキャプションが*updateButton*要素を使用して更新されています。id属性は新しいオブジェクトを宣言するときに使用され、*refID*属性は既存の要素を参照するために使用されることに注意してください。
+次の抜粋では、以前に挿入されたボタンのキャプションが*updateButton*要素を使用して更新されています。*id*属性は新しいオブジェクトを宣言するときに使用され、*refID*属性は既存の要素を参照するために使用されることに注意してください。
 
 ```xml
   <updateButton refID="esri_SubSystem_Button1" caption="New Caption"/>
 ```
 
 <!--
-Similarly, a button would be deleted using *deleteButton.*     
+Similarly, a button would be deleted using *deleteButton*.
 -->
 同様に、ボタンは*deleteButton*を使用して削除されます。
 
@@ -522,7 +518,7 @@ DAML命令（insert, update, delete）は、さまざまなソースから処理
 ### モジュール プラグイン
 
 <!--
-Some customizations, such as menus, are purely declarative—their definition in DAML is all that is necessary for the framework to create and present them. Most customizations, however, have an active (code-behind) component and most of these inherit from the common base class *PlugIn.*  
+Some customizations, such as menus, are purely declarative; their definition in DAML is all that is necessary for the framework to create and present them. Most customizations, however, have an active (code-behind) component and most of these inherit from the common base class *PlugIn.*  
 -->
 メニューなどの一部のカスタマイズは、純粋に宣言型です。DAMLでの定義は、フレームワークがメニューを作成して表示するために必要なすべてです。ただし、ほとんどのカスタマイズにはアクティブな（コードビハインド）コンポーネントがあり、これらのほとんどは共通の基底クラス*PlugIn*から継承します。
 
@@ -547,7 +543,7 @@ Many of the methods and properties on *PlugIn* and its derived classes do not ne
 
 As previously mentioned, all plug-ins require an alphanumeric identifier (ID). This ID is specified within the plug-in DAML when the plug-in is declared and is conceptually similar to the GUID used to uniquely name COM coclasses.  
 
-All plug-ins with an active component use the class and assembly attributes to connect the DAML to the managed code. The class name is the full class name, which includes the namespace. The assembly is expected to reside in the same folder as the DAML file, so do not provide a path. Note, the root ArcGIS node has the *defaultNamespace* and *defaultAssembly* attributes to mitigate unnecessarily repeating this information throughout the DAML. 
+All plug-ins with an active component use the class and assembly attributes to connect the DAML to the managed code. The class name is the full class name, which includes the namespace. The assembly is expected to reside in the same folder as the DAML file, so do not provide a path. Note, the root ArcGIS node has the *defaultNamespace* and *defaultAssembly* attributes to mitigate unnecessarily repeating this information throughout the DAML.  
 --> 
 
 *PlugIn*とその派生クラスのメソッドとプロパティの多くは、開発者がオーバーライドまたは実装する必要はありません。たとえば、多くのプラグインに見られるCaptionプロパティの実装はフレームワークによって提供され、プラグインがDAMLを使用して宣言されたときに提供されたキャプションを返します。開発者は、OnClickなどの特定の動作が必要な保護された仮想オーバーライドのみを提供する必要があります。
@@ -583,6 +579,7 @@ namespace Acme.Controls
         largeImage="Images\GenericButtonBlack32.png">
 </button>
 ```
+
 <!--
 The following Pro UI elements derive from Plugin:
 --> 
@@ -671,6 +668,7 @@ If declaring a new module, all constituent plug-in declarations contained within
 #### Delegate Commands
 -->
 #### デリゲート コマンド
+
 <!--
 Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class. 
 
@@ -694,6 +692,7 @@ In the sample below we are implementing a DelegateCommand using a static method 
   </insertModule> 
 
 ```
+
 <!--
 In Module1.cs, our static method `OnCustomButtonClick` implements the OnClick handler: 
 -->
@@ -707,6 +706,7 @@ Module1.csでは、静的メソッド`OnCustomButtonClick`はOnClickハンドラ
      }
    
 ```
+
 <!--
 Note that DelegateCommand “response” methods should normally be private or internal.
 
@@ -760,7 +760,7 @@ When a user attempts to enable a configurable extension from backstage, the 3rd 
 -->
 ユーザーがバックステージから構成可能なエクステンションを有効にしようとすると、サードパーティの開発者はIExtensionConfig（10.xと同じ）を介してカスタムライセンスコードを実行し、有効化アクションが許可されているかどうかを判断できます。
 
-![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable")
+![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
 
 <!--
 Implementing a configurable extension for you Add-in is a two step process:
@@ -855,7 +855,7 @@ Before discussing how context triggered activation actually works, two important
 
 
 <!--
-#### Declaring State and Condition 
+#### Declaring State and Condition  
 --> 
 #### ステートとコンディションの宣言
 
@@ -889,6 +889,7 @@ A simple condition (consisting of only one state):
     </insertCondition>
   </conditions>
 ```
+
 <!--
 The above condition evaluates to (someState AND (someOtherState OR yetAnotherState)).   
 
@@ -970,12 +971,14 @@ The following table summarizes the currently defined activation behaviors along 
 #### Implicit and Explicit State  
 -->
 #### 暗黙的および明示的なステート  
+
 <!--
 States can be either implicit or explicit. Implicit states are those that are intrinsically defined and controlled by the framework itself; these states are activated and deactivated automatically.   
 
 The framework currently defines the following implicit states:  
 -->
 ステートは暗黙的または明示的のいずれかです。暗黙のステートとは、フレームワーク自体によって本質的に定義およびコントロールされるステートです。これらのステートは自動的にアクティブ化および非アクティブ化されます。
+
 <!--
 <table>
 	<tr>
@@ -1015,8 +1018,9 @@ The framework currently defines the following implicit states:
 		<td>モジュール ロード</td><td>モジュールがロードされると、そのIDは暗黙的なステートとして指定され、アクティブ化されます。アンロードされると、そのIDは非アクティブ化されます。</td>
 	</tr>
 </table>
+
 <!--
-Explicit states are set manually using developer supplied code. The meanings of these states are usually defined by the developer and used to identify more specific types of context such as custom modes (“I’m editing”) or a custom status (“a raster layer is selected in the TOC”).
+Explicit states are set manually using developer supplied code. The meanings of these states are usually defined by the developer and used to identify more specific types of context such as custom modes (“I’m editing”) or a custom status (“a raster layer is selected in the TOC”).   
 -->
 明示的なステートは、開発者が提供するコードを使用して手動で設定されます。これらのステートの意味は通常、開発者によって定義され、カスタムモード（「編集中」）やカスタム ステータス（「ラスター レイヤーがTOCで選択されている」）など、より具体的なタイプのコンテキストを識別するために使用されます。
 
@@ -1034,7 +1038,8 @@ Explicit state changes are made by calling Activate or Deactivate on the State o
 ```
 
 <!--
-#### Locality of State 
+#### Locality of State  
+
 --> 
 #### ステートの場所 
 <!--
@@ -1046,6 +1051,7 @@ State tables are maintained at two levels within the framework: application leve
   // Deactivate a state associated with a particular view.
   Pane.State.Deactivate("esri_mapping_FeatureSelected");  
 ```
+
 <!--
 Application level state contains global state relevant to the application as a whole such as the currently active view, or whether a particular module is currently loaded.  Application level state is accessed via the *Application* class.
 --> 
@@ -1055,6 +1061,7 @@ Application level state contains global state relevant to the application as a w
   // Activate a state associated the application as a whole.
   Application.State.Activate("esri_mapping_DigitizerEnabled");  
 ```
+
 <!--
 During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state). 
 
@@ -1069,6 +1076,7 @@ Consult the [ConditionQuery](../../arcgis-pro-sdk-community-samples/tree/master/
 ### Component Categories
 --> 
 ### コンポーネント カテゴリ
+
 <!--
 The framework supports a mechanism for registering components in a specific category. This mechanism relies on DAML declarations instead of registry settings. Pro contains a set of predefined categories (such as `esri_editing_construction_point`, `esri_editing_construction_polyline`, `esri_editing_construction_polygon` which are used in the creation of construction tools) but developers can also create their own categories.
 --> 
@@ -1076,6 +1084,7 @@ The framework supports a mechanism for registering components in a specific cate
 フレームワークは、特定のカテゴリにコンポーネントを登録するためのメカニズムをサポートしています。このメカニズムは、レジストリ設定ではなくDAML宣言に依存しています。Pro は（作図ツールの作成に使用される `esri_editing_construction_point`, `esri_editing_construction_polyline`, `esri_editing_construction_polygon` のような）定義済みカテゴリのセットが含まれていますが、開発者は独自のカテゴリを作成することができます。
 
 #### categoryRefID  
+
 <!--
 To register a DAML command (such as a button) within a Pro category use the `categoryRefID` attribute which should contain the id of the target category. In the example below, a tool is registering in the Editor construction tools category for polygons:
 --> 
@@ -1090,12 +1099,14 @@ Pro カテゴリ内にDAMLコマンド（ボタンなど）を登録するには
    </tool>
  ...
 ```
+
 <!--
 At runtime, the editor will scan its construction tool categories (for point, polyline, polygon, etc.) and add instances of the construction tools it finds to the appropriate construction tool palettes on the create features dockpane. This use of categories allows Pro to dynamically configure various of its menus and options depending on which commands it finds registered in which categories.
 -->
 実行時に、編集は作図ツールのカテゴリ（ポイント、ポリライン、ポリゴンなど）をスキャンし、見つかった作図ツールのインスタンスを、フィーチャ作成ドッキングペインの適切な作図ツールパレットに追加します。このカテゴリの使用により、Proは、どのコマンドがどのカテゴリに登録されているかによって、さまざまなメニューとオプションを動的に構成できます。
 
 ![Editor construction tool sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_1.png)
+
 
 <!--
 A particular category may also allow participants in the category to provide custom data in the form of a `<content .../>` xml subelement. What that custom data is and its format is _category dependent_. Returning to our Editor construction tool example, construction tool commands can provide a `toolOptionsID` via the (category) "content" subelement. The Editor will launch (your) construction tool options view (assuming you provided one) using the provided `toolOptionsID` to lookup the view in its `esri_editing_tool_options` category. The DAML entry in the Config.daml looks similar to this:
@@ -1123,12 +1134,13 @@ A particular category may also allow participants in the category to provide cus
       </insertComponent>
   ...
 ```
+
 <!--
 &#40;The complete example can be found in the [Editor Construction Tool With Options sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml)&#41;
 -->
 &#40;完全な例は [Editor Construction Tool With Options sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml) にあります&#41;
 
-#### insertComponent
+#### insertComponent  
 <!--
 While commands use the `categoryRefID` attribute (basically most any DAML element that can be hosted on the ribbon is considered a command but the most common commands are buttons and tools), custom content that needs to register in a category uses an `<insertComponent ...>` element. 
 
@@ -1155,6 +1167,7 @@ If the content being registered consists of a "ViewModel-View" pair as is the ca
         <content className="BufferedLineToolOptionsView" />
       </insertComponent>
 ```
+
 <!--
 When the buffered line tool is activated on the create features dockpane its `esri_editing_tool_options` embeddable control is activated by the editor allowing users to type in a specific buffer distance:
 -->
@@ -1177,6 +1190,7 @@ Developers can make their own categories in DAML and can register their own comp
     <insertCategory id="ProjectContainers"/>
   </categories>
 ```
+
 <!--
 Custom components (whether generic C# classes, embeddable controls, etc.) register their type in the category within their config.daml using the `<insertComponent ...>` element as previously described. The requirements for what it "means" to be registered in your category, i.e. the contract, are defined by the category creator (i.e. "you"). The contract can be defined as an abstract class or an interface. In this example, the ProjectContainers category uses an abstract class, ProjectItemContainers, for the contract from which category components must derive and implement/override. The name is completely arbitrary.
 -->
@@ -1188,10 +1202,12 @@ public abstract class ProjectItemContainers {
    public virtual string Foo(string name, string path, string type, string data);
 }
 ```
+
 <!--
 To create a category component for ProjectContainers, we implement our custom MapContainer class and it must inherit from ProjectItemContainers. It implements (overrides) the relevant virtual methods - `Foo()` in this case. If an interface were being used as the contract the MapContainer class would be expected to implement the interface.
 -->
 ProjectContainersのカテゴリコンポーネントを作成するには、カスタムMapContainerクラスを実装し、ProjectItemContainersから継承する必要があります。この場合、これは関連する仮想メソッド`Foo()`を実装（オーバーライド）します。インターフェイスがコントラクトとして使用されている場合、MapContainerクラスはインターフェイスを実装することが期待されます。
+
 ```cs
   //Derive from ProjectItemContainer 
   public sealed class MapContainer : ProjectItemContainer {
@@ -1201,10 +1217,12 @@ ProjectContainersのカテゴリコンポーネントを作成するには、カ
        //TODO implement Foo as required
     }
 ```
+
 <!--
 The completed MapContainer class in our add-in is registered with the category in the config.daml within a `<categories>` section and `<insertComponent ...>` element as previously described.
 -->
 アドインで完成したMapContainerクラスは、前述のように、`<categories>`セクションと`<insertComponent ...>`要素内のconfig.damlのカテゴリに登録されます。
+
 ```xml
 <categories>
   <updateCategory refID="ProjectContainers">
@@ -1215,12 +1233,13 @@ The completed MapContainer class in our add-in is registered with the category i
   </updateCategory>
 </categories>
 ```
+
 <!--
-At run time, the creator of the ProjectContainers category enumerates all registered components using the framework provided [Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) method. The components can be in the same or different add-ins. The `Categories.GetComponentElements` is typically called early in an add-in's lifecycle (eg within Module.Initialize) and _should only be called **once**_. Components cannot dynamically register themselves within a category so there is no point calling this method repeatedly within a session. Pass in the id to your component category as the parameter to the GetComponentElements method ("ProjectContainers" in this case). GetComponentElements returns a  `ArcGIS.Desktop.Framework.ComponentElement` instance &#40;api reference [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html)&#41; for each entry it finds within the given category.
+At run time, the creator of the ProjectContainers category enumerates all registered components using the framework provided [Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) method. The components can be in the same or different add-ins. The `Categories.GetComponentElements` is typically called early in an add-in's lifecycle (eg within Module.Initialize) and _should only be called **once**_. Components cannot dynamically register themselves within a category so there is no point calling this method repeatedly within a session. Pass in the id to your component category as the parameter to the GetComponentElements method ("ProjectContainers" in this case). GetComponentElements returns a  `ArcGIS.Desktop.Framework.ComponentElement` instance &#40;API reference [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html)&#41; for each entry it finds within the given category.
 
 Test each returned component element for the presence of your contract (whether interface or abstract class or both). When a component is returned, you can also call `ComponentElement.GetContent()` to get a `Systm.DAML.Linq.XElement` for the content subelement node (if present) or use `component.ReadAttribute` to read an attribute value directly off the content element. Call `ComponentElement.CreateComponent()` to instantiate a new instance of the component (in this case an instance of our "MapContainer" class). If the CreateComponent call fails, an exception will be thrown.
 -->
-実行時に、ProjectContainersカテゴリの作成者は、フレームワークが提供する[Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) メソッドを使用して、登録されているすべてのコンポーネントを列挙します。コンポーネントは、同じまたは異なるアドインに含めることができます。`Categories.GetComponentElements`は通常、アドインのライフサイクルの早い段階（Module.Initialize内など）で呼び出され、_**1回**だけ呼び出す必要があります_。コンポーネントはカテゴリ内で動的に登録できないため、セッション内でこのメソッドを繰り返し呼び出す意味はありません。GetComponentElementsメソッド（この場合は「ProjectContainers」）のパラメーターとして、IDをコンポーネントカテゴリに渡します。GetComponentElementsは、指定されたカテゴリ内で見つかったエントリごとに、`ArcGIS.Desktop.Framework.ComponentElement`インスタンス &#40;api リファレンス [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html) &#41; を返します。
+実行時に、ProjectContainersカテゴリの作成者は、フレームワークが提供する[Categories.GetComponentElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10080.html) メソッドを使用して、登録されているすべてのコンポーネントを列挙します。コンポーネントは、同じまたは異なるアドインに含めることができます。`Categories.GetComponentElements`は通常、アドインのライフサイクルの早い段階（Module.Initialize内など）で呼び出され、_**1回**だけ呼び出す必要があります_。コンポーネントはカテゴリ内で動的に登録できないため、セッション内でこのメソッドを繰り返し呼び出す意味はありません。GetComponentElementsメソッド（この場合は「ProjectContainers」）のパラメーターとして、IDをコンポーネントカテゴリに渡します。GetComponentElementsは、指定されたカテゴリ内で見つかったエントリごとに、`ArcGIS.Desktop.Framework.ComponentElement`インスタンス &#40;API リファレンス [topic10086.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10086.html) &#41; を返します。
 
 返された各コンポーネント要素をテストして、コントラクトの存在を確認します（インターフェイスまたは抽象クラス、あるいはその両方）。コンポーネントが返されるときに、`ComponentElement.GetContent()`を呼び出して`Systm.DAML.Linq.XElement`コンテンツサブ要素ノード（存在する場合）を取得するか、`component.ReadAttribute`を使用してコンテンツ要素から直接属性値を読み取ることもできます。コンポーネントの新しいインスタンス（この場合は「MapContainer」クラスのインスタンス）をインスタンス化するために`ComponentElement.CreateComponent()`を呼び出します。CreateComponent呼び出しが失敗した場合、例外がスローされます。
 
@@ -1254,6 +1273,8 @@ Two fully worked examples of custom categories are available in the Pro SDK Samp
 カスタム カテゴリの2つの完全に機能する例は Pro SDK サンプルにあります。
  * [Configure Gallery](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigureGallery)
  * [Custom Categories](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomCategories)
+
+
 <!--
 **Configure Gallery** shows implementation of a custom category to configure the loading of buttons and tools into a gallery on Pro's ribbon. **Custom Categories** shows implementation of a custom category to configure a Pro Window.
 -->
@@ -1265,15 +1286,17 @@ Two fully worked examples of custom categories are available in the Pro SDK Samp
 # Daml 要素
 
 <!--
-## Backstage    
+## Backstage  
 -->
 ## バックステージ
+
 <!--
 Backstage is a full-screen user interface view that exposes additional functionality for the application and current project. Backstage consists of tabs and buttons. Each tab is scoped to a particular task and presents its own user interface. Buttons are simply commands that perform an operation and have no additional user interface in the backstage.  
 -->
 バックステージは、アプリケーションと現在のプロジェクトの追加機能を公開するフルスクリーンのユーザーインターフェイス ビューです。バックステージはタブとボタンで構成されています。各タブは特定のタスクにスコープされ、独自のユーザーインターフェイスを表示します。ボタンは、操作を実行する単なるコマンドであり、バックステージに追加のユーザーインターフェイスはありません。
 
 ![BackstageNew.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
+ 
 <!-- 
 Backstage tabs are also contextual and will appear disabled if they specify a condition that has not been satisfied.  
 
@@ -1300,6 +1323,7 @@ Like panes, dock panes, and property pages, a custom backstage tab has two compo
 ## Container controls
 -->
 ## コンテナ コントロール
+
 <!--
 All the ribbon controls you've seen so far have been declared under the controls element as they represent individual controls. The remaining ribbon controls are container controls, meaning they hold a collection of controls. For example, a menu is a list of controls. Each type of container control has its own section in DAML.
 -->
@@ -1309,6 +1333,7 @@ All the ribbon controls you've seen so far have been declared under the controls
 ### Gallery
 -->
 ### ギャラリー
+
 <!--
 A Gallery is a control that displays a collection of related items or commands on the ribbon. If there are too many items in the gallery, an expand arrow is provided to display the rest of the collection in an expanded pane. Galleries typically provide a richer representation of the choices offered, each often representing a preview of the result if chosen. Galleries can be organized to show multiple rows and columns simultaneously and are excellent choices when you don’t want to be constrained by the smaller one dimensional area offered by a menu.  
 
@@ -1319,31 +1344,36 @@ The following image shows the Basemap drop-down gallery:
 次の画像は、ベースマップのドロップダウン ギャラリーを示しています。
 
 ![Basemap2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
+
 <!--
 Galleries can present a condensed grid on the ribbon using the in-line gallery representation. The items presented in this fashion are often either the most common or most recently used items depending on the implementation. The following image shows the Layer Templates in-line gallery:  
 -->
 ギャラリーは、インライン ギャラリー表現を使用して、リボン上に凝縮されたグリッドを表示できます。この方法で提示されるアイテムは、実装に応じて、最も一般的なアイテムまたは最近使用されたアイテムのいずれかであることがよくあります。次の画像は、レイヤー テンプレートのインライン ギャラリーを示しています。
 
 ![LayerTemplates2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
+
 <!--
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
 -->
 ギャラリーの実際のコンテンツは、実行時に入力されます。キャプション、ドロップダウン イメージ、アイテムサイズの制約、ツールチップなどの比較的静的な側面は、宣言的に指定されます。*itemSizeString*がギャラリーに表示される項目の最大幅を指定するために使用されます。
 
 ```xml
-  <gallery id="esri_mapping_basemapGallery" className="Ribbon.BasemapGalleryViewModel"
-           caption="Basemap" extendedCaption="Choose basemap" keytip="BM" 
-  		 itemsInRow="3" helpContextID="" loadingMessage="Loading..." 
-  		 itemWidth="140" itemHeight="115" 
-  		 dataTemplateFile="pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml"
-  		 templateID="BaseMapTemplate" showItemCaption="true" showItemCaptionBelow="true"
-  		 resizable="true" condition="esri_mapping_BasemapGalleryCondition"
-  		 largeImage="Images/Basemap32.png">
-       <tooltip heading="">
-              Choose a basemap for your map. The basemap is the reference data that displays under the notes and other GIS data you have added to the map.<disabledText></disabledText>
-       </tooltip>
-  </gallery>
+ <gallery id="esri_mapping_basemapGallery" className="Ribbon.BasemapGalleryViewModel"
+   caption="Basemap" extendedCaption="Choose basemap" keytip="BM" 
+   itemsInRow="3" helpContextID="" loadingMessage="Loading..." 
+   itemWidth="140" itemHeight="115" 
+   dataTemplateFile=
+     "pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml"
+   templateID="BaseMapTemplate" showItemCaption="true" showItemCaptionBelow="true"
+   resizable="true" condition="esri_mapping_BasemapGalleryCondition"
+   largeImage="Images/Basemap32.png">
+   <tooltip heading="">
+    Choose a basemap for your map. The basemap is the reference data that displays under the notes and other 
+    GIS data you have added to the map.<disabledText></disabledText>
+   </tooltip>
+ </gallery>
 ```
+
 <!--
 Gallery items are typically modeled through the *GalleryItem* class. *GalleryItems* have the following properties: *Icon, LargeIcon, Text, Group, and Tooltip*. Custom *GalleryItems* can be created through inheritance to encapsulate any additional properties and/or behavior as needed. Gallery items are represented in the UI via an ItemTemplate.
 
@@ -1377,6 +1407,7 @@ ItemCollectionに追加されたすべてのアイテムは、最終的にギャ
     <button refID="acme_Button2"/>
   </gallery>
 ```
+
 <!--
 Galleries can also have a menu presenting additional options. This menu can contain another nested gallery.  
 
@@ -1415,6 +1446,7 @@ Galleries are implemented by inheriting from the framework Gallery base class.
     }
   }
 ```
+
 <!--
 Galleries can specify a custom template in their declaration. A simple default template is used for all galleries that do not specify one. This template assumes a collection of *GalleryItems*; if you're using your own item template, you can fill the collection with whatever type is appropriate. Note, when specifying a custom template, you must list the file and its key. 
 
@@ -1433,6 +1465,7 @@ Given the previous example:
        </tooltip>
   </gallery>
 ``` 
+
 <!--
 This gallery uses a DataTemplate `GalleryTemplates.xaml` that has the key `BaseMapTemplate`. The template might look something like this:
 -->
@@ -1460,6 +1493,7 @@ This gallery uses a DataTemplate `GalleryTemplates.xaml` that has the key `BaseM
   
   ...
 ```
+
 <!--
 Alternatively, you can create a public DataTemplateSelector and specify its resource key as templateID if you have more than one data template for your data.  To do that, you need to implement a [DataTemplateSelector](https://msdn.microsoft.com/en-us/library/system.windows.controls.datatemplateselector(v=vs.110).aspx) class, for example:
 -->
@@ -1487,6 +1521,7 @@ Alternatively, you can create a public DataTemplateSelector and specify its reso
   }
 
 ```
+
 <!--
 The DataTemplateSelector will specify which template to use in GalleryTemplates.xaml
 -->
@@ -1506,6 +1541,7 @@ DataTemplateSelectorは、GalleryTemplates.xamlで使用するテンプレート
        x:Key="BaseMapTemplateSelector"/>
   
 ```
+
 <!--
 Now specify the resource key as the *templateID*: templateID="BaseMapTemplateSelector".
 -->
@@ -1517,6 +1553,7 @@ Now specify the resource key as the *templateID*: templateID="BaseMapTemplateSel
      dataTemplateFile="..." templateID="BaseMapTemplateSelector">
   </gallery>
 ```
+
 <!--
 Note data template or template selector can also be set in Gallery or ComboBox’s baseclass through:
 -->
@@ -1525,6 +1562,7 @@ Note data template or template selector can also be set in Gallery or ComboBox�
 ```c#
   public object ItemTemplate { get; set; }
 ```
+
 <!--
 To specify tooltips for gallery items and not just the in-ribbon gallery itself, use the ActiPro ScreenTipService Attached Property in a gallery data template.
 -->
@@ -1551,6 +1589,7 @@ To specify tooltips for gallery items and not just the in-ribbon gallery itself,
 ### Menu
 -->
 ### メニュー
+
 <!--
 Menus are purely declarative and are added under the menus element. Menus can hold a variety of controls including buttons, dynamic menus, galleries, and other menus.  When declared, menus are assigned an ID, a caption, and an image.  
 When initially defined, all menu items are simply listed within the menu element in the order they should appear.
@@ -1567,6 +1606,7 @@ When initially defined, all menu items are simply listed within the menu element
     <button refID="acme_pasteSpecial"/>          
   </menu>
 ```
+
 <!--
 Existing menus can be easily modified using DAML.  The example below adds a new menu item just after menuItem2
 -->
@@ -1579,6 +1619,7 @@ Existing menus can be easily modified using DAML.  The example below adds a new 
     </updateMenu>
   </menus>  
 ```
+
 <!--
 By referencing a menu and setting the attribute *inline*="true", the same menu can be shared by other menus
 -->
@@ -1606,6 +1647,7 @@ By referencing a menu and setting the attribute *inline*="true", the same menu c
 
 <!--
 #### Context Menu
+
 -->
 #### コンテキスト メニュー
 <!--
@@ -1619,6 +1661,7 @@ A context menu is a menu that is retrieved programmatically. It is defined in th
     <button refID="acme_module_Save" separator="true" />
     ...
 ```
+
 <!--
 we define a context menu property "GetMenu" in our view model
 -->
@@ -1630,14 +1673,17 @@ we define a context menu property "GetMenu" in our view model
    get { return FrameworkApplication.CreateContextMenu("acme_module_ContextMenu"); }
  }
 ```
+
 <!--
 In our WPF UI (eg a user control on a dock pane) we bind the view model property to the `ContextMenu` of a WPF element (a stackpanel in this case):
 -->
 WPF UI（ドッキングペインのユーザー コントロールなど）では、ビュー モデル プロパティを `ContextMenu` 要素（この場合はスタックパネル）のプロパティにバインドします。
 
+
 ```xml
 <StackPanel Orientation="Horizontal" ContextMenu="{Binding GetMenu}">
 ```
+
 <!--
 Now, whenever the context menu is requested via the UI (e.g. right click on this element), the context menu defined in our config.daml will be shown. Having the framework create a ContextMenu instead of declaring one inline in XAML, means it can be easily extended with DAML. Consult [FrameworkElement.ContextMenu Property](https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.contextmenu(v=vs.110).aspx) in the MSDN for more information on ContextMenu.
 -->
@@ -1647,20 +1693,28 @@ Now, whenever the context menu is requested via the UI (e.g. right click on this
 #### Retrieving Context
 -->
 #### コンテキストの取得
+
 <!--
 Context menus can access context ("what is selected") from the Catalog Pane, Catalog View, and the Contents pane (a.k.a "TOC"). The Contents pane provides context only for maps and scenes. Layout context is not currently supported.
 -->
 コンテキスト メニューは、カタログ ペイン、カタログ ビュー、およびコンテンツ ペイン（別名「TOC」）からコンテキスト（「選択されたもの」）にアクセスできます。[コンテンツ]ペインには、マップとシーンのコンテキストのみが表示されます。レイアウト コンテキストは現在サポートされていません。
 
 ![ContextPanes.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
+
 <!--
 To get the catalog context, first retrieve the active window from the framework application. This will be whichever dockpane or view pane currently has focus. Cast the window to `IProjectWindow` (using "as"). If the active window is either the Catalog Pane or a Catalog View, the cast will succeed otherwise the window will be null. 
-`var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;`
+
+`
+var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;
+`
 
 What is currently selected can be accessed off the `IProjectWindow.SelectedItems` member. 0 or more items can be selected. Note: If the item(s) is a project content item, it can be further cast to the relevant "ProjectItem" class (i.e. "project items" like map, style, layout, scene, toolbox, etc.). Refer to [ProConcepts Content and Items](ProConcepts-Content-and-Items#project-content).
 -->
 カタログ コンテキストを取得するには、最初にフレームワーク アプリケーションからアクティブ ウィンドウを取得します。これは、現在フォーカスがあるドッキング ペインまたはビュー ペインのいずれかになります。ウィンドウを`IProjectWindow`にキャストします（「as」を使用）。アクティブなウィンドウがカタログ ペインまたはカタログ ビューのいずれかである場合、キャストは成功します。そうでない場合、ウィンドウはnullになります。
-`var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;`
+
+`
+var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;
+`
 
 現在選択されているものは、`IProjectWindow.SelectedItems`メンバーからアクセスできます。0個以上選択できます。注：アイテムがプロジェクト コンテンツ アイテムである場合は、関連する「ProjectItem」クラス（つまり、マップ、スタイル、レイアウト、シーン、ツールボックスなどの「プロジェクト アイテム」）にさらにキャストできます。 [ProConcepts Content and Items](ProConcepts-Content-and-Items#project-content) を参照してください。
 
@@ -1672,6 +1726,7 @@ What is currently selected can be accessed off the `IProjectWindow.SelectedItems
  var item = window?.SelectedItems.First();
 
 ```
+
 <!--
 To get the context off the map or scene TOC, use the `MapView.Active.GetSelectedLayers()` member to get the list of currently selected layers and `MapView.Active.GetSelectedStandaloneTables()` to get the currently selected stand-alone tables.
 -->
@@ -1679,6 +1734,7 @@ To get the context off the map or scene TOC, use the `MapView.Active.GetSelected
 
 <!--
 ### Palette (button and tool)
+
 -->
 ### パレット（ボタンとツール）
 <!--
@@ -1701,6 +1757,7 @@ The first tool listed in the palette is the initial tool displayed in the panel.
 
 <!--
 ### Split button
+
 -->
 ### 分割ボタン
 <!--
@@ -1770,6 +1827,7 @@ The following declaration includes a few of the most common attributes associate
     </controls>
   </insertModule>
 ```
+
 <!--
 As previously stated, framework plug-ins are not permitted to exist untethered and must be linked with a module.  In the case illustrated above, a new button—made by ACME—is declared and added to a module. This logically links the button to the ACME Module. If at some point, the framework determines that the module should be unloaded, the newly added button will also be unloaded.   
 
@@ -1816,6 +1874,7 @@ ToolTipsは、ToolTipサブ要素を使用して定義され、必要な数の�
  <button refID="esri_geoprocessing_selectByAttributeButton" size="large"/>
 
 ```
+
 <!--
 The *disableIfBusy* element is used to signal that the control should be disabled whenever the primary worker thread is busy. This prevents work from queuing up. This element is true by default. Controls that always need to be enabled should set this to false.  
 
@@ -1845,6 +1904,7 @@ The Button class shown below is typical of controls: The virtual *OnClick* is ov
     }
   }
 ```
+
 <!--
 Controls can update their properties—for example, caption and ToolTip—at run time, and these changes will automatically reflect in the application.   
 -->
@@ -1901,9 +1961,10 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
 ### ボタン
 
 <!--
-Buttons are simple controls that respond to an *OnClick* event.  
+Buttons are simple controls that respond to an *OnClick* event.
 -->
 ボタンは、*OnClick*イベントに応答する単純なコントロールです。
+
 ```xml
   <button id="acme_AddFromFileButton"
       className=" AddFromFile"
@@ -1917,6 +1978,7 @@ Buttons are simple controls that respond to an *OnClick* event.
     </tooltip>
   </button>
 ```
+
 <!--
 Buttons are implemented by deriving from the Button base class.
 -->
@@ -1936,8 +1998,9 @@ Buttons are implemented by deriving from the Button base class.
 ### Check box
 -->
 ### チェックボックス
+
 <!--
-Check boxes work exactly the same as buttons.  They are defined using a checkbox tag in the DAML and derive from the CheckBox base class. Use the IsChecked property to give a checked appearance.
+Check boxes work exactly the same as buttons.  They are defined using a checkbox tag in the DAML and derive from the CheckBox base class. Use the IsChecked property to give a checked appearance. 
 -->
 チェックボックスはボタンとまったく同じように機能します。DAML の checkbox タグを使用して定義され、CheckBox ベースクラスから派生しています。IsChecked プロパティを使用すると、チェックされた外観を与えることができます。
 
@@ -2076,6 +2139,7 @@ In most cases, combo boxes are filled with **ComboBoxItem** objects, but you can
     <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
   </comboBox>
 ```
+
 <!--
 Combo boxes are implemented by deriving from the ComboBox base class.
 -->
@@ -2108,14 +2172,17 @@ Combo boxes are implemented by deriving from the ComboBox base class.
     }
   }
 ```
+
 <!--
 ### Custom Control
 -->
 ### カスタム コントロール
+
 <!--
 To create a custom control, write a general WPF System.Windows.Controls.UserControl and associate it with a customControl tag in the Config.DAML. For example:
 -->
 カスタムコントロールを作成するには、一般的なWPF System.Windows.Controls.UserControlを記述し、それをConfig.DAMLのcustomControlタグに関連付けます。例えば：
+
 ```xml
   <customControl id="Module1_CustomControl1" caption="A Custom Control" 
                  className="CustomControlViewModel" loadOnClick="false">
@@ -2124,6 +2191,7 @@ To create a custom control, write a general WPF System.Windows.Controls.UserCont
   </customControl>
 
 ```
+
 <!--
 and in the Add-in add the custom control ViewModel and View that are referenced in the DAML (CustomControlViewModel and CustomControlView in the above example). For example, this would be the definition of the CustomControlView xaml:
 -->
@@ -2142,6 +2210,7 @@ and in the Add-in add the custom control ViewModel and View that are referenced 
       </Grid>
   </UserControl>
 ```
+
 <!--
 Custom controls support an *isDropDown* attribute in DAML which signals the framework to draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
 -->
@@ -2151,6 +2220,7 @@ Custom controls support an *isDropDown* attribute in DAML which signals the fram
 ### Dynamic menu
 -->
 ### ダイナミック メニュー
+
 <!--
 Unlike regular menus, which are purely declarative (defined only in DAML), dynamic menus are populated at run time. Derived classes must add items in their *OnPopup* override, which is invoked before the menu opens. Dynamic menus can contain simple items consisting of a caption and image, or references to existing DAML controls including other dynamic menus. The *OnClick* override is invoked with the specified index when an item is clicked. All menu items are cleared after the pop-up closes.  
 
@@ -2168,6 +2238,7 @@ Dynamic menus can reside directly on the ribbon or on other menus. If the dynami
     <tooltip heading="Heading" image="Images\MenuImage16.png">Some text</tooltip>
   </dynamicMenu>
 ```
+
 <!--
 Dynamic menus are implemented by deriving from the DynamicMenu base class. The following example shows three types of buttons being added: a delegate menu item, a regular menu item, and several DAML buttons:  
 -->
@@ -2214,10 +2285,12 @@ Dynamic menus are implemented by deriving from the DynamicMenu base class. The f
 ### Edit box
 -->
 ### 編集ボックス
+
 <!--
 Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. The edit box can be configured to appear with or without a caption. The *sizeString* attribute is used to establish the width of the control through a string that is representative of the kind of input that will appear in the control; the edit hint can also be updated at run time. Use the *DataType* attribute (string, double, or int) to specify the type of edit box and the format attribute to control the representation of numeric values.  
 -->
 編集ボックスは、ユーザーがリボンタブのコントロール内にテキストを入力するための便利な手段を提供します。編集ボックスは、キャプション付きまたはキャプションなしで表示されるように構成できます。*sizeString* 属性は、コントロールに表示される入力の種類を表している文字列を介してコントロールの幅を確立するために使用されます。編集ヒントは、実行時に更新することもできます。*DataType*属性（string、double、int）を使用して編集ボックスのタイプを指定し、format属性を使用して数値の表現を制御します。
+
 ```xml
   <editBox id="acme_Currency" caption="Currency:"
            className="CurrencyEditBox"
@@ -2225,6 +2298,7 @@ Edit boxes provide a convenient means for users to enter text within a control o
            format="C" keytip="CC" 
            sizeString="$9.99"/>
 ```
+
 <!--
 Edit box controls are implemented by deriving from the EditBox base class.  
 -->
@@ -2239,6 +2313,7 @@ Edit box controls are implemented by deriving from the EditBox base class.
     }
   }
 ```
+
 <!--
 C# format examples:  
 -->
@@ -2255,10 +2330,12 @@ C#形式の例：
   Console.WriteLine(value.ToString("D8"));
   // Displays -00012345
 ```
+
 <!--
 ### LabelControl
 -->
 ### ラベル コントロール
+
 <!--
 If you just want to add a string to the ribbon, you can use LabelControl.
 -->
@@ -2276,6 +2353,7 @@ If you just want to add a string to the ribbon, you can use LabelControl.
 ### Spinner
 -->
 ### スピナー
+
 <!--
 The Spinner control is like an edit box, except it additionally provides increment and decrement buttons and supports a range established with *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the *format* attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
 
@@ -2302,6 +2380,7 @@ Spinnerコントロールは、編集ボックスのようですが、インク�
   </spinner>
 ```
 ![Spinner.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
+
 <!--
 Spinner controls are implemented by deriving from the Spinner base class.
 -->
@@ -2321,6 +2400,7 @@ Spinner controls are implemented by deriving from the Spinner base class.
 ### Tool
 -->
 ### ツール
+
 <!--
 Tools look very similar to buttons, except they automatically stay checked after being selected. Tools also work in conjunction with the current pane.
 -->
@@ -2373,6 +2453,7 @@ A default tool can be assigned when declaring a pane; this tool will be automati
 ## Dock pane
 -->
 ## ドッキングペイン
+
 <!--
 Dock panes are modeless dialog boxes that can be docked at the top, right, left, or bottom of the view area within the application. Dock panes can also be grouped with other dock panes and docked relative to each other (that is, below, above, and so on) and can also be un-docked and floated. Finally, dock panes support being pinned and un-pinned so that they slide back into the application frame to save space. The application framework persists and preserves the docking state of each dock pane so that when shown in subsequent sessions, they appear in the same position.  
 
@@ -2397,6 +2478,7 @@ Dock panes are defined in the same fashion as panes. When the framework creates 
     </dockPane>
   </dockPanes>
 ```
+
 <!--
 Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation. 
 
@@ -2435,11 +2517,12 @@ All dock panes must derive from the *DockPane* base class which in turn inherits
 ## ペイン
 
 <!--
-The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated - but only interactively. Panes cannot be placed programmatically.  
+The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated - but only interactively. Panes cannot be placed programmatically.   
 -->
 フレームワークは複数のペインをサポートしているため、ユーザーは複数のサブジェクトを表示して操作できます。一度にアクティブにできるペインは1つだけです。アクティブなペインは、リボンで使用できるものを確立します。異なるペインを切り替えると、使用可能なタブとコントロールが変更される可能性があります。アクティブなペインは、いつでもユーザーが操作しているものを表します。したがって、アプリケーションのプライマリコンテキストを提供します。同時に多くのペインを開くことができ、それらはグループ化、タイル化（水平または垂直）、またはフロートすることができます(ただし、インタラクティブな操作のみ)。
 
 ![DockPane2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
+ 
 <!--
 Panes are declared within a panes collection element:  
 -->
@@ -2458,6 +2541,7 @@ Panes are declared within a panes collection element:
     </pane>
   </panes>
 ```
+
 <!--
 Panes can be associated with a default tab, and/or a default tool, so that if no other relevant tool or tab is already selected, the default will automatically be selected when the pane is activated.   
 
@@ -2488,6 +2572,7 @@ Panes are composed of three parts: a DAML definition, a controller, and a view. 
     }
   }
 ```
+
 <!--
 Panes are managed by the *PaneCollection* class, which is available via *FrameworkApplication.Panes*. Panes are created programmatically using the *PaneCollection.Create* method. This method has an additional overload that allows the caller to pass user defined data; the appropriate constructor will be called on the pane derived class depending on which version of Create is called. After the pane’s constructor is called, the pane’s *InitializeAsync* function is called to give it a chance to initialize asynchronously if necessary. Similarly, when a pane is closed, its *UninitializeAsync* function is called. The *PaneCollection* class also holds the *ActivePane* and has methods for finding and activating existing panes.  
 
@@ -2509,16 +2594,19 @@ Undo/Redo セクションで詳しく説明するように、ペインとドッ�
 ## Property sheet and page
 -->
 ## プロパティシートとページ
+
 <!--
 Property sheets hold a collection of individual unrelated property pages. Each page contains controls for setting a group of related properties. A property sheet can be shown modal or modeless. 
 -->
 プロパティシートには、関連のない個々のプロパティページのコレクションが含まれています。各ページには、関連するプロパティのグループを設定するためのコントロールが含まれています。プロパティシートは、モーダルまたはモードレスで表示できます。
 
 ![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
+
 <!--
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 -->
 プロパティシートは純粋に宣言型です。これらはDAMLでのみ定義され、対応する管理対象クラスはありません。ペインやドッキングペインなどのプロパティページには、宣言型コンポーネントとアクティブコンポーネントの両方があります。すべてのプロパティページのアクティブな部分は、*ArcGIS.Desktop.Framework.Contracts.Page*クラスから派生する必要があります。ビュークラスは通常、WPF *UserControl*から派生します。
+
 ```xml
   <propertySheets>
     <insertSheet id="acme_mainSheet"
@@ -2532,6 +2620,7 @@ Property sheets are purely declarative; they are defined only in DAML and have n
     </insertSheet>      
   </propertySheets>
 ```
+
 <!--
 Property pages only load when they become visible. They are not loaded when the sheet loads—the page has to be visited. When a page does load, its *Page.IsLoading* property is first set to true. Next, its *Page.InitializeAsync* function is executed. When the returned task completes, its *IsLoading* property is reset to false.  
 
@@ -2609,6 +2698,7 @@ Groups can optionally support a “dialog launcher” button—a small link widg
     </group>
  </groups>
 ```
+
 <!--
 In the example above, several groups are declared, and each group lists its contents. Note that the elements refer to previously declared controls. Notice how buttons, for example, specify their image in their declaration under controls, but their size is specified in the group. This is because the same control can appear differently in more than one group (large in group A, but small in group B). Use a label control to provide additional textual information for a group; use a separator to segregate multiple controls in the same group.  
 
@@ -2624,8 +2714,8 @@ group要素には「appearsOnAddInTab」属性があります。この属性が�
 
 ```xml
   <group id="DynamicMenu_Group1" caption="Dynamic Menu" appearsOnAddInTab="true">
-            <!-- host controls within groups -->
-            <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
+    <!-- host controls within groups -->
+    <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
   </group>
 ```
 
@@ -2681,7 +2771,7 @@ Collections of related tabs can be grouped together to improve clarity. These co
 ![TabGroup.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
 
 <!--
-Tab groups are declared within a *tabGroups* collection element and consist of an id. Tabs are associated with a tab group using the *tabGroupID* attribute.  Previously at 2x the tab groups supported a caption and a background color, now they have a background color of Esri_White.
+Tab groups are declared within a *tabGroups* collection element and consist of an id. Tabs are associated with a tab group using the *tabGroupID* attribute. Previously at 2x the tab groups supported a caption and a background color, now they have a background color of Esri_White.
 -->
 タブ グループは、*tabGroups*コレクション要素内で宣言され、IDで構成されます。タブは、*tabGroupID*属性を使用してタブ グループに関連付けられます。以前は 2.x タブグループはキャプションと背景色をサポートしていましたが、現在は Esri_White の背景色に変更されています。
 
@@ -2736,9 +2826,9 @@ Subgroups are optionally declared inside groups. Subgroups provide finer control
     <!-- Can only have 3 items in a subgroup-->
     <subgroup id="esri_core_editBtns" size="MediumThenSmallWhenSmall" 
                                           verticalAlignment="Center" >
-		<button refID="esri_core_editCutButton"/>
-		<button refID="esri_core_editCopyButton"/>
-		<button refID="esri_core_editCopyPaths"/> 
+      <button refID="esri_core_editCutButton"/>
+      <button refID="esri_core_editCopyButton"/>
+      <button refID="esri_core_editCopyPaths"/> 
     </subgroup>
 </subgroups>
 ```
@@ -2789,7 +2879,7 @@ Small
 ![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 <!--
-Multiple subgroups can be declared within a group.
+Multiple subgroups can be declared within a group. 
 -->
 グループ内で複数のサブグループを宣言できます。
 
@@ -2815,14 +2905,15 @@ Multiple subgroups can be declared within a group.
   </subgroup> 
 </subgroups>
 ```
-
+   
 <!--	  
 Each of the subgroup can then be placed in a desired group(s).
 -->
 次に、各サブグループを目的のグループに配置できます。
 
 ```xml
-<group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
+<group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" 
+  smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
   <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
   <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
   <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
@@ -2945,15 +3036,11 @@ You create pages for the wizard by inheriting from WizardPage
 ## コマンドの検索
 
 <!--
-The "Command Search control" located next to the applciation title in ArcGIS Pro’s ribbon can be used to quickly find and execute commands by typing keywords into the edit box located on the control.  
-
- When plugins such as a button or tool control are added to Pro's UI using an add-in, they are automatically "discoverable" by the Command Search control on the application's ribbon.  
+The "Command Search control" located next to the applciation title in ArcGIS Pro’s ribbon can be used to quickly find and execute commands by typing keywords into the edit box located on the control.  When plugins such as a button or tool control are added to Pro's UI using an add-in, they are automatically "discoverable" by the Command Search control on the application's ribbon.  
 
 In the screenshot below, "Create Multi-Point Graphics" button has been added to the SDK tab on Pro's ribbon using an add-in. The button control is listed in the Command Search control's result when a search string (DAML button ID in this case) is supplied to the control. _**Note:**_ The plugin's DAML ID, Caption or Tooltip can be used as search strings in the Command Search control.
 -->
-ArcGIS Pro のリボン内のアプリケーションタイトルの横にある「コマンド検索コントロール」を使用して、コントロールにある編集ボックスにキーワードを入力することで、コマンドをすばやく見つけて実行できます。
-
- ボタンやツール コントロールなどのプラグインがアドインを使用して Pro の UI に追加されると、それらはアプリケーションのリボンのコマンド検索コントロールによって自動的に「検索可能」になります。
+ArcGIS Pro のリボン内のアプリケーションタイトルの横にある「コマンド検索コントロール」を使用して、コントロールにある編集ボックスにキーワードを入力することで、コマンドをすばやく見つけて実行できます。ボタンやツール コントロールなどのプラグインがアドインを使用して Pro の UI に追加されると、それらはアプリケーションのリボンのコマンド検索コントロールによって自動的に「検索可能」になります。
 
 下のスクリーンショットでは、アドインを使用して、Pro のリボンの SDK タブに「Create Multi-Point Graphics」ボタンが追加されています。 ボタン コントロールは、検索文字列（この場合は DAML ボタン ID）がコントロールに提供されると、コマンド検索コントロールの結果にリストされます。 _**注:**_ プラグインの DAML ID、キャプション、またはツールチップは、コマンド検索コントロールの検索文字列として使用できます。
 
@@ -2969,7 +3056,8 @@ To exclude commands from appearing in the Command Search results, use the daml a
                 className="CommandSearchButton" loadOnClick="true" 
                 smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/EvilGenius16.png" 
                 largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/EvilGenius32.png">
- <tooltip heading="Create Multi-Point Graphics">Sketch a line to create multi-point graphics<disabledText /></tooltip>
+ <tooltip heading="Create Multi-Point Graphics">Sketch a line to create multi-point graphics<disabledText />
+ </tooltip>
 </button> 
 ```
 
@@ -3004,16 +3092,18 @@ The example below demonstrates a module which provides different lists of sugges
 以下の例は、指定されたタブ ID に応じて異なるサジェスト リストを提供するモジュールを示しています。
 
 ```cs
-  public override string[] GetSuggestedCMDIDs(string activeTabID) {
-      if (string.Compare(activeTabID, "CommandSearchTesting_Tab1", true) == 0)
-      {
-        return new[] { "CommandSearchTesting_Multi_Point_Graphics", "esri_core_showOptionsSheetButton", "esri_mapping_clearSelectionButton" };
-      }
-      else
-      {
-        return new string[] { "esri_core_openProjectButton", "esri_core_showProjectView" };
-      }
+  public override string[] GetSuggestedCMDIDs(string activeTabID) 
+  {
+    if (string.Compare(activeTabID, "CommandSearchTesting_Tab1", true) == 0)
+    {
+      return new[] { "CommandSearchTesting_Multi_Point_Graphics", 
+                    "esri_core_showOptionsSheetButton", "esri_mapping_clearSelectionButton" };
     }
+    else
+    {
+      return new string[] { "esri_core_openProjectButton", "esri_core_showProjectView" };
+    }
+  }
 ```
 
 <!--
@@ -3050,12 +3140,178 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ![burgercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 <!--
+### Circular animation
+-->
+### 円形アニメーション
+
+<!--
+The [circular animation control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
+-->
+ [円形アニメーション コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) は、単純なアニメーションコントロールです。異なる透明度の円の輪です。リングを回転させるとアニメーションが発生します。
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:CircularAnimationControl Foreground="Maroon" SpeedRatio="0.5" Visibility="Visible"/>
+
+```
+
+![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+
+<!--
+### DateTimePicker Control
+-->
+### DateTimePicker コントロール
+
+<!--
+The [DateTimePickerControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14715.html) provides a UI for displaying or choosing a date/time. The Date picker control allows the user to select a date/time by either typing it into a text field or by using a drop-down in the calendar. 
+-->
+[DateTimePickerControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14715.html) は、日付/時刻を表示または選択するための UI を提供します。DateTimePicker コントロールを使用すると、ユーザーは日付/時刻をテキスト フィールドに入力するか、カレンダーのドロップダウンを使用して選択できます。
+
+```xml
+xmlns:mapping="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<mapping:DateTimePickerControl x:Name="DateTimePickerControl" />
+```
+
+<!--
+This control can also be configured to display the date only, date and time only, and also display a text box with the selected date.  [ShowDate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14728.html), [ShowTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14730.html) and [ShowTextBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14729.html) are the public properties of the DateTimePickerControl that allow these configurations.
+-->
+このコントロールは、日付のみ、日付と時刻のみを表示するように構成したり、選択した日付のテキスト ボックスを表示したりすることもできます。 [ShowDate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14728.html)、[ShowTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14730.html) および [ShowTextBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14729.html) は、 これらの構成を可能にする DateTimePickerControl のパブリック プロパティです。
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DateTimePickerControl.png">
+
+<!--
+### Info button
+-->
+### Info ボタン
+
+<!--
+The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) is a 'more information' button showing a simple tooltip. 
+-->
+[Info ボタン コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) は、シンプルなツールチップを表示する「詳細情報」ボタンです。
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:InfoButton Margin="5" Header="Max Scale" 
+   Description="This is the maximum amount of detail available at that extent for vector tile layers"/>
+
+```
+
+![InfoButton](https://Arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
+
+
+
+<!--
+### Message label
+-->
+### メッセージ ラベル
+
+<!--
+[ArcGIS message label control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
+-->
+[ArcGIS メッセージ ラベル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) は、エラー、警告、確認、および情報メッセージを表示するためのカスタム ラベル コントロールです。
+
+```xml
+xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+
+<frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
+Content="Please enter an integer" Width="300" Visibility="Visible" />
+
+```
+
+![MessageLabel](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
+
+
+<!--
+### Search textbox
+-->
+### 検索テキストボックス
+
+<!--
+The [Search TextBox control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides an optional search history menu.
+-->
+ [検索テキストボックス コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) はオプションの検索履歴メニューを提供する ArcGIS.Desktop.Framework.dll のカスタム検索コントロールです。
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:SearchTextBox InfoText="Search features" SearchMode="Manual" 
+    Search="SearchTextBox_Search" Width="200"/>
+```
+![SearchTextBox-Manual](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
+```
+
+![SearchTextBox-Auto](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+
+### TabIndicator
+
+<!--
+Pro uses the TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
+-->
+Proは、コンテンツペインで TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) を使用して、画像のコレクションを表示します。これらの画像は、カスタム インジケーターの装飾が施されたドッキングペインの上部に水平方向のビューで表示されます。画像をクリックすると、その選択肢のオプションが表示されます。
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
+
+<!--
+You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
+-->
+独自のコンテンツペイン（ドッキングペインなど）を作成し、TabIndicator カスタム コントロールを含めて、ArcGIS Pro と同じルックアンドフィールを取得できます。TabIndicator は、アイテムのコレクションを画像とともに表示します。
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
+
+
+```xml
+  ...
+ <UserControl.Resources>
+   <ResourceDictionary>
+      <!--Datatemplate to view the items in the  Sub Panel Indicator list box control-->
+      <DataTemplate x:Key="SubPanelListItem" DataType="{x:Type localMenu:OptionsMenuItem}">
+         <Image Stretch="Fill" Width="24" Height="24" Source="{Binding Path=ImageSource}" >
+            <Image.ToolTip>
+              <ToolTip Content="{Binding Path=OptionString}"/>
+            </Image.ToolTip>
+          </Image>
+       </DataTemplate>
+  ...
+...
+ <Grid>
+        <StackPanel Grid.Row="0">
+            <frameworkControls:TabIndicator HorizontalAlignment="Stretch"
+                    Margin="0,0,6,0"
+                    HorizontalContentAlignment="Left"
+                    ItemTemplate="{StaticResource SubPanelListItem}"
+                    ItemsSource="{Binding OptionsMenu}" 
+                    SelectedItem="{Binding SelectedOption}">
+            </frameworkControls:TabIndicator>
+...
+```
+
+
+<!--
+### Waiting cursor
+-->
+### 待機カーソル
+
+<!--
+The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
+-->
+[待機カーソル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) は ArcGIS.Desktop.Framework.dll のカスタム待機インジケータ コントロールです。アニメーションは、コントロールがロードされると開始し、非表示またはアンロードされると停止します。
+
+```xml
+```
+
+
+![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
+
+<!--
 ### WebViewBrowser control
 -->
 ### WebViewBrowser コントロール
 
 <!--
-ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. WebViewBrowser is also the replacement control for any existing usages of `ChromiumWebBrowser` and the CefSharp browser in general. To use the control:  
+ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. To use the control:  
  * Add references to the following **ArcGIS Pro** Microsoft WebView2 assemblies (do not use the WebView2 NuGet):
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
@@ -3064,7 +3320,7 @@ Set Copy Local = **false** on the assembly references. Note: Consult the WebView
 
  * Add a reference to the Pro WebViewBrowser control in your add-in UI xaml where needed (eg on a dockpane):
 -->
-ArcGIS Pro の [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) コントロールは、Microsoft の WebView2 コントロールをベースにした薄いラッパーであり、アドインの UI で使用するために提供されます。また、WebViewBrowser は、既存の `ChromiumWebBrowser` や CefSharp のブラウザの代替コントロールでもあります。このコントロールを使用するには、以下のようにします。 
+ArcGIS Pro の [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) コントロールは、Microsoft の WebView2 コントロールをベースにした薄いラッパーであり、アドインの UI で使用するために提供されます。このコントロールを使用するには、以下のようにします。 
  * 以下の **ArcGIS Pro** Microsoft WebView2 アセンブリへの参照を追加します (WebView2 NuGet は使用しないでください)。
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
@@ -3134,260 +3390,6 @@ A sample using the WebViewBrowser Control can be found at [WebViewBrowser Contro
 
 WebViewBrowser コントロールを使用したサンプルは、[WebViewBrowser コントロール](../../arcgis-pro-sdk-community-samples/tree/master/Framework/WebViewBrowser) にあります。
 
-### ChromiumWebBrowser
-
-<!--
-#### ChromiumWebBrowser: Deprecated at 2.9
--->
-#### ChromiumWebBrowser: 2.9 での非推奨
-<!--
-This control has been removed at 3.0.  Please use the [WebViewBrowser control](#webviewbrowser-control) instead.
--->
-ChromiumWebBrowser コントロールは、ArcGIS Pro 3.0 で削除されました。 代わりに [WebViewBrowser コントロール](#webviewbrowser-control) を使用してください。
-
-<!--
-**Using the CefSharp ChromiumWebBrowser control**
--->
-**CefSharp ChromiumWebBrowser コントロールの使用**
-<!--
-If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
-
-Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, do set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framework being prematurely shutdown when your add-in UI is closed.
--->
-_Pro_ ChromiumWebBrowser コントロール ラッパーの代わりに CefSharp ChromiumWebBrowser コントロールを使用する場合は、CEFフレームワークが初期化されていることを確認する必要があります。この目的のために、Pro アプリケーションは[InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27857.html) メソッドを提供します。ユーザー コントロール InitializeComponent()（CefSharp ブラウザー コントロールを参照）が実行される前に、アドインのUI スレッドで InitializeCef を呼び出します。アドインで`Cef.Initialize(...)`を使用しないでください。常にProが提供する`InitializeCef()`メソッドを使用してください。InitializeCefを呼び出すと、Pro内で使用するために必要な設定でCEFフレームワークが正しく初期化されます。CEFがすでに初期化されている場合（別のProモジュールまたはアドインでの先行する初期化呼び出しによって）、後続のInitializeCef呼び出しはno-opsとして扱われます。
-
-アドイン内では、`Cef.Shutdown()` またはProの同等を呼び出す必要はありません。ただし、CefSharp Web ブラウザー コントロール インスタンス`CleanupElement`を Pro アプリケーションのメインウィンドウに設定して、アドイン UI が閉じられたときに CEF フレームワークが途中でシャットダウンされないようにしてください。
-
-```cs
- //This is the constructor of the View (i.e. MyCustomDockpaneView.xaml.cs) _not_ the 
- //view model. This snippet shows how to initialize the CEF Framework "by hand" (required
- //when _not_ using the Pro ChromiumWebBrowser control wrapper)...
- public partial class MyCustomDockpaneView: UserControl {
-
-    public MyCustomDockpaneView() {
-       //Initialize CEF via the Pro FrameworkApplication using InitializeCef
-       //~before~ InitializeComponent. We are on the UI thread.
-       ((FrameworkApplication)FrameworkApplication.Current).InitializeCef();
-
-       InitializeComponent();
-
-       //set the CleanupElement to be the MainWindow
-       //"webBrowser" is just an arbitrary x:Name on the ChromiumWebBrowser xaml element
-       this.webBrowser.CleanupElement = FrameworkApplication.Current.MainWindow;
-     }
-```
-
-**System.Windows.Markup.XamlParseException**  
-<!--
-If your control constructor `InitializeComponent();` call throws a *System.Windows.Markup.XamlParseException* with an Inner Exception `FileNotFoundException: CefSettings BrowserSubprocessPath not found.` check the Copy Local setting on your CefSharp assembly references. Copy Local must be set to **false**.
--->
-コントロール コンストラクターの `InitializeComponent();` 呼び出しが、内部例外 `FileNotFoundException: CefSettings BrowserSubprocessPath not found.` を含む *System.Windows.Markup.XamlParseException* をスローする場合は、CefSharp アセンブリ参照の Copy Local 設定を確認してください。 Copy Local は **false** に設定する必要があります。
-
-![CefSharpException](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/cefsharp_exception.png)
-
-<!--
-#### Custom Schemes
--->
-#### カスタム スキーム
-<!--
-The ChromiumWebBrowser control supports use of custom schemes (via your own custom protocol resource handlers). There is a tutorial online explaining what a custom scheme is in this blog post [serve content in CEF without http server](https://bbonczek.github.io/jekyll/update/2018/04/24/serve-content-in-cef-without-http-server.html) and, in an older tutorial, [theChrisKent - Use Embedded Resources in CefSharp](https://thechriskent.com/2014/05/12/use-embedded-resources-in-cefsharp/), you will find a slightly more in depth description. Just be advised that the syntax has changed somewhat since that tutorial was written but it still serves as a useful introduction to the topic.
-
-The Pro SDK sample [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) shows how to implement two custom schemes: one for WPF resources and one for "old-school" Windows embedded resources using the Pro ChromiumWebBrowser control. You must implement a custom [CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm) and register your handler in the `esri_cef_customSchemes` cateogry within your add-in Config.daml. Entries in the `esri_cef_customSchemes` category are scanned by the Pro Framework at startup and the corresponding `[CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) entries are initialized for the underlying Cef framework. To find out more about custom schemes and their corresponding custom protocol resource handlers, you should consult the [CefSharp](https://github.com/cefsharp/CefSharp/wiki) documentation.
-
-An example Config.daml entry showing the registration of a component in the `esri_cef_customSchemes` category:
--->
-ChromiumWebBrowser コントロールは、カスタム スキームの使用をサポートします（独自のカスタム プロトコル リソース ハンドラーを介して）。ブログ記事 [serve content in CEF without http server](https://bbonczek.github.io/jekyll/update/2018/04/24/serve-content-in-cef-without-http-server.html) ではカスタム スキームとは何かを説明するチュートリアルがあります。古いチュートリアル、[theChrisKent - Use Embedded Resources in CefSharp](https://thechriskent.com/2014/05/12/use-embedded-resources-in-cefsharp/) には、もう少し詳細な説明があります。そのチュートリアルが書かれてから構文が多少変更されていることに注意してください。しかし、トピックの有用な紹介として役立ちます。
-
-Pro SDK サンプル [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) は、2つのカスタム スキームを実装する方法を示しています。1つはWPFリソース用で、もう1つはPro ChromiumWebBrowser コントロールを使用した旧式のWindows Embeddedリソース用です。カスタム[CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm)を実装し、アドイン Config.daml 内の`esri_cef_customSchemes` カテゴリにハンドラーを登録する必要があります。`esri_cef_customSchemes` カテゴリのエントリは、起動時にPro フレームワークによってスキャンされ、対応する [CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) エントリが基盤となるCefフレームワーク用に初期化されます。カスタム スキームとそれに対応するカスタム プロトコル リソース ハンドラーの詳細については、 [CefSharp](https://github.com/cefsharp/CefSharp/wiki) のドキュメントを参照してください。
-
-`esri_cef_customSchemes` カテゴリ内のコンポーネントの登録を示す Config.daml エントリの例：
-
-```xml
-<categories>
- <updateCategory refID="esri_cef_customSchemes">
-  <-- registration of a custom scheme called "resource" (note the SchemeName="resource")
-      on the <content /> element. Scheme name is a completely arbitrary string and could
-      just as equally have been called foo, frank, orange, etc. rather than "resource"
-       - it is simply _the_ string that will prefix your  "custom" urls much in the same 
-      way as built-in schemes like http, https, ftp, file, etc. already do -->
-   <insertComponent id="ChromiumWebBrowserSample_Custom_ResourceHandler" 
-        className="ChromiumWebBrowserSample.Custom.ImageResourceSchemeHandler">
-	   <content SchemeName="resource" />
-   </insertComponent>
-</categories>
-```
-<!--
-and in the add-in is the implementation of the resource handler &#41;taken from [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample)&#42;:
--->
-[ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) にリソース ハンドラーの実装があります：
-
-```cs
- ///<summary>Implementation of the custom resource handler for the "resource"
- ///custom scheme</summary>
- public class ImageResourceSchemeHandler : CefSharp.ResourceHandler
- {
-   public ImageResourceSchemeHandler() {
-   }
-
-    public override CefReturnValue ProcessRequestAsync(
-            IRequest request, ICallback callback)  {
-	//TODO - Implement ProcessRequestAsync. Consult the Pro SDK Sample
-        //ChromiumWebBrowserSample for implementation details
-     }
- }
-
-```
-<!--
-**Note:** Custom scheme names must follow the [RFC 3986](https://tools.ietf.org/pdf/rfc3986.pdf) with regards to scheme names. Namely (from section 3.1. Scheme):
--->
-**注:** カスタム スキーム名は、スキーム名に関して [RFC 3986](https://tools.ietf.org/pdf/rfc3986.pdf) に従う必要があります（セクション 3.1 の Scheme）：
-```
-Scheme names consist of a sequence of characters beginning with a  letter and 
-followed by any combination of letters, digits, plus ("+"), period ("."), or 
-hyphen ("-"). Although schemes are case-insensitive, the canonical form is lowercase 
-and documents that specify schemes must do so with lowercase letters.
-```
-
-<!--
-### Circular animation
--->
-### 円形アニメーション
-
-<!--
-The [circular animation control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
--->
- [円形アニメーション コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) は、単純なアニメーションコントロールです。異なる透明度の円の輪です。リングを回転させるとアニメーションが発生します。
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-<controls:CircularAnimationControl Foreground="Maroon" SpeedRatio="0.5" Visibility="Visible"/>
-
-```
-
-![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
-
-<!--
-### Info button
--->
-### Info ボタン
-<!--
-The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) is a 'more information' button showing a simple tooltip. 
--->
-[Info ボタン コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74500.html) は、シンプルなツールチップを表示する「詳細情報」ボタンです。
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-<controls:InfoButton Margin="5" Header="Max Scale" 
-                  Description="This is the maximum amount of detail available at that extent for vector tile layers"/>
-
-```
-
-![InfoButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
-
-
-
-<!--
-### Message label
--->
-### メッセージ ラベル
-
-<!--
-[ArcGIS message label control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
--->
-[ArcGIS メッセージ ラベル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15049.html) は、エラー、警告、確認、および情報メッセージを表示するためのカスタム ラベル コントロールです。
-
-```xml
-xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-
-<frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
-Content="Please enter an integer" Width="300" Visibility="Visible" />
-
-```
-
-![MessageLabel](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
-
-
-<!--
-### Search textbox
--->
-### 検索テキストボックス
-
-<!--
-The [Search TextBox control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides an optional search history menu.
--->
- [検索テキストボックス コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15061.html) はオプションの検索履歴メニューを提供する ArcGIS.Desktop.Framework.dll のカスタム検索コントロールです。
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-<controls:SearchTextBox InfoText="Search features" SearchMode="Manual" Search="SearchTextBox_Search" Width="200"/>
-```
-![SearchTextBox-Manual](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-<controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
-```
-
-![SearchTextBox-Auto](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
-
-### TabIndicator
-<!--
-Pro uses the TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
--->
-Proは、コンテンツペインで TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) を使用して、画像のコレクションを表示します。これらの画像は、カスタム インジケーターの装飾が施されたドッキングペインの上部に水平方向のビューで表示されます。画像をクリックすると、その選択肢のオプションが表示されます。
-
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
-
-<!--
-You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
--->
-独自のコンテンツペイン（ドッキングペインなど）を作成し、TabIndicator カスタム コントロールを含めて、ArcGIS Pro と同じルックアンドフィールを取得できます。TabIndicator は、アイテムのコレクションを画像とともに表示します。
-
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
-
-
-```xml
-  ...
- <UserControl.Resources>
-   <ResourceDictionary>
-      <!--Datatemplate to view the items in the  Sub Panel Indicator list box control-->
-      <DataTemplate x:Key="SubPanelListItem" DataType="{x:Type localMenu:OptionsMenuItem}">
-         <Image Stretch="Fill" Width="24" Height="24" Source="{Binding Path=ImageSource}" >
-            <Image.ToolTip>
-              <ToolTip Content="{Binding Path=OptionString}"/>
-            </Image.ToolTip>
-          </Image>
-       </DataTemplate>
-  ...
-...
- <Grid>
-        <StackPanel Grid.Row="0">
-            <frameworkControls:TabIndicator HorizontalAlignment="Stretch"
-                    Margin="0,0,6,0"
-                    HorizontalContentAlignment="Left"
-                    ItemTemplate="{StaticResource SubPanelListItem}"
-                    ItemsSource="{Binding OptionsMenu}" 
-                    SelectedItem="{Binding SelectedOption}">
-            </frameworkControls:TabIndicator>
-...
-```
-
-
-<!--
-### Waiting cursor
--->
-### 待機カーソル
-<!--
-The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
--->
-[待機カーソル コントロール](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15067.html) は ArcGIS.Desktop.Framework.dll のカスタム待機インジケータ コントロールです。アニメーションは、コントロールがロードされると開始し、非表示またはアンロードされると停止します。
-
-```xml
-```
-
-
-![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
-
 <!--
 ## XAML Icons
 -->
@@ -3425,6 +3427,7 @@ The following steps describe how to use vector xaml icons in your add-ins for th
    </button>
  </controls>
 ```
+
 <!--
 When ArcGIS Pro loads your add-in, it will create the button with your vector xaml icon(s).  Since your add-in includes the vector xaml icons for dark and light themes in the Images and DarkImages folder, your button will automatically show the correct icon for the theme being used by the application.
 -->
@@ -3440,7 +3443,7 @@ ArcGIS Proがアドインを読み込むと、ベクターxamlアイコンが付
 <!--
 Add-ins that want to interrogate the metadata for all probed add-ins (for the given session) can use the `FrameworkApplication.GetAddInInfos()` method which returns a collection of `ArcGIS.Desktop.Framework.AddinInfo`s.
 
-Each `AddinInfo` provides the following metadata per add-in: 
+Each `AddinInfo` provides the following metadata per add-in:  
 -->
 （指定されたセッションの）すべてのプローブされたアドインのメタデータを問い合わせたい場合は、`ArcGIS.Desktop.Framework.AddinInfo` のコレクションを返す `FrameworkApplication.GetAddInInfos()` メソッドを使用できます。
 
@@ -3469,6 +3472,7 @@ public class AddInInfo : PropertyChangedBase
   }
 
 ```
+
 <!--
 If the system contains no addins then the returned list can contain a single _null_ entry. Here is an example showing the proper handling:
 -->
@@ -3501,7 +3505,7 @@ If the system contains no addins then the returned list can contain a single _nu
 <!--
 The framework provides an event mechanism that enables communication between loosely coupled components in the application. This mechanism allows publishers and subscribers to communicate through events without having a direct reference to each other. This helps with application modularization.  
 
-The framework maintains a weak delegate reference to the subscriber’s handler on subscription. This means the reference that the framework holds to the subscriber will not prevent garbage collection of the subscriber. The weak delegate reference relieves the subscriber from the need to unsubscribe to enable proper garbage collection. This should be regarded as a safety net; however, it is recommended thatsubscribers should unsubscribe.  
+The framework maintains a weak delegate reference to the subscriber’s handler on subscription. This means the reference that the framework holds to the subscriber will not prevent garbage collection of the subscriber. The weak delegate reference relieves the subscriber from the need to unsubscribe to enable proper garbage collection. This should be regarded as a safety net; however, it is recommended that subscribers should unsubscribe.  
 -->
 フレームワークは、アプリケーション内の疎結合コンポーネント間の通信を可能にするイベントメカニズムを提供します。このメカニズムにより、パブリッシャーとサブスクライバーは、相互に直接参照することなく、イベントを介して通信できます。これは、アプリケーションのモジュール化に役立ちます。
 
@@ -3524,6 +3528,7 @@ Publishers raise an event by retrieving the event from the **EventAggregator** a
   FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Publish(
                                                               layerSelectionChangedArgs);
 ```
+
 <!--
 The PublishAsync method returns the caller a Task that does not need to process immediately. This is useful in cases where the event sinks need to make asynchronous calls in reaction to the event, and you as the publisher need to wait until all of the child tasks have completed and responded before continuing.  
 -->
@@ -3536,6 +3541,7 @@ PublishAsyncメソッドは、すぐに処理する必要のないタスクを�
 
 <!--
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
+
 -->
 最小またはデフォルトサブスクリプションの場合、サブスクライバーは、イベント通知を受信する適切な署名を使用してコールバックメソッドを提供する必要があります。たとえば、**LayerSelectionChangedEvent** のハンドラーでは、次のようにメソッドが文字列パラメーターを受け取る必要があります。
 ```C#
@@ -3554,7 +3560,7 @@ For a minimal or default subscription, the subscriber must provide a callback me
 ### 強力な参照を使用してサブスクライブする
 
 <!--
-If you're raising multiple events in a short period of time and have noticed performance concerns with them, you may need to subscribe with strong delegate references and manually unsubscribe from the event when disposing the subscriber.
+If you're raising multiple events in a short period of time and have noticed performance concerns with them, you may need to subscribe with strong delegate references and manually unsubscribe from the event when disposing the subscriber.  
 -->  
 短期間に複数のイベントを発生させていて、それらのパフォーマンスの問題に気付いた場合は、強力なデリゲート参照を使用してサブスクライブし、サブスクライバーを破棄するときにイベントから手動でサブスクライブを解除する必要があります。
 
@@ -3587,6 +3593,7 @@ Proアプリケーションがシャットダウンを開始すると、メッ�
 ## Check-in and Check-out licences
 -->
 ## ライセンスのチェックインとチェックアウト
+
 <!--
 For scenarios where the Pro application is using [concurrent use licensing](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) add-ins can check out and in licenses from and to the shared pool of licenses respectively.
 
@@ -3639,6 +3646,7 @@ internal class CheckoutButton : Button
   }
 }
 ```
+
 <!--
 A message box similar to the following would be shown. It's exact content would be determined by your individual concurrent licensing setup:
 -->
@@ -3669,6 +3677,7 @@ Undo/Redo（元に戻す/やり直し）フレームワークに参加するに�
 ## Drag and drop
 -->
 ## ドラッグアンドドロップ
+
 <!--
 Drag-and-drop commonly refers to a method of data transfer that involves using a mouse (or some other pointing device) to select one or more objects, dragging these objects over some desired drop target in the user interface (UI), and dropping them. Drag and drop behavior always involves two parties: The _drag_ source from which the source object being dragged originates and the _drop_ target which is the intended recipient (of the source). The drag source and drop target can be the same or different windows. See [Drag and Drop in WPF](http://www.wpftutorial.net/DragAndDrop.html) for details on implementing drag and drop from scratch and [Drag and Drop Overview](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/drag-and-drop-overview) for additional background information.
 
@@ -3682,6 +3691,7 @@ Details of Pro support for drag and drop within add-ins follows:
 ### Drop support
 -->
 ### ドロップのサポート
+
 <!--
 ### Dropping on a pane
 -->
@@ -3701,6 +3711,7 @@ Panes and Dockpanes inherit two virtual methods *OnDragOver* and *OnDrop* from `
         </dockPane>
       </dockPanes>
 ```
+
 <!--
 *`isDropTarget="true"` sets the entire dock pane as a drop target. See [Dropping on a control](#dropping-on-a-control) for configuring individual controls to be drop targets (in which case, isDropTarget="**false**").
 -->
@@ -3712,7 +3723,8 @@ OnDragOver allows your UI to preview the dragged data when the mouse cursor pass
 -->
 OnDragOverを使用すると、マウスカーソルがペインまたはドッキングペインの上部を通過したときに、ドラッグされたデータをUIでプレビューできます。ドラッグされているものはすべて`dropInfo.Data`パラメータに含まれます。たとえば、ファイルジオデータベースフォルダーの削除をサポートしている場合は、データを調べて、ファイルジオデータベースフォルダーへのパスが含まれているかどうかを確認できます。さらに、ドラッグが（Windowsエクスプローラーからではなく）Proアプリケーション内で発生した場合、関連付けられた`dropInfo.DragInfo`はドラッグのソースに関する情報を提供できます。ペイロードが関連していない場合アドインは`dropInfo.Effects`を`DragDropEffects.None`に設定する必要があります。それ以外の場合は、それに応じて`dropInfo.Effects`を設定する必要があります。
 
-**OnDrop** 
+**OnDrop**  
+
 <!-- 
 Assuming the `dropInfo.Effects` was set to something other than `DragDropEffects.None` in `OnDragOver` and the payload is "dropped" over your pane/dockpane, `OnDrop(DropInfo dropInfo)` is called. Add-ins typically process two potential sources of data in their OnDrop implementation: data dragged from Pro catalog and data dragged from Windows Explorer. Data dragged from Pro catalog will be formatted as one or more `ArcGIS.Desktop.Core.ClipboardItem`s. Data dragged from Windows Explorer will consist of one or more strings. Each string will contain the full path to the source data (being dragged). Data is extracted from the dropInfo and handled by your add-in logic as needed. OnDrop should set `dropInfo.Handled = true` to prevent the drop from being further processed. 
 
@@ -3792,6 +3804,7 @@ Assume the dockpane provides the "DropHandler" implementation:
        ...
     public override void OnDrop(DropInfo dropInfo) {
 ```
+
 <!--
 In this example, assume the "DropHandler" implementation is provided by a separate DropHandlerBase implementation instead of the dockpane (notice the difference in the DropHandler **Binding** statement)
 -->
@@ -3818,6 +3831,7 @@ In this example, assume the "DropHandler" implementation is provided by a separa
          ...
          public MyCustomHandler DropHandler => _dropHandler;
 ```
+
 <!--
 The implementation of OnDragOver and OnDrop is the same as before. 
 
@@ -3837,6 +3851,7 @@ OnDragOverとOnDropの実装は以前と同じです。
  <!-- any Textbox that is to support drop references the style -->
  <TextBox MinWidth="250" Text="{Binding ...}" Style="{StaticResource MyTextBoxStyle}" />
 ```
+
 <!--
 Drag and drop for a dock pane is also covered in the [ProGuide Dockpanes](ProGuide-Dockpanes#support-drag-and-drop)
 -->
@@ -3847,6 +3862,7 @@ Drag and drop for a dock pane is also covered in the [ProGuide Dockpanes](ProGui
 #### Dropping on a Pro window 
 -->
 #### Pro ウィンドウにドロップ
+
 <!--
 The framework also support drag and drop operations in Pro windows (i.e. dialogs). The steps are similar to those described above, only, in this case you are adding the attached properties to either the Pro window itself or one or more child controls within it.   
 -->
@@ -3861,6 +3877,7 @@ The framework also support drag and drop operations in Pro windows (i.e. dialogs
       <TextBox Text={Binding ...} dragDrop:DragDrop.IsDropTarget="True"
                dragDrop:DragDrop.DropHandler="{Binding WindowDropHandler}" .../>
 ```
+
 <!--
 Pro windows derive from `ArcGIS.Desktop.Framework.Controls.ProWindow` which does not provide `OnDragOver` and `OnDrop` overrides. Therefore, drop behavior for a Pro window must be handled via a drop handler implementation exposed as a property on the window's view model:
 -->
@@ -3889,6 +3906,7 @@ Proウィンドウは、`OnDragOver`および`OnDrop`オーバーライドを提
 #### Custom drop handlers in DAML
 -->
 #### DAML のカスタム ドロップ ハンドラー
+
 <!--
 A custom drop handler can be registered within your config.daml to override the default drop behavior of Pro panes and/or dockpanes. This can be useful if you want your add-in to augment the default drop behavior for a map to handle a proprietary data type or any spatial data type not handled "out of the box" when dropped on a map in Pro. The custom drop handler registers the data types it supports (typically a collection of file suffixes) within the config.daml. When a file of _that_ specified file type is being dragged over Pro, your custom drop handler will be invoked _before_ the underlying Pro pane to handle, or _not_ handle, the drop. The same rules apply as previously discussed for handling `OnDragOver` and `OnDrop`. If the handler does not handle the drop then it is passed on to the underlying pane or dockpane.
 
@@ -3904,6 +3922,7 @@ In this example, a custom DropHandler is registered in the config.daml for excel
          className="ExcelDropHandler" dataTypes=".XLSX|.xlsx|.XLS|.xls" />
   </dropHandlers>
 ```
+
 <!--
 The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
@@ -3917,6 +3936,7 @@ Excelデータのカスタムハンドラーの完全な実装は、Pro SDKの[E
 ### Drag support
 -->
 ### ドラッグのサポート
+
 <!--
 Drag support can be added to a dockpane (or pane but that is unusual) and/or individual controls on the dockpane using the `DragDrop.IsDragSource` and `DragDrop.DragHandler` attached properties in conjunction with an implementation of `ArcGIS.Desktop.Framework.DragDrop.IDragSource`.  
 IDragSource can be implemented on the dockpane directly or on a separate custom drag handler (which can be the same class that implements drop behavior via the `DropHandlerBase` base class if desired). IDragSource can be added to any class and does not require a specific inheritance hierarchy as is the case with drop.
@@ -3991,6 +4011,7 @@ and in the code behind:
     }
 
 ```
+
 <!--
 The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
@@ -4012,6 +4033,7 @@ Note: You can optionally change the drag adorner, which is a transparent image t
 ### Toast notifications
 -->
 ## トースト通知
+
 <!--
 Toast notifications appear as transient popups in the upper right corner of the screen and are used to make the user aware of some change in the system.  Notifications can come in from multiple points within the software and will stack up to four levels deep, appearing for a short time or until the user clicks on the notification.  Notifications are queued so that even if more than four come in during a short period, they all will eventually appear.
 
@@ -4025,11 +4047,30 @@ Notifications can be associated with a title, a caption, and an image.  You also
   Notification toast = new Notification();
   toast.Title = "Attention!";
   toast.Message = "This is an example notification";
-  toast.ImageUrl = 
-   @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
+  toast.ImageSource = Application.Current.Resources["ToastLicensing32"] as ImageSource;
 
   FrameworkApplication.AddNotification(toast);
 ```
+
+<!--
+With ArcGIS Pro 3.1, more complex content can be rendered within the toast notification area. This would include hyper links, texts with various styles, sizes, and colors applied.
+-->
+ArcGIS Pro 3.1 では、より複雑なコンテンツをトースト通知エリア内に表示できます。これには、ハイパーリンク、さまざまなスタイル、サイズ、カラーが適用されたテキストが含まれます。
+
+```cs
+  Notification toast = new Notification();
+  toast.Title = "Attention!";
+  toast.Message = "{\\rtf1{\\colortbl ;\\red33\\green181\\blue54;}" +
+                "This is a message\\par{\\b {\\field{\\*\\fldinst{HYPERLINK \"https://www.esri.com/\" }}" +
+                "{\\fldrslt{\\ul\\cf1 Hyperlink\\cf0 }}}}}";
+  toast.ImageSource = Application.Current.Resources["ToastLicensing32"] as ImageSource;           
+  
+  FrameworkApplication.AddNotification(toast);
+
+```
+
+![toast.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
+
 
 <!--
 ### Quick Access Toolbar, QAT
@@ -4041,7 +4082,7 @@ The Quick Access Toolbar (QAT) is a small, customizable toolbar that exposes a c
 -->
 クイックアクセスツールバー（QAT）は、アプリケーションによって指定された、またはユーザーによって選択されたコマンドのコレクションを公開する、小さくカスタマイズ可能なツールバーです。ツールバーはデフォルトでアプリケーションの左上隅に表示されますが、ユーザーはリボンの下に移動できます。QATには、ユーザーがツールバーのコマンドを非表示（または表示）できるプルダウンメニューもあります。
 
-![QAT1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")  
+![QAT1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
 
 <!--
 The QAT is modified interactively via the **Customize Quick Access Toolbar** QAT menu. Selecting "More Commands..." opens the Project Options property page from which you can select additional commands to be added to the QAT or remove existing ones.
@@ -4071,7 +4112,7 @@ NotificationManfagerが通知を受信すると、Proアプリケーションの
 
 ![Notifications2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
 
-![Notifications.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane")  
+![Notifications.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
 
 <!--
 This code example creates a project-level notification item and a custom `delegate` for when the notification item is clicked. When the notification item is clicked, the delegate will be invoked (showing a message box in this particular case).
@@ -4112,6 +4153,7 @@ This code example creates a project-level notification item and a custom `delega
 ## Diagnostic Mode (event logging)
 -->
 ## 診断モード（イベントログ）
+
 <!--
 ArcGISPro supports a diagnostic mode which is enabled through the following command line switch:
 -->
@@ -4218,15 +4260,17 @@ EventLog.IncrementCounter("MyCounterName");
 ## Working with Multithreading in ArcGIS Pro 
 -->
 ## ArcGIS Pro でのマルチスレッドの操作
+
 <!--
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  There is also a [Pro Concepts Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro) that can be consulted for more information.
 -->
 ArcGIS Proは、複数の実行コアを備えた最新のCPU/GPUを活用するように設計されたマルチスレッドアーキテクチャで構築されているという点で、既存のArcGIS for Desktopアプリケーションとは大きく異なります。ArcGIS Proを拡張するアドイン開発者にとって、これはプログラミングモデルの変更と、最初は不可解に見えるかもしれないいくつかの新しい概念に精通する必要があることを意味します。新しいものと同様に、これらのパターンでの作業は徐々に簡単になり、マルチスレッドの利点はますます明らかになります。詳細については、[Pro Concepts Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)を参照することもできます。
 
 <!--
-### Challenges for the Multithreading Programmer
+### Challenges for the Multithreading Programmer  
 -->  
 ### マルチスレッド プログラマーにとっての課題
+
 <!--
 The following four key differences distinguish any multithreaded application—including ArcGIS Pro—from a classic single threaded application:  
 
@@ -4266,12 +4310,13 @@ Esriのエンジニアは、新しいマルチスレッドアーキテクチャ�
 
 ほとんどの場合、アドイン開発者は、ユーザーインターフェイススレッドと、アプリケーションによって提供される単一の専用ワーカースレッドの2つのスレッドとのみ競合する必要があります。内部的には、ArcGIS Proは、ラスタライズ、グラフィックレンダリング、データの読み込み、並列処理を活用して計算を高速化するジオプロセシングアルゴリズムの選択などの目的で、多数のスレッドを使用します。これらすべてのアクティビティをスムーズに、競合することなく実行し続けるには、かなりの量の調整とそれに関連する複雑さが必要です。このため、これらのスレッドは完全に内部にあり、パブリックSDKの実装内の開発者から分離されています。パブリックAPIのメソッドが呼び出されると、内部実装は、該当する場合、操作を分割し、フラグメントをこれらの特殊な内部スレッドの1つ以上に委任する場合があります。
 
-![Threadingmodel.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")   
+![Threadingmodel.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
 
 <!--
 ### Tasks and the task asynchronous pattern
 -->
 ### タスクとタスクの非同期パターン
+
 <!--
 Methods within ArcGIS Pro SDK fall into three categories:
 
@@ -4314,6 +4359,7 @@ Microsoftの.NETタスク並列ライブラリ **_TPL_** と、タスク非同�
     MessageBox.Show("Printed report is ready!");
   }
 ```
+
 <!--
 The author of the example wants to show a message when the printing is complete and uses the Wait method on the returned Task object to suspend the calling thread until the task is done. This approach has two major problems: First, since the calling thread cannot do anything else while it is waiting, it’s actually less efficient than simply calling a synchronous version of the print function. Second, since the calling thread is a GUI thread in this case, the user interface will freeze. A suspended thread obviously cannot process user input, render graphical elements, or do anything at all for that matter. For these reasons, you should never use the Wait method on a GUI thread.  
 
@@ -4358,6 +4404,7 @@ When an asynchronous function is unavailable, you can easily write your own wrap
     // Do Work
   }
 ```
+
 <!--
 Instead of using a separate function, an *anonymous* function—called a lambda—can be employed. Using lambdas keeps the worker code within the same function and lets you use arguments and local variables within the lambda as if they were part of the containing function.   
 -->
@@ -4415,6 +4462,7 @@ There is a small overhead associated with **await**, so it’s always more effic
 ### Using QueuedTask   
 -->
 ### QueuedTask の使用
+
 <!--
 While Tasks are a regular fixture within any add-in code, Tasks need to be *dispatched* in ArcGIS Pro differently from traditional TAP. The framework provides a custom Task scheduler that should be used when dispatching Tasks that make calls to synchronous methods within ArcGIS Pro SDK. Rather than calling Task.Run however, add-in developers should call QueuedTask.Run instead.  
 -->
@@ -4435,6 +4483,7 @@ The QueuedTask class is used instead of the Task class for the following reasons
 **Queuing and concurrency control**
 -->
 **キューイングと同時実行制御**
+
 <!--
 When Tasks are dispatched using Task.Run, the associated Task will execute on a random thread in the managed thread pool each time it’s called. If a subsequent call to Task.Run is called from anywhere else in the application, the new Task will start running immediately on yet another thread—potentially while the first Task is still running on the first thread. Going back to the list of challenges inherent in multithreaded code, it should be obvious that executing unorganized operations concurrently is likely to lead to crashes and corruption of application state. The queuing behavior of QueuedTask.Run ensures the proper ordering of calls and reduces the risk of conflicts. Remember that the parallelism going on within ArcGIS Pro is accomplished internally; this simplifies the public programming model and greatly reduces the likelihood of conflicts.  
 -->
@@ -4444,6 +4493,7 @@ Task.Runを使用してタスクがディスパッチされると、関連付け
 **Affinity and state**
 -->
 **アフィニティとステート**
+
 <!--
 For performance reasons, ArcGIS Pro maintains considerable state on specific threads and in many cases, uses objects that have thread affinity. Thread affinity means that an object is tied to a particular thread and should not be interacted with from any thread but the thread it has affinity with. Affinity constraints are common in operating systems and components, including database connections, windows, controls, input queues, timers, WPF Bitmaps, and COM servers. In WPF for example, calling methods on any object derived from the WPF DependencyObject class will result in an exception if the call is made from a thread the object wasn’t created on.   
 
@@ -4457,6 +4507,7 @@ Threads in the managed thread pool are also incompatible with most COM component
 **Application integration**
 -->
 **アプリケーション統合**
+
 <!--
 When Tasks are dispatched using QueuedTask.Run, they are automatically integrated with various features within the application as follows:
 
@@ -4479,6 +4530,7 @@ When Tasks are dispatched using QueuedTask.Run, they are automatically integrate
 **Blocking the Gui Thread**
 -->
 **GUIスレッドのブロック**
+
 <!--
 Care should be taken when writing the code that will be passed to the `QueuedTask.Run` within the lambda. Once inside the lambda, any code that triggers a popup or prompt (such as a `MessageBox`) or other UI window (e.g. a modal dialog) that _requires an acknowledgement_ from the user should be avoided. Displaying any such UI from within the `QueuedTask.Run` will block the QueuedTask (and all other operations queued on the QueuedTask) from proceeding. The only UI that should be shown from within a `QueuedTask.Run` is either Progress or Cancelable Progress. Both of these run asynchronously without blocking the QueuedTask. Refer to the [Progress and cancellation](#progress-and-cancellation) section below.
 -->
@@ -4488,6 +4540,7 @@ Care should be taken when writing the code that will be passed to the `QueuedTas
 **Acceptable cases for using Task.Run**
 -->
 **Task.Runを使用する好ましいケース**
+
 <!--
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
 -->
@@ -4497,6 +4550,7 @@ There are cases where the use of Task.Run is acceptable—such as when executing
 ### Using BackgroundTask
 -->
 ### BackgroundTask の使用
+
 <!--
 Introduced at 2.6 is the `ArcGIS.Core.Threading.Tasks.BackgroundTask`. [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html), similar to the QueuedTask, can be used to schedule and dispatch tasks that are compatible for use with Pro's underlying COM components. However, unlike the QueuedTask, the BackgroundTask does not manage concurrency by ordering, or "sequencing", the underlying tasks. Instead, BackgroundTask gives add-in developers access to Pro's background thread pool (as opposed to the QueuedTask "managed" CIM Thread Pool) and is appropriate for non-modal operations that _must meet_ the following criteria:
 
@@ -4518,7 +4572,7 @@ Operations running within the context of a `BackgroundTask.Run` cannot make any 
 
 `BackgroundTask.Run`のコンテキスト内で実行されている操作は、バックグラウンド操作の実行中にユーザーが実行できることを想定できません（つまり、QueuedTaskとは異なり、操作は静的なアプリケーションステートを想定できません）。アプリケーションビジーステートシステムは、BackgroundTask操作が実行されているときにボタンやツールなどのUI要素を無効にしません（QueuedTask操作が実行されていてUI要素が無効になっている場合とは異なります）。これは、ユーザーが現在のプロジェクトをアンロードしたり、データを削除したり、アプリケーションやCIMステートのあらゆる側面を変更したりできることを意味します。したがって、バックグラウンドタスクを介して実行される操作は、このような場合を処理するのに十分な堅牢性を備えている必要があります。操作は、実行中のバックグラウンドタスクを論理的にキャンセルできるステートの変化にも対応できる必要があります。 
 
-**TaskPriority**
+**TaskPriority**  
 
 <!--
 The shared background thread pool is divided into a normal and high priority part. The normal priority pool is intended for most operations and is appropriate for moderate to long running operations. The high priority pool is strictly reserved for short duration operations which are computational in nature and do not involve I/O operations. If you are unable to reliably determine if a particular request will be short or long running, assume long and use the normal priority pool. 
@@ -4547,6 +4601,7 @@ Task priority can be specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` 
   });
   
 ```
+
 <!--
 BackgroundTask.Run can optionally use a [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29022.html.html). The BackgroundProgressor differs from the ArcGIS.Desktop.Framework.Threading.Task.Progressor and derived classes in that BackgroundProgressor does **not** support a progress dialog.
 
@@ -4612,6 +4667,7 @@ Sourceオブジェクトを使用すると、Progressorにアクセスする可�
   public ProgressorSource(ProgressDialog progDlg) 
   public ProgressorSource(string message, bool delayedShow = false)
 ```
+
 <!--
 The first override takes a delegate that will be called at regular intervals while the task is running. This option is appropriate when you want to provide specialized feedback during task execution.  
 
@@ -4640,6 +4696,7 @@ CancelableProgressorsには、キャンセルメッセージの内容を指定�
 ### Example Method Implementation Using Cancellation  
 -->
 ### Cancellation を使用したメソッド実装の例
+
 <!--
 The specialized CancelableProgressor exposes a CancellationToken property that can be used to communicate cancellation. Within the method’s implementation, code running in loops should check the IsCancellationRequested property and exit the method by throwing an OperationCanceledException (which acknowledges the request for cancellation) as demonstrated below:    
 -->
@@ -4666,9 +4723,10 @@ The specialized CancelableProgressor exposes a CancellationToken property that c
 ```
 
 <!--
-### Using the Integrated Progress Dialog within Asynchronous Methods
+### Using the Integrated Progress Dialog within Asynchronous Methods  
 -->  
 ### 非同期メソッド内での統合された進行状況ダイアログの使用
+
 <!--
 If the Progressor has been configured to show progress, the running task can update what information is displayed on the progress dialog box using the progressor (both Progressor and CancelableProgressor support progress dialogs):  
 --> 
@@ -4702,6 +4760,7 @@ Progressorが進行状況を表示するように構成されている場合、�
 **Constant state assumptions**
 --> 
 **一定なステートの想定**
+
 <!--
 Consider the following example authored by an add-in developer. This call is invoked from the GUI thread, and the intent here is to delete the specified layer from the active view’s map.  
 -->
@@ -4716,8 +4775,9 @@ Consider the following example authored by an add-in developer. This call is inv
     });
   }
 ```
+
 <!--
-Though straightforward in appearance, this function will occasionally result in an exception when put into use within the application. The mistake here was to assume that the state of the system remains static across threads. Previously queued operations may be running, and these need to complete before another operation can start executing. During that time, the state of the application may change due to user interaction or the result of operations still running. In this case, the active view may have become a table before the lambda actually started executing, in which case, the map will be null resulting in an exception. The safe approach is to avoid “chaining” calls on member variables or variables passed between threads; use local variables as a snapshot of the application state when the method was called since they won’t change out from under you. 
+Though straightforward in appearance, this function will occasionally result in an exception when put into use within the application. The mistake here was to assume that the state of the system remains static across threads. Previously queued operations may be running, and these need to complete before another operation can start executing. During that time, the state of the application may change due to user interaction or the result of operations still running. In this case, the active view may have become a table before the lambda actually started executing, in which case, the map will be null resulting in an exception. The safe approach is to avoid “chaining” calls on member variables or variables passed between threads; use local variables as a snapshot of the application state when the method was called since they won’t change out from under you.  
 --> 
 見た目は単純ですが、この関数をアプリケーション内で使用すると、例外が発生する場合があります。ここでの間違いは、システムのステートがスレッド間で静的なままであると想定することでした。以前にキューに入れられた操作が実行されている可能性があり、別の操作の実行を開始する前にこれらを完了する必要があります。その間、ユーザーの操作や実行中の操作の結果により、アプリケーションのステートが変化する場合があります。この場合、ラムダが実際に実行を開始する前にアクティブなビューがテーブルになっている可能性があります。その場合、マップはnullになり、例外が発生します。安全なアプローチは、メンバー変数またはスレッド間で渡される変数に対する「チェーン」呼び出しを回避することです。
 
@@ -4732,15 +4792,18 @@ Though straightforward in appearance, this function will occasionally result in 
     });
   }
 ```
+
 <!--
 Programmers in a multithreaded environment should also code defensively. Consider a task that alters how a particular layer is symbolized. If such a task ends up queued *behind* another task that happens to remove this same layer from the map, the second operation is logically invalidated by the first. To handle this properly, the second task should be coded to display a warning, or abort the operation silently when it learns that the layer was deleted.  
 --> 
 マルチスレッド環境のプログラマーも、防御的にコーディングする必要があります。特定のレイヤーのシンボル化方法を変更するタスクについて考えてみます。そのようなタスクが、マップからこの同じレイヤーを削除する別のタスクの後ろにキューに入れられた場合、2番目の操作は最初の操作によって論理的に無効になります。これを適切に処理するには、警告を表示するように2番目のタスクをコーディングするか、レイヤーが削除されたことを認識したときに操作をサイレントに中止する必要があります。
 
+
 <!--
 **Thread safe data binding with WPF**
 -->
 **WPFを使用したスレッドセーフなデータバインディング**
+
 <!--
 By default, WPF data bound collections must be modified on the thread where the bound WPF control was created. This limitation becomes a problem when you want to fill the collection from a worker thread to produce a nice experience. For example, a search result list should be gradually filled as more matches are found, without forcing the user to wait until the whole search is complete.  
 
@@ -4753,6 +4816,7 @@ To get around this limitation, WPF provides a static BindingOperations class tha
 ```C#
   BindingOperations.EnableCollectionSynchronization(Items, _lockObj); 
 ```
+
 <!--
 In the example above, the _lockObj member variable—of type Object—is typically instantiated when the containing class is created and will serve as the coordinating lock. Once EnableCollectionSynchronization is called, WPF will enter the specified lock whenever reading from or writing to the bound collection. As the owner of the collection, you are likewise obligated to enter the lock when reading from or writing to the collection.    
 
@@ -4793,6 +4857,7 @@ ReadOnlyObservableCollectionラッパーは、通常、監視可能なコレク�
 **“Live” objects as properties**
 -->
 **プロパティとしてのライブオブジェクト**
+
 <!--
 Care should be taken when exposing objects—especially collections—as public properties if the collection is likely to change on a separate thread. If someone gets and holds such a property and later starts enumerating through it thread A, an exception may be generated if your own code modifies the collection on thread B since there is no lock to collaborate with. Handing out read-only snapshots of the collection is safer.  
 -->
@@ -4802,6 +4867,7 @@ Care should be taken when exposing objects—especially collections—as public 
 **Invoking code on the GUI thread**
 -->
 **GUIスレッドでコードを呼び出す**
+
 <!--
 There are occasionally instances where, while your code is running along on a worker thread, you encounter a situation where you need to ask for input from the user before proceeding. You should not try to present a dialog directly from the worker thread as windows have thread affinity. A window or dialog created on the worker thread will not connect to the GUI thread’s input queue and will not honor the z-order and focus policy set by the GUI thread. In general, you can execute code on the GUI thread from a worker thread using the application’s dispatcher object.   
 
@@ -4828,6 +4894,7 @@ Or asynchronously:
     System.Windows.MessageBox.Show("Ready!");
   });
 ```
+
 <!--
 Developers should try to collect needed information from the user on the GUI thread before executing work so that you don’t have to use this trick. Blocking calls made between threads risk deadlocks and hold up operations running on the worker thread.   
 -->
@@ -4837,6 +4904,7 @@ Developers should try to collect needed information from the user on the GUI thr
 **Asynchronous exception handling**
 -->
 **非同期例外処理**
+
 <!--
 Like synchronous functions, asynchronous functions can throw exceptions. This introduces an interesting problem since the caller provides the try/catch on one thread, and the exception is thrown on another. In addition, the calling frame isn’t usually still on the stack when the exception is thrown.   
 
@@ -4855,6 +4923,7 @@ However, .NET allows you to use async/await with try/catch so that if an excepti
     // handle exception.
   }
 ```
+
 <!--
 If an exception is thrown from the worker and you didn’t provide a try/catch around where you awaited the call, the .NET runtime will plug the exception—as an inner exception—into a UnobservedException.
 
@@ -4868,6 +4937,7 @@ Unobserved exceptions usually show up only when the exception object is collecte
 **Freezable Objects**
 -->
 **Freezable オブジェクト**
+
 <!--
 WPF defines a pattern where certain kinds of objects can be “frozen.”  Once an object is frozen, changes cannot be made to the object without generating an exception.  Freezing objects can improve performance in some situations, and it also lets you share the object between threads (see thread affinity).  For example, if a BitmapImage is created on a worker thread, you cannot later use it on the GUI thread unless you freeze it first.  
 
@@ -4884,19 +4954,23 @@ WPFは、特定の種類のオブジェクトを「凍結」できるパター�
   }
 
 ```
+
 <!--
 This property returns an instance of BitmapImage (a Freezable object) which is then databound to a button in XAML:
 -->
 このプロパティは、BitmapImage（Freezableオブジェクト）のインスタンスを返します。このインスタンスは、XAMLのボタンにデータバインドされます。
+
 ```xml
   <Button>
     <Image Source="{Binding Img}"></Image>
   </Button>
 ```
+
 <!--
 The underlying bitmap is periodically updated on the worker thread as follows; note that the bitmap will be created on the worker thread:
 -->
 基になるbitmapは、次のようにワーカースレッドで定期的に更新されます。bitmapはワーカースレッドで作成されることに注意してください。
+
 ```c#
   public Task Refresh()
   {
@@ -4908,15 +4982,18 @@ The underlying bitmap is periodically updated on the worker thread as follows; n
   }
 
 ```
+
 <!--
 In the process of rendering the user interface, WPF will attempt to access the bitmap property from the GUI thread… but this will result in an exception because the Bitmap is still unfrozen and thus anchored to its parent worker thread.  This issue can be resolved by simply Freezing the Bitmap after updating it.
 -->
 ユーザーインターフェイスをレンダリングするプロセスで、WPFはGUIスレッドからbitmapプロパティにアクセスしようとしますが、bitmapはまだ凍結されておらず、親ワーカースレッドに固定されているため、例外が発生します。この問題は、bitmapを更新した後に凍結するだけで解決できます。
+
 ```c#
   var uri = GenerateThumbnail();
   Img = new BitmapImage(uri);
   Img.Freeze();
 ```
+
 <!--
 Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.
 -->

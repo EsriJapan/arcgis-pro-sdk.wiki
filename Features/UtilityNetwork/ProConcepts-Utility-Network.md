@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:         05/19/2022
-ArcGIS Pro:    3.0
+ArcGIS Pro:    3.1
 Visual Studio: 2022  
 ```  
   
@@ -491,7 +491,7 @@ The network topology stores connectivity, containment, and attachment informatio
 
 Information about the state of the network topology can be returned by calling the `GetState()` method on the `UtilityNetwork` class.
 
-Topology is updated and validated with the [`ValidateNetworkTopologyInEditOperation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76344.html) [extension method](#namespaces-and-extension-methods) on the `UtilityNetwork` class.  If successful, this routine refreshes map views and creates an entry on the Pro operation stack.
+Topology is updated and validated with the [`ValidateNetworkTopologyInEditOperation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76344.html) [extension method](#namespaces-and-extension-methods) on the `UtilityNetwork` class.  If successful, this routine refreshes map views and creates an entry on the Pro operation stack. The [`ValidationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17692.html) class describes the result of the validate network topology operation. It contains a set of [discovered subnetworks](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic13390.html) that is marked as dirty during [`ValidateNetworkTopology()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17662.html) operation.
 
 There are a number of different overloads of this method:
 
@@ -709,9 +709,9 @@ mapView.Redraw(true);
 | CleanAndAcknowledged | Export with the SetAcknowledged flag has been run after `Update()` and before additional edits.  |
 | DirtyAndDeleted | All subnetwork controllers have been dropped from the subnetwork, but `Update()` has not yet been run.  |
 | CleanAndDeleted | All subnetwork controllers have been dropped from the subnetwork, `Update()` has been run, but `Export()` has not been run with the SetAcknowledged flag. Once a subnetwork is in this state, running `Export()` with the SetAcknowledged flag will delete the subnetwork.  |
-| InvalidSubnetworkObject | The subnetwork has been completely deleted (no database rows exist), but the C# object remains. Once a subnetwork is in this state, most properties and methods will throw an exception.  |
-| InvalidWithErrors | Reserved for future use. |
-| All | This ORs all the enum values together to provide an easy way to fetch all the subnetworks in a tier.  |
+| InvalidSubnetworkObject | The subnetwork has been completely deleted (no database rows exist), but the subnetwork object remains. Once a subnetwork is in this state, most properties and methods will throw an exception.  |
+| InvalidWithErrors | The subnetwork has been updated, and an error condition was discovered. Once the subnetwork is in this state, it cannot be updated until edits have been made to correct the error condition and validation has been run successfully. |
+| All | A combination of the values in this list; provides an easy way to fetch all of the subnetworks in a tier.  |
 
 #### Subnetworks and transaction management
 

@@ -8,8 +8,8 @@ Language:      C#
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/10/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -54,10 +54,6 @@ In Visual Studio, create a new console application. Add references to the follow
 
 * ArcGIS.CoreHost.dll
 * ArcGIS.Core.dll
-
-Note: Ensure your target framework is set to 4.8&#42;.
-
-&#42;4.6.1 or later for Pro v2.0 - 2.4.
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 

@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -145,10 +145,10 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
 ### Dash line with two markers - Method II
 
  Create a line symbol with a dash and two markers. <br/>
- In this pattern of creating this symbol, a [CIMVectorMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6176.html) object is created as a new [CIMSymbolLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic5503.html).
- The circle and square markers created by [ContructMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic12350.html) method is then assigned to the [MarkerGraphics](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6188.html) property of the CIMVectorMarker.
- When using this method, the CIMVectorMarker's [Frame](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic6187.html) property needs to be set to the [CIMMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic3264.html) object's Frame.
- Similarly, the CIMVectorMarker's [Size](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic3284.html) property needs to be set to the CIMMarker object's size.
+ In this pattern of creating this symbol, a [CIMVectorMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5503.html).
+ The circle and square markers created by [ContructMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6188.html) property of the CIMVectorMarker.
+ When using this method, the CIMVectorMarker's [Frame](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6187.html) property needs to be set to the [CIMMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3264.html) object's Frame.
+ Similarly, the CIMVectorMarker's [Size](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3284.html) property needs to be set to the CIMMarker object's size.
  
  This line symbol comprises three symbol layers listed below:
  1. A solid stroke that has dashes.
@@ -341,48 +341,6 @@ internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
 ```
   
 ## PolygonSymbology  
-### Cross hatch fill
-
- Create a polygon symbol with a cross hatch fill. <br/>
- ![PolygonSymbolCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-crosshatch.png)
- 
-```cs
-public static Task<CIMPolygonSymbol> CreateCrossHatchPolygonAsync()
-{
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        var trans = 50.0;//semi transparent
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
-
-        //Stroke for the hatch fill
-        var dash = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(255, 170, 0, trans), 1.0, SimpleLineStyle.Dash);
-
-        //Mimic cross hatch
-        CIMFill[] crossHatch =
-            {
-            new CIMHatchFill() {
-                Enable = true,
-                Rotation = 0.0,
-                Separation = 5.0,
-                LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { dash } }
-            },
-            new CIMHatchFill() {
-                Enable = true,
-                Rotation = 90.0,
-                Separation = 5.0,
-                LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { dash } }
-            }
-        };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
-        symbolLayers.Add(outline);
-        foreach (var fill in crossHatch)
-            symbolLayers.Add(fill);
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
-   
-}
-```
-  
 ### Diagonal cross hatch fill
 
  Create a polygon symbol with a diagonal cross hatch fill. <br/>
@@ -415,10 +373,35 @@ public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
                 LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { solid } }
             }
         };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
-        symbolLayers.Add(outline);
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+        {
+            outline
+        };
         foreach (var fill in diagonalCross)
             symbolLayers.Add(fill);
+        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+    });
+}
+```
+  
+### Cross hatch
+
+ Create a polygon symbol using the ConstructHatchFill method . <br/>
+ ![PolygonSymbolDiagonalCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructHatchFill.png)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreateHatchFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(51, 51, 51, 60), 4, SimpleLineStyle.Solid);
+        //gradient
+        var hatchFill = SymbolFactory.Instance.ConstructHatchFill(lineStroke, 45, 6, 0);
+
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+  hatchFill
+      };
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
     });
 }
@@ -461,11 +444,11 @@ public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
         foreach (var fill in solidColorHatch)
             symbolLayers.Add(fill);
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });          
+    });
 }
 ```
   
-### Gradient color fill
+### Gradient color fill using CIMGradientFill
 
  Create a polygon symbol with a gradient color fill. <br/>
  ![PolygonSymbolGradientColor](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-gradient-color.png)
@@ -485,15 +468,161 @@ public static Task<CIMPolygonSymbol> CreateGradientFillAsync()
         CIMFill solidColorHatch =
          new CIMGradientFill()
          {
-             ColorRamp = ColorFactory.Instance.ConstructColorRamp(ColorRampAlgorithm.LinearContinuous, 
+             ColorRamp = ColorFactory.Instance.ConstructColorRamp(ColorRampAlgorithm.LinearContinuous,
                                 ColorFactory.Instance.RedRGB, ColorFactory.Instance.GreenRGB)
          };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
-        symbolLayers.Add(outline);
-        symbolLayers.Add(solidColorHatch);
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+        {
+            outline,
+            solidColorHatch
+        };
 
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });          
+    });
+}
+```
+  
+### Gradient fill between two colors
+
+ Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill between two colors passed to the method. <br/>
+ ![PolygonSymbolTwoColors](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolTwoColors.png)
+ 
+```cs
+public static Task<CIMPolygonSymbol> CreateGradientTwoColorsPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        //gradient fill between 2 colors
+        var gradientFill = SymbolFactory.Instance.ConstructGradientFill(CIMColor.CreateRGBColor(235, 64, 52), CIMColor.NoColor(), GradientFillMethod.Linear);
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+        {
+            gradientFill
+        };
+        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+    });
+
+}
+```
+  
+### Gradient fill using Color ramp
+
+ Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill using the specified color ramp. <br/>
+ ![PolygonSymbolColorRamp](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolColorRamp.png)
+ 
+```cs
+public static Task<CIMPolygonSymbol> CreateGradientColorRampPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        //outine
+        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49), 2.0, SimpleLineStyle.Solid);
+
+        //gradient fill using a color ramp
+        var gradientFill = SymbolFactory.Instance.ConstructGradientFill(GetColorRamp(), GradientFillMethod.Linear);
+
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+        {
+            outline,
+            gradientFill
+        };
+        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+    });
+
+}
+```
+  
+### Picture fill
+
+ Constructs a picture fill with the specified parameters.
+ ![ConstructPictureFill](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructPictureFill.png)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreatePictureFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(110, 110, 110), 2.0, SimpleLineStyle.Solid);
+        //picture
+        var pictureFill = SymbolFactory.Instance.ConstructPictureFill(@"C:\CaliforniaEmblem.png", 64);
+
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
+        symbolLayers.Add(outline);
+        symbolLayers.Add(pictureFill);
+        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+    });
+}
+```
+  
+### Animation water
+
+ Constructs a water fill of specific color, waterbody size and wave strength. This fill can be used on polygon feature classes in a Scene view only.
+ ![ConstructWaterFill](https://github.com/Esri/arcgis-pro-sdk/blob/master/Images/waterAnimation.gif)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreateWaterFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49, 50.0), 2.0, SimpleLineStyle.Solid);
+        var waterFill = SymbolFactory.Instance.ConstructWaterFill(CIMColor.CreateRGBColor(3, 223, 252), WaterbodySize.Large, WaveStrength.Rippled);
+        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+        {
+            outline,
+            waterFill
+        };
+        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+    });
+}
+```
+  
+### Pen and Ink: Ripple
+
+ Constructs a polygon symbol in the specified color representing a pen and ink ripple water fill. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
+ ![polygonRipple.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonRipple.png)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreateRippleFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        //Ripple pen and ink
+        var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkRipple(CIMColor.CreateRGBColor(13, 24, 54));
+        return penInkRipple;
+    });
+}
+```
+  
+### Pen and Ink: Stipple
+
+ Constructs a polygon symbol in the specified color representing a pen and ink stipple effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
+ ![polygonStipple.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonStipple.png)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreateStippleFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        //Stipple pen and ink
+        var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkStipple(CIMColor.CreateRGBColor(78, 133, 105), true);
+        return penInkRipple;
+    });
+}
+```
+  
+### Pen and Ink: Cross Hatch
+
+ Constructs a polygon symbol in the specified color representing a pen and ink cross hatch effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
+ ![polygonPNHatch.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonPNHatch.png)
+ 
+```cs
+private static Task<CIMPolygonSymbol> CreatePenInkCrossHatchFillPolygonAsync()
+{
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
+    {
+        //Cross Hatch pen and ink
+        var penkInkCrossHatch = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkCrossHatch(CIMColor.CreateRGBColor(168, 49, 22), true);
+        return penkInkCrossHatch;
+    });
 }
 ```
   
@@ -509,7 +638,7 @@ public static Task<CIMPolygonSymbol> CreateProceduralPolygonSymbolAsync()
     return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         //Polygon symbol to hold the procedural layer
-        var myPolygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(); 
+        var myPolygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol();
 
         //Array of layers to hold a procedural symbol layer
         CIMSymbolLayer[] proceduralSymbolLyr =
@@ -519,7 +648,7 @@ public static Task<CIMPolygonSymbol> CreateProceduralPolygonSymbolAsync()
                 PrimitiveName = "Venice Rule package 2014",
                 RulePackage = _rulePkgPath,
                 RulePackageName = "Venice_2014",
-            }                    
+            }
         };
         myPolygonSymbol.SymbolLayers = proceduralSymbolLyr;
         return myPolygonSymbol;

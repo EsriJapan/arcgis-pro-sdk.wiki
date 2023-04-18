@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -189,25 +189,17 @@ public async Task ObtainingDefinitionsFromGeodatabase()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    using (Geodatabase geodatabase = new Geodatabase(
-      new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+    using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     {
-      var enterpriseDefinitions = 
-        geodatabase.GetDefinitions<FeatureClassDefinition>();
-      IEnumerable<Definition> featureClassesHavingGlobalID = 
-        enterpriseDefinitions.Where(definition => definition.HasGlobalID());
+      IReadOnlyList<FeatureClassDefinition> enterpriseDefinitions = geodatabase.GetDefinitions<FeatureClassDefinition>();
+      IEnumerable<Definition> featureClassesHavingGlobalID = enterpriseDefinitions.Where(definition => definition.HasGlobalID());
 
-      var featureDatasetDefinitions = 
-        geodatabase.GetDefinitions<FeatureDatasetDefinition>();
-      bool electionRelatedFeatureDatasets = 
-        featureDatasetDefinitions.Any(
-          definition => definition.GetName().Contains("Election"));
+      IReadOnlyList<FeatureDatasetDefinition> featureDatasetDefinitions = geodatabase.GetDefinitions<FeatureDatasetDefinition>();
+      bool electionRelatedFeatureDatasets = featureDatasetDefinitions.Any(definition => definition.GetName().Contains("Election"));
 
-      var attributedRelationshipClassDefinitions = 
-        geodatabase.GetDefinitions<AttributedRelationshipClassDefinition>();
+      IReadOnlyList<AttributedRelationshipClassDefinition> attributedRelationshipClassDefinitions = geodatabase.GetDefinitions<AttributedRelationshipClassDefinition>();
 
-      var relationshipClassDefinitions = 
-        geodatabase.GetDefinitions<RelationshipClassDefinition>();
+      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
     }
   });
 }
@@ -223,24 +215,18 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
     {
       // Remember the qualification of DatabaseName. for the RelationshipClass.
 
-      RelationshipClassDefinition enterpriseDefinition = 
-      geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
-      IReadOnlyList<Definition> enterpriseDefinitions = 
-      geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
-      FeatureClassDefinition enterpriseAddressPointDefinition = 
-      enterpriseDefinitions.First(
-              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
+      RelationshipClassDefinition enterpriseDefinition = geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
+      IReadOnlyList<Definition> enterpriseDefinitions = geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
+      FeatureClassDefinition enterpriseAddressPointDefinition = enterpriseDefinitions.First(defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) 
+        as FeatureClassDefinition;
 
-      FeatureDatasetDefinition featureDatasetDefinition = 
-        geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
-      IReadOnlyList<Definition> datasetsInAddressDataset = 
-        geodatabase.GetRelatedDefinitions(featureDatasetDefinition, DefinitionRelationshipType.DatasetInFeatureDataset);
-      FeatureClassDefinition addressPointInAddressDataset = 
-        datasetsInAddressDataset.First(
-              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
+      FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
+      IReadOnlyList<Definition> datasetsInAddressDataset = geodatabase.GetRelatedDefinitions(featureDatasetDefinition, DefinitionRelationshipType.DatasetInFeatureDataset);
+      FeatureClassDefinition addressPointInAddressDataset = datasetsInAddressDataset.First(defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint"))
+        as FeatureClassDefinition;
 
-      RelationshipClassDefinition addressPointHasSiteAddressInAddressDataset = datasetsInAddressDataset.First(
-              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPointHasSiteAddresses")) as RelationshipClassDefinition;
+      RelationshipClassDefinition addressPointHasSiteAddressInAddressDataset = datasetsInAddressDataset.First(defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPointHasSiteAddresses"))
+        as RelationshipClassDefinition;
     }
   });
 }
@@ -284,14 +270,12 @@ public async Task OpeningDatasetsFromGeodatabase()
   {
     using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
     {
-      using (Table table = 
-      geodatabase.OpenDataset<Table>("LocalGovernment.GDB.EmployeeInfo"))
+      using (Table table = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.EmployeeInfo"))
       {
       }
 
       // Open a featureClass (within a feature dataset or outside a feature dataset).
-      using (FeatureClass featureClass = 
-      geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.AddressPoint"))
+      using (FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.AddressPoint"))
       {
       }
 
@@ -373,19 +357,15 @@ public async Task GetFeatureClassesInRelationshipClassAsync()
   {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb"))))
     {
-      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = 
-        geodatabase.GetDefinitions<RelationshipClassDefinition>();
+      IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
 
-      foreach (var relationshipClassDefinition in relationshipClassDefinitions)
+      foreach (RelationshipClassDefinition relationshipClassDefinition in relationshipClassDefinitions)
       {
-        IReadOnlyList<Definition> definitions = 
-          geodatabase.GetRelatedDefinitions(relationshipClassDefinition,
-            DefinitionRelationshipType.DatasetsRelatedThrough);
+        IReadOnlyList<Definition> definitions = geodatabase.GetRelatedDefinitions(relationshipClassDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
 
-        foreach (var definition in definitions)
+        foreach (Definition definition in definitions)
         {
-          System.Diagnostics.Debug.WriteLine(
-            $"Feature class in the RelationshipClass is:{definition.GetName()}");
+          System.Diagnostics.Debug.WriteLine($"Feature class in the RelationshipClass is:{definition.GetName()}");
         }
       }
     }
@@ -399,7 +379,7 @@ public async Task OpenShapefileFeatureClass()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    var fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\shapefiles"), FileSystemDatastoreType.Shapefile);
+    FileSystemConnectionPath fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\shapefiles"), FileSystemDatastoreType.Shapefile);
     using (FileSystemDatastore shapefile = new FileSystemDatastore(fileConnection))
     {
       FeatureClass taxLotsFeatureClass = shapefile.OpenDataset<FeatureClass>("TaxLots");
@@ -417,16 +397,16 @@ public async Task OpenCADFeatureClass()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    var fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\CAD"), FileSystemDatastoreType.Cad);
+    FileSystemConnectionPath fileConnection = new FileSystemConnectionPath(new Uri("path\\to\\folder\\containing\\CAD"), FileSystemDatastoreType.Cad);
     using (FileSystemDatastore cadDatastore = new FileSystemDatastore(fileConnection))
     {
       // note - extension is required
-      var cadDataset = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg");
+      FeatureClass cadDataset = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg");
       // take note of the pattern for referencing a feature class. 
-      var cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline");
+      FeatureClass cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline");
 
       int numRows = 0;
-      using (var cursor = cadfeatureClass.Search())
+      using (RowCursor cursor = cadfeatureClass.Search())
       {
         while (cursor.MoveNext())
           numRows++;
@@ -649,13 +629,13 @@ public async Task SelectingFeaturesFromAFeatureClass()
 ### Gets the count of how many rows are currently in a Table
 ```cs
 //Note: call within QueuedTask.Run()
-var table = featureLayer.GetTable();
-var count = table.GetCount();
+Table table = featureLayer.GetTable();
+long count = table.GetCount();
 ```
   
 ### Gets the feature count of a layer
 ```cs
-var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+FeatureLayer lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 QueuedTask.Run(() =>
 {
   FeatureClass featureClass = lyr.GetFeatureClass();
@@ -698,8 +678,7 @@ public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
 // Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
 public void CalculateStatistics(FeatureClass countryFeatureClass)
 {
-  using (FeatureClassDefinition featureClassDefinition = 
-    countryFeatureClass.GetDefinition())
+  using (FeatureClassDefinition featureClassDefinition = countryFeatureClass.GetDefinition())
   {
     // Get fields
     Field regionField = featureClassDefinition.GetFields()
@@ -710,26 +689,22 @@ public void CalculateStatistics(FeatureClass countryFeatureClass)
       .First(x => x.Name.Equals("Population_2000"));
 
     // Create StatisticsDescriptions
-    StatisticsDescription pop1990StatisticsDescription = 
-      new StatisticsDescription(pop1990Field, 
-              new List<StatisticsFunction>() { StatisticsFunction.Sum, 
+    StatisticsDescription pop1990StatisticsDescription = new StatisticsDescription(pop1990Field,
+              new List<StatisticsFunction>() { StatisticsFunction.Sum,
                                                 StatisticsFunction.Average });
-    StatisticsDescription pop2000StatisticsDescription = 
-      new StatisticsDescription(pop2000Field, 
-              new List<StatisticsFunction>() { StatisticsFunction.Sum, 
+
+    StatisticsDescription pop2000StatisticsDescription = new StatisticsDescription(pop2000Field,
+              new List<StatisticsFunction>() { StatisticsFunction.Sum,
                                                 StatisticsFunction.Average });
 
     // Create TableStatisticsDescription
-    TableStatisticsDescription tableStatisticsDescription = 
-        new TableStatisticsDescription(new List<StatisticsDescription>() { 
+    TableStatisticsDescription tableStatisticsDescription = new TableStatisticsDescription(new List<StatisticsDescription>() {
                   pop1990StatisticsDescription, pop2000StatisticsDescription });
     tableStatisticsDescription.GroupBy = new List<Field>() { regionField };
-    tableStatisticsDescription.OrderBy = 
-      new List<SortDescription>() { new SortDescription(regionField) };
+    tableStatisticsDescription.OrderBy = new List<SortDescription>() { new SortDescription(regionField) };
 
     // Calculate Statistics
-    IReadOnlyList<TableStatisticsResult> tableStatisticsResults = 
-      countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
+    IReadOnlyList<TableStatisticsResult> tableStatisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
 
     foreach (TableStatisticsResult tableStatisticsResult in tableStatisticsResults)
     {
@@ -748,7 +723,6 @@ public void CalculateStatistics(FeatureClass countryFeatureClass)
       double population2000Average = pop2000Statistics.Average;
 
       // Do something with the results here...
-
     }
   }
 }
@@ -929,8 +903,7 @@ public async Task DefaultQueryDescription()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    DatabaseConnectionProperties databaseConnectionProperties = 
-    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -958,8 +931,7 @@ public async Task CustomQueryDescription()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    DatabaseConnectionProperties databaseConnectionProperties = 
-    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -987,8 +959,7 @@ public async Task JoinQueryDescription()
 {
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-    DatabaseConnectionProperties databaseConnectionProperties = 
-    new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+    DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
     {
       AuthenticationMode = AuthenticationMode.DBMS,
       Instance = "instance",
@@ -1100,15 +1071,14 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
   await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("C:\\Data\\LocalGovernment.gdb"))))
-    using (Database database = new Database(
-      new DatabaseConnectionProperties(EnterpriseDatabaseType.Oracle)
-    {
-      AuthenticationMode = AuthenticationMode.DBMS,
-      Instance = "instance",
-      User = "user",
-      Password = "password",
-      Database = "database"
-    }))
+    using (Database database = new Database(new DatabaseConnectionProperties(EnterpriseDatabaseType.Oracle)
+      {
+        AuthenticationMode = AuthenticationMode.DBMS,
+        Instance = "instance",
+        User = "user",
+        Password = "password",
+        Database = "database"
+      }))
 
     using (FeatureClass leftFeatureClass = geodatabase.OpenDataset<FeatureClass>("Hospital"))
     using (Table rightTable = database.OpenTable(database.GetQueryDescription("FacilitySite")))
@@ -1116,8 +1086,7 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
       Field originPrimaryKey = leftFeatureClass.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("facilityId"));
       Field destinationForeignKey = rightTable.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("hospitalID"));
 
-      VirtualRelationshipClassDescription description = 
-      new VirtualRelationshipClassDescription(
+      VirtualRelationshipClassDescription description = new VirtualRelationshipClassDescription(
         originPrimaryKey, destinationForeignKey, RelationshipCardinality.OneToOne);
 
       using (RelationshipClass relationshipClass = leftFeatureClass.RelateTo(rightTable, description))
@@ -1250,7 +1219,7 @@ public async Task QueryTableJoinWithVersionedData()
   
 ### Checking a field value for null
 ```cs
-var val = row[field.Name];
+object val = row[field.Name];
 if (val is DBNull || val == null)
 {
   // field value is null
@@ -1279,7 +1248,7 @@ public string GetDomainStringFromField(Row row, Field field)
     if (subtypeFieldName.Length != 0)
     {
       // Get value of subtype field for this row
-      var varSubtypeCode = row[subtypeFieldName];
+      object varSubtypeCode = row[subtypeFieldName];
       long subtypeCode = (long)varSubtypeCode;
 
       // Get subtype for this row
@@ -1327,7 +1296,7 @@ public async Task CreatingARow()
       //var shapefile = new FileSystemDatastore(shapeFileConnPath);
       //var table = shapefile.OpenDataset<Table>(strShapeFileName); for a Shape file
 
-      //declare the callback here. We are not executing it ~yet~
+      //declare the callback here. We are not executing it .yet.
       editOperation.Callback(context =>
       {
         TableDefinition tableDefinition = enterpriseTable.GetDefinition();
@@ -1387,7 +1356,7 @@ public async Task CreatingAFeature()
       //var shapefile = new FileSystemDatastore(shapeFileConnPath);
       //var table = shapefile.OpenDataset<Table>(strShapeFileName); for a Shape file
 
-      //declare the callback here. We are not executing it ~yet~
+      //declare the callback here. We are not executing it yet
       EditOperation editOperation = new EditOperation();
       editOperation.Callback(context =>
       {
@@ -1752,7 +1721,7 @@ public async Task DeletingAttachments()
             IReadOnlyList<Attachment> rowAttachments = currentRow.GetAttachments(null, true);
             IEnumerable<Attachment> attachments = rowAttachments.Where(attachment => attachment.GetContentType().Equals("application/pdf"));
 
-            var attachmentIDs = attachments.Select(attachment => attachment.GetAttachmentID()) as IReadOnlyList<long>;
+            IReadOnlyList<long> attachmentIDs = attachments.Select(attachment => attachment.GetAttachmentID()) as IReadOnlyList<long>;
             IReadOnlyDictionary<long, Exception> failures = currentRow.DeleteAttachments(attachmentIDs);
 
             if (failures.Count > 0)
@@ -2027,7 +1996,7 @@ public async Task CreatingAnAnnotationFeature(Geodatabase geodatabase)
       annotationFeature.SetStatus(AnnotationStatus.Placed);
 
       // Get the annotation labels from the label collection
-      IReadOnlyList<CIMLabelClass> labelClasses = 
+      IReadOnlyList<CIMLabelClass> labelClasses =
         annotationFeatureClassDefinition.GetLabelClassCollection();
 
       // Setup the symbol reference with the symbol id and the text symbol
@@ -2094,7 +2063,7 @@ public void ReconcileAndPost(Geodatabase geodatabase)
       // ReconcileResult.HasConflicts can be checked as-needed
 
       // Create a ReconcileOptions object
-      var reconcileOptions = new ReconcileOptions(parentVersion);
+      ReconcileOptions reconcileOptions = new ReconcileOptions(parentVersion);
       reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
       reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByRow; //Default
       reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorTargetVersion;//or FavorEditVersion
@@ -2104,7 +2073,7 @@ public void ReconcileAndPost(Geodatabase geodatabase)
       if (!reconcileResult.HasConflicts)
       {
         //No conflicts, perform the post
-        var postOptions = new PostOptions(parentVersion);
+        PostOptions postOptions = new PostOptions(parentVersion);
         //var postOptions = new PostOptions(); for default version
         postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;//Default
         currentVersion.Post(postOptions);
@@ -2139,12 +2108,12 @@ public void ReconcileAndPost2(Geodatabase geodatabase)
       // ReconcileResult.HasConflicts can be checked as-needed
 
       // Create a ReconcileOptions object
-      var reconcileOptions = new ReconcileOptions(parentVersion);
+      ReconcileOptions reconcileOptions = new ReconcileOptions(parentVersion);
       reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
       reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByRow; //Default
       reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorTargetVersion;//or FavorEditVersion
-      
-      var postOptions = new PostOptions(parentVersion);
+
+      PostOptions postOptions = new PostOptions(parentVersion);
       //var postOptions = new PostOptions(); for default version
       postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;//Default
 
@@ -2172,8 +2141,7 @@ public async Task WorkingWithVersions()
     {
       IReadOnlyList<Version> versionList = versionManager.GetVersions();
 
-      //The default version will have a null Parent
-      Version defaultVersion = versionList.First(version => version.GetParent() == null);
+      Version defaultVersion = versionManager.GetDefaultVersion();
 
       IEnumerable<Version> publicVersions = versionList.Where(
         version => version.GetAccessType() == VersionAccessType.Public);
@@ -2286,29 +2254,29 @@ public void ChangeVersions(Geodatabase geodatabase, string toVersionName)
 {
   using (VersionManager versionManager = geodatabase.GetVersionManager())
   {
-   VersionBaseType versionBaseType = versionManager.GetCurrentVersionBaseType();
+    VersionBaseType versionBaseType = versionManager.GetCurrentVersionBaseType();
 
-   if (versionBaseType == VersionBaseType.Version)
-   {
-     Version fromVersion = versionManager.GetCurrentVersion();
-     Version toVersion = versionManager.GetVersion(toVersionName);
-     
-     // Switch between versions
-     MapView.Active.Map.ChangeVersion(fromVersion,toVersion);
-   }
+    if (versionBaseType == VersionBaseType.Version)
+    {
+      Version fromVersion = versionManager.GetCurrentVersion();
+      Version toVersion = versionManager.GetVersion(toVersionName);
 
-   if (versionBaseType == VersionBaseType.HistoricalVersion)
-   {
-     HistoricalVersion fromHistoricalVersion = versionManager.GetCurrentHistoricalVersion();
-     HistoricalVersion toHistoricalVersion = versionManager.GetHistoricalVersion(toVersionName);
-     
-     // Switch between historical versions
-     MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toHistoricalVersion);
-   }
+      // Switch between versions
+      MapView.Active.Map.ChangeVersion(fromVersion, toVersion);
+    }
 
-   // Switch from HistoricalVersion to Version and vice-versa 
-   // MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toVersion);
-   // MapView.Active.Map.ChangeVersion(fromVersion, toHistoricalVersion);
+    if (versionBaseType == VersionBaseType.HistoricalVersion)
+    {
+      HistoricalVersion fromHistoricalVersion = versionManager.GetCurrentHistoricalVersion();
+      HistoricalVersion toHistoricalVersion = versionManager.GetHistoricalVersion(toVersionName);
+
+      // Switch between historical versions
+      MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toHistoricalVersion);
+    }
+
+    // Switch from HistoricalVersion to Version and vice-versa 
+    // MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toVersion);
+    // MapView.Active.Map.ChangeVersion(fromVersion, toHistoricalVersion);
 
   }
 }
@@ -2331,9 +2299,7 @@ QueryFilter constructedFilter = new QueryFilter()
 };
 // This selection represents the inserts and updates to the support
 // structure feature class that we wish to post
-using (Selection constructedSupportStructures = 
-    supportStructureFeatureClass.Select(
-      constructedFilter, SelectionType.ObjectID, SelectionOption.Normal))
+using (Selection constructedSupportStructures = supportStructureFeatureClass.Select(constructedFilter, SelectionType.ObjectID, SelectionOption.Normal))
 {
   // Specifying which feature deletions you wish to post is slightly trickier, since you cannot issue
   // a query to fetch a set of deleted features Instead, a list of ObjectIDs must be used
@@ -2354,17 +2320,17 @@ using (Selection constructedSupportStructures =
 
     //ReconcileResult reconcileResult = designVersion.Reconcile(reconcileDescription);
 
-    var reconcileOptions = new ReconcileOptions();//reconcile against Default
+    ReconcileOptions reconcileOptions = new ReconcileOptions();//reconcile against Default
     reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByColumn;
     reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue;
     reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
 
-    var postOptions = new PostOptions();//post against Default
-    postOptions.PartialPostSelections = new List<Selection>() { 
+    PostOptions postOptions = new PostOptions();//post against Default
+    postOptions.PartialPostSelections = new List<Selection>() {
                     constructedSupportStructures, deletedSupportStructures };
     postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;
 
-    var reconcileResult = designVersion.Reconcile(reconcileOptions, postOptions);
+    ReconcileResult reconcileResult = designVersion.Reconcile(reconcileOptions, postOptions);
 
     //TODO process result(s)
   }
@@ -2373,977 +2339,92 @@ using (Selection constructedSupportStructures =
 ```
   
 
+## Extension Ids
+
+### Table Extension Ids
+```cs
+public void ExtensionIds1(Table table)
+{
+  //Add an extension id to a table
+  //Check documentation for restrictions on backward compatibility - backward
+  //compatibility is limited to ArcGIS Pro 3.1 if an extension id is added.
+  //Note: This is an extension method. It is for use in addins only and not CoreHost.
+  string extension_id_string = "52d8f3be-b73d-4140-beaf-23d4f9b697ea";
+  Guid extension_id = Guid.Parse(extension_id_string);
+
+  //Note: Must be within the lambda of QueuedTask.Run(() => { ...
+
+  //register the extension id with the relevant table
+  table.AddActivationExtension(extension_id);
+
+  //Remove an extension id from a table
+  //Restores backward compatibility assuming no other compatibility limitations are
+  //in place.
+  //Note: This is an extension method. It is for use in addins only and not CoreHost.
+  table.RemoveActivationExtension(extension_id);
+
+  //Check if a given extension id  is registered with a particular table.
+  //Note: This is an extension method. It is for use in addins only and not CoreHost.
+  if (table.GetHasActivationExtension(extension_id))
+  {
+    //TODO - implement custom logic relevant to presence of extension_id
+  }
+
+  //Enumerate all extension ids on a given table.
+  //Note: This is an extension method. It is for use in addins only and not CoreHost.
+  foreach (Guid ext_id in table.GetActivationExtensions())
+  {
+    //TODO - logic based on extension ids
+  }
+}
+```
+  
+
 ## DDL
 
 ### Creating a Table
 ```cs
-// Create a PoleInspection table with the following fields
-//  GlobalID
-//  ObjectID
-//  InspectionDate (date)
-//  InspectionResults (pre-existing InspectionResults coded value domain)
-//  InspectionNotes (string)
-
-// This static helper routine creates a FieldDescription for a GlobalID field with default values
-FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
-
-// This static helper routine creates a FieldDescription for an ObjectID field with default values
-FieldDescription objectIDFieldDescription = FieldDescription.CreateObjectIDField();
-
-// Create a FieldDescription for the InspectionDate field
-FieldDescription inspectionDateFieldDescription = new FieldDescription("InspectionDate", FieldType.Date)
+public void CreateTableSnippet(Geodatabase geodatabase, CodedValueDomain inspectionResultsDomain)
 {
-  AliasName = "Inspection Date"
-};
-
-// This static helper routine creates a FieldDescription for a Domain field (from a pre-existing domain)
-FieldDescription inspectionResultsFieldDescription = FieldDescription.CreateDomainField("InspectionResults", new CodedValueDomainDescription(inspectionResultsDomain));
-inspectionResultsFieldDescription.AliasName = "Inspection Results";
-
-// This static helper routine creates a FieldDescription for a string field
-FieldDescription inspectionNotesFieldDescription = FieldDescription.CreateStringField("InspectionNotes", 512);
-inspectionNotesFieldDescription.AliasName = "Inspection Notes";
-
-// Assemble a list of all of our field descriptions
-List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
-  { globalIDFieldDescription, objectIDFieldDescription, inspectionDateFieldDescription, inspectionResultsFieldDescription, inspectionNotesFieldDescription };
-
-// Create a TableDescription object to describe the table to create
-TableDescription tableDescription = new TableDescription("PoleInspection", fieldDescriptions);
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the creation of PoleInspection to our list of DDL tasks
-schemaBuilder.Create(tableDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-
-// Inspect error messages
-if (!success)
-{
-  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
-  //etc.
-}
-
-```
-  
-### Creating a feature class
-```cs
-// Create a Cities feature class with the following fields
-//  GlobalID
-//  ObjectID
-//  Name (string)
-//  Population (integer)
-
-// This static helper routine creates a FieldDescription for a GlobalID field with default values
-FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
-
-// This static helper routine creates a FieldDescription for an ObjectID field with default values
-FieldDescription objectIDFieldDescription = FieldDescription.CreateObjectIDField();
-
-// This static helper routine creates a FieldDescription for a string field
-FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
-
-// This static helper routine creates a FieldDescription for an integer field
-FieldDescription populationFieldDescription = FieldDescription.CreateIntegerField("Population");
-
-// Assemble a list of all of our field descriptions
-List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
-  { globalIDFieldDescription, objectIDFieldDescription, nameFieldDescription, populationFieldDescription };
-
-// Create a ShapeDescription object
-ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spatialReference);
-
-// Alternatively, ShapeDescriptions can be created from another feature class.  In this case, the new feature class will inherit the same shape properties of the existing class
-ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
-
-// Create a FeatureClassDescription object to describe the feature class to create
-FeatureClassDescription featureClassDescription = 
-  new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the creation of the Cities feature class to our list of DDL tasks
-schemaBuilder.Create(featureClassDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-
-// Inspect error messages
-if (!success)
-{
-  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
-  //etc.
-}
-
-```
-  
-### Deleting a Table
-```cs
-// Create a TableDescription object
-TableDescription tableDescription = new TableDescription(table.GetDefinition());
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the deletion of the table to our list of DDL tasks
-schemaBuilder.Delete(tableDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-
-```
-  
-### Deleting a Feature Class
-```cs
-// Create a FeatureClassDescription object
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClass.GetDefinition());
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the deletion fo the feature class to our list of DDL tasks
-schemaBuilder.Delete(featureClassDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-```
-  
-### Opens a memory geodatabase
-```cs
-// Connects to the default memory geodatabase, if exists otherwise throws exception
-MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
-
-// Alternatively, connects to memory geodatabase named as 'InterimMemoryGeodatabase'
-// MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties("InterimMemoryGeodatabase");
-
-// Opens the memory geodatabase
-using (Geodatabase geodatabase = new Geodatabase(memoryConnectionProperties))
-{
-  // Use memory geodatabase
-}
-
-```
-  
-### Creating a memory Geodatabase
-```cs
-// Create the memory connection properties to connect to  default memory geodatabase
-MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
-
-// Alternatively create the memory connection properties to connect to memory geodatabase named as 'InterimMemoryGeodatabase'
-// MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties("InterimMemoryGeodatabase");
-
-// Create and use the memory geodatabase
-using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(memoryConnectionProperties))
-{
-  // Create additional schema here
-}
-
-```
-  
-### Deleting a memory Geodatabase
-```cs
-// Create the memory connection properties to connect to default memory geodatabase
-MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
-
-// Delete the memory geodatabase
-SchemaBuilder.DeleteGeodatabase(memoryConnectionProperties);
-
-```
-  
-### Creating a File Geodatabase
-```cs
-// Create a FileGeodatabaseConnectionPath with the name of the file geodatabase you wish to create
-FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = 
-  new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
-
-// Create and use the file geodatabase
-using (Geodatabase geodatabase = 
-  SchemaBuilder.CreateGeodatabase(fileGeodatabaseConnectionPath))
-{
-  // Create additional schema here
-}
-```
-  
-### Deleting a File Geodatabase
-```cs
-// Create a FileGeodatabaseConnectionPath with the name of the file geodatabase you wish to delete
-FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
-
-// Delete the file geodatabase
-SchemaBuilder.DeleteGeodatabase(fileGeodatabaseConnectionPath);
-
-```
-  
-### Creating a Mobile Geodatabase
-```cs
-// Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to create
-MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = 
-  new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
-
-// Create and use the mobile geodatabase
-using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(mobileGeodatabaseConnectionPath))
-{
-  // Create additional schema here
-}
-
-```
-  
-### Deleting a Mobile Geodatabase
-```cs
-// Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to delete
-MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = 
-  new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
-
-// Delete the mobile geodatabase
-SchemaBuilder.DeleteGeodatabase(mobileGeodatabaseConnectionPath);
-
-```
-  
-### Creating a Range domain
-```cs
-// Create a range description with minimum value = 0 and maximum value = 1000
-RangeDomainDescription rangeDomainDescriptionMinMax = new RangeDomainDescription("RangeDomain_0_1000",
-  FieldType.Integer, 0, 1000)
-{ Description = "Domain value ranges from 0 to 1000" };
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create  a range domain 
-schemaBuilder.Create(rangeDomainDescriptionMinMax);
-schemaBuilder.Build();
-
-```
-  
-### Creating a CodedValue domain
-```cs
-// Create a CodedValueDomain description for water pipes
-CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
-  new SortedList<object, string> { { "Copper", "C_1" },
-    { "Steel", "S_2" } })
-{
-  SplitPolicy = SplitPolicy.Duplicate,
-  MergePolicy = MergePolicy.DefaultValue
-};
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create a coded value domain 
-CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(codedValueDomainDescription);
-schemaBuilder.Build();
-
-```
-  
-### Creating a FeatureDataset
-```cs
-// Creating a FeatureDataset named as 'Parcel_Information'
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create a FeatureDataset named as 'Parcel Information'
-FeatureDatasetDescription featureDatasetDescription = 
-  new FeatureDatasetDescription("Parcel_Information", SpatialReferences.WGS84);
-schemaBuilder.Create(featureDatasetDescription);
-
-// Build status
-bool buildStatus = schemaBuilder.Build();
-
-// Build errors
-if (!buildStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-
-```
-  
-### Deleting a FeatureDataset
-```cs
-// Deleting a FeatureDataset named as 'Parcel_Information'
-
-FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("Parcel_Information");
-FeatureDatasetDescription featureDatasetDescription = 
-  new FeatureDatasetDescription(featureDatasetDefinition);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Delete an existing feature dataset named as 'Parcel_Information'
-schemaBuilder.Delete(featureDatasetDescription);
-schemaBuilder.Build();
-
-```
-  
-### Renaming a FeatureDataset
-```cs
-// Renaming a FeatureDataset from 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
-
-string originalDatasetName = "Parcel_Information";
-string datasetRenameAs = "Parcel_Information_With_Tax_Jurisdiction";
-
-FeatureDatasetDefinition originalDatasetDefinition = 
-  geodatabase.GetDefinition<FeatureDatasetDefinition>(originalDatasetName);
-FeatureDatasetDescription originalFeatureDatasetDescription = 
-  new FeatureDatasetDescription(originalDatasetDefinition);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Rename the existing FeatureDataset, 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
-schemaBuilder.Rename(originalFeatureDatasetDescription, datasetRenameAs);
-schemaBuilder.Build();
-```
-  
-### Creating a FeatureDataset with a FeatureClass in one operation
-```cs
-// Creating a FeatureDataset named as 'Parcel_Information' and a FeatureClass with name 'Parcels' in one operation
-
-string featureDatasetName = "Parcel_Information";
-string featureClassName = "Parcels";
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create a FeatureDataset token
-FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetName, SpatialReferences.WGS84);
-FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
-
-// Create a FeatureClass description
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName,
-  new List<FieldDescription>()
+  // Create a PoleInspection table with the following fields
+  //  GlobalID
+  //  ObjectID
+  //  InspectionDate (date)
+  //  InspectionResults (pre-existing InspectionResults coded value domain)
+  //  InspectionNotes (string)
+
+  // This static helper routine creates a FieldDescription for a GlobalID field with default values
+  FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
+
+  // This static helper routine creates a FieldDescription for an ObjectID field with default values
+  FieldDescription objectIDFieldDescription = FieldDescription.CreateObjectIDField();
+
+  // Create a FieldDescription for the InspectionDate field
+  FieldDescription inspectionDateFieldDescription = new FieldDescription("InspectionDate", FieldType.Date)
   {
-    new FieldDescription("Id", FieldType.Integer),
-    new FieldDescription("Address", FieldType.String)
-  },
-  new ShapeDescription(GeometryType.Point, SpatialReferences.WGS84));
-
-// Create a FeatureClass inside a FeatureDataset
-FeatureClassToken featureClassToken = schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), featureClassDescription);
-
-// Build status
-bool buildStatus = schemaBuilder.Build();
-
-// Build errors
-if (!buildStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-
-```
-  
-### Creating a FeatureClass in existing FeatureDataset
-```cs
-// Creating a FeatureClass named as 'Tax_Jurisdiction' in existing FeatureDataset with name 'Parcels_Information'
-string featureDatasetName = "Parcels_Information";
-string featureClassName = "Tax_Jurisdiction";
-
-// Create a FeatureClass description
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName,
-  new List<FieldDescription>()
-  {
-    new FieldDescription("Tax_Id", FieldType.Integer),
-    new FieldDescription("Address", FieldType.String)
-  },
-  new ShapeDescription(GeometryType.Point, SpatialReferences.WGS84));
-
-FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>(featureDatasetName);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create a FeatureClass inside a FeatureDataset using a FeatureDatasetDefinition
-schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetDefinition), featureClassDescription);
-
-// Build status
-bool buildStatus = schemaBuilder.Build();
-
-// Build errors
-if (!buildStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-```
-  
-### Adding a FeatureClass to a FeatureDataset
-```cs
-// Adding a FeatureClass with name 'Tax_Jurisdiction' into a FeatureDataset named as 'Parcels_Information'
-
-string featureDatasetName = "Parcels_Information";
-string featureClassNameToAdd = "Tax_Jurisdiction";
-
-FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>(featureDatasetName);
-FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetDefinition);
-
-FeatureClassDefinition featureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassNameToAdd);
-FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassDefinition);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the 'Tax_Jurisdiction' FeatureClass to the 'Parcels_Information' FeatureDataset 
-schemaBuilder.AddFeatureClass(featureDatasetDescription, featureClassDescription);
-bool addStatus = schemaBuilder.Build();
-
-if (!addStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-
-```
-  
-### Renaming a Table
-```cs
-//Renaming a table from 'Original_Table' to 'Renamed_Table'
-
-string tableToBeRenamed = "Original_Table";
-string tableRenameAs = "Renamed_Table";
-
-TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableToBeRenamed);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Table rename 
-schemaBuilder.Rename(new TableDescription(tableDefinition), tableRenameAs);
-schemaBuilder.Build();
-
-```
-  
-### Adding fields to a FeatureClass
-```cs
-// Adding following fields to the 'Parcels' FeatureClass
-// Global ID
-// Parcel_ID
-// Tax_Code
-// Parcel_Address
-
-
-// The FeatureClass to add fields
-string featureClassName = "Parcels";
-
-FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
-FeatureClassDescription originalFeatureClassDescription = new 
-   FeatureClassDescription(originalFeatureClassDefinition);
-
-// The four new fields to add on the 'Parcels' FeatureClass
-FieldDescription globalIdField = FieldDescription.CreateGlobalIDField();
-FieldDescription parcelIdDescription = new FieldDescription("Parcel_ID", FieldType.GUID);
-FieldDescription taxCodeDescription = FieldDescription.CreateIntegerField("Tax_Code");
-FieldDescription addressDescription = FieldDescription.CreateStringField("Parcel_Address", 150);
-
-List<FieldDescription> fieldsToAdd = new List<FieldDescription> { globalIdField, parcelIdDescription,
-  taxCodeDescription, addressDescription };
-
-// Add new fields on the new FieldDescription list
-List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions);
-modifiedFieldDescriptions.AddRange(fieldsToAdd);
-
-// The new FeatureClassDescription with additional fields
-FeatureClassDescription modifiedFeatureClassDescription = new FeatureClassDescription(originalFeatureClassDescription.Name,
-  modifiedFieldDescriptions, originalFeatureClassDescription.ShapeDescription);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Update the 'Parcels' FeatureClass with newly added fields
-schemaBuilder.Modify(modifiedFeatureClassDescription);
-bool modifyStatus = schemaBuilder.Build();
-
-if (!modifyStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-
-```
-  
-### Adding a Field that uses a domain
-```cs
-// Adding a field,'PipeType', which uses the coded value domain to the 'Pipes' FeatureClass
-
-//The FeatureClass to add field
-string featureClassName = "Pipes";
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Create a CodedValueDomain description for water pipes
-CodedValueDomainDescription pipeDomainDescription = 
-  new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
-  new SortedList<object, string> { { "Copper", "C_1" },
-    { "Steel", "S_2" } })
-{
-  SplitPolicy = SplitPolicy.Duplicate,
-  MergePolicy = MergePolicy.DefaultValue
-};
-
-// Create a coded value domain token
-CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(pipeDomainDescription);
-
-// Create a new description from domain token
-CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription(codedValueDomainToken);
-
-// Create a field named as 'PipeType' using a domain description
-FieldDescription domainFieldDescription = new FieldDescription("PipeType", FieldType.String)
-{ DomainDescription = codedValueDomainDescription };
-
-//Retrieve existing information for 'Pipes' FeatureClass
-FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
-FeatureClassDescription originalFeatureClassDescription = 
-  new FeatureClassDescription(originalFeatureClassDefinition);
-
-// Add domain field on existing fields
-List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions) { domainFieldDescription };
-
-// Create a new description with updated fields for 'Pipes' FeatureClass 
-FeatureClassDescription featureClassDescription = 
-  new FeatureClassDescription(originalFeatureClassDescription.Name, modifiedFieldDescriptions,
-                                 originalFeatureClassDescription.ShapeDescription);
-
-// Update the 'Pipes' FeatureClass with domain field
-schemaBuilder.Modify(featureClassDescription);
-
-// Build status
-bool buildStatus = schemaBuilder.Build();
-
-// Build errors
-if (!buildStatus)
-{
-  IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-}
-
-
-```
-  
-### Removing fields from a Table
-```cs
-// Removing all fields from 'Parcels' table except following 
-// Tax_Code
-// Parcel_Address
-
-
-// The table to remove fields
-string tableName = "Parcels";
-
-TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableName);
-IReadOnlyList<Field> fields = tableDefinition.GetFields();
-
-// Existing fields from 'Parcels' table
-Field taxCodeField = fields.First(f => f.Name.Equals("Tax_Code"));
-Field parcelAddressField = fields.First(f => f.Name.Equals("Parcel_Address"));
-
-FieldDescription taxFieldDescription = new FieldDescription(taxCodeField);
-FieldDescription parcelAddressFieldDescription = new FieldDescription(parcelAddressField);
-
-// Fields to retain in modified table
-List<FieldDescription> fieldsToBeRetained = new List<FieldDescription>()
-{
-  taxFieldDescription, parcelAddressFieldDescription
-};
-
-// New description of the 'Parcels' table with the 'Tax_Code' and 'Parcel_Address' fields
-TableDescription modifiedTableDescription = new TableDescription(tableName, fieldsToBeRetained);
-
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Remove all fields except the 'Tax_Code' and 'Parcel_Address' fields
-schemaBuilder.Modify(modifiedTableDescription);
-schemaBuilder.Build();
-
-
-```
-  
-### Creating an annotation feature class
-```cs
-// Creating a Cities annotation feature class
-// with following user defined fields
-// Name 
-// GlobalID
-
-// Annotation feature class name
-string annotationFeatureClassName = "CitiesAnnotation";
-
-// Create user defined attribute fields for annotation feature class 
-FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
-FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
-
-// Create a list of all field descriptions
-List<FieldDescription> fieldDescriptions = new List<FieldDescription> { globalIDFieldDescription, nameFieldDescription };
-
-// Create a ShapeDescription object
-ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
-
-// Create general placement properties for Maplex engine 
-CIMMaplexGeneralPlacementProperties generalPlacementProperties =
-  new CIMMaplexGeneralPlacementProperties
-  {
-    AllowBorderOverlap = true,
-    PlacementQuality = MaplexQualityType.High,
-    DrawUnplacedLabels = true,
-    InvertedLabelTolerance = 1.0,
-    RotateLabelWithDisplay = true,
-    UnplacedLabelColor = new CIMRGBColor
-    {
-      R = 0,
-      G = 255,
-      B = 0,
-      Alpha = 0.5f // Green
-    }
+    AliasName = "Inspection Date"
   };
 
-// Create general placement properties for Standard engine
+  // This static helper routine creates a FieldDescription for a Domain field (from a pre-existing domain)
+  FieldDescription inspectionResultsFieldDescription = FieldDescription.CreateDomainField("InspectionResults", new CodedValueDomainDescription(inspectionResultsDomain));
+  inspectionResultsFieldDescription.AliasName = "Inspection Results";
 
-//CIMStandardGeneralPlacementProperties generalPlacementProperties =
-//  new CIMStandardGeneralPlacementProperties
-//  {
-//    DrawUnplacedLabels = true,
-//    InvertedLabelTolerance = 3.0,
-//    RotateLabelWithDisplay = true,
-//    UnplacedLabelColor = new CIMRGBColor
-//    {
-//      R = 255, G = 0, B = 0, Alpha = 0.5f // Red
-//    } 
-//   };
+  // This static helper routine creates a FieldDescription for a string field
+  FieldDescription inspectionNotesFieldDescription = FieldDescription.CreateStringField("InspectionNotes", 512);
+  inspectionNotesFieldDescription.AliasName = "Inspection Notes";
 
+  // Assemble a list of all of our field descriptions
+  List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
+    { globalIDFieldDescription, objectIDFieldDescription, inspectionDateFieldDescription, inspectionResultsFieldDescription, inspectionNotesFieldDescription };
 
-// Create annotation  label classes
-// Green label
-CIMLabelClass greenLabelClass = new CIMLabelClass
-{
-  Name = "Green",
-  ExpressionTitle = "Expression-Green",
-  ExpressionEngine = LabelExpressionEngine.Arcade,
-  Expression = "$feature.OBJECTID",
-  ID = 1,
-  Priority = 0,
-  Visibility = true,
-  TextSymbol = new CIMSymbolReference
-  {
-    Symbol = new CIMTextSymbol()
-    {
-      Angle = 45,
-      FontType = FontType.Type1,
-      FontFamilyName = "Tahoma",
-      FontEffects = FontEffects.Normal,
-      HaloSize = 2.0,
+  // Create a TableDescription object to describe the table to create
+  TableDescription tableDescription = new TableDescription("PoleInspection", fieldDescriptions);
 
-      Symbol = new CIMPolygonSymbol
-      {
-        SymbolLayers = new CIMSymbolLayer[]
-        {
-          new CIMSolidFill
-          {
-            Color = CIMColor.CreateRGBColor(0, 255, 0)
-          }
-        },
-        UseRealWorldSymbolSizes = true
-      }
-    },
-    MaxScale = 0,
-    MinScale = 0,
-    SymbolName = "TextSymbol-Green"
-  },
-  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
-  {
-    AllowOverlappingLabels = true,
-    LineOffset = 1.0
-  },
-  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
-  {
-    AlignLabelToLineDirection = true,
-    AvoidPolygonHoles = true
-  }
-};
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-// Blue label
-CIMLabelClass blueLabelClass = new CIMLabelClass
-{
-  Name = "Blue",
-  ExpressionTitle = "Expression-Blue",
-  ExpressionEngine = LabelExpressionEngine.Arcade,
-  Expression = "$feature.OBJECTID",
-  ID = 2,
-  Priority = 0,
-  Visibility = true,
-  TextSymbol = new CIMSymbolReference
-  {
-    Symbol = new CIMTextSymbol()
-    {
-      Angle = 45,
-      FontType = FontType.Type1,
-      FontFamilyName = "Consolas",
-      FontEffects = FontEffects.Normal,
-      HaloSize = 2.0,
-
-      Symbol = new CIMPolygonSymbol
-      {
-        SymbolLayers = new CIMSymbolLayer[]
-        {
-          new CIMSolidFill
-          {
-            Color = CIMColor.CreateRGBColor(0, 0, 255)
-          }
-        },
-        UseRealWorldSymbolSizes = true
-      }
-    },
-    MaxScale = 0,
-    MinScale = 0,
-    SymbolName = "TextSymbol-Blue"
-  },
-  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
-  {
-    AllowOverlappingLabels = true,
-    LineOffset = 1.0
-  },
-  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
-  {
-    AlignLabelToLineDirection = true,
-    AvoidPolygonHoles = true
-  }
-};
-
-// Create a list of labels
-List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
-
-// Create an annotation feature class description object to describe the feature class to create
-AnnotationFeatureClassDescription annotationFeatureClassDescription =
-  new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
-    generalPlacementProperties, labelClasses)
-  {
-    IsAutoCreate = true,
-    IsSymbolIDRequired = false,
-    IsUpdatedOnShapeChange = true
-  };
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the creation of the Cities annotation feature class to the list of DDL tasks
-schemaBuilder.Create(annotationFeatureClassDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-
-// Inspect error messages
-if (!success)
-{
-  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
-  //etc.
-}
-```
-  
-### Creating a feature-linked annotation feature class
-```cs
-// Creating a feature-linked annotation feature class between water pipe and valve in water distribution network
-// with following user defined fields
-// PipeName 
-// GlobalID
-
-// Annotation feature class name
-string annotationFeatureClassName = "WaterPipeAnnotation";
-
-// Create user defined attribute fields for annotation feature class
-FieldDescription pipeGlobalID = FieldDescription.CreateGlobalIDField();
-FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
-
-// Create a list of all field descriptions
-List<FieldDescription> fieldDescriptions = new List<FieldDescription> { pipeGlobalID, nameFieldDescription };
-
-// Create a ShapeDescription object
-ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
-
-// Create general placement properties for Maplex engine 
-CIMMaplexGeneralPlacementProperties generalPlacementProperties = new CIMMaplexGeneralPlacementProperties
-{
-  AllowBorderOverlap = true,
-  PlacementQuality = MaplexQualityType.High,
-  DrawUnplacedLabels = true,
-  InvertedLabelTolerance = 1.0,
-  RotateLabelWithDisplay = true,
-  UnplacedLabelColor = new CIMRGBColor
-  {
-    R = 255,
-    G = 0,
-    B = 0,
-    Alpha = 0.5f
-  }
-};
-
-// Create annotation  label classes
-// Green label
-CIMLabelClass greenLabelClass = new CIMLabelClass
-{
-  Name = "Green",
-  ExpressionTitle = "Expression-Green",
-  ExpressionEngine = LabelExpressionEngine.Arcade,
-  Expression = "$feature.OBJECTID",
-  ID = 1,
-  Priority = 0,
-  Visibility = true,
-  TextSymbol = new CIMSymbolReference
-  {
-    Symbol = new CIMTextSymbol()
-    {
-      Angle = 45,
-      FontType = FontType.Type1,
-      FontFamilyName = "Tahoma",
-      FontEffects = FontEffects.Normal,
-      HaloSize = 2.0,
-
-      Symbol = new CIMPolygonSymbol
-      {
-        SymbolLayers = new CIMSymbolLayer[]
-        {
-          new CIMSolidFill
-          {
-            Color = CIMColor.CreateRGBColor(0, 255, 0)
-          }
-        },
-        UseRealWorldSymbolSizes = true
-      }
-    },
-    MaxScale = 0,
-    MinScale = 0,
-    SymbolName = "TextSymbol-Green"
-  },
-  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
-  {
-    AllowOverlappingLabels = true,
-    LineOffset = 1.0
-  },
-  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
-  {
-    AlignLabelToLineDirection = true,
-    AvoidPolygonHoles = true
-  }
-};
-
-// Blue label
-CIMLabelClass blueLabelClass = new CIMLabelClass
-{
-  Name = "Blue",
-  ExpressionTitle = "Expression-Blue",
-  ExpressionEngine = LabelExpressionEngine.Arcade,
-  Expression = "$feature.OBJECTID",
-  ID = 2,
-  Priority = 0,
-  Visibility = true,
-  TextSymbol = new CIMSymbolReference
-  {
-    Symbol = new CIMTextSymbol()
-    {
-      Angle = 45,
-      FontType = FontType.Type1,
-      FontFamilyName = "Consolas",
-      FontEffects = FontEffects.Normal,
-      HaloSize = 2.0,
-
-      Symbol = new CIMPolygonSymbol
-      {
-        SymbolLayers = new CIMSymbolLayer[]
-        {
-          new CIMSolidFill
-          {
-            Color = CIMColor.CreateRGBColor(0, 0, 255)
-          }
-        },
-        UseRealWorldSymbolSizes = true
-      }
-    },
-    MaxScale = 0,
-    MinScale = 0,
-    SymbolName = "TextSymbol-Blue"
-  },
-  StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
-  {
-    AllowOverlappingLabels = true,
-    LineOffset = 1.0
-  },
-  MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
-  {
-    AlignLabelToLineDirection = true,
-    AvoidPolygonHoles = true
-  }
-};
-
-// Create a list of labels
-List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
-
-
-// Create linked feature description
-// Linked feature class name
-string linkedFeatureClassName = "WaterPipe";
-
-// Create fields for water pipe
-FieldDescription waterPipeGlobalID = FieldDescription.CreateGlobalIDField();
-FieldDescription pipeName = FieldDescription.CreateStringField("PipeName", 255);
-
-// Create a list of water pipe field descriptions
-List<FieldDescription> pipeFieldDescriptions = new List<FieldDescription> { waterPipeGlobalID, pipeName };
-
-// Create a linked feature class description
-FeatureClassDescription linkedFeatureClassDescription = new FeatureClassDescription(linkedFeatureClassName, pipeFieldDescriptions,
-  new ShapeDescription(GeometryType.Polyline, spatialReference));
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Add the creation of the linked feature class to the list of DDL tasks
-FeatureClassToken linkedFeatureClassToken = schemaBuilder.Create(linkedFeatureClassDescription);
-
-// Create an annotation feature class description object to describe the feature class to create
-AnnotationFeatureClassDescription annotationFeatureClassDescription =
-  new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
-    generalPlacementProperties, labelClasses, new FeatureClassDescription(linkedFeatureClassToken))
-  {
-    IsAutoCreate = true,
-    IsSymbolIDRequired = false,
-    IsUpdatedOnShapeChange = true
-  };
-
-// Add the creation of the annotation feature class to the list of DDL tasks
-schemaBuilder.Create(annotationFeatureClassDescription);
-
-// Execute the DDL
-bool success = schemaBuilder.Build();
-
-// Inspect error messages
-if (!success)
-{
-  IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
-  //etc.
-}
-
-```
-  
-### Creating an annotation feature class inside feature dataset
-```cs
-// Create a Cities annotation feature class inside Places feature dataset using existing annotation feature class 
-
-// Feature dataset name
-string featureDatasetName = "Places";
-
-// Annotation feature class name
-string annotationFeatureClassName = "CitiesAnnotation";
-
-// Create a SchemaBuilder object
-SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
-
-// Open existing annotation feature class name
-using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("ExistingAnnotationFeatureClass"))
-{
-
-  // Create Feature dataset description
-  FeatureDatasetDescription featureDatasetDescription = 
-    new FeatureDatasetDescription(featureDatasetName, existingAnnotationFeatureClass.GetDefinition().GetSpatialReference());
-
-  // Add the creation of the Places dataset to DDL task
-  FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
-
-  // Create an annotation feature class description using existing annotation feature class
-  AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassName, existingAnnotationFeatureClass.GetDefinition())
-  {
-    IsAutoCreate = true,
-    IsSymbolIDRequired = false,
-    IsUpdatedOnShapeChange = true
-  };
-
-  // Add the creation of the Cities annotation feature class inside Places feature dataset
-  schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), annotationFeatureClassDescription);
+  // Add the creation of PoleInspection to our list of DDL tasks
+  schemaBuilder.Create(tableDescription);
 
   // Execute the DDL
   bool success = schemaBuilder.Build();
@@ -3354,6 +2435,1453 @@ using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenD
     IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
     //etc.
   }
+}
+```
+  
+### Creating a feature class
+```cs
+public void CreateFeatureClassSnippet(Geodatabase geodatabase, FeatureClass existingFeatureClass, SpatialReference spatialReference)
+{
+  // Create a Cities feature class with the following fields
+  //  GlobalID
+  //  ObjectID
+  //  Name (string)
+  //  Population (integer)
+
+  // This static helper routine creates a FieldDescription for a GlobalID field with default values
+  FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
+
+  // This static helper routine creates a FieldDescription for an ObjectID field with default values
+  FieldDescription objectIDFieldDescription = FieldDescription.CreateObjectIDField();
+
+  // This static helper routine creates a FieldDescription for a string field
+  FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
+
+  // This static helper routine creates a FieldDescription for an integer field
+  FieldDescription populationFieldDescription = FieldDescription.CreateIntegerField("Population");
+
+  // Assemble a list of all of our field descriptions
+  List<FieldDescription> fieldDescriptions = new List<FieldDescription>()
+    { globalIDFieldDescription, objectIDFieldDescription, nameFieldDescription, populationFieldDescription };
+
+  // Create a ShapeDescription object
+  ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spatialReference);
+
+  // Alternatively, ShapeDescriptions can be created from another feature class.  In this case, the new feature class will inherit the same shape properties of the existing class
+  ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
+
+  // Create a FeatureClassDescription object to describe the feature class to create
+  FeatureClassDescription featureClassDescription =
+    new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the creation of the Cities feature class to our list of DDL tasks
+  schemaBuilder.Create(featureClassDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+
+  // Inspect error messages
+  if (!success)
+  {
+    IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+    //etc.
+  }
+}
+```
+  
+### Deleting a Table
+```cs
+public void DeleteTableSnippet(Geodatabase geodatabase, Table table)
+{
+  // Create a TableDescription object
+  TableDescription tableDescription = new TableDescription(table.GetDefinition());
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the deletion of the table to our list of DDL tasks
+  schemaBuilder.Delete(tableDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+}
+```
+  
+### Deleting a Feature Class
+```cs
+public void DeleteFeatureClassSnippet(Geodatabase geodatabase, FeatureClass featureClass)
+{
+  // Create a FeatureClassDescription object
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClass.GetDefinition());
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the deletion fo the feature class to our list of DDL tasks
+  schemaBuilder.Delete(featureClassDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+}
+```
+  
+### Opens a memory geodatabase
+```cs
+public void OpenMemoryGeodatabase()
+{
+  // Connects to the default memory geodatabase, if exists otherwise throws exception
+  MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
+
+  // Alternatively, connects to memory geodatabase named as 'InterimMemoryGeodatabase'
+  // MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties("InterimMemoryGeodatabase");
+
+  // Opens the memory geodatabase
+  using (Geodatabase geodatabase = new Geodatabase(memoryConnectionProperties))
+  {
+    // Use memory geodatabase
+  }
+}
+```
+  
+### Creating a memory Geodatabase
+```cs
+public void CreateMemoryGeodatabaseSnippet()
+{
+  // Create the memory connection properties to connect to  default memory geodatabase
+  MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
+
+  // Alternatively create the memory connection properties to connect to memory geodatabase named as 'InterimMemoryGeodatabase'
+  // MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties("InterimMemoryGeodatabase");
+
+  // Creates the new memory geodatabase if it does not exist or connects to an existing one if it already exists
+  using (Geodatabase geodatabase = new Geodatabase(memoryConnectionProperties))
+  {
+    // Create additional schema here
+  }
+}
+```
+  
+### Deleting a memory Geodatabase
+```cs
+public void DeleteMemoryGeodatabaseSnippet()
+{
+  // Create the memory connection properties to connect to default memory geodatabase
+  MemoryConnectionProperties memoryConnectionProperties = new MemoryConnectionProperties();
+
+  // Delete the memory geodatabase
+  SchemaBuilder.DeleteGeodatabase(memoryConnectionProperties);
+}
+```
+  
+### Creating a File Geodatabase
+```cs
+public void CreateFileGeodatabaseSnippet()
+{
+  // Create a FileGeodatabaseConnectionPath with the name of the file geodatabase you wish to create
+  FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath =
+    new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
+
+  // Create and use the file geodatabase
+  using (Geodatabase geodatabase =
+    SchemaBuilder.CreateGeodatabase(fileGeodatabaseConnectionPath))
+  {
+    // Create additional schema here
+  }
+}
+```
+  
+### Deleting a File Geodatabase
+```cs
+public void DeleteFileGeodatabaseSnippet()
+{
+  // Create a FileGeodatabaseConnectionPath with the name of the file geodatabase you wish to delete
+  FileGeodatabaseConnectionPath fileGeodatabaseConnectionPath = new FileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-File-Geodatabase\YourName.gdb"));
+
+  // Delete the file geodatabase
+  SchemaBuilder.DeleteGeodatabase(fileGeodatabaseConnectionPath);
+}
+```
+  
+### Creating a Mobile Geodatabase
+```cs
+public void CreateMobileGeodatabase()
+{
+  // Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to create
+  MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath = new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+
+  // Create and use the mobile geodatabase
+  using (Geodatabase geodatabase = SchemaBuilder.CreateGeodatabase(mobileGeodatabaseConnectionPath))
+  {
+    // Create additional schema here
+  }
+}
+```
+  
+### Deleting a Mobile Geodatabase
+```cs
+public void DeleteMobileGeodatabase()
+{
+  // Create a MobileGeodatabaseConnectionPath with the name of the mobile geodatabase you wish to delete
+  MobileGeodatabaseConnectionPath mobileGeodatabaseConnectionPath =
+    new MobileGeodatabaseConnectionPath(new Uri(@"C:\Path-To-Mobile-Geodatabase\YourName.geodatabase"));
+
+  // Delete the mobile geodatabase
+  SchemaBuilder.DeleteGeodatabase(mobileGeodatabaseConnectionPath);
+}
+```
+  
+### Creating a Range domain
+```cs
+public void CreateRangeDomainSnippet(Geodatabase geodatabase)
+{
+  // Create a range description with minimum value = 0 and maximum value = 1000
+  RangeDomainDescription rangeDomainDescriptionMinMax = new RangeDomainDescription("RangeDomain_0_1000",
+    FieldType.Integer, 0, 1000)
+  { Description = "Domain value ranges from 0 to 1000" };
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create  a range domain 
+  schemaBuilder.Create(rangeDomainDescriptionMinMax);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating a CodedValue domain
+```cs
+public void CreateCodedDomainSnippet(Geodatabase geodatabase)
+{
+  // Create a CodedValueDomain description for water pipes
+  CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
+    new SortedList<object, string> { { "C_1", "Copper" }, { "S_2", "Steel" } })
+  {
+    SplitPolicy = SplitPolicy.Duplicate,
+    MergePolicy = MergePolicy.DefaultValue
+  };
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create a coded value domain 
+  CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(codedValueDomainDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating a FeatureDataset
+```cs
+public void CreateFeatureDatasetSnippet(Geodatabase geodatabase)
+{
+  // Creating a FeatureDataset named as 'Parcel_Information'
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create a FeatureDataset named as 'Parcel Information'
+  FeatureDatasetDescription featureDatasetDescription =
+    new FeatureDatasetDescription("Parcel_Information", SpatialReferences.WGS84);
+  schemaBuilder.Create(featureDatasetDescription);
+
+  // Build status
+  bool buildStatus = schemaBuilder.Build();
+
+  // Build errors
+  if (!buildStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Deleting a FeatureDataset
+```cs
+public void DeleteFeatureDatasetSnippet(Geodatabase geodatabase)
+{
+  // Deleting a FeatureDataset named as 'Parcel_Information'
+
+  FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("Parcel_Information");
+  FeatureDatasetDescription featureDatasetDescription =
+    new FeatureDatasetDescription(featureDatasetDefinition);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Delete an existing feature dataset named as 'Parcel_Information'
+  schemaBuilder.Delete(featureDatasetDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Renaming a FeatureDataset
+```cs
+public void RenameFeatureDatasetSnippet(Geodatabase geodatabase)
+{
+  // Renaming a FeatureDataset from 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
+
+  string originalDatasetName = "Parcel_Information";
+  string datasetRenameAs = "Parcel_Information_With_Tax_Jurisdiction";
+
+  FeatureDatasetDefinition originalDatasetDefinition =
+    geodatabase.GetDefinition<FeatureDatasetDefinition>(originalDatasetName);
+  FeatureDatasetDescription originalFeatureDatasetDescription = new FeatureDatasetDescription(originalDatasetDefinition);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Rename the existing FeatureDataset, 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
+  schemaBuilder.Rename(originalFeatureDatasetDescription, datasetRenameAs);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating a FeatureDataset with a FeatureClass in one operation
+```cs
+public void CreateFeatureDatasetWithFeatureClassSnippet(Geodatabase geodatabase)
+{
+  // Creating a FeatureDataset named as 'Parcel_Information' and a FeatureClass with name 'Parcels' in one operation
+
+  string featureDatasetName = "Parcel_Information";
+  string featureClassName = "Parcels";
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create a FeatureDataset token
+  FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetName, SpatialReferences.WGS84);
+  FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
+
+  // Create a FeatureClass description
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName,
+    new List<FieldDescription>()
+    {
+      new FieldDescription("Id", FieldType.Integer),
+      new FieldDescription("Address", FieldType.String)
+    },
+    new ShapeDescription(GeometryType.Point, SpatialReferences.WGS84));
+
+  // Create a FeatureClass inside a FeatureDataset
+  FeatureClassToken featureClassToken = schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), featureClassDescription);
+
+  // Build status
+  bool buildStatus = schemaBuilder.Build();
+
+  // Build errors
+  if (!buildStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Creating a FeatureClass in existing FeatureDataset
+```cs
+public void CreateFeatureClassInsideFeatureDatasetSnippet(Geodatabase geodatabase)
+{
+  // Creating a FeatureClass named as 'Tax_Jurisdiction' in existing FeatureDataset with name 'Parcels_Information'
+  string featureDatasetName = "Parcels_Information";
+  string featureClassName = "Tax_Jurisdiction";
+
+  // Create a FeatureClass description
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassName,
+    new List<FieldDescription>()
+    {
+      new FieldDescription("Tax_Id", FieldType.Integer),
+      new FieldDescription("Address", FieldType.String)
+    },
+    new ShapeDescription(GeometryType.Point, SpatialReferences.WGS84));
+
+  FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>(featureDatasetName);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create a FeatureClass inside a FeatureDataset using a FeatureDatasetDefinition
+  schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetDefinition), featureClassDescription);
+
+  // Build status
+  bool buildStatus = schemaBuilder.Build();
+
+  // Build errors
+  if (!buildStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Adding a FeatureClass to a FeatureDataset
+```cs
+public void AddFeatureClassToFeatureDatasetSnippet(Geodatabase geodatabase)
+{
+  // Adding a FeatureClass with name 'Tax_Jurisdiction' into a FeatureDataset named as 'Parcels_Information'
+
+  string featureDatasetName = "Parcels_Information";
+  string featureClassNameToAdd = "Tax_Jurisdiction";
+
+  FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>(featureDatasetName);
+  FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetDefinition);
+
+  FeatureClassDefinition featureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassNameToAdd);
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassDefinition);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the 'Tax_Jurisdiction' FeatureClass to the 'Parcels_Information' FeatureDataset 
+  schemaBuilder.AddFeatureClass(featureDatasetDescription, featureClassDescription);
+  bool addStatus = schemaBuilder.Build();
+
+  if (!addStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Renaming a Table
+```cs
+public void RenameTableSnippet(Geodatabase geodatabase)
+{
+  //Renaming a table from 'Original_Table' to 'Renamed_Table'
+
+  string tableToBeRenamed = "Original_Table";
+  string tableRenameAs = "Renamed_Table";
+
+  TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableToBeRenamed);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Table rename 
+  schemaBuilder.Rename(new TableDescription(tableDefinition), tableRenameAs);
+  schemaBuilder.Build();
+}
+```
+  
+### Adding fields to a FeatureClass
+```cs
+public void AddFieldsInFeatureClassSnippet(Geodatabase geodatabase)
+{
+  // Adding following fields to the 'Parcels' FeatureClass
+  // Global ID
+  // Parcel_ID
+  // Tax_Code
+  // Parcel_Address
+
+  // The FeatureClass to add fields
+  string featureClassName = "Parcels";
+
+  FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
+  FeatureClassDescription originalFeatureClassDescription = new FeatureClassDescription(originalFeatureClassDefinition);
+
+  // The four new fields to add on the 'Parcels' FeatureClass
+  FieldDescription globalIdField = FieldDescription.CreateGlobalIDField();
+  FieldDescription parcelIdDescription = new FieldDescription("Parcel_ID", FieldType.GUID);
+  FieldDescription taxCodeDescription = FieldDescription.CreateIntegerField("Tax_Code");
+  FieldDescription addressDescription = FieldDescription.CreateStringField("Parcel_Address", 150);
+
+  List<FieldDescription> fieldsToAdd = new List<FieldDescription> { globalIdField, parcelIdDescription,
+    taxCodeDescription, addressDescription };
+
+  // Add new fields on the new FieldDescription list
+  List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions);
+  modifiedFieldDescriptions.AddRange(fieldsToAdd);
+
+  // The new FeatureClassDescription with additional fields
+  FeatureClassDescription modifiedFeatureClassDescription = new FeatureClassDescription(originalFeatureClassDescription.Name,
+    modifiedFieldDescriptions, originalFeatureClassDescription.ShapeDescription);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Update the 'Parcels' FeatureClass with newly added fields
+  schemaBuilder.Modify(modifiedFeatureClassDescription);
+  bool modifyStatus = schemaBuilder.Build();
+
+  if (!modifyStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Adding a Field that uses a domain
+```cs
+public void AddFieldWithDomainSnippet(Geodatabase geodatabase)
+{
+  // Adding a field,'PipeType', which uses the coded value domain to the 'Pipes' FeatureClass
+
+  //The FeatureClass to add field
+  string featureClassName = "Pipes";
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Create a CodedValueDomain description for water pipes
+  CodedValueDomainDescription pipeDomainDescription =
+    new CodedValueDomainDescription("WaterPipeTypes", FieldType.String,
+    new SortedList<object, string> { { "C_1", "Copper" },
+      { "S_2", "Steel" } })
+    {
+      SplitPolicy = SplitPolicy.Duplicate,
+      MergePolicy = MergePolicy.DefaultValue
+    };
+
+  // Create a coded value domain token
+  CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(pipeDomainDescription);
+
+  // Create a new description from domain token
+  CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription(codedValueDomainToken);
+
+  // Create a field named as 'PipeType' using a domain description
+  FieldDescription domainFieldDescription = new FieldDescription("PipeType", FieldType.String)
+  { DomainDescription = codedValueDomainDescription };
+
+  //Retrieve existing information for 'Pipes' FeatureClass
+  FeatureClassDefinition originalFeatureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
+  FeatureClassDescription originalFeatureClassDescription =
+    new FeatureClassDescription(originalFeatureClassDefinition);
+
+  // Add domain field on existing fields
+  List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions) { domainFieldDescription };
+
+  // Create a new description with updated fields for 'Pipes' FeatureClass 
+  FeatureClassDescription featureClassDescription =
+    new FeatureClassDescription(originalFeatureClassDescription.Name, modifiedFieldDescriptions,
+                                   originalFeatureClassDescription.ShapeDescription);
+
+  // Update the 'Pipes' FeatureClass with domain field
+  schemaBuilder.Modify(featureClassDescription);
+
+  // Build status
+  bool buildStatus = schemaBuilder.Build();
+
+  // Build errors
+  if (!buildStatus)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+  }
+}
+```
+  
+### Removing fields from a Table
+```cs
+public void RemoveFieldTableSnippet(Geodatabase geodatabase)
+{
+  // Removing all fields from 'Parcels' table except following 
+  // Tax_Code
+  // Parcel_Address
+
+  // The table to remove fields
+  string tableName = "Parcels";
+
+  TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableName);
+  IReadOnlyList<Field> fields = tableDefinition.GetFields();
+
+  // Existing fields from 'Parcels' table
+  Field taxCodeField = fields.First(f => f.Name.Equals("Tax_Code"));
+  Field parcelAddressField = fields.First(f => f.Name.Equals("Parcel_Address"));
+
+  FieldDescription taxFieldDescription = new FieldDescription(taxCodeField);
+  FieldDescription parcelAddressFieldDescription = new FieldDescription(parcelAddressField);
+
+  // Fields to retain in modified table
+  List<FieldDescription> fieldsToBeRetained = new List<FieldDescription>()
+  {
+    taxFieldDescription, parcelAddressFieldDescription
+  };
+
+  // New description of the 'Parcels' table with the 'Tax_Code' and 'Parcel_Address' fields
+  TableDescription modifiedTableDescription = new TableDescription(tableName, fieldsToBeRetained);
+
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Remove all fields except the 'Tax_Code' and 'Parcel_Address' fields
+  schemaBuilder.Modify(modifiedTableDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating an annotation feature class
+```cs
+public void CreateStandAloneAnnotationFeatureClass(Geodatabase geodatabase, SpatialReference spatialReference)
+{
+  // Creating a Cities annotation feature class
+  // with following user defined fields
+  // Name 
+  // GlobalID
+
+  // Annotation feature class name
+  string annotationFeatureClassName = "CitiesAnnotation";
+
+  // Create user defined attribute fields for annotation feature class 
+  FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
+  FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
+
+  // Create a list of all field descriptions
+  List<FieldDescription> fieldDescriptions = new List<FieldDescription> { globalIDFieldDescription, nameFieldDescription };
+
+  // Create a ShapeDescription object
+  ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
+
+  // Create general placement properties for Maplex engine 
+  CIMMaplexGeneralPlacementProperties generalPlacementProperties =
+    new CIMMaplexGeneralPlacementProperties
+    {
+      AllowBorderOverlap = true,
+      PlacementQuality = MaplexQualityType.High,
+      DrawUnplacedLabels = true,
+      InvertedLabelTolerance = 1.0,
+      RotateLabelWithDisplay = true,
+      UnplacedLabelColor = new CIMRGBColor
+      {
+        R = 0,
+        G = 255,
+        B = 0,
+        Alpha = 0.5f // Green
+      }
+    };
+
+  // Create general placement properties for Standard engine
+
+  //CIMStandardGeneralPlacementProperties generalPlacementProperties =
+  //  new CIMStandardGeneralPlacementProperties
+  //  {
+  //    DrawUnplacedLabels = true,
+  //    InvertedLabelTolerance = 3.0,
+  //    RotateLabelWithDisplay = true,
+  //    UnplacedLabelColor = new CIMRGBColor
+  //    {
+  //      R = 255, G = 0, B = 0, Alpha = 0.5f // Red
+  //    } 
+  //   };
+
+
+  // Create annotation  label classes
+  // Green label
+  CIMLabelClass greenLabelClass = new CIMLabelClass
+  {
+    Name = "Green",
+    ExpressionTitle = "Expression-Green",
+    ExpressionEngine = LabelExpressionEngine.Arcade,
+    Expression = "$feature.OBJECTID",
+    ID = 1,
+    Priority = 0,
+    Visibility = true,
+    TextSymbol = new CIMSymbolReference
+    {
+      Symbol = new CIMTextSymbol()
+      {
+        Angle = 45,
+        FontType = FontType.Type1,
+        FontFamilyName = "Tahoma",
+        FontEffects = FontEffects.Normal,
+        HaloSize = 2.0,
+
+        Symbol = new CIMPolygonSymbol
+        {
+          SymbolLayers = new CIMSymbolLayer[]
+          {
+            new CIMSolidFill
+            {
+              Color = CIMColor.CreateRGBColor(0, 255, 0)
+            }
+          },
+          UseRealWorldSymbolSizes = true
+        }
+      },
+      MaxScale = 0,
+      MinScale = 0,
+      SymbolName = "TextSymbol-Green"
+    },
+    StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+    {
+      AllowOverlappingLabels = true,
+      LineOffset = 1.0
+    },
+    MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+    {
+      AlignLabelToLineDirection = true,
+      AvoidPolygonHoles = true
+    }
+  };
+
+  // Blue label
+  CIMLabelClass blueLabelClass = new CIMLabelClass
+  {
+    Name = "Blue",
+    ExpressionTitle = "Expression-Blue",
+    ExpressionEngine = LabelExpressionEngine.Arcade,
+    Expression = "$feature.OBJECTID",
+    ID = 2,
+    Priority = 0,
+    Visibility = true,
+    TextSymbol = new CIMSymbolReference
+    {
+      Symbol = new CIMTextSymbol()
+      {
+        Angle = 45,
+        FontType = FontType.Type1,
+        FontFamilyName = "Consolas",
+        FontEffects = FontEffects.Normal,
+        HaloSize = 2.0,
+
+        Symbol = new CIMPolygonSymbol
+        {
+          SymbolLayers = new CIMSymbolLayer[]
+          {
+            new CIMSolidFill
+            {
+              Color = CIMColor.CreateRGBColor(0, 0, 255)
+            }
+          },
+          UseRealWorldSymbolSizes = true
+        }
+      },
+      MaxScale = 0,
+      MinScale = 0,
+      SymbolName = "TextSymbol-Blue"
+    },
+    StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+    {
+      AllowOverlappingLabels = true,
+      LineOffset = 1.0
+    },
+    MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+    {
+      AlignLabelToLineDirection = true,
+      AvoidPolygonHoles = true
+    }
+  };
+
+  // Create a list of labels
+  List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
+
+  // Create an annotation feature class description object to describe the feature class to create
+  AnnotationFeatureClassDescription annotationFeatureClassDescription =
+    new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
+      generalPlacementProperties, labelClasses)
+    {
+      IsAutoCreate = true,
+      IsSymbolIDRequired = false,
+      IsUpdatedOnShapeChange = true
+    };
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the creation of the Cities annotation feature class to the list of DDL tasks
+  schemaBuilder.Create(annotationFeatureClassDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+
+  // Inspect error messages
+  if (!success)
+  {
+    IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+    //etc.
+  }
+}
+```
+  
+### Creating a feature-linked annotation feature class
+```cs
+public void CreateFeatureLinkedAnnotationFeatureClass(Geodatabase geodatabase, SpatialReference spatialReference)
+{
+  // Creating a feature-linked annotation feature class between water pipe and valve in water distribution network
+  // with following user defined fields
+  // PipeName 
+  // GlobalID
+
+  // Annotation feature class name
+  string annotationFeatureClassName = "WaterPipeAnnotation";
+
+  // Create user defined attribute fields for annotation feature class
+  FieldDescription pipeGlobalID = FieldDescription.CreateGlobalIDField();
+  FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
+
+  // Create a list of all field descriptions
+  List<FieldDescription> fieldDescriptions = new List<FieldDescription> { pipeGlobalID, nameFieldDescription };
+
+  // Create a ShapeDescription object
+  ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
+
+  // Create general placement properties for Maplex engine 
+  CIMMaplexGeneralPlacementProperties generalPlacementProperties = new CIMMaplexGeneralPlacementProperties
+  {
+    AllowBorderOverlap = true,
+    PlacementQuality = MaplexQualityType.High,
+    DrawUnplacedLabels = true,
+    InvertedLabelTolerance = 1.0,
+    RotateLabelWithDisplay = true,
+    UnplacedLabelColor = new CIMRGBColor
+    {
+      R = 255,
+      G = 0,
+      B = 0,
+      Alpha = 0.5f
+    }
+  };
+
+  // Create annotation  label classes
+  // Green label
+  CIMLabelClass greenLabelClass = new CIMLabelClass
+  {
+    Name = "Green",
+    ExpressionTitle = "Expression-Green",
+    ExpressionEngine = LabelExpressionEngine.Arcade,
+    Expression = "$feature.OBJECTID",
+    ID = 1,
+    Priority = 0,
+    Visibility = true,
+    TextSymbol = new CIMSymbolReference
+    {
+      Symbol = new CIMTextSymbol()
+      {
+        Angle = 45,
+        FontType = FontType.Type1,
+        FontFamilyName = "Tahoma",
+        FontEffects = FontEffects.Normal,
+        HaloSize = 2.0,
+
+        Symbol = new CIMPolygonSymbol
+        {
+          SymbolLayers = new CIMSymbolLayer[]
+          {
+            new CIMSolidFill
+            {
+              Color = CIMColor.CreateRGBColor(0, 255, 0)
+            }
+          },
+          UseRealWorldSymbolSizes = true
+        }
+      },
+      MaxScale = 0,
+      MinScale = 0,
+      SymbolName = "TextSymbol-Green"
+    },
+    StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+    {
+      AllowOverlappingLabels = true,
+      LineOffset = 1.0
+    },
+    MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+    {
+      AlignLabelToLineDirection = true,
+      AvoidPolygonHoles = true
+    }
+  };
+
+  // Blue label
+  CIMLabelClass blueLabelClass = new CIMLabelClass
+  {
+    Name = "Blue",
+    ExpressionTitle = "Expression-Blue",
+    ExpressionEngine = LabelExpressionEngine.Arcade,
+    Expression = "$feature.OBJECTID",
+    ID = 2,
+    Priority = 0,
+    Visibility = true,
+    TextSymbol = new CIMSymbolReference
+    {
+      Symbol = new CIMTextSymbol()
+      {
+        Angle = 45,
+        FontType = FontType.Type1,
+        FontFamilyName = "Consolas",
+        FontEffects = FontEffects.Normal,
+        HaloSize = 2.0,
+
+        Symbol = new CIMPolygonSymbol
+        {
+          SymbolLayers = new CIMSymbolLayer[]
+          {
+            new CIMSolidFill
+            {
+              Color = CIMColor.CreateRGBColor(0, 0, 255)
+            }
+          },
+          UseRealWorldSymbolSizes = true
+        }
+      },
+      MaxScale = 0,
+      MinScale = 0,
+      SymbolName = "TextSymbol-Blue"
+    },
+    StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+    {
+      AllowOverlappingLabels = true,
+      LineOffset = 1.0
+    },
+    MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+    {
+      AlignLabelToLineDirection = true,
+      AvoidPolygonHoles = true
+    }
+  };
+
+  // Create a list of labels
+  List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
+
+
+  // Create linked feature description
+  // Linked feature class name
+  string linkedFeatureClassName = "WaterPipe";
+
+  // Create fields for water pipe
+  FieldDescription waterPipeGlobalID = FieldDescription.CreateGlobalIDField();
+  FieldDescription pipeName = FieldDescription.CreateStringField("PipeName", 255);
+
+  // Create a list of water pipe field descriptions
+  List<FieldDescription> pipeFieldDescriptions = new List<FieldDescription> { waterPipeGlobalID, pipeName };
+
+  // Create a linked feature class description
+  FeatureClassDescription linkedFeatureClassDescription = new FeatureClassDescription(linkedFeatureClassName, pipeFieldDescriptions,
+    new ShapeDescription(GeometryType.Polyline, spatialReference));
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Add the creation of the linked feature class to the list of DDL tasks
+  FeatureClassToken linkedFeatureClassToken = schemaBuilder.Create(linkedFeatureClassDescription);
+
+  // Create an annotation feature class description object to describe the feature class to create
+  AnnotationFeatureClassDescription annotationFeatureClassDescription =
+    new AnnotationFeatureClassDescription(annotationFeatureClassName, fieldDescriptions, shapeDescription,
+      generalPlacementProperties, labelClasses, new FeatureClassDescription(linkedFeatureClassToken))
+    {
+      IsAutoCreate = true,
+      IsSymbolIDRequired = false,
+      IsUpdatedOnShapeChange = true
+    };
+
+  // Add the creation of the annotation feature class to the list of DDL tasks
+  schemaBuilder.Create(annotationFeatureClassDescription);
+
+  // Execute the DDL
+  bool success = schemaBuilder.Build();
+
+  // Inspect error messages
+  if (!success)
+  {
+    IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+    //etc.
+  }
+}
+```
+  
+### Creating an annotation feature class inside feature dataset
+```cs
+public void CreateAnnotationFeatureClassUsingExistingAnnotationFeatureClassInDataset(Geodatabase geodatabase)
+{
+  // Create a Cities annotation feature class inside Places feature dataset using existing annotation feature class 
+
+  // Feature dataset name
+  string featureDatasetName = "Places";
+
+  // Annotation feature class name
+  string annotationFeatureClassName = "CitiesAnnotation";
+
+  // Create a SchemaBuilder object
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+  // Open existing annotation feature class name
+  using (AnnotationFeatureClass existingAnnotationFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("ExistingAnnotationFeatureClass"))
+  {
+
+    // Create Feature dataset description
+    FeatureDatasetDescription featureDatasetDescription =
+      new FeatureDatasetDescription(featureDatasetName, existingAnnotationFeatureClass.GetDefinition().GetSpatialReference());
+
+    // Add the creation of the Places dataset to DDL task
+    FeatureDatasetToken featureDatasetToken = schemaBuilder.Create(featureDatasetDescription);
+
+    // Create an annotation feature class description using existing annotation feature class
+    AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassName, existingAnnotationFeatureClass.GetDefinition())
+    {
+      IsAutoCreate = true,
+      IsSymbolIDRequired = false,
+      IsUpdatedOnShapeChange = true
+    };
+
+    // Add the creation of the Cities annotation feature class inside Places feature dataset
+    schemaBuilder.Create(new FeatureDatasetDescription(featureDatasetToken), annotationFeatureClassDescription);
+
+    // Execute the DDL
+    bool success = schemaBuilder.Build();
+
+    // Inspect error messages
+    if (!success)
+    {
+      IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
+      //etc.
+    }
+  }
+}
+```
+  
+### Creating the memory geodatabase
+```cs
+public Geodatabase GetMemoryGeodatabase()
+{
+  // Creates the default memory geodatabase if not exist or connects to an existing one if already exists
+  Geodatabase memoryGeodatabase = new Geodatabase(new MemoryConnectionProperties());
+  
+  // Creates schema
+  SchemaBuilder schemaBuilder = new SchemaBuilder(memoryGeodatabase);
+  schemaBuilder.Create(new TableDescription("MyTable", new List<FieldDescription>()));
+  schemaBuilder.Build();
+  
+  return memoryGeodatabase;
+}
+```
+  
+### Spatial query filter with DE9-IM spatial relationships
+```cs
+public void FindSpatiallyRelatedFeaturesUsingDE9IMPredicate(Geodatabase geodatabase, FeatureClass polygonFeatureClass, FeatureClass polylineFeatureClass)
+{
+  using (RowCursor polygonRowCursor = polygonFeatureClass.Search(new QueryFilter()))
+  {
+    if (polygonRowCursor.MoveNext())
+    {
+      using (Feature polygonFeature = polygonRowCursor.Current as Feature)
+      {
+        // DE9IM predicate string to find overlapping features
+        string overlappingDE9IM = "1*T***T**";
+
+        SpatialQueryFilter spatialQueryFilter = new SpatialQueryFilter()
+        {
+          FilterGeometry = polygonFeature.GetShape(),
+          SpatialRelationship = SpatialRelationship.Relation,
+          SpatialRelationshipDescription = overlappingDE9IM
+        };
+
+        using (RowCursor overlappingPolyline = polylineFeatureClass.Search(spatialQueryFilter))
+        {
+          while (overlappingPolyline.MoveNext())
+          {
+            // Overlapping polylines on the polygon
+          }
+        }
+      }
+    }
+  }
+}
+```
+  
+### Check if table is versioned
+```cs
+public bool IsTableVersioned(Geodatabase geodatabase, string tableName)
+{
+  using (Table table = geodatabase.OpenDataset<Table>(tableName))
+  {
+    // Check table version type
+    RegistrationType registrationType = table.GetRegistrationType();
+    if (registrationType == RegistrationType.Versioned)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+```
+  
+### Creating a table with index from scratch
+```cs
+public void CreatingTableWithIndex(SchemaBuilder schemaBuilder)
+{
+  FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 50);
+  FieldDescription addressFieldDescription = FieldDescription.CreateStringField("Address", 200);
+
+  // Creating a feature class, 'Buildings' with two fields
+  TableDescription tableDescription = new TableDescription("Buildings", new List<FieldDescription>() { nameFieldDescription, addressFieldDescription });
+
+  // Enqueue DDL operation to create a table
+  TableToken tableToken = schemaBuilder.Create(tableDescription);
+
+  // Creating an attribute index named as 'Idx'
+  AttributeIndexDescription attributeIndexDescription = new AttributeIndexDescription("Idx", new TableDescription(tableToken),
+    new List<string> { nameFieldDescription.Name, addressFieldDescription.Name });
+
+  // Enqueue DDL operation to create an attribute index
+  schemaBuilder.Create(attributeIndexDescription);
+
+  // Execute build indexes operation
+  bool isBuildSuccess = schemaBuilder.Build();
+}
+```
+  
+### Adding indexes in pre-existing dataset
+```cs
+public void AddingIndexes(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+{
+  // Field names to add in the attribute index
+  string fieldName = featureClassDefinition.GetFields().First(f => f.AliasName.Contains("Name")).Name;
+  string fieldAddress = featureClassDefinition.GetFields().First(f => f.AliasName.Contains("Address")).Name;
+
+  // Creating an attribute index with index name 'Idx' and two participating fields' name
+  AttributeIndexDescription attributeIndexDescription = new AttributeIndexDescription("Idx", new TableDescription(featureClassDefinition), new List<string> { fieldName, fieldAddress });
+
+  // Enqueue DDL operation for an attribute index creation 
+  schemaBuilder.Create(attributeIndexDescription);
+
+  // Creating the spatial index 
+  SpatialIndexDescription spatialIndexDescription = new SpatialIndexDescription(new FeatureClassDescription(featureClassDefinition));
+
+  // Enqueue DDL operation for the spatial index creation
+  schemaBuilder.Create(spatialIndexDescription);
+
+  // Execute build indexes operation
+  bool isBuildSuccess = schemaBuilder.Build();
+
+  if (!isBuildSuccess)
+  {
+    IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+    // Iterate and handle errors 
+  }
+}
+```
+  
+### Removing attribute index
+```cs
+public void RemoveAttributeIndex(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition, string attributeIndexName)
+{
+  // Find a index to be removed 
+  ArcGIS.Core.Data.Index indexToRemove = featureClassDefinition.GetIndexes().First(f => f.GetName().Equals(attributeIndexName));
+
+  // Index description of the index to be removed 
+  AttributeIndexDescription indexDescriptionToRemove = new AttributeIndexDescription(indexToRemove, new TableDescription(featureClassDefinition));
+
+  // Enqueue the DDL operation to remove index 
+  schemaBuilder.Delete(indexDescriptionToRemove);
+
+  // Execute the delete index operation
+  bool isDeleteIndexSuccess = schemaBuilder.Build();
+}
+```
+  
+### Removing spatial index
+```cs
+public void RemoveSpatialIndex(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+{
+  // Create a spatial description  
+  SpatialIndexDescription spatialIndexDescription = new SpatialIndexDescription(new FeatureClassDescription(featureClassDefinition));
+
+  // Enqueue the DDL operation to remove index 
+  schemaBuilder.Delete(spatialIndexDescription);
+
+  // Execute the delete index operation
+  bool isDeleteIndexSuccess = schemaBuilder.Build();
+}
+```
+  
+### Modifying domain
+```cs
+public void ModifyDomain(Geodatabase geodatabase, string codedValueDomainName = "Pipe")
+{
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+  CodedValueDomain codedValueDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(codedValueDomainName)) as CodedValueDomain;
+  CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription(codedValueDomain);
+
+  // Update domain description
+  codedValueDomainDescription.Description = "Water Pipe Domain";
+
+  // Adding code/value pair
+  codedValueDomainDescription.CodedValuePairs.Add("C", "Copper");
+
+  schemaBuilder.Modify(codedValueDomainDescription);
+
+  // To modify the orders of coded value domain
+  // schemaBuilder.Modify(codedValueDomainDescription,SortBy.Name,SortOrder.Ascending);
+
+  schemaBuilder.Build();
+}
+```
+  
+### Rename domain
+```cs
+public void RenameDomain(Geodatabase geodatabase, string rangeDomainOldName = "PipeDiameter", string rangeDomainNewName = "PipeDiam")
+{
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+  RangeDomain rangeDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(rangeDomainOldName)) as RangeDomain;
+
+  // Renaming a domain
+  schemaBuilder.Rename(new RangeDomainDescription(rangeDomain), rangeDomainNewName);
+  schemaBuilder.Build();
+}
+```
+  
+### Delete domain
+```cs
+public void DeleteDomain(Geodatabase geodatabase, string domainNameToBeDeleted = "PipeMaterial")
+{
+  SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+  CodedValueDomain codedValueDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(domainNameToBeDeleted)) as CodedValueDomain;
+  CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription(codedValueDomain);
+
+  // Deleting a coded value domain
+  schemaBuilder.Delete(codedValueDomainDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating table with subtypes
+```cs
+public void CreateTableWithSubtypes(SchemaBuilder schemaBuilder)
+{
+  // Creating a 'Building' table with the subtype field 'BuildingType'
+  FieldDescription buildingType = new FieldDescription("BuildingType", FieldType.Integer);
+  FieldDescription buildingName = new FieldDescription("Name", FieldType.String);
+
+  TableDescription tableDescription = new TableDescription("Building", new List<FieldDescription> { buildingName, buildingType });
+
+  // Add the building type subtype with three subtypes - Business, Marketing, Security
+  tableDescription.SubtypeFieldDescription = new SubtypeFieldDescription(buildingType.Name, new Dictionary<int, string> { { 1, "Business" }, { 2, "Marketing" }, { 3, "Security" } })
+  {
+    DefaultSubtypeCode = 3 // Assigning 'Security' building type as the default subtype
+  };
+
+  schemaBuilder.Create(tableDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Removing subtype field designation
+```cs
+public void DeleteSubtypeField(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+{
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassDefinition);
+
+  // Set subtype field to null to remove the subtype field designation 
+  featureClassDescription.SubtypeFieldDescription = null;
+
+  schemaBuilder.Modify(featureClassDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Modifying subtypes
+```cs
+public void ModifySubtypes(SchemaBuilder schemaBuilder, TableDefinition tableDefinition)
+{
+  TableDescription tableDescription = new TableDescription(tableDefinition);
+
+  // Remove the first subtype from the table
+  IReadOnlyList<Subtype> subtypes = tableDefinition.GetSubtypes();
+  tableDescription.SubtypeFieldDescription.Subtypes.Remove(subtypes.First().GetCode());
+
+  // Adding a new subtype, 'Utility', in the existing table
+  tableDescription.SubtypeFieldDescription.Subtypes.Add(4, "Utility");
+
+  // Assigning 'Utility' subtype as the default subtype
+  tableDescription.SubtypeFieldDescription.DefaultSubtypeCode = 4;
+
+  schemaBuilder.Modify(tableDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating relationship class
+```cs
+public void CreateRelationshipWithRelationshipRules(SchemaBuilder schemaBuilder)
+{
+  // Creating a 'BuildingType' table with two fields - BuildingType and BuildingTypeDescription
+  FieldDescription buildingType = FieldDescription.CreateIntegerField("BuildingType");
+  FieldDescription buildingTypeeDescription = FieldDescription.CreateStringField("BuildingTypeDescription", 100);
+  TableDescription buildingTypeDescription = new TableDescription("BuildingType", new List<FieldDescription>() { buildingType, buildingTypeeDescription });
+  TableToken buildingtypeToken = schemaBuilder.Create(buildingTypeDescription);
+
+  // Creating a 'Building' feature class with three fields - BuildingId, Address, and BuildingType
+  FieldDescription buildingId = FieldDescription.CreateIntegerField("BuildingId");
+  FieldDescription buildingAddress = FieldDescription.CreateStringField("Address", 100);
+  FieldDescription usageSubType = FieldDescription.CreateIntegerField("UsageSubtype");
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription("Building", new List<FieldDescription> { buildingId, buildingAddress, buildingType, usageSubType }, new ShapeDescription(GeometryType.Polygon, SpatialReferences.WGS84));
+
+  // Set subtype details (optional)
+  featureClassDescription.SubtypeFieldDescription = new SubtypeFieldDescription(usageSubType.Name, new Dictionary<int, string> { { 1, "Marketing" }, { 2, "Utility" } });
+
+  FeatureClassToken buildingToken = schemaBuilder.Create(featureClassDescription);
+
+  // Creating a 1:M relationship between the 'Building' feature class and 'BuildingType' table
+  RelationshipClassDescription relationshipClassDescription = new RelationshipClassDescription("BuildingToBuildingType", new FeatureClassDescription(buildingToken), new TableDescription(buildingtypeToken),
+    RelationshipCardinality.OneToMany, buildingType.Name, buildingType.Name)
+  {
+    RelationshipType = RelationshipType.Composite
+  };
+
+  // Adding relationship rules for the 'Marketing' subtype
+  relationshipClassDescription.RelationshipRuleDescriptions.Add(new RelationshipRuleDescription(1, null));
+
+  schemaBuilder.Create(relationshipClassDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Creating attributed relationship class
+```cs
+public void CreateAttributedRelationship(SchemaBuilder schemaBuilder)
+{
+  // Creating a 'BuildingType' table with two fields - BuildingType and BuildingTypeDescription
+  FieldDescription buildingType = FieldDescription.CreateIntegerField("BuildingType");
+  FieldDescription buildingTypeeDescription = FieldDescription.CreateStringField("BuildingTypeDescription", 100);
+  TableDescription buildingTypeDescription = new TableDescription("BuildingType", new List<FieldDescription>() { buildingType, buildingTypeeDescription });
+  TableToken buildingtypeToken = schemaBuilder.Create(buildingTypeDescription);
+
+  // Creating a 'Building' feature class with three fields - BuildingId, Address, and BuildingType
+  FieldDescription buildingId = FieldDescription.CreateIntegerField("BuildingId");
+  FieldDescription buildingAddress = FieldDescription.CreateStringField("Address", 100);
+  FeatureClassDescription featureClassDescription = new FeatureClassDescription("Building", new List<FieldDescription> { buildingId, buildingAddress, buildingType }, new ShapeDescription(GeometryType.Polygon, SpatialReferences.WGS84));
+  FeatureClassToken buildingToken = schemaBuilder.Create(featureClassDescription);
+
+  // Creating M:M relationship between the 'Building' feature class and 'BuildingType' table
+  AttributedRelationshipClassDescription attributedRelationshipClassDescription = new AttributedRelationshipClassDescription("BuildingToBuildingType", new FeatureClassDescription(buildingToken),
+      new TableDescription(buildingtypeToken), RelationshipCardinality.ManyToMany, "OBJECTID", "BuildingID", "OBJECTID", "BuildingTypeID");
+
+  // Adding optional attribute field in the intermediate table - 'OwnershipPercentage' field
+  attributedRelationshipClassDescription.FieldDescriptions.Add(FieldDescription.CreateIntegerField("OwnershipPercentage"));
+
+  schemaBuilder.Create(attributedRelationshipClassDescription);
+  schemaBuilder.Build();
+}
+```
+  
+### Add relationship rules to a relationship class
+```cs
+public void ModifyRelationshipClass(SchemaBuilder schemaBuilder, AttributedRelationshipClassDefinition attributedRelationshipClassDefinition)
+{
+  AttributedRelationshipClassDescription attributedRelationshipClassDescription = new AttributedRelationshipClassDescription(attributedRelationshipClassDefinition);
+
+  // Update the relationship split policy
+  attributedRelationshipClassDescription.RelationshipSplitPolicy = RelationshipSplitPolicy.UseDefault;
+
+  // Add field in the intermediate table
+  attributedRelationshipClassDescription.FieldDescriptions.Add(FieldDescription.CreateIntegerField("RelationshipStatus"));
+
+  // Add relationship rules based on subtypes,if available
+  // Assuming origin class has subtype with code 1
+  attributedRelationshipClassDescription.RelationshipRuleDescriptions.Add(new RelationshipRuleDescription(1, null));
+  
+  // Enqueue modify operation
+  schemaBuilder.Modify(attributedRelationshipClassDescription);
+  
+  // Execute modify DDL operation
+  schemaBuilder.Build();
+}
+```
+  
+### Deleting a relationship class
+```cs
+public void DeleteRelationshipClass(SchemaBuilder schemaBuilder, RelationshipClassDefinition relationshipClassDefinition)
+{
+  schemaBuilder.Delete(new RelationshipClassDescription(relationshipClassDefinition));
+  schemaBuilder.Build();
+}
+```
+  
+### Adding/Removing Relationship class in/out of a feature dataset
+```cs
+public void MoveRelationshipClass(SchemaBuilder schemaBuilder, FeatureDatasetDefinition featureDatasetDefinition, RelationshipClassDefinition relationshipClassDefinition)
+{
+  FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetDefinition);
+  RelationshipClassDescription relationshipClassDescription = new RelationshipClassDescription(relationshipClassDefinition);
+
+  // Remove relationship class from the feature dataset
+  schemaBuilder.RemoveRelationshipClass(featureDatasetDescription, relationshipClassDescription);
+
+  // Add relationship class inside the feature dataset
+  // schemaBuilder.AddRelationshipClass(featureDatasetDescription, relationshipClassDescription);
+
+  schemaBuilder.Build();
+}
+```
+  
+### Modifying annotation labels and symbols
+```cs
+public void ModifyAnnotationLabelAndSymbols(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition)
+{
+  AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDefinition);
+  IReadOnlyList<CIMLabelClass> labelClasses = annotationFeatureClassDescription.LabelClasses;
+
+  // Adding a new annotation label class 
+  List<CIMLabelClass> modifiedLabelClasses = new List<CIMLabelClass>(labelClasses);
+  modifiedLabelClasses.Add(new CIMLabelClass()
+  {
+    Name = "RedSymbol",
+    TextSymbol = new CIMSymbolReference
+    {
+      Symbol = new CIMTextSymbol()
+      {
+        Angle = 45,
+        FontType = FontType.Type1,
+        FontFamilyName = "Arial",
+        FontEffects = FontEffects.Normal,
+        HaloSize = 2.0,
+
+        Symbol = new CIMPolygonSymbol { SymbolLayers = new CIMSymbolLayer[] { new CIMSolidFill { Color = CIMColor.CreateRGBColor(255, 0, 0) } }, UseRealWorldSymbolSizes = true }
+      },
+      MaxScale = 0,
+      MinScale = 0,
+      SymbolName = "TextSymbol-RED"
+    },
+  });
+
+  // Adding a  new symbol
+  annotationFeatureClassDescription.Symbols.Add(new CIMSymbolIdentifier()
+  {
+    ID = 1001,
+    Name = "ID_10001",
+    Symbol = new CIMTextSymbol()
+    {
+      Angle = 43,
+      FontEffects = FontEffects.Subscript,
+      FontType = FontType.TTOpenType,
+      FontStyleName = "Regular",
+      FontFamilyName = "Tahoma",
+      TextCase = TextCase.Allcaps
+    }
+  });
+
+  // Modify annotation feature class 
+  AnnotationFeatureClassDescription modifiedAnnotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDescription.Name, annotationFeatureClassDescription.FieldDescriptions, annotationFeatureClassDescription.ShapeDescription, annotationFeatureClassDescription.GeneralPlacementProperties, modifiedLabelClasses);
+  
+  // Enqueue modify
+  schemaBuilder.Modify(modifiedAnnotationFeatureClassDescription);
+  
+  // DDL execute
+  schemaBuilder.Build();
+
+}
+```
+  
+### Rename annotation feature class
+```cs
+public void Rename(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition, string featureClassNewName)
+{
+  AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDefinition);
+  
+  // Enqueue rename operation
+  schemaBuilder.Rename(annotationFeatureClassDescription, featureClassNewName);
+  
+  // Execute DDL
+  schemaBuilder.Build();
+}
+```
+  
+### Modifying an existing field
+```cs
+private void ModifyExistingField(SchemaBuilder schemaBuilder, TableDefinition tableDefinition, string fieldNameToBeModified = "PropertyAddress")
+{
+  Field field = tableDefinition.GetFields().FirstOrDefault(f => f.Name.Contains(fieldNameToBeModified));
+
+  // Update field's alias name and length
+  FieldDescription fieldDescription = new FieldDescription(field)
+  {
+    AliasName = "Physical Property Address",
+    Length = 50
+  };
+
+  // Update the default value
+  fieldDescription.SetDefaultValue("123 Main St");
+  
+  // Enqueue modify operation
+  schemaBuilder.Modify(new TableDescription(tableDefinition), field.Name, fieldDescription);
+  
+  // Execute DDL
+  schemaBuilder.Build();
 }
 ```
   

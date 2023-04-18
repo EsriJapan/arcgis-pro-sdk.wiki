@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/16/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -33,12 +33,15 @@ Visual Studio: 2022
  * [LayoutView class](#layoutview-class)
     * [Activate an existing view](#activate-an-existing-view)
     * [Open a new view](#open-a-new-view)
+    * [Activate a map frame](#activate-a-map-frame)
     * [Element selection and navigation](#element-selection-and-navigation)
+ * [Layout and Element Events](#layout-and-element-events)
  * [LayoutTool](#layouttool)
     * [Declaring a Layout Tool](#declaring-a-layout-tool)
     * [Using Conditions](#using-conditions)
     * [Creating a sketch](#creating-a-sketch)
  * [Layout Tray Buttons](#layout-tray-buttons)
+    * [Controlling AutoClose Behavior](#controlling-autoclose-behavior)
  * [Map Series](#map-series)
  * [Layout Options](#layout-options)
    * [Text and Graphics Elements Options](#text-and-graphics-elements-options)
@@ -463,6 +466,7 @@ The GraphicFactory provides overloads for creating:
  * Line CIM graphics with arrow heads applied: `GraphicFactory.Instance.CreateArrowGraphic(arrowLine, arrowInfo)`, [topic 76439](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76439.html).
  * Legend patches CIM graphics: `GraphicFactory.Instance.CreateLegendPatchGraphic(patchShape, extent, patchSymbol = null)`, [topic 76440](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76440.html).
  * Picture CIM graphics: `GraphicFactory.Instance.CreatePictureGraphic(frameOrLocation, url)`, [topic 76443](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76443.html)
+ * Extracting the CIM graphic outline from point, line, polygon, and text CIMGraphics, [topic 14712](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14712.html)
 
 Additionally, GraphicFactory provides a utility method for retrieving the geometry from the underlying CIM graphic, which may prove useful: `GraphicFactory.Instance.GetGeometry(graphic)`, [topic 76449](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76449.html).
 
@@ -569,7 +573,18 @@ Examples follow:
                                  TextType.CircleParagraph, circle, text_sym, text);
  //add to the layout
  var ge_text_circle_para = ElementFactory.Instance.CreateGraphicElement(
-                            container, graphic, "New Circle Text", true);
+                            layout, graphic, "New Circle Text", true);
+
+ //Extract the geometry outline of various graphics...
+ //Retrieve the outline for all of the graphic elements in the layout
+ layout.SelectElements(geometry, SelectionCombinationMethod.New, false);
+ var sel_elems = layout.GetSelectedElements().OfType<GraphicElement>().ToList();
+
+ foreach(var ge in sel_elems) {
+    var outline = GraphicFactory.Instance.GetGraphicOutline(layout, ge.GetGraphic());
+    //add the outline back to the layout as a new graphic element
+    var elem = ElementFactory.Instance.CreateGraphicElement(layout, outline);
+ }
 
 ```
 
@@ -746,6 +761,8 @@ Some examples follow:
   var table_elem = ElementFactory.Instance.CreateMapSurroundElement(layout, env.Center, tableFrameInfo,
         "New Table Frame", false, new ElementInfo() { Anchor = Anchor.CenterPoint });
 ```
+
+Refer to [Activate a map frame)(#activate-a-map-frame) on how to activate/deactivate a map frame.
 
 ### Grouping Elements
 
@@ -1191,6 +1208,80 @@ As mentioned in the [Open a Layout](#open-a-layout) section, when a layout is cr
   return;
 ```
 
+### Activate a Map Frame
+
+A map frame on the current active layout view can be "activated" to allow users to interact with the map to perform tasks such as manual navigation, selection, and editing. Once a map frame is activated, the Layout UI experience changes. Tools for map navigation, selection, and editing become available and users work with the map within the context of the layout page. The rest of the layout becomes unavailable until the map frame is deactivated. 
+
+The following constraints apply for map frame activation:
+
+ * A layout view must be the active view in Pro
+ * Only one map frame can be activated at any one time
+ * The map frame must contain a valid map
+ * The map frame must be visible on the layout page associated with the current active layout view
+ * Activation must be executed on the UI thread*
+
+The following constraints apply for map frame deactivation:
+
+ * A layout view must be the active view in Pro
+ * Deactivation must be executed on the UI thread* 
+
+*This is the opposite of most API methods which normally require addins execute them on the MCT, Main CIM Thread, i.e. within a QueuedTask.Run
+
+An example of activation and deactivation follows:
+
+Activation:
+
+```cs
+  //a layout view must be active
+  if (LayoutView.Active == null)
+        return;
+  //Check if "our" map frame is on the current layout and can be activated
+  var layout = LayoutView.Active.Layout;
+  var lv = LayoutView.Active;
+  var mapFrame = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
+                       .First(mf => mf.Name == "Map 1");
+  
+  //Can we activate the map frame? - checks mapframe is visible, is on the active layout
+  //view, has a valid map, and no other map frame (including this one) is currently activated
+  //Note: we are on the UI thread!
+  if (!lv.CanActivateMapFrame(mapFrame))
+    return;
+  //activate it
+  lv.ActivateMapFrame(mapFrame);
+
+  //Access the map and/or map view on the activated map frame
+  //Note: Now we move to the QueuedTask as usual!
+  QueuedTask.Run(() => {
+    //zoom the map on the activated map frame
+    var ext = lv.ActivatedMapView.Extent;
+    var new_ext = GeometryEngine.Instance.Scale(ext, ext.Center, 2.0, 2.0);
+    lv.ActivatedMapView.ZoomTo(new_ext, new TimeSpan(0, 0, 0, 0, 1500));
+    //select some features
+    lv.ActivatedMapView.SelectFeatures(new_ext, SelectionCombinationMethod.New);
+
+    //note: activated map frame property is also available
+    var activated_mf = LayoutView.Active.ActivatedMapFrame;//null if no activated map frame
+
+```
+
+Deactivation:
+
+```cs
+  //a layout view must be active
+  if (LayoutView.Active == null)
+        return;
+  //call deactivation - no map frame param needed
+  //Deactivation can only be called on the active layout view. Must be called on the
+  //UI thread.
+  LayoutView.Active.DeactivateMapFrame();//no-op if no mapframe is activated
+
+  //...Or 
+  //To check for an activated map frame first...
+  if (LayoutView.Active.ActivatedMapFrame != null)
+    LayoutView.Active.DeactivateMapFrame();
+  
+```
+
 ### Element Selection and Navigation
 
 The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) class has several methods for managing layout element selection: [ClearElementSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18624.html), [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18625.html), [SelectAllElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18626.html), and [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18627.html).  When either getting or setting the selection, a list collection is used.  The [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18619.html) class also has multiple methods for navigating the layout.
@@ -1532,7 +1623,112 @@ Below is a snapshot of the layout tray button area, containing the Snapping and 
 ![layoutTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
 
 
-Review the [ProGuide MapTrayButton](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-MapTrayButton) and sample [MapTrayButton](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapTrayButton) to understand how to create your own custom tray buttons. 
+### Controlling AutoClose Behavior
+
+For tray buttons of type PopupToggleButton, the default behavior of the popup is to auto-close when the mouse travels outside the border of the window.  If the popup hosts other controls such as a combobox, DateTimePicker control or a ColorPicker control that launch UI not completely confined by the popup window, there can be situations where the popup closes too early. Typically this would occur when your mouse moves to interact with the child control and that mouse location is outside the confines of the popup window.  
+
+The LayoutTrayButton class and the Visual Studio LayoutTrayButton template provide code to help manage this situation. 
+- `TrayButton.CanAutoClose` - a flag on the Tray button to control its auto-close behavior.  
+- A property defined in the popup ViewModel class - `CanPopupAutoClose`
+- Two event handlers in the popup View code behind - `PopupOpened` and `PopupClosed`.  The PopupOpened event handler sets the CanPopupAutoClose property on the ViewModel class to false. And the PopupClosed event handler resets the CanPopupAutoClose to true. 
+- Additional code in the tray button class - the PropertyChanged event handler for the ViewModel sets the `TrayButton.CanAutoClose` when the viewModel's  CanpPopupAutoClose property changes.
+
+TrayButton developers need only ensure that the provided PopupOpened and PopupClosed event handlers are hooked to the child controls Opened and Closed events.  This means that the TrayButton.CanAutoClose is set to false when the controls Opened event occurs and is reset to true when the controls Closed event occurs. 
+
+Here is an illustration of a LayoutTrayButton whose popup contains a combobox. 
+
+The xaml for the view has the comboboxes DropDownOpened and DropDownClosed events hooked into the provided PopupOpened and PopupClosed handlers. 
+
+```xaml
+ <Border BorderThickness="1" BorderBrush="{DynamicResource Esri_Blue}">
+    <StackPanel
+            Margin="1"
+            Width="Auto" Height="Auto"
+            Background="Transparent">
+      <!--this is the header-->
+      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"        
+                    Foreground="{DynamicResource Esri_Blue}"
+                    Background="{DynamicResource Esri_Gray105}"
+                    IsChecked="{Binding IsChecked, Mode=TwoWay}" >
+        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}"
+              Text="{Binding Heading, Mode=OneWay}"/>
+      </CheckBox>
+      
+      <!--content-->
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Colors"/>
+        <ComboBox Margin="10,10" Grid.Row="1" Width="200" DropDownOpened="PopupOpened"  
+                                                          DropDownClosed="PopupClosed" >
+          <ComboBoxItem>red</ComboBoxItem>
+          <ComboBoxItem>green</ComboBoxItem>
+          <ComboBoxItem>b;ie</ComboBoxItem>
+          <ComboBoxItem>black</ComboBoxItem>
+          <ComboBoxItem>white</ComboBoxItem>
+        </ComboBox>
+      </Grid>
+    </StackPanel>
+  </Border>
+```
+
+Here is the definition of the PopupOpened and PopupClosed handlers in the Code behind file.  This code is supplied by the Visual Studio template. 
+
+```cs
+  //Event handlers to control auto close behavior of tray button 
+  private void PopupOpened(object sender, EventArgs e)
+  {
+    var vm = (DataContext as testtraybuttonPopupViewModel);
+    vm.CanPopupAutoClose = false;
+  }
+
+  private void PopupClosed(object sender, EventArgs e)
+  {
+    var vm = (DataContext as testtraybuttonPopupViewModel);
+    vm.CanPopupAutoClose = true;
+  }
+```
+
+The CanPopupAutoclose property is defined in the viewModel source file.  This code is supplied by the Visual Studio template. 
+
+```cs
+  //Property to control auto close behavior of tray button 
+  private bool _canPopupAutoClose;
+  public bool CanPopupAutoClose
+  {
+    get => _canPopupAutoClose;
+    set => SetProperty(ref _canPopupAutoClose, value);
+  }
+```
+
+And finally the PropertyChanged handler in the tray button source file that ensures the TrayButton.CanAutoClose property is set appropriately.  This code is also supplied by the Visual Studio template. 
+
+```cs
+    private void testtraybuttonPopupViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+      if (_popupVM == null)
+        return;
+      // make sure LayoutTrayButton class has correct checked state when it changes on the VM
+      if (e.PropertyName == nameof(testtraybuttonPopupViewModel.IsChecked))
+      {
+        // Since we are changing IsChecked in OnButtonChecked
+        //We don't want property notification to trigger (another) callback to OnButtonChecked
+        this.SetCheckedNoCallback(_popupVM.IsChecked);
+      }
+      //Control auto close behavior of tray button 
+      else if (e.PropertyName == nameof(testtraybuttonPopupViewModel.CanPopupAutoClose))
+      {
+        this.CanAutoClose = _popupVM.CanPopupAutoClose;
+      }
+    }
+```
+
+Now when the tray button popup is displayed and the combobox is opened, the popup will not auto-close when the mouse is moved outside the popup window.  The auto-close behavior of the tray button popup is reset when the combobox is closed. 
+
+Review the [ProGuide TrayButtons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons) and sample [TrayButtons](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons) to understand how to create your own custom tray buttons. 
 
 
 ## Map Series  

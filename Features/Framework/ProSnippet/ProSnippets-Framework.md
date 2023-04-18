@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -294,7 +294,7 @@ ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Some Message", "Some title", M
 Notification notification = new Notification();
 notification.Title = FrameworkApplication.Title;
 notification.Message = "Notification 1";
-notification.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
+notification.ImageSource = System.Windows.Application.Current.Resources["ToastLicensing32"] as ImageSource;
 
 ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification(notification);
 ```

@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
+Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -16,7 +16,7 @@ The following ProSnippets are available:
 以下の Pro スニペットが利用可能です。  
 
 <!--
-**ProSnippets by topic**
+**ProSnippets by topic**  
 -->  
 **トピック別の Pro スニペット**
 * [ProSnippets for Framework](#framework-snippets)
@@ -40,7 +40,7 @@ The following ProSnippets are available:
 
 
 <!--
-### Framework Snippets  
+### Framework Snippets
 -->
 ### フレームワーク スニペット
 * [Subscribe and unsubscribe to events when the dockpane is visible or hidden](ProSnippets-Framework#how-to-subscribe-and-unsubscribe-to-events-when-the-dockpane-is-visible-or-hidden)<br>
@@ -99,6 +99,18 @@ The following ProSnippets are available:
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close a project](ProSnippets-Content#close-a-project)<br>
 * [Add a new map to a project](ProSnippets-Content#how-to-add-a-new-map-to-a-project)<br>
+* [Get Recent Projects](ProSnippets-Content#get-recent-projects)<br>
+* [Clear Recent Projects](ProSnippets-Content#clear-recent-projects)<br>
+* [Remove a Recent Project](ProSnippets-Content#remove-a-recent-project)<br>
+* [Get Pinned Projects](ProSnippets-Content#get-pinned-projects)<br>
+* [Clear Pinned Projects](ProSnippets-Content#clear-pinned-projects)<br>
+* [Pin / UnPin Projects](ProSnippets-Content#pin--unpin-projects)<br>
+* [Get Recent Project Templates](ProSnippets-Content#get-recent-project-templates)<br>
+* [Clear Recent Project Templates](ProSnippets-Content#clear-recent-project-templates)<br>
+* [Remove a Recent Project Template](ProSnippets-Content#remove-a-recent-project-template)<br>
+* [Get Pinned Project Templates](ProSnippets-Content#get-pinned-project-templates)<br>
+* [Clear Pinned Project Templates](ProSnippets-Content#clear-pinned-project-templates)<br>
+* [Pin / UnPin Project Templates](ProSnippets-Content#pin--unpin-project-templates)<br>
 
 #### [Project Items](ProSnippets-Content#project-items)
 
@@ -173,8 +185,8 @@ The following ProSnippets are available:
 * [Set a Specific List of Unit Formats for the Current Project](ProSnippets-Content#set-a-specific-list-of-unit-formats-for-the-current-project)<br>
 * [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
 * [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
- 
- #### [Application Options](ProSnippets-Content#application-options)
+
+#### [Application Options](ProSnippets-Content#application-options)
 
 * [Get GeneralOptions](ProSnippets-Content#get-generaloptions)<br>
 * [Set GeneralOptions to Use Custom Settings](ProSnippets-Content#set-generaloptions-to-use-custom-settings)<br>
@@ -184,7 +196,7 @@ The following ProSnippets are available:
 * [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
 * [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
 * [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
-
+ 
 <!--
 ### CoreHost Snippets
 -->
@@ -198,6 +210,7 @@ The following ProSnippets are available:
 
 #### [Edit Operation Methods](ProSnippets-Editing#edit-operation-methods)
 
+* [Edit Operation - check for actions before Execute](ProSnippets-Editing#edit-operation---check-for-actions-before-execute)<br>
 * [Edit Operation Create Features](ProSnippets-Editing#edit-operation-create-features)<br>
 * [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
 * [Create feature from a modified inspector](ProSnippets-Editing#create-feature-from-a-modified-inspector)<br>
@@ -225,16 +238,13 @@ The following ProSnippets are available:
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
+* [Order edits sequentially](ProSnippets-Editing#order-edits-sequentially)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
 #### [Enable Editing](ProSnippets-Editing#enable-editing)
 
 * [Enable Editing](ProSnippets-Editing#enable-editing)<br>
 * [Disable Editing](ProSnippets-Editing#disable-editing)<br>
-
-#### [Map Topology](ProSnippets-Editing#map-topology)
-
-* [Build Map Topology](ProSnippets-Editing#build-map-topology)<br>
 
 #### [Row Events](ProSnippets-Editing#row-events)
 
@@ -270,6 +280,11 @@ The following ProSnippets are available:
 * [Write an image to a raster field](ProSnippets-Editing#write-an-image-to-a-raster-field)<br>
 * [Write a compressed image to a raster field](ProSnippets-Editing#write-a-compressed-image-to-a-raster-field)<br>
 
+#### [Inspector Provider Class](ProSnippets-Editing#inspector-provider-class)
+
+* [Create a custom Feature inspector provider class](ProSnippets-Editing#how-to-create-a-custom-feature-inspector-provider-class)<br>
+* [Using the custom inspector provider class](ProSnippets-Editing#using-the-custom-inspector-provider-class)<br>
+
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
@@ -279,6 +294,12 @@ The following ProSnippets are available:
 * [Custom construction tool that fires sketch events](ProSnippets-Editing#custom-construction-tool-that-fires-sketch-events)<br>
 * [Customizing the Sketch Symbol of a Custom Sketch Tool](ProSnippets-Editing#customizing-the-sketch-symbol-of-a-custom-sketch-tool)<br>
 
+#### [SketchTool](ProSnippets-Editing#sketchtool)
+
+* [Set a MiniToolbar, ContextMenuID](ProSnippets-Editing#set-a-minitoolbar-contextmenuid)<br>
+* [Set a simple sketch tip](ProSnippets-Editing#set-a-simple-sketch-tip)<br>
+* [Set a custom UI Sketch Tip](ProSnippets-Editing#set-a-custom-ui-sketch-tip)<br>
+
 #### [Snapping](ProSnippets-Editing#snapping)
 
 * [Configure Snapping - Turn Snapping on or off](ProSnippets-Editing#configure-snapping---turn-snapping-on-or-off)<br>
@@ -287,10 +308,6 @@ The following ProSnippets are available:
 * [Configure Snapping - LayerSnapModes](ProSnippets-Editing#configure-snapping---layersnapmodes)<br>
 * [Configure Snapping - Combined Example](ProSnippets-Editing#configure-snapping---combined-example)<br>
 * [Snap Options](ProSnippets-Editing#snap-options)<br>
-
-#### [Undo / Redo](ProSnippets-Editing#undo--redo)
-
-* [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
 
 #### [Edit Templates](ProSnippets-Editing#edit-templates)
 
@@ -313,12 +330,38 @@ The following ProSnippets are available:
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
-* [ProSnippet Group : Ground to Grid](ProSnippets-Editing#prosnippet-group--ground-to-grid)<br>
+
+#### [Undo / Redo](ProSnippets-Editing#undo--redo)
+
+* [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
+
+#### [Topology Properties](ProSnippets-Editing#topology-properties)
+
+* [Get List of available topologies in the map](ProSnippets-Editing#get-list-of-available-topologies-in-the-map)<br>
+* [Get the properties of the active topology in the map](ProSnippets-Editing#get-the-properties-of-the-active-topology-in-the-map)<br>
+* [Get map topology properties](ProSnippets-Editing#get-map-topology-properties)<br>
+* [Get geodatabase topology properties by name](ProSnippets-Editing#get-geodatabase-topology-properties-by-name)<br>
+* [Set Map Topology as the current topology](ProSnippets-Editing#set-map-topology-as-the-current-topology)<br>
+* [Set 'No Tpology' as the current topology](ProSnippets-Editing#set-no-tpology-as-the-current-topology)<br>
+* [Set the current topology by name](ProSnippets-Editing#set-the-current-topology-by-name)<br>
+* [Set the current topology by topologyProperties](ProSnippets-Editing#set-the-current-topology-by-topologyproperties)<br>
+
+#### [Map Topology](ProSnippets-Editing#map-topology)
+
+* [Build Map Topology](ProSnippets-Editing#build-map-topology)<br>
+
+#### [Attributes Pane Context MenuItems](ProSnippets-Editing#attributes-pane-context-menuitems)
+
+* [Retrieve SelectionSet from command added to Attribute Pane Context Menu](ProSnippets-Editing#retrieve-selectionset-from-command-added-to-attribute-pane-context-menu)<br>
+
+#### [Ground to Grid](ProSnippets-Editing#ground-to-grid)
+
 * [G2G Settings](ProSnippets-Editing#g2g-settings)<br>
 
 #### [EditingOptions](ProSnippets-Editing#editingoptions)
 
 * [Get/Set Editing Options](ProSnippets-Editing#getset-editing-options)<br>
+* [Get/Set Editing Annotation Options](ProSnippets-Editing#getset-editing-annotation-options)<br>
 * [Get Sketch Vertex Symbology Options](ProSnippets-Editing#get-sketch-vertex-symbology-options)<br>
 * [Get Sketch Segment Symbology Options](ProSnippets-Editing#get-sketch-segment-symbology-options)<br>
 * [Set Sketch Vertex Symbol Options](ProSnippets-Editing#set-sketch-vertex-symbol-options)<br>
@@ -429,6 +472,10 @@ The following ProSnippets are available:
 * [Switching between versions](ProSnippets-Geodatabase#switching-between-versions)<br>
 * [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
 
+#### [Extension Ids](ProSnippets-Geodatabase#extension-ids)
+
+* [Table Extension Ids](ProSnippets-Geodatabase#table-extension-ids)<br>
+
 #### [DDL](ProSnippets-Geodatabase#ddl)
 
 * [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
@@ -457,7 +504,28 @@ The following ProSnippets are available:
 * [Creating an annotation feature class](ProSnippets-Geodatabase#creating-an-annotation-feature-class)<br>
 * [Creating a feature-linked annotation feature class](ProSnippets-Geodatabase#creating-a-feature-linked-annotation-feature-class)<br>
 * [Creating an annotation feature class inside feature dataset](ProSnippets-Geodatabase#creating-an-annotation-feature-class-inside-feature-dataset)<br>
-
+* [Creating the memory geodatabase](ProSnippets-Geodatabase#creating-the-memory-geodatabase)<br>
+* [Spatial query filter with DE9-IM spatial relationships](ProSnippets-Geodatabase#spatial-query-filter-with-de9-im-spatial-relationships)<br>
+* [Check if table is versioned](ProSnippets-Geodatabase#check-if-table-is-versioned)<br>
+* [Creating a table with index from scratch](ProSnippets-Geodatabase#creating-a-table-with-index-from-scratch)<br>
+* [Adding indexes in pre-existing dataset](ProSnippets-Geodatabase#adding-indexes-in-pre-existing-dataset)<br>
+* [Removing attribute index](ProSnippets-Geodatabase#removing-attribute-index)<br>
+* [Removing spatial index](ProSnippets-Geodatabase#removing-spatial-index)<br>
+* [Modifying domain](ProSnippets-Geodatabase#modifying-domain)<br>
+* [Rename domain](ProSnippets-Geodatabase#rename-domain)<br>
+* [Delete domain](ProSnippets-Geodatabase#delete-domain)<br>
+* [Creating table with subtypes](ProSnippets-Geodatabase#creating-table-with-subtypes)<br>
+* [Removing subtype field designation](ProSnippets-Geodatabase#removing-subtype-field-designation)<br>
+* [Modifying subtypes](ProSnippets-Geodatabase#modifying-subtypes)<br>
+* [Creating relationship class](ProSnippets-Geodatabase#creating-relationship-class)<br>
+* [Creating attributed relationship class](ProSnippets-Geodatabase#creating-attributed-relationship-class)<br>
+* [Add relationship rules to a relationship class](ProSnippets-Geodatabase#add-relationship-rules-to-a-relationship-class)<br>
+* [Deleting a relationship class](ProSnippets-Geodatabase#deleting-a-relationship-class)<br>
+* [Adding/Removing Relationship class in/out of a feature dataset](ProSnippets-Geodatabase#addingremoving-relationship-class-inout-of-a-feature-dataset)<br>
+* [Modifying annotation labels and symbols](ProSnippets-Geodatabase#modifying-annotation-labels-and-symbols)<br>
+* [Rename annotation feature class](ProSnippets-Geodatabase#rename-annotation-feature-class)<br>
+* [Modifying an existing field](ProSnippets-Geodatabase#modifying-an-existing-field)<br>
+ 
 <!--
 #### Geodatabase-Topology Snippets
 -->
@@ -770,12 +838,20 @@ The following ProSnippets are available:
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
 * [Open a script tool dialog in Geoprocessing pane](ProSnippets-Geoprocessing#open-a-script-tool-dialog-in-geoprocessing-pane)<br>
+* [Open the Geoprocessing Tool Pane for a specific Tool](ProSnippets-Geoprocessing#open-the-geoprocessing-tool-pane-for-a-specific-tool)<br>
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
 * [Stop a feature class created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-feature-class-created-with-gp-from-automatically-adding-to-the-map)<br>
-* [GPExecuteToolFlags.AddToHistory will add the execution messages to Hisotry](ProSnippets-Geoprocessing#gpexecutetoolflagsaddtohistory-will-add-the-execution-messages-to-hisotry)<br>
+* [GPExecuteToolFlags.AddToHistory will add the execution messages to History](ProSnippets-Geoprocessing#gpexecutetoolflagsaddtohistory-will-add-the-execution-messages-to-history)<br>
 * [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
 * [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
 * [Pass parameter with multiple or complex input values](ProSnippets-Geoprocessing#how-to-pass-parameter-with-multiple-or-complex-input-values)<br>
+* [Pass native objects as parameter values to run geoprocessing tool](ProSnippets-Geoprocessing#how-to-pass-native-objects-as-parameter-values-to-run-geoprocessing-tool)<br>
+* [Access Geoprocessing History](ProSnippets-Geoprocessing#how-to-access-geoprocessing-history)<br>
+* [Use Geoprocessing public event](ProSnippets-Geoprocessing#how-to-use-geoprocessing-public-event)<br>
+
+#### [Parameter Value Array](ProSnippets-Geoprocessing#parameter-value-array)
+
+* [Add Geometry via MakeValueArray to GP Tool parameter lists](ProSnippets-Geoprocessing#add-geometry-via-makevaluearray-to-gp-tool-parameter-lists)<br>
 
 #### [Geoprocessing Options](ProSnippets-Geoprocessing#geoprocessing-options)
 
@@ -850,6 +926,8 @@ The following ProSnippets are available:
 * [Create Legend Patch Graphic](ProSnippets-Layouts#create-legend-patch-graphic)<br>
 * [Create Arrow Graphic](ProSnippets-Layouts#create-arrow-graphic)<br>
 * [Create Picture Graphic](ProSnippets-Layouts#create-picture-graphic)<br>
+* [Get Graphic Outline](ProSnippets-Layouts#get-graphic-outline)<br>
+* [Get Graphic Outline from Graphic Element](ProSnippets-Layouts#get-graphic-outline-from-graphic-element)<br>
 
 #### [Create Layout Graphic Elements](ProSnippets-Layouts#create-layout-graphic-elements)
 
@@ -914,7 +992,7 @@ The following ProSnippets are available:
 * [Creating empty group elements](ProSnippets-Layouts#creating-empty-group-elements)<br>
 * [Create a group element with elements](ProSnippets-Layouts#create-a-group-element-with-elements)<br>
 
-#### [Layout Elements  and  Selection](ProSnippets-Layouts#layout-elements--and--selection)
+#### [Layout Elements and Selection](ProSnippets-Layouts#layout-elements-and-selection)
 
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
 * [Find layout elements](ProSnippets-Layouts#find-layout-elements)<br>
@@ -950,6 +1028,11 @@ The following ProSnippets are available:
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
 
+#### [Layout Snapping](ProSnippets-Layouts#layout-snapping)
+
+* [Configure Snapping - Turn Snapping on or off](ProSnippets-Layouts#configure-snapping---turn-snapping-on-or-off)<br>
+* [Configure Snapping - Application SnapModes](ProSnippets-Layouts#configure-snapping---application-snapmodes)<br>
+
 #### [Layout Metadata](ProSnippets-Layouts#layout-metadata)
 
 * [Layout Metadata](ProSnippets-Layouts#layout-metadata)<br>
@@ -961,6 +1044,9 @@ The following ProSnippets are available:
 * [Zoom map frame to extent of a single layer](ProSnippets-Layouts#zoom-map-frame-to-extent-of-a-single-layer)<br>
 * [Change map frame extent to selected features in multiple layers](ProSnippets-Layouts#change-map-frame-extent-to-selected-features-in-multiple-layers)<br>
 * [Change map frame extent to single feature with 15 percent buffer](ProSnippets-Layouts#change-map-frame-extent-to-single-feature-with-15-percent-buffer)<br>
+* [Activate Map Frame](ProSnippets-Layouts#activate-map-frame)<br>
+* [Deactivate Map Frame](ProSnippets-Layouts#deactivate-map-frame)<br>
+* [Get the Activated Map Frame and MapView](ProSnippets-Layouts#get-the-activated-map-frame-and-mapview)<br>
 * [Translates a point in page coordinates to a point in map coordinates.](ProSnippets-Layouts#translates-a-point-in-page-coordinates-to-a-point-in-map-coordinates)<br>
 * [Translates a point in map coordinates to a point in page coordinates](ProSnippets-Layouts#translates-a-point-in-map-coordinates-to-a-point-in-page-coordinates)<br>
 
@@ -987,7 +1073,7 @@ The following ProSnippets are available:
 * [Get All Available Fonts](ProSnippets-Layouts#get-all-available-fonts)<br>
 * [Get TextAndGraphicsElementsOptions](ProSnippets-Layouts#get-textandgraphicselementsoptions)<br>
 * [Set TextAndGraphicsElementsOptions](ProSnippets-Layouts#set-textandgraphicselementsoptions)<br>
- 
+
 #### [MapFrame_Display_Constraints](ProSnippets-Layouts#mapframedisplayconstraints)
 
 * [SetAutoCameraNone](ProSnippets-Layouts#setautocameranone)<br>
@@ -1001,7 +1087,7 @@ The following ProSnippets are available:
 * [SetAutoCameraLinkedScale](ProSnippets-Layouts#setautocameralinkedscale)<br>
 * [SetAutoCameraLinkedMapSeriesShape](ProSnippets-Layouts#setautocameralinkedmapseriesshape)<br>
 * [SetAutoCameraLinkedMapSeriesCenter](ProSnippets-Layouts#setautocameralinkedmapseriescenter)<br>
-
+ 
 <!--
 #### Layouts-Reports Snippets
 -->
@@ -1099,6 +1185,10 @@ The following ProSnippets are available:
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
+* [Create Topology Layer using Topology dataset](ProSnippets-MapAuthoring#create-topology-layer-using-topology-dataset)<br>
+* [Create Catalog Layer using Uri to a Catalag Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalag-feature-class)<br>
+* [Create Catalog Layer using CatalogDataset](ProSnippets-MapAuthoring#create-catalog-layer-using-catalogdataset)<br>
 * [Add MapNotes to the active map](ProSnippets-MapAuthoring#add-mapnotes-to-the-active-map)<br>
 * [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
 * [Create a new SubTypeGroupLayer](ProSnippets-MapAuthoring#create-a-new-subtypegrouplayer)<br>
@@ -1219,6 +1309,13 @@ The following ProSnippets are available:
 * [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
 * [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
 
+#### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
+
+* [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
+* [Tranlate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#tranlate-from-selectionset-to-dictionary)<br>
+* [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
+* [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
+
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
@@ -1243,6 +1340,7 @@ The following ProSnippets are available:
 * [Set Current Map Device Location Options](ProSnippets-MapAuthoring#set-current-map-device-location-options)<br>
 * [Zoom/Pan The Map To The Most Recent Location](ProSnippets-MapAuthoring#zoompan-the-map-to-the-most-recent-location)<br>
 * [Add the Most Recent Location To A Graphics Layer](ProSnippets-MapAuthoring#add-the-most-recent-location-to-a-graphics-layer)<br>
+* [Set map view to always be centered on the device location](ProSnippets-MapAuthoring#set-map-view-to-always-be-centered-on-the-device-location)<br>
 * [Subscribe to Location Snapshot event](ProSnippets-MapAuthoring#subscribe-to-location-snapshot-event)<br>
 
 #### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
@@ -1320,6 +1418,18 @@ The following ProSnippets are available:
 * [Get the Annotation Text Graphic](ProSnippets-Annotation#get-the-annotation-text-graphic)<br>
 * [Get the Outline Geometry for an Annotation](ProSnippets-Annotation#get-the-outline-geometry-for-an-annotation)<br>
 * [Get the Mask Geometry for an Annotation](ProSnippets-Annotation#get-the-mask-geometry-for-an-annotation)<br>
+ 
+<!--
+#### MapAuthoring-Charts Snippets
+-->
+#### マップ オーサリング-チャート スニペット
+
+#### [Charts](ProSnippets-Charts#charts)
+
+* [Create a simple scatter plot](ProSnippets-Charts#create-a-simple-scatter-plot)<br>
+* [Create a line chart with custom time binning and style](ProSnippets-Charts#create-a-line-chart-with-custom-time-binning-and-style)<br>
+* [Create a histogram for every field of type Double](ProSnippets-Charts#create-a-histogram-for-every-field-of-type-double)<br>
+* [Create a multiseries bar chart](ProSnippets-Charts#create-a-multiseries-bar-chart)<br>
  
 <!--
 #### MapAuthoring-Labeling Snippets
@@ -1466,6 +1576,40 @@ The following ProSnippets are available:
 * [Select a layer and open its layer properties page](ProSnippets-MapExploration#select-a-layer-and-open-its-layer-properties-page)<br>
 * [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
 * [Display Table pane for Map Member](ProSnippets-MapExploration#display-table-pane-for-map-member)<br>
+
+#### [TableView](ProSnippets-MapExploration#tableview)
+
+* [Set Table ViewingMode](ProSnippets-MapExploration#set-table-viewingmode)<br>
+* [Set ZoomLevel](ProSnippets-MapExploration#set-zoomlevel)<br>
+* [Toggle Field Alias](ProSnippets-MapExploration#toggle-field-alias)<br>
+* [Toggle Subtype Descriptions](ProSnippets-MapExploration#toggle-subtype-descriptions)<br>
+* [Get the active row](ProSnippets-MapExploration#get-the-active-row)<br>
+* [Change the active row](ProSnippets-MapExploration#change-the-active-row)<br>
+* [Get the active object ID](ProSnippets-MapExploration#get-the-active-object-id)<br>
+* [Translate between rowIndex and objectID](ProSnippets-MapExploration#translate-between-rowindex-and-objectid)<br>
+* [Get selected rows  or row indexes](ProSnippets-MapExploration#get-selected-rows--or-row-indexes)<br>
+* [Change selected rows](ProSnippets-MapExploration#change-selected-rows)<br>
+* [Select all rows](ProSnippets-MapExploration#select-all-rows)<br>
+* [Toggle, Switch, Clear Selection](ProSnippets-MapExploration#toggle-switch-clear-selection)<br>
+* [Zoom or Pan To Selected Rows](ProSnippets-MapExploration#zoom-or-pan-to-selected-rows)<br>
+* [Delete Selected Rows](ProSnippets-MapExploration#delete-selected-rows)<br>
+* [Get highlighted row indexes](ProSnippets-MapExploration#get-highlighted-row-indexes)<br>
+* [Change highlighted rows](ProSnippets-MapExploration#change-highlighted-rows)<br>
+* [Toggle, Switch, Clear Highlights](ProSnippets-MapExploration#toggle-switch-clear-highlights)<br>
+* [Zoom or Pan To Highlighted Rows](ProSnippets-MapExploration#zoom-or-pan-to-highlighted-rows)<br>
+* [Delete Highlighted Rows](ProSnippets-MapExploration#delete-highlighted-rows)<br>
+* [Field Access](ProSnippets-MapExploration#field-access)<br>
+* [Get or set the Active Field](ProSnippets-MapExploration#get-or-set-the-active-field)<br>
+* [Select Fields](ProSnippets-MapExploration#select-fields)<br>
+* [Set Field Order](ProSnippets-MapExploration#set-field-order)<br>
+* [Show or Hide Fields](ProSnippets-MapExploration#show-or-hide-fields)<br>
+* [Freeze Fields](ProSnippets-MapExploration#freeze-fields)<br>
+* [Sort](ProSnippets-MapExploration#sort)<br>
+* [Find and Replace](ProSnippets-MapExploration#find-and-replace)<br>
+* [GoTo](ProSnippets-MapExploration#goto)<br>
+* [Refresh](ProSnippets-MapExploration#refresh)<br>
+* [Change table View caption](ProSnippets-MapExploration#change-table-view-caption)<br>
+* [Get TableView from table pane](ProSnippets-MapExploration#get-tableview-from-table-pane)<br>
 
 #### [Features](ProSnippets-MapExploration#features)
 
@@ -1618,6 +1762,7 @@ The following ProSnippets are available:
 ### ParcelFabric Snippets
 -->
 ### パーセル ファブリック スニペット
+* [Add a Parcel Layer to the map](ProSnippets-ParcelFabric#add-a-parcel-layer-to-the-map)<br>
 * [Get the active record](ProSnippets-ParcelFabric#get-the-active-record)<br>
 * [Set the active record](ProSnippets-ParcelFabric#set-the-active-record)<br>
 * [Create a new record](ProSnippets-ParcelFabric#create-a-new-record)<br>
@@ -1637,12 +1782,12 @@ The following ProSnippets are available:
 * [Get parcel type feature classes from the parcel fabric dataset](ProSnippets-ParcelFabric#get-parcel-type-feature-classes-from-the-parcel-fabric-dataset)<br>
 * [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
 * [Get parcel fabric from table](ProSnippets-ParcelFabric#get-parcel-fabric-from-table)<br>
+* [Check if layer is controlled by parcel fabric](ProSnippets-ParcelFabric#check-if-layer-is-controlled-by-parcel-fabric)<br>
  
 <!--
 ### Raster Snippets
 -->
 ### ラスター スニペット
-
 * [Open raster dataset in a folder](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
 * [Open raster dataset in a geodatabase](ProSnippets-Raster#open-raster-dataset-in-a-geodatabase)<br>
 * [Get the raster dataset definition from a raster dataset](ProSnippets-Raster#get-the-raster-dataset-definition-from-a-raster-dataset)<br>
@@ -1775,7 +1920,6 @@ The following ProSnippets are available:
 ### Tasks Snippets
 -->
 ### タスク スニペット
-
 * [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
 * [Open a Task File - .esriTasks file](ProSnippets-Tasks#open-a-task-file---esritasks-file)<br>
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
@@ -1790,17 +1934,23 @@ The following ProSnippets are available:
 ### WorkflowManager Snippets
 -->
 ### Workflow Manager スニペット
-
-* [Get managers objects](ProSnippets-WorkflowManager#how-to-get-managers-objects)<br>
-* [Get groups](ProSnippets-WorkflowManager#how-to-get-groups)<br>
-* [Get users](ProSnippets-WorkflowManager#how-to-get-users)<br>
-* [Get job types](ProSnippets-WorkflowManager#how-to-get-job-types)<br>
-* [Create a job](ProSnippets-WorkflowManager#how-to-create-a-job)<br>
-* [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
-* [Get a job associated with a map](ProSnippets-WorkflowManager#how-to-get-a-job-associated-with-a-map)<br>
-* [Close a job](ProSnippets-WorkflowManager#how-to-close-a-job)<br>
-* [Access job info and change it](ProSnippets-WorkflowManager#how-to-access-job-info-and-change-it)<br>
-* [Execute a step on a job](ProSnippets-WorkflowManager#how-to-execute-a-step-on-a-job)<br>
-* [Execute a Query](ProSnippets-WorkflowManager#how-to-execute-a-query)<br>
+* [Determine if there is an active Workflow Manager connection](ProSnippets-WorkflowManager#how-to-determine-if-there-is-an-active-workflow-manager-connection)<br>
+* [Get the Workflow Manager item Id](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-item-id)<br>
+* [Get the Workflow Manager server url](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-server-url)<br>
+* [Get the job Id associated with the active map view](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-the-active-map-view)<br>
+* [Get the job Id associated with a map](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-map)<br>
+ 
+#### WorkflowManager-WorkflowManagerClassic Snippets
+* [Get managers objects](ProSnippets-WorkflowManagerClassic#how-to-get-managers-objects)<br>
+* [Get groups](ProSnippets-WorkflowManagerClassic#how-to-get-groups)<br>
+* [Get users](ProSnippets-WorkflowManagerClassic#how-to-get-users)<br>
+* [Get job types](ProSnippets-WorkflowManagerClassic#how-to-get-job-types)<br>
+* [Create a job](ProSnippets-WorkflowManagerClassic#how-to-create-a-job)<br>
+* [Get a job](ProSnippets-WorkflowManagerClassic#how-to-get-a-job)<br>
+* [Get a job associated with a map](ProSnippets-WorkflowManagerClassic#how-to-get-a-job-associated-with-a-map)<br>
+* [Close a job](ProSnippets-WorkflowManagerClassic#how-to-close-a-job)<br>
+* [Access job info and change it](ProSnippets-WorkflowManagerClassic#how-to-access-job-info-and-change-it)<br>
+* [Execute a step on a job](ProSnippets-WorkflowManagerClassic#how-to-execute-a-step-on-a-job)<br>
+* [Execute a Query](ProSnippets-WorkflowManagerClassic#how-to-execute-a-query)<br>
  
 

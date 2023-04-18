@@ -8,19 +8,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/19/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!--
 **Prerequisite:** Before you can build your first add-in, you have to install ArcGIS Pro and the corresponding version of the ArcGIS Pro SDK on your development machine. For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).  
 -->
 **前提条件:** 初めてアドインをビルドする前に、ArcGIS Pro と対応するバージョンの ArcGIS Pro SDK を開発用マシンにインストールする必要があります。ArcGIS Pro SDK のインストール方法の詳細については、[Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net) のインストール手順に従ってください。  
-
-<!--
-**Note:** The process to create a new project has changed in Visual Studio 2019.  This guide shows the steps to create a new project using Visual Studio 2017.  To create a new project using Visual Studio 2019, refer to this link: [Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
--->
-**注:** Visual Studio 2019 では新規プロジェクトを作成する手順が変更されました。 このガイドでは、Visual Studio 2017 を使用して新規プロジェクトを作成する手順を説明します。 Visual Studio 2019 を使用して新規プロジェクトを作成するには、こちらのリンク（[Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)）を参照してください。
 
 **Step 1**
 
@@ -67,7 +62,7 @@ internal class Module1 : Module {
 
     private static Module1 _this = null;
 
-    /// <summary>
+	/// <summary>
     /// Retrieve the singleton instance to this module here
     /// </summary>
     public static Module1 Current => _this ?? = 
@@ -150,7 +145,7 @@ Visual Studio 内でプロジェクトに追加された Button1.cs という新
     protected override void OnClick() 
     {
       string uri = ArcGIS.Desktop.Core.Project.Current.URI;
-      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"Project uri {uri}");
+           ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"Project uri {uri}");
     }
  }
 ```

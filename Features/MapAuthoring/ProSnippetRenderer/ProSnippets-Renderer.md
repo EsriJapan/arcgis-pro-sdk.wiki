@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -711,30 +711,30 @@ internal static Task SimpleRendererLineFromStyeItem()
 ```cs
 internal static Task UniqueValueRendererAsync()
 {
-    //Check feature layer name
-    //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-    var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
-    if (featureLayer == null)
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
+  {
+          //construct unique value renderer definition                
+    UniqueValueRendererDefinition uvr = new
+             UniqueValueRendererDefinition()
     {
-      MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
-      return Task.FromResult(0);
-    }
-    return QueuedTask.Run(() =>
-    {                
-        //construct unique value renderer definition                
-        UniqueValueRendererDefinition uvr = new
-           UniqueValueRendererDefinition()
-        {
-            ValueFields = new List<string> { SDKHelpers.GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
-            ColorRamp = SDKHelpers.GetColorRamp(), //Specify color ramp
-        };
+      ValueFields = new List<string> { SDKHelpers.GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
+      ColorRamp = SDKHelpers.GetColorRamp(), //Specify color ramp
+    };
 
-        //Creates a "Renderer"
-        var cimRenderer = featureLayer.CreateRenderer(uvr);
+          //Creates a "Renderer"
+    var cimRenderer = featureLayer.CreateRenderer(uvr);
 
-        //Sets the renderer to the feature layer
-        featureLayer.SetRenderer(cimRenderer);
-    });
+          //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(cimRenderer);
+  });
 }
 ```
   

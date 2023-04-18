@@ -2,15 +2,9 @@
 
 ### ProSnippets: WorkflowManager
 
-* [Get managers objects](ProSnippets-WorkflowManager#how-to-get-managers-objects)<br>
-* [Get groups](ProSnippets-WorkflowManager#how-to-get-groups)<br>
-* [Get users](ProSnippets-WorkflowManager#how-to-get-users)<br>
-* [Get job types](ProSnippets-WorkflowManager#how-to-get-job-types)<br>
-* [Create a job](ProSnippets-WorkflowManager#how-to-create-a-job)<br>
-* [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
-* [Get a job associated with a map](ProSnippets-WorkflowManager#how-to-get-a-job-associated-with-a-map)<br>
-* [Close a job](ProSnippets-WorkflowManager#how-to-close-a-job)<br>
-* [Access job info and change it](ProSnippets-WorkflowManager#how-to-access-job-info-and-change-it)<br>
-* [Execute a step on a job](ProSnippets-WorkflowManager#how-to-execute-a-step-on-a-job)<br>
-* [Execute a Query](ProSnippets-WorkflowManager#how-to-execute-a-query)<br>
+* [Determine if there is an active Workflow Manager connection](ProSnippets-WorkflowManager#how-to-determine-if-there-is-an-active-workflow-manager-connection)<br>
+* [Get the Workflow Manager item Id](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-item-id)<br>
+* [Get the Workflow Manager server url](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-server-url)<br>
+* [Get the job Id associated with the active map view](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-the-active-map-view)<br>
+* [Get the job Id associated with a map](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-map)<br>
 

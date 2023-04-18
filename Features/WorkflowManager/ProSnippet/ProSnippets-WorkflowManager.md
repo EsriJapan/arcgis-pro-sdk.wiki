@@ -4,117 +4,45 @@ Language:              C#
 Subject:               WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-### How to get managers objects
+### How to determine if there is an active Workflow Manager connection
 ```cs
-// WorkflowModule.GetManager returns a manager of the type specified
-// keyword is currently just an empty string
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var configManager = wfCon.GetManager<ConfigurationManager>();
+// determine if there is an active Workflow Manager connection
+var isConnected = WorkflowClientModule.IsConnected;
 ```
   
-### How to get groups
+### How to get the Workflow Manager item Id
 ```cs
-// GetAllGroups returns a list of Workflow Manager groups
-var wfCon = await WorkflowModule.ConnectAsync();
-var configManager = wfCon.GetManager<ConfigurationManager>();
-var allGroups = configManager.GetAllGroups();
+// Get the Workflow Manager item Id
+var itemId = WorkflowClientModule.ItemId;
 ```
   
-### How to get users
+### How to get the Workflow Manager server url
 ```cs
-// GetAllUsers returns a list of Workflow Manager users
-var wfCon = await WorkflowModule.ConnectAsync();
-var configManager = wfCon.GetManager<ConfigurationManager>();
-var allUsers = configManager.GetAllUsers();
+// Get the Workflow Manager server url
+var serverUrl = WorkflowClientModule.ServerUrl;
 ```
   
-### How to get job types
+### How to get the job Id associated with the active map view
 ```cs
-// GetVisibleJobTypes returns a list of job types
-var wfCon = await WorkflowModule.ConnectAsync();
-var configManager = wfCon.GetManager<ConfigurationManager>();
-var jobTypes = configManager.GetVisibleJobTypes();
+// Get the job Id associated with the active map view
+var jobManager = WorkflowClientModule.JobsManager;
+var jobId = jobManager.GetJobId();
 ```
   
-### How to create a job
+### How to get the job Id associated with a map
 ```cs
-// CreateJob returns an ID of a new job
-// it is a passed a valid job type ID as an integer
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var jobID = jobManager.CreateNewJob(jobTypeID);
-```
-  
-### How to get a job
-```cs
-// GetJob returns an existing job
-// it is passed a valid job ID as an integer
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var job = jobManager.GetJob(jobID);
-```
-  
-### How to get a job associated with a map
-```cs
-// Get a job associated with the map
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var job = jobManager.GetJob(map);
-if (job != null)
-{
-  // Job found, do something with the job
-  var jobId = job.ID;
-}
-```
-  
-### How to close a job
-```cs
-// CloseJobs returns a list of closed job IDs
-// it is passed a list of job IDs to close
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var jobIDs = jobManager.CloseJobs(jobIdsToClose);
-```
-  
-### How to access job info and change it
-```cs
-// You can change many of the exposed properties of a job and then save them
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var job = jobManager.GetJob(jobID);
-job.Description = "This is a test";
-job.Save();
-```
-  
-### How to Execute a step on a job
-```cs
-// Gets the current step
-// checks to see if it can execute it
-// proceeds to do so if it can
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var job = jobManager.GetJob(jobID);
-string stepID = job.GetCurrentSteps().First();
-if (job.CanExecuteStep(stepID).Item1)
-  job.ExecuteStep(stepID);
-```
-  
-### How to execute a Query
-```cs
-// ExecuteQuery returns a query result
-// Its passed either an ID or a name
-var wfCon = await WorkflowModule.ConnectAsync();
-var jobManager = wfCon.GetManager<JobsManager>();
-var queryResultReturn = jobManager.ExecuteQuery("All Jobs");
+// Get the job Id associated with a map
+mapUri = "myMapUri"; // Get a reference to a map using the ArcGIS.Desktop.Mapping API (active view, project item, etc.)
+var jobManager = WorkflowClientModule.JobsManager;
+var jobId = jobManager.GetJobId(mapUri);
 ```
   
 

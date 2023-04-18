@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -23,6 +23,11 @@ Visual Studio: 2022
     * [2D Camera](#2d-camera)
     * [3D Camera](#3d-camera)
     * [Viewpoint](#viewpoint)
+ * [TableView](#tableview)
+    * [Object IDs and Row Indexes](#object-ids-and-row-indexes)
+    * [Selected and Highlighted Rows](#selected-and-highlighted-rows)
+    * [Table Fields](#table-fields)
+    * [ITablePane, ITablePaneEx, IExternalTablePane](#itablepane-itablepaneex-iexternaltablepane)
  * [MapTool](#maptool)
     * [Declaring a Map Tool](#declaring-a-map-tool)
     * [Using Conditions](#using-conditions)
@@ -73,6 +78,282 @@ In 3D, the camera defines its viewing location using X, Y, and Z. As with 2D, th
 
 ### Viewpoint
 You can use a camera to define either the coordinate you're looking from (the observer) or the position that you are looking at (the target) using the [Viewpoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11454.html) property. If you set the Viewpoint to LookFrom, the camera viewing location will be the coordinate of the observer. If you set the Viewpoint to LookAt, the camera viewing location will be the coordinate of the target. The camera returned from the map view's Camera property will always have a Viewpoint of LookAt.
+
+## TableView
+A table view is a view of a table or feature class.  Table views are the primary interface for displaying, selecting and editing data in a tabular fashion.  The [TableView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10813.html) class provides properties and methods to navigate and interact with the table. 
+
+There can be multiple table views open at a given time, but there can only be one active table view. The active table view will set the context for the ribbon and the Table of Contents. The instance of the active table view can be accessed via the static [Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11020.html) property on [TableView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10813.html). The active property will return null if there is no active table view. 
+
+![Table View](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViews.png)
+
+
+Typically a table view is linked to a layer or standalone table that is in a map. When visualized in this way use the [MapMember](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11157.html) property to obtain the underlying object.  However, a table view can also be linked to a table or featureclass directly from an external geodatabase (ie, the table or featureclass are not in the map).  In this case, the underlying object can be accessed with the [Item](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11156.html) property.  Use [ArcGIS.Desktop.Core.ItemFactory.CanGetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73603.html) and [ArcGIS.Desktop.Core.ItemFactory.GetDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73605.html) to retrieve the data.
+
+Here's an example of a table view displaying data from an external source. See how the context of the Table of Contents and ribbon are different from the above picture showing table views containing map data. 
+
+![External Table Views](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViewsExternal.png)
+
+The following snippet shows how to access the active table view. 
+
+```cs
+   // get the active table view
+   var activeTV = TableView.Active;   
+
+   // get the active map member 
+   var mm = activeTV.MapMember;
+
+   // it could be a feature layer
+   var fl = mm as FeatureLayer;
+   // or it could be a standalone table
+   var st = mm as StandaloneTable;
+
+   // if mapMember is null, then the data has come from an external source
+   // use TableView.Item
+   var item = activeTV.Item;
+```
+
+You can set the view mode (All records or Selected records) and zoom level of the table view with the [SetViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10972.html) and [SetZoomLevel](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10973.html) methods.  There are also properties to get the current [ViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11162.html) and [ZoomLevel](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11163.html) values. 
+
+```cs
+   // get the active table view
+   var tableView = TableView.Active;  
+   // set the zoom level
+   tableView.SetZoomLevel(200);
+
+   // toggle view mode
+   var vmode = tableView.ViewMode;
+   tableView.SetViewMode(
+      vmode == TableViewMode.eAllRecords ? TableViewMode.eSelectedRecords : TableViewMode.eAllRecords);
+
+```
+
+If you wish to show tabular data hosted on a dockpane or form, use the [TableControl](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#tablecontrol).  All the functionalities discussed in the sections below, apply to both the TableView and TableControl. 
+ 
+### Row Indexes and Object IDs
+Access to rows in the table view is typically achieved using the row index. You can find the active row index using the [ActiveRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11032.html) property. Navigate between rows by modifying the ActiveRowIndex property or by using the [BringIntoView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10839.html) function which also scrolls the table view to that row.   You can retrieve the object ID of a particular row by using the [GetObjectIdAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10917.html) method 
+
+In many cases however, you may only know the ObjectID of the row that you wish to make current. In this case, use the [GetRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10924.html) or [GetRowIndexAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10925.html) methods to determine the row index for a given ObjectID in the dataset and then use the ActiveRowIndex or BringIntoView function to set the row. 
+
+```cs
+   var tableView = TableView.Active;   
+   if (tableView != null)
+   {
+     // get the active rowindex
+     int rowIndex = tableView.ActiveRowIndex;
+     // get the active OID
+     long? OID = tableView.ActiveObjectId;
+     long newOID = -1;
+
+     // move to a different row
+     var newIndex = 10 + rowIndex;
+     await tableView.BringIntoView(newIndex);
+     newOID = await tableView.GetObjectIdAsync(newIndex);
+
+
+     // or move to a different row via objectID
+     newOID = OID.Value + 20;
+     var idx = await tableView.GetRowIndexAsync(newOID, true);
+     if (idx != -1)
+       await tableView.BringIntoView(idx);
+  }
+```
+
+### Selected and Highlighted Rows
+
+Selected rows are displayed in the table view with a cyan highlight. When the table view is in `Selected records` view mode, you can work with a subset of the selected records by highlighting records. Highlighted records appear yellow in both the table and the map or scene view. The benefit of being able to highlight records within a selection set is that you are identifying specific features from an already defined subgroup.  Note that selection is persisted but highlighting is not. That is, if you close and reopen the map, or change the selection, the highlighting is cleared, but the selection remains.
+
+There are numerous methods to manipulate the row selection using the TableView class.  You can select records by either object ID or row index using the [Select](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10944.html) method, or you can toggle the current row selection with the [ToggleRowSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10988.html) method.  Other options include [SwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10985.html), [SelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10945.html) or [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10847.html).   Each of these methods should be preceded in use by its corresponding CanXXX property  (for example [CanSelect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11078.html), [CanToggleRowSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11118.html), [CanSwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11115.html), [CanClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11042.html).  
+
+You can retrieve the set of selected records using either of the [GetSelectedObjectIds](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10933.html) or [GetSelectedRowIndexes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10934.html) methods. 
+
+See the following code snippet as an example. 
+
+```cs
+   var tv = TableView.Active;
+   if (tv == null)
+     return;
+
+   QueuedTask.Run(async () =>
+   {
+      // get the set of selected objectIDs 
+      var selOids = tv.GetSelectedObjectIds();
+      // get the set of selected row indexes
+      var selRows = tv.GetSelectedRowIndexes();
+
+      // add to the set of selected records
+      var newoids = new List<long>(selOids);
+      newoids.AddRange(new List<long>() { 10, 15, 17 });
+      tv.Select(newoids, true);
+
+      // or switch the current selection
+      if (tv.CanSwitchSelection)
+        tv.SwitchSelection();
+
+      // toggle the active rows selection
+      if (tv.CanToggleRowSelection)
+        tv.ToggleRowSelection();
+
+      // clear the selection
+      if (tv.CanClearSelection)
+        tv.ClearSelection();
+   });
+```
+
+Similar methods exist to manipulate and retrieve the highlighted records when the table view is in `Selected records` view mode.  Retrieve the highlighted records using [GetHighightedObjectIds](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10909.html). Use [CanHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11053.html), [Highlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10939.html), [CanToggleRowHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11117.html), [ToggleRowHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10987.html), [CanSwitchHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11114.html), [SwitchHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10984.html) or [CanClearHighlighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11034.html) and [ClearHighlighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10844.html) to modify the highlighted set. 
+
+```cs
+   var tv = TableView.Active;
+   if (tv == null)
+     return;
+
+   QueuedTask.Run(() =>
+   {
+      // highlighted records are only accessible when viewMode = selected records
+      if (tv.ViewMode == TableViewMode.eSelectedRecords)
+      {
+        // get list of current highlighted objectIDs
+        var highlightedObjectIDs = tv.GetHighlightedObjectIds();
+
+        // get list of current selected objectIDs
+        var selectedObjectIds = tv.GetSelectedObjectIds();
+        var idsToHighlight = new List<long>();
+
+        // add the first two selected objectIds to highlight
+        if (selectedObjectIds.Count >= 2)
+        {
+          idsToHighlight.Add(selectedObjectIds[0]);
+          idsToHighlight.Add(selectedObjectIds[1]);
+        }
+
+        // highlight
+        if (tv.CanHighlight)
+          tv.Highlight(idsToHighlight, true);
+
+        // or clear the highlight
+        //if (tv.CanClearHighlighted)
+        //  tv.ClearHighlighted();
+
+        // or switch the highlight of the active row
+        //if (tv.CanSwitchHighlight)
+        //  tv.SwitchHighlight();
+      }
+    });
+```
+
+Once you have a set of selected or highlighted records you can zoom or pan to those records using the [ZoomToSelected](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10995.html), [PanToSelected](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10941.html), [ZoomToHiglighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10990.html) or [PanToHighlighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10940.html) methods. Precede each of these methods with the appropriate CanXXX property to ensure that the action is valid. 
+
+```cs
+   var tv = TableView.Active;
+   if (tv == null)
+     return;
+     
+   if (tv.CanZoomToSelected)
+     tv.ZoomToSelected();
+
+```
+
+### Table Fields
+
+Specific fields in the table view can be accessed by [GetField](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10892.html) or a combination of [GetFieldIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10894.html) to obtain a field index followed by a GetField call (with that index).   The collection of fields in the table view can be retrieved with the [GetField**s**](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10902.html) method.
+
+Set the active field with the [SetActiveField](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10946.html) method using either the field index or the field name.  Retrieve the active field index using [ActiveFieldIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11025.html).
+
+The TableView class also has a number of methods and properties to allow you to alter the display by manipulating the table fields. Options include selecting fields, customize showing the field alias or field name, setting the field order, hiding fields, freezing fields (freezing fields means that the field column is aligned to the left of the table and kept visible as you scroll horizontally) or sorting the table.
+
+See the following snippets for examples of the above actions. 
+
+```cs
+   var tv = TableView.Active;
+   if (tv == null)
+      return;
+
+   // field access
+   var flds = tv.GetFields();
+   var fldIdx = tv.GetFieldIndex("STATE_NAME");
+   var fldDesc = tv.GetField(fldIdx);
+
+   var activeIdx = tv.ActiveFieldIndex;
+   tv.SetActiveField("STATE_NAME");
+
+ 
+   // select a set of fields
+   var selectedfields = tv.GetSelectedFields();
+   tv.SetSelectedFields(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+   selectedfields = tv.GetSelectedFields();
+
+
+   // hide fields
+   tv.ShowAllFields();
+   tv.SetHiddenFields(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+   // adds to hidden
+   tv.SetHiddenFields(new List<string> { "STATE_NAME" });
+
+
+   // sort fields
+   var dict = new Dictionary<string, FieldSortInfo>();
+   dict.Add("STATE_NAME", FieldSortInfo.Asc);
+   dict.Add("CITY_NAME", FieldSortInfo.Desc);
+   await tv.SortAsync(dict);
+
+
+   var fields = tv.GetFields();
+   tv.ResetFieldOrder();
+
+   var fldOrder = new List<string>();
+   fldOrder.Add("STATE_NAME");
+   fldOrder.Add("STATE_FIPS");
+   await tv.SetFieldOrderAsync(fldOrder);
+
+```
+
+### ITablePane, ITablePaneEx, IExternalTablePane
+
+As mentioned before, the table view can contain data that is either within the map or from an external source. Each view has a pane associated with it - for more information on panes see this [link](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#pane). 
+
+The table pane is represented by the following API interfaces; [ITablePane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18695.html), [ITablePaneEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11191.html) and [IExternalTablePane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11165.html) depending upon the data hosted in the view. 
+
+ITablePaneEx and IExternalTablePane were introduced at 3.1, ITablePane was an existing interface which provided a few customization methods.  Developers should use the ITablePaneEx and IExternalTablePane interfaces to obtain the TableView for access to the full set of table view capabilities. 
+
+```cs
+   // find all the table panes (table panes hosting map data)
+   var tablePanes = FrameworkApplication.Panes.OfType<ITablePane>();   
+   // find all the external table panes (table panes hosting external data)
+   var externalPanes = FrameworkApplication.Panes.OfType<IExternalTablePane>();
+
+   TableView tv = null;
+   var firstTablePane = tablePanes.FirstOrDefault();
+   var firstExternalTablePane = externalPanes.FirstOrDefault();
+   if (firstTablePane != null)
+   {
+     var firstTablePaneEx = firstTablePane as ITablePaneEx;
+     // change the caption
+     firstTablePaneEx.Caption = "My table pane";
+     tv = firstTablePaneEx.TableView;
+   }
+   else if (firstExternalTablePane != null)
+   {
+     firstExternalTablePane.Caption = "My table pane";
+     tv = firstExternalTablePane.TableView;
+   }
+
+   if (tv == null)
+     return;
+
+   // set the zoom level
+   tv.SetZoomLevel(200);
+
+   // set some frozen fields
+   var frozenFields = tv .GetFrozenFields();
+   if (!frozenFields.Contains("CITY_FIPS"))
+   {
+     await tv.ClearAllFrozenFieldsAsync();
+
+     await tv.SetFrozenFieldsAsync(new List<string> { "CITY_FIPS", "STATE_FIPS" });
+     // adds to frozen
+     await tv.SetFrozenFieldsAsync(new List<string> { "STATE_NAME" });
+   }
+
+```
 
 ## MapTool
 [ArcGIS.Desktop.Mapping.MapTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9984.html) is an abstract base class that provides a basic implementation of `ArcGIS.Desktop.Framework.Contracts.Tool` and represents a tool command used to perform interactive operations on a [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html). It provides virtual methods that can be overridden to perform actions when keyboard and mouse events occur in the map view. It also provides properties that can be set to configure the behavior of the tool, as well as methods that wrap common functions when interacting with the view. This base class will be used to create tools to interactively identify and select features in the view as well as when creating custom construction and editing tools. 
@@ -431,9 +712,12 @@ The static [TableControlCommands](https://pro.arcgis.com/en/pro-app/latest/sdk/a
   </Grid>
 ```
 
-The functionality exposed by the commands in TableControlCommands is also available as methods on the table control class itself.  For example there are [CanSwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76256.html) and [SwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76236.html), [CanClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76243.html) and [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76203.html), and [CanSelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76252.html) and [SelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76230.html) methods amongst others.  Use these within your ViewModel or code-behind if you need to combine them with additional functionalities. 
+The functionality exposed by the commands in TableControlCommands is also available as methods on the table control class itself.  For example there are [CanSwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76256.html) and [SwitchSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76236.html), [CanClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76243.html) and [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76203.html), and [CanSelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76252.html) and [SelectAll](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76230.html) methods amongst others.  Use these within your ViewModel or code-behind if you need to combine them with additional functionalities.  
 
-At ArcGIS Pro 2.9, you can also display the Go To UI using the [CanGoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76248.html) and [GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76226.html) methods in code or the static [TableControlCommands.GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76284.html) property in xaml.  Similarly the Find UI can be displayed via [CanFind](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76247.html) and [Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76207.html) methods in code or the static [TableControlCommands.Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76283.html) in xaml.  Note that only the Find UI can be displayed; the Find And Replace UI is not appropriate as the table control displays data in read-only mode.   
+Additional functionalities added at 3.1 allow access to manipulate the highlighted rows when the table is in Selected records mode. Use [CanHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10751.html) and [Highlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10728.html), [CanSwitchHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10759.html) and [SwitchHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10740.html), [CanToggleHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10763.html) and [ToggleRowHighlight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10741.html), 
+[CanClearHighlighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10746.html) and [ClearHighlighted](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10537.html).  Retrieve the set of highlighted rows with [GetHighlightedObjectIds](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10689.html)
+
+You can also display the Go To UI using the [CanGoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76248.html) and [GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76226.html) methods in code or the static [TableControlCommands.GoTo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76284.html) property in xaml.  Similarly the Find UI can be displayed via [CanFind](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76247.html) and [Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76207.html) methods in code or the static [TableControlCommands.Find](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76283.html) in xaml.  Note that only the Find UI can be displayed; the Find And Replace UI is not appropriate as the table control displays data in read-only mode.   
 
 Other important properties on the TableControl include [ViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76268.html) which allows you to toggle the control in either `All Records` or `Selected Records` mode; [ActiveFieldIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76240.html) which sets the active field of the TableControl, along with [ActiveRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76241.html) which sets the active row.
 
@@ -441,7 +725,9 @@ You can also customize the row or column context menus by binding to the [RowCon
 
 The [IsRowCountKnown](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76260.html) property determines if the control knows the row count of the data source. This read-only property can be used as a check before accessing the [RowCount](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76262.html) property or selecting all rows.
 
-The Table control primarily operates using row indexes. You can modify the current row by changing the [ActiveRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76241.html). Alternatively you can use the [BringIntoView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76201.html) method to modify the current row and ensure that the table also scrolls to that row.  In many cases however, you may only know the ObjectID of the row that you wish to make current. At ArcGIS Pro 2.9 you can use the [GetRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76221.html) or [GetRowIndexAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76222.html) methods to determine the row index for a given ObjectID in the dataset.  If you wish to know the ObjectID at a particular row index you can use the [GetObjectIdAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76219.html) method. 
+The Table control primarily operates using row indexes. You can modify the current row by changing the [ActiveRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76241.html). Alternatively you can use the [BringIntoView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76201.html) method to modify the current row and ensure that the table also scrolls to that row.  In many cases however, you may only know the ObjectID of the row that you wish to make current. Use the [GetRowIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76221.html) or [GetRowIndexAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76222.html) methods to determine the row index for a given ObjectID in the dataset.  If you wish to know the ObjectID at a particular row index you can use the [GetObjectIdAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76219.html) method. 
+
+At 3.1, you can also control field display by toggling between showing field alias or field name, hiding a set of fields, freezing fields, setting field order, or sorting the table. 
 
 The Table control raises a number of events which you can hook into to obtain information. Use [TableContentLoaded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76272.html) to determine when the table content has been loaded, [ActiveCellChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76270.html) to determine when the active cell has been changed or [SelectedRowsChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76271.html) to determine when the selected rows have changed. 
 

@@ -19,6 +19,18 @@
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close a project](ProSnippets-Content#close-a-project)<br>
 * [Add a new map to a project](ProSnippets-Content#how-to-add-a-new-map-to-a-project)<br>
+* [Get Recent Projects](ProSnippets-Content#get-recent-projects)<br>
+* [Clear Recent Projects](ProSnippets-Content#clear-recent-projects)<br>
+* [Remove a Recent Project](ProSnippets-Content#remove-a-recent-project)<br>
+* [Get Pinned Projects](ProSnippets-Content#get-pinned-projects)<br>
+* [Clear Pinned Projects](ProSnippets-Content#clear-pinned-projects)<br>
+* [Pin / UnPin Projects](ProSnippets-Content#pin--unpin-projects)<br>
+* [Get Recent Project Templates](ProSnippets-Content#get-recent-project-templates)<br>
+* [Clear Recent Project Templates](ProSnippets-Content#clear-recent-project-templates)<br>
+* [Remove a Recent Project Template](ProSnippets-Content#remove-a-recent-project-template)<br>
+* [Get Pinned Project Templates](ProSnippets-Content#get-pinned-project-templates)<br>
+* [Clear Pinned Project Templates](ProSnippets-Content#clear-pinned-project-templates)<br>
+* [Pin / UnPin Project Templates](ProSnippets-Content#pin--unpin-project-templates)<br>
 
 #### [Project Items](ProSnippets-Content#project-items)
 

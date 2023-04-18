@@ -1,14 +1,12 @@
 The editing functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Editing assembly. This assembly provides the framework to create and maintain your geographic data.
 
-ArcGIS.Desktop.Editing.dll
-  
 ```
 Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022 
-ArcGIS Pro:    3.0
+Date:          12/21/2022 
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -35,6 +33,8 @@ Visual Studio: 2022
      * [Edit Operation Callback Abort](#edit-operation-callback-abort)
    * [Layer Editability](#layer-editability)
  * [Feature Inspector and Working with Attributes](#feature-inspector-and-working-with-attributes)
+     * [Raster Fields](#raster-fields)
+     * [Blob Fields](#blob-fields)
      * [Editing Subtypes](#editing-subtypes)
  * [Row Templates](#row-templates)
    * [Accessing Templates](#accessing-templates)
@@ -59,9 +59,16 @@ Visual Studio: 2022
    * [Row Events](#row-events)
    * [Sketch Events](#sketch-events) 
  * [Sketch Feedback and Sketch Symbology](#sketch-feedback-and-sketch-symbology)
- * [Map Topology](#map-topology)
+ * [Customizing the Attributes Dockpane](#customizing-the-attributes-dockpane)
+   * [Adding Tabs](#adding-tabs)
+   * [Adding Commands to the Context Menu](#adding-commands-to-the-context-menu) 
+ * [Topology](#topology)
+   * [Topology Properties](#topology-properties)
+   * [Map Topology Graph](#map-topology-graph)
  * [UI controls](#ui-controls)
    * [Geometry Vertices](#geometry-vertices)
+   * [Inspector Grid](#inspector-grid)
+     * [Inspector Provider](#inspector-provider)
  * [Editing Options](#editing-options)
    * [Sketch Symbology Options](#sketch-symbology-options)
    * [Versioning Options](#versioning-options)
@@ -84,7 +91,7 @@ Tools allow you to interact with the display in some manner. They can be used to
 
 ### Sketch Tools ###
 
-Sketch tools are used to create an edit sketch in the display. The features intersecting with this sketch can then used as a basic for an editing operation. 
+Sketch tools are used to create a sketch in the display. The features intersecting with this sketch can then be used as a basic for an editing operation. 
 
 You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool. A MapTool can sketch feedback on the map when its `IsSketchTool` property is set to true. Use the `SketchType` property to specify what type of feedback you require.  Common values are `SketchGeometryType.Point`, `SketchGeometryType.Rectangle`, `SketchGeometryType.Line` or `SketchGeometryType.Polygon`. Other options include  `SketchGeometryType.Circle`, `SketchGeometryType.Ellipse`, or `SketchGeometryType.Lasso` amongst others.  
 
@@ -135,9 +142,11 @@ public CustomEditTool() {
 
 #### UseSelection ####
 
-Sketch Tools can make use of a property in their constructors called [UseSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10039.html). Generally speaking, UseSelection, when set *true*, marks a tool as needing a selection in order to operate. If a COTS tool is activated that requires a selection, and no features are selected, it automatically goes into select mode to allow you to select a feature before beginning the sketch. 
+Sketch Tools can make use of a property in their constructors called [UseSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10039.html). Generally speaking, UseSelection, when set *true*, marks a tool as needing a selection in order to operate. This requirement allows the tool to have two different modes; the normal sketch mode and an additional selection mode. The user is able to toggle the tool between sketch and select modes by holding down the SHIFT key.  When this occurs the sketch is suspended. Releasing the SHIFT key puts the tool back into sketch mode, restores the previous state of the sketch (and the sketch undo / redo stack) and allows you to resume sketching. 
 
-Custom tools can toggle between sketch and select modes by using the UseSelection property.  If a custom tool sets UseSelection = *true* it can be placed into select mode by holding down the SHIFT key. Releasing the SHIFT key puts the tool back into sketch mode and restores the previous state of the sketch (and the sketch undo / redo stack).  Note your SketchType must be `SketchGeometryType.Point`, `SketchGeometryType.Multipoint`, `SketchGeometryType.Line` or `SketchGeometryType.Polygon` in order to be able to toggle into select mode. No other SketchTypes support this behavior. 
+Note your SketchType must be SketchGeometryType.Point, SketchGeometryType.Multipoint, SketchGeometryType.Line or SketchGeometryType.Polygon in order to be able to toggle into select mode. No other SketchTypes support this behavior.
+
+Here's the constructor of a custom tool using the UseSelection property. This custom tool will be able to toggle between sketch and select modes when the user presses and holds the SHIFT key. 
 
 ```cs
 public CustomEditTool() {
@@ -154,11 +163,70 @@ public CustomEditTool() {
 
 *ActivateSelectAsync*
 
-Developers are not restricted to using the default SHIFT key behavior to toggle to select mode. If developers want to "manually" toggle their tools into select mode they can use [ActivateSelectAsync(bool activate)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9989.html) with activate = *true*. To go back to sketch mode, the tool must call ActivateSelectAsync with activate = *false*. With `UseSelection = true` set in the constructor, the previous state of the sketch will be restored, including the sketch undo/redo stack, when the tool is toggled back to sketch mode. If `UseSelection=false` (the default), the sketch is simply cleared and the tool operator begins sketching again.
+Sketch tools can also toggle between sketch and selection modes programmatically by using the [ActivateSelectAsync(bool activate)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9989.html) method. Calling ActivateSelectAsync with activate = *true* will toggle the tool into select mode. To go back to sketch mode, the tool must call ActivateSelectAsync with activate = *false*.  When the tool is toggled back to sketch mode, the previous state of the sketch will be restored, including the sketch undo/redo stack if `UseSelection = true` is set in the constructor. If `UseSelection=false` (the default), the sketch is simply cleared and the tool operator begins sketching again.
 
-Tools that choose to manually toggle between select mode and sketch mode via ActivateSelectAsync are advised to handle the SHIFT key to override its default behavior (if they have `UseSelection = true` set in their constructors). 
+Here's one example that illustrates the usage of ActivateSelectAsync:
+When a COTS tool is activated that requires a selection (that is it has UseSelection = true), and no features are selected, it automatically starts in select mode to ensure features are selected. Once a valid selection has been made by the user, the tool changes into sketch mode allowing a sketch to be made as per normal. The user is able to add additional features to the selection (if necessary) by holding down the SHIFT key which toggles the tool between sketch and select modes. Releasing the SHIFT key puts the tool back into sketch mode and restores the previous state of the sketch (and the sketch undo / redo stack). 
 
-Again, only SketchTypes of `SketchGeometryType.Point`, `SketchGeometryType.Multipoint`, `SketchGeometryType.Line` or `SketchGeometryType.Polygon` support this behavior. 
+Custom tools can duplicate this behavior using a combination of the UseSelection property and ActivateSelectAsync. The following code snippet shows an example of such a tool - it requires features from a line layer to be selected.  If no line features are selected the tool will start in select mode.  Examining the code we can see that the `UseSelection` property is set to true in the constructor.  The tool also overrides the `OnSelectionChangedAsync` method to check the selection. If no line features are selected, `ActivateSelectAsync(true)` is called to toggle the tool into select mode.  if line features exist in the selection, `ActivateSelectAsync(false)` is called to toggle the tool back into sketch mode.  The code uses an internal property to track the mode when the tool programmatically toggles between sketch and selection mode.  Additionally because UseSelection = *true*, the user can toggle between sketch and select modes to change the selection by holding down the SHIFT key.
+ 
+```cs
+  internal class MapTool_RequiresSelection : MapTool
+  {
+    private bool _inSelMode = false;
+    public MapTool_UseSelection_HotSelect()
+    {
+      IsSketchTool = true;
+      SketchType = SketchGeometryType.Line;
+      SketchOutputMode = SketchOutputMode.Map;
+
+      UseSelection = true;
+    }
+
+    protected override Task OnToolActivateAsync(bool active)
+    {
+      _inSelMode = false;
+
+      return base.OnToolActivateAsync(active);
+    }
+
+    protected override Task OnSelectionChangedAsync(MapSelectionChangedEventArgs args)
+    {
+      var sel = args.Selection;
+      var selDict = sel.ToDictionary<FeatureLayer>();
+      var lineLayers = selDict.Keys.Where(fl => fl.ShapeType == esriGeometryType.esriGeometryPolyline);
+
+      // if there's line layers in the selection, toggle back to sketch mode
+      if (lineLayers.Any())
+      {
+        if (_inSelMode)
+        {
+          this.ActivateSelectAsync(false);
+          _inSelMode = false;
+        }
+      }
+      else
+      {
+        if (!_inSelMode)
+        {
+          this.ActivateSelectAsync(true);
+          _inSelMode = true;
+        }
+      }
+
+      return base.OnSelectionChangedAsync(args);
+    }
+
+    protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+    {
+      return base.OnSketchCompleteAsync(geometry);
+    }
+  }
+```
+
+A second example that illustrates the usage of ActivateSelectAsync is to assign a different key to toggle between sketch and select modes rather than the default SHIFT key behavior.  If developers want to toggle their tools into select mode with another key they can use a combination of the OnToolKeyDown, OnToolKeyUp callbacks and the ActivateSelectAsync method. As before, use the ActivateSelectAsync method with activate = *true* to go to select mode. To go back to sketch mode, the tool must call ActivateSelectAsync with activate = *false*.  When the tool is toggled back to sketch mode, the previous state of the sketch will be restored, including the sketch undo/redo stack if `UseSelection = true` is set in the constructor. If `UseSelection = false` (the default), the sketch is simply cleared and the tool operator begins sketching again.
+
+Tools that choose to assign a different key to toggle between select mode and sketch mode via ActivateSelectAsync are also advised to handle the SHIFT key to override its default behavior. 
 
 The behavior of a custom tool with regards to UseSelection and ActivateSelectAsync is described in the table below:
 
@@ -170,7 +238,7 @@ The behavior of a custom tool with regards to UseSelection and ActivateSelectAsy
 <tr><td>False</td><td>Custom key</td><td>Manual. Use ActivateSelectAsync. Sketch cleared.</td></tr>
 </table>
 
-The following snippet shows an example implementation of ActivateSelectAsync in a custom tool. Notice how it handles the SHIFT key to prevent the base tool behavior from interfering. This tool is based on the code from the *DemoUseSelection* sample in the community samples.
+The following snippet shows an implementation of a custom tool that assigns a different key to toggle between select and sketch modes. Notice how it also handles the SHIFT key to prevent the base tool behavior from interfering. This tool is based on the code from the *DemoUseSelection* sample in the community samples.
 
 ```cs
 
@@ -318,8 +386,11 @@ Here is the default implementation of a construction tool provided by the Visual
       // Queue feature creation
       createOperation.Create(CurrentTemplate, geometry);
 
-      // Execute the operation
-      return createOperation.ExecuteAsync();
+      if (!createOperation.IsEmpty)
+      {
+        // Execute the operation
+        return createOperation.ExecuteAsync();
+      }
     }
   }
 ```
@@ -328,7 +399,7 @@ Here is the default implementation of a construction tool provided by the Visual
 
 Table Construction Tools are a special type of construction tool used to create rows in a standalone table.  By definition, a table does not have a geometry field, so a table construction tool by default does not sketch feedback on the map. It does however follow the tool pattern of being active or inactive and the construction tool pattern of being associated with a template type (specified by the categoryRefID attribute in the config.daml file).
 
-If you wish to build a custom tool to create a row in a standalone table, use the ArcGIS Pro Table Construction Tool template in Visual Studio.  The categoryRefID tag in the config.daml file defaults to the table category, and the constructor for the tool class has the IsSketchTool property set to false and the SketchType property set to None to reflect the default behavior of not sketching on the map.
+If you wish to build a custom tool to create a row in a standalone table, use the ArcGIS Pro Table Construction Tool template in Visual Studio.  The categoryRefID tag in the config.daml file defaults to the `esri_editing_construction_table` category. The constructor for the tool class has the `IsSketchTool` property set to false and the `SketchType` property set to None to reflect the default behavior of not sketching on the map.
 
 Here is the default implementation of a table construction tool
 
@@ -383,8 +454,11 @@ Here is the default implementation of a table construction tool
         // Queue feature creation
         createOperation.Create(CurrentTemplate, null);
 
-      // Execute the operation
-      return createOperation.ExecuteAsync();
+      if (!createOperation.IsEmpty)
+      {
+        // Execute the operation
+        return createOperation.ExecuteAsync();
+      }
     }
   }
 ```
@@ -509,7 +583,30 @@ Edit operations perform 3 key functions:
 
 All edits specified for a given edit operation instance are combined into a single "execute" (e.g. creation, modifying geometry and attributes, deleting features, etc.). Combining individual edits into a single execute improves performance over executing each edit individually. Edit operations can combine edits across different datasets in the same datastore or different datastores. Pro establishes and manages the edit sessions on all underlying datastores &#40;assuming long transaction semantics, more on this [here](#edit-operations-and-long-and-short-transactions)&#41;. All edits within all active edit sessions are saved or discarded together (when a user "saves" or "discards" edits on the Pro UI or via the API). At the conclusion of a save or discard, all existing edit sessions are closed and the undo/redo operation stack is cleared.
 
-If the underlying datastores on which the edits are being performed support undo/redo then the EditOperation adds an entry to Pro's Undo operation stack. If a single edit specified within the execute fails then _all_ edits in the edit operation will fail. The [ExecuteAsync and Execute](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9569.html) property is populated with an error description, if known. The value in the "ErrorMessage" property will be applicable to the first operation that failed. At the conclusion of the execute, the edit operation also ensures that any underlying layer and table caches are invalidated.
+If the underlying datastores on which the edits are being performed support undo/redo then the EditOperation adds an entry to Pro's Undo operation stack. Before you execute an edit operation, always check the IsEmpty property. If the edit operation will not make any changes to the database, resulting in the operation not being put on the operation stack, the IsEmpty property will return true. If IsEmpty returns true, the edit operation will fail if you try to execute it.
+
+If a single edit specified within the execute fails then _all_ edits in the edit operation will fail. The [ExecuteAsync and Execute](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9569.html) property is populated with an error description, if known. The value in the "ErrorMessage" property will be applicable to the first operation that failed. At the conclusion of the execute, the edit operation also ensures that any underlying layer and table caches are invalidated.
+
+Example:
+```c#
+  var op = new EditOperation();
+  op.Name = "Attribute edit";
+  var insp = new Inspector();
+  insp.Load(layer, oid);
+  insp["Name"] = "Attribute Edit";
+  assignIDEditOp.Modify(insp);
+  if (!op.IsEmpty){ 
+    var opSuccess = op.Execute(); 
+    if (!opSuccess)
+      return op.ErrorMessage;
+    else
+      return "Operation completed successfully.";
+  }
+  /*The 1st time you change the "Name" attribute's value to "Attribute Edit",
+   IsEmpty will return false. The 2nd time you try, the attribute value is already
+   "Attribute Edit" and there is no more change to be made and so IsEmpty will be true.
+   op.Execute() returns a boolean value to indicate if the operation succeeded(true) or not(false).*/
+```
 
 By default, the ordering of the EditOperation methods in your add-in code has no bearing on the order in which the edits are executed. Edits within an edit operation are executed in an arbitrary order though the [edit operation callback](#edit-operation-callback) is always executed last. For this reason, each edit specified in an edit operation instance must be independent of the other edits also specified. For example, a modify cannot depend on the completion of a create or a clip specified in the same edit operation nor on the completion of a move or rotate, and so on. If edits _are_ dependent on each other, then those operations must be _chained_ &#40;see [chaining edit operations](#chaining-edit-operations)&#41;.   
 
@@ -530,7 +627,13 @@ The first example shows 3 separate creates along with two feature updates (all i
   editOp.Modify(polyLayer3, 1, GeometryEngine.Instance.Buffer(boundary, distance * 2));
 
   //Execute the operations
-  editOp.ExecuteAsync();
+  if (!editOp.IsEmpty)
+  {
+    var result = editOp.ExecuteAsync();
+    if (!result)
+      var errorMessage = editOp.ErrorMessage;
+  }
+  
 ```
 
 The second example shows Clip, Split, and Planarize edits on a single feature also combined into a single edit operation.  The order of execution of the Clip, Split and Planarize functions is arbitrary and determined by the ArcGIS Pro Editing code:
@@ -547,11 +650,12 @@ The second example shows Clip, Split, and Planarize edits on a single feature al
    op.Planarize(featureLayer, new List<long>() { oid});
 
    //Execute them all together
-   await op.ExecuteAsync();
-
-   if (!op.IsSucceeded) {
+  if (!op.IsEmpty)
+  {
+    var result = await op.ExecuteAsync();
+    if (!result) //Can also use if (!op.IsSucceeded)
      //TODO: get the op.ErrorMessage, inform the user
-   }
+  }
 ```
 
 In the third example, a dictionary is being used to set attributes values for a new feature on creation:
@@ -574,10 +678,11 @@ In the third example, a dictionary is being used to set attributes values for a 
    var op = new EditOperation();
    op.Name = string.Format("Create {0}", polys.Name);
    op.Create(polyLayer, attributes);
-   await op.ExecuteAsync();
-
-   if (!op.IsSucceeded) {
-     //TODO: get the op.ErrorMessage, inform the user
+   if (!op.IsEmpty)
+   {
+     var result = await op.ExecuteAsync();
+     if (!result) //Can also use if (!op.IsSucceeded)
+      //TODO: get the op.ErrorMessage, inform the user
    }
 ```
 
@@ -615,15 +720,21 @@ The code snippet below illustrates this example of a chained edit linking the Mo
       }
     }
     
-    bool result = op1.Execute();
-    if (result)
+    if (!op1.IsEmpty)
     {
-      // create a chained operation from the first
-      var op2 = op1.CreateChainedOperation();   //we do NOT use "new"!
+      bool result = op1.Execute();
+      if (result)
+      {
+        // create a chained operation from the first
+        var op2 = op1.CreateChainedOperation();   //we do NOT use "new"!
 
-      op2.Split(layer, oid, splitLine);
-      op2.Execute();//The chained edit operation is executed
-      return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+        op2.Split(layer, oid, splitLine);
+        if(!op2.IsEmpty)
+        {
+          bool result2 = op2.Execute();//The chained edit operation is executed
+         return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+        }
+      }
     }
 
     return new Tuple<bool, string>(op1.IsSucceeded, op1.ErrorMessage);
@@ -638,7 +749,7 @@ The `EditOperation` class provides a series of [Create](https://pro.arcgis.com/e
 
 At 3.0, the number of Create overloads that return a RowToken was expanded. In addition, an [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27581.html) method overload was added that takes a RowToken as a parameter. 
 
-Here's a code snippet showing the creation of a feature and adding an attachment using the RowToken paradigm.  This executes as a single undo-able operation on the Undo/Redo stack.  Prio to 3.0, this workflow required the use of a chained EditOperation in order to execute as a single undo-able operation. 
+Here's a code snippet showing the creation of a feature and adding an attachment using the RowToken paradigm.  This executes as a single undo-able operation on the Undo/Redo stack.  Prior to 3.0, this workflow required the use of a chained EditOperation in order to execute as a single undo-able operation. 
 
 ```c#
    //create a feature and add an attachment as one operation.
@@ -650,9 +761,13 @@ Here's a code snippet showing the creation of a feature and adding an attachment
      var attachRowToken = editOpAttach.Create(this.CurrentTemplate, polygon);
      editOpAttach.AddAttachment(attachRowToken, @"c:\temp\image.jpg");
      
-     bool result = editOpAttach.Execute();
+     if (!op.IsEmpty)
+     {
+       bool result = editOpAttach.Execute();
 
-     // attachRowToken.ObjectID is populated after the operation executes
+       // attachRowToken.ObjectID is populated after the operation executes
+     }
+
    });
 
 ```
@@ -684,15 +799,21 @@ In this example, a utility pole and a transformer are created and associated wit
 
    editOp.Create(poleAttachment);
 
-   //Execute the EditOperation
-   editOp.ExecuteAsync();
+
+   if (!editOp.IsEmpty)
+   {
+     //Execute the EditOperation
+     var result = editOp.ExecuteAsync();
+     if (!result)
+       var errorMessage = editOp.ErrorMessage;
+   }
 ```
 Refer to [Utility Network Associations](ProConcepts-Utility-Network#associations) for more detail.
 
 
 ### Edit Operation ExecuteMode ###
 
-At 3.0, the [ExecuteMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76112.html) property was added to the EditOperation class. This allows the execution of the EditOperation methods to occur in the default order (determined by the ArcGIS Pro editing code) or to be executed in Sequential order; that is the order they are specified in your code. 
+As previously mentioned, the ordering of the EditOperation methods in your add-in code has no bearing on the order in which the edits are executed. Edits within an edit operation are executed in an arbitrary order determined by the ArcGIS Pro internal code. At 3.0, the [ExecuteMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76112.html) property was added to the EditOperation class to give additional flexibility. This property has two possible values; "Default" or "Sequential".  The first allows the execution of the EditOperation methods to occur in the default order (determined by the ArcGIS Pro editing code), the second ensures the methods are executed in sequential order; that is the order they are specified in your code. 
 
 Here is an example showing Clip, Split, and Planarize edits on a single feature combined into a single edit operation. In this snippet the order of execution of the Clip, Split and Planarize functions is sequential:
 
@@ -708,15 +829,19 @@ Here is an example showing Clip, Split, and Planarize edits on a single feature 
    op.Split(featureLayer, oid, cutLine);
    op.Planarize(featureLayer, new List<long>() { oid});
 
-   //Execute them all together
-   await op.ExecuteAsync();
+   if(!op.IsEmpty)
+   {
+     //Execute them all together
+     var result = await op.ExecuteAsync();
 
-   if (!op.IsSucceeded) {
-     //TODO: get the op.ErrorMessage, inform the user
+     if (!result) //Can also use if(!op.IsSucceeded) 
+     {
+       //TODO: get the op.ErrorMessage, inform the user
+     }
    }
 ```
 
-Here is the Modify and Split example (used previously in the Chaining Edit Operations section) using the ExecuteMode property to ensure the operation ordering. 
+Here is the Modify and Split example (used previously in the Chaining Edit Operations section) using the ExecuteMode property to ensure the Modify occurs before the Split. 
 
 ```c#
   // perform an edit and then a split as one operation.
@@ -742,9 +867,13 @@ Here is the Modify and Split example (used previously in the Chaining Edit Opera
     }
     
     op.Split(layer, oid, splitLine);
-    bool result = op.Execute();
-
-    return new Tuple<bool, string>(op.IsSucceeded, op.ErrorMessage);
+    if(!op.IsEmpty)
+    {
+      bool result = op.Execute();
+      return new Tuple<bool, string>(op.IsSucceeded, op.ErrorMessage);
+    }
+    else
+      return new Tuple<bool, string>(false, "The operation doesn't make any changes to the database so if executed it will fail.");
   });
 ```
 
@@ -784,7 +913,12 @@ The following example illustrates the general implementation pattern of EditOper
      //context.Invalidate(featLayer1.GetTable()); - simpler but less efficient
    }, featLayer1.GetTable(), non_versioned_table,...); //Pass as parameters the datasets 
                                               //and tables you will be editing
-   editOp.Execute();
+   if (!editOp.IsEmpty)
+   {
+     var result = editOp.Execute();
+     if (!result)
+       var errorMessage = editOp.ErrorMessage;
+   }
 ```
 
 When deleting features within a callback, call invalidate _before_ the feature delete.
@@ -809,7 +943,14 @@ Any undo-able edits will be rolled back, and the edit operation result from Exec
 
   var editOp = new EditOperation();
   editOp.Callback(Edits, dataset1, dataset2); //Nothing happens at the transaction level when this executes
-  await editOperation.ExecuteAsync();   //will return false if the callback is aborted
+  if (!editOp.IsEmpty)
+  {
+    var result = await editOp.ExecuteAsync();   //will return false if the callback is aborted
+    if (!result)
+      var errorMessage = editOp.ErrorMessage;
+  }
+  
+
 
   //The callback 'Edits'
   private void Edits(EditOperation.IEditContext context) {
@@ -837,13 +978,13 @@ For updating attribute values of features, a convenient utility class called [In
 1. Instantiate an inspector instance (`var inspector = new Inspector();`)
 2. Load (the attributes) of one or more features into the inspector (`inspector.Load(...)` or `inspector.LoadAsync(...)`). This will load joined data.
 3. Use indexer-style access (via the "[" and "]" brackets) by field index or name to set attribute values.
-4. Call `Inspector.ApplyAsync()` or use `EditOperation.Modify(inspector)` to apply the attribute updates to the set of features.
+4. Call `Inspector.ApplyAsync()` or use `EditOperation.Modify(inspector)` and `EditOperation.Execute` to apply the attribute updates to the set of features.
 
-The `Inspector.ApplyAsync()` method applies and saves the changes in one shot (there is _no_ undo). Whereas `EditOperation.Modify(inspector)` will apply the changes and add an undo operation to the Pro undo/redo stack on `EditOperation.Execute`.
+The `Inspector.ApplyAsync()` method applies and saves the changes in one shot.  Both the `Inspector.ApplyAsync` and `EditOperation.Execute` will add an item to the undo stack if the operation is successful. 
 
 Note: All features loaded into the inspector must be from the same feature layer. Only feature values that are _modified_ in the inspector are applied to the loaded feature(s). If tables are joined to the feature layer then the joined attributes are loaded also.
 
-In this example, the attributes for one feature are loaded and a name attribute is modified.
+Here's a simple example where a single feature is loaded into an Inspector and the NAME attribute is modified.
 
 ```c#
   var inspector = new Inspector();
@@ -853,14 +994,19 @@ In this example, the attributes for one feature are loaded and a name attribute 
   var op = new EditOperation();
   op.Name = string.Format("Modify Road {0}",oid) ;
   op.Modify(inspector);
-  await op.ExecuteAsync();
+  if (!op.IsEmpty)
+  {
+    var result = await op.ExecuteAsync();
+    if (!result)
+      var errorMessage = op.ErrorMessage;
+  }
 
   //Or instead of EditOperation
-  //await inspector.ApplyAsync(); //but no undo
+  //var result = await inspector.ApplyAsync(); 
 
 ```
 
-Feature geometry can be updated as well as attributes simply by setting the `"SHAPE"` field to the new geometry value.
+Feature geometry can be updated as well as attributes simply by using the `Inspector.Shape` property and setting it to the new geometry value.
 
 ```c#
   var poly = .... 
@@ -869,8 +1015,6 @@ Feature geometry can be updated as well as attributes simply by setting the `"SH
   inspector["NAME"] = "New name";
 
   inspector.Shape = poly;
-  //Or...where "SHAPE" is the name of the shape field
-  //inspector["SHAPE"] = poly;
 
   await inspector.ApplyAsync();
 ```
@@ -901,7 +1045,12 @@ if (first.Key != null)
       op.Name = string.Format("Updated {0} Zipcode to {1}",
                         kvp.Key.Name, zipcode);
       op.Modify(inspector);
-      await op.ExecuteAsync();
+      if(!op.IsEmpty)
+      {
+        var result = await op.ExecuteAsync();
+        if(!result)
+          var errorMessage = op.ErrorMessage;
+      }
     }
 }
 ```
@@ -961,9 +1110,119 @@ In this example a _set_ of features for a specified subtype are all loaded into 
         var op = new EditOperation();
         op.Name = "Change Subtype";
         op.Modify(inspector);
-        op.Execute();
-        return new Tuple<bool, string>(op.IsSucceeded, op.ErrorMessage);
+        if (!op.IsEmpty)
+        {
+          var result = op.Execute();
+          return new Tuple<bool, string>(result, op.ErrorMessage); //Can also use op.IsSucceeded instead of result
+        }
+        else
+          return new Tuple<bool, string>(false, "Operation makes no changes to the database so if executed it will fail.");
     });
+```
+
+#### Raster Fields ####
+
+Here's some examples for reading and writing raster fields using the Inspector. 
+
+```cs
+  // Read a raster from a raster field as an InteropBitmap
+  // the bitmap can then be used as an imagesource or written to disk
+  var insp = new Inspector();
+  insp.Load(layer, oid);
+  var ibmp = insp["Photo"] as System.Windows.Interop.InteropBitmap;
+```
+
+```cs
+  // Insert an image into a raster field
+  // Image will be written with no compression
+  var insp = new Inspector();
+  insp.Load(layer, oid);
+  insp["Photo"] = @"e:\temp\Hydrant.jpg";
+
+  var op = new EditOperation();
+  op.Name = "Raster Inspector";
+  op.Modify(insp);
+  if (op.IsEmpty)
+    return;
+
+  var result = op.Execute();
+```
+
+Use the following example if you wish to write a compressed image to a raster field. 
+
+```cs
+
+  QueuedTask.Run(() =>
+  {
+    // Open the raster dataset on disk and create a compressed raster value dataset object
+    var dataStore = new FileSystemDatastore(new FileSystemConnectionPath(new System.Uri(@"e:\temp"), FileSystemDatastoreType.Raster));
+    using (var fileRasterDataset = dataStore.OpenDataset<ArcGIS.Core.Data.Raster.RasterDataset>("Hydrant.jpg"))
+    {
+      var storageDef = new ArcGIS.Core.Data.Raster.RasterStorageDef();
+      storageDef.SetCompressionType(ArcGIS.Core.Data.Raster.RasterCompressionType.JPEG);
+      storageDef.SetCompressionQuality(90);
+
+      var rv = new ArcGIS.Core.Data.Raster.RasterValue();
+      rv.SetRasterDataset(fileRasterDataset);
+      rv.SetRasterStorageDef(storageDef);
+
+      var sel = MapView.Active.Map.GetSelection();
+
+      // insert a raster value object into the raster field
+      var insp = new Inspector();
+      insp.Load(layer, oid));
+      insp["Photo"] = rv;
+
+      var op = new EditOperation();
+      op.Name = "Raster Inspector";
+      op.Modify(insp);
+      if (op.isEmpty)
+        return;
+
+      var result = op.Execute();
+
+      ...
+    }
+  });
+
+```
+
+#### Blob Fields ####
+
+The following code example illustrates how to read and write blob fields using the Inspector.
+
+```cs
+   QueuedTask.Run(() =>
+   {
+     var insp = new Inspector();
+     insp.Load(layer, oid);
+
+     // read a blob field and save to a file
+     var msw = new MemoryStream();
+     msw = insp["Blobfield"] as MemoryStream;
+     using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+     {
+       msw.WriteTo(file);
+     }
+
+     // read file into memory stream
+     var msr = new MemoryStream();
+     using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
+     {
+       file.CopyTo(msr);
+     }
+
+     // put the memory stream in the blob field and save to feature
+     var op = new EditOperation();
+     op.Name = "Blob Inspector";
+     insp["Blobfield"] = msr;
+     op.Modify(insp);
+     if (op.isEmpty)
+        return;
+
+     var result = op.Execute();
+   });
+ 
 ```
 
 
@@ -1578,8 +1837,13 @@ In the case where features are created, modified, or deleted (whether directly o
   //Elsewhere, perform an edit
   editOp.Create(this.CurrentTemplate, geometry);
   // Execute the operation
-  editOp.ExecuteAsync(); //EditCompletedEvent fires when
-                         //ExecuteAsync has finished
+  if (!editOp.IsEmpty)
+  {
+    var result = editOp.ExecuteAsync(); //EditCompletedEvent fires when
+                                        //ExecuteAsync has finished
+    if (!result)
+      var errorMessage = op.ErrorMessage;
+  }
 
 ```
 
@@ -1819,11 +2083,13 @@ Here's another example of how to use the current operation within the row events
 
 There are a couple of important things to keep in mind when using the row events.  
 
-Firstly, any modifications performed within the row event handlers can also cause cascaded events to be generated. This can occur if you edit rows or features _other than the row participating in the current row event_ (passed to you via the `RowChangedEventArg.Row` property). A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). Make sure you have an exit condition to avoid infinite recursion.   For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, then consider tracking that row/feature's objectID to ignore the corresponding RowChangedEvent your attribute change will generate.  
+Any modifications performed within the row event handlers can also cause cascaded events to be generated. This can occur if you edit rows or features _other than the row participating in the current row event_ (passed to you via the `RowChangedEventArg.Row` property). A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). Make sure you have an exit condition to avoid infinite recursion.   For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, then consider tracking that row/feature's objectID to ignore the corresponding RowChangedEvent your attribute change will generate.  
 
-Additionally, do **not** dispose the row obtained from the RowChangedEventArgs. The same row object can be used for calling more than one event handler.
+Do **not** dispose the row obtained from the RowChangedEventArgs. The same row object can be used for calling more than one event handler.
 
-Finally with the RowChangedEventArgs.Operation property, note that you **cannot** chain or execute the running operation within the events.  Attempting to do so will cause exceptions to be thrown. 
+You **cannot** chain or execute the running operation (accessed from the RowChangedEventArgs.Operation property) within the events.  Attempting to do so will cause exceptions to be thrown. 
+
+Row events fire from the main CIM thread when the row is modified on the main CIM thread. In the situation where the row is modified by a Geoprocessing tool that is working on a background thread, information about the table which has subscribed to the event is unknown. When the edit happens on the background thread it cannot jump to the main CIM thread to fire the event, resulting in the event not getting fired.  
 
 ## Sketch Events
 
@@ -2014,12 +2280,321 @@ Of course, you can customize both the SketchSegment and the sketch feedback opti
 
 See the Sketch Symbology Options section for details on how to modify the sketch feedback vertex and segment application options for all tools rather than just for a custom tool. Note that any symbol modifications made in a custom tool will take precedence over those in the application options. 
 
-## Map Topology
-New at 3.0 is the ability to build and navigate the nodes and edges of a map topology using the Pro API. [Map Topology](https://pro.arcgis.com/en/pro-app/latest/help/data/topologies/introduction-to-editing-topology.htm) and geodatabase topology differ in the fact that a map topology operates on all features in the editable layers in a map, whereas a geodatabase topology limits topological editing to features participating in the rules of the topology. 
+## Customizing the Attributes Dockpane
 
-The topology consists of an ordered graph of topologically connected edges and nodes; an in-memory planar representation of the geometries participating in the topology. Edges define shared linear boundaries, and nodes define connectivity across endpoints and intersections. The topology graph can be traversed by iterating through the connectivity between the topology edges and topology nodes.
+### Adding Tabs
 
-Here's an example of building a topology graph using the extent of the MapView by calling [MapView.BuildMapTopologyGraph()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76352.html).
+The Attributes dockpane in ArcGIS Pro displays information for the selected features in a feature layer or selected rows in a standalone table.  This information is displayed in a series of tabs in the lower half of the dockpane. Examples of these tabs are the Attributes and Geometry tabs. 
+
+![attributesPane.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/attributesPane.png "Attributes Dockpane")
+
+At 3.1, the Attributes dockpane can be extended to display a custom tab. In the screenshot below, a tab called "Custom" has been added to the Attributes dockpane. In this example, the tab displays the name of the selected feature. 
+
+![CustomTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customtab.png "Custom Tab")
+
+The following development process outlines how to achieve this special behavior.
+
+#### Step 1: Implement the AttributeTabEmbeddableControl class
+The `AttributeTabEmbeddableControl` represents the control that will be hosted by the custom tab. This class has a collection of properties and methods that can be overridden to create content and behavior in the custom tab for each selected row or feature. 
+
+In an add-in, implement an [ArcGIS.Desktop.Editing.Attributes.AttributeTabEmbeddableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14633.html). This is similar to the Visual Studio EmbeddableControl template and uses MVVM (Model View - View Model) design. The class that inherits from the `AttributeTabEmbeddableControl` will be the "View Model" for the custom tab. This class will contain the business logic needed for the custom UI. The UserControl (.xaml and code behind file .xaml.cs) will contain the UI elements to be displayed in the custom tab.
+
+The table below illustrates some of the important members that can be overridden while implementing the `AttributeTabEmbeddableControl` class.
+
+| Member| Description| 
+| ------------- |:-------------|
+| Applies() method     |Gets if this control (and it's tab) apply to this MapMember. The default value is false.| 
+| IsDefault property     |Gets if the tab is the default tab displayed when a row is selected in the Attribute treeview. Default value is false.| 
+| SupportsMultiples property |Gets if this control (and it's tab) support selection of multiple rows in the Attribute treeview. Default value is false.  |
+|LoadFromFeaturesAsync() method|Called when attributes from one or more rows have been loaded into the Inspector|
+
+As mentioned in the table above, the return value of the `Applies()` callback determines if the new custom tab should be displayed for a specific MapMember. For example, in your workflow, you might want to only display the custom tab for point feature layers in a map. Within the Applies callback, test if the geometry of the MapMember is a point feature layer.  If it is a point feature layer, return true, otherwise return false. The code snippet below illustrates how to use the Applies callback to refine the subset of MapMembers that display the custom tab.
+
+```cs
+        public  override bool Applies(MapMember mapMember)
+        {
+            var featureLayer = mapMember as FeatureLayer;
+            if (featureLayer == null) return false;
+            bool isPointMM = false;
+            QueuedTask.Run(() =>
+            {
+                var featureLayer = mapMember as FeatureLayer;
+                if (featureLayer != null)
+                {
+                    if (featureLayer.ShapeType == esriGeometryType.esriGeometryPoint)
+                        isPointMM = true;
+                }                
+            });
+            return isPointMM;
+        }
+```
+
+Here is a code snippet of the complete implementation of a class that derives from `AttributeTabEmbeddableControl` class.
+
+```cs
+internal class CustomAttributeTabViewModel : AttributeTabEmbeddableControl
+{
+  public CustomAttributeTabViewModel(XElement options, bool canChangeOptions) : base(options, canChangeOptions) { }
+
+   /// <summary>
+   /// Does this control (and it's parent tab) apply to this MapMember.  Default is false. 
+   /// </summary>
+   /// <param name="mapMember"></param>
+   /// <returns>
+   /// If the return value is false, a custom tab containing this control will not be displayed 
+   /// when a row from Mapmember is highlighted in the attributes treeview. 
+   /// </returns>
+   public  override bool Applies(MapMember mapMember)
+   {
+         var featureLayer = mapMember as FeatureLayer;
+         if (featureLayer == null) return false;            
+
+         return true;
+   }
+
+   /// <summary>
+   /// Is the parent tab default.  Default is false.
+   /// </summary>
+   public override bool IsDefault => false;
+
+   /// <summary>
+   /// Does this control (and it's parent tab) support selection of multiple rows in the Attribute treeview.
+   /// Default is false.
+   /// </summary>
+   public override bool SupportsMultiples => base.SupportsMultiples;
+
+   public async override Task LoadFromFeaturesAsync()
+   {
+        var inspector = Inspector;
+        //Get the name field of the selected feature/row
+        Name = inspector["NAME"].ToString();            
+   }
+
+   /// <summary>
+   /// Text to be displayed in the Custom tab.
+   /// In this example, the NAME field of the selected feature will be displayed.
+   /// </summary>
+   private string _name;
+   public string Name
+   {
+       get => _name;
+       set => SetProperty(ref _name, value, () => Name);
+    }   
+}
+```
+
+
+#### Step 2: Register the instance of AttributeTabEmbeddableControl with the “esri_editing_AttributeTabs” category
+
+The custom class that derives from `AttributeTabEmbeddableControl` must be registered with the `esri_editing_AttributeTabs` categories. This registration is done in the config.daml file of your add-in. Here is a code snippet of the DAML. 
+
+```xml
+ <categories>
+    <updateCategory refID="esri_editing_AttributeTabs">
+      <insertComponent id="CustomAttributeTab_CustomAttributeTab" className="CustomAttributeTabViewModel">
+        <content guid="{f019fd26-4824-45d8-9788-2a0746973b31}" className="CustomAttributeTabView" />
+      </insertComponent>
+    </updateCategory>
+  </categories>
+```
+
+In the daml code snippet above, note the component id "CustomAttributeTab_CustomAttributeTab" assigned to the "insertComponent" element. The className attribute is set to the custom class that derives from the `AttributeTabEmbeddableControl` (step 1).  
+
+Within the "Content" element, note the guid attribute. A unique guid value is set for this attribute. This is the "Extension ID".  More information on this unique guid will be covered in the step 3 below. Along with the guid attribute, the content element also has a className attribute. This attribute's value is set to the user control class (defined in the xaml file) that contains the UI elements.  
+
+Using the config.daml, you can also configure the location of the custom tab in relation to Pro's tabs such as Attributes, Geometry, Attachments, etc. To do so, set the `placeWith` attribute in the content element to any one of these values listed below. Use the "insert" attribute to determine if the custom tab should come "before" or "after" the specified Pro tab.
+
+* "esri_editing_AttributeTabAttributes" 
+* "esri_editing_AttributeTabRelationship"
+* "esri_editing_AttributeTabGeometry"
+* "esri_editing_AttributeTabAnnotation"
+* "esri_editing_AttributeTabAttachments"
+* "esri_editing_AttributeTabAssociations"
+* "esri_editing_AttributeTabDimensions"
+
+The code snippet below shows how to insert a custom tab before Pro's Geometry tab.
+```xml
+ <categories>
+    <updateCategory refID="esri_editing_AttributeTabs">
+      <insertComponent ....
+         <content guid="XXX"... placeWith="esri_editing_AttributeTabGeometry" insert="before" />
+        </insertComponent>
+    </updateCategory>
+```
+
+![customTabLocation.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customTabLocation.png "Custom Tab Location")
+
+#### Step 3: Register the table(s) and feature class with a unique guid
+
+Creating a custom tab in the Attributes dockpane for a feature layer or a table is a special behavior. Registering an extension id (guid) with a table allows it to participate in **this** special behavior. In a separate administrative process, or within a separate add-in, register the table(s) or feature classes which are to show the custom tab with the guid (i.e. "extension id") referenced in step 2 above. To register the table with the unique guid, use the `AddActivationExtension` method. Pass in the guid as a parameter to this method. The guid passed to `AddActivationExtension` method must match the guid that is set in the `guid` attribute in the content element in the config.daml. (Step 2 above).
+
+Here is a code snippet to register the table or feature class with the unique guid used in our sample.
+
+```cs
+//note: These methods must be called on the Main CIM Thread. Use QueuedTask.Run.
+var fc = featureLayer.GetFeatureClass();                    
+Guid myExtension = new Guid("{f019fd26-4824-45d8-9788-2a0746973b31}");
+fc.AddActivationExtension(myExtension);
+```
+
+After following these steps, the custom tab will appear in the Attributes dockpane when a feature or row from the registered feature class or table has been highlighted in the treeview and it meets the criteria (if any) in the Applies method. 
+
+#### Additional Notes
+The following are **Important notes** regarding registering guids against a table or feature class. 
+
+* Any number of extension ids can be added to a table or feature class. 
+* Adding an extension id will limit the backward compatibility of the given table/feature class to ArcGIS Pro 3.1.  This means the given table or feature class cannot be used or referenced within ArcGIS Pro 3.0 or earlier.
+* As with all properties that change the minimum client version, removing all activation extension ids will re-compute the minimum required client version. So removing activation extensions potentially allows older clients to open the table (depending on what other Geodatabase functionality is enabled on the table). Refer to [RemoveActivationExtension](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14653.html)
+* Activation extension ids are supported on registered classes in Enterprise, File, Mobile and on ArcObjects Feature Service geodatabases.
+* Calling AddActivationExtension when the table is being edited will fail.
+* Use the [GetActivationExtensions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14651.html) method to get the readonly list of extension ids (guids) registered with the table or feature class.
+
+There is one additional **Important note**  regarding adding custom tabs to the Attributes dockpane. 
+
+* Although multiple extension ids can be registered to a single table or feature class and each of these extension ids has an AttributeTabEmbeddableControl component defined (in the config.daml), only one of the registered components will be added as a custom tab in the attributes dockpane.   That is; only ONE custom tab can be displayed in the Attributes dockpane for a feature class or table. 
+
+
+### Adding Commands to the Context Menu
+
+The process of adding a command to a context menu requires two steps:
+ * a new ArcGIS Pro Button needs to be created. 
+ * the context menu needs to be updated with the new command inserted into the appropriate location. 
+
+In the case of adding a new command to the context menu of the treeview part of the Attributes dockpane, multiple context menus need to be updated as each context menu applies to different scenarios.  The context menu DAML Ids used in the treeview part of the Attributes dockpane are:
+ 
+- `esri_editing_Attributes_FeatureContextMenu` - displayed when a feature is right-clicked
+- `esri_editing_Attributes_NonFeatureRowContextMenu` - displayed when a row from a table is right-clicked
+- `esri_editing_Attributes_LayerContextMenu` - displayed when a layer is right-clicked
+- `esri_editing_Attributes_TableContextMenu` - displayed when a table is right-clicked
+
+Here's a screenshot of a custom button added to the `esri_editing_Attributes_FeatureContextMenu`.
+
+![AttributesContextMenu](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/AttributesContextMenu.png "Attributes context Menu")
+
+When writing a command that is to be inserted into a context menu, the typical pattern is to use the [FrameworkApplication.ContextMenuDataContext](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10164.html) method to obtain a representation of the item that was clicked on;  that is the context. Sometimes it is possible to cast this context directly to an API object. For example, when inserting a command into the `esri_mapping_mapContextMenu` menu (displayed when a map is right-clicked in the Table of Contents), the context is the [Map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11850.html) object.
+
+In other situations, the context has to be retrieved using a different methodology; that is the internal object representing the context is responsible for translating some parts of it's data into an API class. Programmatically this is achieved by using the [FrameworkApplication.ContextMenuDataContextAs<T>](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14704.html) method. 
+
+The Attributes dockpane uses this second methodology to obtain it's context which is either a MapMember and object ID (when a single row is right clicked) or a MapMember and a set of object IDs (when the MapMember is right clicked or a set of rows are right-clicked). Both of these scenarios are represented by the [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) class.  Retrieving the context can be written as follows:
+
+```cs
+ var sSet = FrameworkApplication.ContextMenuDataContextAs<SelectionSet>();
+```
+
+Here's a complete code snippet illustrating how to obtain the context as a SelectionSet; the OnClick method of the button performs a Delete operation. 
+```cs
+   protected override async void OnClick()
+   {
+     await QueuedTask.Run(async () =>
+     {
+       var sSet = FrameworkApplication.ContextMenuDataContextAs<SelectionSet>();
+       if (sSet == null)
+         return;
+
+       int count = sSet.Count;
+       if (count == 0)
+         return;
+
+       var op = new EditOperation();
+       op.Name = "Delete context";
+       op.Delete(sSet);
+       await op.ExecuteAsync();
+     });
+   }
+```
+
+In addition to the code, the context menu also needs to be updated in the daml. You can achieve this by updating the Editing module and modifying the following set of menus as appropriate. 
+
+```xaml
+    <updateModule refID="esri_editing_EditingModule">
+      <menus>
+        <updateMenu refID="esri_editing_Attributes_FeatureContextMenu">
+          <insertButton refID="_31_editing_AttributesContextMenu_MyButton" insert="after"  
+                        placeWith="esri_editing_Attributes_DeleteSelectionContextMenuItem" />
+        </updateMenu>
+        <updateMenu refID="esri_editing_Attributes_NonFeatureRowContextMenu">
+          <insertButton refID="_31_editing_AttributesContextMenu_MyButton" insert="after"
+                        placeWith="esri_editing_Attributes_DeleteSelectionContextMenuItem" />
+        </updateMenu>
+        <updateMenu refID="esri_editing_Attributes_LayerContextMenu">
+          <insertButton refID="_31_editing_AttributesContextMenu_MyButton" insert="after" 
+                        placeWith="esri_editing_Attributes_DeleteSelectionContextMenuItem" />
+        </updateMenu>
+        <updateMenu refID="esri_editing_Attributes_TableContextMenu">
+          <insertButton refID="_31_editing_AttributesContextMenu_MyButton" insert="after" 
+                        placeWith="esri_editing_Attributes_DeleteSelectionContextMenuItem" />
+        </updateMenu>
+      </menus>
+    </updateModule>
+```
+
+## Topology
+
+### Topology Properties
+Introduced at 3.1 are a number of classes that represent topology properties.  [TopologyProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14623.html) is the abstract base class. Deriving from this are the [GeodatabaseTopologyProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14551.html), [MapTopologyProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14602.html) and [NoTopologyProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14616.html) classes. 
+
+These classes represent the topological editing options shown in the Topology dropdown on the Edit tab as shown below. Note that topological editing only applies to 2D non-stereo maps. 
+
+![TopologyProperties](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/TopologyProperties.png "Topology")
+
+Extension methods on the Map class can be used to interact with these topology property classes. Use [GetAvailableTopologiesAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14668.html) to retrieve the set of topologies present in the current map or [GetTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14669.html) to retrieve a specific topology by name. 
+
+The active topology properties can be retrieved using [GetActiveTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api)reference/topic14665.html).  Set the map topology as active using the combination of [CanSetMapTopology](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14658.html) and [SetMapTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14698.html) or set a specific geodatabase topology as active by [CanSetActiveTopology](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14655.html) and [SetActiveTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14675.html).  Set the active topology to "No topology" using the [CanClearTopology](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14654.html) and [ClearTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14661.html) methods. 
+
+Here are some snippets illustrating the methods referenced above. 
+
+```cs
+    var map = MapView.Active.Map;
+
+    // get the active/current topology set for the map
+    var activeTopology = await map.GetActiveTopologyAsync();
+    var isMapTopology = activeTopologyProperties is MapTopologyProperties;
+    var isGdbTopology = activeTopologyProperties is GeodatabaseTopologyProperties;
+    var isNoTopology = activeTopologyProperties is NoTopologyProperties;
+
+
+    //Get a list of all the available topologies for the map
+    var availableTopologies = await map.GetAvailableTopologiesAsync();
+    var gdbTopologies = availableTopologies.OfType<GeodatabaseTopologyProperties>();
+    var mapTopologies = availableTopologies.OfType<MapTopologyProperties>();
+
+
+    // get the GeodatabaseTopologyProperties specified by name
+    var topoProperties = await map.GetTopologyAsync("TopologyName") as GeodatabaseTopologyProperties;
+    var workspace = topoProperties.WorkspaceName;
+    var topoLayer = topoProperties.TopologyLayer;
+    var clusterTolerance = topoProperties.ClusterTolerance;
+
+
+    // set the "TopologyName" to be the active topology
+    if (map.CanSetActiveTopology("TopologyName"))
+    {
+        //Set the active topology for the map using the topology name
+        await map.SetActiveTopologyAsync("TopologyName");
+    }
+
+
+    // set the MapTopology active
+    if (map.CanSetMapTopology())
+    {
+        await map.SetMapTopologyAsync();
+    }
+
+
+    // set the "NoTopology" option as active
+    if (map.CanClearTopology())
+    {
+        await map.ClearTopologyAsync();
+    }
+```
+
+### Map Topology Graph
+
+A topology graph is an ordered graph of topologically connected edges and nodes; an in-memory planar representation of the geometries participating in the topology. Edges define shared linear boundaries, and nodes define connectivity across endpoints and intersections. The topology graph can be traversed by iterating through the connectivity between the topology edges and topology nodes.
+
+[Map Topology](https://pro.arcgis.com/en/pro-app/latest/help/data/topologies/introduction-to-editing-topology.htm) and geodatabase topology differ in the fact that a map topology operates on all features in the editable layers in a map, whereas a geodatabase topology limits topological editing to features participating in the rules of the topology. 
+
+Build a map topology graph using the extent of the MapView by calling [MapView.BuildMapTopologyGraph()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76352.html).
 
 ```cs
   private async Task BuildGraphWithActiveView()
@@ -2051,8 +2626,8 @@ Here's an example of building a topology graph using the extent of the MapView b
 
 Note that the lifetime of the TopologyGraph is scoped to that of the client callback itself. Once the execution flow has returned from the callback, the TopologyGraph object will be disposed, and attempting to use the TopologyGraph object outside of the callback scope will raise an ArcGIS.Core.ObjectDisconnectedException.
 
-
-Here's an example of navigating the topology graph to find features linked to a specific feature. 
+Once you have the topology graph, navigate the nodes and edges to find features linked to specific features. 
+ 
 ```cs
   private Task FindLinkedFeatures(Feature feature)
   {
@@ -2086,7 +2661,6 @@ Here's an example of navigating the topology graph to find features linked to a 
 ```
 
 You can find a sample related to map topology graphs [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/MapTopologyGraph).
-
 
 ## UI controls
 
@@ -2149,6 +2723,234 @@ The SketchLayer property in the associated (dockpane) view model is defined as:
 A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
 
 
+### Inspector Grid
+
+A UI for displaying the field names and values of a row or set of rows in a grid-like manner can be achieved using the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) class. Create the inspector in the normal manner and then use the [CreateEmbeddableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9701.html) method to obtain a View and ViewModel pair.  Bind the View to a ContentPresenter on a dockpane or WPF control.  Finally, use the `Inspector.Load `(or `Inspector.LoadAsync`) methods to see the attributes for the row or rows loaded.
+
+Here is some sample code for how to achieve this. 
+
+```cs
+   private EmbeddableControl _inspectorViewModel = null;
+   private UserControl _inspectorView = null;
+   private Inspector _inspector = null;
+
+   /// <summary>
+   /// Create the inspector and inspector grid.
+   /// </summary>
+   private void CreateControl()
+   {
+      // if inspector already exists, don't create it again
+      if (_inspector!= null)
+        return;
+
+      // create a new instance for the inspector
+      _inspector= new Inspector();
+   
+      // create an embeddable control from the inspector class
+      var icontrol = _inspector.CreateEmbeddableControl();
+
+      // get view and viewmodel from the inspector
+      InspectorViewModel = icontrol.Item1;
+      InspectorView = icontrol.Item2;
+   }
+
+   /// <summary>
+   /// Access to the view model of the inspector
+   /// </summary>
+   public EmbeddableControl InspectorViewModel
+   {
+      get => _inspectorViewModel; 
+      set
+      {
+         if (value != null)
+         {
+            _inspectorViewModel = value;
+            // open
+            _inspectorViewModel.OpenAsync();
+
+         }
+         else if (_inspectorViewModel != null)
+         {
+            // close the before nulling
+            _inspectorViewModel.CloseAsync();
+            _inspectorViewModel = value;
+         }
+         NotifyPropertyChanged(nameof(InspectorViewModel));
+      }
+   }
+
+   /// <summary>
+   /// Property for the inspector UI.
+   /// </summary>
+   public UserControl InspectorView
+   {
+      get => _inspectorView; }
+      set => SetProperty(ref _inspectorView, value); }
+   }
+
+   /// <summary>
+   /// Create and load the inspector grid.
+   /// </summary>
+   public void LoadInspector()
+   {
+      // find the first layer in the map
+      var layer = MapView.Active.Map.GetLayersAsFlattenedList().FirstOrDefault();
+      if (layer == null)
+        return;
+
+      // create the control
+      CreateControl();
+      // load a feature
+      LoadInspector(layer, 1);
+   }
+
+   /// <summary>
+   /// Loads a single row into the inspector.
+   /// </summary>
+   public void LoadInspector(MapMember mapMember, long oid)
+   {
+      if (_inspector== null)
+        return;
+
+      _inspector.LoadAsync(mapMember, oid);
+   }
+```
+
+```xaml
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    ... 
+
+    <ContentPresenter Grid.Row="1" Content="{Binding InspectorView}"></ContentPresenter>
+  </Grid>
+```
+
+![InspectorEmbeddableControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/InspectorEmbeddableControl.png "Inspector Grid")
+
+A more complete sample using the Inspector as an embeddable control within a MapTool can be found at [InspectorTool](../../arcgis-pro-sdk-community-samples/tree/master/Editing/InspectorTool).
+
+#### Inspector Provider ####
+
+From ArcGIS Pro 3.1 onwards, you can use the [InspectorProvider](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10294.html) to create a more customized version of the inspector grid. The `InspectorProvider` allows you to decide which fields are displayed, editable and highlighted, what order fields are displayed in, along with providing custom validation and overriding field name display. 
+
+First, define a class which derives from `InspectorProvider` to specify the customization details.  Then instantiate that class and use the [Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10300.html) method to obtain an `Inspector`.  Once the Inspector exists use the previously outlined `CreateEmbeddableControl` method to obtain the View and ViewModel pair. 
+
+
+Here is an example of a custom inspector provider:
+```cs
+
+    public class MyProvider : InspectorProvider
+    {
+        private System.Guid guid = System.Guid.NewGuid();
+        internal MyProvider()
+        {
+        }
+        public override System.Guid SharedFieldColumnSizeID()
+        {
+            return guid;
+        }
+
+        public override string CustomName(Attribute attr)
+        {
+            //Giving a custom name to be displayed for the field FeatureID
+            if (attr.FieldName == "FeatureID")
+                return "Feature Identification";
+
+            return attr.FieldName;
+        }
+        public override bool? IsVisible(Attribute attr)
+        {
+            //The field FontStyle will not be visible
+            if (attr.FieldName == "FontStyle")
+                return false;
+
+            return true;
+        }
+        public override bool? IsEditable(Attribute attr)
+        {
+            //The field DateField will not be editable
+            if (attr.FieldName == "DateField")
+                return false;
+
+            return true;
+        }
+        public override bool? IsHighlighted(Attribute attr)
+        {
+            //ZOrder field will be highlighted in the feature inspector grid
+            if (attr.FieldName == "ZOrder")
+                return true;
+
+            return false;
+        }
+
+        public override IEnumerable<Attribute> AttributesOrder(IEnumerable<Attribute> attrs)
+        {
+            //Reverse the order of display
+            var newList = new List<Attribute>();
+            foreach (var attr in attrs)
+            {
+                newList.Insert(0, attr);
+            }
+            return newList;
+        }
+
+        public override bool? IsDirty(Attribute attr)
+        {
+            //The field will not be marked dirty for FeatureID if you enter the value -1
+            if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "-1"))
+                return false;
+
+            return base.IsDirty(attr);
+        }
+
+        public override IEnumerable<ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError> Validate(Attribute attr)
+        {
+            var errors = new List<ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError>();
+
+            if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "2"))
+                errors.Add(ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError.Create("Value not allowed", ArcGIS.Desktop.Editing.Attributes.Severity.Low));
+
+            if ((attr.FieldName == "FeatureID") && (attr.CurrentValue.ToString() == "-1"))
+                errors.Add(ArcGIS.Desktop.Editing.Attributes.Attribute.ValidationError.Create("Invalid value", ArcGIS.Desktop.Editing.Attributes.Severity.High));
+
+            return errors;
+        }
+    }
+```
+
+And a snippet showing how to instantiate the custom provider, obtain the Inspector and create the embeddable control. 
+
+```
+    // instantiate the custom provider
+    var provider = new MyProvider();
+    // otain an inspector
+    Inspector _featureInspector = provider.Create();
+    //Create the embeddable control from the inspector class to display on the pane
+    var icontrol = _featureInspector.CreateEmbeddableControl();
+
+    ... 
+
+
+    // load the inspector with a row
+    await _featureInspector.LoadAsync(layer, oid);
+
+    // when accessing the attributes, the custom provider settings are honored
+    var attribute = _featureInspector.Where(a => a.FieldName == "FontStyle").FirstOrDefault();
+    var visibility = attribute.IsVisible; // Will return false
+
+    attribute = _featureInspector.Where(a => a.FieldName == "DateField").FirstOrDefault();
+    var editability = attribute.IsEditable; // Will return false
+
+    attribute = _featureInspector.Where(a => a.FieldName == "ZOrder").FirstOrDefault();
+    var highlighted = attribute.IsHighlighted; // Will return true
+      
+```
+
 ## Editing Options
 
 Editing options corresponding to the editing options on the Pro options UI are available in the API via the static `ApplicationOptions.EditingOptions` property - refer to [ProConcepts Content - ApplicationOptions](ProConcepts-Content-and-Items#application-options) for more information. The available options include:
@@ -2157,105 +2959,122 @@ Editing options corresponding to the editing options on the Pro options UI are a
 //Gets and sets the application editing options.
 public class EditingOptions
 {
-  //Gets and sets whether the dialog to confirm deletes is displayed.
+  // Gets and sets whether the dialog to confirm deletes is displayed.
   public bool ShowDeleteDialog { get; set; }
-  //Gets and sets the sketch behavior on a touch pad (click + drag vs click-drag-click)
+  // Gets and sets the sketch behavior on a touch pad (click + drag vs click-drag-click)
   public bool DragSketch { get; set; }
-  //Gets and sets whether dynamic constraints are displayed in the map
+  // Gets and sets whether dynamic constraints are displayed in the map
   public bool ShowDynamicConstraints { get; set; }
-  //Gets and sets whether Deflection is the default direction constraint. Set to
-  //false for Absolute to be the default direction constraint.
+  // Gets and sets whether Deflection is the default direction constraint. Set to
+  // false for Absolute to be the default direction constraint.
   public bool IsDeflectionDefaultDirectionConstraint { get; set; }
-  //Gets and sets whether Direction is the default constraint for input mode. Set
-  //to false for Distance to be the default constraint for input mode.
+  // Gets and sets whether Direction is the default constraint for input mode. Set
+  // to false for Distance to be the default constraint for input mode.
   public bool IsDirectionDefaultInputConstraint { get; set; }
-  //Gets and sets whether the editing toolbar is visible.
+  // Gets and sets whether the editing toolbar is visible.
   public bool ShowEditingToolbar { get; set; }
   //Gets and sets the editing toolbar position.
   public ToolbarPosition ToolbarPosition { get; set; }
-  //Gets and sets the editing toolbar size.
+  // Gets and sets the editing toolbar size.
   public ToolbarSize ToolbarSize { get; set; }
-  //Gets and sets whether the Escape key is enabled as a shortcut to cancel the 
-  //active tool in Stereo maps.
+  // Gets and sets whether the Escape key is enabled as a shortcut to cancel the 
+  // active tool in Stereo maps.
   public bool EnableStereoEscape { get; set; }
-  //Gets and sets whether the editing toolbar is magnified.
+  // Gets and sets whether the editing toolbar is magnified.
   public bool MagnifyToolbar { get; set; }
-  //Gets and sets whether edits are to be automatically saved.
+  // Gets and sets whether edits are to be automatically saved.
   public bool AutomaticallySaveEdits { get; set; }
-  //Gets and sets whether edits are to be saved by time or operation when 
-  //ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true.
+  // Gets and sets whether edits are to be saved by time or operation when 
+  // ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true.
   public bool AutoSaveByTime { get; set; }
-  //Gets and sets the time interval (in minutes) after which edits will be saved
-  //if ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true and 
-  //ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is true.
+  // Gets and sets the time interval (in minutes) after which edits will be saved
+  // if ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true and 
+  // ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is true.
   public int SaveEditsInterval { get; set; }
-  //Gets and sets the number of operations after which edits will be saved if 
-  //ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits
-  //is true and ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is false.
+  // Gets and sets the number of operations after which edits will be saved if 
+  // ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits
+  // is true and ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is false.
   public int SaveEditsOperations { get; set; }
-  //Gets and sets whether edits are saved when saving project.
+  // Gets and sets whether edits are saved when saving project.
   public bool SaveEditsOnProjectSave { get; set; }
-  //Gets and sets whether the dialog to confirm save edits is displayed.
+  // Gets and sets whether the dialog to confirm save edits is displayed.
   public bool ShowSaveEditsDialog { get; set; }
-  //Gets and sets whether the dialog to confirm discard edits is displayed.
+  // Gets and sets whether the dialog to confirm discard edits is displayed.
   public bool ShowDiscardEditsDialog { get; set; }
-  //Gets and sets whether editing can be enabled and disabled from the Edit tab.
+  // Gets and sets whether editing can be enabled and disabled from the Edit tab.
   public bool EnableEditingFromEditTab { get; set; }
-  //Gets and sets whether the active editing tool is deactivated when saving or 
-  //discarding edits.
+  // Gets and sets whether the active editing tool is deactivated when saving or 
+  // discarding edits.
   public bool DeactivateToolOnSaveOrDiscard { get; set; }
-  //Gets and sets whether newly added layers are editable by default.
+  // Gets and sets whether newly added layers are editable by default.
   public bool NewLayersEditable { get; set; }
-  //Gets and sets whether double-click is enabled as a shortcut for Finish when 
-  //sketching.
+  // Gets and sets whether double-click is enabled as a shortcut for Finish when 
+  // sketching.
   public bool FinishSketchOnDoubleClick { get; set; }
-  //Gets and sets whether vertex editing is allowed while sketching.
+  // Gets and sets whether vertex editing is allowed while sketching.
   public bool AllowVertexEditingWhileSketching { get; set; }
-  //Gets and sets whether a warning is displayed when subtypes are changed.
+  // Gets and sets whether a warning is displayed when subtypes are changed.
   public bool WarnOnSubtypeChange { get; set; }
-  //Gets and sets whether default values are initialized on a subtype change.
+  // Gets and sets whether default values are initialized on a subtype change.
   public bool InitializeDefaultValuesOnSubtypeChange { get; set; }
-  //Gets and sets the uncommitted attribute edits setting.
+  // Gets and sets the uncommitted attribute edits setting.
   public UncommitedEditMode UncommitedAttributeEdits { get; set; }
-  //Gets and sets whether attribute validation is enforced.
+  // Gets and sets whether attribute validation is enforced.
   public bool EnforceAttributeValidation { get; set; }
-  //Gets and sets whether topology is stretched proportionately when moving a 
-  //topology element.
+  // Gets and sets whether topology is stretched proportionately when moving a 
+  // topology element.
   public bool StretchTopology { get; set; }
-  //Gets and sets the uncommitted geometry edits setting.
+  // Gets and sets the uncommitted geometry edits setting.
   public UncommitedEditMode UncommitedGeometryEdits { get; set; }
-  //Gets and sets if Move tool is to be activated after all paste operations.
+  // Gets and sets if Move tool is to be activated after all paste operations.
   public bool ActivateMoveAfterPaste { get; set; }
-  //Gets and sets whether feature symbology is displayed in the sketch.
+  // Gets and sets whether feature symbology is displayed in the sketch.
   public bool ShowFeatureSketchSymbology { get; set; }
-  //Gets and sets whether geometry is stretched proportionately when moving a vertex.
+  // Gets and sets whether geometry is stretched proportionately when moving a vertex.
   public bool StretchGeometry { get; set; }
-  //Determines if the segment sketch symbol can be set.
 
 
+  // Gets and sets whether feature linked annotation automatically follows 
+  // linked line features.
+  public bool AutomaticallyFollowLinkedLineFeatures
+  // Gets and sets whether feature linked annotation automatically follows 
+  // linked polygon features.
+  public bool AutomaticallyFollowLinkedPolygonFeatures
+  // Gets and sets whether feature linked annotation uses placement properties 
+  // defined in the annotation class.
+  public bool UseAnnotationPlacementProperties
+  // Gets and sets the feature linked annotation follow mode. This describes 
+  // how new annotation aligns to the line or boundary feature it is following.
+  public AnnotationFollowMode AnnotationFollowMode
+  // Gets and sets the feature linked annotation placement mode for new annotation 
+  // relative to the direction of the line or boundary feature it is following.
+  public AnnotationPlacementMode AnnotationPlacementMode
+
+
+  // Determines if the segment sketch symbol can be set.
   public bool CanSetSegmentSymbolOptions(SegmentSymbolOptions segmentSymbol);
-  //Determines if the vertex sketch symbol can be set.
+  // Determines if the vertex sketch symbol can be set.
   public bool CanSetVertexSymbolOptions(VertexSymbolType symbolType, 
                          VertexSymbolOptions vertexSymbol);
 
-  //Gets the default segment sketching symbol information. This method must be called
-  //on the MCT. Use QueuedTask.Run.
+  // Gets the default segment sketching symbol information. This method must be called
+  // on the MCT. Use QueuedTask.Run.
   public SegmentSymbolOptions GetDefaultSegmentSymbolOptions();
-  //Gets the default symbol information for a vertex while sketching. This method
-  //must be called on the MCT. Use QueuedTask.Run.
+  // Gets the default symbol information for a vertex while sketching. This method
+  // must be called on the MCT. Use QueuedTask.Run.
   public VertexSymbolOptions GetDefaultVertexSymbolOptions(VertexSymbolType symbolType);
 
-  //Gets the segment sketching symbol information. This method must be called on
-  //the MCT. Use QueuedTask.Run.
+  // Gets the segment sketching symbol information. This method must be called on
+  // the MCT. Use QueuedTask.Run.
   public SegmentSymbolOptions GetSegmentSymbolOptions();
-  //Gets the symbol for a vertex while sketching. This method must be called on the
-  //MCT. Use QueuedTask.Run.
+  // Gets the symbol for a vertex while sketching. This method must be called on the
+  // MCT. Use QueuedTask.Run.
   public VertexSymbolOptions GetVertexSymbolOptions(VertexSymbolType symbolType);
-  //Sets the segment sketch symbol. This method must be called on the MCT. 
-  //Use QueuedTask.Run.
+  // Sets the segment sketch symbol. This method must be called on the MCT. 
+  // Use QueuedTask.Run.
   public void SetSegmentSymbolOptions(SegmentSymbolOptions segmentSymbol);
-  //Sets the symbol for a vertex while sketching. This method must be called on the
-  //MCT. Use QueuedTask.Run.
+  // Sets the symbol for a vertex while sketching. This method must be called on the
+  // MCT. Use QueuedTask.Run.
   public void SetVertexSymbolOptions(VertexSymbolType symbolType, 
                        VertexSymbolOptions vertexSymbol);
 }

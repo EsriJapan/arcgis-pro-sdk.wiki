@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/28/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -25,7 +25,7 @@ When designing WPF based user interfaces ready for globalization, consider these
 
 Write your UI in XAML and avoid creating UI in code. When you create your UI by using XAML, you expose it through built-in localization APIs. Avoid using absolute positions and fixed sizes to lay out content; instead, use relative or automatic sizing. Use SizeToContent and and keep widths and heights set to Auto. Avoid using Canvas to lay out UIs. Use Grid and its size sharing feature. Provide extra space in margins because localized text often requires more space. Extra space allows for possible overhanging characters. Enable TextWrapping on TextBlock to avoid clipping. Use standard numeric and date/time formats instead of custom formatting. For example: 
 
-```cs
+```c#
  //Currency ‘C’
  double amount = 123.456;
  amount.ToString("C", CultureInfo.CreateSpecificCulture("en-US")) ---> $123.46
@@ -33,10 +33,11 @@ Write your UI in XAML and avoid creating UI in code. When you create your UI by 
 
  //Date "d"
  DateTime dt = new DateTime(2017, 3, 9, 16, 5, 7, 123);
- dt.ToString("{0:d}") ---> 3/9/2017 (en-US)
- dt.ToString("{0:d}") ---> 9/3/2017 (fr-FR)
+ dt.ToString("{0:d}") //---> 3/9/2017 (en-US)
+ dt.ToString("{0:d}") //---> 9/3/2017 (fr-FR)
  // date separator in german culture is "." (so "/" changes to ".")
- dt.ToString("{0:d}") ---> 9.3.2017 (de-DE)
+ dt.ToString("{0:d}") //---> 9.3.2017 (de-DE)
+ ...
 ```
 
 There are various ways to implement localization in WPF (see [Globalization and Localization in WPF – Some thoughts][2] for a detailed discussion on some of the methods). 

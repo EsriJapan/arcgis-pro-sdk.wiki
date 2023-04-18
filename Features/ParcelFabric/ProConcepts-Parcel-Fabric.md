@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/07/2022
-ArcGIS Pro:    3.0
+Date:          01/18/2023
+ArcGIS Pro:    3.1
 Visual Studio: 2022  
 ```  
   
@@ -25,6 +25,7 @@ Visual Studio: 2022
   * [Topology](#topology)
   * [ParcelTypeInfo](#parceltypeinfo)
 * [Parcel layer](#parcel-layer)
+* [COGO-enabled lines](#cogo-enabled-lines)
 * [Extension methods](#extension-methods)
 * [Parcel editing concepts](#parcel-editing-concepts)
   * [Record driven workflows and the Active Record](#record-driven-workflows-and-the-active-record) 
@@ -47,7 +48,7 @@ Visual Studio: 2022
 
 * [Updating parcels](#updating-parcels)
   * [Assign selected parcel features to the active record](#assign-selected-parcel-features-to-the-active-record)
-  * [History: setting parcels historic or current](#history:-setting-parcels-historic-or-current)  
+  * [History-set parcels historic or current](#history--set-parcels-historic-or-current)  
   * [Change parcel types](#change-parcel-types)
   * [Shrink parcels to seeds](#shrink-parcels-to-seeds)
 
@@ -165,8 +166,27 @@ foreach (var info in typeInfo)
 ```
 
 # Parcel layer
-Only one parcel layer can be added to a map view. Attempting to add a second parcel layer to a map view through the user interface or through code is prevented by the system, and an error is returned. Hence there can be a reliable expectation that there will only be one fabric layer in the map view. Consequently the following line of code is reliable for accessing the parcel layer.
-
+Only one parcel layer can be added to a map view. Attempting to add a second parcel layer to a map view through the user interface or through code is prevented by the system, and an error is returned. The following code adds a parcel fabric to the active map view:
+```C#
+protected async override void OnClick()
+{
+  string path = @"C:\MyTestData\MyFileGeodatabase.gdb\MyFeatureDS\MyFabric";
+  await QueuedTask.Run(() =>
+  {
+    var lyrCreateParams = new ParcelLayerCreationParams(new Uri(path));
+    try
+    {
+      var parcelLayer = LayerFactory.Instance.CreateLayer<Layer>(
+        lyrCreateParams, MapView.Active.Map);
+    }
+    catch (Exception ex)
+    {
+      MessageBox.Show(ex.Message, "Add Parcel Fabric Layer"); 
+    }
+  });
+}
+```
+Hence there is a reasonable expectation that there will only be one fabric layer in the map view. Consequently the following line of code is reliable for accessing the parcel layer.
 ```C#
 var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 ```
@@ -179,21 +199,25 @@ ParcelFabric parcelFabric = myParcelFabricLayer.GetParcelFabric();
 The feature layers for parcel fabric points, connections, records, and parcel types, can be tested for their source feature classes being controlled by a parcel fabric.
 
 You can check if a feature layer is controlled by a fabric as follows:
-
 ```C#
 // Check if a layer has a parcel fabric source
 var myFeatureLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
-bool bIsControlledByFabric = await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabric);
+bool bIsControlledByFabric = 
+         await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabric);
 ```
 
 **_NOTE:_** There are two different types of parcel fabrics, the type created by ArcMap, and the new type created when using ArcGIS Pro. In ArcGIS Pro the parcel fabrics from ArcMap are read-only. You can test if a layer's source is pointing to a legacy ArcMap parcel fabric by using the following code:
 ```C#
 // Check if a layer has a source that is a parcel fabric for ArcMap 
 var myFeatureLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
-bool bIsControlledByFabric = await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabricForArcMap);
+bool bIsControlledByArcMapFabric = 
+         await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabricForArcMap);
 ```
 
 To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see [Upgrade an ArcMap parcel fabric](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/upgradeparcelfabric.htm).
+
+# COGO-enabled lines
+Coordinate Geometry (COGO) is a feature editing technique used primarily in the land records industry. All the line features found in the parcel fabric are automatically COGO Enabled. This means that the lines have a well known schema using predefined fields for storing dimension information like directions and distances. This is a broad topic that is important for working with the lines in the parcel fabric. For more information about how to use this area of the API see the topic called [ProConcepts COGO.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-COGO#overview)
 
 # Extension methods
 The fabric's parcel layer has extension methods to get and set the active record. Note that nearly all the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
@@ -252,9 +276,12 @@ The concept of a record being active is client specific. The server does not per
 ```C#
 var pRec = myParcelFabricLayer.GetActiveRecord();
 ```
-When the active record is set the edits that create new parcel features are tagged with this active record’s guid and edits like Merge, Divide, Build will apply the correct parcel edits and parcel lineage edits. In the following code note that there are no Parcel API function calls. However, when this code is applied to features controlled by a fabric these enhanced parcel edits are applied if there is an active record.
-When the active record is not set the edits are standard edits and from a parcel editing perspective are considered to be quality driven workflows.
-This code will Merge selected features:
+When the active record is set the edits that create new parcel features are tagged with this active record’s guid and edits like Merge, Divide, Build will apply the correct parcel edits and parcel lineage edits. In the following code note that there are no parcel API function calls. However, when this code is editing features controlled by a fabric these enhanced parcel edits are applied if there is an active record.
+When the active record is not set the edits are standard edits and the enhanced parcel edit behavior is not used. Therefore if you need to turn off the parcel editing behavior, your code should de-activate the active record.
+```C#
+myParcelFabricLayer.ClearActiveRecord();
+```
+The following code will Merge selected features and will first check to ensure that there is an active record since in this example we'd like the parcel lineage edits to be applied:
 ```C#
 string errorMessage = await QueuedTask.Run( async () =>
 {
@@ -280,23 +307,24 @@ string errorMessage = await QueuedTask.Run( async () =>
     if (pRec == null)
       return "There is no Active Record. Please set the active record and try again.";
     
-    var opMerge2 = new EditOperation()
+    var opMerge = new EditOperation()
     {
-      Name = "Merge2",
+      Name = "Merge",
       ProgressMessage = "Merging parcels...",
       ShowModalMessageAfterFailure = true,
       SelectNewFeatures = true,
       SelectModifiedFeatures = false
     };
-    opMerge2.Merge(featTargetLyr, featSrcLyr, featSrcLyr.GetSelection().GetObjectIDs());
-    opMerge2.Execute();
+    opMerge.Merge(featTargetLyr, featSrcLyr, featSrcLyr.GetSelection().GetObjectIDs());
+    opMerge.Execute();
   }
   catch (Exception ex)
   {
     return ex.Message;  
   }
   return "";
-  //When active record is set, and merging into the same parcel type, the original parcels are set historic with RetiredByRecord GUID field
+  //When active record is set, and merging into the same parcel type, the original parcels 
+  //are set historic with RetiredByRecord GUID field
   //When active record is set, the new merged parcel will be tagged with the Active record.
 });
 if (!string.IsNullOrEmpty(errorMessage))
@@ -344,7 +372,7 @@ if (polygonLyrEnum.Count() == 0)
 var myLotParcelPolygonLyr = polygonLyrEnum.FirstOrDefault();
 ```
 
-Note that the code above returns an `IEnumerable` for the polygon layer. The reason for this is to account for the possibility that the map view has multiple instances of feature layers for the same parcel type. This is not expected to be a common situation; the polygon and the line feature layers are most typically represented as a single instance for each within their respective type groups.
+Note that the code above returns an `IEnumerable` for the polygon layer. The reason for this is to account for the possibility that the map view has multiple instances of feature layers for the same parcel type. However, this is not expected to be a common situation; the polygon and the line feature layers are most typically represented as a single instance for each within their respective type groups.
 
 ## What are parcel seeds?
 
@@ -388,7 +416,7 @@ if (editOperation2.Execute())
 Note that the `ParcelEditToken` is used in the code above. More information about the `ParcelEditToken` follows in the section [Using a parcel edit token.](#using-a-parcel-edit-token)
 
 ## Order of operations
-There is an order dependency for parcel data creation when using record driven workflows. In general there should be a record created for the edit, and then that record should be set active before creating parcel seeds, or before creating other parcel lines or points. Here is an example workflow:
+There is a typical order for parcel data creation when using record driven workflows. It is not a strictly enforced requirement, but in general there should first be a record feature created, and then that record should be set active before creating parcel seeds, or before creating parcel lines or points. Here is an example of a typical workflow:
 1.	Create  Record – this is making a new Record feature in the Records feature class, and setting it as the active record.
 2.	Copy lines from an existing selection of non-fabric features into a parcel type called “Lot” in a parcel fabric. Parcel seeds are created automatically.
 3.	Build the active record – this fills out the parcel type’s polygons by "growing" the seeds, and also creates fabric points at the shared nodes.
@@ -548,7 +576,7 @@ When the code above is executed on parcel polygon features and the source and ta
 * the newly created merged parcel has its `CreatedByRecord`field value updated with the active record's guid.
 * the newly created merged parcel has its StatedArea field value updated with the sum of the stated area values of the original selected parcels.
 
-When the code above is executed on parcel polygon features and the source and target layers are the **same parcel type**, then parcel lineage is also captured with the following additional attribute edit:
+When the code above is executed on parcel polygon features and the source and target layers are the **same parcel type**, then parcel lineage is also automatically captured as follows:
 * the existing source parcels have their `RetiredByRecord`field value updated with the active record's guid.
 
 
@@ -765,7 +793,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Assign Features To Record");
 ```
 
-## History: setting parcels historic or current
+## History- set parcels historic or current
 ```C#
 var myParcelFabricLayer = 
   MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
@@ -1063,7 +1091,7 @@ Note that not all of the Parcel API functions will return both Modified as well 
 | ShrinkParcelsToSeeds|  | ☑|
 
 # Querying parcels
-Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. Clicking this button will select parcel boundary lines and points based on the selected parcel polygons. A code equivalent of this button is demonstrated in the first section below. In addition to being able to get lines and points from a parcel polygon, you can also programmatically get the lines returned in a clockwise sequence from a given starting location. This is described in the section below called Get clockwise sequenced parcel edge information. 
+Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. Clicking this button will select parcel boundary lines and points based on the selected parcel polygons. A code equivalent of this button is demonstrated in the first section below. In addition to being able to get lines and points from a parcel polygon, you can also programmatically get the lines returned in a clockwise sequence from a given starting location. This is described in the section below called [Get clockwise-sequenced parcel edge information](#get-clockwise-sequenced-parcel-edge-information). 
 
 ## Get parcel features
 The following code snippet is an example showing how to get back the lines and points from the selected polygons that belong to the parcel type called `tax`.
@@ -1204,7 +1232,7 @@ ParcelEdgeCollection myEdgeCollection = await
 ```
 If your implementation does not require a point of beginning; for example if you are only computing a parcel misclose, then the hint-point parameter can be set to `null` and the sequence will be returned with an arbitrary start point.
 
-The hint-point is a point that’s close to the your desired point of beginning and it could also be an exact match. When you use the hint-point the function will look for the closest line’s start or end vertex, and this dictates the starting parcel edge for the clockwise sequence.
+The hint-point is a point that’s close to your desired point of beginning and it could also be an exact match. When you use the hint-point the function will look for the closest line’s start or end vertex, and this dictates the starting parcel edge for the clockwise sequence.
 
 ### Parcel line-to-edge relationships
 The parcel and boundary lines depicted in the following illustration are used to describe the relationships in this section:
@@ -1245,8 +1273,10 @@ For example the following image depicts the `0` and `1` positions on the north p
 
 <a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200"></a>
 
-Introducing the three lines that are fully or partially coincident with this edge reveals that the line feature called 'A' has its start position at `0`, and its end poistion at `1`:
+Introducing the three lines that are fully or partially coincident with this edge reveals that the line feature called 'A' has its start position at `0`, and its end position at `1`:
 <a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275"></a>
+
+Since the other two lines in the image above partially overlap the parcel edge and extend beyond the `0` and `1` positions, they will have start and end positions that are greater than 1 or less than 0. A complete explanation of this is presented in the [conceptual example](#Parcel-line-to-edge-relationships-conceptual-example) topic below.
 
 The following code generates a report with these line-to-edge relationships:
 
@@ -1444,3 +1474,173 @@ This section uses the same example as used earlier in this topic, with a detaile
 |Line Feature | StartPositionOnParcelEdge | EndPositionOnParcelEdge |
 |----|---------------|---------------|
 | A | 0.000000 | 1.000000 |
+
+### Using sequenced parcel line information
+When calculating the area and misclosure information for a parcel using the lines that form its boundary, you first need to determine if the lines of the parcel form a closed loop. Along with the line sequence, the direction and distance attributes on the lines are also needed. The following code and functions show how to determine these important characteristics using the concepts from the prior topics.
+
+First get the parcel edge collection:
+```C#
+parcelEdgeCollection = await myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(MyParcelPolygonLayer,
+                  MyParcelOID, null, offsetTolerance, ParcelLineToEdgeRelationship.All);
+```
+
+Then declare boolean variables for use in the function provided below called `ParcelEdgeAnalysis`. These variables are used to report if the lines form a closed loop, and if they have COGO attributes:
+
+```C#
+object[] parcelTraverseInfo;
+bool isClosedloop = false;
+bool allLinesHaveCogo = false;
+if (!ParcelEdgeAnalysis(parcelEdgeCollection, out isClosedloop, out allLinesHaveCogo,
+   out parcelTraverseInfo))
+  MessageBox.Show("No traverse available.");
+if (isClosedloop && allLinesHaveCogo)
+  MessageBox.Show("Lines form a closed loop, and there is enough COGO information to calculate misclose.");
+else if (isClosedloop && !allLinesHaveCogo)
+  MessageBox.Show("Lines form a closed loop, but there is not enough COGO information to calculate misclose.");
+else if (!isClosedloop && allLinesHaveCogo)
+  MessageBox.Show("All lines found have COGO information, but they do not form a closed loop.");
+else if (!isClosedloop && !allLinesHaveCogo)
+  MessageBox.Show("Lines do not form a closed loop, and one or more lines are missing COGO information.");
+```
+
+Here are the functions used in the previous code snippets:
+```C#
+internal bool ParcelEdgeAnalysis(ParcelEdgeCollection parcelEdgeCollection, out bool isClosedLoop,
+  out bool allLinesHaveCOGO, out object[] traverseInfo)
+{
+  //traverseInfo object list items:
+  //1. vector, 2. direction, 3. distance,
+  //4. radius, 5. arclength, 6. isMajor, 7. isLineReversed
+
+  var vectorChord = new List<object>();
+  var directionList = new List<object>();
+  var distanceList = new List<object>();
+
+  var radiusList = new List<object>();
+  var arcLengthList = new List<object>();
+
+  var isMajorList = new List<bool>();
+  var isLineReversedList = new List<bool>();
+  try
+  {
+    isClosedLoop = true; //start optimistic
+    allLinesHaveCOGO = true; //start optimistic
+    foreach (var edge in parcelEdgeCollection.Edges)
+    {
+      var highestPosition = 0.0;
+      foreach (var myLineInfo in edge.Lines)
+      {
+        //test for COGO attributes and line type
+        bool hasCOGODirection = myLineInfo.FeatureAttributes.TryGetValue("Direction", out object direction);
+        bool hasCOGODistance = myLineInfo.FeatureAttributes.TryGetValue("Distance", out object distance);
+        bool hasCOGORadius = myLineInfo.FeatureAttributes.TryGetValue("Radius", out object radius);
+        bool hasCOGOArclength = myLineInfo.FeatureAttributes.TryGetValue("ArcLength", out object arclength);
+        bool bIsCOGOLine = hasCOGODirection && hasCOGODistance;
+
+        //logic to exclude unwanted lines on this edge
+        if (!myLineInfo.HasNextLineConnectivity)
+          continue;
+        if (myLineInfo.EndPositionOnParcelEdge > 1)
+          continue;
+        if (myLineInfo.EndPositionOnParcelEdge < 0)
+          continue;
+        if (myLineInfo.StartPositionOnParcelEdge > 1)
+          continue;
+        if (myLineInfo.StartPositionOnParcelEdge < 0)
+          continue;
+        //also exclude historic lines
+        bool hasRetiredByGuid = myLineInfo.FeatureAttributes.TryGetValue("RetiredByRecord", out object guid);
+        if (hasRetiredByGuid && guid != DBNull.Value)
+          continue;
+
+        directionList.Add(direction);
+        distanceList.Add(distance);
+        isLineReversedList.Add(myLineInfo.IsReversed);
+
+        if (!bIsCOGOLine)
+        {//circular arc
+          if (hasCOGODirection && hasCOGORadius && hasCOGOArclength) //circular arc
+          {
+            var dRadius = (double)radius;
+            var dArclength = (double)arclength;
+            double dCentralAngle = dArclength / dRadius;
+            var chordDistance = 2.0 * dRadius * Math.Sin(dCentralAngle / 2.0);
+            var flip = myLineInfo.IsReversed ? Math.PI : 0.0;
+            var radiansDirection = ((double)direction * Math.PI / 180.0) + flip;
+            Coordinate3D vect = new();
+            vect.SetPolarComponents(radiansDirection, 0.0, chordDistance);
+            if (ClockwiseDownStreamEdgePosition(myLineInfo) == highestPosition)
+            {//this line's start matches last line's end
+              vectorChord.Add(vect);
+              arcLengthList.Add(dArclength);
+              if (Math.Abs(dArclength / dRadius) > Math.PI)
+                isMajorList.Add(true);
+              else
+                isMajorList.Add(false);
+              if (myLineInfo.IsReversed)
+                radiusList.Add(-dRadius); //this is for properly calcluating area sector
+              else
+                radiusList.Add(dRadius);
+            }
+          }
+          else //not a cogo circular arc, nor a cogo line 
+          {    //partial or no circular arc or line COGO
+            allLinesHaveCOGO = false;
+            vectorChord.Add(null);
+            radiusList.Add(null);
+            arcLengthList.Add(null);
+            isMajorList.Add(false);
+          }
+        }
+        else //this is a straight cogo line
+        {
+          var flip = myLineInfo.IsReversed ? Math.PI : 0.0;
+          var radiansDirection = ((double)direction * Math.PI / 180.0) + flip;
+          Coordinate3D vect = new();
+          vect.SetPolarComponents(radiansDirection, 0.0, (double)distance);
+          if (ClockwiseDownStreamEdgePosition(myLineInfo) == highestPosition)
+          {//this line's start matches previous line's end
+            vectorChord.Add(vect);
+            arcLengthList.Add(null);
+            radiusList.Add(null);
+            isMajorList.Add(false);
+          }
+        }
+        var UpstreamPos = ClockwiseUpStreamEdgePosition(myLineInfo);
+        highestPosition =
+          highestPosition > UpstreamPos ? highestPosition : UpstreamPos;
+      }
+      if (highestPosition != 1)
+      //we lost connectivity, not able to traverse all the way
+      //to the end of this edge
+      {
+        isClosedLoop = false; // no loop connectivity
+        break;
+      }
+    }
+    return true;
+  }
+  catch
+  {
+    isClosedLoop = false;
+    allLinesHaveCOGO = false;
+    return false;
+  }
+  finally
+  {
+    traverseInfo = new object[7] {vectorChord, directionList, distanceList,
+    radiusList, arcLengthList, isMajorList, isLineReversedList};
+  }
+}
+
+internal double ClockwiseDownStreamEdgePosition(ParcelLineInfo line)
+{
+  return line.IsReversed ? line.EndPositionOnParcelEdge : line.StartPositionOnParcelEdge;
+}
+
+internal double ClockwiseUpStreamEdgePosition(ParcelLineInfo line)
+{
+  return line.IsReversed ? line.StartPositionOnParcelEdge : line.EndPositionOnParcelEdge;
+}
+
+```

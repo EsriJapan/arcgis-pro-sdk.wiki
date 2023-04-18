@@ -1,12 +1,12 @@
-This ProConcepts will go cover content in Pro, its usage, and relevant API functionality.
+This ProConcepts will cover content in Pro, its usage, and relevant API functionality.
 
  ```
 Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/04/2022  
-ArcGIS Pro:    3.0  
+Date:          12/21/2022  
+ArcGIS Pro:    3.1  
 Visual Studio: 2022
  ```
 
@@ -45,6 +45,10 @@ Visual Studio: 2022
    * [Customizing Filters By Flags](#customizing-filters-by-flags)
    * [Browse Places](#browse-places)
    * [Configure Filters in DAML](#configure-filters-in-daml)
+ * [UI Controls](#ui-controls)
+   * [Sign On](#sign-on)
+   * [Recent Projects](#recent-projects)
+   * [Recent Templates](#recent-templates)
  
    
 ## Overview
@@ -234,7 +238,7 @@ Note that the DefaultsChangedHint will _always_ contain a list of _all_ UnitForm
 ```
 ### Application Options
 
-A subset of Pro application options are available via the `ArcGIS.Desktop.Core.ApplicationOptions` class. Available options in the API are organized via a series of "options" categories , or classes, accessed as static properties of ApplicationOptions which loosely correspond to the same organization (of options) on the Pro application "Options" dialog (accessed via the Pro backstage). At 2.9, the following options categories/classes are available:
+A subset of Pro application options are available via the `ArcGIS.Desktop.Core.ApplicationOptions` class. Available options in the API are organized via a series of "options" categories , or classes, accessed as static properties off ApplicationOptions which loosely correspond to the same organization (of options) on the Pro application "Options" dialog (accessed via the Pro backstage). At 2.9, the following options categories/classes are available:
 
 ```cs
 
@@ -258,9 +262,12 @@ public static class ApplicationOptions {
 
 ```
 
-The pattern of usage is the same for each given option category/class and follows the same behavior implemented on the Pro options UI. The available, individual, application settings (in each option category), correspond to indivual "get" and "set" properties* which are accessed off their respective, parent static option category class (which are, in turn, accessed from `ApplicationOptions`). Any change to a given setting is applied immediately, without a separate commit or save action. Properties set via the api are not undoable. To revert a property back to its previous value, the add-in simply executes another "set" back to whichever is the desired value. Certain properties may also implement internal validation logic to ensure that the value being "applied" or "set" is valid for the given setting. In most cases, attempting to set an invalid property value will be ignored.
+The pattern of usage is the same for each given option category/class and follows the same behavior implemented on the Pro options UI. The available application settings (in each option category), correspond to individual "get" and "set" *properties* which are accessed off their respective, parent static option category class (which are, in turn, accessed from `ApplicationOptions`). Any change to a given setting is applied immediately, without a separate commit or save action. Properties set via the API are not undoable. To revert a property back to its previous value, you must execute another "set" to whichever is the desired value. Certain properties may implement internal validation logic to ensure that the value being "applied" or "set" is valid for the given setting. In most cases, attempting to set an invalid property value will be ignored.
 
 &#42;In some cases, a "Get" and "Set" method, rather than a property, may be provided. This is especially true when a particular setting can only be accessed and manipulated via the Pro Main CIM Thread, MCT (which requires a `QueuedTask.Run`).
+
+At 3.1, functionality was introduced to ArcGIS Pro to allow system administrators to deploy the application across a team or an organization and control a number of settings on behalf of their users. Administrators can set default values for a select number of settings.  They can also lock these settings so that users cannot change them from the value set by the administrator.   Developers should note that if a particular setting is locked, then changing the value of the associated property via the ApplicationOptions category/class API is ignored. 
+
 
 In the following example, the add-in is accessing and setting `ApplicationOptions.GeneralOptions` for startup, geodatabase, and toolbox options:
 
@@ -1005,7 +1012,7 @@ This snippet shows the implementation of a GDBItemHelper class that can be used 
       else if (extension == ".shp") {
          var shapePath = System.IO.Path.GetDirectoryName(gdbPath);
          using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(
-                                                        new Uri(shapePath), 
+							new Uri(shapePath), 
                                                         FileSystemDatastoreType.Shapefile))) {
            return shape.OpenDataset<FeatureClass>(item.Name);
          }
@@ -1564,3 +1571,91 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 ![LineFCOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
 An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.
+
+
+## UI Controls
+
+### Sign On
+The [Sign On Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10007.html) is a UI component similar to the core sign on UI at the top right of the the ArcGIS Pro application. Use this control within an Add-in or Configuration to allow users to sign into ArcGIS Online or a portal.  If the user is already signed-in, user details are displayed. 
+
+![SignOnControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
+
+Add the control to a view 
+```xaml
+xmlns:coreControls="clr-namespace:ArcGIS.Desktop.Core.Controls;assembly=ArcGIS.Desktop.Core"
+
+<coreControls:SignOnControl x:Name="signOn"/>
+```
+
+The control has a number of read-only dependency properties which can be used to display the following information
+- [SignedOnDisplayName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10061.html)
+- [SignedOnInitials](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10065.html)
+- [SignedOnUserName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10083.html)
+- [SignedOnFullName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10064.html)
+- [SignedOnOrganizationName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10081.html)
+- [ActivePortalUri](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10051.html)
+- [IsSignedIn ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10057.html)
+
+You can also listen to the [SignOnStatusChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10098.html) event with the [SignOnStatusChangedEventArgs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10123.html) containing the same information. 
+
+
+```cs
+  signOn.SignOnStatusChanged += SignOn_SignOnStatusChanged;
+
+  private void SignOn_SignOnStatusChanged(object sender, ArcGIS.Desktop.Core.Controls.SignOnStatusChangedEventArgs args)
+  {
+    var isSignedIn =  args.IsSignedIn;
+    var userName = args.SignedOnUserName;
+    var portal = args.CurrentPortalUri;
+    var fullName = args.SignedOnFullName;
+    var orgName = args.SignedOnOrganizationName;
+  }
+```
+
+A configuration using the SignOn Control can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
+
+
+### Recent Projects
+The [Recent Projects Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9955.html) is a component similar to the project list UI displayed on the Open or New Project pages of the ArcGIS Pro application. It displays the recently opened and pinned ArcGIS Pro projects. Use this control within a Configuration on a custom StartPage to replicate the standard ArcGIS Pro experience.  You can also use the control with an Add-in as required. 
+
+Add the control to a view 
+```xaml
+xmlns:coreControls="clr-namespace:ArcGIS.Desktop.Core.Controls;assembly=ArcGIS.Desktop.Core"
+
+<coreControls:RecentProjectsControl x:Name="recentProjects"                                       
+                                        ViewType="List"
+                                        ShowHorizontalScroll="Auto"
+                                        ShowVerticalScroll="Auto" />
+```
+
+Customize the UI by setting the [IsTitleVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9966.html), [IsFilterVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9962.html), [IsViewTypesVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14289.html), [IsSortVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9964.html), [IsBrowseProjectsVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9959.html) flags.   You can also set the [ViewType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14322.html) to be "List" or "Tile".
+
+The list of recent and pinned projects can be retrieved by the read-only dependency properties [RecentProjects](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9969.html) and [PinnedProjects](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9967.html). 
+
+The [SelectedProjectChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14324.html) event fires when a project is selected, allowing you to specify a custom action.  Typically this would be opening the selected project, but allows other actions to be specified. 
+
+![RecentProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
+
+A configuration using the RecentProjectsControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
+
+
+### Recent Templates
+The [Recent Templates Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9976.html) is a component similar to the template list UI displayed on the Open or New Project pages of the ArcGIS Pro application. It displays the recently used and pinned ArcGIS Pro project template. Use this control within a Configuration on a custom StartPage to replicate the standard ArcGIS Pro experience.  You can also use the control with an Add-in as required. 
+
+Add the control to a view 
+```xaml
+xmlns:coreControls="clr-namespace:ArcGIS.Desktop.Core.Controls;assembly=ArcGIS.Desktop.Core"
+
+<coreControls:RecentTemplatesControl x:Name="recentTemplates" />
+```
+
+Customize the UI by setting the [IsTitleVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9991.html) or [IsBrowseTemplatesVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9981.html) flags. 
+
+The list of recent and pinned templates can be retrieved by the read-only dependency properties [RecentTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9994.html) and [PinnedTemplates](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9992.html) 
+
+The [SelectedTemplateChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14356.html) event fires when a template is selected, allowing you to specify a custom action.  Typically this would be opening a project with the specified template, but allows other actions to be specified. 
+
+![RecentTemplates](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
+
+A configuration using the RecentTemplatesControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
+

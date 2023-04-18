@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/10/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -198,7 +198,7 @@ The display of the Full Model disciplines can be further refined via the use of 
 
 #### Filters
 
-Building scene layers allow you to isolate different aspects of its category layers through the concept of filters. A filter queries the underlying information to filter out all but the specified characteristics of the #D building model (e.g. particular floors, rooms, etc structures across all category layers). Filter queries can use any field as filter type that is defined for all category layers.
+Building scene layers allow you to isolate different aspects of its category layers through the concept of filters. A filter queries the underlying information to filter out all but the specified characteristics of the 3D building model (e.g. particular floors, rooms, etc structures across all category layers). Filter queries can use any field as filter type that is defined for all category layers.
 Using filters allows different aspects of a building's composition, properties, or location of structures to be displayed in a Pro scene view. A BuildingSceneLayer can have many filters defined but only one filter is active and can be accessed via `BuildingSceneLayer.GetActiveFilter()`. Each filter consists of up to two filter definition blocks. A block can either be a solid filter block or a wire frame filter block. The type of filter block dictates whether the features selected will be drawn as "solids" or as wire frames. The filter block type can be accessed via the `FilterBlockDefinition.FilterBlockMode` property which returns an enum of type `Object3DRenderingMode.None` for solid or `Object3DRenderingMode.Wireframe` for mesh. The active filter can be set by constructing a filter definition with the desired blocks, adding it to the collection of filters for the given `BuildingSceneLayer` and applying it via `BuildingSceneLayer.SetActiveFilter(filterID)`. This is illustrated in the following example:
 
 ```cs

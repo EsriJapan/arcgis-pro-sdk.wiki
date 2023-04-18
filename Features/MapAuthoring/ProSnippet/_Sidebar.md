@@ -47,6 +47,10 @@
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
+* [Create Topology Layer using Topology dataset](ProSnippets-MapAuthoring#create-topology-layer-using-topology-dataset)<br>
+* [Create Catalog Layer using Uri to a Catalag Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalag-feature-class)<br>
+* [Create Catalog Layer using CatalogDataset](ProSnippets-MapAuthoring#create-catalog-layer-using-catalogdataset)<br>
 * [Add MapNotes to the active map](ProSnippets-MapAuthoring#add-mapnotes-to-the-active-map)<br>
 * [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
 * [Create a new SubTypeGroupLayer](ProSnippets-MapAuthoring#create-a-new-subtypegrouplayer)<br>
@@ -167,6 +171,13 @@
 * [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
 * [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
 
+#### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
+
+* [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
+* [Tranlate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#tranlate-from-selectionset-to-dictionary)<br>
+* [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
+* [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
+
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
@@ -191,6 +202,7 @@
 * [Set Current Map Device Location Options](ProSnippets-MapAuthoring#set-current-map-device-location-options)<br>
 * [Zoom/Pan The Map To The Most Recent Location](ProSnippets-MapAuthoring#zoompan-the-map-to-the-most-recent-location)<br>
 * [Add the Most Recent Location To A Graphics Layer](ProSnippets-MapAuthoring#add-the-most-recent-location-to-a-graphics-layer)<br>
+* [Set map view to always be centered on the device location](ProSnippets-MapAuthoring#set-map-view-to-always-be-centered-on-the-device-location)<br>
 * [Subscribe to Location Snapshot event](ProSnippets-MapAuthoring#subscribe-to-location-snapshot-event)<br>
 
 #### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
-ArcGIS Pro:            3.0  
+Date:                  2/8/2023  
+ArcGIS Pro:            3.1  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -31,7 +31,9 @@ try
   string taskFile = @"c:\Tasks\Get Started.esriTasks";
   //At 2.x -
   //System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
-  var guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
+  System.Guid guid;
+  if (TaskAssistantFactory.Instance.CanOpenTaskFile(taskFile))
+    guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
 
   // TODO - retain the guid returned for use with CloseTaskItemAsync
 }

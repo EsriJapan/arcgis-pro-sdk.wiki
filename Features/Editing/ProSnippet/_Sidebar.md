@@ -5,6 +5,7 @@
 
 #### [Edit Operation Methods](ProSnippets-Editing#edit-operation-methods)
 
+* [Edit Operation - check for actions before Execute](ProSnippets-Editing#edit-operation---check-for-actions-before-execute)<br>
 * [Edit Operation Create Features](ProSnippets-Editing#edit-operation-create-features)<br>
 * [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
 * [Create feature from a modified inspector](ProSnippets-Editing#create-feature-from-a-modified-inspector)<br>
@@ -32,16 +33,13 @@
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
+* [Order edits sequentially](ProSnippets-Editing#order-edits-sequentially)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
 #### [Enable Editing](ProSnippets-Editing#enable-editing)
 
 * [Enable Editing](ProSnippets-Editing#enable-editing)<br>
 * [Disable Editing](ProSnippets-Editing#disable-editing)<br>
-
-#### [Map Topology](ProSnippets-Editing#map-topology)
-
-* [Build Map Topology](ProSnippets-Editing#build-map-topology)<br>
 
 #### [Row Events](ProSnippets-Editing#row-events)
 
@@ -77,6 +75,11 @@
 * [Write an image to a raster field](ProSnippets-Editing#write-an-image-to-a-raster-field)<br>
 * [Write a compressed image to a raster field](ProSnippets-Editing#write-a-compressed-image-to-a-raster-field)<br>
 
+#### [Inspector Provider Class](ProSnippets-Editing#inspector-provider-class)
+
+* [Create a custom Feature inspector provider class](ProSnippets-Editing#how-to-create-a-custom-feature-inspector-provider-class)<br>
+* [Using the custom inspector provider class](ProSnippets-Editing#using-the-custom-inspector-provider-class)<br>
+
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
@@ -86,6 +89,12 @@
 * [Custom construction tool that fires sketch events](ProSnippets-Editing#custom-construction-tool-that-fires-sketch-events)<br>
 * [Customizing the Sketch Symbol of a Custom Sketch Tool](ProSnippets-Editing#customizing-the-sketch-symbol-of-a-custom-sketch-tool)<br>
 
+#### [SketchTool](ProSnippets-Editing#sketchtool)
+
+* [Set a MiniToolbar, ContextMenuID](ProSnippets-Editing#set-a-minitoolbar-contextmenuid)<br>
+* [Set a simple sketch tip](ProSnippets-Editing#set-a-simple-sketch-tip)<br>
+* [Set a custom UI Sketch Tip](ProSnippets-Editing#set-a-custom-ui-sketch-tip)<br>
+
 #### [Snapping](ProSnippets-Editing#snapping)
 
 * [Configure Snapping - Turn Snapping on or off](ProSnippets-Editing#configure-snapping---turn-snapping-on-or-off)<br>
@@ -94,10 +103,6 @@
 * [Configure Snapping - LayerSnapModes](ProSnippets-Editing#configure-snapping---layersnapmodes)<br>
 * [Configure Snapping - Combined Example](ProSnippets-Editing#configure-snapping---combined-example)<br>
 * [Snap Options](ProSnippets-Editing#snap-options)<br>
-
-#### [Undo / Redo](ProSnippets-Editing#undo--redo)
-
-* [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
 
 #### [Edit Templates](ProSnippets-Editing#edit-templates)
 
@@ -120,12 +125,38 @@
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
-* [ProSnippet Group : Ground to Grid](ProSnippets-Editing#prosnippet-group--ground-to-grid)<br>
+
+#### [Undo / Redo](ProSnippets-Editing#undo--redo)
+
+* [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
+
+#### [Topology Properties](ProSnippets-Editing#topology-properties)
+
+* [Get List of available topologies in the map](ProSnippets-Editing#get-list-of-available-topologies-in-the-map)<br>
+* [Get the properties of the active topology in the map](ProSnippets-Editing#get-the-properties-of-the-active-topology-in-the-map)<br>
+* [Get map topology properties](ProSnippets-Editing#get-map-topology-properties)<br>
+* [Get geodatabase topology properties by name](ProSnippets-Editing#get-geodatabase-topology-properties-by-name)<br>
+* [Set Map Topology as the current topology](ProSnippets-Editing#set-map-topology-as-the-current-topology)<br>
+* [Set 'No Tpology' as the current topology](ProSnippets-Editing#set-no-tpology-as-the-current-topology)<br>
+* [Set the current topology by name](ProSnippets-Editing#set-the-current-topology-by-name)<br>
+* [Set the current topology by topologyProperties](ProSnippets-Editing#set-the-current-topology-by-topologyproperties)<br>
+
+#### [Map Topology](ProSnippets-Editing#map-topology)
+
+* [Build Map Topology](ProSnippets-Editing#build-map-topology)<br>
+
+#### [Attributes Pane Context MenuItems](ProSnippets-Editing#attributes-pane-context-menuitems)
+
+* [Retrieve SelectionSet from command added to Attribute Pane Context Menu](ProSnippets-Editing#retrieve-selectionset-from-command-added-to-attribute-pane-context-menu)<br>
+
+#### [Ground to Grid](ProSnippets-Editing#ground-to-grid)
+
 * [G2G Settings](ProSnippets-Editing#g2g-settings)<br>
 
 #### [EditingOptions](ProSnippets-Editing#editingoptions)
 
 * [Get/Set Editing Options](ProSnippets-Editing#getset-editing-options)<br>
+* [Get/Set Editing Annotation Options](ProSnippets-Editing#getset-editing-annotation-options)<br>
 * [Get Sketch Vertex Symbology Options](ProSnippets-Editing#get-sketch-vertex-symbology-options)<br>
 * [Get Sketch Segment Symbology Options](ProSnippets-Editing#get-sketch-segment-symbology-options)<br>
 * [Set Sketch Vertex Symbol Options](ProSnippets-Editing#set-sketch-vertex-symbol-options)<br>
