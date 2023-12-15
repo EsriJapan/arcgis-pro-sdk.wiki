@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK (_ja)](#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.0 (_ja)](#30-での開発者向けの新機能)
+* [What's New for Developers at 3.2 (_ja)](#32-での開発者向けの新機能)
 * [Installing ArcGIS Pro SDK for .NET (_ja)](#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](#リリースノート)
 * [Resources (_ja)](#開発リソース)
