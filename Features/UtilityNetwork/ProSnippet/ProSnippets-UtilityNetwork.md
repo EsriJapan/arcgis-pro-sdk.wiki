@@ -4,8 +4,8 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -118,6 +118,58 @@ public static Row FetchRowFromElement(UtilityNetwork utilityNetwork, Element ele
 }
 ```
   
+### Get percentage along a polyline
+```cs
+public double GetPolylineStartingPercentage(Element startingPointElement, Geometry clickedPoint, FeatureLayer featureLayer)
+{
+  // Find feature            
+  QueryFilter queryFilter = new QueryFilter()
+  {
+    ObjectIDs = new List<long>() { startingPointElement.ObjectID }
+  };
+
+
+  using (RowCursor rowCursor = featureLayer.GetFeatureClass().Search(queryFilter, false))
+  {
+    if (!rowCursor.MoveNext())
+    {
+      return 0;
+    }
+
+    using (Row row = rowCursor.Current)
+    {
+      try
+      {
+        Feature feature = row as Feature;
+
+        Polyline polyline = feature.GetShape() as Polyline;
+        ICollection<Segment> segments = new List<Segment>();
+        polyline.GetAllSegments(ref segments);
+
+        IList<Segment> segments2 = segments as IList<Segment>;
+
+        MapPoint startPoint = segments2[0].StartPoint;
+        MapPoint endPoint = segments2[segments2.Count - 1].EndPoint;
+        MapPoint clickedMapPoint = clickedPoint as MapPoint;
+
+
+        LineSegment line = LineBuilderEx.CreateLineSegment(startPoint, endPoint);
+        MapPoint outPoint = GeometryEngine.Instance.QueryPointAndDistance(line, SegmentExtensionType.NoExtension, clickedMapPoint, AsRatioOrLength.AsRatio,
+            out double distanceAlongCurve, out double distanceFromCurve, out LeftOrRightSide side);
+
+
+        return distanceAlongCurve;
+      }
+      catch (Exception e)
+      {
+        // Handle exceptions
+      }
+    }
+  }
+  return 0;
+}
+```
+  
 
 ## Editing Associations
 
@@ -196,9 +248,9 @@ public static void GetTraverseAssociationsResultFromUpwardTraversalWithDepthLimi
   List<string> additionalFieldsToFetch = new List<string> { "ObjectId", "AssetName", "AssetGroup", "AssetType" };
 
   // Set downward traversal with maximum depth level of 3 
-  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 3) 
-  { 
-    AdditionalFields = additionalFieldsToFetch 
+  TraverseAssociationsDescription traverseAssociationsDescription = new TraverseAssociationsDescription(TraversalDirection.Ascending, 3)
+  {
+    AdditionalFields = additionalFieldsToFetch
   };
 
   // Get traverse associations result from the staring element up to depth level 3
@@ -209,7 +261,7 @@ public static void GetTraverseAssociationsResultFromUpwardTraversalWithDepthLimi
 
   // KeyValue mapping between involved elements and their field name-values 
   //At 2.x - IReadOnlyDictionary<Element, IReadOnlyList<AssociationElementFieldValue>> associationElementValuePairs = traverseAssociationsResult.AdditionalFieldValues;
-  IReadOnlyDictionary<Element, IReadOnlyList<FieldValue>> associationElementValuePairs = 
+  IReadOnlyDictionary<Element, IReadOnlyList<FieldValue>> associationElementValuePairs =
     traverseAssociationsResult.AdditionalFieldValues;
 
   foreach (KeyValuePair<Element, IReadOnlyList<FieldValue>> keyValuePair in associationElementValuePairs)
@@ -320,6 +372,44 @@ MapView.Active.Redraw(true);
 
 ```
   
+### Export Subnetwork
+```cs
+public void ExportSubnetwork(UtilityNetwork utilityNetwork, string subnetworkName, Uri exportResultJsonPath)
+{
+  using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDefinition())
+  using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager())
+  {
+    Subnetwork subnetwork = subnetworkManager.GetSubnetwork(subnetworkName);
+
+    IReadOnlyList<NetworkAttribute> networkAttributes = utilityNetworkDefinition.GetNetworkAttributes();
+    IReadOnlyList<NetworkSource> networkSources = utilityNetworkDefinition.GetNetworkSources();
+
+    // Export options
+    SubnetworkExportOptions subnetworkExportOptions = new SubnetworkExportOptions()
+    {
+      SetAcknowledged = false,
+      IncludeDomainDescriptions = true,
+      IncludeGeometry = true,
+      ServiceSynchronizationType = ServiceSynchronizationType.Asynchronous,
+
+      SubnetworkExportResultTypes = new List<SubnetworkExportResultType>()
+      {
+        SubnetworkExportResultType.Connectivity,
+        SubnetworkExportResultType.Features
+      },
+
+      ResultNetworkAttributes = new List<NetworkAttribute>(networkAttributes),
+
+      ResultFieldsByNetworkSourceID = new Dictionary<int, List<string>>()
+        { { networkSources[0].ID, new List<string>() { "OBJECTID" } } }
+    };
+
+
+    subnetwork.Export(exportResultJsonPath, subnetworkExportOptions);
+  }
+}
+```
+  
 
 ## Tracing
 
@@ -359,7 +449,7 @@ using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.Get
 
   // Combine these two comparisons together with "And"
   And lifecycleFilter = new And(inDesignNetworkAttributeComparison, inServiceNetworkAttributeComparison);
-  
+
   // Final condition stops traversal if Lifecycle <> "In Design" and Lifecycle <> "In Service"
   traceConfiguration.Traversability.Barriers = lifecycleFilter;
 }
@@ -479,10 +569,10 @@ private void TraceUtilityNetworkUsingNamedTraceConfiguration(UtilityNetwork util
   {
     // Get a tracer from the trace manager using the named trace configuration
     Tracer upstreamTracer = traceManager.GetTracer(namedTraceConfiguration);
-    
+
     // Trace argument holding the trace input parameters
-    TraceArgument upstreamTraceArgument = new TraceArgument(namedTraceConfiguration, new List<Element> {startElement});
-    
+    TraceArgument upstreamTraceArgument = new TraceArgument(namedTraceConfiguration, new List<Element> { startElement });
+
     // Trace results 
     IReadOnlyList<Result> upstreamTraceResults = upstreamTracer.Trace(upstreamTraceArgument);
   }

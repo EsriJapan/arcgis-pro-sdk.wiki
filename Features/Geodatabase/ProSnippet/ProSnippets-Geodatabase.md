@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -217,7 +217,7 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
 
       RelationshipClassDefinition enterpriseDefinition = geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
       IReadOnlyList<Definition> enterpriseDefinitions = geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
-      FeatureClassDefinition enterpriseAddressPointDefinition = enterpriseDefinitions.First(defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) 
+      FeatureClassDefinition enterpriseAddressPointDefinition = enterpriseDefinitions.First(defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint"))
         as FeatureClassDefinition;
 
       FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
@@ -1072,13 +1072,13 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
   {
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("C:\\Data\\LocalGovernment.gdb"))))
     using (Database database = new Database(new DatabaseConnectionProperties(EnterpriseDatabaseType.Oracle)
-      {
-        AuthenticationMode = AuthenticationMode.DBMS,
-        Instance = "instance",
-        User = "user",
-        Password = "password",
-        Database = "database"
-      }))
+    {
+      AuthenticationMode = AuthenticationMode.DBMS,
+      Instance = "instance",
+      User = "user",
+      Password = "password",
+      Database = "database"
+    }))
 
     using (FeatureClass leftFeatureClass = geodatabase.OpenDataset<FeatureClass>("Hospital"))
     using (Table rightTable = database.OpenTable(database.GetQueryDescription("FacilitySite")))
@@ -2338,6 +2338,81 @@ using (Selection constructedSupportStructures = supportStructureFeatureClass.Sel
 
 ```
   
+### Iterate datasets inside a feature dataset
+```cs
+public void IterateDatasetsFromAFeatureDataset(Geodatabase geodatabase, string featureDatasetName = "City", string featureClassInFeatureDataset = "Buildings")
+{
+  // Open a feature dataset
+  using (FeatureDataset cityFeatureDataset = geodatabase.OpenDataset<FeatureDataset>(featureDatasetName))
+  {
+    // Get a feature class definition from a feature dataset
+    FeatureClassDefinition buildingsFeatureClassDefinition = cityFeatureDataset.GetDefinition<FeatureClassDefinition>(featureClassInFeatureDataset);
+
+    // Iterate dataset definition
+    IReadOnlyList<FeatureClassDefinition> cityFeatureClassDefinitions = cityFeatureDataset.GetDefinitions<FeatureClassDefinition>();
+    foreach (FeatureClassDefinition cityFeatureClassDefinition in cityFeatureClassDefinitions)
+    {
+      // Use feature class definition
+    }
+  }
+}
+
+```
+  
+### Get attribute rules of a dataset
+```cs
+public void GetAttributeRules(Geodatabase geodatabase, string tableName)
+{
+  using (TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableName))
+  {
+    // Get all attribute rule types
+    IReadOnlyList<AttributeRuleDefinition> ruleDefinitions = tableDefinition.GetAttributeRules();
+
+    // Iterate rule definitions
+    foreach (AttributeRuleDefinition ruleDefinition in ruleDefinitions)
+    {
+      AttributeRuleType ruleType = ruleDefinition.GetAttributeRuleType();
+      string ruleDescription = ruleDefinition.GetDescription();
+      bool isAttributeFieldEditable = ruleDefinition.GetIsFieldEditable();
+      string arcadeVersionToSupportRule = ruleDefinition.GetMinimumArcadeVersion();
+      int ruleEvaluationOrder = ruleDefinition.GetEvaluationOrder();
+      AttributeRuleTriggers triggeringEvents = ruleDefinition.GetTriggeringEvents();
+      string scriptExpression = ruleDefinition.GetScriptExpression();
+
+      // more properties
+    }
+  }
+}
+
+```
+  
+### Creating  a row buffer from a template row
+```cs
+public void CreateRowBufferFromARow(Table table)
+{
+  using (RowCursor rowCursor = table.Search())
+  {
+    if (rowCursor.MoveNext())
+    {
+      using (Row templateRow = rowCursor.Current)
+      {
+        RowBuffer rowBuffer = table.CreateRowBuffer(templateRow);
+
+        // Manipulate row buffer
+        // Doesn't allow copying values of ObjectID and GlobalID
+        //
+        // rowBuffer["Field"] = "Update";
+        //
+
+        // create a new row
+        table.CreateRow(rowBuffer);
+      }
+    }
+  }
+}
+
+```
+  
 
 ## Extension Ids
 
@@ -2382,6 +2457,46 @@ public void ExtensionIds1(Table table)
 
 ## DDL
 
+### 64-bit Integer field
+```cs
+FieldDescription bigIntegerFieldDescription = new FieldDescription("BigInteger_64", FieldType.BigInteger);
+
+```
+  
+### ObjectID field
+```cs
+// 64-bit
+FieldDescription oidFieldDescription_64 = new FieldDescription("ObjectID_64", FieldType.OID)
+{
+  Length = 8
+};
+
+// 32-bit
+FieldDescription oidFieldDescription_32 = new FieldDescription("ObjectID_32", FieldType.OID)
+{
+  Length = 4
+};
+
+```
+  
+### DateOnly, TimeOnly, and TimestampOffset  field
+```cs
+// Earthquake occurrences date and time
+
+// 9/28/2014 (DateOnly)
+FieldDescription earthquakeDateOnlyFieldDescription = new FieldDescription("Earthquake_DateOnly", FieldType.DateOnly);
+
+// 1:16:42 AM (TimeOnly)
+FieldDescription earthquakeTimeOnlyFieldDescription = new FieldDescription("Earthquake_TimeOnly", FieldType.TimeOnly);
+
+// 9/28/2014 1:16:42.000 AM -09:00 (Timestamp with Offset)
+FieldDescription earthquakeTimestampOffsetFieldDescription = new FieldDescription("Earthquake_TimestampOffset_Local", FieldType.TimestampOffset);
+
+// 9/28/2014 1:16:42 AM (DateTime)
+FieldDescription earthquakeDateFieldDescription = new FieldDescription("Earthquake_Date", FieldType.Date);
+
+```
+  
 ### Creating a Table
 ```cs
 public void CreateTableSnippet(Geodatabase geodatabase, CodedValueDomain inspectionResultsDomain)

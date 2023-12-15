@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -1619,55 +1619,6 @@ await QueuedTask.Run(() =>
   flyr.SetRenderer(propRndr);
 
 });
-```
-  
-
-## Arcade
-
-### Modify renderer using Arcade
-```cs
-var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPolygon);
-if (lyr == null) return;
-QueuedTask.Run(() =>
-{
-  // GetRenderer from Layer (assumes it is a unique value renderer)
-  var uvRenderer = lyr.GetRenderer() as CIMUniqueValueRenderer;
-  if (uvRenderer == null) return;
-  //layer has STATE_NAME field
-  //community sample Data\Admin\AdminSample.aprx
-  string expression = "if ($view.scale > 21000000) { return $feature.STATE_NAME } else { return 'All' }";
-  CIMExpressionInfo updatedExpressionInfo = new CIMExpressionInfo
-  {
-    Expression = expression,
-    Title = "Custom" // can be any string used for UI purpose.
-  };
-  //set the renderer's expression
-  uvRenderer.ValueExpressionInfo = updatedExpressionInfo;
-
-  //SetRenderer on Layer
-  lyr.SetRenderer(uvRenderer);
-});
-```
-  
-### Modify label expression using Arcade
-```cs
-var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPolygon);
-if (lyr == null) return;
-QueuedTask.Run(() =>
-{
-  //Get the layer's definition
-  //community sample Data\Admin\AdminSample.aprx
-  var lyrDefn = lyr.GetDefinition() as CIMFeatureLayer;
-  if (lyrDefn == null) return;
-  //Get the label classes - we need the first one
-  var listLabelClasses = lyrDefn.LabelClasses.ToList();
-  var theLabelClass = listLabelClasses.FirstOrDefault();
-  //set the label class Expression to use the Arcade expression
-  theLabelClass.Expression = "return $feature.STATE_NAME + TextFormatting.NewLine + $feature.POP2000;";
-  //Set the label definition back to the layer.
-  lyr.SetDefinition(lyrDefn);
-});
-
 ```
   
 

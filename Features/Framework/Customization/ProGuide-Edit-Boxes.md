@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -27,13 +27,15 @@ The **sizeString** attribute is used to establish the width of the control. This
 The Edit box is referenced on a group using the _editBox_ control with the **refID** attribute.
 ```xml
 <groups>
-   <group id="esri_domainview_filterGroup" caption="Filter">
-      <editBox refID="esri_domainview_filterEditBox" size="medium"/>
+   <group id="MyCustomFilterGroup" caption="Filter">
+      <editBox refID="MyCustomEditBox" size="medium"/>
    </group>
 </groups>
 
 <controls>    
-   <editBox id="esri_domainview_filterEditBox" caption="Filter Text:" keytip="F" className="ArcGIS.Desktop.Internal.Mapping.DesignView.FilterDomainsEditBox" disableIfBusy="false" sizeString="1234567890123456789012" condition="esri_mapping_domainsPane">
+   <editBox id="MyCustomEditBox" caption="Filter Text:" keytip="F" 
+            className="MyEditBox" disableIfBusy="false" 
+            sizeString="1234567890123456789012" condition="esri_mapping_domainsPane">
       <tooltip heading="">Type filter text.<disabledText></disabledText></tooltip>
    </editBox>
 </controls>    
@@ -41,9 +43,9 @@ The Edit box is referenced on a group using the _editBox_ control with the **ref
 
 The **className** attribute references the Edit box implementation. This is a class that inherits from the **ArcGIS.Desktop.Framework.Contracts.EditBox** base class.
 ```c#
-internal class FilterDomainsEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
+internal class MyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
 {
-   public FilterDomainsEditBox()
+   public MyEditBox()
    {
       Text = "";
    }
@@ -53,7 +55,8 @@ internal class FilterDomainsEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
 ### Control the enabled state of an Edit box using a condition
 Use the **condition** attribute to assign a predefined condition. For more information about defining states and conditions within DAML, see that section. 
 ```xml
-<editBox id="esri_domainview_filterEditBox" caption="Filter Text:" keytip="F" className="ArcGIS.Desktop.Internal.Mapping.DesignView.FilterDomainsEditBox" disableIfBusy="false" sizeString="1234567890123456789012" condition="esri_mapping_domainsPane">
+<editBox id="MyCustomEditBox" caption="Filter Text:" keytip="F" className="MyEditBox" disableIfBusy="false" 
+         sizeString="1234567890" condition="esri_mapping_domainsPane">
    <tooltip heading="">Type filter text.<disabledText></disabledText></tooltip>
 </editBox>
 ```
@@ -122,7 +125,7 @@ The base **ArcGIS.Desktop.Framework.Contracts.EditBox** class provides **OnEnter
 
 ```xml
 <groups>
-   <group id="esri_domainview_filterGroup" caption="Filter">
+   <group id="MyCustomFilterGroup" caption="Filter">
       <editBox refID="MyCustomEditBox" size="medium"/>
    </group>
 </groups>

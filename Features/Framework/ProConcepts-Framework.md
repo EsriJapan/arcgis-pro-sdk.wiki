@@ -14,8 +14,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022  
-ArcGIS Pro:    3.1
+Date:          10/02/2023  
+ArcGIS Pro:    3.2
 Visual Studio: 2022
  ```
 
@@ -53,6 +53,7 @@ Visual Studio: 2022
     * [Gallery](#gallery)
     * [Menu](#menu)
       * [Context menu](#context-menu)
+        * [Context Menu Item Keytip Access](#context-menu-item-keytip-access)
       * [Retrieving Context](#retrieving-context)
     * [Palette (button and tool)](#palette-button-and-tool)
     * [Split button](#split-button)
@@ -70,6 +71,7 @@ Visual Studio: 2022
     * [Tool](#tool)
   * [Dock pane](#dock-pane)
   * [Pane](#pane)
+    * [Pane Captions with Count](#pane-captions-with-count)
   * [Property sheet and page](#property-sheet-and-page)
   * [Tab and group](#tab-and-group)
     * [Tab conditions](#tab-conditions)
@@ -152,6 +154,7 @@ Visual Studio: 2022
     * [ギャラリー](#ギャラリー)
     * [メニュー](#メニュー)
       * [コンテキスト メニュー](#コンテキスト-メニュー)
+      * [コンテキスト メニュー項目のキーチップへのアクセス](#コンテキスト-メニュー項目のキーチップへのアクセス)
       * [コンテキストの取得](#コンテキストの取得)
     * [パレット（ボタンとツール）](#パレット（ボタンとツール）)
     * [分割ボタン](#分割ボタン)
@@ -169,6 +172,7 @@ Visual Studio: 2022
     * [ツール](#ツール)
   * [ドッキングペイン](#ドッキングペイン)
   * [ペイン](#ペイン)
+    * [カウント付きペイン キャプション](#カウント付きペイン-キャプション)
   * [プロパティシートとページ](#プロパティシートとページ)
   * [タブとグループ](#タブとグループ)
     * [タブ コンディション](#タブ-コンディション)
@@ -274,6 +278,7 @@ An ArcGIS Pro configuration is an advanced customization of the application. Con
 A configuration can also expose new functionality like modules, buttons, and dock panes, exactly like an add-in.
 
 More information on Configurations can be found in [ProConcepts Configurations](ProConcepts-Configurations) and [ProGuide Configurations](ProGuide-Configurations)
+
 -->
 
 ArcGIS Pro の構成は、アプリケーションの高度なカスタマイズです。構成はアドインに似ていますが、アプリケーションを拡張するためのより多くの方法を提供し、組織のブランドとワークフローを反映するバージョンのArcGIS Proを設計するのに役立ちます。構成で実行できる重要なことには、次のようなものがあります。
@@ -317,7 +322,7 @@ Custom plugin data sources are implemented **entirely in .NET**. They have a .es
 ![DefaultAddinFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
 <!--
-Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
+Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as was with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 Custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, so they can be used as a data source for layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer but their source (plugin) data cannot be edited.
 
@@ -451,7 +456,7 @@ All DAML elements must fall under the root ArcGIS element. The first child node 
 
 ```xml
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
-             version="1.0" desktopVersion="1.1.2829">
+             version="1.0" desktopVersion="3.1">
     <Name>Acme</Name>
     <Description>Acme Extension</Description>
     <Image>Images\AddinDesktop32.png</Image>
@@ -813,6 +818,7 @@ A convenient place to execute enabling or licensing logic would be in the constr
 The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
 
 For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](ProGuide-License-Your-Add-in)
+
 -->
 
 デフォルトでは、アドイン モジュールは JIT でロードされます（`<modules><insertModule .... autoLoad="false">...`）。構成可能なエクステンションであるアドインもJITでロードでき、自動ロードする必要はありません（つまり`autoLoad="true"`）。JITがロードされたアドインは、アクティブ化されたときにカスタムの有効化（またはライセンス）ロジックを実装します。アクティベーションは次の場合に発生します。
@@ -844,6 +850,7 @@ Before discussing how context triggered activation actually works, two important
 **State**—States are named Boolean values that symbolize a particular aspect of the application’s overall status; for example, whether a particular view is active, or whether a particular type of feature is selected. States are declared using ordinary character strings. To avoid name collisions, they are typically named using the PlugIn naming convention.   
 
 **Condition**—Conditions are DAML expressions composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by those DAML elements that permit the use of conditions; for instance, a custom ribbon tab can automatically become visible when a map view is active, and hidden when any other type of view is active.   
+
 -->
 フレームワークには、ユーザー定義のコンディションに基づいてカスタマイズのアクティブ化をトリガーするメカニズムが組み込まれています。従来のイベントやコールバックとは異なり、コンディションとカスタマイズの間のバインディングは、DAMLを使用して静的に（宣言的に）提供されます。このメカニズムは、リボンタブ、ドッキングペイン、ボタン、ツールなどのさまざまなGUI要素をアプリケーション内で表示または有効にする必要がある場合としない場合を表すための簡略化された宣言型の手段を提供します。ここでの目標は、現在進行中のアクティビティに合わせて「調整」された整頓されたユーザーインターフェイスを提示することです。コンディションを使用すると、コードモジュールとそれに関連するリソースが、関連する場合にのみロードおよび消費されるようになります。
 
@@ -943,6 +950,7 @@ The following table summarizes the currently defined activation behaviors along 
 		<td>Ribbon Tab</td><td>Tab is shown or hidden based on the associated condition.  When the tab first appears, other objects that appear on the tab may load if they are visible.</td>
 	</tr>
 </table>
+
 -->
 <table>
 	<tr>
@@ -997,6 +1005,7 @@ The framework currently defines the following implicit states:
 		<td>Module Loaded</td><td>When a module is loaded, its ID is designated as an implicit state and activated. When unloaded, its ID is deactivated.</td>
 	</tr>
 </table>
+
 -->
 <table>
 	<tr>
@@ -1690,6 +1699,30 @@ Now, whenever the context menu is requested via the UI (e.g. right click on this
 これで、UIを介してコンテキスト メニューが要求されると（たとえば、この要素を右クリックする）、config.daml で定義されているコンテキスト メニューが表示されます。フレームワークにXAMLで1つのインラインを宣言する代わりにContextMenuを作成させることは、DAMLで簡単に拡張できることを意味します。ContextMenu の詳細については、MSDN の [FrameworkElement.ContextMenu Property](https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.contextmenu(v=vs.110).aspx) を参照してください。
 
 <!--
+#### Context Menu Item Keytip Access
+-->
+#### コンテキスト メニュー項目のキーチップへのアクセス
+
+<!--
+A shortcut key can be assigned to an item on context menu through DAML using the "keytip" attribute. It is usually one of the letters of the menu item's caption. When the context menu pops up, the first matching letter of the caption will be underlined. When the key is pressed, the corresponding command will be invoked. Note that collision should be avoided when defining keytips for items on the same context menu.
+-->
+ショートカットキーは "keytip" 属性を使ってDAMLを通してコンテキストメニューの項目に割り当てることができます。それは通常、メニュー項目のキャプションの文字の1つです。コンテキストメニューがポップアップすると、キャプションの最初の文字に下線が引かれます。キーが押されると、対応するコマンドが起動されます。同じコンテキストメニューの項目に対してキーチップを定義する場合は、衝突を避けるべきであることに注意してください。
+
+![KeyTipShortcut.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
+
+```xml
+<menus>
+  <menu id="exampleMenu" caption="SomeMenu" >
+    <button refID="menuItem1"/>
+    <button refID="menuItem2"/>
+    <button refID="menuItem3"/>
+  <menu/>
+</menus>
+
+<button id="menuItem1" caption="Example" className="SomeClass" keytip="E"/>
+```
+
+<!--
 #### Retrieving Context
 -->
 #### コンテキストの取得
@@ -1993,6 +2026,11 @@ Buttons are implemented by deriving from the Button base class.
     }
   }
 ```
+
+<!--
+You can also use the `overlayLargeImage` and `overlaySmallImage` DAML attributes to draw a graphic or XAML overtop of the corresponding button images. If the image should flip when running right-to-left, e.g. arrow buttons, set the `flipImageRTL` attribute to true.
+-->
+また、`overlayLargeImage` 属性と `overlaySmallImage` DAML 属性を使用すると、対応するボタン画像の上にグラフィックや XAML を描画することができます。矢印ボタンなど、画像を右から左に反転させたい場合は、`flipImageRTL` 属性を true に設定します。
 
 <!--
 ### Check box
@@ -2581,6 +2619,7 @@ Each pane instance has an associated instance identifier `InstanceID` that allow
 Panes directly receive mouse and keyboard events; if not handled, the events are forwarded to the current tool if active.  
 
 As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes play a critical role in governing application operations.  
+
 -->
 ペインは、*FrameworkApplication.Panes*を介して利用できる*PaneCollection*クラスによって管理されます。ペインは、*PaneCollection.Create*メソッドを使用してプログラムで作成されます。このメソッドには、呼び出し元がユーザー定義データを渡すことを可能にする追加のオーバーロードがあります。呼び出されるCreateのバージョンに応じて、適切なコンストラクターがペイン派生クラスで呼び出されます。ペインのコンストラクターが呼び出された後、ペインの*InitializeAsync*関数が呼び出され、必要に応じて非同期で初期化する機会が与えられます。同様に、ペインを閉じると、その*UninitializeAsync*関数が呼び出されます。*PaneCollection*クラスは*ActivePane*も保持し、既存のペインを検索してアクティブ化するためのメソッドを備えています。
 
@@ -2589,6 +2628,22 @@ As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes pla
 ペインは、マウスとキーボードのイベントを直接受け取ります。処理されない場合、イベントはアクティブであれば現在のツールに転送されます。
 
 Undo/Redo セクションで詳しく説明するように、ペインとドッキングペインは、アプリケーションの操作を管理する上で重要な役割を果たします。
+<!--
+### Pane Captions with Count
+-->
+### カウント付きペイン キャプション
+<!--
+In certain cases, it proves helpful for a pane's caption to reflect the count of other panes of the same type that are currently opened (e.g., 1 of 2). For instance, if multiple instances of the same pane is opened, updating the captions to display "1/2" and "2/2", etc allows users to easily identify and differentiate between the open instances. To accomplish this, set the [GroupID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18517.html) property of the Pane to a unique value. The application keeps track of the number of Panes opened with the same GroupID and this count is presented in the Pane captions; for example, 'MyMap (1/2)' and 'MyMap (2/2)'. Refer to [CustomPaneWithContents Sample](https://github.com/eSRI/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/CustomPaneWithContents) for a complete implementation that demonstrates this.
+-->
+場合によっては、ペインのキャプションに、現在開いている同じタイプの他のペインの数を反映させると便利です（例:2つのうち1つ）。たとえば、同じペインの複数のインスタンスが開いている場合、キャプションを更新して "1/2" や "2/2" などと表示すると、ユーザーは開いているインスタンスを簡単に識別して区別できます。これを実現するには、ペインの [GroupID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18517.html) プロパティを一意の値に設定します。アプリケーションは同じ GroupID で開かれたペインの数を記録し、この数はペインのキャプションに表示されます。これを示す完全な実装は、[CustomPaneWithContents Sample](https://github.com/eSRI/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/CustomPaneWithContents)を参照してください。
+
+```cs
+var customPane = FrameworkApplication.Panes.Create(...);
+customPane.GroupID = "My Custom Pane";
+```
+
+![PaneNumbering.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
+
 
 <!--
 ## Property sheet and page
@@ -2603,8 +2658,12 @@ Property sheets hold a collection of individual unrelated property pages. Each p
 ![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
 
 <!--
+By default Property Sheets have their own unique size and position, but by setting the `instanceID` attribute one can group Property Sheets to share the same size and position.
+
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 -->
+デフォルトでは、プロパティシートはそれぞれ固有のサイズと位置を持ちますが、`instanceID`属性を設定することで、プロパティシートをグループ化して同じサイズと位置を共有することができます。
+
 プロパティシートは純粋に宣言型です。これらはDAMLでのみ定義され、対応する管理対象クラスはありません。ペインやドッキングペインなどのプロパティページには、宣言型コンポーネントとアクティブコンポーネントの両方があります。すべてのプロパティページのアクティブな部分は、*ArcGIS.Desktop.Framework.Contracts.Page*クラスから派生する必要があります。ビュークラスは通常、WPF *UserControl*から派生します。
 
 ```xml
@@ -2630,9 +2689,10 @@ Pages can also be grouped within a sheet by setting the sheet's *hasGroups* attr
 
 When a property sheet is displayed with either *PropertySheet.Show* or *PropertySheet.ShowDialog*, data can be passed in as one of the arguments, and all of its pages can access the data using their *Page.Data* property. 
 
-The property sheet dialog box includes a title bar and several buttons: OK, Cancel, and Apply. The Apply button is only presented when the sheet is modeless. The OK button remains enabled as long as all pages report that they are valid *(Page.IsValid)*. The Apply button enables once any page in the sheet sets its *Page.IsModified* property to true and all page are valid. Once Apply or OK are clicked, each page that has set its *IsModified* flag to true will have its *CommitAsync* invoked. Similarly, if the Cancel button is clicked, *CancelAsync* is invoked.  
+The property sheet dialog box includes a title bar and several buttons: OK, Cancel, and Apply. The Apply button is only presented when the sheet is modeless. The OK button remains enabled as long as all pages report that they are valid *(Page.IsValid)*. The Apply button enables once any page in the sheet sets its *Page.IsModified* property to true and all page are valid. Once Apply or OK are clicked, each page that has set its *IsModified* flag to true will have its *CommitAsync* invoked. Similarly, if the Cancel button is clicked, *CancelAsync* is invoked.  Property pages can optionally show a “Reset Page” button by overriding their CanReset property to return true. When the page is modified, the Reset Page button will be enabled. Clicking on it invokes their override function `ResetAsync()` which should reset the page to defaults.
 
 Finally, when a property sheet closes, each loaded page will have its *Page.Uninitialize* invoked where it can perform any necessary cleanup.
+
 -->
 プロパティページは、表示されたときにのみ読み込まれます。シートが読み込まれるときには読み込まれません。ページにアクセスする必要があります。ページが読み込まれると、その*Page.IsLoading*プロパティが最初にtrueに設定されます。次に、その*Page.InitializeAsync*関数が実行されます。返されたタスクが完了すると、その*IsLoading*プロパティはfalseにリセットされます。
 
@@ -2642,7 +2702,7 @@ Finally, when a property sheet closes, each loaded page will have its *Page.Unin
 
 プロパティシートが*PropertySheet.Show*または*PropertySheet.ShowDialog*のいずれかで表示される場合、データを引数の1つとして渡すことができ、そのすべてのページが*Page.Data*プロパティを使用してデータにアクセスできます。
 
-プロパティシートダイアログボックスには、タイトルバーと、[OK]、[キャンセル]、[適用]のいくつかのボタンがあります。[適用]ボタンは、シートがモードレスの場合にのみ表示されます。ページが有効 *(Page.IsValid)* であると報告している限り、[OK]ボタンは有効のままです。[適用]ボタンは、シート内のいずれかのページがその*Page.IsModified*プロパティをtrueに設定し、すべてのページが有効になると有効になります。[適用]または[OK]をクリックすると、*IsModified*フラグがtrueに設定されている各ページで、*CommitAsync*が呼び出されます。同様に、[キャンセル]ボタンをクリックすると、*CancelAsync*が呼び出されます。
+プロパティシートダイアログボックスには、タイトルバーと、[OK]、[キャンセル]、[適用]のいくつかのボタンがあります。[適用]ボタンは、シートがモードレスの場合にのみ表示されます。ページが有効 *(Page.IsValid)* であると報告している限り、[OK]ボタンは有効のままです。[適用]ボタンは、シート内のいずれかのページがその*Page.IsModified*プロパティをtrueに設定し、すべてのページが有効になると有効になります。[適用]または[OK]をクリックすると、*IsModified*フラグがtrueに設定されている各ページで、*CommitAsync*が呼び出されます。同様に、[キャンセル]ボタンをクリックすると、*CancelAsync*が呼び出されます。プロパティ ページは、CanResetプロパティがtrueを返すようにオーバーライドすることで、オプションで「ページのリセット」ボタンを表示することができます。ページが変更されると、"Reset Page"ボタンが有効になります。このボタンをクリックすると、オーバーライド関数 `ResetAsync()` が呼び出され、ページがデフォルトにリセットされます。
 
 最後に、プロパティシートを閉じると、読み込まれた各ページの*Page.Uninitialize*が呼び出され、必要なクリーンアップを実行できます。
 
@@ -2905,7 +2965,7 @@ Multiple subgroups can be declared within a group.
   </subgroup> 
 </subgroups>
 ```
-   
+	  
 <!--	  
 Each of the subgroup can then be placed in a desired group(s).
 -->
@@ -3097,7 +3157,7 @@ The example below demonstrates a module which provides different lists of sugges
     if (string.Compare(activeTabID, "CommandSearchTesting_Tab1", true) == 0)
     {
       return new[] { "CommandSearchTesting_Multi_Point_Graphics", 
-                    "esri_core_showOptionsSheetButton", "esri_mapping_clearSelectionButton" };
+                     "esri_core_showOptionsSheetButton", "esri_mapping_clearSelectionButton" };
     }
     else
     {
@@ -3580,6 +3640,7 @@ The framework's RelayCommand implementation is different from other RelayCommand
 RelayCommands automatically disable whenever the primary worker thread is busy. To override this behavior set `disableWhenBusy` parameter to false in the appropriate constructor.
 
 Note, RelayCommands in the message pump are automatically disabled once the Pro application begins to shutdown.
+
 -->
 Model-View-ViewModel（MVVM）プログラミングパターンの重要なコンポーネントの1つは、コマンドです。コマンドを使用すると、データバインディングを介して、ビュー（ユーザーインターフェイス）とコマンドハンドラーメソッドを分離できます。コマンドは、.NETFrameworkの一部であるMicrosoftの [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) インターフェイスを実装します。ArcGIS Proフレームワークは、コマンドの「Execute」と「CanExecute」機能を実装するための`RelayCommands` クラス[topic10252](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10252.html)を提供します。
 
@@ -4283,6 +4344,7 @@ The following four key differences distinguish any multithreaded application—i
 * Care must be taken to ensure that access to volatile state—that is, access to non-constant variables within the program—is properly synchronized when such state is shared between threads. For example, if a collection object is shared between a worker thread and the GUI thread, both threads need to coordinate access to the collection so that one thread isn’t reading items from the collection while the other is simultaneously adding or removing items. This kind of protective coding is common to all kinds of multithreaded programing and is normally accomplished using a lock. In an application where multiple independent parties can extend the application behavior, coordinating operations can become unworkably complex without a common framework to manage how components work together.   
 
 A full treatment of multithreaded programming is beyond the scope of this document, but the following information will cover the most common patterns along with how Esri’s APIs and threading model should be used to tackle each of the previously listed challenges.
+
 -->  
 次の4つの主な違いは、ArcGIS Proを含むマルチスレッドアプリケーションを、従来のシングルスレッドアプリケーションと区別します。
 
@@ -4517,6 +4579,7 @@ When Tasks are dispatched using QueuedTask.Run, they are automatically integrate
 * The application busy state system where UI elements such as buttons and tools are automatically enabled and disabled when Tasks are running. Task execution can also be coordinated with critical phases such as view creation and application shutdown.
 
 * Queued Tasks are enlisted in the framework’s diagnostic facilities, when enabled. This lets developers monitor the sequence of running Tasks, the functions Tasks are executing, and the duration of execution. This kind of information is invaluable in debugging and performance analysis.
+
 -->
 タスクがQueuedTask.Runを使用してディスパッチされると、タスクは次のようにアプリケーション内のさまざまな機能と自動的に統合されます。
 
@@ -4629,6 +4692,7 @@ Here are a few basic recommendations for using locks safely.  This is not a defi
 8.	Do not enter locks or make cross thread calls from the constructors/destructors of global or static objects.
 
 Also be careful with what you do in `ObservableCollection<T>::CollectionChanged` events published from collections with an established binding lock (via `BindingOperations.EnableCollectionSynchronization(collection,_lock)` for instance). These events will actually be fired from _within_ the lock (refer to recommendation 2).  
+
 -->
 
 ロックを安全に使用するためのいくつかの基本的な推奨事項を次に示します。これは決定的なリストではなく、非常に特定のシナリオではこれらのルールの一部に例外がありますが、遵守することでGUIのハング、デッドロック、クラッシュなどの問題のリスクが軽減されます。

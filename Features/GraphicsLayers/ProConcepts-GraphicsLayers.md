@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -26,6 +26,7 @@ Visual Studio: 2022
  * [Copy Elements](#copy-elements)
  * [Z-Order](#z-order)
  * [MoveElements](#move-elements)
+ * [Styling Graphic Elements](#styling-graphic-elements)
 
 ## Background
 
@@ -432,5 +433,45 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
   });
 }
 
+```
+
+## Styling Graphic Elements
+
+Graphic elements can be styled using an existing [StyleItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12305.html) in a [StyleProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12322.html). A style item can be programmatically applied to graphic elements (point, line, polygon and text) in Maps (and layouts). To get a specific StyleItem from a StyleProjectItem, use the following workflow:
+
+* Get the `StyleProjectItem` that has the style you need (typically ArcGIS 2D). 
+* Use the [SearchSymbols](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16504.html) method on the StyleProjectItem to retrieve your StyleItem. Pass in the `StyleItemType` enumeration and search string for the item you are looking for.
+
+The code snippet below shows how you can get the "City Hall" point style item from the "ArcGIS 2D" `StyleProjectItem`.
+
+```cs
+   //Use within QueuedTask.Run
+   //Reference a point symbol in a style
+   var stylePrjItm = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(
+                                                         item => item.Name == "ArcGIS 2D");
+   //Get the specific SymbolStyleItem
+   var ssi = stylePrjItm.SearchSymbols(StyleItemType.PointSymbol, "City Hall")[0];
+   //set the symbol size to be 50pts
+   ((CIMPointSymbol)ssi.Symbol).SetSize(50);
+```
+
+Next, use the element instance [ApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18565.html) method to change its existing style, passing in the the [Symbol StyleItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12404.html) to be applied. Additionally, call [CanApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18566.html) to determine if the input style can be applied. When applying a style to graphic elements - points, lines, polygons and texts - the default behavior is to apply the symbol size embedded in the style to the styled element (this also matches the behavior of the style gallery on the Pro UI). To retain the existing _size_ of your graphic elements when they are being styled use the [ApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18568.html) method overload with a `keepSymbolSize = true` parameter value. For example:
+
+```cs
+ //Use within QueuedTask.Run
+ //using the "City Hall" (point) symbol style item retrieved in the previous snippet
+ var ssi = ... ;
+
+ //get the desired point graphics element to be styled
+ var gl = .... //get the desired graphics layer
+ var ptElm = gl.FindElement("New Point") as GraphicElement;
+ //Check if the input style can be applied to the element
+ if (ptElm.CanApplyStyle(ssi))
+   //Apply the style - use the symbol size of the style item (default)
+   ptElm.ApplyStyle(ssi);
+
+   //to keep the symbol size of the element use the overload of ApplyStyle
+   //with a keepSymbolSize param of "true"
+   ptElm.ApplyStyle(ssi, true);
 
 ```

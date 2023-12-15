@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -2213,6 +2213,115 @@ QueuedTask.Run(() =>
     }
   }
 });
+```
+  
+
+## Style Layout Elements
+
+### Apply a style to a North Arrow
+```cs
+//Run within QueuedTask context.
+//Get the Style project items in the project
+var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
+//Get the ArcGIS 2D Style Project Item
+var styleProjectItem = 
+styleProjectItems.FirstOrDefault(s => s.Name == "ArcGIS 2D");
+if (styleProjectItem == null) return;
+//Get the north arrow style item you need
+var northArrowStyleItem = 
+styleProjectItem.SearchSymbols(StyleItemType.NorthArrow, "ArcGIS North 18").FirstOrDefault();
+if (northArrowStyleItem == null) return;
+//Select a North arrow layout element
+var northArrowElement = layout.GetSelectedElements().OfType<NorthArrow>().FirstOrDefault();
+if (northArrowElement != null)
+{
+  //Check if the input style can be applied to the element
+  if (northArrowElement.CanApplyStyle(northArrowStyleItem))
+    //Apply the style
+    northArrowElement.ApplyStyle(northArrowStyleItem);
+}
+```
+  
+### Apply a style to Grid and Graticules
+```cs
+//Run within QueuedTask context.
+//Get the Style project items in the project
+var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
+//Get the ArcGIS 2D Style Project Item
+var styleProjectItem = 
+styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+if (styleProjectItem == null) return;
+//Get the grid style item you need
+var gridStyleItem = 
+styleProjectItem.SearchSymbols(StyleItemType.Grid, "Blue Vertical Label Graticule").FirstOrDefault();
+if (gridStyleItem == null) return;
+var symbolItemName = gridStyleItem.Name;
+var girdGraticuleObject = gridStyleItem.GetObject() as CIMMapGrid;
+
+var mapFrame = layout.GetElements().OfType<MapFrame>().FirstOrDefault();
+var cmf = mapFrame.GetDefinition() as CIMMapFrame;
+//note, if page units are _not_ inches then grid's gridline
+//lengths and offsets would need to be converted to the page units
+var mapGrids = new List<CIMMapGrid>();
+if (cmf.Grids != null)
+  mapGrids.AddRange(cmf.Grids);
+
+//var cimMapGrid = SymbolStyleItem.GetObject() as CIMMapGrid;
+
+switch (girdGraticuleObject)
+{
+  case CIMGraticule:
+    var gridGraticule = girdGraticuleObject as CIMGraticule;
+    gridGraticule.Name = symbolItemName;
+    gridGraticule.SetGeographicCoordinateSystem(mapFrame.Map.SpatialReference);
+    //assign grid to the frame             
+    mapGrids.Add(gridGraticule);
+
+    break;
+  case CIMMeasuredGrid:
+    var gridMeasure = girdGraticuleObject as CIMMeasuredGrid;
+    gridMeasure.Name = symbolItemName;
+    gridMeasure.SetProjectedCoordinateSystem(mapFrame.Map.SpatialReference);
+    //assign grid to the frame
+    mapGrids.Add(gridMeasure);
+
+    break;
+  case CIMReferenceGrid:
+    var gridReference = girdGraticuleObject as CIMReferenceGrid;
+    gridReference.Name = symbolItemName;
+    //assign grid to the frame
+    mapGrids.Add(gridReference);
+    break;
+}
+
+cmf.Grids = mapGrids.ToArray();
+mapFrame.SetDefinition(cmf);
+```
+  
+### Apply a style to a Graphic Element
+```cs
+//Run within QueuedTask context.
+//Get the Style project items in the project
+var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
+//Get the ArcGIS 2D Style Project Item
+var styleProjectItem = 
+styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+if (styleProjectItem == null) return;
+//Get the north arrow style item you need
+var pointStyleItem = 
+styleProjectItem.SearchSymbols(StyleItemType.PointSymbol, "Circle 3").FirstOrDefault();
+if (pointStyleItem == null) return;
+//Select a North arrow layout element
+var layoutPointElement = layout.GetSelectedElements().FirstOrDefault();
+if (layoutPointElement != null && layoutPointElement is GraphicElement ge)
+{
+  if (layoutPointElement.CanApplyStyle(pointStyleItem))
+  {
+    //The magic happens here
+    //for Graphic Elements such as Point, Lines, Polys, text, preserve size.           
+    ge.ApplyStyle(pointStyleItem, true); 
+  }
+}
 ```
   
 

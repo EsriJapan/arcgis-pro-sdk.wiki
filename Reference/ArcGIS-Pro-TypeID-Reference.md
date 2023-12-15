@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/8/2023
-ArcGIS Pro:    3.1
+Date:          10/16/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -27,12 +27,16 @@ Visual Studio: 2022
 <tr><td>bimfile_featureclass_polygon</td><td>FeatureClass, File, Polygon, BIM</td></tr>
 <tr><td>bimfile_featureclass_polyline</td><td>FeatureClass, File, Line, BIM</td></tr>
 <tr><td>bimfile_workspace</td><td>File, BIM, Workspace, DontBrowseFiles, Container</td></tr>
+<tr><td>blob_i3srest_acs</td><td>File</td></tr>
+<tr><td>blob_tiles_acs</td><td>File</td></tr>
+<tr><td>blob_vtiles_acs</td><td></td></tr>
 <tr><td>cad_dataset</td><td>CAD, Dataset, UnspecifiedGeometry</td></tr>
 <tr><td>cad_dataset_dgn</td><td>CAD, Dataset, DontBrowseFiles, Container</td></tr>
 <tr><td>cad_dataset_dwg</td><td>CAD, Dataset, DontBrowseFiles, Container</td></tr>
 <tr><td>cad_dataset_dxf</td><td>CAD, Dataset, DontBrowseFiles, Container</td></tr>
 <tr><td>cad_fc_annotation</td><td>CAD, Annotation, FeatureClass</td></tr>
 <tr><td>cad_fc_multipatch</td><td>CAD, Multipatch, FeatureClass</td></tr>
+<tr><td>cad_fc_multipoint</td><td>CAD, Multipoint, FeatureClass</td></tr>
 <tr><td>cad_fc_point</td><td>CAD, Point, FeatureClass</td></tr>
 <tr><td>cad_fc_polygon</td><td>CAD, Polygon, FeatureClass</td></tr>
 <tr><td>cad_fc_polyline</td><td>CAD, Line, FeatureClass</td></tr>
@@ -72,6 +76,7 @@ Visual Studio: 2022
 <tr><td>egdb_fc_line</td><td>EGDB, Line, FeatureClass, AddToMap</td></tr>
 <tr><td>egdb_fc_multipatch</td><td>EGDB, Multipatch, FeatureClass, AddToMap</td></tr>
 <tr><td>egdb_fc_multipoint</td><td>EGDB, Point, Multipoint, FeatureClass, AddToMap</td></tr>
+<tr><td>egdb_fc_oriented_imagery_dataset</td><td>EGDB, FeatureClass, OrientedImageryDataset</td></tr>
 <tr><td>egdb_fc_point</td><td>EGDB, Point, FeatureClass, AddToMap</td></tr>
 <tr><td>egdb_fc_polygon</td><td>EGDB, Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>egdb_gn</td><td>EGDB, AddToMap</td></tr>
@@ -98,6 +103,7 @@ Visual Studio: 2022
 <tr><td>fgdb_fc_line</td><td>FGDB, Line, FeatureClass, AddToMap</td></tr>
 <tr><td>fgdb_fc_multipatch</td><td>FGDB, Multipatch, FeatureClass, AddToMap</td></tr>
 <tr><td>fgdb_fc_multipoint</td><td>FGDB, Point, Multipoint, FeatureClass, AddToMap</td></tr>
+<tr><td>fgdb_fc_oriented_imagery_dataset</td><td>FGDB, FeatureClass, OrientedImageryDataset</td></tr>
 <tr><td>fgdb_fc_point</td><td>FGDB, Point, FeatureClass, AddToMap</td></tr>
 <tr><td>fgdb_fc_polygon</td><td>FGDB, Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>fgdb_gn</td><td>FGDB, AddToMap</td></tr>
@@ -111,6 +117,8 @@ Visual Studio: 2022
 <tr><td>fgdb_utility_network</td><td>FGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>file_000</td><td>File</td></tr>
 <tr><td>file_3ds</td><td>File</td></tr>
+<tr><td>file_3dz</td><td>AddToMap, File</td></tr>
+<tr><td>file_3tz</td><td>AddToMap, File</td></tr>
 <tr><td>file_aprx</td><td>File</td></tr>
 <tr><td>file_aptx</td><td>File</td></tr>
 <tr><td>file_asrx</td><td>File</td></tr>
@@ -129,10 +137,12 @@ Visual Studio: 2022
 <tr><td>file_ecd</td><td></td></tr>
 <tr><td>file_ecs</td><td></td></tr>
 <tr><td>file_emf</td><td>File</td></tr>
+<tr><td>file_eslpk</td><td>File</td></tr>
 <tr><td>file_esriTask</td><td>File</td></tr>
 <tr><td>file_exe</td><td>File</td></tr>
 <tr><td>file_fbx</td><td>File</td></tr>
 <tr><td>file_fdp</td><td>File</td></tr>
+<tr><td>file_fieldmap</td><td></td></tr>
 <tr><td>file_flt</td><td>File</td></tr>
 <tr><td>file_fmw</td><td>File</td></tr>
 <tr><td>file_general</td><td>File, General</td></tr>
@@ -174,6 +184,8 @@ Visual Studio: 2022
 <tr><td>file_obj</td><td>File</td></tr>
 <tr><td>file_oic</td><td>File</td></tr>
 <tr><td>file_osgb</td><td>File</td></tr>
+<tr><td>file_pcotd</td><td>File</td></tr>
+<tr><td>file_pctd</td><td>File</td></tr>
 <tr><td>file_pdf</td><td>File</td></tr>
 <tr><td>file_ppkx</td><td>File, Package</td></tr>
 <tr><td>file_ps</td><td>File, Video</td></tr>
@@ -191,11 +203,13 @@ Visual Studio: 2022
 <tr><td>file_sure</td><td>File</td></tr>
 <tr><td>file_svg</td><td>File</td></tr>
 <tr><td>file_swm</td><td>File</td></tr>
+<tr><td>file_tiles</td><td>File</td></tr>
 <tr><td>file_tpk</td><td>File, Package</td></tr>
 <tr><td>file_tpkx</td><td>File, Package</td></tr>
 <tr><td>file_ts</td><td>File, Video</td></tr>
 <tr><td>file_usdc</td><td>File</td></tr>
 <tr><td>file_usdz</td><td>File</td></tr>
+<tr><td>file_vtiles</td><td></td></tr>
 <tr><td>file_vtpk</td><td>File, Package</td></tr>
 <tr><td>file_wld</td><td>File</td></tr>
 <tr><td>file_wld3</td><td>File</td></tr>
@@ -251,6 +265,7 @@ Visual Studio: 2022
 <tr><td>mgdb_fc_line</td><td>MGDB, Line, FeatureClass</td></tr>
 <tr><td>mgdb_fc_multipatch</td><td>MGDB, Multipatch, FeatureClass</td></tr>
 <tr><td>mgdb_fc_multipoint</td><td>MGDB, Point, Multipoint, FeatureClass</td></tr>
+<tr><td>mgdb_fc_oriented_imagery_dataset</td><td>MGDB, FeatureClass, OrientedImageryDataset</td></tr>
 <tr><td>mgdb_fc_point</td><td>MGDB, Point, FeatureClass</td></tr>
 <tr><td>mgdb_fc_polygon</td><td>MGDB, Polygon, FeatureClass</td></tr>
 <tr><td>mgdb_parcel_dataset</td><td>MGDB, Network, AddToMap, Container</td></tr>
@@ -331,6 +346,8 @@ Visual Studio: 2022
 <tr><td>portal_sublayer_group_map_hosted</td><td>Portal, Map, Layer, Container</td></tr>
 <tr><td>portal_sublayer_group_parceldataset</td><td>Portal, Layer, AddToMap, Container</td></tr>
 <tr><td>portal_sublayer_group_parceldataset_hosted</td><td>Portal, Layer, Hosted, AddToMap, Container</td></tr>
+<tr><td>portal_sublayer_group_topology</td><td>Portal, Layer, AddToMap, Container</td></tr>
+<tr><td>portal_sublayer_group_topology_hosted</td><td>Portal, Layer, Hosted, AddToMap, Container</td></tr>
 <tr><td>portal_sublayer_group_utilitynetwork</td><td>Portal, Layer, Network, AddToMap, Container</td></tr>
 <tr><td>portal_sublayer_group_utilitynetwork_hosted</td><td>Portal, Layer, Network, Hosted, AddToMap, Container</td></tr>
 <tr><td>portal_sublayer_image</td><td>Portal, Layer, Image</td></tr>
@@ -493,16 +510,20 @@ Visual Studio: 2022
 <tr><td>raster_mraster</td><td>Raster</td></tr>
 <tr><td>raster_msid</td><td>Raster</td></tr>
 <tr><td>raster_ndf</td><td>Raster</td></tr>
+<tr><td>raster_nitf</td><td>Raster, File, Container, DontBrowseFiles</td></tr>
+<tr><td>raster_nitf_feature_layer</td><td>FeatureClass, NITF</td></tr>
 <tr><td>raster_nitf_general</td><td>Raster, General</td></tr>
 <tr><td>raster_nitf_gnj</td><td>Raster</td></tr>
 <tr><td>raster_nitf_i12</td><td>Raster</td></tr>
 <tr><td>raster_nitf_i21</td><td>Raster</td></tr>
+<tr><td>raster_nitf_image_layer</td><td>Raster, NITF</td></tr>
 <tr><td>raster_nitf_ja1</td><td>Raster</td></tr>
 <tr><td>raster_nitf_ja2</td><td>Raster</td></tr>
 <tr><td>raster_nitf_jn9</td><td>Raster</td></tr>
 <tr><td>raster_nitf_nsf</td><td>Raster</td></tr>
 <tr><td>raster_nitf_ntf</td><td>Raster</td></tr>
 <tr><td>raster_nitf_profile</td><td>Raster, NITF</td></tr>
+<tr><td>raster_nitf_table</td><td>Table, NITF</td></tr>
 <tr><td>raster_nitf_tl1</td><td>Raster</td></tr>
 <tr><td>raster_nitf_tl2</td><td>Raster</td></tr>
 <tr><td>raster_nnsf</td><td>Raster</td></tr>
@@ -558,6 +579,7 @@ Visual Studio: 2022
 <tr><td>service_kml</td><td>Service</td></tr>
 <tr><td>service_map</td><td>Map, Service, Container</td></tr>
 <tr><td>service_na</td><td>Service</td></tr>
+<tr><td>service_oriented_imagery_dataset</td><td>Service, FeatureService, AddToMap</td></tr>
 <tr><td>service_scene</td><td>Service</td></tr>
 <tr><td>service_search</td><td>Service</td></tr>
 <tr><td>service_stream</td><td>Service</td></tr>
@@ -603,6 +625,7 @@ Visual Studio: 2022
 <tr><td>sqlite_fc_polygon</td><td>Sqlite, Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>sqlite_raster</td><td>Sqlite, Raster, AddToMap, Container</td></tr>
 <tr><td>sqlite_table</td><td>Sqlite, Table, AddToMap</td></tr>
+<tr><td>stacConnection_astac</td><td>Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>statisticalDataCollections_sdcx</td><td>Container</td></tr>
 <tr><td>table_dbase</td><td>Table, AddToMap</td></tr>
 <tr><td>table_general</td><td>Table, General</td></tr>
@@ -629,6 +652,9 @@ Visual Studio: 2022
 <tr><td>trajectory_dataset_fgdb</td><td>FGDB, Dataset, Trajectory</td></tr>
 <tr><td>trajectory_dataset_general</td><td>General, Dataset, Trajectory</td></tr>
 <tr><td>variableList_variablelist</td><td>File</td></tr>
+<tr><td>vpf_featureclass_line</td><td>Line, FeatureClass, AddToMap</td></tr>
+<tr><td>vpf_featureclass_point</td><td>Point, FeatureClass, AddToMap</td></tr>
+<tr><td>vpf_featureclass_polygon</td><td>Polygon, FeatureClass, AddToMap</td></tr>
 <tr><td>xml_file</td><td>File</td></tr>
 </table>
 

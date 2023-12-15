@@ -4,8 +4,8 @@ Language:              C#
 Subject:               VoxelLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```

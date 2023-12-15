@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -27,14 +27,15 @@ Modify the Config.daml file tool item as follows:
 
 ```xml
 ...
-<tool id="MapToolZoom_MapToolZoomInOut" caption="Zoom In/Out" className="MapToolZoomInOut" 
-      loadOnClick="true" 
-      smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
-      largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+<tool id="MapToolZoom_MapToolZoomInOut" 
+      caption="Zoom In/Out" className="MapToolZoomInOut" 
+      keytip="TZ" loadOnClick="true" 
+      smallImage="GenericButtonRed16" largeImage="GenericButtonRed32" 
       condition="esri_mapping_mapPane">
-  <tooltip heading="Zoom In/Out">Left click on the map to zoom in, 
-        or right-click on the map to zoom out.
-      <disabledText /></tooltip>
+  <tooltip heading="Zoom In/Out">
+    Left click on the map to zoom in, or right-click on the map to zoom out.
+    <disabledText />
+  </tooltip>
 </tool>
 ...
 

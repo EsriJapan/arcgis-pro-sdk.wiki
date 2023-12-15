@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -47,6 +47,10 @@ Visual Studio: 2022
     * [Realtime dataset](#realtime-dataset)
   * [Definitions](#definitions)</br>
   * [Fields](#fields)</br>
+    * [64-bit ObjectId and BigInteger](#64-bit-ObjectId-and-bigInteger)</br>
+    * [DateOnly and Timeonly](#dateOnly-and-timeonly)</br>
+    * [TimestampOffset](#timestampOffset)</br>
+    * [Precision and Scale](#precision-and-scale)</br>
   * [Domains](#domains)</br>
   * [Subtypes](#subtypes)</br>
   * [Querying data](#querying-data)</br>
@@ -105,6 +109,10 @@ Visual Studio: 2022
     * [リアルタイム データセット](#リアルタイム-データセット)</br>
   * [Definition](#definition)</br>
   * [フィールド](#フィールド)</br>
+    * [64 ビット ObjectId と BigInteger](#64-ビット-objectid-と-biginteger)</br>
+    * [DateOnly と Timeonly](#dateonly-と-timeonly)</br>
+    * [TimestampOffset](#timestampoffset)</br>
+    * [Precision と Scale](#precision-と-scale)</br>
   * [ドメイン](#ドメイン)</br>
   * [サブタイプ](#サブタイプ)</br>
   * [データのクエリ](#データのクエリ)</br>
@@ -254,6 +262,7 @@ Most of the classes in the geodatabase API reside in the `ArcGIS.Core.Data` name
 These steps allow these extension methods to appear as if they were regular methods on geodatabase classes.  
 
 These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
+
 -->
 Geodatabase API のほとんどのクラスは、`ArcGIS.Core.Data` 名前空間に存在します。`ArcGIS.Core.Data` の必要なオブジェクトを、アーキテクチャスタックの上位レベルで ArcGIS Pro と統合する必要がある場合があります。このような場合、C#拡張メソッドが提供されます。これらの拡張メソッドを使用するには：
 
@@ -563,6 +572,7 @@ The QueryDescription object defines several getters that can be used to determin
 * GetShapeType/SetShapeType—The type of geometry found in the shape field. If the shape field contains multiple geometry types, setting this property specifies which subset of rows will be retrieved from the query class (only rows matching a single geometry type can be used).
 * GetObjectIDFields/SetObjectIDFields—If a natural ID column is found, GetObjectIDFields will return its name. If mapping is required, the SetObjectIDFields method should be used to specify the field(s) to use.
 * GetSRID/SetSRID—The SRID corresponding to the spatial reference that will be applied to the feature class when it is created; to specify an SRID, SetSRID should be used.
+
 -->
 
 次の要件と制限が適用されます。
@@ -767,6 +777,7 @@ Shapefiles are restricted in the types of fields that can be used relative to a 
 * Raster
 
 Additionally, field names are restricted to 10 characters, and, as previously mentioned, alias and model names are not supported.
+
 -->
 シェープファイルは、ジオデータベースに関連して使用できるフィールドのタイプに制限があります。たとえば、次のフィールドタイプはサポートされていません。
 
@@ -1272,6 +1283,141 @@ using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClas
 ```
 
 <!--
+#### 64-bit ObjectId and BigInteger
+-->
+#### 64 ビット ObjectId と BigInteger
+
+<!--
+Starting at 3.2, support was added for 64-bit field types: 64-bit ObjectID (OID) and BigInteger. The 64-bit `OID` and `BigInteger` (64-bit integer) fields allow developers to represent larger integer values.
+
+>These 64-bit field types are based on IEEE 754 specifications; the standard allocates 1 bit for the sign, 11 for the exponent, and 52 for the significand. Therefore, the maximum possible integer value to write in a geodatabase's 64-bit data field is `9007199254740991` or `(2^53)-1`, but they can read values up to `18446744073709552000` or `(2^64)`.
+-->
+3.2から、64ビット フィールド型のサポートが追加されました：64 ビットの ObjectID (OID) と BigInteger です。64ビットの `OID` と `BigInteger` (64ビットの整数) フィールドにより、開発者はより大きな整数値を表現することができます。
+
+>この規格では、符号に1ビット、指数に11ビット、仮数に52ビットが割り当てられています。したがって、ジオデータベースの64ビット データ フィールドに書き込める整数の最大値は `9007199254740991` または `(2^53)-1` ですが、`18446744073709552000` または `(2^64)` までの値を読み込むことができます。
+
+```C#
+// Creating a 64-bit Object ID
+FieldDescription oidFieldDescription_64 = new FieldDescription("ObjectID", FieldType.OID) 
+{
+  Length = 8
+};
+
+// Creating a  64-bit  integer
+FieldDescription bigIntegerFieldDescription = new FieldDescription("BigInt", FieldType.BigInteger);
+
+```
+<!--
+> The 32-bit ObjectID has a length of 4 bytes, and the 64-bit ObjectID has a length of 8 bytes.
+-->
+> 32ビットの ObjectID の長さは4バイト、64ビットの ObjectID の長さは8バイトです。
+
+
+<!--
+#### DateOnly and TimeOnly
+-->
+#### DateOnly と TimeOnly
+
+<!--
+The Pro SDK also supports `DateOnly` and `TimeOnly` fields to represent a specific date or time of day, respectively.  
+
+The `DateOnly` field represents a particular date without time. This field is ideal for storing specific dates where we are not interested in the time of the event, such as date of birth.
+
+The `TimeOnly` field represents a time without a date. This field is ideal for storing events where storing a date is irreverent, as it occurs every day.
+-->
+Pro SDKは、特定の日付や時刻を表す `DateOnly` フィールドと `TimeOnly` フィールドもサポートしています。 
+
+`DateOnly` フィールドは時刻を含まない特定の日付を表します。このフィールドは生年月日など、時刻に関係がない特定の日付を保存するのに適しています。
+
+`TimeOnly` フィールドは日付のない時刻を表します。このフィールドは毎日発生するような、日付を保存することが不適切なイベントの保存に最適です。
+
+```C# 
+//Creating fields
+// 9/28/2014 (DateOnly)
+FieldDescription earthquakeDateOnlyFieldDescription = new FieldDescription("Earthquake_DateOnly", FieldType.DateOnly);
+
+// 1:16:42 AM (TimeOnly)
+FieldDescription earthquakeTimeOnlyFieldDescription = new FieldDescription("Earthquake_TimeOnly", FieldType.TimeOnly);
+
+// Creating a row buffer
+rowBuffer["Earthquake_DateOnly"] = new DateOnly(2014, 9, 28);
+rowBuffer["Earthquake_TimeOnly"] = new TimeOnly(1, 16, 42);
+```
+
+<!--
+> Note: Oracle Enterprise Geodatabases don't support `DateOnly` and `TimeOnly` fields.
+-->
+> 注: Oracle Enterprise Geodatabase は、`DateOnly` フィールドと `TimeOnly` フィールドをサポートしていません。
+
+<!--
+#### TimestampOffset 
+-->
+#### TimestampOffset
+<!--
+The TimeStampOffset field represents a Coordinated Universal Time (UTC) date and time value, with an offset value indicating the difference between the local time and UTC. 
+-->
+TimeStampOffset フィールドは、協定世界時（UTC）の日付と時刻の値を表し、オフセット値は現地時間と UTC の差を示します。
+
+```C#
+// Creating a time stamp offset field
+// 9/28/2014 1:16:42.000 AM -09:00 
+FieldDescription earthquakeTimestampOffsetFieldDescription = new FieldDescription("Earthquake_TimestampOffset_Local", FieldType.TimestampOffset);
+
+// creating a row buffer 
+rowBuffer["Earthquake_TimestampOffset_Local"] = new DateTimeOffset(2014, 9, 28, 1, 16, 42, 0, TimeSpan.FromHours(-9));
+```
+
+<!--
+Diagram of the date and time data type components.
+-->
+日付と時刻のデータ型コンポーネントの図。
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
+
+<!--
+> Note: Postgres Enterprise Geodatabases don't support `TimestampOffset` field.
+
+See [ArcGIS data types](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/arcgis-field-data-types.htm) for a complete list and additional details about each data type that can be applied to a field using the Pro SDK.
+-->
+> 注: Postgres Enterprise Geodatabase は `TimestampOffset` フィールドをサポートしていません。
+
+完全なリストと追加の詳細については、[ArcGIS データ タイプ](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/arcgis-field-data-types.htm) をご参照ください。Pro SDK を使用してフィールドに適用できる各データ型について説明しています。
+
+<!--
+### Precision and Scale
+-->
+### Precision と Scale
+<!--
+The precision property of a field represents the maximum number of a digits in a number. Scale represents the number of digits to the right of the decimal point in a number. For example, the number 4703338.13 has a scale of 2 and a precision of 9.
+-->
+フィールドの精度プロパティは、数値の最大桁数を表します。スケールは、数値の小数点以下の桁数を表します。例えば、4703338.13 という数値のスケールは 2 で、精度は 9 です。
+
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
+
+```C#
+ FieldDescription fieldDescription = new FieldDescription("LandArea", FieldType.Double)
+ {
+    Precision = 9,
+    Scale = 2
+ };
+```
+<!--
+> File and mobile geodatabases do not support precision or scale values. If you provide a value for precision or scale, it will be ignored.
+
+For date fields, precision refers to their capacity to record millisecond values. A standard date field, [FieldType.Date](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6820.html), with precision value of 1 can store time to the millisecond.
+-->
+> ファイルおよびモバイル ジオデータベースは精度やスケールの値をサポートしていません。精度やスケールの値を指定しても無視されます。
+
+日付フィールドの場合、精度はミリ秒単位の値を記録する機能を指します。標準的な日付フィールドである[FieldType.Date](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6820.html)の精度値は1であり、ミリ秒単位の時間を記録することができます。
+
+
+```C#
+//Precision applies to the Date field type
+FieldDescription highPrecisionDate = new FieldDescription("EarthQuake_Time", FieldType.Date);
+highPrecisionDate.Precision = 1;
+highPrecisionDate.SetDefaultValue(new DateTime(2023,07,14,14,54,03,105));
+```
+
+<!--
 ### Domains
 -->
 ### ドメイン
@@ -1463,6 +1609,7 @@ Where 句は、Structured Query Language (SQL) ステートメントのコンポ
 | [NOT] EXISTS | Checks a subquery for results | EXISTS (SELECT * FROM PARCELS WHERE TYPE='RES') |
 | [NOT] LIKE | Matches a string pattern | CITY_NAME LIKE 'Montr_al' |
 | IS [NOT] NULL | Is value NULL | WEBSITE IS NULL |
+
 -->
 | 述語 | 意味 | 例 |
 | ---| --- | --- |
@@ -1751,6 +1898,7 @@ Some of these considerations are as follows:
 These considerations are necessary to be able to develop applications that can work with multiple data platforms.
 
 The [SQLSyntax](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14564.html) class, obtained from the [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html), provides the capability to answer these questions and write code that will be successful in its execution. See [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries) for an example.
+
 -->
 複数のプラットフォーム（ファイル ジオデータベース、SQL Server エンタープライズ ジオデータベース、Oracle エンタープライズ ジオデータベース、シェープファイルなど）に対して実行されるクエリの作成、新しいフィールドの作成、新しいテーブルの作成には、考慮すべき微妙な違いがあります。
 
@@ -1841,6 +1989,7 @@ Some things to keep in mind about Joins:
 * Selections on the Table obtained from the join are based on distinct values in the unique identifier column. So, if you have a Join using a relationship class that is a one-to-many relationship class and the same row on the left table matches multiple rows on the right table, the selection will return only one of the matches, but the search will return all of them.
 * Every attempt will be made to perform the join on the server side (executing the sql query, which would include the join to return the results) to improve performance. In some cases, this might not be possible (for example, when the left and right tables are from different datastores), and the join will be performed on the client side.
 * The `JoinDescription.ErrorOnFailureToProcessJoinOnServerSide` property can be set to force the join to take place on the server.  If the join cannot be executed on the server, an error is returned.
+
 -->
 結合について注意すべき点があります。
 * Definition は一時的なものなので、結合ではサポートされません。
@@ -2010,6 +2159,7 @@ There are many different constructs for querying data such as [searching a table
 * Adding the result of a query joining two or more tables within a geodatabase to the map or using the result in a geoprocessing tool: In this case, either a QueryTable or a Join is suitable, since both contructs allow recursive joins (creating a join from a joined table or creating a querytable from a querytable), and they work with versioned and archived data.
 * Executing a simple query or a join within a database (without a geodatabase schema): Query Layer is the best suited construct.
 * Executing a join that spans across multiple datastores (such as a file geodatabase and a sql server database): Join is the only construct that allows joining data from multiple datastores.
+
 -->
 データのクエリには、[テーブルまたはフィーチャクラスの検索](#検索)、[QueryDef](#querydef)、[QueryTable](#querytable)、[クエリレイヤー](#クエリレイヤー)、[結合](#結合) など、さまざまな構成があります。以下に、特定のシナリオにおける特定の構成要素の利点を示します。
 
@@ -2321,6 +2471,7 @@ The following operations can be performed on [RelationshipClass](https://pro.arc
 * Delete a relationship—Similar to creating a relationship, when deleting a relationship, the references to the origin row and the destination row must be passed into the [DeleteRelationship](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7571.html) method on [RelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7565.html). See [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship) for an example.
 
 * Find rows related by a given RelationshipClass—Given a list of objectids from the origin class or the destination class, [GetRowsRelatedToOriginRows](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7574.html) or [GetRowsRelatedToDestinationRows](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7573.html), respectively, give the corresponding [row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) objects that are related to the object ids passed in. See [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass) for an example.
+
 -->
 [RelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7565.html) では以下の操作を行うことができます。
 
@@ -2410,11 +2561,33 @@ To delete an attachment, you need to get the attachment from the row first, and 
 <!--
 [Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
 
-The Pro SDK provides routines to execute validation rules and batch calculation rules.  The classes for working with attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
+To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
 -->
 [属性ルール](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) は、ジオデータベースのデータセットの編集作業を改善し、データの整合性を高めるものです。属性ルールは、属性を自動的に入力したり、編集操作中に無効な編集を制限したり、既存のフィーチャの整合チェックを行うために使用できる、ユーザ定義のルールです。ジオデータベースは、属性を自動的に入力する計算ルール、データの品質を保証する制約ルール、既存フィーチャを確認する検証ルールをサポートしています。
 
-Pro SDK は、検証ルールとバッチ計算ルールを実行するルーチンを提供します。属性ルールを扱うクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
+ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使用します。
+
+<!--
+#### Attribute Rule Definitions
+-->
+#### 属性ルールの定義
+<!--
+Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
+
+Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
+
+An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
+
+
+The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
+-->
+属性ルールはジオデータベースのフィーチャクラスまたはテーブルのプロパティとして作成されます。そのため、データセットの属性ルールは `TableDefinition` の [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) メソッドを使用して取得できます。これは、[AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) オブジェクトの読み取り専用リストを返します。データセットのすべての属性ルールを取得することもできますし、特定のルール タイプ（計算、制約、整合チェック）の属性ルールを取得することもできます。属性ルールを取得したら、そのプロパティを調べることができます。
+
+属性ルールには、[GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html)メソッドと[GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html)メソッドを使用して取得した名前と説明があります。[GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html)を使用して、[AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html)を決定します。ルールの詳細は、[GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html)で取得できるスクリプト式で定義され、[GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html)を調べることで、どのイベントがルールをトリガーするかを判断できます。ルールが作成された時期によっては、ルールの実行または評価に必要な Arcade の最小バージョンを確認することが役立ちます。 この情報を取得するには、[GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) を使用します。
+
+属性ルールの作成時に、エラー番号、エラーメッセージ、重大度を定義することができます。 [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html)、[GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html)、[GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) メソッドを使用して、これらを取得することができます。評価に関するステータス プロパティは、[GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html)、[GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html)、[GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html) を使用して取得できます。
+
+Pro SDK は、整合チェック ルールとバッチ計算ルールを実行するルーチンを提供します。これらの属性ルールを実行するためのクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
 
 ![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
 
@@ -2431,6 +2604,7 @@ The central class for dealing with attribute rules in the Pro SDK is the [`Attri
 There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
 
 Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
+
 -->
  ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使います。
 
@@ -2457,6 +2631,7 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 | Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
 | Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
 | VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
+
 -->
 | プロパティ  | 説明  |
 | ------------- |:-------------|
@@ -2501,6 +2676,7 @@ The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/
 The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+
 -->
 属性ルールの検証に失敗すると、エラーが一連のエラーテーブルに書き込まれます。同様に、バッチ計算ルールの実行で問題が発生した場合も、これらのテーブルにエラーが書き込まれます。使用されるエラー テーブルは、ソースのフィーチャクラスまたはテーブルのジオメトリに応じて4つあります。これらのエラーテーブルは Pro のユーザーインターフェースで見ることができ、Pro SDK でも `AttributeRuleManager` の [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) メソッドでアクセスすることができます。これらのテーブルは取得後、他のジオデータベースのテーブルと同様に読み込んだりクエリすることができます。これらのテーブルの各行はエラーを表しています。 
 
@@ -2607,6 +2783,7 @@ The following are the differences between how [EditOperation.ExecuteAsync](https
 * ApplyEdits does not support updating the map.
 
 It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. For all editing in an add-in, EditOperation should be used.
+
 -->
 1つの編集セッションで、バージョン管理されたデータとバージョン管理されていないデータの両方に対する編集を混在させることは推奨されません。
 

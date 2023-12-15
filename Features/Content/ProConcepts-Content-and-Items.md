@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022  
-ArcGIS Pro:    3.1  
+Date:          10/02/2023  
+ArcGIS Pro:    3.2  
 Visual Studio: 2022
  ```
 
@@ -53,7 +53,7 @@ Visual Studio: 2022
    
 ## Overview
 
-In Pro, content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html)&#41;. There are two categories of Items:
+In Pro, content is represented as [Items](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html). There are two categories of Items:
  * Content that is stored in, or referenced by, the Project document. This content, is referred to as _project content_ (or project "items")* and includes maps, layouts, styles, toolboxes, folders, etc.
  * Content that is browsed by Pro and is external to the project. Content can be browsed from folders, portal and online, geodatabases, and toolboxes and includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc. This content, is referred to as _external content_ (or external "items").
 
@@ -117,7 +117,7 @@ https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/.html
 Application units in Pro are represented by the `ArcGIS.Desktop.Core.UnitFormats.DisplayUnitFormat` class. The class contains both a measurement unit, `displayUnitFormat.MeasurementUnit`, for calculating measurements and a `displayUnitFormat.UnitFormatType` which controls how unit values are formatted. A DisplayUnitFormat can have one of 8 different UnitFormatTypes matching the same organization of units into [8 sub categories](https://pro.arcgis.com/en/pro-app/get-started/units-options.htm) as on the Project options "units" dialog. The first five unit unit formats are geographic measures that are used to describe locations on the earth, while the last three are page and symbol measures that refer to the placement of objects on a page:
 
  * UnitFormatType.Distance: Distance units specify distances between locations.
- * UnitFormatType.Angular: Anglular units specify distances on a sphere or spheroid.
+ * UnitFormatType.Angular: Angular units specify distances on a sphere or spheroid.
  * UnitFormatType.Area: Area units measure the size of two-dimensional planes.
  * UnitFormatType.Location: Location units describe an absolute geographic location in x,y format. They are related to the coordinate system of the project.
  * UnitFormatType.Direction: Direction units reference a meridian to describe the spatial relationship between a direction and a reference axis.
@@ -238,7 +238,7 @@ Note that the DefaultsChangedHint will _always_ contain a list of _all_ UnitForm
 ```
 ### Application Options
 
-A subset of Pro application options are available via the `ArcGIS.Desktop.Core.ApplicationOptions` class. Available options in the API are organized via a series of "options" categories , or classes, accessed as static properties off ApplicationOptions which loosely correspond to the same organization (of options) on the Pro application "Options" dialog (accessed via the Pro backstage). At 2.9, the following options categories/classes are available:
+A subset of Pro application options are available via the `ArcGIS.Desktop.Core.ApplicationOptions` class. Available options in the API are organized via a series of "options" categories , or classes, accessed as static properties off ApplicationOptions which loosely correspond to the same organization (of options) on the Pro application "Options" dialog (accessed via the Pro backstage). ApplicationOptions was introduced at 2.9 and has been extended over subsequent releases.  The following options categories/classes are available in the current release:
 
 ```cs
 
@@ -246,6 +246,10 @@ A subset of Pro application options are available via the `ArcGIS.Desktop.Core.A
 public static class ApplicationOptions {
   ///<summary>Gets the available application general options</summary>
   public static GeneralOptions GeneralOptions { get; }
+  ///<summary>Gets the available application display options</summary>
+  public static DisplayOptions DisplayOptions { get; }
+  ///<summary>Gets the available application navigation options</summary>
+  public static NavigationOptions NavigationOptions { get; }
   ///<summary>Gets the application download options</summary>
   public static DownloadOptions DownloadOptions { get; }
   ///<summary>Gets the available application geoprocessing options</summary>
@@ -791,7 +795,7 @@ First, lets examine how to retrieve the geodatabase content from an item chosen 
         if (ds is ArcGIS.Core.Data.FeatureClass fc)
         {
           // create a layer 
-          var layer = LayerFactory.Instance.CreateFeatureLayer(fc, MapView.Active.Map, 0);
+          var layer = LayerFactory.Instance.CreateLayer(new Uri(path), MapView.Active.Map);
  
           // continue
         }
@@ -854,14 +858,17 @@ Next, lets retrieve the geodatabase content from a selection in the Catalog pane
               var name = fc.GetName() + "_copy";
 
               // create
-              LayerFactory.Instance.CreateFeatureLayer(fc, MapView.Active.Map, 0, name);
+              LayerFactory.Instance.CreateLayer(new Uri(fc.Path), MapView.Active.Map);
             }
             else if (ds is Table table)
             {
               var name = table.GetName() + "_copy";
 
+              var stParams = new StandaloneTableCreationParams(table);
+              stParams.Name = name;
+
               // create
-              StandaloneTableFactory.Instance.CreateStandaloneTable(table, MapView.Active.Map, name);
+              StandaloneTableFactory.Instance.CreateStandaloneTable(stParams, MapView.Active.Map);
             }
           }
         }

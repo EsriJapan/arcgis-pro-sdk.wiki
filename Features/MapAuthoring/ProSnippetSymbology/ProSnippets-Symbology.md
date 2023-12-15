@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/9/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -25,31 +25,31 @@ Visual Studio:         2022
 ```cs
 internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
 {
-    return QueuedTask.Run<CIMLineSymbol>(() =>
+  return QueuedTask.Run<CIMLineSymbol>(() =>
+  {
+    //Create a marker from the "|" character.  This is the marker that will be used to render the line layer.
+    var lineMarker = SymbolFactory.Instance.ConstructMarker(124, "Agency FB", "Regular", 12);
+
+    //Default line symbol which will be modified 
+    var blackSolidLineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid);
+
+    //Modifying the marker to align with line
+    //First define "markerplacement"
+    CIMMarkerPlacementAlongLineSameSize markerPlacement = new CIMMarkerPlacementAlongLineSameSize()
     {
-        //Create a marker from the "|" character.  This is the marker that will be used to render the line layer.
-        var lineMarker = SymbolFactory.Instance.ConstructMarker(124, "Agency FB", "Regular", 12);
+      AngleToLine = true,
+      PlacementTemplate = new double[] { 5 }
+    };
+    //assign the markerplacement to the marker
+    lineMarker.MarkerPlacement = markerPlacement;
+    //angle the marker if needed
+    lineMarker.Rotation = 45;
 
-        //Default line symbol which will be modified 
-        var blackSolidLineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid);
+    //assign the marker as a layer to the line symbol
+    blackSolidLineSymbol.SymbolLayers[0] = lineMarker;
 
-        //Modifying the marker to align with line
-        //First define "markerplacement"
-        CIMMarkerPlacementAlongLineSameSize markerPlacement = new CIMMarkerPlacementAlongLineSameSize()
-        {
-            AngleToLine = true,
-            PlacementTemplate = new double[] { 5 }
-        };
-        //assign the markerplacement to the marker
-        lineMarker.MarkerPlacement = markerPlacement;
-        //angle the marker if needed
-        lineMarker.Rotation = 45;
-
-        //assign the marker as a layer to the line symbol
-        blackSolidLineSymbol.SymbolLayers[0] = lineMarker;
-
-        return blackSolidLineSymbol;
-    });
+    return blackSolidLineSymbol;
+  });
 }
 ```
   
@@ -66,78 +66,78 @@ internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
 ```cs
 internal static Task<CIMLineSymbol> CreateLineDashTwoMarkersAync()
 {
-    return QueuedTask.Run<CIMLineSymbol>(() =>
-    {
+  return QueuedTask.Run<CIMLineSymbol>(() =>
+  {
 
-        var dash2MarkersLine = new CIMLineSymbol();
+    var dash2MarkersLine = new CIMLineSymbol();
 
-        var mySymbolLyrs = new CIMSymbolLayer[]
-        {
-            new CIMSolidStroke()
-            {
-                Color = ColorFactory.Instance.BlackRGB,
-                Enable = true,
-                ColorLocked = true,
-                CapStyle = LineCapStyle.Round,
-                JoinStyle = LineJoinStyle.Round,
-                LineStyle3D = Simple3DLineStyle.Strip,
-                MiterLimit = 10,
-                Width = 1,
-                CloseCaps3D = false,
-                Effects = new CIMGeometricEffect[]
+    var mySymbolLyrs = new CIMSymbolLayer[]
+          {
+                new CIMSolidStroke()
                 {
-                    new CIMGeometricEffectDashes()
+                    Color = ColorFactory.Instance.BlackRGB,
+                    Enable = true,
+                    ColorLocked = true,
+                    CapStyle = LineCapStyle.Round,
+                    JoinStyle = LineJoinStyle.Round,
+                    LineStyle3D = Simple3DLineStyle.Strip,
+                    MiterLimit = 10,
+                    Width = 1,
+                    CloseCaps3D = false,
+                    Effects = new CIMGeometricEffect[]
                     {
-                        CustomEndingOffset = 0,
-                        DashTemplate = new double[] {20, 10, 20, 10},
-                        LineDashEnding = LineDashEnding.HalfPattern,
-                        OffsetAlongLine = 0,
-                        ControlPointEnding = LineDashEnding.NoConstraint
+                        new CIMGeometricEffectDashes()
+                        {
+                            CustomEndingOffset = 0,
+                            DashTemplate = new double[] {20, 10, 20, 10},
+                            LineDashEnding = LineDashEnding.HalfPattern,
+                            OffsetAlongLine = 0,
+                            ControlPointEnding = LineDashEnding.NoConstraint
+                        },
+                        new CIMGeometricEffectOffset()
+                        {
+                            Method = GeometricEffectOffsetMethod.Bevelled,
+                            Offset = 0,
+                            Option = GeometricEffectOffsetOption.Fast
+                        }
                     },
-                    new CIMGeometricEffectOffset()
-                    {
-                        Method = GeometricEffectOffsetMethod.Bevelled,
-                        Offset = 0,
-                        Option = GeometricEffectOffsetOption.Fast
-                    }
                 },
-            },
-            CreateCircleMarkerPerSpecs(),
-            CreateSquareMarkerPerSpecs()
-        };
-        dash2MarkersLine.SymbolLayers = mySymbolLyrs;
-        return dash2MarkersLine;
-    });
+                CreateCircleMarkerPerSpecs(),
+                CreateSquareMarkerPerSpecs()
+      };
+    dash2MarkersLine.SymbolLayers = mySymbolLyrs;
+    return dash2MarkersLine;
+  });
 }
 private static CIMMarker CreateCircleMarkerPerSpecs()
 {
-    var circleMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlackRGB, 5, SimpleMarkerStyle.Circle) as CIMVectorMarker;
-    //Modifying the marker to align with line
-    //First define "markerplacement"
-    CIMMarkerPlacementAlongLineSameSize markerPlacement = new CIMMarkerPlacementAlongLineSameSize()
-    {
-        AngleToLine = true,
-        Offset = 0,
-        Endings = PlacementEndings.Custom,
-        OffsetAlongLine = 15,
-        PlacementTemplate = new double[] { 60 }
-    };
-    //assign the markerplacement to the marker
-    circleMarker.MarkerPlacement = markerPlacement;
-    return circleMarker;
+  var circleMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlackRGB, 5, SimpleMarkerStyle.Circle) as CIMVectorMarker;
+  //Modifying the marker to align with line
+  //First define "markerplacement"
+  CIMMarkerPlacementAlongLineSameSize markerPlacement = new CIMMarkerPlacementAlongLineSameSize()
+  {
+    AngleToLine = true,
+    Offset = 0,
+    Endings = PlacementEndings.Custom,
+    OffsetAlongLine = 15,
+    PlacementTemplate = new double[] { 60 }
+  };
+  //assign the markerplacement to the marker
+  circleMarker.MarkerPlacement = markerPlacement;
+  return circleMarker;
 }
 private static CIMMarker CreateSquareMarkerPerSpecs()
 {
-    var squareMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlueRGB, 5, SimpleMarkerStyle.Square) as CIMVectorMarker;
-    CIMMarkerPlacementAlongLineSameSize markerPlacement2 = new CIMMarkerPlacementAlongLineSameSize()
-    {
-        AngleToLine = true,
-        Endings = PlacementEndings.Custom,
-        OffsetAlongLine = 45,
-        PlacementTemplate = new double[] { 60 },
-    };
-    squareMarker.MarkerPlacement = markerPlacement2;
-    return squareMarker;
+  var squareMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlueRGB, 5, SimpleMarkerStyle.Square) as CIMVectorMarker;
+  CIMMarkerPlacementAlongLineSameSize markerPlacement2 = new CIMMarkerPlacementAlongLineSameSize()
+  {
+    AngleToLine = true,
+    Endings = PlacementEndings.Custom,
+    OffsetAlongLine = 45,
+    PlacementTemplate = new double[] { 60 },
+  };
+  squareMarker.MarkerPlacement = markerPlacement2;
+  return squareMarker;
 }
 
 ```
@@ -159,78 +159,78 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
 ```cs
 internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
 {
-    return QueuedTask.Run<CIMLineSymbol>(() =>
-    {
-        //default line symbol that will get modified.
-        var dash2MarkersLine = new CIMLineSymbol();
-        //circle marker to be used in our line symbol as a layer
-        var circleMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlackRGB, 5, SimpleMarkerStyle.Circle) as CIMVectorMarker;
-        //circle marker to be used in our line symbol as a layer
-        var squareMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlueRGB, 5, SimpleMarkerStyle.Square) as CIMVectorMarker;
-        //Create the array of layers that make the new line symbol
-        CIMSymbolLayer[] mySymbolLyrs =
-        {
-            new CIMSolidStroke() //dash line
-            {
-                Color = ColorFactory.Instance.BlackRGB,
-                Enable = true,
-                ColorLocked = true,
-                CapStyle = LineCapStyle.Round,
-                JoinStyle = LineJoinStyle.Round,
-                LineStyle3D = Simple3DLineStyle.Strip,
-                MiterLimit = 10,
-                Width = 1,
-                CloseCaps3D = false,
-                Effects = new CIMGeometricEffect[]
+  return QueuedTask.Run<CIMLineSymbol>(() =>
+  {
+    //default line symbol that will get modified.
+    var dash2MarkersLine = new CIMLineSymbol();
+    //circle marker to be used in our line symbol as a layer
+    var circleMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlackRGB, 5, SimpleMarkerStyle.Circle) as CIMVectorMarker;
+    //circle marker to be used in our line symbol as a layer
+    var squareMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.BlueRGB, 5, SimpleMarkerStyle.Square) as CIMVectorMarker;
+    //Create the array of layers that make the new line symbol
+    CIMSymbolLayer[] mySymbolLyrs =
+          {
+                new CIMSolidStroke() //dash line
                 {
-                    new CIMGeometricEffectDashes()
+                    Color = ColorFactory.Instance.BlackRGB,
+                    Enable = true,
+                    ColorLocked = true,
+                    CapStyle = LineCapStyle.Round,
+                    JoinStyle = LineJoinStyle.Round,
+                    LineStyle3D = Simple3DLineStyle.Strip,
+                    MiterLimit = 10,
+                    Width = 1,
+                    CloseCaps3D = false,
+                    Effects = new CIMGeometricEffect[]
                     {
-                        CustomEndingOffset = 0,
-                        DashTemplate = new double[] {20, 10, 20, 10},
-                        LineDashEnding = LineDashEnding.HalfPattern,
-                        OffsetAlongLine = 0,
-                        ControlPointEnding = LineDashEnding.NoConstraint
-                    },
-                    new CIMGeometricEffectOffset()
-                    {
-                        Method = GeometricEffectOffsetMethod.Bevelled,
-                        Offset = 0,
-                        Option = GeometricEffectOffsetOption.Fast
+                        new CIMGeometricEffectDashes()
+                        {
+                            CustomEndingOffset = 0,
+                            DashTemplate = new double[] {20, 10, 20, 10},
+                            LineDashEnding = LineDashEnding.HalfPattern,
+                            OffsetAlongLine = 0,
+                            ControlPointEnding = LineDashEnding.NoConstraint
+                        },
+                        new CIMGeometricEffectOffset()
+                        {
+                            Method = GeometricEffectOffsetMethod.Bevelled,
+                            Offset = 0,
+                            Option = GeometricEffectOffsetOption.Fast
+                        }
                     }
+                },
+                new CIMVectorMarker() //circle marker
+                {
+                    MarkerGraphics = circleMarker.MarkerGraphics,
+                    Frame = circleMarker.Frame, //need to match the CIMVector marker's frame to the circleMarker's frame.
+                    Size = circleMarker.Size,    //need to match the CIMVector marker's size to the circleMarker's size.                    
+                   MarkerPlacement = new CIMMarkerPlacementAlongLineSameSize()
+                   {
+                       AngleToLine = true,
+                       Offset = 0,
+                       Endings = PlacementEndings.Custom,
+                       OffsetAlongLine = 15,
+                       PlacementTemplate = new double[] {60},
+                   }
+
+                },
+                new CIMVectorMarker() //square marker
+                {
+                   MarkerGraphics = squareMarker.MarkerGraphics,
+                   Frame = squareMarker.Frame, //need to match the CIMVector marker's frame to the squareMarker frame.
+                   Size = squareMarker.Size, //need to match the CIMVector marker's size to the squareMarker size.
+                   MarkerPlacement = new CIMMarkerPlacementAlongLineSameSize()
+                   {
+                       AngleToLine = true,
+                       Endings = PlacementEndings.Custom,
+                       OffsetAlongLine = 45,
+                       PlacementTemplate = new double[] {60},
+                   }
                 }
-            },
-            new CIMVectorMarker() //circle marker
-            {
-                MarkerGraphics = circleMarker.MarkerGraphics,
-                Frame = circleMarker.Frame, //need to match the CIMVector marker's frame to the circleMarker's frame.
-                Size = circleMarker.Size,    //need to match the CIMVector marker's size to the circleMarker's size.                    
-               MarkerPlacement = new CIMMarkerPlacementAlongLineSameSize()
-               {
-                   AngleToLine = true,
-                   Offset = 0,
-                   Endings = PlacementEndings.Custom,
-                   OffsetAlongLine = 15,
-                   PlacementTemplate = new double[] {60},
-               }
-               
-            },
-            new CIMVectorMarker() //square marker
-            {
-               MarkerGraphics = squareMarker.MarkerGraphics,
-               Frame = squareMarker.Frame, //need to match the CIMVector marker's frame to the squareMarker frame.
-               Size = squareMarker.Size, //need to match the CIMVector marker's size to the squareMarker size.
-               MarkerPlacement = new CIMMarkerPlacementAlongLineSameSize()
-               {
-                   AngleToLine = true,
-                   Endings = PlacementEndings.Custom,
-                   OffsetAlongLine = 45,
-                   PlacementTemplate = new double[] {60},
-               }                       
-            }
-        };
-        dash2MarkersLine.SymbolLayers = mySymbolLyrs;
-        return dash2MarkersLine;
-    });
+      };
+    dash2MarkersLine.SymbolLayers = mySymbolLyrs;
+    return dash2MarkersLine;
+  });
 
 }
 ```
@@ -305,20 +305,20 @@ public static Task<CIMMeshSymbol> CreateProceduralMeshSymbolAsync()
 ```cs
 internal static Task<CIMPointSymbol> CreatePointSymbolAsync()
 {
-    return QueuedTask.Run<CIMPointSymbol>(() =>
-    {
-         var circlePtSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlueRGB, 6, SimpleMarkerStyle.Circle);
-        //Modifying this point symbol with the attributes we want.
-        //getting the marker that is used to render the symbol
-        var marker = circlePtSymbol.SymbolLayers[0] as CIMVectorMarker;
-        //Getting the polygon symbol layers components in the marker
-        var polySymbol = marker.MarkerGraphics[0].Symbol as CIMPolygonSymbol;
-        //modifying the polygon's outline and width per requirements
-        polySymbol.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid); //This is the outline
-        polySymbol.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB); //This is the fill
-        return circlePtSymbol;              
-    });           
-    
+  return QueuedTask.Run<CIMPointSymbol>(() =>
+  {
+    var circlePtSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlueRGB, 6, SimpleMarkerStyle.Circle);
+    //Modifying this point symbol with the attributes we want.
+    //getting the marker that is used to render the symbol
+    var marker = circlePtSymbol.SymbolLayers[0] as CIMVectorMarker;
+    //Getting the polygon symbol layers components in the marker
+    var polySymbol = marker.MarkerGraphics[0].Symbol as CIMPolygonSymbol;
+    //modifying the polygon's outline and width per requirements
+    polySymbol.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid); //This is the outline
+    polySymbol.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB); //This is the fill
+    return circlePtSymbol;
+  });
+
 }
 ```
   
@@ -329,13 +329,14 @@ internal static Task<CIMPointSymbol> CreatePointSymbolAsync()
  
 ```cs
 internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
-{           
-    //Construct point symbol from marker
-    return QueuedTask.Run<CIMPointSymbol>(() => {
-        //creating the marker from the Font selected
-        var cimMarker = SymbolFactory.Instance.ConstructMarker(47, "Wingdings 3", "Regular", 12);
-        return SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
-    });
+{
+  //Construct point symbol from marker
+  return QueuedTask.Run<CIMPointSymbol>(() =>
+  {
+    //creating the marker from the Font selected
+    var cimMarker = SymbolFactory.Instance.ConstructMarker(47, "Wingdings 3", "Regular", 12);
+    return SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
+  });
 
 }
 ```
@@ -349,38 +350,38 @@ internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
 ```cs
 public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        var trans = 50.0;//semi transparent
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    var trans = 50.0;//semi transparent
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
 
-        //Stroke for the fill
-        var solid = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(255, 0, 0, trans), 1.0, SimpleLineStyle.Solid);
+    //Stroke for the fill
+    var solid = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(255, 0, 0, trans), 1.0, SimpleLineStyle.Solid);
 
-        //Mimic cross hatch
-        CIMFill[] diagonalCross =
-            {
-            new CIMHatchFill() {
-                Enable = true,
-                Rotation = 45.0,
-                Separation = 5.0,
-                LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { solid } }
-            },
-            new CIMHatchFill() {
-                Enable = true,
-                Rotation = -45.0,
-                Separation = 5.0,
-                LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { solid } }
-            }
-        };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-        {
-            outline
-        };
-        foreach (var fill in diagonalCross)
-            symbolLayers.Add(fill);
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+    //Mimic cross hatch
+    CIMFill[] diagonalCross =
+              {
+                new CIMHatchFill() {
+                    Enable = true,
+                    Rotation = 45.0,
+                    Separation = 5.0,
+                    LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { solid } }
+                },
+                new CIMHatchFill() {
+                    Enable = true,
+                    Rotation = -45.0,
+                    Separation = 5.0,
+                    LineSymbol = new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { solid } }
+                }
+      };
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+                outline
+      };
+    foreach (var fill in diagonalCross)
+      symbolLayers.Add(fill);
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -392,18 +393,18 @@ public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreateHatchFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(51, 51, 51, 60), 4, SimpleLineStyle.Solid);
-        //gradient
-        var hatchFill = SymbolFactory.Instance.ConstructHatchFill(lineStroke, 45, 6, 0);
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(51, 51, 51, 60), 4, SimpleLineStyle.Solid);
+    //gradient
+    var hatchFill = SymbolFactory.Instance.ConstructHatchFill(lineStroke, 45, 6, 0);
 
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-      {
-  hatchFill
-      };
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+    {
+      hatchFill
+    };
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -415,36 +416,36 @@ private static Task<CIMPolygonSymbol> CreateHatchFillPolygonAsync()
 ```cs
 public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        var trans = 50.0;//semi transparent
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    var trans = 50.0;//semi transparent
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
 
-        //Stroke for the fill            
-        var dashDot = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 1.0, SimpleLineStyle.DashDotDot);
-        //Mimic cross hatch
-        CIMFill[] solidColorHatch =
-        {
+    //Stroke for the fill            
+    var dashDot = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 1.0, SimpleLineStyle.DashDotDot);
+    //Mimic cross hatch
+    CIMFill[] solidColorHatch =
+          {
 
-         new CIMHatchFill()
-        {
-            Enable = true,
-            Rotation = 0.0,
-            Separation = 2.5,
-            LineSymbol = new CIMLineSymbol(){SymbolLayers = new CIMSymbolLayer[1] {dashDot } }
-        },
-         new CIMSolidFill()
-        {
-            Enable = true,
-            Color = ColorFactory.Instance.CreateRGBColor(255, 255, 0)
-        },
-    };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
-        symbolLayers.Add(outline);
-        foreach (var fill in solidColorHatch)
-            symbolLayers.Add(fill);
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+             new CIMHatchFill()
+            {
+                Enable = true,
+                Rotation = 0.0,
+                Separation = 2.5,
+                LineSymbol = new CIMLineSymbol(){SymbolLayers = new CIMSymbolLayer[1] {dashDot } }
+            },
+             new CIMSolidFill()
+            {
+                Enable = true,
+                Color = ColorFactory.Instance.CreateRGBColor(255, 255, 0)
+            },
+  };
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
+    symbolLayers.Add(outline);
+    foreach (var fill in solidColorHatch)
+      symbolLayers.Add(fill);
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -460,25 +461,25 @@ public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
 ```cs
 public static Task<CIMPolygonSymbol> CreateGradientFillAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        var trans = 50.0;//semi transparent
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
-        //Mimic cross hatch
-        CIMFill solidColorHatch =
-         new CIMGradientFill()
-         {
-             ColorRamp = ColorFactory.Instance.ConstructColorRamp(ColorRampAlgorithm.LinearContinuous,
-                                ColorFactory.Instance.RedRGB, ColorFactory.Instance.GreenRGB)
-         };
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-        {
-            outline,
-            solidColorHatch
-        };
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    var trans = 50.0;//semi transparent
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
+    //Mimic cross hatch
+    CIMFill solidColorHatch =
+           new CIMGradientFill()
+       {
+         ColorRamp = ColorFactory.Instance.ConstructColorRamp(ColorRampAlgorithm.LinearContinuous,
+                                  ColorFactory.Instance.RedRGB, ColorFactory.Instance.GreenRGB)
+       };
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+                outline,
+                solidColorHatch
+      };
 
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -490,16 +491,16 @@ public static Task<CIMPolygonSymbol> CreateGradientFillAsync()
 ```cs
 public static Task<CIMPolygonSymbol> CreateGradientTwoColorsPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //gradient fill between 2 colors
-        var gradientFill = SymbolFactory.Instance.ConstructGradientFill(CIMColor.CreateRGBColor(235, 64, 52), CIMColor.NoColor(), GradientFillMethod.Linear);
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-        {
-            gradientFill
-        };
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //gradient fill between 2 colors
+    var gradientFill = SymbolFactory.Instance.ConstructGradientFill(CIMColor.CreateRGBColor(235, 64, 52), CIMColor.NoColor(), GradientFillMethod.Linear);
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+                gradientFill
+      };
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 
 }
 ```
@@ -512,21 +513,21 @@ public static Task<CIMPolygonSymbol> CreateGradientTwoColorsPolygonAsync()
 ```cs
 public static Task<CIMPolygonSymbol> CreateGradientColorRampPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //outine
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49), 2.0, SimpleLineStyle.Solid);
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //outine
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49), 2.0, SimpleLineStyle.Solid);
 
-        //gradient fill using a color ramp
-        var gradientFill = SymbolFactory.Instance.ConstructGradientFill(GetColorRamp(), GradientFillMethod.Linear);
+    //gradient fill using a color ramp
+    var gradientFill = SymbolFactory.Instance.ConstructGradientFill(GetColorRamp(), GradientFillMethod.Linear);
 
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-        {
-            outline,
-            gradientFill
-        };
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+                outline,
+                gradientFill
+      };
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 
 }
 ```
@@ -539,17 +540,20 @@ public static Task<CIMPolygonSymbol> CreateGradientColorRampPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreatePictureFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(110, 110, 110), 2.0, SimpleLineStyle.Solid);
-        //picture
-        var pictureFill = SymbolFactory.Instance.ConstructPictureFill(@"C:\CaliforniaEmblem.png", 64);
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(110, 110, 110), 2.0, SimpleLineStyle.Solid);
+    //picture
+    var imgPath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), @"Images\CaliforniaEmblem.png");
+    var pictureFill = SymbolFactory.Instance.ConstructPictureFill(imgPath, 64);
 
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>();
-        symbolLayers.Add(outline);
-        symbolLayers.Add(pictureFill);
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+    List<CIMSymbolLayer> symbolLayers = new()
+    {
+      outline,
+      pictureFill
+    };
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -561,17 +565,17 @@ private static Task<CIMPolygonSymbol> CreatePictureFillPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreateWaterFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49, 50.0), 2.0, SimpleLineStyle.Solid);
-        var waterFill = SymbolFactory.Instance.ConstructWaterFill(CIMColor.CreateRGBColor(3, 223, 252), WaterbodySize.Large, WaveStrength.Rippled);
-        List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
-        {
-            outline,
-            waterFill
-        };
-        return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(49, 49, 49, 50.0), 2.0, SimpleLineStyle.Solid);
+    var waterFill = SymbolFactory.Instance.ConstructWaterFill(CIMColor.CreateRGBColor(3, 223, 252), WaterbodySize.Large, WaveStrength.Rippled);
+    List<CIMSymbolLayer> symbolLayers = new List<CIMSymbolLayer>
+      {
+                outline,
+                waterFill
+      };
+    return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
+  });
 }
 ```
   
@@ -583,12 +587,12 @@ private static Task<CIMPolygonSymbol> CreateWaterFillPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreateRippleFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //Ripple pen and ink
-        var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkRipple(CIMColor.CreateRGBColor(13, 24, 54));
-        return penInkRipple;
-    });
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //Ripple pen and ink
+    var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkRipple(CIMColor.CreateRGBColor(13, 24, 54));
+    return penInkRipple;
+  });
 }
 ```
   
@@ -600,12 +604,12 @@ private static Task<CIMPolygonSymbol> CreateRippleFillPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreateStippleFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //Stipple pen and ink
-        var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkStipple(CIMColor.CreateRGBColor(78, 133, 105), true);
-        return penInkRipple;
-    });
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //Stipple pen and ink
+    var penInkRipple = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkStipple(CIMColor.CreateRGBColor(78, 133, 105), true);
+    return penInkRipple;
+  });
 }
 ```
   
@@ -617,12 +621,12 @@ private static Task<CIMPolygonSymbol> CreateStippleFillPolygonAsync()
 ```cs
 private static Task<CIMPolygonSymbol> CreatePenInkCrossHatchFillPolygonAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //Cross Hatch pen and ink
-        var penkInkCrossHatch = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkCrossHatch(CIMColor.CreateRGBColor(168, 49, 22), true);
-        return penkInkCrossHatch;
-    });
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //Cross Hatch pen and ink
+    var penkInkCrossHatch = SymbolFactory.Instance.ConstructPolygonSymbolWithPenInkCrossHatch(CIMColor.CreateRGBColor(168, 49, 22), true);
+    return penkInkCrossHatch;
+  });
 }
 ```
   
@@ -635,24 +639,24 @@ private static Task<CIMPolygonSymbol> CreatePenInkCrossHatchFillPolygonAsync()
 private static readonly string _rulePkgPath = @"C:\Data\RulePackages\Venice_2014.rpk";
 public static Task<CIMPolygonSymbol> CreateProceduralPolygonSymbolAsync()
 {
-    return QueuedTask.Run<CIMPolygonSymbol>(() =>
-    {
-        //Polygon symbol to hold the procedural layer
-        var myPolygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol();
+  return QueuedTask.Run<CIMPolygonSymbol>(() =>
+  {
+    //Polygon symbol to hold the procedural layer
+    var myPolygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol();
 
-        //Array of layers to hold a procedural symbol layer
-        CIMSymbolLayer[] proceduralSymbolLyr =
-        {
-            new CIMProceduralSymbolLayer()
-            {
-                PrimitiveName = "Venice Rule package 2014",
-                RulePackage = _rulePkgPath,
-                RulePackageName = "Venice_2014",
-            }
-        };
-        myPolygonSymbol.SymbolLayers = proceduralSymbolLyr;
-        return myPolygonSymbol;
-    });
+    //Array of layers to hold a procedural symbol layer
+    CIMSymbolLayer[] proceduralSymbolLyr =
+          {
+                new CIMProceduralSymbolLayer()
+                {
+                    PrimitiveName = "Venice Rule package 2014",
+                    RulePackage = _rulePkgPath,
+                    RulePackageName = "Venice_2014",
+                }
+      };
+    myPolygonSymbol.SymbolLayers = proceduralSymbolLyr;
+    return myPolygonSymbol;
+  });
 }
 ```
   

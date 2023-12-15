@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          12/21/2022 
-ArcGIS Pro:    3.1  
+Date:          10/02/2023 
+ArcGIS Pro:    3.2  
 Visual Studio: 2022 
 ```
 
@@ -76,7 +76,7 @@ The versions are stored as attributes on the DAML AddInInfo element:
 
 ```xml
 
-<AddInInfo id="{43ea84e4-7b44-4d76-80ba-44095ba768b4}" version="1.0" desktopVersion="3.0.34738">
+<AddInInfo id="{43ea84e4-7b44-4d76-80ba-44095ba768b4}" version="1.0" desktopVersion="3.2.49714">
    ...
 </AddInInfo>
 ```

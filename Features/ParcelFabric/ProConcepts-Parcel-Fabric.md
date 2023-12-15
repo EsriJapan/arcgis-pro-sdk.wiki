@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          01/18/2023
-ArcGIS Pro:    3.1
+Date:          07/05/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022  
 ```  
   
@@ -36,6 +36,7 @@ Visual Studio: 2022
   * [Get the Active Record](#get-the-active-record)  
   * [Set the Active Record](#set-the-active-record)  
   * [Creating a new Record](#creating-a-new-record)
+  * [Using active record events](#using-active-record-events)
 
 * [Integration with the Editing API](#integration-with-the-editing-api)
 
@@ -51,6 +52,7 @@ Visual Studio: 2022
   * [History-set parcels historic or current](#history--set-parcels-historic-or-current)  
   * [Change parcel types](#change-parcel-types)
   * [Shrink parcels to seeds](#shrink-parcels-to-seeds)
+  * [Reconstruct parcels from seeds](#reconstruct-parcels-from-seeds)
 
 * [Deleting parcels](#deleting-parcels)
 
@@ -112,7 +114,8 @@ public static ParcelFabric GetParcelFabricFromTable(Table table)
   ParcelFabric parcelFabric = null;
   if (table.IsControllerDatasetSupported())
   {
-    // Tables can belong to multiple controller datasets, but at most one of them will be a parcel fabric
+    // Tables can belong to multiple controller datasets, 
+    // but at most one of them will be a parcel fabric
     IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
     foreach (Dataset controllerDataset in controllerDatasets)
     {
@@ -238,7 +241,8 @@ string errorMessage = await QueuedTask.Run( async () =>
   Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
   string sNewRecord = "MyRecordName";
 
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer = 
+      MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   //if there is no fabric in the map then bail
   if (myParcelFabricLayer == null)
     return "Please add a parcel fabric to the map.";
@@ -292,13 +296,15 @@ string errorMessage = await QueuedTask.Run( async () =>
   var featSrcLyr= MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
   if (featSrcLyr.SelectionCount == 0)
     return "There is no selection on the source layer.";
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer = 
+      MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   string sTargetParcelType = "Tax";
   if (sTargetParcelType.Trim().Length == 0)
     return "";
   try
   {
-    var typeNamesEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sTargetParcelType);
+    var typeNamesEnum = 
+       await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sTargetParcelType);
     if (typeNamesEnum.Count() == 0)
       return "Target parcel type " + sTargetParcelType + " not found. Please try again.";
     
@@ -336,7 +342,8 @@ You can write your code to check if there is an active record and if necessary p
 ```C#
 // Check if there is an active record. If no active record then prompt user to set it or create it. 
 // Otherwise, warn user that new features will not have an active record.
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer = 
+       MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   var pRec = myParcelFabricLayer.GetActiveRecord();
   if (pRec == null)
   {
@@ -354,7 +361,8 @@ If polygons in a parcel type exist without corresponding lines around its perime
 
 The list of parcel types controlled by a parcel fabric can be returned through the following code:
 ```C#
-var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+var myParcelFabricLayer = 
+     MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 IEnumerable<string> parcelTypeNames = await myParcelFabricLayer.GetParcelTypeNamesAsync();
 ```
 
@@ -365,7 +373,8 @@ In the map view a parcel type is represented by a line and polygon feature layer
 In addition to being able to check if a given feature layer is controlled by a fabric, as described in the Parcel layer section above, you can also get the feature layer for a particular parcel type. For example, the following code returns the polygon feature layer for a parcel type called 'Lot' :
 
 ```C#
-var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+var myParcelFabricLayer = 
+     MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 var polygonLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync("Lot");
 if (polygonLyrEnum.Count() == 0)
   return;
@@ -405,8 +414,8 @@ if (FeatSetModified != null)
       editOperation2.Modify(kvp.Key, oid, ParcelAttributes);
       ParcelAttributes.Clear();
     }
-    sReportResult += "There were " + kvp.Value.Count().ToString() + " " + kvp.Key.Name + " features modified." +
-        Environment.NewLine;
+    sReportResult += "There were " + kvp.Value.Count().ToString() + " " + 
+        kvp.Key.Name + " features modified." + Environment.NewLine;
   }
 }
 if (editOperation2.Execute())
@@ -432,7 +441,8 @@ protected async override void OnClick()
 {
   string errorMessage = await QueuedTask.Run( () =>
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = 
+       MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
     if (theActiveRecord == null)
       return "There is no Active Record. Please set the active record and try again.";
@@ -449,7 +459,8 @@ A record with a given name can be found and set as the active record as follows:
 ```C#
 string errorMessage = await QueuedTask.Run( async () =>
 {
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer =
+     MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   //if there is no fabric in the map then bail
   if (myParcelFabricLayer == null)
     return "Please add a parcel fabric to the map.";
@@ -474,7 +485,8 @@ string errorMessage = await QueuedTask.Run( async () =>
 {
   Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
   string sNewRecord = "MyRecordName";
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer = 
+     MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   //if there is no fabric in the map then bail
   if (myParcelFabricLayer == null)
     return "Please add a parcel fabric to the map.";
@@ -504,6 +516,132 @@ string errorMessage = await QueuedTask.Run( async () =>
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage);
 ```
+## Using active record events
+The editing assembly provides an event that gets fired when the active record is changed. Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.ParcelRecordEventArgs` to be notified when the active record is changed in the heads-up display of the active map. The `ParcelRecordEventArgs` event argument passes the record objects that are involved when switching the active record.
+
+Every add-in creates a module that you can add custom code to, and is useful for setting up event listeners that implement custom behavior. Confirm that `AutoLoad` is set to `true` in the module configuration found in the Config.daml file.
+
+```C#
+<modules>
+  <insertModule id="GroundToGridFromActiveRecord_Module" className="Module1" autoLoad="true" caption="Module1">
+```
+
+In the code below, an event listener is set up when the module loads.
+
+```C#
+internal Module1()
+{
+  ActiveParcelRecordChangingEvent.Subscribe(ActiveRecordEventMethod);
+}
+
+~Module1()
+{
+  ActiveParcelRecordChangingEvent.Unsubscribe(ActiveRecordEventMethod);
+}
+
+private async void ActiveRecordEventMethod(ParcelRecordEventArgs e)
+{
+  var theNewActiveRecord = e.IncomingActiveRecord;
+  var newRecName = theNewActiveRecord?.Name;
+  var thePreviousActiveRecord = e.OutgoingActiveRecord;
+  var prevRecName = thePreviousActiveRecord?.Name;
+
+  if (newRecName == null && prevRecName == null)
+    return;
+  //Write custom code when the user changes the active record.
+      :
+      :
+```
+
+Note that the event argument has two methods; the `IncomingActiveRecord` that returns the record that is made active with this event, and the `OutgoingActiveRecord` that returns the record that had been active prior to this event. Either of these returned record objects can be null, and so they should be tested for `null` before they are used.
+
+The active record change event may be used to automatically apply other settings. For example, in the code below the ground to grid correction for the map is set automatically when the active record is changed. In this example the ground to grid values are read from the new active record’s custom fields.
+
+```C#
+private async void ActiveRecordEventMethod(ParcelRecordEventArgs e)
+{
+  var theNewActiveRecord = e.IncomingActiveRecord;
+  var newRecName = theNewActiveRecord?.Name;
+
+  var thePreviousActiveRecord = e.OutgoingActiveRecord;
+  var prevRecName = thePreviousActiveRecord?.Name;
+
+  if (newRecName == null && prevRecName == null)
+    return;
+  //Get the active map view
+  var mapView = MapView.Active;
+  if (mapView?.Map == null)
+    return;
+
+  //Get the fabric
+  var fabricLyr = 
+    mapView.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  if (fabricLyr == null)
+    return;
+
+  //get the Records layer
+  var recordsLyr = fabricLyr.GetRecordsLayerAsync().Result.FirstOrDefault();
+  if (recordsLyr == null)
+    return;
+
+  if (theNewActiveRecord == null)
+    return;
+
+  List<long> lst = new ();
+  lst.Add(theNewActiveRecord.ObjectID);
+  var QueryFilter = new QueryFilter { ObjectIDs = lst.ToArray() };
+  var cim_g2g = await mapView.Map.GetGroundToGridCorrection();
+  // CIM for ground to grid is null for new maps, 
+  // so initialize it for the first time here if needed.
+  if (cim_g2g == null)
+    cim_g2g = new CIMGroundToGridCorrection(); 
+
+  object oScaleFactor = null;
+  object oDirectionOffset = null;
+  using RowCursor rowCursor = recordsLyr.Search(QueryFilter);
+  while (rowCursor.MoveNext()) //should only be one record
+  {
+    //changing the G2G settings
+    var iFldDistanceFactor = rowCursor.FindField("distancefactor");
+    var iFldDirectionOffset = rowCursor.FindField("directionoffset");
+
+    if (iFldDistanceFactor == -1 && iFldDirectionOffset == -1)
+      return;
+
+    using Row rowRec = rowCursor.Current;
+    if (iFldDistanceFactor != -1)
+    {
+      oScaleFactor = rowRec[iFldDistanceFactor];
+      if (oScaleFactor != null)
+      {
+        cim_g2g.ConstantScaleFactor = Convert.ToDouble(oScaleFactor);
+        cim_g2g.Enabled = true;
+        cim_g2g.UseScale = true;
+        cim_g2g.ScaleType = GroundToGridScaleType.ConstantFactor;
+      }
+      else
+        cim_g2g.UseScale = false;
+    }
+    if (iFldDirectionOffset != -1)
+    {
+      oDirectionOffset = rowRec[iFldDirectionOffset];
+      if (oDirectionOffset != null)
+      {
+        cim_g2g.Direction = Convert.ToDouble(oDirectionOffset);
+        // store and set this in decimal degrees, irrespective of project unit settings
+        cim_g2g.Enabled = true;
+        cim_g2g.UseDirection = true;
+      }
+      else
+        cim_g2g.UseDirection = false;
+    }
+  }
+  if (oScaleFactor == null && oDirectionOffset == null)
+    return;//if both direction offset and scale are null, do nothing
+
+  await mapView.Map.SetGroundToGridCorrection(cim_g2g);
+}
+```
 
 # Integration with the editing API
 Adding new features to a parcel type's polygon feature class or to a parcel type's line feature class has specific behavior when a record is active. New parcel type features that are created will have the guid that is associated with the record stored in the parcel feature's `CreatedByRecord` field. Similarly, parcel point features and connection line features will have the active record guid assigned when they are created by the standard editing API. This is done automatically and does not require additional code. The code below adds a parcel point but does not proceed with the edit until the user has specified an active record. This ensures that the parcel fabric behavior is in effect. The code snippet below could be enhanced to prompt the user to create or choose a record using code similar to that from the previous section, "Creating a new Record". 
@@ -516,7 +654,8 @@ string errorMessage = await QueuedTask.Run( async () =>
   if (lic < ArcGIS.Core.Licensing.LicenseLevels.Standard)
     return "Insufficient License Level.";
   //make sure there is a fabric and an active record
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer =
+    MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   if (myParcelFabricLayer == null)
     return "Please select a parcel fabric layer in the table of contents.";
   try
@@ -638,7 +777,8 @@ string errorMessage = await QueuedTask.Run( async () =>
     List<string> sParcelTypes = new List<string> { "Tax", "Lot" };
     foreach (string sParcTyp in sParcelTypes)
     {
-      IEnumerable<FeatureLayer> lyrs = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcTyp);
+      IEnumerable<FeatureLayer> lyrs = 
+          await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcTyp);
       parcelLayers.Add(lyrs.FirstOrDefault());
       lyrs = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sParcTyp);
       parcelLayers.Add(lyrs.FirstOrDefault());
@@ -662,7 +802,8 @@ if (!string.IsNullOrEmpty(errorMessage))
 ```C# 
 await QueuedTask.Run( () =>
 {
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer =
+     MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   if (myParcelFabricLayer == null)
     return;
   try
@@ -972,6 +1113,113 @@ string errorMessage = await QueuedTask.Run( async () =>
 });
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Shrink Parcels To Seeds");
+```
+## Reconstruct parcels from seeds
+After shrinking parcels to seeds one or more of the lines bounding a seed may not belong to the same record as that seed. In these circumstances the regular Build functions will not re-build those seeds. The Reconstruct Parcels From Seeds command is used for these cases; the API is shown here:
+```C#
+protected async override void OnClick()
+{
+  var myParcelFabricLayer =
+    MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  if (myParcelFabricLayer == null)
+  {
+    MessageBox.Show("Please add a parcel fabric to the map.", 
+      "Reconstruct from Seeds");
+    return;
+  }
+
+  string sReportResult = "";
+  string errorMessage = await QueuedTask.Run(async () =>
+  {
+    var editOper = new EditOperation()
+    {
+      Name = "Reconstruct from Seeds",
+      ProgressMessage = "Reconstruct from Seeds ...",
+      ShowModalMessageAfterFailure = true,
+      SelectNewFeatures = true,
+      SelectModifiedFeatures = false
+    };
+
+    try
+    {
+      List<FeatureLayer> parcelLayers = new();
+      List<string> sParcelTypes = new List<string> { "Tax", "Lot" };
+      foreach (string sParcTyp in sParcelTypes)
+      {
+        IEnumerable<FeatureLayer> lyrs =
+          await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcTyp);
+        parcelLayers.Add(lyrs.FirstOrDefault());
+        lyrs = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sParcTyp);
+        parcelLayers.Add(lyrs.FirstOrDefault());
+      }
+      IEnumerable<FeatureLayer> ptLyrs = await myParcelFabricLayer.GetPointsLayerAsync();
+      parcelLayers.Add(ptLyrs.FirstOrDefault());
+      ParcelEditToken peToken = null;
+
+      peToken = editOper.ReconstructParcelsFromSeeds(myParcelFabricLayer, 
+        MapView.Active.Extent.Expand(2.0,2.0,true), parcelLayers);
+
+      if (!editOper.Execute())
+      {
+        return editOper.ErrorMessage;
+      }
+      SelectionSet FeatSetCreated = null;
+      SelectionSet FeatSetModified = null;
+      if (peToken != null)
+      {
+        FeatSetCreated = peToken.CreatedFeatures;
+        FeatSetModified = peToken.ModifiedFeatures;
+      }
+
+      var editOperation2 = editOper.CreateChainedOperation();
+      sReportResult = "";
+      Dictionary<string, object> ParcelAttributes = new Dictionary<string, object>();
+      if (FeatSetModified != null)
+      {
+        foreach (var kvp in FeatSetModified.ToDictionary())
+        {
+          foreach (long oid in kvp.Value)
+          {//uncomment the next 3 lines to apply this example edit:
+            //ParcelAttributes.Add("Name", "My" + kvp.Key.Name + " " + oid.ToString());
+            //editOperation2.Modify(kvp.Key, oid, ParcelAttributes);
+            //ParcelAttributes.Clear();
+          }
+          sReportResult += "There were " + kvp.Value.Count().ToString() + " " + kvp.Key.Name +
+          " features modified." + Environment.NewLine;
+        }
+      }
+
+      if (FeatSetCreated != null)
+      {
+        foreach (var kvp in FeatSetCreated.ToDictionary())
+        {
+          foreach (long oid in kvp.Value)
+          {//uncomment the next 3 lines to apply this example edit:
+            //ParcelAttributes.Add("Name", "My" + kvp.Key.Name + " " + oid.ToString());
+            //editOperation2.Modify(kvp.Key, oid, ParcelAttributes);
+            //ParcelAttributes.Clear();
+          }
+          sReportResult += "There were " + kvp.Value.Count().ToString() + " new " + kvp.Key.Name +
+            " features created." + Environment.NewLine;
+        }
+      }
+      if (!editOperation2.IsEmpty)
+      {
+        if (!editOperation2.Execute())
+          return editOperation2.ErrorMessage;
+      }
+    }
+    catch (Exception ex)
+    {
+      return ex.Message; 
+    }
+    return "";
+  });
+  if (!string.IsNullOrEmpty(errorMessage))
+    MessageBox.Show(errorMessage, "Reconstruct from Seeds");
+  else if (!string.IsNullOrEmpty(sReportResult))
+    MessageBox.Show(sReportResult, "Reconstruct from Seeds");
+}
 ```
 
 # Deleting parcels

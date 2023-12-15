@@ -89,6 +89,9 @@
 * [Creating a Historical version](ProSnippets-Geodatabase#creating-a-historical-version)<br>
 * [Switching between versions](ProSnippets-Geodatabase#switching-between-versions)<br>
 * [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
+* [Iterate datasets inside a feature dataset](ProSnippets-Geodatabase#iterate-datasets-inside-a-feature-dataset)<br>
+* [Get attribute rules of a dataset](ProSnippets-Geodatabase#get-attribute-rules-of-a-dataset)<br>
+* [Creating  a row buffer from a template row](ProSnippets-Geodatabase#creating--a-row-buffer-from-a-template-row)<br>
 
 #### [Extension Ids](ProSnippets-Geodatabase#extension-ids)
 
@@ -96,6 +99,9 @@
 
 #### [DDL](ProSnippets-Geodatabase#ddl)
 
+* [64-bit Integer field](ProSnippets-Geodatabase#64-bit-integer-field)<br>
+* [ObjectID field](ProSnippets-Geodatabase#objectid-field)<br>
+* [DateOnly, TimeOnly, and TimestampOffset  field](ProSnippets-Geodatabase#dateonly-timeonly-and-timestampoffset--field)<br>
 * [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
 * [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
 * [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>

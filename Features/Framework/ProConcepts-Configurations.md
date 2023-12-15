@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1  
+Date:          10/02/2023
+ArcGIS Pro:    3.2  
 Visual Studio: 2022
  ```
 
@@ -53,7 +53,7 @@ Visual Studio: 2022
 ## 概要
 
 <!--
-Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are restricted to ArcGIS Pro UI enhancements primarily, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role. 
+Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are primarily restricted to ArcGIS Pro UI enhancements, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role.
 -->
 構成管理ではアドインよりも高レベルでのカスタマイズが可能です。アドインのカスタマイズは、主に ArcGIS Pro の UI の拡張に限定されますが、構成管理のカスタマイズはより詳細に行うことができます。構成管理により、アドインのセキュリティレベルを上げ、管理者以外が指定した既知のフォルダーを追加することができます。構成管理は、アドインよりも広範囲なカスタマイズが可能であり、DAML 実行時の変更（ログインしたユーザーの役割に基づく）も提供します。
 
@@ -176,7 +176,8 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
     ...
   </AddInInfo>
 
-  <Configuration blockCustomizeDialog="false" blockPerfMeter="true" checkForUpdatesAtStartup="false">
+  <Configuration blockAddInTab="true" blockCustomizeDialog="false" blockPerfMeter="true" 
+                                   checkForUpdatesAtStartup="false">
     <ConfigurationManager className="ConfigurationManager1"/>
     <AddIns securityLevel="1">
       <AdditionalWellKnownFolder>\\NetworkShare\public\add-ins</AdditionalWellKnownFolder>
@@ -188,8 +189,8 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
 
 ### Configuration 要素
 
-<!-- There can only be one Configuration element per DAML. The Configuration element has three optional attributes: _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_ -->
-DAML ごとに存在できる構成管理の要素は1つしかありません。構成管理の要素は blockCustomizeDialog, blockPerfMeter, および checkForUpdatesAtStartup の 3 つのオプション属性があります。
+<!-- There can only be one Configuration element per DAML. The Configuration element has four optional attributes: _blockAddInTab_, _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_ -->
+DAML ごとに存在できる構成管理の要素は1つしかありません。構成管理の要素は blockAddInTab,blockCustomizeDialog, blockPerfMeter, および checkForUpdatesAtStartup の 4 つのオプション属性があります。
 
 **blockCustomizeDialog**
 デフォルト値：false
@@ -740,7 +741,7 @@ QAT は図のようになります。
 <!-- This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed. -->
 このコールバックには、各 OnClick イベントの前に、コマンドとその親モジュールの DAML ID が渡されます。false を返すと、コマンドの実行が阻止されます (OnClick は実行されません)。
 
-<!-- Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample. -->
+<!-- Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample. -->
 注：アドインは、コマンドフィルターパターンの限定的な形式を実装することができます。[Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) のコミュニティサンプルを参照してください。
 
 ### アプリケーション イベントの登録

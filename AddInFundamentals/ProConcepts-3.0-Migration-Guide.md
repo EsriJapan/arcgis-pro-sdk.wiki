@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -74,7 +74,7 @@ Visual Studio: 2022
   * [アドインの登録](#アドインの登録)
   * [アドインと構成が読み込まれない](#アドインと構成が読み込まれない)
   * [ビルド サーバーでの ArcGISSignAddIn.exe の使用](#ビルド-サーバーでの-ArcGISSignAddIn.exe-の使用)
-* [Pro 3.0 への移行](#Pro-3.0-への移行)
+* [Pro 3.x への移行](#Pro-3.x-への移行)
   * [Pro と Pro SDK for 3.x のインストール](#Pro-と-Pro-SDK-for-3.x-のインストール)
   * [ステップ 1 変換](#ステップ-1-変換)
     * [変換メモ](#変換メモ)
@@ -126,13 +126,13 @@ Visual Studio: 2022
 At 3.0, ArcGIS Pro moved to .NET **6**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is a breaking release change meaning that:
   * Addins, configurations, plugin datasources, and core host applications compiled on version 2.x of Pro will not **work** with Pro 3.0 or better
   * The public APIs (of Pro) are subject to **_change_**
-  * The major version increment of Pro is changing from 2.x to 3.0. -->
+  * The major version increment of Pro is changing from 2.x to 3.x. -->
 ## 概要
 
 ArcGIS Pro は 3.0 で、.NET **6** に移行しました。これは Microsoft の最新バージョンの .NET (旧称「.NET Core」) であり、長期サポート (LTS) が適用されます。これは、次のことを意味する重大なリリース変更です。
   * Pro のバージョン 2.x でコンパイルされたアドイン、構成、プラグイン データソース、およびコアホスト アプリケーションは、Pro 3.0 以降では **動作しません**。
   * パブリック API (Pro の) は **_change_** の対象となります。
-  * Pro のメジャー バージョンのインクリメントは 2.x から 3.0 に変更されます。
+  * Pro のメジャー バージョンのインクリメントは 2.x から 3.x に変更されます。
 
 <!-- ### Pro Document Version Change
 
@@ -173,14 +173,14 @@ Proceeding with the installation deploys the archive file to the respective fold
 
 <!-- ### Add-in and Configuration Does Not Load
 
-In many cases you may already have add-ins or configurations installed on your machine from a 2.x release when you upgrade Pro to 3.x. When you run Pro, previously installed addins, configurations, and plugin datasources from a 2.x release will not load in Pro 3.x. Any add-in that is incompatible with the current release will be shown as disabled on the Add-in Manager backstage tab of Pro. The add-ins must be [migrated to Pro 3.0](#migrating-to-pro-30) before they can be loaded. The same is true for configurations, plugin datasources, and core host applications*.
+In many cases you may already have add-ins or configurations installed on your machine from a 2.x release when you upgrade Pro to 3.x. When you run Pro, previously installed addins, configurations, and plugin datasources from a 2.x release will not load in Pro 3.x. Any add-in that is incompatible with the current release will be shown as disabled on the Add-in Manager backstage tab of Pro. The add-ins must be [migrated to Pro 3.0](#migrating-to-pro-30) or better before they can be loaded. The same is true for configurations, plugin datasources, and core host applications*.
 
 ![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
 
 &#42;Core host applications must be migrated but they are not loaded by, nor registered with, Pro. -->
 ### アドインと構成が読み込まれない
 
-多くの場合、Pro を 3.x にアップグレードするときに、2.x リリースからすでにアドインまたは構成がマシンにインストールされている可能性があります。2.x リリースからインストールされたアドイン、構成、およびプラグインデータソースは、Pro 3.x では読み込まれません。現在のリリースと互換性のないアドインは、Pro のアドイン マネージャーのバックステージ タブに無効と表示されます。アドインは、ロードする前に [Pro 3.0 に移行](#Pro-3.0-への移行) する必要があります。構成、プラグイン データソース、およびコアホスト アプリケーションについても同様です*。
+多くの場合、Pro を 3.x にアップグレードするときに、2.x リリースからすでにアドインまたは構成がマシンにインストールされている可能性があります。2.x リリースからインストールされたアドイン、構成、およびプラグインデータソースは、Pro 3.x では読み込まれません。現在のリリースと互換性のないアドインは、Pro のアドイン マネージャーのバックステージ タブに無効と表示されます。アドインは、ロードする前に [Pro 3.x に移行](#Pro-3.x-への移行) する必要があります。構成、プラグイン データソース、およびコアホスト アプリケーションについても同様です*。
 
 ![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "アドインが読み込まれませんでした")
 
@@ -204,7 +204,7 @@ Any 2.x Addins, configurations, plugin datasources, and core host application mu
   1. Addins, configurations, plugin datasources, and core host applications must be recompiled against 3.x and resulting compilation errors (from API breaking changes) must be fixed.
 
 For the remainder of this document the 4 extensibility patterns of Pro - Addins, configurations, plugin datasources, and core host applications - will be collectively referred to as "addins" unless there is a particular nuance or idiosyncracy of one of the extensibility patterns that requires it be specifically mentioned for particular attention. -->
-## Pro 3.0 への移行
+## Pro 3.x への移行
 
 2.x のアドイン、構成、プラグイン データソース、およびコアホスト アプリケーションは、Pro アプリケーションで (または Pro アプリケーション上で) 実行する前に、Pro 3.x に移行する必要があります。移行のプロセスは、このドキュメントの主題であり、通常、次の 2 つのステップに従います。
   1. アドイン、構成、プラグイン データソース、およびコアホスト アプリケーションは、.NET Framework 4.x から .NET 6 に変換する必要があります。
@@ -331,12 +331,31 @@ The target framework of addin .csproj's and .vbproj's must be changed to .NET 6 
 
 Addins and configurations created prior to 3.0 will have a `desktopVersion` value in their Config.daml of 2.9 or less. Plugin datasources created prior to 3.0 will have a `version` attribute on the `<Target ...>` element in their Config.xml of 2.9 or less. The conversion utility will change the Config.daml `desktopVersion` and Config.xml `version` (for plugin datasources) to 3.x, otherwise these changes must be made by hand.
 
-Refer to [Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for more information on versioning. -->
+Refer to [Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for more information on versioning. 
+
+At 3.0 or better, the 2.x `<AddIn language="CLR4.X.X" ...>` attribute in the Config.xml must be changed to `CLR:PluginDS`. The conversion utility will make this change automatically to the Config.xml, otherwise the change must be made by hand.-->
 #### Config.daml の desktopVersion と Config.xml の version 属性
 
 3.0 より前に作成されたアドインと構成では、Config.daml の「desktopVersion」値が 2.9 以下になります。3.0 より前に作成されたプラグイン データソースには、2.9 以下の Config.xml の `<Target ...>` 要素に `version` 属性があります。変換ユーティリティは、Config.daml `desktopVersion` および Config.xml `version` (プラグイン データソース用) を 3.x に変更します。それ以外の場合、これらの変更は手動で行う必要があります。
 
 バージョン管理の詳細については、[Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) を参照してください。
+
+3.0以上では、Config.xml の 2.x の `<AddIn language="CLR4.X.X" ...>` 属性を `CLR:PluginDS` に変更する必要があります。変換ユーティリティはこの変更を Config.xml に対して自動的に行います。
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
+```
+
+<!-- To fix this issue, simply remove the duplicate value of the build number in the `desktopVersion` attribute.  The snippet below shows the correct format for the desktopVersion attribute (the duplicate build number has been removed): -->
+この問題を解決するには、単に `desktopVersion` 属性のビルド番号の重複した値を削除します。以下のスニペットは、desktopVersion 属性の正しいフォーマットを示しています（ビルド番号の重複は削除されています）
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743"
+```
+
+<!-- Note: this issue has only been observed with the Pro Migrate Project utility at 3.2. This issue has not been observed at 3.0 or 3.1. -->
+注：この問題は、3.2 のPro Migrate Project ユーティリティでのみ確認されています。この問題は 3.0 または3.1 では確認されていません。
+
 
 <!-- #### Config.xml Language Attribute
 
@@ -1014,12 +1033,12 @@ Cef と Cef Sharp の使用は 2.9 で廃止されました。3.0 では、Cef �
 ```cs
  //at 2.x
  var insp = new Inspector(true | false);
- //At 3.0
+ //At 3.x
  var insp = new Inspector();//isFeatureEditing = true is just assumed.
 
 ```
 
-<!-- At 3.0, the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9499.html) overloads were changed to a `ArcGIS.Desktp.Editing.RowToken`,[topic 19317](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19317.html), instance that can be used to retrieve the ObjectID and GlobalID of the newly created feature (when the edit operation has executed successfully). At 2.x, to retrieve the object id required use of an `Action<long> result` parameter. The action parameter has now been removed at 3.x. -->
+<!-- At 3.0, the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9499.html) overloads were changed to return a `ArcGIS.Desktp.Editing.RowToken`,[topic 19317](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19317.html), instance that can be used to retrieve the ObjectID and GlobalID of the newly created feature (when the edit operation has executed successfully). At 2.x, to retrieve the object id required use of an `Action<long> result` parameter. The action parameter has now been removed at 3.x. -->
 3.0 では、[EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9499.html) オーバーロードが `ArcGIS.Desktp.Editing.RowToken` を返すようになり, [topic 19317](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19317.html)、それを使って新しく作成したフィーチャの ObjectID と GlobalID (編集操作が成功したとき) を取得できるようになりました。2.x では、オブジェクト ID を取得するには、`Action<long> result` パラメータを使用する必要がありました。action パラメータは 3.x で削除されました。
 
 <!-- Note: retrieving the newly created feature/row object id is required when [chaining](ProConcepts-Editing#chaining-edit-operations) edit operations. -->
@@ -1083,7 +1102,7 @@ if (editOp.Execute()) {
  //At 2.x
  editOp.Duplicate(featureLayer, oid, 500.0, 500.0, 0.0);
 
- //At 3.0, use either of a copy + move or a create + move
+ //At 3.x, use either of a copy + move or a create + move
  //in this example, an inspector is being used to access the feature attributes
  //
  var insp = new Inspector();
@@ -1250,7 +1269,7 @@ Config.daml では、埋め込み可能なコントロールは `esri_editing_to
 
 ```cs
 //At 2.x, this code would show Name-Title-Subtitle
-//At 3.0, only title will show.
+//At 3.x, only title will show.
  var date_time = System.DateTime.Now.ToString("g");
  FrameworkApplication.Name = date_time;
  FrameworkApplication.SubTitle = "MyMap";
@@ -1363,7 +1382,7 @@ public class WindowWrapper : System.Windows.Forms.IWin32Window {
 
 ### ArcGIS.Desktop.Layout.dll
 
-<!-- At 3.0, `LayoutElementFactory` has now been renamed to `ElementFactory`, [topic 76396](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76396.html).  -->
+<!-- At 3.0, `LayoutElementFactory` was renamed to `ElementFactory`, [topic 76396](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76396.html).  -->
 3.0 では、`LayoutElementFactory` の名前が `ElementFactory` に変更されました, [topic 76396](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76396.html)。
 
 <!-- Also, at 2.x, LayoutElementFactory provided a large number of very coarse-grained macros for `GraphicElement` creation (i.e. point, line, polygon, and text graphic elements). These were consolidated into two, generic, macros: [CreateGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76400.html) for points, lines, and polygons and [CreateTextGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76411.html) for creation of text. `CreateGraphicElement` and `CreateTextGraphicElement` also take a new parameter class at 3.x, [ElementInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76415.html), allowing some initial properties of elements to be specified up-front, at the time of element creation. -->
@@ -1602,8 +1621,8 @@ LayoutAdded と LayoutRemoved の同等性については、アドインは 3.0 
 
 ```
 
-<!-- At 3.0, [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) method overloads have been consolidated into a [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73854.html) method that consumes [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73844.html). The [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76792.html) convenience overload that takes a URI still remains at 3.x. -->
-3.0 では、[StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) メソッドのオーバーロードは [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73844.html) を消費する [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73854.html) メソッドに統合されています。URI を受け取る [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76792.html) の便利なオーバーロードは、まだ 3.x のままです。
+<!-- At 3.x, [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) method overloads have been consolidated into a [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73854.html) method that consumes [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73844.html). The [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76792.html) convenience overload that takes a URI still remains at 3.x. -->
+3.x では、[StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) メソッドのオーバーロードは [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73844.html) を消費する [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73854.html) メソッドに統合されています。URI を受け取る [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76792.html) の便利なオーバーロードは、まだ 3.x のままです。
 
 <!-- Examples follow: -->
 例は次のとおりです。
@@ -1615,8 +1634,7 @@ LayoutAdded と LayoutRemoved の同等性については、アドインは 3.0 
             new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage", UriKind.Absolute), map);
 
  //GDB table
- var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(gdb_table, map),
-          container);
+ var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(gdb_table, map);
  //Item
  var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
  var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, map);
@@ -1644,7 +1662,7 @@ LayoutAdded と LayoutRemoved の同等性については、アドインは 3.0 
 <!-- At 3.x, BasicFeatureLayer definition queries have changed. Same as 2.x, definition query functionality is provided via the [ITableDefinitionQueries](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77887.html) interface. Definition queries were edited and defined through that interface using the `CIMDefinitionFilter` class, [topic 21490](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21490.html). Also at 3.0, the `public CIMDefinitionFilter[] BasicFeatureLayer.DefinitionFilterChoices` property, deprecated at 2.5, has been removed. -->
 3.x では、BasicFeatureLayer のクエリ定義が変更されました。2.x と同様に、クエリ定義の機能は [ITableDefinitionQueries](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77887.html) インターフェイスを介して提供されます。クエリ定義は、`CIMDefinitionFilter` クラス, [topic 21490](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21490.html) を使用して、そのインターフェイスを介して編集および定義されました。また、3.0 では、2.5 で廃止された `public CIMDefinitionFilter[] BasicFeatureLayer.DefinitionFilterChoices` プロパティが削除されました。
 
-<!-- At 3.0, CIMDefinitionFilter is stil public but a new model class, [DefinitionQuery](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77814.html), very similar in its definition to CIMDefinitionFilter, is utilized to define a definition filter instead. -->
+<!-- At 3.x, CIMDefinitionFilter is stil public but a new model class, [DefinitionQuery](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77814.html), very similar in its definition to CIMDefinitionFilter, is utilized to define a definition filter instead. -->
 3.x では、まだ CIMDefinitionFilter は公開されていますが、CIMDefinitionFilter と非常に似た新しいモデル クラス[DefinitionQuery](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77814.html)を、フィルター定義に使用します。
 
 ```cs
@@ -2061,7 +2079,7 @@ var surfaceZResult = await map.GetZsFromSurfaceAsync(pt_location, elevSurfaceLay
 <!-- At 3.x, various class methods and properties that used parameters of type _Array_, or were defined as type _Array_, now use **List** or **IEnumerable**. Additionally, certain methods that _returned_ type Array now return type List or IReadOnlyList. Change affected code as needed. Certain methods that were asynchronous (i.e. have a return type of `Task`), but did not have an "Async" suffix, now do have an "Async" suffix added (e.g. see LineOfSight class below). -->
 3.x では、_Array_ 型のパラメーターを使用したり、_Array_ 型として定義されていたさまざまなクラス メソッドとプロパティが、**List** または **IEnumerable** を使用するようになりました。さらに、Array 型を _returned_ した特定のメソッドは、List 型または IReadOnlyList 型を返すようになりました。影響を受けるコードを必要に応じて変更します。非同期だった (つまり、`Task` の戻り値の型を持つ) 特定のメソッドには "Async" 接尾辞がありませんでしたが、現在は "Async" 接尾辞が追加されています (例えば、以下の LineOfSight クラスを参照してください)。
 
-<!-- At 3.x, the [LineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22655.html) class "Get" methods now include an additional "Async" suffix to correctly reflect that these methods return type of `Task`. Additionally, the "Set" methods, at 2.x, returned type `void`. Now, at 3.0, they are all awaitable and return type of `Task` and include an "Async" suffix. Note: `GetObserver()` and `SetObserver(camera)` are unchanged. -->
+<!-- At 3.x, the [LineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22655.html) class "Get" methods now include an additional "Async" suffix to correctly reflect that these methods return type of `Task`. Additionally, the "Set" methods, at 2.x, returned type `void`. Now, at 3.x, they are all awaitable and return type of `Task` and include an "Async" suffix. Note: `GetObserver()` and `SetObserver(camera)` are unchanged. -->
 3.x では、[LineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22655.html) クラスの「Get」メソッドに追加の「Async」接尾辞が含まれるようになりました。これらのメソッドが `Task` の型を返すことを正しく反映しています。さらに、「Set」メソッドは、2.x で型「void」を返しました。現在、3.x では、それらはすべて待機可能で、`Task` の型を返し、"Async" 接尾辞が含まれています。注: `GetObserver()` と `SetObserver(camera)` は変更されていません。
 
 <!-- At 3.x, QueryDrawingOutline is now [GetDrawingOutline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76623.html) -->
@@ -2127,7 +2145,7 @@ var surfaceZResult = await map.GetZsFromSurfaceAsync(pt_location, elevSurfaceLay
    featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));  
 ```
 
-<!-- At 3.x, `ArcGIS.Desktop.Mapping.Snapping` snap modes have changed. SetSnapModes(...) at 2.x consumed a variable set of zero or more (comma-separated) SnapMode parameters. At 3.0, [SetSnapModes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12228.html) consumes an IEnumerable of snap modes. -->
+<!-- At 3.x, `ArcGIS.Desktop.Mapping.Snapping` snap modes have changed. SetSnapModes(...) at 2.x consumed a variable set of zero or more (comma-separated) SnapMode parameters. At 3.x, [SetSnapModes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12228.html) consumes an IEnumerable of snap modes. -->
 3.x では、`ArcGIS.Desktop.Mapping.Snapping` スナップ モードが変更されました。2.x の SetSnapModes(...) は、0 個以上の (カンマ区切りの) SnapMode パラメータの可変セットを使用していました。3.x では、[SetSnapModes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12228.html) はスナップ モードの IEnumerable を消費します。
 
 <!-- At 3.x, certain `ArcGIS.Desktop.Mapping.SnappingOptions` [properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12232.html) have changed. This is mostly for renaming purposes to improve consistency. Note: 2.x snapping options properties GeometricSnapping, SnapRequestType, VisualFeedbackColor, and VisualSnapping have been removed and are no longer supported. Also at 3.x, `SnapResult.OID` has been renamed to `SnapResult.ObjectID`. -->
@@ -2293,12 +2311,12 @@ var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
 <!-- At 3.x, there are changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are persisted as `CIMGenericView`, [topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes. -->
 3.x では、`CIMGenericView` で使用される XML 永続性モデルに変更があり、`TOCMapPaneProviderPane` から派生したカスタム マップ ペイン ビュー モデルを使用したマップ ペイン偽装の実装があります, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html)。カスタム マップ ペインと偽装マップ ペインは、[topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html) の `CIMGenericView` として永続化されます。.aprx に関連する変更については、このドキュメントの [カスタム CIMGenericView と ViewXML](#カスタム-CIMGenericView-と-ViewXML) セクションを参照してください。
 
-<!-- Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes. -->
+<!-- Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0. -->
 3.0 の API の変更の完全なリストについては、API リファレンスの [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) を参照してください。
 
 ### ArcGIS.Desktop.TaskAssistant.dll
 
-<!-- At 3.x, `TaskAssistantModule` is now **internal**. Methods previously accessed off TaskAssistantModule at 2.x should be accessed off the new [TaskAssistantFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77021.html) class at 3.0. -->
+<!-- At 3.x, `TaskAssistantModule` is now **internal**. Methods previously accessed off TaskAssistantModule at 2.x should be accessed off the new [TaskAssistantFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77021.html) class at 3.x. -->
 3.x では、`TaskAssistantModule` は **内部** になりました。2.x で TaskAssistantModule からアクセスしていたメソッドは、3.x で新しい [TaskAssistantFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77021.html) クラスからアクセスする必要があります。
 
 <!-- Examples follow: -->
@@ -2327,7 +2345,7 @@ var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
  TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
 
 
- //At 3.0
+ //At 3.x
  //use TaskAssistantFactory
  var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
  //open a project task item
@@ -2396,7 +2414,7 @@ var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
 
 ### 2.x 以前で保持されていた CIM Xml の変換
 
-<!-- Addins using persisted xml CIM strings previously stored in files, custom databases, or other storage locations that were serialized at **2.x**, should use the `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)` method, [topic 75062](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75062.html), to do a one-way conversion of the persisted 2.x CIM object to a 3.0 compliant object. `UpgradeAndDeserializeCIMObject` will do both the necessary deserialization from xml as well as any necessary upgrade conversion of the persisted CIM object to its proper 3.x version.  -->
+<!-- Addins using persisted xml CIM strings previously stored in files, custom databases, or other storage locations that were serialized at **2.x**, should use the `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)` method, [topic 75062](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75062.html), to do a one-way conversion of the persisted 2.x CIM object to a 3.x compliant object. `UpgradeAndDeserializeCIMObject` will do both the necessary deserialization from xml as well as any necessary upgrade conversion of the persisted CIM object to its proper 3.x version.  -->
 ファイル、カスタム データベース、または他のストレージに保存された、**2.x** でシリアライズされた永続化 xml の CIM 文字列を使用するアドインは、[topic 75062](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75062.html) の `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)` メソッドを使用して、永続化された 2.x の CIM オブジェクトを 3.x 準拠のオブジェクトに一方的に転換することが推奨されています。`UpgradeAndDeserializeCIMObject` は、必要な xml からのデシリアライゼーションと、必要なアップグレード変換の両方を行い、CIM オブジェクトを適切な 3.x バージョンにアップグレードします。
 
 <!-- Note: there is no backwards compatibility meaning 2.x CIM xml converted to a 3.x CIM object cannot be back-ported to its original 2.x format. Deserialization and upgrade to 3.x is one-way. -->

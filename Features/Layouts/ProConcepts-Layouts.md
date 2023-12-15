@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -28,6 +28,7 @@ Visual Studio: 2022
    * [Finding and Retrieving Elements](#finding-and-retrieving-elements)
    * [Selecting and Unselecting Elements](#selecting-and-unselecting-elements)
    * [Modifying Elements](#modifying-elements)
+   * [Styling Elements](#styling-elements)
    * [Map Frame Display Constraints](#map-frame-display-constraints)
  * [Layout metadata](#layout-metadata)
  * [LayoutView class](#layoutview-class)
@@ -356,7 +357,7 @@ In these examples, graphic elements are created using [ElementInfo](#elementinfo
 
 In these examples, graphic elements are created using predefined shapes using the [predefined shape](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76528.html) enum with [ElementFactory.Instance.CreatePredefinedShapeGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76408.html) to include circle, cloud, ellipse, half-circle, and triangle amongst others. To create a graphic element using one of the predefined shapes, a placement point or envelope (for the predefined shape) must be provided.
 
-ElementFactory also provides for the creation of line cim graphics decorated with an arrow head on the start and end using [ElementFactory.Instance.CreateArrowGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76398.html) and the [ArrowInfo])(https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76377.html) class. To create a line graphic symbolized with arrow heads, a polyline must be specified along with the ArrowInfo to control the style, and placement, of the arrow head(s) on the input line.
+ElementFactory also provides for the creation of line cim graphics decorated with an arrow head on the start and end using [ElementFactory.Instance.CreateArrowGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76398.html) and the [ArrowInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76377.html) class. To create a line graphic symbolized with arrow heads, a polyline must be specified along with the ArrowInfo to control the style, and placement, of the arrow head(s) on the input line.
 
 Examples follow. Predefined shapes:
 
@@ -790,6 +791,7 @@ This section will look at:
  * Finding and Retrieving Elements
  * Selecting Elements
  * Modifying Elements
+ * Styling Elements 
 
 ### Finding and Retrieving Elements
 
@@ -908,6 +910,58 @@ When modifying Z order of elements, the elements will be moved up ("Forward") or
 It is also possible to check whether an element can be moved in the Z order by interrogating `layout.CanBringForward(element)` and `layout.CanSendBackward(element)`. If an element cannot be moved further forward (alread at the top) or backward (already at the bottom) then CanBringForward/CanSendBackward would return false respectively.
 
 Note: elements also contain a [SetTOCPositionAbsolute&#40;container, isTop = true | false&#41;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16075.html) method that can be used to set the position of an element either at the top (isTop = true) or bottom (isTop = false) of the <b>targetContainer</b>.  So for example, if the <b>targetContainer</b> is a [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11085.html) and the <b>isTop</b> parameter is set to true, the element will be placed at the top of the Contents pane.  Likewise, if the <b>targetContainer</b> is a [GroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11079.html) and the <b>isTop</b> parameter is set to false, the element is placed at the bottom of the group element. Elements also contain a [SetTOCPositionRelative&#40;element, isAbove= true | false&#41;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76393.html) allowing their Z order position to be changed relative (above - isAbove=true, or below - isAbove= false) the specified "relative" or target element.
+
+### Styling Elements
+
+Layout elements and graphic elements can be styled using an existing [StyleItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12305.html) in a [StyleProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12322.html). A style item can be programmatically applied to existing layout elements (north arrow, scale bar, legend, table and chart frames) and to graphic elements (point, line, polygon and text). Graphic elements such as points, lines, polygons and texts exist both in Maps and in layouts. 
+
+StyleItems are represented by any one of the types defined by the [StyleItemType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11352.html) enumeration. A StyleItem comes preconfigured with various settings such as color, orientation, angles, etc for that type (StyleItemType.NorthArrow, StyleItemType.Legend, etc). They offer a convenient way by which you can style various elements in your Map and Layouts.  To get a specific StyleItem from a StyleProjectItem, use the following workflow:
+
+* Get the `StyleProjectItem` that has the style you need. ArcGIS Pro project has the following default StyleProjectItems: ArcGIS 2D, ArcGIS 3D, ArcGIS Colors, and ColorBrewer Schemes RGB
+*   Use the [SearchSymbols](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16504.html) method on the StyleProjectItem to retrieve your StyleItem. Pass in the `StyleItemType` enumeration and search string for the item you are looking for.
+
+The code snippet below shows how you can get the "ArcGIS North 18" style item from the "ArcGIS 2D" `StyleProjectItem`.
+
+```cs
+   //Use within QueuedTask.Run
+   //Get the Style project items in the project
+   var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
+   //Get the ArcGIS 2D Style Project Item
+   var styleProjectItem = styleProjectItems.FirstOrDefault(s => s.Name == "ArcGIS 2D");
+   //Get the north arrow style item you need
+   var northArrowStyleItem = 
+                 styleProjectItem.SearchSymbols(StyleItemType.NorthArrow, "ArcGIS North 18").FirstOrDefault();
+```
+
+Use the [ApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18565.html) method to change the existing style of an element. Pass in the the [StyleItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12305.html) you want to apply to the element as the input parameter.  Call [CanApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18566.html) first to determine if the input style can be applied.  In the snippet below, a North Arrow layout element is styled with a new "ArcGIS North 18" `StyleItem` using the `ApplyStyle` method.
+
+```cs
+    //Use within QueuedTask.Run   
+    //Select a North arrow layout element
+    var northArrowElement = layout.GetSelectedElements().OfType<NorthArrow>().FirstOrDefault();
+    if (northArrowElement != null) {
+      //Check if the input style can be applied to the element
+      if (northArrowElement.CanApplyStyle(northArrowStyleItem))
+         //Apply the style
+         northArrowElement.ApplyStyle(northArrowStyleItem);
+    }     
+```
+
+Layout elements that can be styled using the `ApplyStyle` method include the following:
+
+* Simple graphic elements, which includes point, line, and polygon, and text elements. 
+* Map surrounds, associated with a map frame, which includes legend, scale bar, north arrow, table frame, and chart frame.
+
+Other elements, which include Attachment frames, picture graphics, and group elements (for organizing and "grouping" element content) do not have an associated style item and hence cannot be styled with the `ApplyStyle` method. At Pro 3.2, grid and graticule styles cannot currently be applied to a map frame via `mapFrame.ApplyStyle(....)`. Calling ApplyStyle on a map frame at 3.2 will result in an exception. Instead, use the [ProSnippet for Applying a Style to Grids and Graticules](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Layouts#apply-a-style-to-grid-and-graticules) if you need to programmatically apply a grid or graticule style to a map frame.
+
+When applying a style to graphic elements - points, lines, polygons and texts - the default behavior is to apply the symbol size embedded in the style to the styled element (this also matches the behavior of the style gallery on the Pro UI). For point and text symbols, the default symbol size is usually 10 or 12 pts and for polygons and lines, the default symbol style line width is typically 1 pt. To retain the existing _size_ of your graphic elements when they are being styled use the [ApplyStyle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18568.html) method overload with a `keepSymbolSize = true` parameter value. For example:
+
+```cs
+   if (layoutPointElement.CanApplyStyle(pointStyleItem)) {           
+       //Preserve current symbol size. 
+       ge.ApplyStyle(pointStyleItem, true);           
+   }
+```
 
 ### Map Frame Display Constraints
 
@@ -1733,9 +1787,9 @@ Review the [ProGuide TrayButtons](https://github.com/Esri/arcgis-pro-sdk/wiki/Pr
 
 ## Map Series  
 
-At 2.3, layout introduces a [`ArcGIS.Desktop.Layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22460.html) class and [map series export options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22479.html) to support multipage export. 
+Layout  class and [map series export options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22479.html) support multipage export. 
 
-The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory method that generates a spatial map series for a given layout using the specified index layer (passed as a parameter). (Note: A map series is a collection of map pages (also known as map sheets) built from a single layout that represents a geographic area. A _spatial_ map series uses an index layer where each feature in the layer represents the geographic area of an individual map _sheet_, one per feature.) Use the returned SpatialMapSeries class instance to refine the map series format options (extent options, margin settings, etc.) before "setting" it on the layout using the `layout.SetMapSeries()` method. Setting a map series onto a layout always overwrites any existing map series. The map series associated with a layout (if there is one) can be accessed off its [`layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22451.html) property.
+The [`ArcGIS.Desktop.Layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22460.html) class provides a static `CreateSpatialMapSeries(...)` factory method that generates a spatial map series for a given layout using the specified index layer (passed as a parameter). (Note: A map series is a collection of map pages (also known as map sheets) built from a single layout that represents a geographic area. A _spatial_ map series uses an index layer where each feature in the layer represents the geographic area of an individual map _sheet_, one per feature.) Use the returned SpatialMapSeries class instance to refine the map series format options (extent options, margin settings, etc.) before "setting" it on the layout using the `layout.SetMapSeries()` method. Setting a map series onto a layout always overwrites any existing map series. The map series associated with a layout (if there is one) can be accessed off its [`layout.MapSeries`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22451.html) property.
 
 ```cs
 
@@ -1758,7 +1812,7 @@ The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory meth
 
 ```
 
-To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22461.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
+To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11573.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
 
 For example, the following code exports a custom range of pages from a map series to a multi-page PDF:
 

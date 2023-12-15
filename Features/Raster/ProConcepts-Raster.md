@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Raster
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -79,10 +79,10 @@ RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample"
 In addition to being accessed through a workspace, the `RasterDataset` can also be retrieved from a `Raster` using the `GetRasterDataset` method.
 
 ## Mosaic Datasets
-The `MosaicDataset` class represents a mosaic dataset on disk or in a geodatabase. A flag indicating whether a `MosaicDataset` is referenced can accessed using the `MosaicDatasetDefinition` class. The `MosaicDatasetDefinition` associated with a `MosaicDataset` can be obtained using the `GetDefinition` method.
+The `MosaicDataset` class represents a mosaic dataset on disk or in a geodatabase. The `MosaicDatasetDefinition` associated with a `MosaicDataset` can be obtained using the `GetDefinition` method.
 
 ### Opening Mosaic Datasets
-A `MosaicDataset` can be opened using the `FileSystemDataStore` class for a file raster dataset or `Geodatabase` class for a geodatabase raster dataset.
+A `MosaicDataset` can be opened using the `FileSystemDataStore` class for a file mosaic dataset or `Geodatabase` class for a geodatabase mosaic dataset.
 
 ```C#
 // Create a FileGeodatabaseConnectionPath using the path to the gdb.

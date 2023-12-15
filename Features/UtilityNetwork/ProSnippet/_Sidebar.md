@@ -11,6 +11,7 @@
 #### [Elements](ProSnippets-UtilityNetwork#elements)
 
 * [Fetching a Row from an Element](ProSnippets-UtilityNetwork#fetching-a-row-from-an-element)<br>
+* [Get percentage along a polyline](ProSnippets-UtilityNetwork#get-percentage-along-a-polyline)<br>
 
 #### [Editing Associations](ProSnippets-UtilityNetwork#editing-associations)
 
@@ -29,6 +30,7 @@
 * [Life cycle for a simple radial subnetwork with one controller](ProSnippets-UtilityNetwork#life-cycle-for-a-simple-radial-subnetwork-with-one-controller)<br>
 * [Life cycle for a mesh subnetwork with multiple controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-mesh-subnetwork-with-multiple-controllers)<br>
 * [Life cycle for a multifeed radial subnetwork with two controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-multifeed-radial-subnetwork-with-two-controllers)<br>
+* [Export Subnetwork](ProSnippets-UtilityNetwork#export-subnetwork)<br>
 
 #### [Tracing](ProSnippets-UtilityNetwork#tracing)
 

@@ -10,8 +10,8 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -45,7 +45,80 @@ await QueuedTask.Run(() =>
 }
 ```
 
+### Searches
+Search for Workflow Manager jobs based on criteria such as who the job is assigned to or the priority of the job. Searches can be run by using the ```JobsManager``` class method ```SearchJobs```.
+
+```c#
+// Search for jobs
+QueuedTask.Run(() =>
+{
+  var search = new SearchQuery()
+  {
+    // Search for open jobs assigned to the current user
+    Q = "\"assignedType='User' AND closed=0 AND assignedTo='\" + $currentUser + \"' \"",
+    Fields = new List<string> { "jobId", "jobName", "assignedTo", "dueDate"},
+    // Sort by job name in ascending order
+    SortFields = new List<SearchSortField>{ new SearchSortField() { FieldName = "jobName", SortOrder = SortOrder.Asc }}
+  };
+  var searchResults = WorkflowClientModule.JobsManager.SearchJobs(search);
+  var fields = searchResults.Fields;
+  var results = searchResults.Results;
+});
+```
+
+For more information on finding jobs, see [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).
+
+### Job Statistics
+Get statistics for jobs in the system. Get a count of total records that match the query results. Job statistics can be run by using the ```JobsManager``` class method ```CalculateJobStatistics```.
+
+```c#
+// Get the number of jobs that match a criteria
+QueuedTask.Run(() =>
+{
+  var query = new JobStatisticsQuery()
+  {
+    // Get high priority jobs
+    Q = "\"assignedType='User' AND closed=0 AND assignedTo='\" + $currentUser + \"' \" + \" AND priority='High'\""
+  };
+  var numJobs = WorkflowClientModule.JobsManager.CalculateJobStatistics(query).Total;
+});
+```
+
 ## Job
 A job is a single unit of work in the Workflow Manager system. In some organizations, a job may be known as a work order or a task. It can be assigned to a person, many people, or a group, and scheduled for completion by a certain date. It includes the workflow steps to complete and the job's details, outlining its scope. It can also contain additional help for completing steps, attachments, the job's location, and associations to spatial data. Many jobs of the same type can be created in the system.
 
+### Get Job
+Get the details of a job by jobId.
+
+```c#
+// Get the details of a job
+QueuedTask.Run(() =>
+{
+  // Get all details of a job including extended properties and hold information
+  var job = WorkflowClientModule.JobsManager.GetJob("job1", true, true);
+});
+```
+
 For more information on finding and accessing job properties, see [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm) and [Manage job properties](https://pro.arcgis.com/en/pro-app/help/workflow/manage-job-properties.htm).
+
+## Run Jobs
+
+Run, stop and complete steps in a job. A step can be run, stopped or completed if the job is assigned to the current user, the job does not have an active hold and the job is not closed. 
+
+```c#
+await QueuedTask.Run(() =>
+{
+  // This assumes there is already an active Workflow Manager connection
+
+  // Start running a job. This will run the current step(s) in the workflow.
+  WorkflowClientModule.JobsManager.RunSteps(jobId);
+
+  // Stop any currently running step(s) on the job.
+  WorkflowClientModule.JobsManager.StopSteps(jobId);
+
+  // Finish work on current step(s) on a job and move on to the next step(s)
+  WorkflowClientModule.JobsManager.FinishSteps(jobId);
+}
+```
+
+For more information on running jobs, refer to [Work on jobs](https://enterprise.arcgis.com/en/workflow/latest/help/work-on-jobs.htm) and [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).

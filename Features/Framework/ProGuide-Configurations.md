@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -16,6 +16,7 @@ An ArcGIS Pro Managed Configuration is an advanced customization pattern for the
  1. Using Configurations to Customize the User Interface and Functionality  
 
 Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) for more detailed information.
+
 -->
 ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイズパターンです。構成は、アプリケーションを構成および拡張するためのいくつかの追加の機会があることを除いて、アドインに似ています。このProGuideは、次の2つの部分に分かれています。
 
@@ -81,6 +82,7 @@ The Managed Configuration template adds the correct command line parameter to yo
 Note: If you change the name of your configuration in the project you _must also change the name of the configuration_ in the command line switch on the Debug tab.
 
 To debug, set breakpoints as normal and click 'start' to run the configuration (ensuring your active Visual Studio configuration is `Active (Debug)`).
+
 -->
 構成管理テンプレートは、正しいコマンドライン パラメーターをプロジェクトに自動的に追加します。プロジェクトがビルドされると、.ProConfigX ファイル拡張子を持つ構成パッケージが構成のデフォルトの場所（`C:\Users\<ユーザー名>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`）にインストールされます。
 
@@ -113,7 +115,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowStartPage` override metho
 ```cs
 	if (_vm == null)
 	{
-		_vm = new StartPageViewModel();
+	  _vm = new StartPageViewModel();
 	}
 	var page = new StartPage();
 	page.DataContext = _vm;//Initialize the datacontext
@@ -128,11 +130,11 @@ ArcGIS Pro プロジェクトファイルを開くと、スタートアップペ
 ```cs
 	if (dlg.ShowDialog() ?? false)
 	{
-		var item = dlg.Items.FirstOrDefault();
-		if (item != null)
-		{
-			Project.OpenAsync(item.Path);//Automatically closes the startup page
-		}
+	  var item = dlg.Items.FirstOrDefault();
+	  if (item != null)
+	  {
+	    Project.OpenAsync(item.Path);//Automatically closes the startup page
+	  }
 	}
 ```  
 
@@ -143,11 +145,16 @@ To see a variety of startup page implementations please refer to following commu
 
 [ConfigWithStartWizard community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
 
+A number of UI controls are provided in the API to help you create a custom start page providing a similar look and feel to the standard Pro start page.  See [SignOn control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#sign-on), [Recent Projects control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-projects) and [Recent Templates control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-templates) for more information. 
+
 *The Open project and New project backstage tabs should also be replaced to ensure a consistent user experience. These are separate views from the start up page. Delete the existing backstage tabs via standard DAML (i.e. `<deleteTab .... />`) and add _custom_ Open and New Project tabs to your Configuration using the "ArcGIS Pro Backstage Tab" template.
+
 -->
 さまざまなスタートアップページの実装を確認するには、次のコミュニティサンプルを参照してください。
 
 [ConfigWithStartWizard コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
+
+標準の Pro スタートページと同様のルック＆フィールを提供するカスタム スタートページを作成するのに役立つ多くのUIコントロールがAPIで提供されています。詳しくは、[SignOn コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#sign-on)、[Recent Projects コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-projects)、[Recent Templates コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-templates)を参照してください。
 
 *一貫したユーザーエクスペリエンスを確保するために、プロジェクトを開くと新しいプロジェクトのバックステージタブも置き換える必要があります。これらは、スタートアップページとは別のビューです。標準のDAML（つまり`<deleteTab .... />`）を使用して既存のバックステージタブを削除し、「ArcGIS Pro のバックステージタブ」テンプレートを使用して、 _カスタム_ の開くと新しいプロジェクトタブを構成に追加します。
 
@@ -288,19 +295,19 @@ protected override void OnUpdateDatabase(XDocument database) {
    var elements = new HashSet<XElement>();
    foreach (var tabElement in tabElements)
    {
-       // skip root and backstage elements
-       if (tabElement.Parent == null
-           || tabElement.Parent.Name.LocalName.StartsWith("backstage"))
-           continue;
-       var id = tabElement.Attribute("id");
-       //Add your own id prefix here to skip deleting your own tabs
-       if (id == null) continue;
-       elements.Add(tabElement);
+     // skip root and backstage elements
+     if (tabElement.Parent == null
+             || tabElement.Parent.Name.LocalName.StartsWith("backstage"))
+       continue;
+     var id = tabElement.Attribute("id");
+     //Add your own id prefix here to skip deleting your own tabs
+     if (id == null) continue;
+     elements.Add(tabElement);
    }
    // remove the elements
    foreach (var element in elements)
    {
-       element.Remove();
+     element.Remove();
    }
 }
 ```

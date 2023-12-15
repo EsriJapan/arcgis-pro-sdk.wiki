@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -50,7 +50,7 @@ Here is an overview of the basic process:
  
 After entering information for your add-in When you’re ready, you can then Share your add-in and set the sharing level. 
 
-![Distributing Add-Ins Online - ArcGIS Online - 3](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%203.jpg)
+![Distributing Add-Ins Online - ArcGIS Online - 3](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/PSharePermissions.png)
 
 Finally, if you have shared with the public sharing level, you can then share your new item listing link as you like, e.g., such as announcing availability in a blog post on the [ArcGIS Pro SDK Group](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) on Esri Community.
 

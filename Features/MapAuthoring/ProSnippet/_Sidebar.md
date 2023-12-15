@@ -114,11 +114,6 @@
 * [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
 * [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
 
-#### [Arcade](ProSnippets-MapAuthoring#arcade)
-
-* [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
-* [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
-
 #### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
 
 * [Create a scene with a ground surface layer](ProSnippets-MapAuthoring#create-a-scene-with-a-ground-surface-layer)<br>

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -33,6 +33,7 @@ Visual Studio: 2022
    * [Colorizers](#colorizers)
  * [Working with Elevation Surface Layers](#working-with-elevation-surface-layers)
  * [Working with Catalog Layers](#working-with-catalog-layers)
+ * [Working with 3D Analyst Layers](#working-with-3d-analyst-layers)
  * [Working with Tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
@@ -903,6 +904,10 @@ Retrieve catalog layers from the map:
     ...
    
 ```
+
+## Working with 3D Analyst Layers
+See the [3D Analyst Data](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data) and [3D Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers) documents for information regarding 3D Analyst data such as TIN, Terrain and LAS dataset and their associated layers.
+
 
 ## Working with Tables
 Tables, or "standalone" tables, are used to display attribute information in a tabular format. In the simplest terms, tables are composed of rows and columns, and all rows have the same columns. Additionally, tables do **_not_** contain a shape column. Table data is visualized using a table view (this includes the attributes associated with a feature layer). Multiple tables can be open simultaneously, whether sourced from a standalone table or a layer. The table view can be customized via the UI to modify columns, filter fields, sort records, select records, and edit data.
@@ -1851,6 +1856,31 @@ In 3D scenes, point, line and polygon symbols can be displayed either in real-wo
 
 //Set real world setting of symbol to be the same as that of the feature layer
 pointSymbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
+
+```
+
+3D specific symbols can also be created using the SymbolFactory. 
+
+```C#
+//Construct a 3D point symbol of a specific color, size and shape
+CIMPointSymbol pointSymbol = await QueuedTask.Run<CIMPointSymbol>(() =>
+{
+  return SymbolFactory.Instance.ConstructPointSymbol(
+          ColorFactory.Instance.RedRGB, 10.0, Simple3DMarkerStyle.Diamond);
+});
+
+//Construct a line symbol of specific color, size and line style
+CIMLineSymbol lineSymbol = 
+   SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, 
+                           SimpleLineStyle.Solid, Simple3DLineStyle.Square);
+
+//Construct a polygon symbol with a 3D marker fill
+var marker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.CreateRGBColor(249, 159, 0), 
+                                 Simple3DMarkerStyle.Diamond);
+marker.MarkerPlacement = new CIMMarkerPlacementInsidePolygon() { StepX = 2, StepY = 2 };
+var fill = SymbolFactory.Instance.ConstructFill();
+var stroke = SymbolFactory.Instance.ConstructStroke();
+var polygonMarkerFill = SymbolFactory.Instance.ConstructPolygonSymbol(fill, stroke, marker);
 
 ```
 

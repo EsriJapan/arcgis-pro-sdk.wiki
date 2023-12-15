@@ -12,6 +12,7 @@
 * [Construct a SpatialReference with a vertical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-a-string)<br>
 * [Construct a SpatialReference with a custom PCS - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-custom-pcs---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
+* [SpatialReference WKT2](ProSnippets-Geometry#spatialreference-wkt2)<br>
 * [Import and Export Spatial Reference](ProSnippets-Geometry#import-and-export-spatial-reference)<br>
 * [Determine grid convergence for a SpatialReference at a given point](ProSnippets-Geometry#determine-grid-convergence-for-a-spatialreference-at-a-given-point)<br>
 * [Datum](ProSnippets-Geometry#datum)<br>
@@ -49,6 +50,7 @@
 * [Construct a Clothoid by Angle](ProSnippets-Geometry#construct-a-clothoid-by-angle)<br>
 * [Construct a Clothoid by Length](ProSnippets-Geometry#construct-a-clothoid-by-length)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
+* [Create 3D Polyline and set Z-values while preserving curve segments](ProSnippets-Geometry#create-3d-polyline-and-set-z-values-while-preserving-curve-segments)<br>
 
 #### [Polygon](ProSnippets-Geometry#polygon)
 

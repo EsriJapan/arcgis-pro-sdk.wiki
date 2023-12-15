@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2022
+ArcGIS Pro:    3.2
 Visual Studio: 2022
  ```
 
@@ -464,7 +464,7 @@ internal class SelectFeaturesButton : Button {
       MapView.Active.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal) {
         //get the extent in pixels
         var sz = MapView.Active.GetViewSize();
-        var builder = new EnvelopeBuilder() {
+        var builder = new EnvelopeBuilderEx() {
             XMin = 0,
             YMin = sz.Height,
             XMax = sz.Width,
@@ -484,10 +484,10 @@ internal class SelectFeaturesButton : Button {
 ![call_on_mct2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png)
 
 
-<!-- On examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures, the EnvelopeBuilder property setters, and EnvelopeBuilder.ToGeometry method all require the use of the MCT and must be invoked within a QueuedTask.Run. Executing any one of them on the UI thread will throw a CalledOnWrongThreadException. -->
-コードを確認すると、開発者がアドインのコードを QueuedTask でラップするのを忘れていることがわかります。そのため、アドインは (誤って) UI スレッド上で ArcGIS Pro API のメソッドをすべて実行しようとしてしまい、これが例外発生の原因となっています。MapView.Active.SelectFeatures、EnvelopeBuilder の setter プロパティ、および EnvelopeBuilder.ToGeometry メソッドは、すべて MCT を使用する必要があり、QueuedTask.Run 内で呼び出す必要があります。これらのいずれかを UI スレッド上で実行すると、CalledOnWrongThreadException が発生します。
+<!-- OOn examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures requires the use of the MCT and must be invoked within a QueuedTask.Run. Executing MapView.Active.SelectFeatures on the UI thread will throw a CalledOnWrongThreadException. -->
+コードを確認すると、開発者がアドインのコードを QueuedTask でラップするのを忘れていることがわかります。そのため、アドインは (誤って) UI スレッド上で ArcGIS Pro API のメソッドをすべて実行しようとしてしまい、これが例外発生の原因となっています。MapView.Active.SelectFeaturesは、MCT を使用する必要があり、QueuedTask.Run 内で呼び出す必要があります。UI スレッド上で実行すると、CalledOnWrongThreadException が発生します。
 
-<!-- To fix this oversight, the developer add-in developer changes his or her code to use a QueuedTask.Run for all methods that require it, wrapping each respective call in its own lambda: -->
+<!-- To fix this oversight, the developer add-in developer changes his or her code to use a QueuedTask.Run for all method calls that require it, wrapping each respective call in its own lambda: -->
 この問題を解決するために、アドイン開発者は、QueuedTask.Run を必要とするすべてのメソッドに QueuedTask.Run を使用するようにコードを変更し、それぞれの呼び出しを独自のラムダでラップします:
 
 ```cs
@@ -510,16 +510,14 @@ internal class SelectFeaturesButton : Button {
       MapView.Active.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal) {
         //get the extent in pixels
         var sz = MapView.Active.GetViewSize();
-        //EnvelopeBuilder must be run on the MCT.
-        await QueuedTask.Run(()=> {
-          var builder = new EnvelopeBuilder() {
+
+        var builder = new EnvelopeBuilderEx() {
             XMin = 0,
             YMin = sz.Height,
             XMax = sz.Width,
             YMax = 0
            };
-           selExtent = builder.ToGeometry().Expand(-0.25, -0.25, true);
-        });
+        selExtent = builder.ToGeometry().Expand(-0.25, -0.25, true);
         //SelectFeatures must be run on the MCT.
         await QueuedTask.Run(() => {
            MapView.Active.SelectFeatures(selExtent);
@@ -530,7 +528,7 @@ internal class SelectFeaturesButton : Button {
 
 ```
 
-<!-- "Technically", with regards to the above example, the developer has now satisfied the requirements of the API by using a QueuedTask.Run to submit the relevant operations that require it to the MCT. The code executes "as advertised". However, this implementation is not optimal. Even though the API states that these methods do indeed _require_ the use of the MCT, it does not literally mean that each method requires the use of the MCT _individually_ (i.e. within separate lambdas). -->
+<!-- "Technically", with regards to the above example, the developer has now satisfied the requirements of the API by using a QueuedTask.Run to submit the relevant operations that require it to the MCT. The code executes "as advertised". However, this implementation is not optimal. Even though the API states that these methods do indeed _require_ the use of the MCT, it does not literally mean that each method call requires the use of its "own" individual MCT call ( within separate lambdas). -->
 "技術的には"、上記の例に関して、開発者は QueuedTask.Run を使用して API の要件を満たし、それを必要とする関連操作を MCT に送信します。ただし、この実装は最適ではありません。API は、これらのメソッドが実際に MCT の使用を "必要" だと述べていますが、各メソッドが個別に (つまり個別のラムダ内で) MCT の使用を必要とすることを文字通り意味するわけではありません。
 
 <!-- Instead, we should consolidate the sequence of API methods into a single lambda (whenever possible) like so: -->
@@ -615,7 +613,7 @@ internal class Button1 : Button {
          mv.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal) {
           //get the extent in pixels
           var sz = mv.GetViewSize();
-          var builder = new EnvelopeBuilder() {
+          var builder = new EnvelopeBuilderEx() {
             XMin = 0,
             YMin = sz.Height,
             XMax = sz.Width,
@@ -738,8 +736,8 @@ QueuedTask.Run (および BackgroundTask.Run) は、戻り値のあるラムダ�
 ```cs
 
  //Synchronous utility method
- public Dictionary<BasicFeatureLayer,List<long>> SelectFeaturesWithViewExtent(
-                                                 MapView mv, double ratio, bool asRatio) {
+ public SelectionSet SelectFeaturesWithViewExtent(
+                           MapView mv, double ratio, bool asRatio) {
    Envelope selExtent = null;
    //null check
    if (mv == null) throw new ArgumentNullException(nameof(mv));
@@ -751,7 +749,7 @@ QueuedTask.Run (および BackgroundTask.Run) は、戻り値のあるラムダ�
       mv.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal) {
       //get the extent in pixels
       var sz = mv.GetViewSize();
-      var builder = new EnvelopeBuilder() {
+      var builder = new EnvelopeBuilderEx() {
             XMin = 0,
             YMin = sz.Height,
             XMax = sz.Width,
@@ -782,8 +780,8 @@ QueuedTask には、コードが現在実行されているスレッドをチェ
 
 ```cs
 
- public Dictionary<BasicFeatureLayer,List<long>> SelectFeaturesWithViewExtent(
-                                           MapView mv, double ratio, bool asRatio) {
+ public SelectionSet SelectFeaturesWithViewExtent(
+                           MapView mv, double ratio, bool asRatio) {
    Envelope selExtent = null;
 
    //self-documenting thread check
@@ -893,16 +891,17 @@ ArcGIS Pro APIのパターンに従うと、カスタムの "select "メソッ�
 ```cs
 
   //recall: synchronous method signature
-  public Dictionary<BasicFeatureLayer,List<long>> SelectFeaturesWithViewExtent(
+  public SelectionSet SelectFeaturesWithViewExtent(
        MapView mv, double ratio, bool asRatio) { ... }
 
   //Asynchronous alternative that wraps the synchronous method
-  public Task<Dictionary<BasicFeatureLayer,List<long>>> SelectFeaturesWithViewExtentAsync(
-      MapView mv, double ratio, bool asRatio)
+  public Task<SelectionSet> SelectFeaturesWithViewExtentAsync(
+      MapView mv, double ratio, bool asRatio) 
   {
        //Wrap the synchronous method in a QueuedTask
        return QueuedTask.Run(() => SelectFeaturesWithViewExtent(mv, ratio, asRatio));
   }
+          
 
 ```
 

@@ -6,7 +6,14 @@ This document provides links to down-loadable material covering any of the **Arc
 -->
 このドキュメントでは、パームスプリングスとベルリンで開催された Esri Developer Summit で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
 
+#### 2023 Berlin
+
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Approaches%20for%20Pro%20Extensibility.zip)
+* [Editing UI Customizations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Editing%20UI%20Customization.zip)
+* [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Intermediate%20Data%20Visualization%20Using%20Table%20Controls.zip)
+
 #### 2023 Palm Springs
+
 * [Customizing Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Customizing-Layout.zip)
 * [Intermediate Editing 1](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Editing-1.zip)
 * [Intermediate Editing 2](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Editing-2.zip)
@@ -14,6 +21,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [COGO API and Parcel Traverse](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/COGO-API-and-Parcel-Traverse.zip)
 * [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Data-Visualization-Using-Table-Controls.zip)
 * [Intermediate Map Visualization Using Time API and Tray Item Template](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Map-Visualization-Using-Time-API-and-Tray-Item-Template.zip)
+* [What's New in the UN and GDB APIs DevSummit](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/DDL.zip)
 ##### Demo Theater  
 * [Topology in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Topology-in-the-ArcGIS-Pro-SDK.zip)
 * [Data Definition Language (DDL) in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Data-Definition-Language-in-the-ArcGIS-Pro-SDK.zip)
@@ -21,11 +29,11 @@ This document provides links to down-loadable material covering any of the **Arc
 * [Customize Galleries and Comboboxes with Templates](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customize-Galleries-and-Comboboxes-with-Templates.zip)
 * [Customizing the Editor Attributes Pane](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customizing-the-Editor-Attributes-Pane.zip)
 ##### Plenary Demo  
-* [Parcel Frabric Parcel Misclosures](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Plenary/ParcelFrabricMisclosures.zip)
+* [Parcel Fabric Parcel Misclosures](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Plenary/ParcelFrabricMisclosures.zip)
 
 #### 2023 Fed UC
 
-* [Introduction to Customizations and Extensibility](https://github.com/Esri/arcgis-pro-sdk/raw/gh-pages/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
+* [Introduction to Customizations and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
 
 #### 2022 Berlin
 

@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -857,18 +857,18 @@ A simple geometry is one that is topologically correct so that it can be stored 
 * A non-empty geometry must have finite x- and y-coordinates to be simple. 
 * Assuming all x- and y-coordinates are finite:
   * A `MapPoint` is simple.
-  * A multipoint with no duplicate points is simple. 
-  * A polyline with no degenerate segments is simple. Given a segment in a polyline, if the HasZ property of a polyline is false or the segment is a curve, then it is degenerate if its 2D-length is less than or equal to 2 *  xy-resolution of the spatial reference. If the HasZ property of a polyline is true and the segment is a line segment, then it is degenerate if its 2D-length is less than or equal to 2 * xy-resolution and its 3D-length is less than or equal to the  z-tolerance of the spatial reference. 
+  * A `Multipoint` such that the distance between all points is >= 2 * sqrt(2) * xy-tolerance of the spatial reference is simple.
+  * A `Polyline` with no degenerate segments is simple. Given a segment, if the HasZ property is false or the segment is a curve, then it is degenerate if its 2D-length is less than or equal to 2 *  xy-resolution of the spatial reference. If the HasZ property is true and the segment is a line segment, then it is degenerate if its 2D-length is less than or equal to 2 * xy-resolution and its 3D-length is less than or equal to the  z-tolerance of the spatial reference. 
 For a quick reference, think of a degenerate segment this way:
     * Not 3D and 2D-length <= 2 * xy-resolution
     * Is 3D, is line and 2D-length <= 2 * xy-resolution and 3D-length <= z-tolerance
     * Is 3D, not a line and 2D-length <= 2 * xy-resolution
-  * A polygon is simple if it has the following properties:
+  * A `Polygon` is simple if it has the following properties:
     * Exterior rings are clockwise and interior rings (holes) are counterclockwise. The order of the rings doesn’t matter.
     * If a ring touches another ring, it does so at a finite number of points.
     * If a ring is self-tangent, it does so at a finite number of points, and there are vertices at those points.
     * All segments have length >= 2 * sqrt(2) * xy-tolerance of the spatial reference. 
-    * Vertices are either exactly coincident or the distance between them is >= 2 * sqrt(2) * xy-tolerance from each other. 
+    * Vertices are either exactly coincident or the distance between them is >= 2 * sqrt(2) * xy-tolerance. 
     * If a vertex is not the boundary point of a segment, then the distance between it and any segment is >= sqrt(2) * xy-tolerance.
     * Each ring has at least three non-equal vertices.
     * No empty rings.
@@ -888,6 +888,24 @@ Let's look at some examples of non-simple vs. simple polygons. The green circles
 |:-:|:-:|:-:|:-:|:-:|
 | No self-intersection | Self-intersection at vertex | No dangling segment  | No overlapping rings  | No dangling segment  |
 
+#### SimplifyOgc and IsSimpleOgc
+`GeometryEngine.Instance.SimplifyOgc` and `GeometryEngine.Instance.IsSimpleOgc` methods use the Open Geospatial Consortium (OGC) validation specification. The specification can be downloaded here: [Download OGC Specification](https://portal.opengeospatial.org/files/?artifact_id=25355).
+The output of the SimplifyOgc method is an "OGC simple" geometry. Similarly, the output of IsSimpleOgc method determines if the input geometry is "OGC simple". Additionally, IsSimpleOgc returns the reason that the input geometry is not OGC simple. 
+
+The OGC specification is more restrictive than the validation used for SimplifyAsFeature and IsSimpleAsFeature, that is, if a geometry is simple, then it is OGC simple. The OGC validation for `MapPoint` and `Multipoint` are the same as SimplifyAsFeature and IsSimpleAsFeature.
+
+* A `Polyline` is OGC simple if it has the following properties:
+  * It is simple.
+  * For a given path, there can be no intersections between segments with exception of the first and the last points of a path. The first and last points 
+of a path can coincide which forms a closed path with no boundary points. Different paths can only intersect at the boundary points. 
+* A `Polygon` is OGC simple if it has the following properties:
+  * It is simple.
+  * Rings do not have any self-intersections or self-tangencies. 
+  * Rings must be sorted such that each exterior ring is followed by its immediate interior rings (holes). 
+  * The interior must be a connected set, that is, any two points in the interior can be connected by a path that contains only interior points.
+  * We also enforce additional condition for polygons. Exterior rings must be oriented clockwise, holes are oriented counterclockwise.
+    When we export to the OGC formats (WKT or WKB) we reverse the ring orientation such that the exteriors are oriented counterclockwise and the holes are oriented clockwise.   
+
 #### Rendering polygons in ArcGIS Pro
 
 ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule determines the interior of a polygon for drawing purposes only. How it works is you draw a ray from a point on the polygon in any direction towards infinity. Then you count the number of paths of the polygon that the ray crosses. If this number is odd, then the point is on the interior of the polygon. If this number is even, then the point is on the exterior of the polygon. Why is this important? It means that the orientation of the rings in a polygon doesn't matter when drawing the polygon, and overlapping rings will be drawn as a hole.
@@ -895,7 +913,7 @@ ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule dete
 ##### Example
 | ![Part 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
 |:-:|:-:|:-:|:-:|
-| Odd => interior ring | Even => exterior ring | Odd => interior ring | Rendered polygon in ArcGIS Pro|
+| Odd => interior | Even => exterior | Odd => interior | Rendered polygon in ArcGIS Pro|
 
 ## Datum transformation
 ### Geographic transformation

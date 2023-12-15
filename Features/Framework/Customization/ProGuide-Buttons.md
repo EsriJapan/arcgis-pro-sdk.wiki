@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -19,6 +19,7 @@ ProGuide では、ボタンを宣言する方法を段階的に説明してい�
 [Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br/>
 [Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br/>
 [Add a key tip to a button](#add-a-key-tip-to-a-button)<br/>
+[Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)<br/>
 [Preload a button](#preload-a-button)<br/>
 [Delegate Commands](#delegate-commands)<br/>
 [Change a button caption](#change-a-button-caption)<br/>
@@ -33,6 +34,7 @@ ProGuide では、ボタンを宣言する方法を段階的に説明してい�
 [ボタンの無効時にツールチップにカスタム テキストを表示](#ボタンの無効時にツールチップにカスタム-テキストを表示)<br/>
 [ボタンの拡張キャプションを設定](#ボタンの拡張キャプションを設定)<br/>
 [ボタンにキー チップを追加](#ボタンにキー-チップを追加)<br/>
+[ボタンにメニュー キー チップを追加](#ボタンにメニュー‐キー-チップを追加)<br/>
 [ボタンのプリロード](#ボタンのプリロード)<br/>
 [コマンドのデリゲート](#コマンドのデリゲート)<br/>
 [ボタンのキャプションを変更](#ボタンのキャプションを変更)<br/>
@@ -64,7 +66,7 @@ ProGuide では、ボタンを宣言する方法を段階的に説明してい�
 </groups>
 <controls>
    <button id="ProAppModule_Button1" caption="Button 1" className="MyCustomButton" 
-  largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png">
+  largeImage="GenericButtonBlue32" smallImage="GenericButtonBlue16">
       <tooltip heading="Tooltip Heading">Show a message box with the project URI<disabledText />
       </tooltip>
    </button>
@@ -98,7 +100,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 
 ```xml
 <button id="ProAppModule_Button1" caption="Button 1" className="Button1"
-  largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png" condition="esri_mapping_mapPane">
+  largeImage="GenericButtonBlue32" smallImage="GenericButtonBlue16" condition="esri_mapping_mapPane">
    <tooltip heading="Tooltip Heading">Show a message box with the project URI<disabledText />
    </tooltip>
 </button>
@@ -114,7 +116,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 <controls>
   <!-- add your controls here -->
    <button id="ProAppModule_Button1" caption="Button 1" className="Button1" loadOnClick="true" 
-        smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png">
+        smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32">
           <tooltip heading="Tooltip Heading">Show a message box with the project URI
           <disabledText>Text that is shown when the button is disabled</disabledText></tooltip>
    </button>
@@ -141,7 +143,7 @@ The **extendedCaption** appears alongside the caption—in parentheses—in the 
 <controls>
   <!-- add your controls here -->
    <button id="ProAppModule_Button1" caption="Button 1" className="Button1" loadOnClick="true" 
-        smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png"
+        smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32"
         keyTip="CB">
           <tooltip heading="Tooltip Heading">Show a message box with the project URI
           <disabledText>Text that is shown when the button is disabled</disabledText></tooltip>
@@ -159,6 +161,38 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
 <!-- Key tips for the Add-Intab (using ALT+Z)<br> -->
 アドインタブのキー チップ (ALT + Z を使用)<br>
 ![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
+
+<!-- ### Add a menuKeytip to a button
+The **menuKeytip** attribute may be used to assign underline access keys to allow for single-key execution of a button appearing in either a context menu or ribbon menu.
+
+![image](https://user-images.githubusercontent.com/126819295/232160359-38692020-d29c-4eef-8dbd-400c64ec7cd2.png)
+
+
+To ensure that underline access keys display, in the ArcGIS Pro Options dialog box menu, under Application, click User Interface, and check the "Show keyboard shortcuts in context menus when available" check box.
+
+Valid values for the **menuKeytip** attribute are limited to a single character. It is acceptable to have more than one menu item use the same shortcut letter; in these cases, instead of invoking the menu item, the menu will cycle through the duplicates and the ENTER key is used to invoke the selection. Those with older codebases using the **keytip** attribute to implement menu shortcuts should consider updating to the **menuKeytip** attribute as it was added for cases where **keytip** is not compatible with the menu.
+
+For cases where a button may appear on both the Ribbon and inside of menus, **keytip** and **menuKeytip** attributes can be used together. In this scenario, one can define both attributes in the button element so that when the button appears on the ribbon surface, the **keytip** definition will be used; when it appears in a menu, **menuKeytip** will be used to assign an access key. -->
+
+### ボタンにメニュー キー チップを追加
+
+**menuKeytip** 属性は、コンテキストメニューやリボンメニューに表示されるボタンをシングルキーで実行できるようにするために、下線付きのアクセスキーを割り当てるために使われます。
+
+![image](https://user-images.githubusercontent.com/126819295/232160359-38692020-d29c-4eef-8dbd-400c64ec7cd2.png)
+
+アンダーライン アクセス キーを確実に表示するには、ArcGIS Pro の [オプション] ダイアログ ボックスの [アプリケーション] メニューで [ユーザー インタフェイス] をクリックし、[ショートカット メニューにキーボード ショートカットが存在する場合は表示] チェック ボックスをオンにします。
+
+**menuKeytip** 属性の有効な値は 1 文字に制限されています。複数のメニュー項目が同じショートカット文字を使用することは許容されます; このような場合、メニューを呼び出す代わりに、メニューは重複する項目を循環し、ENTERキーは選択項目を呼び出すために使用されます。メニューのショートカットを実装するために**keytip** 属性を使用している古いコードベースの人は、**keytip** がメニューと互換性がない場合のために追加されたので、**menuKeytip** 属性へのアップデートを検討する必要があります。
+
+ボタンがリボンとメニューの両方に表示される場合、**keytip**　属性と **menuKeytip**　属性を一緒に使うことができます。このシナリオでは、ボタン要素に両方の属性を定義することができ、ボタンがリボン表面に表示されるときには、**keytip** 定義が使用され、メニュー内に表示されるときには、**menuKeytip**　が使用されてアクセスキーが割り当てられます。
+
+```xml
+<controls>
+  <!-- add your controls here -->
+   <button id="ContextMenuShortcut_Button" caption="Custom Button" className="Button1" loadOnClick="true" menuKeytip="M" 
+           smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32" />
+</controls>
+```
 
 <!-- ### Preload a button -->
 ### ボタンのプリロード
@@ -179,7 +213,7 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
    <tabs>...</tabs>
    <groups>...</groups>
    <controls>
-      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
+      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="GenericButtonBlack32" smallImage="GenericButtonBlack16">
     <tooltip>Tooltip text</tooltip>
 </button>
    </controls>

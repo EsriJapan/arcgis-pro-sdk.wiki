@@ -7,11 +7,10 @@ Code snippets listed in this guide are also used by the following sample code:
 Language:              C#  
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          esri, http://www.esri.com  
+Organization:          Esri, http://www.esri.com  
 Date:                  12/21/2022  
-ArcGIS Pro:            3.0  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022 
-.NET Target Framework: 4.8  
 ```
 
 This guide demonstrates how to create a custom browse dialog filter which is used with an OpenItemDialog and SaveItemDialog. These filters allow browsing to specific file types. See the [ProConcepts: Project Items, Browse Dialog Filters topic](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information.

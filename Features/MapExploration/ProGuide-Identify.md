@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -26,12 +26,13 @@ Modify the Config.daml file tool item as follows:
 ```xml
 ...
 <tool id="MapToolIdentify_MapToolIdentify" caption="Identify Features" 
-      className="MapToolIdentify" loadOnClick="true" 
-      smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed16.png" 
-      largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonRed32.png" 
+      className="MapToolIdentify" loadOnClick="true" keytip="TI"
+      smallImage="GenericButtonRed16" largeImage="GenericButtonRed32" 
       condition="esri_mapping_mapPane">
   <tooltip heading="Identify Features">
-    Identify features on the current map using a circular sketch.<disabledText /></tooltip>
+    Identify features on the current map using a circular sketch.
+    <disabledText />
+  </tooltip>
 </tool>
 ...
 

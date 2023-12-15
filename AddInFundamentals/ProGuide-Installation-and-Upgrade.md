@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -42,6 +42,7 @@ ArcGIS Pro SDK for .NET provides the following 3 Visual Studio extensions (.vsix
 * **ArcGIS Pro SDK for .NET (Migration):**  Migrates ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.0 for .Net
 
 You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. 
+
 -->
 ArcGIS Pro SDK for .NET は、以下の 3 つの Visual Studio 拡張機能（.vsix ファイル）を提供します。 
 * **ArcGIS Pro SDK for .NET：** ArcGIS Pro アドインを作成するためのプロジェクト テンプレートとアイテム テンプレートのコレクションです。
@@ -55,7 +56,7 @@ ArcGIS Pro SDK for .NET をインストールするには、管理者アクセ�
 -->
 
 <!--
-Pro SDK for .NET extensions can be integrated into Visual Studio 2022 only. We recommend version 17.2 or higher. ArcGIS Pro 3.1 SDK requires ArcGIS Pro 3.1 and **.NET 6.0.5** or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
+Pro SDK for .NET extensions can be integrated into Visual Studio 2022 only. We recommend version 17.2 or higher. ArcGIS Pro 3.2 SDK requires ArcGIS Pro 3.2 and **.NET 6.0.5** or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
 -->
 Pro SDK for .NET エクステンションは Visual Studio 2022 にのみ統合可能です。バージョン 17.2 以上を推奨します。ArcGIS Pro 3.1 SDK は ArcGIS Pro 3.1 と **.NET 6.0.5**  または [それ以上](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md) が必要です。本 SDK を使用するための要件の詳細については、Wiki の [開発要件](https://github.com/EsriJapan/arcgis-pro-sdk/wiki#開発要件) のセクションを参照してください。 
 
@@ -131,13 +132,14 @@ ArcGIS Pro をカスタマイズして拡張するためのアドインの作成
 ### 2.x からの移行
 
 <!--
-Moving to ArcGIS Pro 3.1 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install ArcGIS Pro 3.1 SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for it from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+Moving to ArcGIS Pro 3.2 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install ArcGIS Pro 3.2 SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for it from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
  * ArcGIS Pro SDK for .NET (Migration).
 
-Some things to keep in mind: ArcGIS Pro 3.0 and 3.1 SDKs require Visual Studio 2022. Make sure you search for the ArcGIS Pro SDK inside Visual Studio 2022 or you will find ArcGIS Pro 2.9 SDK. Also ensure you have .NET 6.0.5 installed or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
+Some things to keep in mind: ArcGIS Pro 3.0, 3.1 and 3.2 SDKs require Visual Studio 2022. Make sure you search for the ArcGIS Pro SDK inside Visual Studio 2022 or you will find ArcGIS Pro 2.9 SDK. Also ensure you have .NET 6.0.5 installed or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
+
 -->
 2.x から ArcGIS Pro 3.1 SDK (または 3.0 SDK) への移行は、アップグレードではありません。2.x から ArcGIS Pro 3.0 SDK をインストールするには、[拡張機能] > [拡張機能の管理] > [オンライン] を使用して、Visual Studio  Marketplace から検索を行う必要があります。検索文字列は「ArcGIS Pro SDK」を使用します。インストールできるエクステンションは 3 つに分かれます。 
 
@@ -192,7 +194,7 @@ Visual Studio で **この拡張機能を自動的に更新する** オプショ
 1. ArcGIS Pro SDK for .NET は、Visual Studio のウィンドウが閉じられたときに更新がスケジュールされます。[閉じる] をクリックしてダイアログを閉じ、Visual Studio を終了します。 VSIX Installer ダイアログが表示されます。[Modify] をクリックして ArcGIS Pro SDK for .NET を更新します。VSIX インストール ウィザードを進めて、更新のインストールを完了します。
 1. ArcGIS Pro SDK for .NET (Utilities) パッケージを **Visual Studio Marketplace** から選択します。**更新** ボタンをクリックします。ArcGIS Pro SDK for .NET（Utilities）パッケージも同様にアップデートします。 
 1. Visual Studio の **拡張機能の管理** ダイアログ ボックスでパッケージのバージョンを確認し、新しい ArcGIS Pro SDK for .NET テンプレートとユーティリティが Visual Studio で更新されていることを確認します。
-    ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
+    ![new-version-vsix.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
 
 <!--
 ## Uninstall ArcGIS Pro SDK for .NET

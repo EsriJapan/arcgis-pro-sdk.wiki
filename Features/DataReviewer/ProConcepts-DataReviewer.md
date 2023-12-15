@@ -4,11 +4,11 @@ The ArcGIS.Desktop.DataReviewer namespace provides access to the classes and mem
 
 ```
 Language:      C#
-Subject:       Content
+Subject:       Data Reviewer
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->

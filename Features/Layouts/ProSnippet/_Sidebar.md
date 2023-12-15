@@ -123,6 +123,12 @@
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
 
+#### [Style Layout Elements](ProSnippets-Layouts#style-layout-elements)
+
+* [Apply a style to a North Arrow](ProSnippets-Layouts#apply-a-style-to-a-north-arrow)<br>
+* [Apply a style to Grid and Graticules](ProSnippets-Layouts#apply-a-style-to-grid-and-graticules)<br>
+* [Apply a style to a Graphic Element](ProSnippets-Layouts#apply-a-style-to-a-graphic-element)<br>
+
 #### [Layout Snapping](ProSnippets-Layouts#layout-snapping)
 
 * [Configure Snapping - Turn Snapping on or off](ProSnippets-Layouts#configure-snapping---turn-snapping-on-or-off)<br>

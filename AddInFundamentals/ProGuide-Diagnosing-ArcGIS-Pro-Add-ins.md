@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          12/21/2022  
-ArcGIS Pro:    3.1  
+Date:          10/02/2022  
+ArcGIS Pro:    3.2  
 Visual Studio: 2022  
 ```
 
@@ -79,9 +79,6 @@ Visual Studio の [ビルド] メニューから [ソリューションのリビ
 
 > * [起動時に読み込まれたDAML要素を表示する: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
 > * [ダイナミックモードのイベント ログを有効にする: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
-
-<!-- Note: if the add-in you are attempting to load has a `desktopVersion` attribute value in the config.daml file of 1.4 or _earlier_ you must migrate your add-in to 2.0 or later. 2.0 was a breaking change release. You may incur compiler errors when migrating your add-in that will have to be fixed. Consult the [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) for the migration procedure. 
-注：読み込もうとしているアドインの config.daml ファイルの `desktopVersion` 属性値が 1.4 またはそれ以下の場合、アドインを 2.0 以降に移行する必要があります。2.0 は重大な変更があるリリースでした。アドインを移行する際に修正が必要なコンパイラエラーが発生する可能性があります。移行手順については [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) をご参照ください。-->
 
 <!-- Note: ArcGIS Pro **3.0** is a breaking change release. All 2.x addins must be [migrated to 3.0](ProConcepts-3.0-Migration-Guide) before they can be run on ArcGIS Pro 3.0.-->
 注: ArcGIS Pro **3.0** は重大な変更を伴うリリースです。すべての 2.x アドインは、ArcGIS Pro 3.0 で実行する前に [3.0 に移行](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide)する必要があります。

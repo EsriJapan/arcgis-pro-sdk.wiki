@@ -9,7 +9,7 @@ Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/20/2023
-ArcGIS Pro:    3.1
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -125,6 +125,7 @@ ArcGIS Pro SDK は、限られたジオデータベースの DDL（データ定�
 | Relationship classes (create, modify, rename, delete) |✔ |✔ | ✔| |
 | Indexes (create, delete) |✔ |✔ |✔ | |
 | Geodatabases (create, delete) | ✔ | ✔ | | ✔ |
+
 -->
 | 機能 | ファイル ジオデータベース | モバイル ジオデータベース |エンタープライズ ジオデータベース | メモリ ジオデータベース |
 | -----------| -----------------| -------------------| ---------------------- | ------------------ |
@@ -189,6 +190,7 @@ Schema modifications are made using a [`SchemaBuilder`](https://pro.arcgis.com/e
 // Create a SchemaBuilder object
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 ```
+
 <!--
 DDL operations for creation are enqueued with the schema builder using a set of calls to `Create` methods.
 -->
@@ -482,6 +484,8 @@ Field properties such as name, alias name, length, and type of some existing fie
 | Field Length (Must be String data type)   |       ✔  |    |         ✔         |   ✔                 |
 | IsNullable (Table must be empty)    |          ✔      |            ✔    |                      |
 | Precision or Scale    |                |               |                      |
+
+
 -->
 | プロパティ | ファイル ジオデータベース | モバイル ジオデータベース | エンタープライズ ジオデータベース | メモリ ジオデータベース |
 | -----------| ----------------- | -------------------| ---------------------- | ------------------ |

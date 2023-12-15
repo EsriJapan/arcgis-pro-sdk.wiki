@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
+Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -26,6 +26,7 @@ The following ProSnippets are available:
 * [ProSnippets for Geodatabase](#geodatabase-snippets)
 * [ProSnippets for Geometry](#geometry-snippets)
 * [ProSnippets for Geoprocessing](#geoprocessing-snippets)
+* [ProSnippets for Knowledge Graph](#knowledgegraph-snippets)
 * [ProSnippets for Layouts](#layouts-snippets)
 * [ProSnippets for MapAuthoring](#mapauthoring-snippets)
 * [ProSnippets for MapExploration](#mapexploration-snippets)
@@ -54,6 +55,7 @@ The following ProSnippets are available:
 * [Get ArcGIS Pro version](ProSnippets-Framework#get-arcgis-pro-version)<br>
 * [Close a specific pane](ProSnippets-Framework#close-a-specific-pane)<br>
 * [Activate a pane](ProSnippets-Framework#activate-a-pane)<br>
+* [ProWindow Position on Screen](ProSnippets-Framework#prowindow-position-on-screen)<br>
 * [Get Information on the Currently Installed Add-ins](ProSnippets-Framework#get-information-on-the-currently-installed-add-ins)<br>
 * [Find a dockpane](ProSnippets-Framework#find-a-dockpane)<br>
 * [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
@@ -77,6 +79,28 @@ The following ProSnippets are available:
 * [Get Command Line Arguments](ProSnippets-Framework#get-command-line-arguments)<br>
 * [Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>
 * [Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
+ 
+<!--
+### Arcade Snippets
+-->
+### Arcade スニペット
+
+#### [Basic Queries](ProSnippets-Arcade#basic-queries)
+
+* [Basic Query](ProSnippets-Arcade#basic-query)<br>
+* [Basic Query using Features](ProSnippets-Arcade#basic-query-using-features)<br>
+* [Retrieve features using FeatureSetByName](ProSnippets-Arcade#retrieve-features-using-featuresetbyname)<br>
+* [Retrieve features using Filter](ProSnippets-Arcade#retrieve-features-using-filter)<br>
+* [Calculate basic statistics with Math functions](ProSnippets-Arcade#calculate-basic-statistics-with-math-functions)<br>
+* [Using FeatureSet functions Filter and Intersects](ProSnippets-Arcade#using-featureset-functions-filter-and-intersects)<br>
+
+#### [Evaluating Expressions](ProSnippets-Arcade#evaluating-expressions)
+
+* [Evaluating an Arcade Labelling Expression](ProSnippets-Arcade#evaluating-an-arcade-labelling-expression)<br>
+* [Evaluating Arcade Visual Variable Expressions on a Renderer](ProSnippets-Arcade#evaluating-arcade-visual-variable-expressions-on-a-renderer)<br>
+* [Modify renderer using Arcade](ProSnippets-Arcade#modify-renderer-using-arcade)<br>
+* [Modify label expression using Arcade](ProSnippets-Arcade#modify-label-expression-using-arcade)<br>
+* [Evaluate AttributeRule Expression](ProSnippets-Arcade#evaluate-attributerule-expression)<br>
  
 <!--
 ### Content Snippets
@@ -327,6 +351,7 @@ The following ProSnippets are available:
 
 * [Annotation Construction Tool](ProSnippets-Editing#annotation-construction-tool)<br>
 * [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
+* [Programmatically Create an Annotation Feature](ProSnippets-Editing#programmatically-create-an-annotation-feature)<br>
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
@@ -471,6 +496,9 @@ The following ProSnippets are available:
 * [Creating a Historical version](ProSnippets-Geodatabase#creating-a-historical-version)<br>
 * [Switching between versions](ProSnippets-Geodatabase#switching-between-versions)<br>
 * [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
+* [Iterate datasets inside a feature dataset](ProSnippets-Geodatabase#iterate-datasets-inside-a-feature-dataset)<br>
+* [Get attribute rules of a dataset](ProSnippets-Geodatabase#get-attribute-rules-of-a-dataset)<br>
+* [Creating  a row buffer from a template row](ProSnippets-Geodatabase#creating--a-row-buffer-from-a-template-row)<br>
 
 #### [Extension Ids](ProSnippets-Geodatabase#extension-ids)
 
@@ -478,6 +506,9 @@ The following ProSnippets are available:
 
 #### [DDL](ProSnippets-Geodatabase#ddl)
 
+* [64-bit Integer field](ProSnippets-Geodatabase#64-bit-integer-field)<br>
+* [ObjectID field](ProSnippets-Geodatabase#objectid-field)<br>
+* [DateOnly, TimeOnly, and TimestampOffset  field](ProSnippets-Geodatabase#dateonly-timeonly-and-timestampoffset--field)<br>
 * [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
 * [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
 * [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>
@@ -527,10 +558,48 @@ The following ProSnippets are available:
 * [Modifying an existing field](ProSnippets-Geodatabase#modifying-an-existing-field)<br>
  
 <!--
-#### Geodatabase-Topology Snippets
+#### Geodatabase-3DAnalystData Snippets
 -->
-#### ジオデータベース-トポロジー スニペット
+#### ジオデータベース-3D解析データ スニペット
 
+
+#### [TIN](ProSnippets-3D-Analyst-Data#tin)
+
+* [Open a TIN Dataset](ProSnippets-3D-Analyst-Data#open-a-tin-dataset)<br>
+* [Get a TIN Defintion](ProSnippets-3D-Analyst-Data#get-a-tin-defintion)<br>
+* [Get Super Node Extent](ProSnippets-3D-Analyst-Data#get-super-node-extent)<br>
+* [Get Data Area](ProSnippets-3D-Analyst-Data#get-data-area)<br>
+* [Element Counts](ProSnippets-3D-Analyst-Data#element-counts)<br>
+* [Tin Properties](ProSnippets-3D-Analyst-Data#tin-properties)<br>
+* [Access TIN Elements By Index](ProSnippets-3D-Analyst-Data#access-tin-elements-by-index)<br>
+* [Search for TIN Nodes](ProSnippets-3D-Analyst-Data#search-for-tin-nodes)<br>
+* [Search for TIN Edges](ProSnippets-3D-Analyst-Data#search-for-tin-edges)<br>
+* [Search for TIN Triangles](ProSnippets-3D-Analyst-Data#search-for-tin-triangles)<br>
+* [Access TIN Elements by MapPoint](ProSnippets-3D-Analyst-Data#access-tin-elements-by-mappoint)<br>
+* [TIN Nodes](ProSnippets-3D-Analyst-Data#tin-nodes)<br>
+* [TIN Edges](ProSnippets-3D-Analyst-Data#tin-edges)<br>
+* [TIN Triangles](ProSnippets-3D-Analyst-Data#tin-triangles)<br>
+
+#### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
+
+* [Open a Terrain](ProSnippets-3D-Analyst-Data#open-a-terrain)<br>
+* [Get a Terrain Definition](ProSnippets-3D-Analyst-Data#get-a-terrain-definition)<br>
+* [Get datasources from a Terrain](ProSnippets-3D-Analyst-Data#get-datasources-from-a-terrain)<br>
+* [Get Pyramid Level Information from a Terrain](ProSnippets-3D-Analyst-Data#get-pyramid-level-information-from-a-terrain)<br>
+* [Get Tile Information from a Terrain](ProSnippets-3D-Analyst-Data#get-tile-information-from-a-terrain)<br>
+* [Get Pyramid Information from a TerrainDefinition](ProSnippets-3D-Analyst-Data#get-pyramid-information-from-a-terraindefinition)<br>
+
+#### [LAS Dataset](ProSnippets-3D-Analyst-Data#las-dataset)
+
+* [Open a LAS Dataset](ProSnippets-3D-Analyst-Data#open-a-las-dataset)<br>
+* [Get a LAS Dataset Defintion](ProSnippets-3D-Analyst-Data#get-a-las-dataset-defintion)<br>
+* [Get Individual File Information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-individual-file-information-from-a-las-dataset)<br>
+* [Get Surface Constraint information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-surface-constraint-information-from-a-las-dataset)<br>
+* [Get classification codes / Returns from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-classification-codes--returns-from-a-las-dataset)<br>
+* [Access LAS Points by ID](ProSnippets-3D-Analyst-Data#access-las-points-by-id)<br>
+* [Search LAS Points](ProSnippets-3D-Analyst-Data#search-las-points)<br>
+ 
+#### Geodatabase-Topology Snippets
 * [OpenTopologyAndProcessDefinition](ProSnippets-Topology#opentopologyandprocessdefinition)<br>
 * [GetTopologyRules](ProSnippets-Topology#gettopologyrules)<br>
 * [ValidateTopology](ProSnippets-Topology#validatetopology)<br>
@@ -553,6 +622,7 @@ The following ProSnippets are available:
 * [Construct a SpatialReference with a vertical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-a-string)<br>
 * [Construct a SpatialReference with a custom PCS - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-custom-pcs---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
+* [SpatialReference WKT2](ProSnippets-Geometry#spatialreference-wkt2)<br>
 * [Import and Export Spatial Reference](ProSnippets-Geometry#import-and-export-spatial-reference)<br>
 * [Determine grid convergence for a SpatialReference at a given point](ProSnippets-Geometry#determine-grid-convergence-for-a-spatialreference-at-a-given-point)<br>
 * [Datum](ProSnippets-Geometry#datum)<br>
@@ -590,6 +660,7 @@ The following ProSnippets are available:
 * [Construct a Clothoid by Angle](ProSnippets-Geometry#construct-a-clothoid-by-angle)<br>
 * [Construct a Clothoid by Length](ProSnippets-Geometry#construct-a-clothoid-by-length)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
+* [Create 3D Polyline and set Z-values while preserving curve segments](ProSnippets-Geometry#create-3d-polyline-and-set-z-values-while-preserving-curve-segments)<br>
 
 #### [Polygon](ProSnippets-Geometry#polygon)
 
@@ -858,6 +929,34 @@ The following ProSnippets are available:
 * [Get GeoprocessingOptions](ProSnippets-Geoprocessing#get-geoprocessingoptions)<br>
 * [Set GeoprocessingOptions](ProSnippets-Geoprocessing#set-geoprocessingoptions)<br>
  
+#### KnowledgeGraph-KnowledgeGraph Snippets
+
+#### [KnowledgeGraph Datastore](ProSnippets-KnowledgeGraph#knowledgegraph-datastore)
+
+* [Opening a Connection to a KnowledgeGraph](ProSnippets-KnowledgeGraph#opening-a-connection-to-a-knowledgegraph)<br>
+* [Getting a Connection from a KnowledgeGraphLayer](ProSnippets-KnowledgeGraph#getting-a-connection-from-a-knowledgegraphlayer)<br>
+* [Retrieving FeatureClasses and Definitions](ProSnippets-KnowledgeGraph#retrieving-featureclasses-and-definitions)<br>
+* [Retrieving Tables and Definitions](ProSnippets-KnowledgeGraph#retrieving-tables-and-definitions)<br>
+
+#### [KnowledgeGraph Graph Data Model](ProSnippets-KnowledgeGraph#knowledgegraph-graph-data-model)
+
+* [Retrieving the Data Model](ProSnippets-KnowledgeGraph#retrieving-the-data-model)<br>
+* [Get Data Model Properties](ProSnippets-KnowledgeGraph#get-data-model-properties)<br>
+* [Get Data Model Identifier Info](ProSnippets-KnowledgeGraph#get-data-model-identifier-info)<br>
+* [Get Data Model MetaEntityTypes/Provenance](ProSnippets-KnowledgeGraph#get-data-model-metaentitytypesprovenance)<br>
+* [Get Whether KG Supports Provenance](ProSnippets-KnowledgeGraph#get-whether-kg-supports-provenance)<br>
+* [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
+* [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
+* [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
+* [Get KnowledgeGraph Relationship Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-relationship-types)<br>
+
+#### [Graph Query and Text Search](ProSnippets-KnowledgeGraph#graph-query-and-text-search)
+
+* [Submit a Graph Query](ProSnippets-KnowledgeGraph#submit-a-graph-query)<br>
+* [Submit a Text Search](ProSnippets-KnowledgeGraph#submit-a-text-search)<br>
+* [Call WaitForRowsAsync With Cancellation](ProSnippets-KnowledgeGraph#call-waitforrowsasync-with-cancellation)<br>
+* [Process a KnowledgeGraphRow Value](ProSnippets-KnowledgeGraph#process-a-knowledgegraphrow-value)<br>
+ 
 <!--
 ### GraphicsLayers Snippets
 -->
@@ -1027,6 +1126,12 @@ The following ProSnippets are available:
 * [Lock an element](ProSnippets-Layouts#lock-an-element)<br>
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
+
+#### [Style Layout Elements](ProSnippets-Layouts#style-layout-elements)
+
+* [Apply a style to a North Arrow](ProSnippets-Layouts#apply-a-style-to-a-north-arrow)<br>
+* [Apply a style to Grid and Graticules](ProSnippets-Layouts#apply-a-style-to-grid-and-graticules)<br>
+* [Apply a style to a Graphic Element](ProSnippets-Layouts#apply-a-style-to-a-graphic-element)<br>
 
 #### [Layout Snapping](ProSnippets-Layouts#layout-snapping)
 
@@ -1449,6 +1554,64 @@ The following ProSnippets are available:
 * [Spread labels across Polygon geometry](ProSnippets-Labeling#spread-labels-across-polygon-geometry)<br>
 * [Modify label's Leader Line Anchor point properties - Polygon geometry](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties---polygon-geometry)<br>
  
+#### MapAuthoring-3DAnalystLayers Snippets
+* [PrSnippet Group: Layer Methods for TIN, Terrain, LasDataset](ProSnippets-3D-Analyst-Layers#prsnippet-group-layer-methods-for-tin-terrain-lasdataset)<br>
+* [Retrieve layers](ProSnippets-3D-Analyst-Layers#retrieve-layers)<br>
+* [Retrieve dataset objects](ProSnippets-3D-Analyst-Layers#retrieve-dataset-objects)<br>
+* [Create a TinLayer](ProSnippets-3D-Analyst-Layers#create-a-tinlayer)<br>
+* [Create a TinLayer from a dataset](ProSnippets-3D-Analyst-Layers#create-a-tinlayer-from-a-dataset)<br>
+* [Create a TinLayer with renderers](ProSnippets-3D-Analyst-Layers#create-a-tinlayer-with-renderers)<br>
+* [Create a TerrainLayer](ProSnippets-3D-Analyst-Layers#create-a-terrainlayer)<br>
+* [Create a TerrainLayer from a dataset](ProSnippets-3D-Analyst-Layers#create-a-terrainlayer-from-a-dataset)<br>
+* [Create a TerrainLayer with renderers](ProSnippets-3D-Analyst-Layers#create-a-terrainlayer-with-renderers)<br>
+* [Create a LasDatasetLayer](ProSnippets-3D-Analyst-Layers#create-a-lasdatasetlayer)<br>
+* [Create a LasDatasetLayer from a LasDataset](ProSnippets-3D-Analyst-Layers#create-a-lasdatasetlayer-from-a-lasdataset)<br>
+* [Create a LasDatasetLayer with renderers](ProSnippets-3D-Analyst-Layers#create-a-lasdatasetlayer-with-renderers)<br>
+
+#### [Renderers for TinLayer, TerrainLayer, LasDatasetLayer](ProSnippets-3D-Analyst-Layers#renderers-for-tinlayer-terrainlayer-lasdatasetlayer)
+
+* [Get Renderers](ProSnippets-3D-Analyst-Layers#get-renderers)<br>
+* [Simple Node Renderer](ProSnippets-3D-Analyst-Layers#simple-node-renderer)<br>
+* [Elevation Node Renderer - Equal Breaks](ProSnippets-3D-Analyst-Layers#elevation-node-renderer---equal-breaks)<br>
+* [Elevation Node Renderer - Defined Interval](ProSnippets-3D-Analyst-Layers#elevation-node-renderer---defined-interval)<br>
+* [Elevation Node Renderer - Standard Deviation](ProSnippets-3D-Analyst-Layers#elevation-node-renderer---standard-deviation)<br>
+* [Simple Edge Renderer](ProSnippets-3D-Analyst-Layers#simple-edge-renderer)<br>
+* [Edge Type Renderer](ProSnippets-3D-Analyst-Layers#edge-type-renderer)<br>
+* [Contour Renderer](ProSnippets-3D-Analyst-Layers#contour-renderer)<br>
+* [Simple Face Renderer](ProSnippets-3D-Analyst-Layers#simple-face-renderer)<br>
+* [Aspect Face Renderer](ProSnippets-3D-Analyst-Layers#aspect-face-renderer)<br>
+* [Slope Face Renderer - Equal Interval](ProSnippets-3D-Analyst-Layers#slope-face-renderer---equal-interval)<br>
+* [Slope Face Renderer - Quantile](ProSnippets-3D-Analyst-Layers#slope-face-renderer---quantile)<br>
+* [Elevation Face Renderer - Equal Interval](ProSnippets-3D-Analyst-Layers#elevation-face-renderer---equal-interval)<br>
+* [Dirty Area Renderer](ProSnippets-3D-Analyst-Layers#dirty-area-renderer)<br>
+* [Terrain Point Class Breaks Renderer](ProSnippets-3D-Analyst-Layers#terrain-point-class-breaks-renderer)<br>
+* [LAS Points Classification Unique Value Renderer](ProSnippets-3D-Analyst-Layers#las-points-classification-unique-value-renderer)<br>
+* [LAS Points Returns Unique Value Renderer](ProSnippets-3D-Analyst-Layers#las-points-returns-unique-value-renderer)<br>
+* [LAS Points Elevation Stretch Renderer](ProSnippets-3D-Analyst-Layers#las-points-elevation-stretch-renderer)<br>
+* [LAS Points Classified Elevation Renderer](ProSnippets-3D-Analyst-Layers#las-points-classified-elevation-renderer)<br>
+* [Remove an edge renderer](ProSnippets-3D-Analyst-Layers#remove-an-edge-renderer)<br>
+
+#### [TIN Layer Searching](ProSnippets-3D-Analyst-Layers#tin-layer-searching)
+
+* [Seach for TIN Nodes, Edges, Triangles](ProSnippets-3D-Analyst-Layers#seach-for-tin-nodes-edges-triangles)<br>
+
+#### [LAS Dataset Layer Display Filter](ProSnippets-3D-Analyst-Layers#las-dataset-layer-display-filter)
+
+* [Get and Set Display Filter](ProSnippets-3D-Analyst-Layers#get-and-set-display-filter)<br>
+* [Active Surface Constraints](ProSnippets-3D-Analyst-Layers#active-surface-constraints)<br>
+
+#### [LAS Dataset Layer Searching](ProSnippets-3D-Analyst-Layers#las-dataset-layer-searching)
+
+* [Search for LAS Points](ProSnippets-3D-Analyst-Layers#search-for-las-points)<br>
+
+#### [LAS Dataset Layer Eye Dome Lighting](ProSnippets-3D-Analyst-Layers#las-dataset-layer-eye-dome-lighting)
+
+* [Eye Dome Lighting](ProSnippets-3D-Analyst-Layers#eye-dome-lighting)<br>
+
+#### [Line of Sight](ProSnippets-3D-Analyst-Layers#line-of-sight)
+
+* [Get Line of Sight](ProSnippets-3D-Analyst-Layers#get-line-of-sight)<br>
+ 
 <!--
 #### MapAuthoring-VoxelLayers Snippets
 -->
@@ -1706,6 +1869,7 @@ The following ProSnippets are available:
 #### [Elements](ProSnippets-UtilityNetwork#elements)
 
 * [Fetching a Row from an Element](ProSnippets-UtilityNetwork#fetching-a-row-from-an-element)<br>
+* [Get percentage along a polyline](ProSnippets-UtilityNetwork#get-percentage-along-a-polyline)<br>
 
 #### [Editing Associations](ProSnippets-UtilityNetwork#editing-associations)
 
@@ -1724,6 +1888,7 @@ The following ProSnippets are available:
 * [Life cycle for a simple radial subnetwork with one controller](ProSnippets-UtilityNetwork#life-cycle-for-a-simple-radial-subnetwork-with-one-controller)<br>
 * [Life cycle for a mesh subnetwork with multiple controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-mesh-subnetwork-with-multiple-controllers)<br>
 * [Life cycle for a multifeed radial subnetwork with two controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-multifeed-radial-subnetwork-with-two-controllers)<br>
+* [Export Subnetwork](ProSnippets-UtilityNetwork#export-subnetwork)<br>
 
 #### [Tracing](ProSnippets-UtilityNetwork#tracing)
 
@@ -1939,6 +2104,17 @@ The following ProSnippets are available:
 * [Get the Workflow Manager server url](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-server-url)<br>
 * [Get the job Id associated with the active map view](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-the-active-map-view)<br>
 * [Get the job Id associated with a map](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-map)<br>
+* [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
+* [Search for jobs using a detailed query](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query)<br>
+* [Search for jobs using a detailed query with an arcade expression](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query-with-an-arcade-expression)<br>
+* [Search for jobs using a simple string](ProSnippets-WorkflowManager#search-for-jobs-using-a-simple-string)<br>
+* [Get statistics for jobs](ProSnippets-WorkflowManager#get-statistics-for-jobs)<br>
+* [Run steps on a job](ProSnippets-WorkflowManager#how-to-run-steps-on-a-job)<br>
+* [Run specific steps on a job](ProSnippets-WorkflowManager#how-to-run-specific-steps-on-a-job)<br>
+* [Stop running steps on a job](ProSnippets-WorkflowManager#how-to-stop-running-steps-on-a-job)<br>
+* [Stop specific running steps on a job](ProSnippets-WorkflowManager#how-to-stop-specific-running-steps-on-a-job)<br>
+* [Finish steps on a job](ProSnippets-WorkflowManager#how-to-finish-steps-on-a-job)<br>
+* [Finish specific steps on a job](ProSnippets-WorkflowManager#how-to-finish-specific-steps-on-a-job)<br>
  
 #### WorkflowManager-WorkflowManagerClassic Snippets
 * [Get managers objects](ProSnippets-WorkflowManagerClassic#how-to-get-managers-objects)<br>

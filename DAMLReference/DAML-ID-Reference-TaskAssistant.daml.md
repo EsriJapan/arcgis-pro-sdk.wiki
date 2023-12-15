@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/8/2023
-ArcGIS Pro:    3.1
+Date:          10/16/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -77,7 +77,7 @@ Click this link to view [TaskAssistant.daml](../blob/master/DAML/TaskAssistant.d
 <tr><td><span title="esri_tasks_Paste"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste<br/>ID: esri_tasks_Paste</td></tr>
 <tr><td><span title="esri_tasks_ProjectTaskFileProperties"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_tasks_ProjectTaskFileProperties<br/>Condition: esri_tasks_openProjectCondition</td></tr>
 <tr><td><span title="esri_tasks_ProjectTaskItemProperties"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_tasks_ProjectTaskItemProperties<br/>Condition: esri_tasks_ExecuteOnlyCondition</td></tr>
-<tr><td></td><td>Name: Delete<br/>ID: esri_tasks_RemoveProjectTaskItem<br/>Condition: esri_tasks_ExecuteOnlyCondition</td></tr>
+<tr><td><span title="esri_tasks_RemoveProjectTaskItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDiscard16.png"></span></td><td>Name: Delete<br/>ID: esri_tasks_RemoveProjectTaskItem<br/>Condition: esri_tasks_ExecuteOnlyCondition</td></tr>
 <tr><td></td><td>Name: Rename<br/>ID: esri_tasks_Rename</td></tr>
 <tr><td></td><td>Name: Run Step<br/>ID: esri_tasks_RunStep</td></tr>
 <tr><td><span title="esri_tasks_SaveAsTaskFile"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskFile32.png"></span></td><td>Name: Task File<br/>ID: esri_tasks_SaveAsTaskFile<br/>Condition: esri_tasks_IsTaskFileLoadedExecuteOnlyCondition</td></tr>
