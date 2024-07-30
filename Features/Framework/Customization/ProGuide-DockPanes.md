@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -21,6 +21,7 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 * [Support drag and drop](#support-drag-and-drop)<br>
 * [Reset Panes](#reset-panes)
 * [Enable contextual help for a dockpane](#enable-contextual-help-for-a-dockpane)
+* [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
 
 ### How to declare a dockpane
 Dockpanes are modeless dialogs that can be docked at the top, right, left, or bottom of the view area within the application. Dockpanes can also be grouped with other dockpanes and docked relative to each other (that is, below, above, and so on), and can also be undocked and floated. Finally, dockpanes can also be pinned or unpinned so that they slide back into the frame to save space.  For each dockpane — each a logical singleton — the framework persists and preserves the docking state so that when shown in subsequent sessions, dockpanes appear in the same positions and in the same state.
@@ -211,13 +212,13 @@ You can reset the Pro application to a predefined group of panes of _your_ choic
 
 In the screenshots below, the image on the left shows the default Reset Pane options available in ArcGIS Pro. The image on the right has a new "Reset Panes for Bookmark" option inserted in the Menu items using DAML customization.
 
-![ResetPaneComparisons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
+![ResetPaneComparisons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
 
 #### Enable contextual help for a dockpane
 
 ArcGIS Pro provides a standard mechanism to enable contextual help on dockpanes and windows.  In the screenshot below you can see two sample implementations of dockpane and window help.
 
-![ProHelpConcepts](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpconcept.png "Pro Implementation of Contextual Help")
+![ProHelpConcepts](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpconcept.png "Pro Implementation of Contextual Help")
 
 You can implement help for your dockpane by adding the **hasHelp="true"** attribute to the dockPane tag in DAML and override the **OnHelpRequested** method of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 
@@ -257,4 +258,29 @@ internal class DockpaneWithHelpViewModel : DockPane
 ```
 The help action is triggered when the operator clicks on the dockpane's help icon or the F1 key is pressed while the dockpane window is the active window.
 
-![ProHelpUsage](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")
+![ProHelpUsage](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")
+
+### Bypassing Pro Shortcut Key Filtering on Dockpanes
+
+Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-keyboard-shortcuts.htm) assigned to them. If this is interfering with Winform or other 3rd party controls embedded on your dockpanes (eg Avalon) that may have their own shortcuts or keypress handling, starting at **Pro 3.3**, you can turn Pro's global shortcut key filtering off by adding a new attached property, [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html), to your control.
+
+To turn Pro's global shortcut filtering off when your dockpane, or a control on it, has focus, simply add the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property to the xaml definition of the relevant control with a value of "true". A reference to the `ArcGIS.Desktop.Framework.Controls` namespace within the `ArcGIS.Desktop.Framework.dll` assembly will also be needed in your dockpane declaration. For example, Pro shortcut filtering is being bypassed/blocked on this instance of the 3rd party Avalon text edit control within the "AcmeDockpane" view:
+
+```xml
+<UserControl x:Class="Acme.UI.AcmeDockpaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             ...
+             xmlns:local="clr-namespace:Acme.UI"
+             xmlns:framework="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+             xmlns:avalonedit="http://icsharpcode.net/sharpdevelop/avalonedit"
+             ...>
+
+<!-- bypass/block  Pro shortcut handling when the control has focus -->
+<avalonedit:TextEditor Name="AvalonTextEditor" 
+            SyntaxHighlighting="XML" FontFamily="Consolas" FontSize="12" ShowLineNumbers="True"
+            framework:AttachedProperties.BlockShortcuts="true">
+  ...
+</avalonedit:TextEditor>
+ 
+```
+

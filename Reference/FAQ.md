@@ -3,6 +3,7 @@
 * [Installation](#installation)
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
+* [Upgrading to .NET 8](#upgrading-to-net-8)
 * [Migrating to 3.0](#migrating-to-30)
 * [Diagnosing Issues in ArcGIS Pro 2.8 and 2.9](#diagnosing-issues-in-arcgis-pro-28-and-29)
 * [Migration from 10x](#migration-from-10x)
@@ -87,6 +88,12 @@ Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer t
 
 No. Automation is supported via Python and the arcpy.mp module.
 
+#### How to digitally sign addins?
+Addins can be digitally signed using ArcGISSignAddIn.exe available in the bin folder of the ArcGIS Pro installation location.  Refer to [ProGuide: Digital Signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
+
+#### Can addins be signed using private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent?
+Yes, addins can be signed with code signing certificates with private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. In order to sign an addin using certificates stored on an HSM refer to: [Code signing using certificates stored in a windows certificate store](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Digitally-signed-add-ins-and-configurations#code-signing-using-certificates-stored-in-a-windows-certificate-store)
+
 #### Can I include document content with my add-in
 
 Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-resources). Refer to Document content.
@@ -169,9 +176,11 @@ Please consult the [ProGuide Installation and Upgrade](ProGuide-Installation-and
 
 Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
 
+<!--
 #### Why do I get the message "Error: This extension is not installable on any currently installed products" when I attempt to install an older version of the Pro SDK?
 
 The problem is caused by an incompatibility in the VSIXManifest file for the ArcGIS Pro SDK templates and utilities. Please consult [Technical Support article 26554](https://support.esri.com/en/technical-article/000026554) for more information and how to resolve this issue.
+-->
 
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 
@@ -179,7 +188,7 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 #### Why can't I see the ArcGIS Pro SDK templates in Visual Studio
 
-As of ArcGIS Pro 3.0, ArcGIS Pro SDK requires .NET 6 (6.0.5) or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 6 (6.0.5) or higher.
+As of ArcGIS Pro 3.3, ArcGIS Pro SDK requires .NET 8.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 8.0 or higher.
 
 Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
@@ -191,15 +200,11 @@ Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a pri
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022. Please refer to the [Requirements](../wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.8 or higher. Please refer to the [Requirements](../wiki#requirements) section for details.
 
 #### What is the minimum target .NET?
 
-Microsoft .NET Runtime 6.0.5 or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-
-#### What version of C# is supported?
-
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (October 2023), the latest version of C# using .NET 6 (6.0.5), available with Visual Studio 2022, is version 11.0.
+Microsoft .NET Runtime 8.0 or better. [Download .NET 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 
 ### Diagnosing Issues
 
@@ -267,7 +272,7 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
 
@@ -285,6 +290,37 @@ In Visual Studio enable/disable auto-updates per extension in Tools -> Extension
 
 When compiling your addins you may notice that the CopyLocal behavior of the addin (or Configuration or Plugin) is broken. Even though Pro assemblies (or any assembly) have the CopyLocal=No attribute set in the property UI, the assembly is still copied local (and added to the addin archive). To fix this issue, it is recommended that you upgrade your Visual Studio 2022 to 17.2 or better. After upgrading your Visual Studio 2022, “clean” the addin project and ensure that the “obj” folder, within the project, is deleted. Check all Pro assembly reference properties in the .csproj or .vbproj and ensure that CopyLocal is set to No. Rebuild the project.
 
+### Upgrading to .NET 8
+
+#### My addin no longer compiles with ArcGIS Pro 3.3. I get an error "Error CS1705". Why?
+
+You get a CS1705 error when any of your referenced assemblies in your add-in project uses a newer version of .NET assemblies [newer as compared to your target .NET].
+
+At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. For your ArcGIS Pro SDK .NET development going forward at 3.3+, to re-compile an addin that was built on 3.0 through 3.2 against Pro 3.3+, you must migrate your add-in project to target .NET 8. Please consult the  migration procedure outlined in this guide: [ProGuide: .NET 8 Upgrade](ProGuide-NET-8-Upgrade)
+
+### Is ArcGIS Pro 3.3 a breaking change?
+No, ArcGIS Pro 3.3 is not a breaking change. There are no changes to Pro APIs that require re-compilation.  Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
+
+At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.8+ and .NET 6 to .NET 8. Consult the [ProGuide .NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information.
+
+### Do I need .NET 8 for 3.3?
+
+At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support. For your ArcGIS Pro SDK .NET development going forward at 3.3+, you will need .NET 8 and Visual Studio 2022 V17.8 or better.  
+
+### Why do I get a "Package Esri.ArcGISPro.Extensions30 is not compatible" Error Message with the ArcGIS Pro Extensions NugGet?
+
+Usually you get this error if you have upgraded your NuGet and have forgotten to upgrade the corresponding .NET target framework it requires. At Pro 3.3, the "Esri.ArcGISPro.Extensions" NuGet package requires .NET 8. An example of the full error text is below:
+
+```
+Severity Code Description Project File Line Suppression State
+Error NU1202 Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0 
+(.NETCoreApp,Version=v6.0). Package Esri.ArcGISPro.Extensions30 3.3.0.52579 supports: net8.0-windows7.0 
+(.NETCoreApp,Version=v8.0) AddinMadeWith32 C:\Users\tester\source\repos\AddinMadeWith32\AddinMadeWith32.csproj
+Error	NU1202	Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0 
+(.NETCoreApp,Version=v6.0) /win10-x64. Package Esri.ArcGISPro.Extensions30 3.3.0.52579 supports: net8.0-windows7.0 
+(.NETCoreApp,Version=v8.0) AddinMadeWith32 C:\Users\tester\source\repos\AddinMadeWith32\AddinMadeWith32.csproj
+```
+
 ### Migrating to 3.0
 
 _Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
@@ -294,7 +330,7 @@ _Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
 If you are using the [ArcGIS Pro Migration tool](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-migration), to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
 
 ```xml
-<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743" ...
 ```
 
 To fix this issue, simply remove the duplicate value of the build number in the `desktopVersion` attribute and re-build your addin.  ArcGIS Pro 3.2 will now load your add-in.  The snippet below shows the correct format for the desktopVersion attribute (the duplicate build number has been removed):
@@ -305,7 +341,7 @@ To fix this issue, simply remove the duplicate value of the build number in the 
 
 This issue only occurs with the migration tool at 3.2. This issue has not been observed at 3.0 or 3.1.
 
-#### Why did my 2.x add-ins and configurations stop working at ArcGIS Pro 3.0?
+#### Why did my 2.x add-ins and configurations stop working at ArcGIS Pro 3.x?
 
 ArcGIS Pro 3.0 was a breaking change release. To get your add-ins and configurations working again at 3.0 or later you must follow the steps outlined in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
 
@@ -317,7 +353,7 @@ You can check if your add-in is out of date by going running Pro and checking th
 
 ArcGIS Pro 3.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "2.x" to "3.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 2.x add-ins and configurations at 3.x you must migrate them to 3.x first. The migration steps are outlined in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
 
-![IncompatibleAddin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 #### Are there breaking changes in the Pro API at 3.0?
 
@@ -369,7 +405,7 @@ Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the f
 
     _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
   
-  ![warnings-platform.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
+  ![warnings-platform.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
 
   These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8 or higher. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
 
@@ -379,7 +415,7 @@ Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the f
         * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
 
 * Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
-    ![XAMLDesignerIssue](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
+    ![XAMLDesignerIssue](https://Esri.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
 This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
 Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
 

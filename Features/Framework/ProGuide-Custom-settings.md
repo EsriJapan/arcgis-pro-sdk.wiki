@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -49,7 +49,7 @@ In the first part of this guide, we will add a property page to the Pro Options,
 
 These settings will be saved with each project and restored whenever a project that contains them is opened.  
 
-![ProjectSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings2.png "Project Settings")
+![ProjectSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings2.png "Project Settings")
 
 #### Step 1: Creating the Module add-in project:
 Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](../../arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
@@ -184,7 +184,7 @@ Your completed DAML should look like this:
 
 The caption of our page is "Sample Project Settings". This is the caption that will appear in the list of Project property pages.  
 
-![ProjectSettings2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings.png "Project Settings")
+![ProjectSettings2](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings.png "Project Settings")
 
 Note: Setting the `group` attribute to “Application” would add our property page to the __Application__ section of the Options dialog. We will see that in the second half of the guide.
 
@@ -451,7 +451,7 @@ Set the `group` attribute of the page element to `group="Application"`
 
 ```
 
-![ApplicationSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/AppSettings.png "Application Settings DAML")
+![ApplicationSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/AppSettings.png "Application Settings DAML")
 
 (You may have to scroll the Application options to see your custom entry)
 
@@ -464,10 +464,10 @@ Any Application settings user.config file stored in the AppData location for Arc
 * Add a new item to the project of type "Settings". 
 * Enter the new custom application settings defined in the ApplicationSettings and ApplicationSettingViewModel into the Settings files as follows:
 
- ![Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
+ ![Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
 
 * ArcGIS Pro stores all settings in the user.config file located in the "**Roaming**" folder in AppData (In earlier versions - pre 2.6 - the user.config file was located in the "_Local_" folder in the AppData).  To use the Roaming folder to store your custom application settings, make sure the "Roaming" attribute of each of your settings properties is set to **true** (the "Scope" remains as 'User'):
- ![Roaming](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
+ ![Roaming](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
 
 Visual studio will automatically generate a `Settings` class for you, with those properties, that derives from `System.Configuration.ApplicationSettingsBase`.
 
@@ -545,7 +545,7 @@ Custom application settings can be persisted across multiple versions of Pro. Th
 * In Visual Studio, open the Settings file in Designer mode.
 * Add an additional property of type "bool" called UpgradeNeeded. Set its default value to True. Be sure to set its **Roaming** property to **True** also.
 * Click the "View Code" button.
-     ![ViewCode](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ViewCode.png "ViewCode")
+     ![ViewCode](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ViewCode.png "ViewCode")
 * A Settings.cs class file (or Settings1.cs depending on the name of your settings) is created.  In the class constructor, add this code snippet:
 ```cs
 

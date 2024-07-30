@@ -4,8 +4,8 @@ Language:              C#
 Subject:               KnowledgeGraph  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -45,10 +45,16 @@ QueuedTask.Run(() =>
 ```cs
 var kgLayer = MapView.Active.Map.GetLayersAsFlattenedList()
         .OfType<KnowledgeGraphLayer>().FirstOrDefault();
-//KnowledgeGraphLayer is a composite layer - get the first 
-//child feature layer or standalone table
+
+
 QueuedTask.Run(() =>
 {
+  // use the layer directly
+  var datastore = kgLayer.GetDatastore();
+
+  // or you can use any of the sub items since
+  //KnowledgeGraphLayer is a composite layer - get the first 
+  // child feature layer or standalone table
   var featlayer = kgLayer?.GetLayersAsFlattenedList()?
                   .OfType<FeatureLayer>()?.FirstOrDefault();
   KnowledgeGraph kg = null;
@@ -73,7 +79,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-### Retrieving FeatureClasses and Definitions
+### Retrieving GDB FeatureClasses and Definitions
 ```cs
 QueuedTask.Run(() =>
 {
@@ -102,7 +108,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-### Retrieving Tables and Definitions
+### Retrieving GDB Tables and Definitions
 ```cs
 QueuedTask.Run(() =>
 {
@@ -128,6 +134,38 @@ QueuedTask.Run(() =>
       }
     }
   }
+});
+```
+  
+### Get service Uri from KG datastore
+```cs
+QueuedTask.Run(() =>
+{
+  var connector = kg.GetConnector() as KnowledgeGraphConnectionProperties;
+  var uri = connector.URL;
+  var serviceUri = uri.AbsoluteUri;
+});
+```
+  
+### Transform a set of objectIDs to IDs for an entity
+```cs
+QueuedTask.Run(() =>
+{
+  var oidList = new List<long>() { 260294, 678, 3523, 3, 669, 93754 };
+  var idList = kg.TransformToIDs(entityName, oidList);
+
+});
+```
+  
+### Transform a set of IDs to objectIDs for an entity
+```cs
+QueuedTask.Run(() =>
+{
+  var idList = new List<object>() { "{CA2EF786-A10E-4B40-9737-9BDDDEA127B0}", 
+                                    "{14B5AD65-890D-4062-90A7-C42C23B0066E}",
+                                    "{A428D1F6-CB00-4559-AAFD-40885A4F2340}"};
+  var oidList = kg.TransformToObjectIDs(entityName, idList);
+
 });
 ```
   
@@ -296,6 +334,8 @@ QueuedTask.Run(() =>
         //note "name" will be the same name as the corresponding
         //feature class or table in the KG's relational gdb model
         var name = entity_type.GetName();
+        var alias = entity_type.GetAliasName();
+        var objectIDPropertyName = entity_type.GetObjectIDPropertyName();
         //etc
 
       }
@@ -343,6 +383,19 @@ protected bool GetEntityIsDocument(KnowledgeGraphEntityValue entity,
 
 ```
   
+### Check Whether A Graph Type has a Spatial Property
+```cs
+//Use GetDocumentEntityTypeName(KnowledgeGraphDataModel kg_dm) from
+//the 'Get Whether KG Has a Document Type' snippet to
+//get the documentNameType parameter
+protected bool HasGeometry(KnowledgeGraphNamedObjectType kg_named_obj)
+{
+  var props = kg_named_obj.GetProperties();
+  return props.Any(prop => prop.FieldType == FieldType.Geometry);
+}
+
+```
+  
 ### Get KnowledgeGraph Relationship Types
 ```cs
 QueuedTask.Run(() =>
@@ -379,6 +432,331 @@ QueuedTask.Run(() =>
   }
 });
 
+```
+  
+### Get All KnowledgeGraph Graph Types
+```cs
+QueuedTask.Run(() =>
+{
+  //Create a connection properties
+  var kg_props =
+      new KnowledgeGraphConnectionProperties(new Uri(url));
+  using (var kg = new KnowledgeGraph(kg_props))
+  {
+    //Get the KnowledgeGraph Data Model
+    using (var kg_datamodel = kg.GetDataModel())
+    {
+      var entities = kg_datamodel.GetEntityTypes();
+      var relationships = kg_datamodel.GetRelationshipTypes();
+      var provenance = kg_datamodel.GetMetaEntityTypes();
+
+      var all_graph_types = new List<KnowledgeGraphNamedObjectType>();
+      all_graph_types.AddRange(entities.Values);
+      all_graph_types.AddRange(relationships.Values);
+      all_graph_types.AddRange(provenance.Values);
+
+      System.Diagnostics.Debug.WriteLine("\r\nGraph Types");
+
+      int c = 0;
+      foreach (var graph_type in all_graph_types)
+      {
+        var type_name = graph_type.GetName();
+        var role = graph_type.GetRole().ToString();
+
+        //equivalent to:
+        //var fields = featClassDef.GetFields().Select(f => f.Name).ToList();
+        //var field_names = string.Join(",", fields);
+        var props = graph_type.GetProperties().Select(p => p.Name).ToList();
+        var prop_names = string.Join(",", props);
+
+        System.Diagnostics.Debug.WriteLine($"[{c++}]: " +
+            $"{type_name}, {role}, {prop_names}");
+      }
+    }
+  }
+});
+
+```
+  
+
+## KnowledgeGraphLayer Creation with Maps
+
+### Create a KG Layer containing all Entity and Relate types
+```cs
+QueuedTask.Run(() =>
+{
+  //With a connection to a KG established or source uri available...
+  //Create a KnowledgeGraphLayerCreationParams
+  var kg_params = new KnowledgeGraphLayerCreationParams(kg)
+  {
+    Name = "KG_With_All_Types",
+    IsVisible = false
+  };
+  //Or
+  var kg_params2 = new KnowledgeGraphLayerCreationParams(new Uri(url))
+  {
+    Name = "KG_With_All_Types",
+    IsVisible = false
+  };
+  //Call layer factory with map or group layer container. 
+  //A KG layer containing a feature layer and/or standalone table per
+  //entity and relate type (except provenance) is created
+  var kg_layer = LayerFactory.Instance.CreateLayer<KnowledgeGraphLayer>(
+      kg_params, map);
+
+});
+```
+  
+### Create a KG Layer containing a subset of Entity and Relate types
+```cs
+QueuedTask.Run(() =>
+{
+  //To create a KG layer (on a map or link chart) with a subset of
+  //entities and relates, you must create an "id set". The workflow
+  //is very similar to how you would create a SelectionSet.
+
+  //First, create a dictionary containing the names of the types to be
+  //added plus a corresponding list of ids (just like with a selection set).
+  //Note: null or an empty list means add all records for "that" type..
+  var kg_datamodel = kg.GetDataModel();
+  //Arbitrarily get the name of the first entity and relate type
+  var first_entity = kg_datamodel.GetEntityTypes().Keys.First();
+  var first_relate = kg_datamodel.GetRelationshipTypes().Keys.First();
+
+  //Make entries in the dictionary for each
+  var dict = new Dictionary<string, List<long>>();
+  dict.Add(first_entity, new List<long>());//Empty list means all records
+  dict.Add(first_relate, null);//null list means all records
+  //or specific records - however the ids are obtained
+  //dict.Add(entity_or_relate_name, new List<long>() { 1, 5, 18, 36, 78});
+
+  //Create the id set...
+  var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
+
+  //Create the layer params and assign the id set
+  var kg_params = new KnowledgeGraphLayerCreationParams(kg)
+  {
+    Name = "KG_With_ID_Set",
+    IsVisible = false,
+    IDSet = idSet
+  };
+
+  //Call layer factory with map or group layer container
+  //A KG layer containing just the feature layer(s) and/or standalone table(s)
+  //for the entity and/or relate types + associated records will be created
+  var kg_layer = LayerFactory.Instance.CreateLayer<KnowledgeGraphLayer>(
+      kg_params, map);
+
+});
+```
+  
+### Using LayerFactory.Instance.CanCreateLayer with KG Create Layer Params
+```cs
+QueuedTask.Run(() =>
+{
+  //Feature class and/or standalone tables representing KG entity and
+  //relate types can only be added to a map (or link chart) as a child
+  //of a KnowledgeGraph layer....
+
+  //For example:
+  var fc = kg.OpenDataset<FeatureClass>("Some_Entity_Or_Relate_Name");
+  try
+  {
+    //Attempting to create a feature layer containing the returned fc
+    //NOT ALLOWED - can only be a child of a KG layer
+    var fl_params_w_kg = new FeatureLayerCreationParams(fc);
+    //CanCreateLayer will return false
+    if (!(LayerFactory.Instance.CanCreateLayer<FeatureLayer>(
+      fl_params_w_kg, map)))
+    {
+      System.Diagnostics.Debug.WriteLine(
+        $"Cannot create a feature layer for {fc.GetName()}");
+      return;
+    }
+    //This will throw an exception
+    LayerFactory.Instance.CreateLayer<FeatureLayer>(fl_params_w_kg, map);
+  }
+  catch (Exception ex)
+  {
+    System.Diagnostics.Debug.WriteLine(ex.ToString());
+  }
+
+  //Can only be added as a child of a parent KG
+  var dict = new Dictionary<string, List<long>>();
+  dict.Add(fc.GetName(), new List<long>());
+  var kg_params = new KnowledgeGraphLayerCreationParams(kg)
+  {
+    Name = $"KG_With_Just_{fc.GetName()}",
+    IsVisible = false,
+    IDSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict)
+  };
+  var kg_layer = LayerFactory.Instance.CreateLayer<KnowledgeGraphLayer>(
+    kg_params, map);
+
+});
+```
+  
+
+## KnowledgeGraph Layer
+
+### Get and Set a KG Layer IDSet
+```cs
+var kg_layer = MapView.Active.Map.GetLayersAsFlattenedList()
+                .OfType<KnowledgeGraphLayer>().FirstOrDefault();
+if (kg_layer == null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  //Get the existing kg layer id set and convert to a dictionary
+  var layer_id_set = kg_layer.GetIDSet();
+  var dict = layer_id_set.ToOIDDictionary();//Empty list means all records
+
+  //Create an id set from a dictionary
+  var dict2 = new Dictionary<string, List<long>>();
+  dict2.Add("Enity_Or_Relate_Type_Name1", null);//Null means all records
+  dict2.Add("Enity_Or_Relate_Type_Name2", new List<long>());//Empty list means all records
+  dict2.Add("Enity_Or_Relate_Type_Name3", 
+    new List<long>() {  3,5,9, 101, 34});//Explicit list of ids
+  //dict2.Add("Enity_Or_Relate_Type_Name4",
+  // new List<long>() { etc, etc });
+
+  //Create the id set
+  var idset = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict2);
+
+  //Can be used to create a layer, link chart, append to link chart, etc...
+});
+```
+  
+### Is a dataset part of a Knowledge Graph
+```cs
+var featureLyer = MapView.Active.Map.GetLayersAsFlattenedList()
+                .OfType<FeatureLayer>().FirstOrDefault();
+if (featureLyer == null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  //Get the feature class
+  var fc = featureLyer.GetFeatureClass();
+
+  // is it part of a KnowledgeGraph?
+  var isPartOfKG = fc.GetIsKnowledgeGraphDataset();
+  
+});
+```
+  
+### Get KG Datastore
+```cs
+var kgLayer = MapView.Active.Map.GetLayersAsFlattenedList()
+                .OfType<KnowledgeGraphLayer>().FirstOrDefault();
+if (kgLayer == null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  // get the datastore
+  var kg = kgLayer.GetDatastore();
+
+  // now submit a search or a query
+  // kg.SubmitSearch
+  // kg.SubmitQuery
+});
+```
+  
+### Get KG Service uri
+```cs
+kgLayer.GetServiceUri();
+
+
+```
+  
+### SubLayers of a KnowledgeGraph Layer
+```cs
+var map = MapView.Active.Map;
+var kgLayer = map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>().FirstOrDefault();
+if (kgLayer == null)
+  return;
+
+if (map.MapType == MapType.LinkChart)
+{
+  // if map is of MapType.LinkChart then the first level
+  // children of the kgLayer are of type LinkChartFeatureLayer
+  var childLayers = kgLayer.Layers;
+  foreach (var childLayer in childLayers)
+  {
+    if (childLayer is LinkChartFeatureLayer lcFeatureLayer)
+    {
+      var isEntity = lcFeatureLayer.IsEntity;
+      var isRel = lcFeatureLayer.IsRelationship;
+
+      // TODO - continue processing
+    }
+  }
+}
+else if (map.MapType == MapType.Map)
+{
+  // if map is of MapType.Map then the children of the
+  // kgLayer are the standard Featurelayer and StandAloneTable
+  var chidlren = kgLayer.GetMapMembersAsFlattenedList();
+  foreach (var child in chidlren)
+  {
+    if (child is FeatureLayer fl)
+    {
+      // TODO - process the feature layer
+    }
+    else if (child is StandaloneTable st)
+    {
+      // TODO - process the standalone table
+    }
+  }
+}
+
+
+```
+  
+### Create a LinkChart from a subset of an existing LinkChart IDSet
+```cs
+var map = MapView.Active.Map;
+if (map.MapType != MapType.LinkChart)
+  return;
+
+// find the KG layer
+var kgLayer = map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>().FirstOrDefault();
+if (kgLayer == null)
+  return;
+
+// find the first LinkChartFeatureLayer in the KG layer
+var lcFeatureLayer = kgLayer.GetLayersAsFlattenedList().OfType<LinkChartFeatureLayer>().FirstOrDefault();
+if (lcFeatureLayer != null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  // get the KG
+  var kg = kgLayer.GetDatastore();
+
+  // get the ID set of the KG layer
+  var idSet = kgLayer.GetIDSet();
+
+  // get the named object type in the KG that the LinkChartFeatureLayer represents
+  var typeName = lcFeatureLayer.GetTypeName();
+  // if there are items in the ID Set for this type
+  if (idSet.Contains(typeName))
+  {
+    // build a new ID set containing only these records
+    var dict = idSet.ToOIDDictionary();
+    var oids = dict[typeName];
+
+    var newDict = new Dictionary<string, List<long>>();
+    newDict.Add(typeName, oids);
+
+    var newIDSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, newDict);
+
+    // now create a new link chart using just this subset of records
+    MapFactory.Instance.CreateLinkChart("subset LinkChart", kg, newIDSet);
+  }
+});
 ```
   
 
@@ -459,6 +837,7 @@ var kg_sf = new KnowledgeGraphSearchFilter()
 };
 
 //submit the search - returns a KnowledgeGraphCursor
+var e = 0;
 using (var kg_rc = kg.SubmitSearch(kg_sf))
 {
   //wait for rows to be returned from the server
@@ -471,19 +850,193 @@ using (var kg_rc = kg.SubmitSearch(kg_sf))
       //Get the current KnowledgeGraphRow
       using (var graph_row = kg_rc.Current)
       {
-        //Graph row is an array, process all returned values...
-        var val_count = (int)graph_row.GetCount();
-        for (int i = 0; i < val_count; i++)
+        //We are returning entities from this search
+        var entity = graph_row[0] as KnowledgeGraphEntityValue;
+        var entity_type = entity.GetTypeName();
+        var record = new List<string>();
+        //discover keys(aka "fields") dynamically via GetKeys
+        foreach (var prop_name in entity.GetKeys())
         {
-          var retval = graph_row[i];
-          //Process row value (note: recursive)
-          //See "Process a KnowledgeGraphRow Value" snippet
-          ProcessKnowledgeGraphRowValue(retval);
+          var obj_val = entity[prop_name] ?? "null";
+          record.Add(obj_val.ToString());
         }
+        System.Diagnostics.Debug.WriteLine(
+          $"{entity_type}[{e++}] " + string.Join(", ", record));
+        //or use "Process a KnowledgeGraphRow Value" snippet
+        //ProcessKnowledgeGraphRowValue(entity);
       }
     }
   }//WaitForRowsAsync
 }//SubmitSearch
+```
+  
+### Convert an Open Cypher Query Result to a Selection
+```cs
+QueuedTask.Run(async () =>
+{
+  //Given an open-cypher qry against an entity or relationship type
+  var qry = @"MATCH (p:PhoneNumber) RETURN p LIMIT 10";
+
+  //create a KG query filter
+  var kg_qry_filter = new KnowledgeGraphQueryFilter()
+  {
+    QueryText = qry
+  };
+
+  //save a list of the ids
+  var oids = new List<long>();
+  using (var kgRowCursor = kg.SubmitQuery(kg_qry_filter))
+  {
+    //wait for rows to be returned asynchronously from the server
+    while (await kgRowCursor.WaitForRowsAsync())
+    {
+      //get the rows using "standard" move next
+      while (kgRowCursor.MoveNext())
+      {
+        //current row is accessible via ".Current" prop of the cursor
+        using (var graphRow = kgRowCursor.Current)
+        {
+          var cell_phone = graphRow[0] as KnowledgeGraphEntityValue;
+          //note: some user-managed graphs do not have objectids
+          oids.Add(cell_phone.GetObjectID());
+        }
+      }
+    }
+  }
+  //create a query filter using the oids
+  if (oids.Count > 0)
+  {
+    //select them on the layer
+    var qf = new QueryFilter()
+    {
+      ObjectIDs = oids //apply the oids to the ObjectIds property
+    };
+    //select the child feature layer or standalone table representing
+    //the given entity or relate type whose records are to be selected
+    var phone_number_fl = kg_layer.GetLayersAsFlattenedList()
+        .OfType<FeatureLayer>().First(l => l.Name == "PhoneNumber");
+
+    //perform the selection
+    phone_number_fl.Select(qf);
+  }
+});
+
+```
+  
+### Use Bind Parameters with an Open Cypher Query
+```cs
+QueuedTask.Run(async () =>
+{
+  //assume we have, in this case, a list of ids (perhaps retrieved
+  //via a selection, hardcoded (like here), etc.
+  var oids = new List<long>() { 3,4,7,8,9,11,12,14,15,19,21,25,29,
+      31,32,36,37,51,53,54,55,56,59,63,75,78,80,84,86,88,96,97,98,101,
+      103,106};
+  //In the query, we refer to the "bind parameter" with the
+  //"$" and a variable name - '$object_ids' in this example
+  var qry = @"MATCH (p:PhoneNumber) " +
+            @" WHERE p.objectid IN $object_ids " +
+            @"RETURN p";
+
+  //we provide the values to be substituted for the variable via the
+  //KnowledgeGraphQueryFilter BindParameter property...
+  var kg_qry_filter = new KnowledgeGraphQueryFilter()
+  {
+    QueryText = qry
+  };
+  //the bind parameter added to the query filter must refer to
+  //the variable name used in the query string (without the "$")
+  //Note:
+  //Collections must be converted to a KnowledgeGraphArrayValue before
+  //being assigned to a BindParameter
+  var kg_oid_array = new KnowledgeGraphArrayValue();
+  kg_oid_array.AddRange(oids);
+  oids.Clear();
+
+  kg_qry_filter.BindParameters["object_ids"] = kg_oid_array;
+
+  //submit the query
+  using (var kgRowCursor = kg.SubmitQuery(kg_qry_filter))
+  {
+    //wait for rows to be returned asynchronously from the server
+    while (await kgRowCursor.WaitForRowsAsync())
+    {
+      //get the rows using "standard" move next
+      while (kgRowCursor.MoveNext())
+      {
+        //current row is accessible via ".Current" prop of the cursor
+        using (var graphRow = kgRowCursor.Current)
+        {
+          var cell_phone = graphRow[0] as KnowledgeGraphEntityValue;
+          var oid = cell_phone.GetObjectID();
+
+          var name = (string)cell_phone["FULL_NAME"];
+          var ph_number = (string)cell_phone["PHONE_NUMBER"];
+          System.Diagnostics.Debug.WriteLine(
+            $"[{oid}] {name}, {ph_number}");
+        }
+      }
+    }
+  }
+});
+
+```
+  
+### Use Bind Parameters with an Open Cypher Query2
+```cs
+QueuedTask.Run(async () =>
+{
+  //assume we have, in this case, a list of ids (perhaps retrieved
+  //via a selection, hardcoded (like here), etc.
+  var oids = new List<long>() { 3,4,7,8,9,11,12,14,15,19,21,25,29,
+      31,32,36,37,51,53,54,55,56,59,63,75,78,80,84,86,88,96,97,98,101,
+      103,106};
+  //In the query, we refer to the "bind parameter" with the
+  //"$" and a variable name - '$object_ids' and '$sel_geom'
+  //in this example
+  var qry = @"MATCH (p:PhoneNumber) " +
+              @"WHERE p.objectid IN $object_ids AND " +
+              @"esri.graph.ST_Intersects($sel_geom, p.shape) " +
+              @"RETURN p";
+  //create a KG query filter
+  var kg_qry_filter = new KnowledgeGraphQueryFilter()
+  {
+    QueryText = qry
+  };
+
+  //the bind parameter added to the query filter must refer to
+  //the variable name used in the query string (without the "$")
+  //Note:
+  //Collections must be converted to a KnowledgeGraphArrayValue before
+  //being assigned to a BindParameter
+  var kg_oid_array = new KnowledgeGraphArrayValue();
+  kg_oid_array.AddRange(oids);
+  kg_qry_filter.BindParameters["object_ids"] = kg_oid_array;
+  kg_qry_filter.BindParameters["sel_geom"] = poly;
+  oids.Clear();
+
+  //submit the query
+  using (var kgRowCursor = kg.SubmitQuery(kg_qry_filter))
+  {
+    //wait for rows to be returned asynchronously from the server
+    while (await kgRowCursor.WaitForRowsAsync())
+    {
+      //get the rows using "standard" move next
+      while (kgRowCursor.MoveNext())
+      {
+        //current row is accessible via ".Current" prop of the cursor
+        using (var graphRow = kgRowCursor.Current)
+        {
+          #region Process Row
+
+          var cell_phone = graphRow[0] as KnowledgeGraphEntityValue;
+          var oid = cell_phone.GetObjectID();
+
+          var name = (string)cell_phone["FULL_NAME"];
+          var ph_number = (string)cell_phone["PHONE_NUMBER"];
+          System.Diagnostics.Debug.WriteLine(
+            $"[{oid}] {name}, {ph_number}");
+
 ```
   
 ### Call WaitForRowsAsync With Cancellation
@@ -700,6 +1253,376 @@ public void ProcessKnowledgeGraphRowValue(object value)
 //        for (int i = 0; i<val_count; i++)
 //           ProcessKnowledgeGraphRowValue(graph_row[i]);
 
+```
+  
+
+## Link Charts
+
+### Find link chart project items
+```cs
+// find all the link chart project items
+var linkChartItems = Project.Current.GetItems<MapProjectItem>().Where(pi => pi.MapType == MapType.LinkChart);
+
+// find a link chart project item by name
+var linkChartItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(pi => pi.Name == "Acme Link Chart");
+```
+  
+### Find link chart map by name
+```cs
+var projectItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(pi => pi.Name == "Acme Link Chart");
+var linkChartMap = projectItem?.GetMap();
+```
+  
+### Does Active MapView contain a link chart map
+```cs
+var mv = MapView.Active;
+// check the view
+var isLinkChartView = mv.IsLinkChartView;
+
+// or alternatively get the map and check that
+var map = MapView.Active.Map;
+// check the MapType to determine if it's a link chart map
+var isLinkChart = map.MapType == MapType.LinkChart;
+// or you could use the following
+// var isLinkChart = map.IsLinkChart;
+
+```
+  
+### Find Link Chart from Map panes
+```cs
+var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>().ToList();
+var mapPane = mapPanes.FirstOrDefault(
+    mp => mp.MapView.IsLinkChartView && mp.MapView.Map.Name == "Acme Link Chart");
+var lcMap = mapPane.MapView.Map;
+
+```
+  
+### Get and set the link chart layout
+```cs
+var mv = MapView.Active;
+
+// a MapView can encapsulate a link chart IF it's map
+// is of type MapType.LinkChart
+var map = mv.Map;
+var isLinkChart = map.MapType == MapType.LinkChart;
+// or use the following
+// var isLinkChart = map.IsLinkChart;
+
+QueuedTask.Run(() =>
+{
+  if (isLinkChart)
+  {
+    // get the layout algorithm
+    var layoutAlgorithm = mv.GetLinkChartLayout();
+
+    // toggle the value
+    if (layoutAlgorithm == KnowledgeLinkChartLayoutAlgorithm.Geographic_Organic_Standard)
+      layoutAlgorithm = KnowledgeLinkChartLayoutAlgorithm.Organic_Standard;
+    else
+      layoutAlgorithm = KnowledgeLinkChartLayoutAlgorithm.Geographic_Organic_Standard;
+
+    // set it
+    mv.SetLinkChartLayoutAsync(layoutAlgorithm);
+
+    // OR set it and force a redraw / update
+    // await mv.SetLinkChartLayoutAsync(layoutAlgorithm, true);
+  }
+});
+
+```
+  
+
+## Create and Append to Link Charts
+
+### Create a Link Chart Containing All Records for a KG
+```cs
+QueuedTask.Run(() =>
+{
+  //Create the link chart and show it
+  //build the IDSet using KnowledgeGraphFilterType.AllNamedObjects
+  var idSet = KnowledgeGraphLayerIDSet.FromKnowledgeGraph(
+    kg, KnowledgeGraphFilterType.AllNamedObjects);
+  var linkChart = MapFactory.Instance.CreateLinkChart(
+                    "KG Link Chart", kg, idSet);
+  FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+});
+
+```
+  
+### Create a Link Chart With an Empty KG Layer
+```cs
+QueuedTask.Run(() =>
+{
+  //Create the link chart with a -null- id set
+  //This will create a KG Layer with empty sub-layers
+  //(Note: you cannot create an empty KG layer on a map - only on a link chart)
+  var linkChart = MapFactory.Instance.CreateLinkChart(
+                    "KG Link Chart", kg, null);
+  FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+});
+
+```
+  
+### Create a link chart with all the entities of the Knowledge Graph
+```cs
+string url =
+        @"https://acme.server.com/server/rest/services/Hosted/AcmeKnowledgeGraph/KnowledgeGraphServer";
+
+QueuedTask.Run(() =>
+{
+  using (var kg = new KnowledgeGraph(new KnowledgeGraphConnectionProperties(new Uri(url))))
+  {
+    var idSet = KnowledgeGraphLayerIDSet.FromKnowledgeGraph(
+      kg, KnowledgeGraphFilterType.AllEntities);
+    var newLinkChart = MapFactory.Instance.CreateLinkChart(
+      "All_Entities link chart", kg, idSet);
+  };
+});
+
+```
+  
+### Create a Link Chart from a query
+```cs
+//use the results of a query to create an idset. Create the link chart
+//containing just records corresponding to the query results
+var qry = @"MATCH (p1:PhoneNumber)-[r1:MADE_CALL|RECEIVED_CALL]->(c1:PhoneCall)<-" +
+          @"[r2:MADE_CALL|RECEIVED_CALL]-(p2:PhoneNumber)-[r3:MADE_CALL|RECEIVED_CALL]" +
+          @"->(c2:PhoneCall)<-[r4:MADE_CALL|RECEIVED_CALL]-(p3:PhoneNumber) " +
+          @"WHERE p1.FULL_NAME = ""Robert Johnson"" AND " +
+          @"p3.FULL_NAME= ""Dan Brown"" AND " +
+          @"p1.globalid <> p2.globalid AND " +
+          @"p2.globalid <> p3.globalid " +
+          @"RETURN p1, r1, c1, r2, p2, r3, c2, r4, p3";
+
+var dict = new Dictionary<string, List<long>>();
+
+QueuedTask.Run(async () =>
+{
+  using (var kg = kg_layer.GetDatastore())
+  {
+    var graphQuery = new KnowledgeGraphQueryFilter()
+    {
+      QueryText = qry
+    };
+
+    using (var kgRowCursor = kg.SubmitQuery(graphQuery))
+    {
+      while (await kgRowCursor.WaitForRowsAsync())
+      {
+        while (kgRowCursor.MoveNext())
+        {
+          using (var graphRow = kgRowCursor.Current)
+          {
+            // process the row
+            var cnt_val = (int)graphRow.GetCount();
+            for (int v = 0; v < cnt_val; v++)
+            {
+              var obj_val = graphRow[v] as KnowledgeGraphNamedObjectValue;
+              var type_name = obj_val.GetTypeName();
+              var oid = (long)obj_val.GetObjectID();
+              if (!dict.ContainsKey(type_name))
+              {
+                dict[type_name] = new List<long>();
+              }
+              if (!dict[type_name].Contains(oid))
+                dict[type_name].Add(oid);
+            }
+          }
+        }
+      }
+    }
+    //make an ID Set to create the LinkChart
+    var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
+
+    //Create the link chart and show it
+    var linkChart = MapFactory.Instance.CreateLinkChart(
+                      "KG With ID Set", kg, idSet);
+    FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+  }
+});
+
+```
+  
+### Create a link chart based on a template link chart
+```cs
+// note that the template link chart MUST use the same KG server
+
+string url =
+        @"https://acme.server.com/server/rest/services/Hosted/AcmeKnowledgeGraph/KnowledgeGraphServer";
+
+QueuedTask.Run(() =>
+{
+  // find the existing link chart by name
+  var projectItem = Project.Current.GetItems<MapProjectItem>()
+  .FirstOrDefault(pi => pi.Name == "Acme Link Chart");
+  var linkChartMap = projectItem?.GetMap();
+  if (linkChartMap == null)
+    return;
+
+  //Create a connection properties
+  var kg_props =
+      new KnowledgeGraphConnectionProperties(new Uri(url));
+  try
+  {
+    //Open a connection
+    using (var kg = new KnowledgeGraph(kg_props))
+    {
+      //Add all entities to the link chart
+      var idSet = KnowledgeGraphLayerIDSet.FromKnowledgeGraph(
+            kg, KnowledgeGraphFilterType.AllEntities);
+      //Create the new link chart and show it
+      var newLinkChart = MapFactory.Instance.CreateLinkChart(
+                        "KG from Template", kg, idSet, linkChartMap.URI);
+      FrameworkApplication.Panes.CreateMapPaneAsync(newLinkChart);
+    }
+  }
+  catch (Exception ex)
+  {
+    System.Diagnostics.Debug.WriteLine(ex.ToString());
+  }
+});
+
+
+
+```
+  
+### Checking KnowledgeGraphLayerException
+```cs
+// running on QueuedTask
+
+var dict = new Dictionary<string, List<long>>();
+dict.Add("person", new List<long>());  //Empty list means all records
+dict.Add("made_call", null);  //null list means all records
+
+// or specific records - however the ids are obtained
+dict.Add("phone_call", new List<long>() { 1, 5, 18, 36, 78 });
+
+// make the id set
+var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
+
+try
+{
+  //Create the link chart and show it
+  var linkChart = MapFactory.Instance.CreateLinkChart(
+                    "KG With ID Set", kg, idSet);
+  FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+}
+catch (KnowledgeGraphLayerException e)
+{
+  // get the invalid named types
+  //   remember that the named types are case-sensitive
+  var invalidNamedTypes = e.InvalidNamedTypes;
+
+  // do something with the invalid named types 
+  // for example - log or return to caller to show message to user
+}
+
+```
+  
+### Append to Link Chart
+```cs
+//We create an id set to contain the records to be appended
+var dict = new Dictionary<string, List<long>>();
+dict["Suspects"] = new List<long>(); 
+
+//In this case, via results from a query...
+var qry2 = "MATCH (s:Suspects) RETURN s";
+
+QueuedTask.Run(async () =>
+{
+  using (var kg = kg_layer.GetDatastore())
+  {
+    var graphQuery = new KnowledgeGraphQueryFilter()
+    {
+      QueryText = qry2
+    };
+
+    using (var kgRowCursor = kg.SubmitQuery(graphQuery))
+    {
+      while (await kgRowCursor.WaitForRowsAsync())
+      {
+        while (kgRowCursor.MoveNext())
+        {
+          using (var graphRow = kgRowCursor.Current)
+          {
+            var obj_val = graphRow[0] as KnowledgeGraphNamedObjectValue;
+            var oid = (long)obj_val.GetObjectID();
+            dict["Suspects"].Add(oid);
+          }
+        }
+      }
+    }
+
+    //make an ID Set to append to the LinkChart
+    var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
+    //Get the relevant link chart to which records will be
+    //appended...in this case, from an open map pane in the
+    //Pro application...
+    var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>().ToList();
+    var mapPane = mapPanes.First(
+      mp => mp.MapView.IsLinkChartView && 
+      mp.MapView.Map.Name == "Acme Link Chart");
+    var linkChartMap = mapPane.MapView.Map;
+
+    //or get the link chart from an item in the catalog...etc.,etc.
+    //var projectItem = Project.Current.GetItems<MapProjectItem>()
+    //      .FirstOrDefault(pi => pi.Name == "Acme Link Chart");
+    //var linkChartMap = projectItem?.GetMap();
+
+    //Call AppendToLinkChart with the id set
+    if (linkChartMap.CanAppendToLinkChart(idSet))
+      linkChartMap.AppendToLinkChart(idSet);
+  }
+});
+
+```
+  
+
+## ID Sets
+
+### Get the ID Set of a KG layer
+```cs
+QueuedTask.Run(() =>
+{
+  var idSet = kgLayer.GetIDSet();
+
+  // is the set empty?
+  var isEmpty = idSet.IsEmpty;
+  // get the count of named object types
+  var countNamedObjects = idSet.NamedObjectTypeCount;
+  // does it contain the entity "Species";
+  var contains = idSet.Contains("Species");
+
+  // get the idSet as a dictionary of namedObjectType and oids
+  var oidDict = idSet.ToOIDDictionary();
+  var speciesOIDs = oidDict["Species"];
+
+  // alternatively get the idSet as a dictionary of 
+  // namedObjectTypes and uuids
+  var uuidDict = idSet.ToUIDDictionary();
+  var speciesUuids = uuidDict["Species"];
+
+});
+```
+  
+### Create an ID set from a SelectionSet
+```cs
+QueuedTask.Run(() =>
+{
+  // get the selection set
+  var sSet = map.GetSelection();
+
+  // translate to an KnowledgeGraphLayerIDSet
+  //  if the selectionset does not contain any KG entity or relationship records
+  //    then idSet will be null  
+  var idSet = KnowledgeGraphLayerIDSet.FromSelectionSet(sSet);
+  if (idSet == null)
+    return;
+
+
+  // you can use the idSet to create a new linkChart
+  //   (using MapFactory.Instance.CreateLinkChart)
+});
 ```
   
 

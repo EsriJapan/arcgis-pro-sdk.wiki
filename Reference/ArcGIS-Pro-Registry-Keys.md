@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -64,11 +64,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### BlockMajorUpdateNotifications
 
@@ -98,12 +98,6 @@ A string value (REG_SZ) whose value is the path to a local directory or share to
 
 A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified.
 
-#### WebViewEvergreenMode 
-
-REG_DWORD. 
-
-To use the Evergreen WebView2 runtime installed on your machine, set the value of WebViewEvergreenMode to 1.  If Evergreen runtime doesn't exist on the machine, the Fixed Version runtime installed in Pro's installation location will be used as a fallback.
-
 ### Settings <u>_Keys_</u>
 
 #### Add-In Folders  
@@ -127,7 +121,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Configuration folders have been added: `C:\Data\ConfigurationFolder1` and `C:\Data\ConfigurationFolder2`
 
-<div><span title="Configuration Folders Registry Key"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
+<div><span title="Configuration Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>
@@ -182,9 +176,9 @@ Plugin datasource registry keys follow the general pattern of:
 
 `HKLM or HKCU\Software\ESRI\ArcGISPro<version>\Settings`  
 
-Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to or less than the current version of ArcGIS Pro installed. For example, if your current version of Pro is 3.0 then the key would be `ArcGISPro3.0`. If your current version of Pro is 3.1 then the key would be `ArcGISPro3.1` and so on.
+Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to the current version of ArcGIS Pro installed. For example, if your current version of Pro is 3.0 then the key would be `ArcGISPro3.0`. If your current version of Pro is 3.1 then the key would be `ArcGISPro3.1` and so on.
 
-Pro Plugins are forwards compatible same as Add-ins so 3.0 settings will be read by 3.0, 3.1, 3.2, etc. and so on. The same holds true for registry keys. In other words a `ArcGISPro3.0` registry key will be read by a 3.0 _and_ 3.1, 3.2, etc. So there is no need to add duplicate registry keys under a "ArcGISPro3.1" key for use by ArcGIS Pro 3.1 if an "ArcGISPro3.0" key has already been established. 3.1 will simply use the 3.0 keys. The same will be true with a 3.2, a 3.3 and so on.
+Note: Well-known folders must be **explicitly** set for any given release. Therefore an HKLM and HKCU well-known key must be set _individually_ for a 3.0, 3.1, 3.2 and so on. This is different than the default folder behavior with plugins whereby the addin manager automatically scans all `C:\Users\<username>\Documents\ArcGIS\AddIns\ArcGISPro<version>` folders backwards from the current release for plugins (eg at Pro 3.2, addin manager would automatically scan a `AddIns\ArcGISPro3.2`, `AddIns\ArcGISPro3.1`, and `AddIns\ArcGISPro3.0` folder).
 
 ### HKLM
 

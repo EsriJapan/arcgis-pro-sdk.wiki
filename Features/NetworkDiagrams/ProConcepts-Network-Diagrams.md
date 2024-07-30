@@ -15,8 +15,8 @@ Language:      C#
 Subject:       Network Diagrams
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022  
 ```  
   
@@ -81,13 +81,13 @@ The diagram manager can be used for the following:
 * Retrieve [diagram templates](#diagram-template)
 * Retrieve the related network using the [`GetNetwork<T>()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75482.html) method.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagrammanager-class-diagram.png "DiagramManager class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagrammanager-class-diagram.png "DiagramManager class diagram")
 
 ## Diagram template
 
 A [`DiagramTemplate`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75490.html) contains the configuration properties defining the content (diagram rule and layout definitions) and presentation (diagram layer definitions) of a type of network diagram. If the name of a template is known, it can be obtained from the[ `DiagramManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75477.html) class using the [`GetDiagramTemplate()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75480.html) method. The [`GetDiagramTemplates()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75481.html) method on the same class returns a list of all the diagram templates in the system.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramtemplate-class-diagram.png "DiagramTemplate class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramtemplate-class-diagram.png "DiagramTemplate class diagram")
 
 ## NetworkDiagram class
 
@@ -97,7 +97,7 @@ New network diagrams are created using the [`CreateNetworkDiagram()`](https://pr
 
 Existing network diagrams can be retrieved from either the diagram manager or the diagram template used to create them. Network diagrams can be fetched by name, from an envelope, or from a set of utility network feature GlobalIDs using the `GetNetworkDiagram()` and `GetNetworkDiagrams()` overloads on both the `DiagramManager` and `DiagramTemplate` classes.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/networkdiagram-class-diagram.png "NetworkDiagram class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/networkdiagram-class-diagram.png "NetworkDiagram class diagram")
 
 ### Network diagram basics
 
@@ -151,7 +151,7 @@ The [`GetContent()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/
 
 A network diagram consists of a set of diagram elements that are either junctions, edges, or containers. The elements are represented by the [`DiagramElement`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75419.html) class hierarchy.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-class-diagram.png "DiagramElement class hierarchy")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-class-diagram.png "DiagramElement class hierarchy")
 
 The [`AssociatedGlobalID`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75421.html) and [`AssociatedSourceID`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75422.html) properties can be used to retrieve the corresponding utility network row. `AssociatedSourceID` corresponds to the ID property of the [`NetworkSource`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17536.html) class.
 
@@ -163,7 +163,7 @@ Diagram elements are returned by [diagram element queries](#querying-diagram-ele
 
 Diagram aggregations are created when a utility network feature is reduced or collapsed in a network diagram. The utility network feature does not, therefore, correspond to a single diagram element. The [`GetAggregations()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75594.html) method on the `NetworkDiagram` object returns a list of [`DiagramAggregation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75402.html) objects. These provide details on all the diagram elements that are aggregated in the diagram, this is, reduced or collapsed.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramaggregation-class-diagram.png "DiagramAggregation class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramaggregation-class-diagram.png "DiagramAggregation class diagram")
 
 The properties of this object are as follows:
 
@@ -200,7 +200,7 @@ Features that are represented in the diagram or are aggregated within the diagra
 
 The `FindResultItem` class provides `GlobalID`, `ObjectID`, `SourceID` (corresponding to `NetworkSource.ID`) and `GeometryType` properties.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/findresultitem-class-diagram.png "FindResultItem class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/findresultitem-class-diagram.png "FindResultItem class diagram")
 
 Second, the [`FindNetworkRows()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75593.html) method provides similar functionality, returning a list of FindResultItem objects that correspond to utility network rows. [`FindInitialNetworkRows()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75592.html) is a similar method that only returns the network rows initially used as input for the diagram generation.
 
@@ -214,25 +214,25 @@ Diagram elements are returned using the [`QueryDiagramElements()`](https://pro.a
 
 The [`QueryDiagramElements(DiagramElementQueryByElementTypes query)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75604.html) overload takes a [`DiagramElementQueryByElementTypes`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75436.html) object to specify the types of diagram elements to return from a network diagram.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-1.png "Retrieving diagram elements by type")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-1.png "Retrieving diagram elements by type")
 
 #### Retrieving diagram elements by type and extent
 
 The [`QueryDiagramElements(DiagramElementQueryByExtent query)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75605.html) overload takes a [`DiagramElementQueryByExtent`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75443.html) object to specify the extent to use as a constraint to retrieve the diagram elements.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-2.png "Retrieving diagram elements by type and extent")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-2.png "Retrieving diagram elements by type and extent")
 
 #### Retrieving diagram elements by object IDs
 
 Finally, the [`QueryDiagramElements(DiagramElementQueryByObjectIDs query)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75606.html) overload takes a [`DiagramElementQueryByObjectIDs`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75449.html) object to retrieve the diagram elements that correspond to a set of object IDs from diagram features.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-3.png "Retrieving diagram elements by object IDs")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-element-query-3.png "Retrieving diagram elements by object IDs")
 
 #### Results from diagram element queries
 
 The [`DiagramElementQueryResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75458.html) class returns the set of diagram elements that are returned from the query.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramelementqueryresult-class-diagram.png "DiagramElementQueryResult class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramelementqueryresult-class-diagram.png "DiagramElementQueryResult class diagram")
 
 The following code example shows how to retrieve junction diagram elements whose extent intersects a map extent.
 
@@ -282,15 +282,15 @@ These are described in the sections that follow.
 
 The API provides a class hierarchy of [`DiagramLayoutParameters`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75475.html) classes. The concrete subclasses each correspond to a geoprocessing tool and most correspond to a diagram layout that is available in the ArcGIS Pro user interface.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/network-diagram-layout-parameters-class-hierarchy.png "DiagramLayoutParameters class heirarchy")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/network-diagram-layout-parameters-class-hierarchy.png "DiagramLayoutParameters class heirarchy")
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-layouts-in-pro-ux.png "Diagram Layouts in ArcGIS Pro user interface")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagram-layouts-in-pro-ux.png "Diagram Layouts in ArcGIS Pro user interface")
 
 The properties in these classes are used to specify the desired layout. This parameter is then passed to [`NetworkDiagram.ApplyLayout()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75581.html) to change the layout of the diagram.
 
 If you only want to change the layout of a subset of the diagram, you can create and use a [`DiagramElementObjectIDs`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75430.html) object and also pass that to [`NetworkDiagram.ApplyLayout()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75584.html).
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramelementobjectids-class-diagram.png "DiagramElementObjectIDs class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/diagramelementobjectids-class-diagram.png "DiagramElementObjectIDs class diagram")
 
 The collection of ObjectIDs passed into the `DiagramElementObjectIDs` can come from a map selection or a [DiagramElement query](#querying-diagram-elements).
 
@@ -298,7 +298,7 @@ The collection of ObjectIDs passed into the `DiagramElementObjectIDs` can come f
 
 To create a completely custom layout, the first step is to gather a set of diagram elements with a [DiagramElement query](#querying-diagram-elements). The `Shape` property of these diagram elements can be modified according to a custom algorithm.  Once they are edited, they can be packaged into a [`NetworkDiagramSubset`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75638.html) object and passed into the [`SaveLayout()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75609.html) method.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/networkdiagramsubset-class-diagram.png "NetworkDiagramSubset class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_NetworkDiagrams/networkdiagramsubset-class-diagram.png "NetworkDiagramSubset class diagram")
 
 The following code example shows how to use a diagram query to fetch a set of diagram elements. The shapes of the elements are changed, and the `SaveLayout()` method is used to update the diagram. This allows you to write your own layout algorithms.
 

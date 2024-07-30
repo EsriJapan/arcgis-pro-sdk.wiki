@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -264,6 +264,7 @@ The following ProSnippets are available:
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [Order edits sequentially](ProSnippets-Editing#order-edits-sequentially)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
+* [Convert vertices in a polyline to a Control Point](ProSnippets-Editing#convert-vertices-in-a-polyline-to-a-control-point)<br>
 
 #### [Enable Editing](ProSnippets-Editing#enable-editing)
 
@@ -465,6 +466,9 @@ The following ProSnippets are available:
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
 * [Checking a field value for null](ProSnippets-Geodatabase#checking-a-field-value-for-null)<br>
 * [Get domain string from a field](ProSnippets-Geodatabase#get-domain-string-from-a-field)<br>
+* [Get datastore or workspace properties](ProSnippets-Geodatabase#get-datastore-or-workspace-properties)<br>
+* [Pagination in QueryFilter](ProSnippets-Geodatabase#pagination-in-queryfilter)<br>
+* [Illustrate version conflict information from a reconcile operation](ProSnippets-Geodatabase#illustrate-version-conflict-information-from-a-reconcile-operation)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 
@@ -853,11 +857,28 @@ The following ProSnippets are available:
 * [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-GeometryEngine#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
 * [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-GeometryEngine#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
 * [Get the M values at the specified distance along the multipart](ProSnippets-GeometryEngine#get-the-m-values-at-the-specified-distance-along-the-multipart)<br>
-* [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-GeometryEngine#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
 * [Insert M value at the given distance - InsertMAtDistance](ProSnippets-GeometryEngine#insert-m-value-at-the-given-distance---insertmatdistance)<br>
 * [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-GeometryEngine#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
-* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
-* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-GeometryEngine#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
+* [Calibrate M-values using segment lengths and M values from input points - CalibrateMsByDistance](ProSnippets-GeometryEngine#calibrate-m-values-using-segment-lengths-and-m-values-from-input-points---calibratemsbydistance)<br>
+* [Set all the M-values to NaN - DropMs](ProSnippets-GeometryEngine#set-all-the-m-values-to-nan---dropms)<br>
+* [Extrapolate M-values based on a range defined by part and vertex indices - ExtrapolateMs](ProSnippets-GeometryEngine#extrapolate-m-values-based-on-a-range-defined-by-part-and-vertex-indices---extrapolatems)<br>
+* [Get a list of distances along the multipart at points with the specified M-value - GetDistancesAtM](ProSnippets-GeometryEngine#get-a-list-of-distances-along-the-multipart-at-points-with-the-specified-m-value---getdistancesatm)<br>
+* [Get a polyline and other details corresponding to the subcurve(s) between the specified M-values - GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values---getsubcurvebetweenmsex)<br>
+* [Get a combination of monotonicity values that describes all trends in the M-values over the length of the multipart - GetMMonotonicity](ProSnippets-GeometryEngine#get-a-combination-of-monotonicity-values-that-describes-all-trends-in-the-m-values-over-the-length-of-the-multipart---getmmonotonicity)<br>
+* [Generates M-values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
+* [Determine if all the M-values are numbers - IsMSimple](ProSnippets-GeometryEngine#determine-if-all-the-m-values-are-numbers---ismsimple)<br>
+* [Multiply all M-values by a factor - MultiplyMs](ProSnippets-GeometryEngine#multiply-all-m-values-by-a-factor---multiplyms)<br>
+* [Add an offset value to each of the M-values - OffsetMs](ProSnippets-GeometryEngine#add-an-offset-value-to-each-of-the-m-values---offsetms)<br>
+* [Reorient a polyine such that all M-values are non-decreasing, if possible - OrientByMs](ProSnippets-GeometryEngine#reorient-a-polyine-such-that-all-m-values-are-non-decreasing-if-possible---orientbyms)<br>
+* [Get the first and last defined M-values in a polyline - QueryFirstLastM](ProSnippets-GeometryEngine#get-the-first-and-last-defined-m-values-in-a-polyline---queryfirstlastm)<br>
+* [Reverse the order of the M-values along a multipart - ReverseMs](ProSnippets-GeometryEngine#reverse-the-order-of-the-m-values-along-a-multipart---reversems)<br>
+* [Set Ms at the beginning and end of the geometry and interpolate M-values between the two values - SetAndInterpolateMsBetween](ProSnippets-GeometryEngine#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
+* [Set the M-values to the cumulative length of the start of the multipart - SetMsAtDistance](ProSnippets-GeometryEngine#set-the-m-values-to-the-cumulative-length-of-the-start-of-the-multipart---setmsatdistance)<br>
+* [Set the M-values of the vertices as scaled and offset distances measured along a polyline - SetMsAsDistance](ProSnippets-GeometryEngine#set-the-m-values-of-the-vertices-as-scaled-and-offset-distances-measured-along-a-polyline---setmsasdistance)<br>
+* [Snap the M-values to the M-precision of the spatial reference - SnapMsToSpatialReference](ProSnippets-GeometryEngine#snap-the-m-values-to-the-m-precision-of-the-spatial-reference---snapmstospatialreference)<br>
+* [Set the M-values of the vertices as scaled and offset M distances measured along a polyline - UpdateAllMsByMs](ProSnippets-GeometryEngine#set-the-m-values-of-the-vertices-as-scaled-and-offset-m-distances-measured-along-a-polyline---updateallmsbyms)<br>
+* [Update M-values along the shortest path between the specified vertices - UpdateMsByDistance](ProSnippets-GeometryEngine#update-m-values-along-the-shortest-path-between-the-specified-vertices---updatemsbydistance)<br>
+* [Update M-values with the interpolation ratio determined by existing M-values and the input M-values - UpdateMsByMs](ProSnippets-GeometryEngine#update-m-values-with-the-interpolation-ratio-determined-by-existing-m-values-and-the-input-m-values---updatemsbyms)<br>
 * [Move a MapPoint](ProSnippets-GeometryEngine#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-GeometryEngine#move-a-z-aware-mappoint)<br>
 * [Move a Polyline](ProSnippets-GeometryEngine#move-a-polyline)<br>
@@ -887,7 +908,9 @@ The following ProSnippets are available:
 * [SideBuffer](ProSnippets-GeometryEngine#sidebuffer)<br>
 * [SideBuffer Many](ProSnippets-GeometryEngine#sidebuffer-many)<br>
 * [Simplify a polygon](ProSnippets-GeometryEngine#simplify-a-polygon)<br>
+* [Get Non Simple Reason](ProSnippets-GeometryEngine#get-non-simple-reason)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-GeometryEngine#simplify-a-polyline-with-intersections-overlaps)<br>
+* [SimplifyOgc](ProSnippets-GeometryEngine#simplifyogc)<br>
 * [Slice a Polygon into equal parts](ProSnippets-GeometryEngine#slice-a-polygon-into-equal-parts)<br>
 * [Split multipart at point](ProSnippets-GeometryEngine#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-GeometryEngine#polygon-touches-another-polygon)<br>
@@ -935,8 +958,11 @@ The following ProSnippets are available:
 
 * [Opening a Connection to a KnowledgeGraph](ProSnippets-KnowledgeGraph#opening-a-connection-to-a-knowledgegraph)<br>
 * [Getting a Connection from a KnowledgeGraphLayer](ProSnippets-KnowledgeGraph#getting-a-connection-from-a-knowledgegraphlayer)<br>
-* [Retrieving FeatureClasses and Definitions](ProSnippets-KnowledgeGraph#retrieving-featureclasses-and-definitions)<br>
-* [Retrieving Tables and Definitions](ProSnippets-KnowledgeGraph#retrieving-tables-and-definitions)<br>
+* [Retrieving GDB FeatureClasses and Definitions](ProSnippets-KnowledgeGraph#retrieving-gdb-featureclasses-and-definitions)<br>
+* [Retrieving GDB Tables and Definitions](ProSnippets-KnowledgeGraph#retrieving-gdb-tables-and-definitions)<br>
+* [Get service Uri from KG datastore](ProSnippets-KnowledgeGraph#get-service-uri-from-kg-datastore)<br>
+* [Transform a set of objectIDs to IDs for an entity](ProSnippets-KnowledgeGraph#transform-a-set-of-objectids-to-ids-for-an-entity)<br>
+* [Transform a set of IDs to objectIDs for an entity](ProSnippets-KnowledgeGraph#transform-a-set-of-ids-to-objectids-for-an-entity)<br>
 
 #### [KnowledgeGraph Graph Data Model](ProSnippets-KnowledgeGraph#knowledgegraph-graph-data-model)
 
@@ -948,15 +974,58 @@ The following ProSnippets are available:
 * [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
 * [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
 * [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
+* [Check Whether A Graph Type has a Spatial Property](ProSnippets-KnowledgeGraph#check-whether-a-graph-type-has-a-spatial-property)<br>
 * [Get KnowledgeGraph Relationship Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-relationship-types)<br>
+* [Get All KnowledgeGraph Graph Types](ProSnippets-KnowledgeGraph#get-all-knowledgegraph-graph-types)<br>
+
+#### [KnowledgeGraphLayer Creation with Maps](ProSnippets-KnowledgeGraph#knowledgegraphlayer-creation-with-maps)
+
+* [Create a KG Layer containing all Entity and Relate types](ProSnippets-KnowledgeGraph#create-a-kg-layer-containing-all-entity-and-relate-types)<br>
+* [Create a KG Layer containing a subset of Entity and Relate types](ProSnippets-KnowledgeGraph#create-a-kg-layer-containing-a-subset-of-entity-and-relate-types)<br>
+* [Using LayerFactory.Instance.CanCreateLayer with KG Create Layer Params](ProSnippets-KnowledgeGraph#using-layerfactoryinstancecancreatelayer-with-kg-create-layer-params)<br>
+
+#### [KnowledgeGraph Layer](ProSnippets-KnowledgeGraph#knowledgegraph-layer)
+
+* [Get and Set a KG Layer IDSet](ProSnippets-KnowledgeGraph#get-and-set-a-kg-layer-idset)<br>
+* [Is a dataset part of a Knowledge Graph](ProSnippets-KnowledgeGraph#is-a-dataset-part-of-a-knowledge-graph)<br>
+* [Get KG Datastore](ProSnippets-KnowledgeGraph#get-kg-datastore)<br>
+* [Get KG Service uri](ProSnippets-KnowledgeGraph#get-kg-service-uri)<br>
+* [SubLayers of a KnowledgeGraph Layer](ProSnippets-KnowledgeGraph#sublayers-of-a-knowledgegraph-layer)<br>
+* [Create a LinkChart from a subset of an existing LinkChart IDSet](ProSnippets-KnowledgeGraph#create-a-linkchart-from-a-subset-of-an-existing-linkchart-idset)<br>
 
 #### [Graph Query and Text Search](ProSnippets-KnowledgeGraph#graph-query-and-text-search)
 
 * [Submit a Graph Query](ProSnippets-KnowledgeGraph#submit-a-graph-query)<br>
 * [Submit a Text Search](ProSnippets-KnowledgeGraph#submit-a-text-search)<br>
+* [Convert an Open Cypher Query Result to a Selection](ProSnippets-KnowledgeGraph#convert-an-open-cypher-query-result-to-a-selection)<br>
+* [Use Bind Parameters with an Open Cypher Query](ProSnippets-KnowledgeGraph#use-bind-parameters-with-an-open-cypher-query)<br>
+* [Use Bind Parameters with an Open Cypher Query2](ProSnippets-KnowledgeGraph#use-bind-parameters-with-an-open-cypher-query2)<br>
 * [Call WaitForRowsAsync With Cancellation](ProSnippets-KnowledgeGraph#call-waitforrowsasync-with-cancellation)<br>
 * [Process a KnowledgeGraphRow Value](ProSnippets-KnowledgeGraph#process-a-knowledgegraphrow-value)<br>
- 
+
+#### [Link Charts](ProSnippets-KnowledgeGraph#link-charts)
+
+* [Find link chart project items](ProSnippets-KnowledgeGraph#find-link-chart-project-items)<br>
+* [Find link chart map by name](ProSnippets-KnowledgeGraph#find-link-chart-map-by-name)<br>
+* [Does Active MapView contain a link chart map](ProSnippets-KnowledgeGraph#does-active-mapview-contain-a-link-chart-map)<br>
+* [Find Link Chart from Map panes](ProSnippets-KnowledgeGraph#find-link-chart-from-map-panes)<br>
+* [Get and set the link chart layout](ProSnippets-KnowledgeGraph#get-and-set-the-link-chart-layout)<br>
+
+#### [Create and Append to Link Charts](ProSnippets-KnowledgeGraph#create-and-append-to-link-charts)
+
+* [Create a Link Chart Containing All Records for a KG](ProSnippets-KnowledgeGraph#create-a-link-chart-containing-all-records-for-a-kg)<br>
+* [Create a Link Chart With an Empty KG Layer](ProSnippets-KnowledgeGraph#create-a-link-chart-with-an-empty-kg-layer)<br>
+* [Create a link chart with all the entities of the Knowledge Graph](ProSnippets-KnowledgeGraph#create-a-link-chart-with-all-the-entities-of-the-knowledge-graph)<br>
+* [Create a Link Chart from a query](ProSnippets-KnowledgeGraph#create-a-link-chart-from-a-query)<br>
+* [Create a link chart based on a template link chart](ProSnippets-KnowledgeGraph#create-a-link-chart-based-on-a-template-link-chart)<br>
+* [Checking KnowledgeGraphLayerException](ProSnippets-KnowledgeGraph#checking-knowledgegraphlayerexception)<br>
+* [Append to Link Chart](ProSnippets-KnowledgeGraph#append-to-link-chart)<br>
+
+#### [ID Sets](ProSnippets-KnowledgeGraph#id-sets)
+
+* [Get the ID Set of a KG layer](ProSnippets-KnowledgeGraph#get-the-id-set-of-a-kg-layer)<br>
+* [Create an ID set from a SelectionSet](ProSnippets-KnowledgeGraph#create-an-id-set-from-a-selectionset)<br>
+
 <!--
 ### GraphicsLayers Snippets
 -->
@@ -1244,7 +1313,7 @@ The following ProSnippets are available:
 <!--
 ### MapAuthoring Snippets
 -->
-マップ オーサリング スニペット
+### マップ オーサリング スニペット
 
 #### [Maps](ProSnippets-MapAuthoring#maps)
 
@@ -1323,6 +1392,7 @@ The following ProSnippets are available:
 * [Count the features selected on a layer](ProSnippets-MapAuthoring#count-the-features-selected-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
+* [Set Elevation Mode for a layer](ProSnippets-MapAuthoring#set-elevation-mode-for-a-layer)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
 * [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
@@ -1356,11 +1426,6 @@ The following ProSnippets are available:
 * [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
 * [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
 * [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
-
-#### [Arcade](ProSnippets-MapAuthoring#arcade)
-
-* [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
-* [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
 
 #### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
 
@@ -1903,6 +1968,10 @@ The following ProSnippets are available:
 * [Fetch a named trace configuration by name](ProSnippets-UtilityNetwork#fetch-a-named-trace-configuration-by-name)<br>
 * [Fetch named trace configurations from a utility network layer](ProSnippets-UtilityNetwork#fetch-named-trace-configurations-from-a-utility-network-layer)<br>
 * [Trace a utility network using a named trace configuration](ProSnippets-UtilityNetwork#trace-a-utility-network-using-a-named-trace-configuration)<br>
+* [Trace a utility network with the digitized direction](ProSnippets-UtilityNetwork#trace-a-utility-network-with-the-digitized-direction)<br>
+* [Export a utility network trace as a JSON file](ProSnippets-UtilityNetwork#export-a-utility-network-trace-as-a-json-file)<br>
+* [Fetch features and network attributes from a utility network during trace](ProSnippets-UtilityNetwork#fetch-features-and-network-attributes-from-a-utility-network-during-trace)<br>
+* [Get selected features from a list of elements](ProSnippets-UtilityNetwork#get-selected-features-from-a-list-of-elements)<br>
 
 #### [Network Diagrams](ProSnippets-UtilityNetwork#network-diagrams)
 
@@ -2115,7 +2184,9 @@ The following ProSnippets are available:
 * [Stop specific running steps on a job](ProSnippets-WorkflowManager#how-to-stop-specific-running-steps-on-a-job)<br>
 * [Finish steps on a job](ProSnippets-WorkflowManager#how-to-finish-steps-on-a-job)<br>
 * [Finish specific steps on a job](ProSnippets-WorkflowManager#how-to-finish-specific-steps-on-a-job)<br>
- 
+* [Subscribe to a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-subscribe-to-a-workflow-connection-changed-event)<br>
+* [Unsubscribe from a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-unsubscribe-from-a-workflow-connection-changed-event)<br>
+
 #### WorkflowManager-WorkflowManagerClassic Snippets
 * [Get managers objects](ProSnippets-WorkflowManagerClassic#how-to-get-managers-objects)<br>
 * [Get groups](ProSnippets-WorkflowManagerClassic#how-to-get-groups)<br>

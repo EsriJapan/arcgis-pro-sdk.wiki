@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -126,13 +126,17 @@ Visual Studio: 2022
 At 3.0, ArcGIS Pro moved to .NET **6**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is a breaking release change meaning that:
   * Addins, configurations, plugin datasources, and core host applications compiled on version 2.x of Pro will not **work** with Pro 3.0 or better
   * The public APIs (of Pro) are subject to **_change_**
-  * The major version increment of Pro is changing from 2.x to 3.x. -->
+  * The major version increment of Pro is changing from 2.x to 3.x. 
+  
+  Note: At ArcGIS Pro **3.3**, Pro moved to .NET 8 from .NET 6. If you are migrating from Pro 2.x at ArcGIS Pro 3.3+, then, generally speaking, substitute .NET **8** for occurrences of .NET 6 within the procedures described in this document.-->
 ## 概要
 
 ArcGIS Pro は 3.0 で、.NET **6** に移行しました。これは Microsoft の最新バージョンの .NET (旧称「.NET Core」) であり、長期サポート (LTS) が適用されます。これは、次のことを意味する重大なリリース変更です。
   * Pro のバージョン 2.x でコンパイルされたアドイン、構成、プラグイン データソース、およびコアホスト アプリケーションは、Pro 3.0 以降では **動作しません**。
   * パブリック API (Pro の) は **_change_** の対象となります。
   * Pro のメジャー バージョンのインクリメントは 2.x から 3.x に変更されます。
+
+注: ArcGIS Pro **3.3** で Pro は .NET 6 から .NET 8 に移行しました。ArcGIS Pro 3.3 以降 で Pro 2.x から移行する場合は、一般的に、このドキュメントに記載されている手順内で .NET 6 の代わりに .NET **8** を使用してください。
 
 <!-- ### Pro Document Version Change
 
@@ -333,14 +337,15 @@ Addins and configurations created prior to 3.0 will have a `desktopVersion` valu
 
 Refer to [Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for more information on versioning. 
 
-At 3.0 or better, the 2.x `<AddIn language="CLR4.X.X" ...>` attribute in the Config.xml must be changed to `CLR:PluginDS`. The conversion utility will make this change automatically to the Config.xml, otherwise the change must be made by hand.-->
+Additionally, if you are using the Pro Migrate Project utility to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: -->
 #### Config.daml の desktopVersion と Config.xml の version 属性
 
 3.0 より前に作成されたアドインと構成では、Config.daml の「desktopVersion」値が 2.9 以下になります。3.0 より前に作成されたプラグイン データソースには、2.9 以下の Config.xml の `<Target ...>` 要素に `version` 属性があります。変換ユーティリティは、Config.daml `desktopVersion` および Config.xml `version` (プラグイン データソース用) を 3.x に変更します。それ以外の場合、これらの変更は手動で行う必要があります。
 
 バージョン管理の詳細については、[Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) を参照してください。
 
-3.0以上では、Config.xml の 2.x の `<AddIn language="CLR4.X.X" ...>` 属性を `CLR:PluginDS` に変更する必要があります。変換ユーティリティはこの変更を Config.xml に対して自動的に行います。
+さらに、Pro Migrate Project ユーティリティを使用して 2.x アドインを **3.2** に移行する場合、config.daml の dekstopVersion 属性が正しく設定されていない可能性があります。3.2 では、移行ツールが dekstopVersion 属性にビルド番号を 2 回書き込んでいる可能性があります。例えば、以下のスニペットでは、`desktopVersion` 属性のビルド番号が `3.2.0.49743` であるべきところ、`3.2.0.49743.49743` と重複していることに注意してください。
+
 
 ```xml
 <AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
@@ -577,7 +582,6 @@ Note: There may be other changes required, not strictly API (breaking) changes, 
 Breaking changes related to the switch to .NET 6 are relatively minor however there are still some breaking changes that may affect you. For example, 3rd party User Controls or 3rd party libraries that use an API or technology that isn't available in .NET will need to be switched to a .NET equivalent control or library. APIs that were not ported, by Microsoft, to .NET because they relied on Windows-specific technology include the Windows registry and GDI+ (eg `System.Drawing`). For a complete list, reference the [Microsoft Breaking changes in .NET 6](https://docs.microsoft.com/en-us/dotnet/core/compatibility/6.0).  -->
 ### .NET 6
 
-Breaking changes related to the switch to .NET 6 are relatively minor however there are still some breaking changes that may affect you. For example, 3rd party User Controls or 3rd party libraries that use an API or technology that isn't available in .NET will need to be switched to a .NET equivalent control or library. APIs that were not ported, by Microsoft, to .NET because they relied on Windows-specific technology include the Windows registry and GDI+ (eg `System.Drawing`). For a complete list, reference the [Microsoft Breaking changes in .NET 6](https://docs.microsoft.com/ja-jp/dotnet/core/compatibility/6.0).
 .NET 6 への切り替えに関連する重大な変更は比較的軽微ですが、影響を受ける可能性のある重大な変更がいくつか残っています。例えば、.NET で利用できない API またはテクノロジを使用するサード パーティのユーザー コントロールまたはサード パーティのライブラリは、.NET の同等のコントロールまたはライブラリに切り替える必要があります。Windows 固有のテクノロジに依存していたため、Microsoft によって .NET に移植されなかった API には、Windows レジストリと GDI+ (例えば、`System.Drawing`) が含まれます。完全なリストについては、[.NET 6 における Microsoft の破壊的変更](https://docs.microsoft.com/ja-jp/dotnet/core/compatibility/6.0) を参照してください。
 
 <!-- #### Microsoft Windows Compatibility Pack
@@ -656,7 +660,7 @@ There are also changes related to the ArcGIS Pro CIM persistence model changing 
 
 Beyond the information provided in this migration guide, addin developers may find it useful to consult the [Pro SDK Community Samples](https://github.com/esri/arcgis-pro-sdk-community-samples) as well as the [Pro Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) all of which have been converted to 3.x. 
 
-The [What's New for Developers at 3.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) in the API reference contains the **complete** listing of all API changes that occurred at 3.0. -->
+The [What's New for Developers at 3.0](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference contains the **complete** listing of all API changes that occurred at 3.0. -->
 ### その他のリソース
  
 この移行ガイドで提供される情報以外にも、アドイン開発者は [Pro SDK Community Samples](https://github.com/esri/arcgis-pro-sdk-community-samples) や [Pro Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) を参照すると便利です。これらはすべて 3.x に変換されています。

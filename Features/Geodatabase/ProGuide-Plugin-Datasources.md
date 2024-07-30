@@ -3,8 +3,8 @@ Language:      C# 7.2
 Subject:       Plugin Datasource
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -22,7 +22,7 @@ Open visual studio. Open the SimplePointPlugin.sln downloaded from the Pro SDK c
 
 SimplePointPlugin uses the `Microsoft.VisualBasic.FileIO.TextFieldParser` to parse the csv and the "*RBush*" spatial index NuGet. Feel free to substitute different libraries for parsing csv files and/or spatial indexing. If the RBush NuGet does not automatically download then you will need to download and install it manually via the NuGet Package Manager in Visual Studio. Install the latest stable version of "*RBush*" (2.0.46 at this time of writing).
 
-![plugin1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/plugin1.png "RBush Nuget")
+![plugin1.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin1.png "RBush Nuget")
 
 Save the project.
 
@@ -38,7 +38,7 @@ Notice that the SimplePointPlugin project contains 3 source files (4 if you incl
 
 Note: To create a new Plugin Datasource project, run the 'ArcGIS Pro Plugin Datasource" project template installed with the 2.3+ Pro SDK.
 
-![plugin2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/plugin2.png "New Plugin datasource template")
+![plugin2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin2.png "New Plugin datasource template")
 
 **Step 3**
 
@@ -319,7 +319,7 @@ public class ProPluginCursorTemplate : PluginCursorTemplate {
 Your completed plugin datasource can be deployed to client machines using the same approach as an addin (in Pro, plugin data sources _are_ addins). Double click the .esriPlugin archive to have `RegisterAddin.exe` install it to your default user folder. Similarly, plugin datasources can be copied to well-known folders (again, same as "regular" Pro addins). More detail on the structure of a plugin datasource can be found in the Framework ProConcepts guide in the [Plugin datasource](ProConcepts-Framework#plugin-datasource) section.
 
 
-![RegisterAddin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/RegisterAddin.png)
+![RegisterAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/RegisterAddin.png)
 
 
 Note: Installed plugin datasources are not listed in the Addin Manager tab on the backstage of Pro.

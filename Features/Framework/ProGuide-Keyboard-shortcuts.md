@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -19,6 +19,7 @@ This guide introduces keyboard shortcuts and demonstrates how to enhance your ad
  * ProGuide Steps - [Create a Shortcut for a Button Control](#create-a-shortcut-for-a-button-control)
  * ProGuide Steps - [Create a Shortcut for a Menu or Dockpane](#create-a-shortcut-for-a-menu-or-dockpane)
  * ProGuide Steps - [Create a Global Accelerator](#create-a-global-accelerator)
+ * [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
 
 ### Shortcuts and Accelerators
 
@@ -188,3 +189,7 @@ Modify Config.daml to include the following DAML elements. Simply add an `<accel
 Rebuild the add-in, start ArcGIS Pro, and press F12 to check if the Global Accelerator is registered in the Keyboard Shortcut dialog. It should appear in the Global group.
 
 ![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialogCustom2.png)
+
+### Bypassing Pro Shortcut Key Filtering on Dockpanes
+
+Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. This may be useful if Pro's global shortcut filtering is intefering with the keypress handling of an embedded control, when it gets focus, on your custom dockpane. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.

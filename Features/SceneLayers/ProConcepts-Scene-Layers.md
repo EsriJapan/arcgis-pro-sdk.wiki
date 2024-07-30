@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -67,7 +67,7 @@ Pro scene layer model objects derive either directly from `Layer` (PointCloudSce
 
 Given the heterogeneous nature of scene layers and the single inheritance hierarchy model of .NET, the Pro API uses an _interface_ `ISceneLayerInfo` &#40;[ISceneLayerInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26343.html)&#41; rather than a common base class to identify the methods and properties common across all scene layer model types.
 
-![scene-layer1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/scene-layer1.png)
+![scene-layer1.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/scene-layer1.png)
 
 ### Publishing Workflows  
 I3S scene services can be created by [publishing](http://enterprise.arcgis.com/en/portal/latest/use/publish-scenes.htm)* a layer containing the relevant 3D data. Depending on the scene layer type and the capabilities the layer needs to provide you have the following publishing option:  
@@ -147,7 +147,7 @@ In this example, a Uri to a Building scene service is passed to LayerFactory:
 
 The BuildingSceneLayer can be considered as the _entire_ building whereas the `BuildingDisciplineSceneLayer` are sublayers (of the BuildingScenelayer) representing each of the individual disciplines (architectural, structural, MEP, etc) that are contained within the building. The layer-sublayer hierarchy of a typical BuildingSceneLayer is shown below:
 
-![scene-layer2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/scene-layer2.png "Building Scene Layer TOC")
+![scene-layer2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/scene-layer2.png "Building Scene Layer TOC")
 
 Notice the two sublayers "Overview" and "Full Model" contained within the BuildingSceneLayer. For display performance optimization, the BuildingSceneLayer contains a `FeatureSceneLayer` sublayer called "Overview" which renders the building exterior shell. The individual disciplines that provide the details of the building are contained within a BuildingDisciplineSceneLayer sublayer called "Full Model". When the "Full Model" layer is expanded in the TOC, it reveals child BuildingDisciplineSceneLayers for each of the disciplines that were extracted from the source revit data file. 
 
@@ -245,7 +245,7 @@ Using filters allows different aspects of a building's composition, properties, 
 
 The following shows the result of the filter applied:
 
-![BeforeAndAfter.jpg](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/BeforeAndAfter.png)
+![BeforeAndAfter.jpg](https://Esri.github.io/arcgis-pro-sdk/images/Common/BeforeAndAfter.png)
 
 The given collection of filters for a `BuildingSceneLayer` can be accessed and manipulated through Get, Set, and Remove filter methods. Each filter definition, within the collection of filters for the layer, has its own unique filter id. The filter id is assigned when the filter is first created. Getting, setting, and removing various filters on a BuildingSceneLayer via the API are illustrated below:
 
@@ -313,7 +313,7 @@ Consult [Publish from an ArcGIS Pro scene](http://enterprise.arcgis.com/en/porta
 
 When a scene layer is created, its attributes are added to an internal cache. Cached attributes are used by scene layers to support popups, renderers, filters, and query definitions. However, when a web scene layer is published as a scene layer with an associated feature layer, the scene layer gets access to not just the _cached_ attributes but to the attributes (stored in the feature dataset) for search and select. 
 
-![cached-attributes.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/cached-attributes.png)
+![cached-attributes.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/cached-attributes.png)
 
 Access to the feature dataset attributes in the geodatabase is enabled via an underlying feature service that is created on the feature dataset when it is published. The feature service is associated with the feature scene layer. When an associated feature service is present on the feature scene layer, the scene layer can support complex attribute and spatial queries via `Search` and `Select` API methods - both of which can be used to access row cursors to iterate over selected feature rows. Editing is also supported by the associated feature service assuming that editing was enabled when the web layer was published (via the web scene layer publishing pane "Configuration" tab). 
 
@@ -470,7 +470,7 @@ Classification codes are used to define the type of surface, or surfaces, that r
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered 
 (eg tops of trees or buildings) and the last returns with the lowest objects encountered (e.g. the ground). The return value is stored within the point cloud in its `RETURNS` field.
  
- ![pcl-return-filter.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
+ ![pcl-return-filter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
 
 The return values that can be specified are represented as `PointCloudReturnType` enums. The available values are: 
 

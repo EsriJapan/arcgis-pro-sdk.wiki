@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -2818,7 +2818,6 @@ material.TextureResource = tr;
 ```cs
 // <summary>
 // This method gets the material texture image of a multipatch.
-// This method must be called on the MCT. Use QueuedTask.Run.
 // </summary>
 // <param name="multipatch">The input multipatch.</param>
 // <param name="patchIndex">The index of the patch (part) for which to get the material texture.</param>
@@ -2870,7 +2869,6 @@ public void DoSomethingWithNormalCoordinate(Multipatch multipatch, int patchInde
 ```cs
 // <summary>
 // This method gets the normal coordinate of a multipatch and does something with it.
-// This method must be called on the MCT. Use QueuedTask.Run.
 // </summary>
 // <param name="multipatch">The input multipatch.</param>
 public void DoSomethingWithNormalCoordinates(Multipatch multipatch)

@@ -3,7 +3,7 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
+Date:          04/04/2024
 ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```

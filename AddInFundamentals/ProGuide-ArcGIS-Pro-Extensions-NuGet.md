@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 #### ArcGIS Pro Extensions30 NuGet
@@ -33,12 +33,12 @@ ArcGIS Pro Extensions30 NuGet ([Esri.ArcGISPro.Extensions30](https://www.nuget.o
 
 -->
 
-* [イントロダクション](#イントロダクション)
-* [要件](#要件)
-* [インストール手順](#インストール手順)
-  * [ビルドサーバーでのアドインの署名](#ビルドサーバーでのアドインの署名)
-* [ArcGIS Pro Extensions NuGet30 の使用](#arcgis-pro-extensions-nuget30-の使用)
-* [ArcGIS Pro Extensions NuGet の利点](#arcgis-pro-extensions-nuget-の利点)
+- [イントロダクション](#イントロダクション)
+- [要件](#要件)
+- [インストール手順](#インストール手順)
+  - [ビルドサーバーでのアドインの署名](#ビルドサーバーでのアドインの署名)
+- [ArcGIS Pro Extensions30 NuGet の使用](#arcgis-pro-extensions30-nuget-の使用)
+- [ArcGIS Pro Extensions NuGet の利点](#arcgis-pro-extensions-nuget-の利点)
 ***
 
 <!--

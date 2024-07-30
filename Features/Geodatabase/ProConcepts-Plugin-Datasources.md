@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Plugin Datasources
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022  
 ```  
   
@@ -43,7 +43,7 @@ To understand how Plugin Datasources work, it first makes sense to understand ho
  * The user can then iterate through a *cursor*, returning *rows*
  
  
-![data-access-concepts.jpg](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/data-access-concepts.jpg "Data Access Concepts")
+![data-access-concepts.jpg](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/data-access-concepts.jpg "Data Access Concepts")
  
  
  It helps to illustrate this with a specific example. When you use a client-server geodatabase such as Oracle, SQL Server, or Postgres, you use the following objects.
@@ -55,7 +55,7 @@ To understand how Plugin Datasources work, it first makes sense to understand ho
  * Iterate through the cursor using [`MoveNext()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7628.html) and [`Current`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7629.html), which returns a [`Row`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html)
  
  
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/enterprise-geodatabase-data-access.jpg "Enterprise Geodatabase Data Access")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/enterprise-geodatabase-data-access.jpg "Enterprise Geodatabase Data Access")
 
 
 Plugin Datasources follow the exact same pattern.  In this case, the framework provides a set of high-level objects.
@@ -67,7 +67,7 @@ Plugin Datasources follow the exact same pattern.  In this case, the framework p
  * Iterate through the cursor using [`MoveNext()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7628.html) and [`Current`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7629.html), which returns a [`Row`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html)
  
  
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/plugin-datasource-data-access.jpg "Plugin Datasource Data Access")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/plugin-datasource-data-access.jpg "Plugin Datasource Data Access")
  
 The next section explores how a custom data source plugs into this framework.
 
@@ -76,7 +76,7 @@ The next section explores how a custom data source plugs into this framework.
  
 The Plugin Datasource framework supports arbitrary data formats by allowing developers to implement core pieces of the datastore, table, and row cursor classes.  Developers implement these core pieces by creating classes that inherit from [PluginDatasourceTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21975.html), [PluginTableTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22017.html), and [PluginCursorTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21960.html), respectively.  (The classes are named with the *Template* suffix because they implement the *Template Method Design Pattern* originally documented in the classic [Design Patterns](https://www.pearson.com/us/higher-education/program/Gamma-Design-Patterns-Elements-of-Reusable-Object-Oriented-Software/PGM14333.html) software engineering text.) The framework provides the general algorithms that allow Pro access to the data; the template classes allow custom code to fill in (or plug in) the details of the implementation.
  
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/plugin-datasource-components.jpg "Plugin Datasource Components")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/plugin-datasource-components.jpg "Plugin Datasource Components")
  
 These three user-created classes are described in the sections that follow.  These sections describe the different classes and methods that must be implemented.  For a step-by-step example of creating a plugin datasource, see the [Pro Guide Plugin Datasources](ProGuide-Plugin-Datasources).
  

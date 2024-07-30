@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023  
-ArcGIS Pro:    3.2  
+Date:          04/04/2024  
+ArcGIS Pro:    3.3  
 Visual Studio: 2022
  ```
 
@@ -360,7 +360,7 @@ Download options control where content being downloaded from online or staged fo
 
 For example, take the Unpacking settings for "Other Packages and Files". There are three:
 
-![unpack-other-location.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
+![unpack-other-location.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
 
  * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
  * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
@@ -1374,7 +1374,7 @@ To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filt
 
 Filters can be combined with other filters to build your own composites. Composite filters show up as multiple entries in the Open and Save ItemDialogs filter combos - with each entry representing an individual filter contained within the overall composite. For example, the screenshot below shows the names of the individual filters comprising the `esri_browseDialogFilters_composite_addToMap` filter - identified by the `ItemFilters.composite_addToMap` member (and used in the example above):
 
- ![OpenItemDialogCombo](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
+ ![OpenItemDialogCombo](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
 
 To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
 
@@ -1398,7 +1398,7 @@ To create a composite filter, add each individual filter to be used in the compo
 
 Notice that the names of both the filters show up in the browse dialog:
 
-![compositeFilter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
+![compositeFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
 
 #### Customizing Filters By Type ID
 
@@ -1419,7 +1419,7 @@ Content types can be added or removed to an existing filter via the `BrowseProje
 
 Notice this is a single filter for both .lyr and .lyrx files and not a composite as before:
 
-  ![BrowseFilterNamedDAMLParameter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
+  ![BrowseFilterNamedDAMLParameter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
 
 
 Type ids can also be used in-lieu of predefined filters to create your own custom browse experience from scratch. In the following example, the filter is configured to browse only for polygon features. Notice the use of `BrowseProjectFilter.AddCanBeTypeId("fgdb_fc_polygon")` to specify just polygon feature classes as the filtered type to be shown in the dialog:
@@ -1440,7 +1440,7 @@ Type ids can also be used in-lieu of predefined filters to create your own custo
 ```
 <br/>
 
- ![BrowseFilterPolygonsOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
+ ![BrowseFilterPolygonsOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
 
 
 You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27540.html) and [AddDontBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27542.html) respectively.
@@ -1471,7 +1471,7 @@ Use of flags is **not** mutually exclusive from the use of type ids. In fact, Fl
 ```
 <br/>
 
- ![BrowseFilterNoPolygons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
+ ![BrowseFilterNoPolygons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
 
 #### Browse Places
 
@@ -1513,7 +1513,7 @@ In this example, the Project browse place is limited to showing just the Folders
 ```
 <br/>
 
- ![BrowsePlacesCustomized](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
+ ![BrowsePlacesCustomized](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
 
 Note: The complete list of project containers can be found in the [Public Containers](#public-containers) table in this document.
 
@@ -1575,7 +1575,7 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 ```
 <br/>
 	
-![LineFCOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
+![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
 An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.
 
@@ -1585,7 +1585,7 @@ An example of creating a custom filter to display your own custom items can be f
 ### Sign On
 The [Sign On Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10007.html) is a UI component similar to the core sign on UI at the top right of the the ArcGIS Pro application. Use this control within an Add-in or Configuration to allow users to sign into ArcGIS Online or a portal.  If the user is already signed-in, user details are displayed. 
 
-![SignOnControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
+![SignOnControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
 
 Add the control to a view 
 ```xaml
@@ -1641,7 +1641,7 @@ The list of recent and pinned projects can be retrieved by the read-only depende
 
 The [SelectedProjectChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14324.html) event fires when a project is selected, allowing you to specify a custom action.  Typically this would be opening the selected project, but allows other actions to be specified. 
 
-![RecentProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
+![RecentProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
 
 A configuration using the RecentProjectsControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
 
@@ -1662,7 +1662,7 @@ The list of recent and pinned templates can be retrieved by the read-only depend
 
 The [SelectedTemplateChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14356.html) event fires when a template is selected, allowing you to specify a custom action.  Typically this would be opening a project with the specified template, but allows other actions to be specified. 
 
-![RecentTemplates](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
+![RecentTemplates](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
 
 A configuration using the RecentTemplatesControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
 

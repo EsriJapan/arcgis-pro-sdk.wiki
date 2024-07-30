@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -47,7 +47,7 @@ The config.daml should look like the following
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open the 'Interacting with Maps' project from the Community Samples Data you previously downloaded.  Validate the UI on the ArcGIS Pro ribbon. 
 
-![templatesRibbon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_Ribbon_1.png "Ribbon")
+![templatesRibbon](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_Ribbon_1.png "Ribbon")
 
 Close ArcGIS Pro and return to Visual Studio. 
 
@@ -167,7 +167,7 @@ Finally, it is also VERY important to check the **AutoGenerateFeatureTemplates**
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the 'Interacting with Maps' project.  Ensure the Fire Stations layer is visible and open the Create Features window (the button is available from the Edit tab).  Navigate to the Add-In tab and click the Create Template with CIM button.  A new template is created in the Create Features window. Verify the properties of the template by right clicking on the template and choosing Properties and checking the General, Tools and Attributes pages. 
 
-![CIMTemplate](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_NewCIMTemplate.png "CIM Template")
+![CIMTemplate](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_NewCIMTemplate.png "CIM Template")
 
 Close ArcGIS Pro and return to Visual Studio. 
 
@@ -222,7 +222,7 @@ In this example, use the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sd
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the 'Interacting with Maps' project.  Ensure the Fire Stations layer is visible and open the Create Features window.  Navigate to the Add-In tab and click the Create Template with Extension button.  A new template is created in the Create Features window.  Verify the properties of the template. 
 
-![ExtensionTemplate](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_NewExtensionTemplate.png "Extension Template")
+![ExtensionTemplate](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_NewExtensionTemplate.png "Extension Template")
 
 Close ArcGIS Pro and return to Visual Studio. 
 
@@ -543,7 +543,7 @@ Start by retrieving the relevant layers from the active MapView.  Then retrieve 
 
 Debug and start ArcGIS Pro opening the previous project.  Click the Create Group Template with CIM button. A new group template will be added to the Create Features window.  
 
-![templatesGroupTemplate](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_GroupTemplate.png "Group Template")
+![templatesGroupTemplate](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_GroupTemplate.png "Group Template")
 
 Verify the properties of the group template.  Activate the template and sketch a polygon.  Verify that a fire station and police station feature is created along with the precinct polygon feature.  Close ArcGIS Pro and return to Visual Studio.
 

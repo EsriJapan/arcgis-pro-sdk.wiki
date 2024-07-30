@@ -8,8 +8,8 @@ Language:      C#
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -38,15 +38,17 @@ This topic walks you through the procedure for configuring your app to run ArcGI
    * Named User License --and--
      * Either:
      * Check the Authorize ArcGIS Pro to work offline check box on the Backstage tab --or--
-     * Check the Sign me in automatically check box on the ArcGIS Sign In pop-up.
+     * Check the Sign me in automatically check box on the ArcGIS Sign In pop-up.     
+
+**Note:** If you are using Single Use or Concurrent Use license mechanisms, you can configure Pro's licensing without a user interface (UI) by running the ArcGIS Pro setup program using Windows Installer command line parameters. Refer to the [Install ArcGIS Pro silently](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-installation-administration.htm) documentation to configure Single Use or Concurrent use licenses for an un-attended option.
 
 **Backstage** Authorize ArcGIS Pro to work offline
 
-![Licensing options dialog](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-license.png)
+![Licensing options dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-license.png)
 
 **ArcGIS Sign In** Sign me in automatically (for Named User License)
 
-![Sign me in automatically](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-signon.png)
+![Sign me in automatically](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-signon.png)
 
 ### Host.Initialize
 
@@ -57,11 +59,11 @@ In Visual Studio, create a new console application. Add references to the follow
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 
-![Visual Studio Build Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-vs2022.png)
+![Visual Studio Build Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-vs2022.png)
 
 In your code, add the ```[STAThread]``` attribute above the console's static ```Main(string[] args)``` method. The presence of the ```STAThread``` attribute forces the application's primary thread to initialize as an STA thread the first time the application does any interoperability work with COM (for example, via the first call to a type in ArcGIS.Core.dll).
 
-![STAThread](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
+![STAThread](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
 
 Initialize the ```Host``` class before accessing any types within the ArcGIS.Core assembly. To initialize the ```Host``` class, call its static ```Initialize``` method:
 

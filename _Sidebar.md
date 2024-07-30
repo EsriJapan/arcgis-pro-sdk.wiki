@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK (_ja)](#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.2 (_ja)](#32-での開発者向けの新機能)
+* [What's New for Developers at 3.3 (_ja)](#33-での開発者向けの新機能)
 * [Installing ArcGIS Pro SDK for .NET (_ja)](#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](#リリースノート)
 * [Resources (_ja)](#開発リソース)
@@ -18,6 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
 
 * [ProConcepts: 3.0 Migration Guide (_ja)](ProConcepts-3.0-Migration-Guide)
+* [ProGuide: .NET 8 Upgrade (_ja)](ProGuide-NET-8-Upgrade)
 
 --------------------------
 
@@ -34,11 +35,13 @@
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
+* [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
 * [ProGuide: Installation and Upgrade (_ja)](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in (_ja)](ProGuide-Build-Your-First-Add-in)
+* [ProGuide: ArcGIS AllSource Project Template](ProGuide-ArcGIS-AllSource-Project-Template)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
@@ -68,8 +71,15 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+
+-------------------------
+
+### Arcade
+
+* [ProSnippets: Arcade](ProSnippets-Arcade)
+* [ProConcepts: Arcade](ProConcepts-Arcade)
 
 -------------------------
 
@@ -119,6 +129,10 @@
 * [ProConcepts: Geodatabase (_ja)](ProConcepts-Geodatabase)
 * [ProConcepts: DDL (_ja)](ProConcepts-DDL)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst Data**
+* [ProSnippets: 3D Analyst Data](ProSnippets-3D-Analyst-Data)
+* [ProConcepts: 3D Analyst Data](ProConcepts-3D-Analyst-Data)
+
 &nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
 
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
@@ -131,7 +145,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -158,6 +172,12 @@
 
 --------------------------
 
+### Knowledge Graph
+* [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
+* [ProConcepts: Knowledge Graph](ProConcepts-Knowledge-Graph)
+
+--------------------------
+
 ### Layouts
 
 * [ProSnippets: Layouts](ProSnippets-Layouts)
@@ -173,6 +193,7 @@
 
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
 * [ProSnippets: Annotation](ProSnippets-Annotation)
+* [ProSnippets: Charts](ProSnippets-Charts)
 * [ProSnippets: Labeling](ProSnippets-Labeling)
 * [ProSnippets: Renderers](ProSnippets-Renderer)
 * [ProSnippets: Symbology](ProSnippets-Symbology)
@@ -183,6 +204,10 @@
 * [ProGuide: Tray buttons](ProGuide-Tray-buttons)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst**
+* [ProSnippets: 3D Analyst Layers](ProSnippets-3D-Analyst-Layers)
+* [ProConcepts: 3D Analyst Layers](ProConcepts-3D-Analyst-Layers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**CIM**
 * [CIM Resources](CIM-Resources)
@@ -227,12 +252,12 @@
 ### Networks
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
-* [Object Model diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+* [Object Model diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -263,6 +288,13 @@
 
 --------------------------
 
+### Workflow Manager Classic
+
+* [ProSnippets: Workflow Manager Classic](ProSnippets-WorkflowManagerClassic)
+* [ProConcepts: Workflow Manager Classic](ProConcepts-Workflow-Manager-Classic)
+
+--------------------------
+
 ### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
@@ -282,4 +314,5 @@
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 * [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [FAQ](FAQ)
+* [Archived ArcGIS Pro API Reference Guides](Archived-ArcGIS-Pro-API-Reference-Guides)
 * [Dev Summit Tech Sessions (_ja)](tech-sessions)

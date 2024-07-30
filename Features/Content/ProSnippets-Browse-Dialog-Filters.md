@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/16/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -141,6 +141,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: FME Workbench Files (FMW)<br/>ID: esri_browseDialogFilters_fmw_files</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_and_mycontent</td></tr>
+<tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_noOpenProject</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_portal</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders_withCloudStorage</td></tr>
 <tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_FrameCamera</td></tr>
@@ -372,6 +373,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Styles (STYLX, WEBSTYLE)<br/>ID: esri_browseDialogFilters_styles</td></tr>
 <tr><td>Name: Web Styles<br/>ID: esri_browseDialogFilters_stylesPortal</td></tr>
 <tr><td>Name: Project Styles<br/>ID: esri_browseDialogFilters_stylesProject</td></tr>
+<tr><td>ID: esri_browseDialogFilters_subtypegroup_layers_and_tables</td></tr>
 <tr><td>Name: Surfaces<br/>ID: esri_browseDialogFilters_surfaces</td></tr>
 <tr><td>Name: Elevation Surfaces (All Types)<br/>ID: esri_browseDialogFilters_surfaces_elevation</td></tr>
 <tr><td>Name: Scalable Vector Graphic (SVG)<br/>ID: esri_browseDialogFilters_svgFiles</td></tr>
@@ -397,6 +399,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Camera Files (CAM, CSV, TXT)<br/>ID: esri_browseDialogFilters_uav_camera_files</td></tr>
 <tr><td>Name: Universal Scene Description Files (USDC)<br/>ID: esri_browseDialogFilters_usdc_file</td></tr>
 <tr><td>Name: Universal Scene Description Files (USDZ)<br/>ID: esri_browseDialogFilters_usdz_file</td></tr>
+<tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_validateSLPK_input_folder</td></tr>
 <tr><td>Name: Variable Lists<br/>ID: esri_browseDialogFilters_variablelistFiles</td></tr>
 <tr><td>Name: Video Files (AVI, MOV)<br/>ID: esri_browseDialogFilters_video_files</td></tr>
 <tr><td>Name: Video Files (AVI)<br/>ID: esri_browseDialogFilters_video_files_avi</td></tr>

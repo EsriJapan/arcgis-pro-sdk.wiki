@@ -153,11 +153,11 @@ Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0 or la
 
 1.x, ALL CAPS:
 
-![ProRibbonOld2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/ProRibbonOld2.png "ALL CAPS TAB captions")
+![ProRibbonOld2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbonOld2.png "ALL CAPS TAB captions")
 
 2.0, Title Case:
 
-![ProRibbon.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/ProRibbon.png "Title Case Tab captions")
+![ProRibbon.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbon.png "Title Case Tab captions")
 
 ### Pro Document Version Change
 
@@ -171,7 +171,7 @@ Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.
 
 Until you have [migrated](#migration-procedure) your add-ins and configurations, attempts to register your .esriAddinX and .proConfigX on a ArcGIS Pro 2.0 machine will fail. `RegisterAddin.exe` will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
 
-![IncompatibleAddin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 Proceeding with the installation will still deploy the archive file to the respective folder but when Pro starts it will not be loaded.
 
@@ -200,7 +200,7 @@ Or:
 
 * Go to the Add-in manager on backstage. Incompatible add-ins that have not been migrated will be shown as disabled. Their status will be listed on the add-in manager tab. For example, here the add-in "CIMViewer.esriAddinX" has not been migrated from version 1.3 and so it did not load.
 
-![Add-inManager.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
+![Add-inManager.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
 
 
 ## Migration Procedure

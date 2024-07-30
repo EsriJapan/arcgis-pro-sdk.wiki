@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Voxel Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -104,7 +104,7 @@ When a voxel layer is added to a scene, assuming its visibility is set to true, 
 
 On the Pro UI, when a voxel layer is selected in the TOC, the "Voxel Layer" tab group is activated which includes an "Appearance" tab. The appearance tab provides a number of different options to configure vertical offset, vertical exaggeration, and various lighting options. These same properties are likewise accessible via the api and are described in this section.
 
-![voxel1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/voxel1.png)
+![voxel1.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/voxel1.png)
 
 &#40;Refer to <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/change-the-appearance-of-a-voxel-layer.htm">Change the appearance of a voxel layer</a> for use of these settings from the Pro UI.&#41;
 
@@ -283,7 +283,7 @@ To delete a slice, retrieve the relevant slice definition and call `volume.Delet
 
 By default, whenever a voxel slice, section, or surface is created - whether via the UI or API - the voxel exploration pane is activated to make the properties of the slice, section, or surface immediately editable. This allows users to fine-tune and adjust the given object's position within the voxel layer, as well as its orientation, and tilt. 
 
-![voxel2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/voxel2.png)
+![voxel2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/voxel2.png)
 
 If your add-in has a custom dockpane, that is currently the active dockpane, you may not wish to have the voxel exploration pane automatically activate -  especially if its activation results in the exploration pane covering _your_ dockpane on the Pro UI. To prevent the voxel exploration pane automatically activating, set the `voxelLayer.AutoShowExploreDockPane` property to **false**. This setting cannot be overridden in the UI. To revert to the default activation behavior, set `voxelLayer.AutoShowExploreDockPane` back to **true**.
 

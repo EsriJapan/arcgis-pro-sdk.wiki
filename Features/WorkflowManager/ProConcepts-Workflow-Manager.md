@@ -1,7 +1,4 @@
-The ArcGIS.Desktop.Workflow.Client namespace provides access to classes and members that allow you to: 
-* Determine whether there is an active Workflow Manager connection
-* Get the server url and item id of the active Workflow Manager connection
-* Get the job id associated with a map or active map view
+The ArcGIS.Desktop.Workflow.Client namespace provides access to classes and members that allow you to to extend Workflow Manager functionality.
 
 ArcGIS.Desktop.Workflow.Client.dll
 
@@ -10,20 +7,27 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic 
+#### In this topic
 
- * [Workflow connection](#workflow-connection)
- * [Jobs Manager](#jobs-manager)
- * [Jobs](#job)
+* [Workflow connection](#workflow-connection)
+* [Jobs Manager](#jobs-manager)
+  * [Search](#searches)
+  * [Job Statistics](#job-statistics)
+* [Jobs](#job)
+  * [Get Job](#get-job)
+  * [Run Job](#run-jobs)
+* [Events](#events)
+  * [Workflow Connection Changed](#workflow-connection-changed-event)
+
 
 ## Workflow connection
 
-A workflow connection provides access job information within Workflow Manager server. 
+A workflow connection provides access job information within Workflow Manager server.
 
 A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow connection must be set up in the project in advance. For more information on how to configure a workflow connection, see
 [Workflow connection](https://pro.arcgis.com/en/pro-app/help/workflow/manage-workflow-item-connections.htm).
@@ -103,7 +107,7 @@ For more information on finding and accessing job properties, see [Find and run 
 
 ## Run Jobs
 
-Run, stop and complete steps in a job. A step can be run, stopped or completed if the job is assigned to the current user, the job does not have an active hold and the job is not closed. 
+Run, stop and complete steps in a job. A step can be run, stopped or completed if the job is assigned to the current user, the job does not have an active hold and the job is not closed.
 
 ```c#
 await QueuedTask.Run(() =>
@@ -122,3 +126,28 @@ await QueuedTask.Run(() =>
 ```
 
 For more information on running jobs, refer to [Work on jobs](https://enterprise.arcgis.com/en/workflow/latest/help/work-on-jobs.htm) and [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).
+
+## Events
+
+When interacting with Workflow Manager in ArcGIS Pro, certain events are triggered. To listen to an event, subscribe to that event using an event handler. Unsubscribe to an event using the subscription token provided when subscribing to the event.
+
+### Workflow Connection Changed Event
+
+The `WorkflowConnectionChangedEvent` triggers when a user switches between workflow items.
+
+```c#
+
+var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
+{
+  // Get the user's sign in status
+  var isUserSignedIn = e.IsSignedIn;
+  
+  // Additional processing logic here...
+  
+  // Finish executing the Task for the triggered event
+  return Task.CompletedTask;
+});
+
+// When you're done listening for WorkflowConnectionChangedEvents, unsubscribe from the event
+WorkflowConnectionChangedEvent.Unsubscribe(subscriptionToken);
+```

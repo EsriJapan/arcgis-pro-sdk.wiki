@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          10/02/2023 
-ArcGIS Pro:    3.2  
+Date:          04/04/2024 
+ArcGIS Pro:    3.3  
 Visual Studio: 2022 
 ```
 
@@ -29,6 +29,7 @@ This guide contains advanced concepts regarding ArcGIS Add-ins and Configuration
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
 * [Obfuscation](#obfuscation)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
+* [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
 
 ********
 
@@ -47,9 +48,12 @@ Refer to the [instructions for using the ArcGIS Pro Nuget to build add-ins and c
 
 If for some reason, you do not want to use the NuGet,  follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
 
-1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration references to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively (assuming that the references use the default Pro location). Add-in/configurations/plugins also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found):
+1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration references to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively (assuming that the references use the default Pro location). Add-in/configurations/plugins also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found): `C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.xsd`      
+<br/>**Note:** In order to build an ArcGIS CoreHost application on a build server, you only need the following 2 ArcGIS Pro assemblies:
+     * ArcGIS.Core.dll 
+     * ArcGIS.CoreHost.dll
 
-     `C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.xsd`
+     Both these assemblies are found in the `C:\Program Files\ArcGIS\Pro\bin` folder. (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`)
 
 1. Copy `C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets` to your build server.  
 Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS Pro bin folder and subfolders to your build server rather than attempting to resolve just those few dlls and files that are referenced by add-ins or configurations.
@@ -169,7 +173,7 @@ The folder `\\NetworkShare\public\add-in-hklm` would be searched before user spe
 
 At the user level, you can define well-known folders via the Add-In manager on the ArcGIS Pro backstage. In the Add-In Manager, click on Options > Add Folder... The folders defined here will be stored under [HKEY_CURRENT_USER\SOFTWARE\ESRI\ArcGISPro\Settings\Add-In Folders] in the registry. ArcGIS Pro will search any user-specified well-known folders at start up after any well-known folders declared within a configuration and any well-known folders specified in `HKLM\...\Add-In Folders`. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-values-1).
 
-![well-known-folders](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
+![well-known-folders](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
 
 For example: This operation adds the following registry key to the `HKEY_CURRENT_USER` hive
 
@@ -264,15 +268,15 @@ All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://pro.ar
 
 To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed add your EULA information to the add-in as a `EULA.rtf` file. The file must be an rtf. It must be named "EULA". Include the EULA file at the root of the add-in .csproj or .vbproj project file. Set the Build Content property of the Eula.rtf to `Content`. 
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-solution-explorer.png" width="50%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-solution-explorer.png" width="50%">
 
 When the add-in is installed using `RegisterAddin.exe` (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
 
 If localized Eula files are included in your add-in, the Add-In installation utility will display the localized version of the EULA. The localized Eula displayed will match ArcGIS Pro's language setting.  So, for example, if ArcGIS Pro is set to the French language, Eula.fr.rtf will be displayed in the installation dialog.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-fr.png" width="50%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-fr.png" width="50%">
 
 In order to display a localized EULA, the localized EULA files must follow the specific naming convention shown below:
 
@@ -292,3 +296,6 @@ In order to display a localized EULA, the localized EULA files must follow the s
 | Chinese Traditional| EULA.zh-TW.rtf|
 |Chinese Simplified|EULA.zh-CN.rtf|
 
+## Bypassing Pro Shortcut Key Filtering on Dockpanes
+
+Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-keyboard-shortcuts.htm) assigned to them. Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.

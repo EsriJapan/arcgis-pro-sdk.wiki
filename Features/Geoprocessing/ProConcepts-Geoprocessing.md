@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -435,6 +435,7 @@ ArcGIS.Desktop.Core.Events.GPExecuteToolEvent.Subscribe(e =>
                 System.Windows.MessageBox.Show("event triggered.");
             });
 var t = await Geoprocessing.ExecuteToolAsync("management.GetCount", Core.Geoprocessing.Geoprocessing.MakeValueArray(@"c:\shape_file.shp"));
+```
 
 ## Running ArcPy Python from Pro Addin
 

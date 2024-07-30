@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -973,7 +973,7 @@ await QueuedTask.Run(() =>
   //          LayoutElementFactory.Instance.CreatePointTextGraphicElement(
   //                                  layout, llTitle, null) as TextElement;
   TextElement titleGraphics = ElementFactory.Instance.CreateTextGraphicElement(
-                container, TextType.PointText, llTitle.ToMapPoint()) as TextElement;
+                container, TextType.PointText, llTitle.ToMapPoint(), null, title) as TextElement;
 
   //Modify the text properties
   titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));

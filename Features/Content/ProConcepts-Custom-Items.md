@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023  
-ArcGIS Pro:    3.2  
+Date:          04/04/2024  
+ArcGIS Pro:    3.3  
 Visual Studio: 2022
  ```
 ********
@@ -408,7 +408,7 @@ Finally, to fully support the "Add Data" dialog workflow, your custom item needs
   </updateCategory>
 ```
 
-![Custom Item AddToMap](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/CustomItem_AddToMap.png "Add Data browse dialog with custom item")
+![Custom Item AddToMap](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/CustomItem_AddToMap.png "Add Data browse dialog with custom item")
 
 
 If you have problems adding your custom item content to a map double check the following

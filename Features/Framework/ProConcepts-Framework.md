@@ -14,8 +14,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023  
-ArcGIS Pro:    3.2
+Date:          04/04/2024  
+ArcGIS Pro:    3.3
 Visual Studio: 2022
  ```
 
@@ -128,105 +128,85 @@ Visual Studio: 2022
     * [Further Reading](#further-reading)
 -->
 
-* [アドインの拡張性ポイント](#アドインの拡張性ポイント)
-* [構成](#構成)
-* [プラグイン データソース](#プラグイン-データソース)
-* [アドイン インストール時にエンドユーザー使用許諾契約書（EULA）を表示する](#アドイン-インストール時にエンドユーザー使用許諾契約書（eula）を表示する)
-* [DAML（Desktop Application Markup Language）の概要](#DAML（Desktop-Application-Markup-Language）の概要)
-  * [モジュール プラグイン](#モジュール-プラグイン)
-  * [モジュール](#モジュール)
-    * [DAMLでのモジュールの宣言](#damlでのモジュールの宣言)
-    * [デリゲート コマンド](#デリゲート-コマンド)
-    * [構成可能なエクステンション](#構成可能なエクステンション)
-    * [JIT 読み込み](#jit-読み込み)
-  * [コンディションとステート](#コンディションとステート)
-    * [ステートとコンディションの宣言](#ステートとコンディションの宣言)
-    * [ステートのアクティブ化](#ステートのアクティブ化)
-    * [暗黙的および明示的なステート](#暗黙的および明示的なステート)
-    * [ステートの場所](#ステートの場所)
-  * [コンポーネント カテゴリ](#コンポーネント-カテゴリ)
-    * [categoryRefID](#categoryrefid)
-    * [insertComponent](#insertcomponent)
-    * [カスタム カテゴリ](#カスタム-カテゴリ)
-* [Daml 要素](#daml-要素)
-  * [バックステージ](#バックステージ)
-  * [コンテナ コントロール](#コンテナ-コントロール)
-    * [ギャラリー](#ギャラリー)
-    * [メニュー](#メニュー)
-      * [コンテキスト メニュー](#コンテキスト-メニュー)
-      * [コンテキスト メニュー項目のキーチップへのアクセス](#コンテキスト-メニュー項目のキーチップへのアクセス)
-      * [コンテキストの取得](#コンテキストの取得)
-    * [パレット（ボタンとツール）](#パレット（ボタンとツール）)
-    * [分割ボタン](#分割ボタン)
-  * [コントロール](#コントロール)
-    * [概要](#概要)
-      * [拡張キャプション](#拡張キャプション)
-    * [ボタン](#ボタン)
-    * [チェックボックス](#チェックボックス)
-    * [コンボボックス](#コンボボックス)
-    * [カスタム コントロール](#カスタム-コントロール)
-    * [ダイナミック メニュー](#ダイナミック-メニュー)
-    * [編集ボックス](#編集ボックス)
-    * [ラベル コントロール](#ラベル-コントロール)
-    * [スピナー](#スピナー)
-    * [ツール](#ツール)
-  * [ドッキングペイン](#ドッキングペイン)
-  * [ペイン](#ペイン)
-    * [カウント付きペイン キャプション](#カウント付きペイン-キャプション)
-  * [プロパティシートとページ](#プロパティシートとページ)
-  * [タブとグループ](#タブとグループ)
-    * [タブ コンディション](#タブ-コンディション)
-    * [サブグループ](#サブグループ)
-    * [sizePriorities を使用したスケーリングのコントロール](#sizepriorities-を使用したスケーリングのコントロール)
-  * [ツールバー](#ツールバー)
-* [コマンドの検索](#コマンドの検索)
-   * [コマンドのサジェスト](#コマンドのサジェスト)
-* [UI コントロール](#ui-コントロール)
-  * [ハンバーガー ボタン](#ハンバーガー-ボタン)
-  * [DateTimePicker コントロール](#datetimepicker-コントロール)
-  * [円形アニメーション](#円形アニメーション)
-  * [Info ボタン](#info-ボタン)
-  * [メッセージ ラベル](#メッセージ-ラベル)
-  * [検索テキストボックス](#検索テキストボックス)
-  * [TabIndicator](#tabindicator)
-  * [待機カーソル](#待機カーソル)
-  * [WebViewBrowser コントロール](#webviewbrowser-コントロール)
-* [XAML アイコン](#xaml-アイコン)
-* [Runtime API](#runtime-api)
-  * [アドイン メタデータ](#アドイン-メタデータ)
-  * [イベント](#イベント)
-    * [パブリッシュ](#パブリッシュ)
-    * [サブスクライビング](#サブスクライビング)
-    * [強力な参照を使用してサブスクライブする](#強力な参照を使用してサブスクライブする)
-  * [RelayCommand](#relaycommand)
-  * [ライセンスのチェックインとチェックアウト](#ライセンスのチェックインとチェックアウト)
-  * [Undo/Redo フレームワーク](#undoredo-フレームワーク)
-  * [ドラッグアンドドロップ](#ドラッグアンドドロップ)
-    * [ドロップのサポート](#ドロップのサポート)
-      * [ペインにドロップ](#ペインにドロップ)
-      * [コントロールにドロップ](#コントロールにドロップ)
-      * [Pro ウィンドウにドロップ](#pro-ウィンドウにドロップ)
-      * [DAML のカスタム ドロップ ハンドラー](#daml-のカスタム-ドロップ-ハンドラー)
-    * [ドラッグのサポート](#ドラッグのサポート)
-  * [クイック アクセス ツールバー（QAT）](#クイック-アクセス-ツールバー（qat）)
-  * [通知](#通知)
-    * [トースト通知](#トースト通知)
-    * [通知ドッキング ペイン](#通知ドッキング-ペイン)
-  * [診断モード（イベントログ）](#診断モード（イベントログ）)
-    * [診断カウンター](#診断カウンター)
-  * [ArcGIS Pro でのマルチスレッドの操作](#arcgis-pro-でのマルチスレッドの操作)
-    * [マルチスレッド プログラマーにとっての課題](#マルチスレッド-プログラマーにとっての課題)
-    * [ArcGIS Pro の内部スレッドモデル](#arcgis-pro-の内部スレッドモデル)
-    * [タスクとタスクの非同期パターン](#タスクとタスクの非同期パターン)
-    * [Run の使用](#run-の使用)
-    * [QueuedTask の使用](#queuedtask-の使用)
-    * [BackgroundTask の使用](#backgroundtask-の使用)
-    * [ロック ガイドライン](#ロック-ガイドライン)
-    * [Progress と Cancellation](#progress-と-cancellation)
-    * [Cancellation を使用したメソッド実装の例](#cancellation-を使用したメソッド実装の例)
-    * [非同期メソッド内での統合された進行状況ダイアログの使用](#非同期メソッド内での統合された進行状況ダイアログの使用)
-    * [よくある問題](#よくある問題)
-    * [参考文献](#参考文献)
+- [Daml 要素](#daml-要素)
+  - [バックステージ](#バックステージ)
+  - [コンテナ コントロール](#コンテナ-コントロール)
+    - [ギャラリー](#ギャラリー)
+    - [メニュー](#メニュー)
+      - [コンテキスト メニュー](#コンテキスト-メニュー)
+      - [コンテキスト メニュー項目のキーチップへのアクセス](#コンテキスト-メニュー項目のキーチップへのアクセス)
+      - [コンテキストの取得](#コンテキストの取得)
+    - [パレット（ボタンとツール）](#パレットボタンとツール)
+    - [分割ボタン](#分割ボタン)
+  - [コントロール](#コントロール)
+    - [概要](#概要)
+      - [拡張キャプション](#拡張キャプション)
+    - [ボタン](#ボタン)
+    - [チェックボックス](#チェックボックス)
+    - [コンボボックス](#コンボボックス)
+    - [カスタム コントロール](#カスタム-コントロール)
+    - [ダイナミック メニュー](#ダイナミック-メニュー)
+    - [編集ボックス](#編集ボックス)
+    - [ラベル コントロール](#ラベル-コントロール)
+    - [スピナー](#スピナー)
+    - [ツール](#ツール)
+  - [ドッキングペイン](#ドッキングペイン)
+  - [ペイン](#ペイン)
+    - [カウント付きペイン キャプション](#カウント付きペイン-キャプション)
+  - [プロパティシートとページ](#プロパティシートとページ)
+  - [タブとグループ](#タブとグループ)
+    - [タブ コンディション](#タブ-コンディション)
+    - [サブグループ](#サブグループ)
+    - [sizePriorities を使用したスケーリングのコントロール](#sizepriorities-を使用したスケーリングのコントロール)
+  - [ツールバー](#ツールバー)
+  - [コマンドの検索](#コマンドの検索)
+    - [コマンドのサジェスト](#コマンドのサジェスト)
+  - [UI コントロール](#ui-コントロール)
+  - [ハンバーガー ボタン](#ハンバーガー-ボタン)
+    - [円形アニメーション](#円形アニメーション)
+    - [DateTimePicker コントロール](#datetimepicker-コントロール)
+    - [Info ボタン](#info-ボタン)
+    - [メッセージ ラベル](#メッセージ-ラベル)
+    - [検索テキストボックス](#検索テキストボックス)
+    - [TabIndicator](#tabindicator)
+    - [待機カーソル](#待機カーソル)
+    - [WebViewBrowser コントロール](#webviewbrowser-コントロール)
+  - [XAML アイコン](#xaml-アイコン)
+  - [Runtime API](#runtime-api)
+  - [アドイン メタデータ](#アドイン-メタデータ)
+  - [イベント](#イベント)
+    - [パブリッシュ](#パブリッシュ)
+    - [サブスクライビング](#サブスクライビング)
+    - [強力な参照を使用してサブスクライブする](#強力な参照を使用してサブスクライブする)
+  - [RelayCommand](#relaycommand)
+  - [ライセンスのチェックインとチェックアウト](#ライセンスのチェックインとチェックアウト)
+  - [Undo/Redo フレームワーク](#undoredo-フレームワーク)
+  - [ドラッグアンドドロップ](#ドラッグアンドドロップ)
+    - [ドロップのサポート](#ドロップのサポート)
+    - [ペインにドロップ](#ペインにドロップ)
+      - [コントロールにドロップ](#コントロールにドロップ)
+      - [Pro ウィンドウにドロップ](#pro-ウィンドウにドロップ)
+      - [DAML のカスタム ドロップ ハンドラー](#daml-のカスタム-ドロップ-ハンドラー)
+    - [ドラッグのサポート](#ドラッグのサポート)
+  - [通知](#通知)
+  - [トースト通知](#トースト通知)
+    - [クイック アクセス ツールバー（QAT）](#クイック-アクセス-ツールバーqat)
+    - [通知ドッキング ペイン](#通知ドッキング-ペイン)
+  - [診断モード（イベントログ）](#診断モードイベントログ)
+    - [診断カウンター](#診断カウンター)
+  - [ArcGIS Pro でのマルチスレッドの操作](#arcgis-pro-でのマルチスレッドの操作)
+    - [マルチスレッド プログラマーにとっての課題](#マルチスレッド-プログラマーにとっての課題)
+    - [ArcGIS Pro の内部スレッドモデル](#arcgis-pro-の内部スレッドモデル)
+    - [タスクとタスクの非同期パターン](#タスクとタスクの非同期パターン)
+    - [Run の使用](#run-の使用)
+    - [QueuedTask の使用](#queuedtask-の使用)
+    - [BackgroundTask の使用](#backgroundtask-の使用)
+    - [ロック ガイドライン](#ロック-ガイドライン)
+  - [Progress と Cancellation](#progress-と-cancellation)
+    - [Cancellation を使用したメソッド実装の例](#cancellation-を使用したメソッド実装の例)
+    - [非同期メソッド内での統合された進行状況ダイアログの使用](#非同期メソッド内での統合された進行状況ダイアログの使用)
+    - [よくある問題](#よくある問題)
+    - [参考文献](#参考文献)
 
 *********
 <!--
@@ -1795,8 +1775,12 @@ The first tool listed in the palette is the initial tool displayed in the panel.
 ### 分割ボタン
 <!--
 Split buttons group related buttons together. The associated group is displayed when the arrow portion of the split button is clicked. The first button listed should be the most commonly used button in the collection, and it is presented directly on the ribbon. The remaining buttons are used less frequently and are added to a drop-down menu. Split buttons are purely declarative, they have no associated action portion. Each button participating in the control has an active portion but not the split button itself.  
+
+Once a control is selected from the drop-down list, it becomes the active control in the split button. Split Buttons can contain either simple button controls, menus, dynamic menus or galleries.
 -->
 分割ボタンは、関連するボタンをグループ化します。分割ボタンの矢印部分をクリックすると、関連するグループが表示されます。リストされている最初のボタンは、コレクションで最も一般的に使用されているボタンであり、リボンに直接表示されます。残りのボタンはあまり使用されておらず、ドロップダウンメニューに追加されます。分割ボタンは純粋に宣言型であり、関連するアクション部分はありません。コントロールに参加している各ボタンにはアクティブな部分がありますが、分割ボタン自体はありません。
+
+ドロップダウン リストからコントロールが選択されると、そのコントロールがスプリット ボタンのアクティブ コントロールになります。スプリット ボタンには、シンプルなボタン コントロール、メニュー、ダイナミック メニュー、ギャラリーのいずれかを含めることができます。
 
 ![Paste.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
 
@@ -1806,7 +1790,13 @@ Split buttons group related buttons together. The associated group is displayed 
       <button refID="acme_paste" />
       <button refID="acme_pasteSpecial" />
       <button refID="acme_pasteWithFormatting" />
-    </splitButton>
+    </splitButton>  
+    <insertSplitButton id ="exampleSplitButton">
+      <button refID="button1"/>
+      <gallery refID="gallery1"/>
+      <menu refID="menu1" inline="true" />
+      <dynamicMenu refID="dynamicMenu2" inline="false"/>
+    </insertSplitButton>
   </splitButtons>
 ```
 <!--

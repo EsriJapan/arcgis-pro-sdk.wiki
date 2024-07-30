@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023 
-ArcGIS Pro:    3.2
+Date:          04/04/2024 
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -138,7 +138,7 @@ public CustomEditTool() {
 }
 ```
 
-![SketchTip](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchTip.png "Sketch Tipe")
+![SketchTip](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchTip.png "Sketch Tipe")
 
 
 #### UseSelection ####
@@ -494,11 +494,11 @@ Every add-in creates a module that you can add custom code to. In an editing con
 
 Editing in the application, starting at 2.6, can be enabled and disabled via the UI. For users this means _first_ checking on the "Enable and disable editing from the Edit tab" in the Session section of the Editing options on the Pro backstage.
 
-![EnableAndDisableEditing](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-1.png "Enable and Disable editing")
+![EnableAndDisableEditing](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-1.png "Enable and Disable editing")
 
 If this checkbox is checked, the "Toggle editing on/off" button becomes visible on the Edit UI ribbon and users *must* enable editing within a project before doing any edits (they can also disable editing or "toggle it off" once they have enabled it or "toggled it on"). If the "Enable and disable editing" checkbox has been checked, then editing must always be enabled for any project after it is opened; the editing state of a project is not preserved on close. 
 
-![ToggleEditing](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-2.png "Toggle editing on/off")
+![ToggleEditing](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-2.png "Toggle editing on/off")
 
 The "Enable and disable editing from the Edit tab" checkbox in the UI corresponds to the `ApplicationOptions.EditingOptions.EnableEditingFromEditTab` setting within the application options. Toggling the value of `EnableEditingFromEditTab` true and/or false via code is equivalent to toggling the checkbox on|off via the UI. The complete list of available editing options in the api are listed in the [Editing options](#editing-options) section.
 
@@ -2188,7 +2188,7 @@ The SketchCompletedEvent fires after the sketch has been completed ("finished") 
 
 The MapTool sketch feedback consists of vertices and segments. A vertex can be fixed or it can be the active or current vertex.  The default symbology for a fixed vertex is a hollow green square; whereas the default symbology for the current vertex is a hollow red square.  Similarly, segments are either fixed or the active / current segment.  There is no difference in the symbology between fixed or current segments; all sketch segments have the default symbology of a black dash-dot line; commonly referred to as the ant-trail. All vertices and segments whether they are fixed or current comprise the sketch feedback. The following displays the default sketch feedback showing the vertex and segment symbols. 
 
-![Sketch feedback](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Normal.png)
+![Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Normal.png)
 
 Within a custom MapTool, you can customize the sketch symbol using the `SketchSymbol` property. Typically you would set this in the OnToolActivateAsync method. Alternatively you could use the OnSketchModifiedAsync method if you wanted to make the modifications more dynamic (for example changing the sketch symbol's color based on the number of vertices in the sketch).
 
@@ -2208,14 +2208,14 @@ Here's a code snippet for setting the SketchSymbol property in OnToolActivateAsy
 
 And the result. Note that you can still see the green and red vertex squares along with the dash-dot ant-trail line of the sketch feedback overlaying the sketch symbol.
 
-![Modified Sketch feedback](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Modified.png)
+![Modified Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Modified.png)
 
 Starting with Pro 2.9, you can also change the symbology of the vertices and segments of the sketch feedback in your custom MapTool. There are 4 different types of vertices - unselected vertex, selected vertex, unselected current vertex, and selected current vertex.  For the purposes of sketching all vertices are unselected.  Selected vertices are only visible within the Edit Vertices tool. As previously mentioned, the default vertex symbology whilst sketching is the green hollow square (unselected vertex) and the red hollow square (unselected current vertex).  The default symbology for vertices within the Edit Vertices tool is a green filled square (selected vertex) and a red filled square (selected current vertex).  The images below illustrate this; the first shows the unselected vertex symbology whilst sketching; the lower images show the selected vertex symbology within Edit Vertices. 
 
-![Sketch segment, unselected sketch vertex, & unselected current sketch vertex](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbologyExplanation.jpg)
+![Sketch segment, unselected sketch vertex, & unselected current sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbologyExplanation.jpg)
 
-![Selected sketch vertex](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation2.jpg)
-![Selected current sketch vertex](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation3.jpg)
+![Selected sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation2.jpg)
+![Selected current sketch vertex](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/sketchSymbologyExplanation3.jpg)
 
 You can modify the vertex and segment symbology of the sketch feedback using the following new methods on the MapTool class:
 * [GetSketchVertexSymbolOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74177.html) - Gets the symbol for a vertex while sketching.
@@ -2246,7 +2246,7 @@ Symbology set via these methods override the default symbology defined in the ap
   }
 ```
 
-![Modified Segment Sketch feedback](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_SegmentOptions.png)
+![Modified Segment Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_SegmentOptions.png)
 
 A sample tool modifying sketch feedback can be found at [CustomToolSketchSymbology](../../arcgis-pro-sdk-community-samples/tree/master/Editing/CustomToolSketchSymbology).
 
@@ -2278,7 +2278,7 @@ Of course, you can customize both the SketchSegment and the sketch feedback opti
   }
 ```
 
-![Combined Segment Sketch feedback](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Both.png)
+![Combined Segment Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_Both.png)
 
 
 See the Sketch Symbology Options section for details on how to modify the sketch feedback vertex and segment application options for all tools rather than just for a custom tool. Note that any symbol modifications made in a custom tool will take precedence over those in the application options. 
@@ -2289,11 +2289,11 @@ See the Sketch Symbology Options section for details on how to modify the sketch
 
 The Attributes dockpane in ArcGIS Pro displays information for the selected features in a feature layer or selected rows in a standalone table.  This information is displayed in a series of tabs in the lower half of the dockpane. Examples of these tabs are the Attributes and Geometry tabs. 
 
-![attributesPane.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/attributesPane.png "Attributes Dockpane")
+![attributesPane.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/attributesPane.png "Attributes Dockpane")
 
 At 3.1, the Attributes dockpane can be extended to display a custom tab. In the screenshot below, a tab called "Custom" has been added to the Attributes dockpane. In this example, the tab displays the name of the selected feature. 
 
-![CustomTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customtab.png "Custom Tab")
+![CustomTab](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customtab.png "Custom Tab")
 
 The following development process outlines how to achieve this special behavior.
 
@@ -2309,6 +2309,7 @@ The table below illustrates some of the important members that can be overridden
 | Applies() method     |Gets if this control (and it's tab) apply to this MapMember. The default value is false.| 
 | IsDefault property     |Gets if the tab is the default tab displayed when a row is selected in the Attribute treeview. Default value is false.| 
 | SupportsMultiples property |Gets if this control (and it's tab) support selection of multiple rows in the Attribute treeview. Default value is false.  |
+| ShowAutoApplyControls property|Gets if the apply edit controls are displayed at the bottom of the tab. Default value is true.| 
 |LoadFromFeaturesAsync() method|Called when attributes from one or more rows have been loaded into the Inspector|
 
 As mentioned in the table above, the return value of the `Applies()` callback determines if the new custom tab should be displayed for a specific MapMember. For example, in your workflow, you might want to only display the custom tab for point feature layers in a map. Within the Applies callback, test if the geometry of the MapMember is a point feature layer.  If it is a point feature layer, return true, otherwise return false. The code snippet below illustrates how to use the Applies callback to refine the subset of MapMembers that display the custom tab.
@@ -2331,6 +2332,8 @@ As mentioned in the table above, the return value of the `Applies()` callback de
             return isPointMM;
         }
 ```
+
+If you are developing a custom tab that does not perform any editing (for example your tab displays information only such as an overview map) you may wish to override the `ShowAutoApplyControls` property and return false to hide the apply edit controls displayed at the bottom of the tab. 
 
 Here is a code snippet of the complete implementation of a class that derives from `AttributeTabEmbeddableControl` class.
 
@@ -2425,7 +2428,7 @@ The code snippet below shows how to insert a custom tab before Pro's Geometry ta
     </updateCategory>
 ```
 
-![customTabLocation.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customTabLocation.png "Custom Tab Location")
+![customTabLocation.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customTabLocation.png "Custom Tab Location")
 
 #### Step 3: Register the table(s) and feature class with a unique guid
 
@@ -2472,7 +2475,7 @@ In the case of adding a new command to the context menu of the treeview part of 
 
 Here's a screenshot of a custom button added to the `esri_editing_Attributes_FeatureContextMenu`.
 
-![AttributesContextMenu](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/AttributesContextMenu.png "Attributes context Menu")
+![AttributesContextMenu](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/AttributesContextMenu.png "Attributes context Menu")
 
 When writing a command that is to be inserted into a context menu, the typical pattern is to use the [FrameworkApplication.ContextMenuDataContext](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10164.html) method to obtain a representation of the item that was clicked on;  that is the context. Sometimes it is possible to cast this context directly to an API object. For example, when inserting a command into the `esri_mapping_mapContextMenu` menu (displayed when a map is right-clicked in the Table of Contents), the context is the [Map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11850.html) object.
 
@@ -2538,7 +2541,7 @@ Introduced at 3.1 are a number of classes that represent topology properties.  [
 
 These classes represent the topological editing options shown in the Topology dropdown on the Edit tab as shown below. Note that topological editing only applies to 2D non-stereo maps. 
 
-![TopologyProperties](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/TopologyProperties.png "Topology")
+![TopologyProperties](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/TopologyProperties.png "Topology")
 
 Extension methods on the Map class can be used to interact with these topology property classes. Use [GetAvailableTopologiesAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14668.html) to retrieve the set of topologies present in the current map or [GetTopologyAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14669.html) to retrieve a specific topology by name. 
 
@@ -2694,7 +2697,7 @@ The Geometry property in the associated (dockpane) view model is defined as:
     }
 ```
 
-![geometryControlGeometry](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/GeometryVertices.png "Geometry Vertices")
+![geometryControlGeometry](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/GeometryVertices.png "Geometry Vertices")
 
 
 In `GeometryMode.Sketch` mode, the control responds to sketching on the map view allowing you to view and modify the vertices of the current sketch.  If the SketchLayer property is set; the properties of the layer's feature class determine whether the GeometryControl displays Z and/or M values as you sketch. If no SketchLayer is set, the GeometryControl only displays X,Y coordinates.  When the sketch is finished or canceled, the control is cleared.
@@ -2721,7 +2724,7 @@ The SketchLayer property in the associated (dockpane) view model is defined as:
     }
 ```
 
-![geometryControlSketch](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
+![geometryControlSketch](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
 
 A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
 
@@ -2833,7 +2836,7 @@ Here is some sample code for how to achieve this.
   </Grid>
 ```
 
-![InspectorEmbeddableControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/InspectorEmbeddableControl.png "Inspector Grid")
+![InspectorEmbeddableControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/InspectorEmbeddableControl.png "Inspector Grid")
 
 A more complete sample using the Inspector as an embeddable control within a MapTool can be found at [InspectorTool](../../arcgis-pro-sdk-community-samples/tree/master/Editing/InspectorTool).
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -162,6 +162,27 @@ jobManager.FinishSteps(jobId);
 var jobManager = WorkflowClientModule.JobsManager;
 stepIds = new List<string> { "step12345", "step67890" };
 jobManager.FinishSteps(jobId, stepIds);
+```
+  
+### How to subscribe to a workflow connection changed event.
+```cs
+var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
+{
+  // The connection has changed - Get the user's sign in status
+  var isUserSignedIn = e.IsSignedIn;
+  return Task.CompletedTask;
+});
+```
+  
+### How to unsubscribe from a workflow connection changed event.
+```cs
+var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
+{
+  var isUserSignedIn = e.IsSignedIn;
+  return Task.CompletedTask;
+});
+
+WorkflowConnectionChangedEvent.Unsubscribe(subscriptionToken);
 ```
   
 

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -15,11 +15,11 @@ At 10.x, add-ins implemented the `IExtensionConfig` interface to create a "confi
 
 In ArcGIS Pro, the configurable extension mechanism is likewise supported. Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension. 
 
-![Licensing_1_Backstage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
+![Licensing_1_Backstage.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
 
 When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
 
-![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
+![Licensing_2_Enabled.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
 
 This ProGuide steps you through the process of implementing a configurable extension to execute custom licensing logic and integrate your add-in onto the Pro backstage licensing tab.
 
@@ -47,7 +47,7 @@ Set the attributes of your extensionConfig element as follows:
 
 Note that the hasExtendedInfo attribute is **_false_**: `hasExtendedInfo="false"`. Open Pro backstage, Licensing tab and you should see an entry for your "licensed" addin similar to this. The Enabled checkbox will be disabled and fixed to `ExtensionState.Enabled`.
 
-![IExtensionConfig](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing2.png "Licensing Extension")
+![IExtensionConfig](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing2.png "Licensing Extension")
 
 In the following steps, we will add logic to our addin to determine the module enabled/disabled state based on whether it is correctly authorized and on the application state. The state will be based off our module implementation of the `ArcGIS.Desktop.Framework.Contracts.IExtensionConfig` interface and supporting logic.
 
@@ -184,7 +184,7 @@ internal Module1() {
 
 Now you'll add a ProWindow to your add-in to allow users to enter a product/authorization ID to enable the add-in.  Name the window RegistrationWindow.xaml. 
 
-![Licensing_5_Window](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing3.png "Licensing window") 
+![Licensing_5_Window](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing3.png "Licensing window") 
 
 When you generate the Pro Window, the template will also add a button into your Config.daml to show it (i.e. to show the Pro window). Delete this button and any button reference from your Config.daml. You can also delete the code behind file generated for the button as well (but it is not required).
 
@@ -346,7 +346,7 @@ internal class Module1 : Module, IExtensionConfig {
 
 Use Visual Studio to generate the interface implementation stubs. 
 
-![IExtensionConfig](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing1.png "IExtensionConfig implementation") 
+![IExtensionConfig](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing1.png "IExtensionConfig implementation") 
 
 Replace the Visual Studio generated stubs for the IExtensionConfig interface with the following code:
 
@@ -407,7 +407,7 @@ The add-in developer determines how the corresponding state is propagated within
 
 Notice too that empty strings are being returned for the ProductName and Message properties. This means their value will default to whatever was defined in the corresponding `productName` and `message` attributes on the `<extensionConfig ...` element in the Config.daml. Return a non-empty string to override the DAML values. The ProductName and Message properties are refreshed by backstage every time the enabled state of the add-in (via `IExtensionState.State`) is queried (for example, in response to the Enabled check box being clicked). This means an add-in can dynamically update its message or product name text in its External Extension list entry.
 
-![Licensing_6_Message](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing4.png "Licensing message") 
+![Licensing_6_Message](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing4.png "Licensing message") 
  
 **Step 8**
 
@@ -421,12 +421,12 @@ Click the backstage licensing tab. You should see an entry for your add-in on th
 
 Check the Enabled check box. The RegistrationWindow dialog box will appear. Enter any ID and click Activate. If you enter a number evenly divisible by 2, your add-in will be enabled. If you enter anything else, the add-in will remain disabled.
 
-![Licensing_7_Popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in//Licensing5.png "Licensing popup") 
+![Licensing_7_Popup](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in//Licensing5.png "Licensing popup") 
 
 Once you enter a valid product/authorization ID, it will be cached for the duration of the session. If you disable the add-in (toggle off the Enabled check box) and re-enable it, the pop-up does not need to be shown.
 
 Notice that when your add-in is enabled via backstage, the Select Features button (on the Add In tab) is enabled (via the activated "acme_module_licensed" condition) **_if_** you have a 2D map as the active map in your project.
 
-![Licensing_8_Button2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing6.png "Licensing button") 
+![Licensing_8_Button2](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing6.png "Licensing button") 
 
 Click the Select Features button to select all the features in the active view.

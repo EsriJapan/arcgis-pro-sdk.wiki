@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/9/2023  
-ArcGIS Pro:            3.2  
+Date:                  1/2/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -51,7 +51,18 @@ private static Task<CIMTextSymbol> CreateTextSymbolWithHaloAsync()
    });        
 }
 ```
-  
+
+### Checks to see if a font is available on the system
+
+Returns a boolean value indicating if the font Arial Bold exists on the system. Specific font formats can be specified. For variable fonts, specific variations can be checked for. 
+
+```cs
+private static bool CheckIfFontExists()
+{
+    return SymbolFactory.Instance.IsFontAvailable("Arial", "Bold", FontType.Unspecified, null);
+}
+```
+
 ### Creates a simple line callout text symbol
 
  Creates a simple line callout text symbol.  The [CIMSimpleLineCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic2760.html) created is a dash-dot-dash line symbol with an offset of 10 from the geometry being labeled.

@@ -80,6 +80,7 @@
 * [Count the features selected on a layer](ProSnippets-MapAuthoring#count-the-features-selected-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
+* [Set Elevation Mode for a layer](ProSnippets-MapAuthoring#set-elevation-mode-for-a-layer)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
 * [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>

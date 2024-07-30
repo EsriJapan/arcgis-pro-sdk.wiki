@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -38,7 +38,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Button to the project and name the ite
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open any project from the sample data. Validate the UI on the ArcGIS Pro ribbon:
 
-![simpleGeocode](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocode.png "Simple Geocode")
+![simpleGeocode](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocode.png "Simple Geocode")
 
 **Step 2**
 
@@ -68,7 +68,7 @@ protected override async void OnClick()
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Click the Simple Geocode button and view the results. 
 
-![simpleGeocodeResults](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocodeResults.png "Simple Geocode Results")
+![simpleGeocodeResults](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocodeResults.png "Simple Geocode Results")
 
 **Step 3**
 
@@ -160,11 +160,11 @@ Publishing this event when the parent of the LocatorControl (in this case the do
 
 Build and run the add-in.  Verify the UI. 
 
-![LocatorControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControl.png "Geocode with Locator Control")
+![LocatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControl.png "Geocode with Locator Control")
 
 Enter a location and view the results. 
 
-![LocatorControlResults](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControlResults.png "Geocode Results with Locator Control")
+![LocatorControlResults](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControlResults.png "Geocode Results with Locator Control")
 
 
 **Step 6**
@@ -324,7 +324,7 @@ The Search function will be added to the CustomGeocodeDockpaneViewModel.cs file.
 
 Build the add-in.  Fix any compile errors.  Run the add-in and test what we have so far.  You should be able to enter text into the search box and have the results displayed in the ListBox. 
 
-![Geocode_CustomUI](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/Geocode_CustomUI.png "Geocode With a Custom UI")
+![Geocode_CustomUI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/Geocode_CustomUI.png "Geocode With a Custom UI")
 
 **Step 9** 
 

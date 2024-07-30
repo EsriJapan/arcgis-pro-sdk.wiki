@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -237,7 +237,7 @@ Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilderEx
 
 The polygon you're going to build is a rectangle:
 
-![Build A Rectangle](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.jpg "Build a Rectangle")
+![Build A Rectangle](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.jpg "Build a Rectangle")
 
 The polygon consists of four points with four linear segments connecting the points. The points are described by their coordinates containing the x and y values for
 the location using the Web Mercator spatial reference.
@@ -310,7 +310,7 @@ Polyline polyline = PolylineBuilderEx.CreatePolyline(vertices, mercatorSR);
 ```
 The result is now the following:
 
-![Rectangle with PolylineBuilderEx](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolyline.jpg "Rectangle with PolylineBuilderEx")
+![Rectangle with PolylineBuilderEx](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolyline.jpg "Rectangle with PolylineBuilderEx")
 
 The line geometry has one part, containing only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
 
@@ -338,7 +338,7 @@ polygonBuilder.ReplaceSegment(0, -1, arcSegment);
 
 The resulting polygon looks like this:
 
-![Resulting polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonWithCircularArc.jpg)
+![Resulting polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonWithCircularArc.jpg)
 
 ### Multipatches
 See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics about working for multipatch geometries. 
@@ -394,7 +394,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
 ```
 {"curvePaths": [[[0,0], {"c": [[3,3], [1,4]]}]]}
 ```
-![Polyline 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
+![Polyline 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
 
 2. A polyline containing a line segment from (6, 3) to (5, 3), a Bézier curve from (5, 3) to (3, 2) with control points (6, 1) and (2, 4), a line segment from (3, 2) to (1, 2) and an elliptic arc from (1, 2) to 
 (0, 2) with center point (0, 3), minor = 0, clockwise = 0, rotation = 2.094395102393195 (120 degrees), semi-major axis = 1.78, ratio = 0.323.
@@ -409,7 +409,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
   ]]
 }
 ```
-![Polyline 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
+![Polyline 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
 
 ### Polygon with Curves
 A JSON string representing a polygon with curves contains an array of curveRings and an optional spatialReference. Each curve ring is represented as an array containing points and curve objects. 
@@ -438,7 +438,7 @@ A multipart polygon with m-values. The first part contains three line segments, 
 }
 ```
 
-![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
+![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
 
 
  
@@ -490,7 +490,7 @@ The segments of the interior part are oriented counter-clockwise.
 
 The resulting polygon geometry and the orientation of the segments looks like the following:
 
-![Final Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/FinalPolygon.jpg)
+![Final Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/FinalPolygon.jpg)
 
 ### Performing relational operations
 
@@ -521,7 +521,7 @@ For the polyline shown below, the set of points comprising the boundary is shown
 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
 
 
 
@@ -532,14 +532,14 @@ For the polyline shown below, the set of points comprising the boundary is shown
 The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
 
 
 Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
 
 
 
@@ -551,11 +551,11 @@ The predefined relational operations in GeometryEngine.Instance are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
 
 * Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
 
 
 * Disjoint—Two geometries are disjoint if they don’t have any points in common.
@@ -563,13 +563,13 @@ The predefined relational operations in GeometryEngine.Instance are
 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
 
 
 * Equals—Two geometries are equal if they occupy the same space. 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
 
 
 
@@ -577,7 +577,7 @@ The predefined relational operations in GeometryEngine.Instance are
 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
 
 
 
@@ -585,26 +585,26 @@ The predefined relational operations in GeometryEngine.Instance are
 * Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
 
 
 * Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
 
 
 
 * Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
 
 
 #### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
@@ -617,18 +617,18 @@ An explanation of DE-9IM, as well as examples, are given below. More information
 
 For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
                          
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
                             
                
 For example, consider two overlapping polygons and the associated DE-9IM. 
 
 
-![Image](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
+![Image](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
 
                      
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
 
 
 
@@ -659,7 +659,7 @@ Recall that Geometry A contains Geometry B if:
 
 Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing the intersection of the interiors must not be empty. Also, if no part of B is outside of A, the intersection of the exterior of A with the interior of B and the boundary of B should be empty. In other words, E(A)∩I(B) must be empty, and E(A)∩B(B) must be empty. There are no other requirements, so the rest of the cells are filled with *. 
 	      
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
 
  
 **Pattern matrix for Contains relationship**
@@ -670,7 +670,7 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\
 The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
  	 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
 
 
 
@@ -681,7 +681,7 @@ As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be e
 Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
 
  **Pattern matrix for Completely Contains relationship**
 
@@ -698,7 +698,7 @@ Recall that two geometries, A and B, touch if the intersection of their interior
 The DE-9IM matrix for this case is:
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
 
 
 
@@ -710,7 +710,7 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
 
 
 
@@ -732,7 +732,7 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 The DE-9IM matrix for this case is:
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*\*\*\*\*\*\*”.
@@ -743,7 +743,7 @@ Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygo
 
 The DE-9IM matrix for this case is:
                                 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*T\*\*\*\*”.
@@ -752,7 +752,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
  	 	 
 
 
-![]( https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+![]( https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
 
 
 
@@ -763,14 +763,14 @@ The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*�
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
 
-![]( https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+![]( https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
 
 
 
 The DE-9IM matrix for this example is:
  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*1\*\*\*\*”.
@@ -779,28 +779,28 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\
 
 In this example, you want to know if Geometry A and Geometry B are disjoint but only if A is a polyline and B is a multipoint. 
  
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
+![](https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
 
 
 Clearly, the interiors and boundaries must not intersect. This is the matrix so far: 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
 
 Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
  
 The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
 
 
 Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
 
 The completed DE-9IM matrix is:
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
@@ -878,13 +878,13 @@ Let's look at some examples of non-simple vs. simple polygons. The green circles
 
 ##### Non-simple polygons
 
-| ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
+| ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
 | Self-intersection | Self-intersection | Dangling segment  | Overlapping rings  |  Dangling segment |
 
 ##### Simple polygons
 
-| ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
+| ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
 | No self-intersection | Self-intersection at vertex | No dangling segment  | No overlapping rings  | No dangling segment  |
 
@@ -911,7 +911,7 @@ of a path can coincide which forms a closed path with no boundary points. Differ
 ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule determines the interior of a polygon for drawing purposes only. How it works is you draw a ray from a point on the polygon in any direction towards infinity. Then you count the number of paths of the polygon that the ray crosses. If this number is odd, then the point is on the interior of the polygon. If this number is even, then the point is on the exterior of the polygon. Why is this important? It means that the orientation of the rings in a polygon doesn't matter when drawing the polygon, and overlapping rings will be drawn as a hole.
 
 ##### Example
-| ![Part 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
+| ![Part 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
 |:-:|:-:|:-:|:-:|
 | Odd => interior | Even => exterior | Odd => interior | Rendered polygon in ArcGIS Pro|
 
@@ -920,7 +920,7 @@ ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule dete
 
 The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
 
 When the spheroids are different, your data is unprojected from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then it is converted to the latitude and the longitude
 values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2. All of this is done under the covers when you use the Project operation.
@@ -967,7 +967,7 @@ If the required transformation is unknown, call `ProjectionTransformation.Create
 **Project a z-enabled polyline, i.e. its `HasZ` property is true, and the vertical transformation is known.**<br>
 Suppose there is a polyline in the Pacific Ocean using the horizontal coordinate system WGS 84 and the vertical coordinate system EGM 84. You want to project the polyline to the NAD 83 horizontal coordinate system and NAD 83 PA 11 vertical coordinate system. 
 
-![Example 1 Polyline to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
+![Example 1 Polyline to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
 
 The transformations to use are specified in the instructions. 
 Use the inverse of `WGS_1984_To_EGM_1984_Geoid_1` and the forward transformation `WGS_1984_(ITRF08)_To_NAD_1983_PA11`. 
@@ -1041,7 +1041,7 @@ Output polyline:
 **Project a z-enabled polygon, i.e. its `HasZ` property is true, and you want the software to pick the best transformation by using the `ProjectionTransformation.CreateWithVertical` method.** <br>
 Suppose there is a polygon in Redlands, CA using the horizontal coordinate system NAD 83 horizontal and vertical coordinate systems. You want to project the polygon to the WGS 84 horizontal and vertical coordinate systems. To perform the projection, call `ProjectionTransformation.CreateWithVertical`, and the software will pick the best horizontal-vertical transformation based on the spatial references. Optionally, an envelope representing the extent of interest can be supplied to get a more relevant transformation based on the data.
 
-![Example 2 Polygon to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonRedlands.jpg)
+![Example 2 Polygon to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonRedlands.jpg)
 
 Here is a code sample to perform the projection.
 ```c#
@@ -1169,7 +1169,7 @@ In this case, let the system choose the best vertical transformation based on th
 
 Consider the point (50, 41, 10), that is, x = 50, y = 41, z = 10. The point is in the horizontal coordinate system WGS 84 and vertical coordinate system Baltic (depth).  The point is located in the Caspian Sea.
 
-![Example 2 Point to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
+![Example 2 Point to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
 
 Project only the height of the point, so the output horizontal coordinate system will be the same as the input, WGS 84, and the output vertical coordinate system will be Caspian (height). 
 

@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -607,7 +607,7 @@ Classification codes set in the list of classification codes on the filter are a
 **Return Values**  
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered (e.g. tops of trees or buildings) and the last returns with the lowest objects encountered (e.g. the ground). 
  
- ![pcl-return-filter.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
+ ![pcl-return-filter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
 
 The return values that can be specified are represented as [LasReturnType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18351.html) enums. The return values present on a given `LasDatasetLayer` can be retrieved via the [LasDataset.GetUniqueReturns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17701.html) method. 
 

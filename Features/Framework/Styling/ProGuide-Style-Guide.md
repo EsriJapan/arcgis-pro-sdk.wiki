@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -58,7 +58,7 @@ Default Style: Yes
 
 Avoid setting a background brush for a User Control. User controls will automatically inherit the correct background brush for Light and Dark themes. If you do have to set the background, use one of these [Esri brushes](#brushes).
 
-![Dockpane](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Dockpane.png "Dockpanes")
+![Dockpane](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Dockpane.png "Dockpanes")
 
 To style UI elements within the user control, refer to the [TextBlocks](#textblocks), [Brushes](#brushes), [buttons](#buttons), etc., sections in this wiki.
 
@@ -83,15 +83,15 @@ public partial class GeocodeWindow : ProWindow
     {
 ```
 
-![DarkBackground_DialogColor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DarkBackground_DialogColor.png "Pro Window")
+![DarkBackground_DialogColor](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DarkBackground_DialogColor.png "Pro Window")
 
 ### Brushes 
 
-In most cases ArcGIS Pro will set the correct default foreground and background brushes. However, if you do need to explicitly set the foreground or background colors you must use an <a href="https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html" target="_blank">Esri brush</a> . "Esri" brushes will resolve to the correct Light or Dark color variant depending on the corresponding theme of Pro. 
+In most cases ArcGIS Pro will set the correct default foreground and background brushes. However, if you do need to explicitly set the foreground or background colors you must use an <a href="https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html" target="_blank">Esri brush</a> . "Esri" brushes will resolve to the correct Light or Dark color variant depending on the corresponding theme of Pro. 
 
 For example, `Esri_TextMenuBrush` uses the color white(#FFFFFF) for Light theme and dark gray (#D1D1D1) (the reverse) for Dark theme. This is true of all the other brushes. Each brush has a light and dark equivalent.
 
-[Available Esri Brushes](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+[Available Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
 
 ### Button
 
@@ -137,7 +137,7 @@ Buttons have no default style. You have to apply one of the available Esri style
 Do not specify button attributes such as Foreground, Background, unless you want to override the Esri styles.
 
 #### Buttons
-![Buttons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableButtons/Buttons.png "Buttons")
+![Buttons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableButtons/Buttons.png "Buttons")
 
 * Button with border
 ```xml
@@ -147,7 +147,7 @@ Do not specify button attributes such as Foreground, Background, unless you want
 ```
 
 #### Arrow Buttons
-![Arrow Buttons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableButtons/Arrow_Buttons.png "Arrow buttons")
+![Arrow Buttons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableButtons/Arrow_Buttons.png "Arrow buttons")
 
 * Large Arrow Button
 
@@ -245,7 +245,7 @@ Available Styles:
 
 If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
 
-![Dockpane](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckandToggles_SDK.png "checkboxes")
+![Dockpane](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckandToggles_SDK.png "checkboxes")
 
 #### Default checkbox
 
@@ -263,18 +263,18 @@ If needed, style the individual properties such as Background/Foreground by usin
 
 #### Tray buttons toggle check box
 
-![CheckboxTrayButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckboxTrayButton.png "checkboxes")
+![CheckboxTrayButton](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckboxTrayButton.png "checkboxes")
 
 ```xml
 <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"></CheckBox>
 ```
 
 ### Colors
-Most of the time colors are already set in the default and explicit control styles. For example, you do not need to set the color for a hyperlink control or a button's hover color. When you do need to set a color, make sure you are using an <a href="https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html" target="_blank">Esri color</a> .
+Most of the time colors are already set in the default and explicit control styles. For example, you do not need to set the color for a hyperlink control or a button's hover color. When you do need to set a color, make sure you are using an <a href="https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html" target="_blank">Esri color</a> .
 
 In the majority of cases you will be working with brushes, not with WPF Colors. But in certain situations you may need colors. Esri colors are prefixed with "Esri_Color_".  Example: A drop shadow or other highlight color for custom styling of list box items, hover text colors or tooltips.
 
-[Available Esri Colors](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)  
+[Available Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)  
 
 
 ```c#
@@ -287,7 +287,7 @@ In the majority of cases you will be working with brushes, not with WPF Colors. 
 ```
 
 
-![Colors](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/colors.png "Colors")
+![Colors](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/colors.png "Colors")
 
 
 ### Combo Box
@@ -349,7 +349,7 @@ In a DataGrid control, delete any properties setting the AlternateBackgroundColo
   />
 ```
 
-![DataGrid](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DataGrid.png "DataGrid")
+![DataGrid](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DataGrid.png "DataGrid")
 
 ### Expanders
 
@@ -376,7 +376,7 @@ Available Styles:
 </tr>
 </table>
 
-![Expanders](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Expanders.png "Expanders")
+![Expanders](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Expanders.png "Expanders")
 
 #### Expanders
 
@@ -440,7 +440,7 @@ Available styles: [_Esri_GalleryItemBackgroundBrush_](#esri_galleryitembackgroun
 
 By default, each item in a gallery has a transparent background in the light theme and a dark background in the dark theme in Pro. 
 
-![RibbonGalleryDark_Type1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/RibbonGalleryDark_Type1.png "Default Gallery styling") 
+![RibbonGalleryDark_Type1](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/RibbonGalleryDark_Type1.png "Default Gallery styling") 
 
 
 #### Custom background and text styling for gallery items
@@ -464,7 +464,7 @@ Changes the foreground brush of the text to a dark gray in light and Dark theme.
 </DataTemplate>
 ```
 
-![custom-gallery](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/custom-gallery.png "Default and Custom Gallery styling")
+![custom-gallery](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/custom-gallery.png "Default and Custom Gallery styling")
 
 ### Hyperlinks
 
@@ -481,7 +481,7 @@ ArcGIS Pro will automatically style a WPF Hyperlink element in an add-in.  The s
 <th>Color*</th>
 </tr>
 <tr>
-<td width="28%"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_Links.png" alt="Links"></td>
+<td width="28%"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_Links.png" alt="Links"></td>
 <td width="12%">Regular</td>
 <td width="6%">12pt</td>
 <td width="38%">Use XAML Hyperlink element</td>
@@ -507,7 +507,7 @@ Use this Image style for images displayed on a Tray button UI.
         Style="{DynamicResource Esri_ImageTrayButton}" Height="32" Width="32"></Image>
 ```
 
-![TrayButtonImageStyle.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TrayButtonImageStyle.png "TrayImage")
+![TrayButtonImageStyle.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TrayButtonImageStyle.png "TrayImage")
 
 ### Label
 
@@ -542,7 +542,7 @@ A ListBox control has no default Esri style. You have to use the available List 
 
 ##### List Box with Text items
 
-![TextOnlyListBox](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TextOnlyListBox.png "ListBox with Text items")
+![TextOnlyListBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TextOnlyListBox.png "ListBox with Text items")
 
 ```xml
 <ListBox ItemContainerStyle="{DynamicResource Esri_ListBoxItemHighlightBrush}"
@@ -553,7 +553,7 @@ A ListBox control has no default Esri style. You have to use the available List 
 
 ##### List Box with custom items
 
-![CustomItemsListBox](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CustomItemsListBox.png "ListBox with custom items")
+![CustomItemsListBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CustomItemsListBox.png "ListBox with custom items")
 
 ```xml
  <DataTemplate x:Key="BookmarkListItem" DataType="{x:Type mapping:Bookmark}">
@@ -580,13 +580,13 @@ A ListBox control has no default Esri style. You have to use the available List 
 
 #### List box panel indicator with separators. 
 
-![TextOnlyListBox](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Listbox_PaneHeader.png "ListBox panel headers")
+![TextOnlyListBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Listbox_PaneHeader.png "ListBox panel headers")
 
 The Esri_ListBoxPanelIndicator is a custom horizontal ListBox style for strings that adds a separator between the items and draws custom repeat (scroll) buttons when necessary.  The items in the List box are of type TabControl [topic20573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20573.html). Override the TabControl's Text property to create strings to add to the list box.  You can also override the TabControl class' ToolTip property to provide tooltip information for the items in the Listbox.
 
 This style is often used in conjunction with the [TabIndicator](ProConcepts-Framework#tabindicator ) control. 
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/ListBoxPanelIndicator.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/ListBoxPanelIndicator.png" width="40%">
 
 XAML definition of the Listbox:  
 
@@ -641,7 +641,7 @@ Default Style: Yes
 Message boxes cannot be styled.  Use [ArcGIS.Desktop.Framework.Dialogs.MessageBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15146.html) to get the Pro look and feel for Message box functionality.  
 
 
-![MessageBox](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/MessageBox.png "ArcGIS Pro MessageBox")
+![MessageBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/MessageBox.png "ArcGIS Pro MessageBox")
 
 ```c#
  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(
@@ -751,7 +751,7 @@ If needed, style the individual properties of the TextBlock such as Background/F
 
 _*Brush, Weight and Size are for reference only. Font Styles have the correct color applied and should not be modified._
 
-![RegularTextBlocks](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextBlocks.png "TextBlocks")
+![RegularTextBlocks](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextBlocks.png "TextBlocks")
 
 * Default text
 <table>
@@ -876,7 +876,7 @@ _*Brush, Weight and Size are for reference only. Font Styles have the correct co
 
 #### Dockpane TextBlocks
 
-![DockpaneTextBlocks](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DockpaneTextBlocks.png "DockpaneTextBlocks")
+![DockpaneTextBlocks](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DockpaneTextBlocks.png "DockpaneTextBlocks")
 
 * Dockpane heading
 <table>
@@ -910,7 +910,7 @@ _*Brush, Weight and Size are for reference only. Font Styles have the correct co
 
 #### Dialog TextBlocks
 
-![DialogTextBlocks](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DialogTextBlocks.png "DialogTextBlocks")
+![DialogTextBlocks](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DialogTextBlocks.png "DialogTextBlocks")
 
 * Dialog header
 <table>
@@ -945,7 +945,7 @@ _*Brush, Weight and Size are for reference only. Font Styles have the correct co
 
 #### Backstage TextBlocks
 
-![BackstageTextBlocks](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/Backstage.png "BackstageTextBlocks")
+![BackstageTextBlocks](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/Backstage.png "BackstageTextBlocks")
 
 * Backstage title
 
@@ -1013,7 +1013,7 @@ _*Brush, Weight and Size are for reference only. Font Styles have the correct co
 
 #### Tray button textblocks
 
-![TrayButtonTextBlocks.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TrayButtonTextBlocks.png "TrayButtonTextBlocks")
+![TrayButtonTextBlocks.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TrayButtonTextBlocks.png "TrayButtonTextBlocks")
 
 * Tray button header
 
@@ -1060,7 +1060,7 @@ If needed, style the individual properties such as Background/Foreground by usin
 ```
 
 
-[H3ContentHeader]: https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/H3ContentHeader.png "H3 Content Header"
-[14Pt]: https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/14pt.png "14 pt Font"
-[SemiBold]: https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/SemiBold.png "Semi Bold"
-[esriGray155]: https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/esriGray155.png
+[H3ContentHeader]: https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/H3ContentHeader.png "H3 Content Header"
+[14Pt]: https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/14pt.png "14 pt Font"
+[SemiBold]: https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/SemiBold.png "Semi Bold"
+[esriGray155]: https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/esriGray155.png

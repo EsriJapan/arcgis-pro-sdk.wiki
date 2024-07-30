@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -1040,6 +1040,23 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // toggle the label visibility
   featureLayer.SetLabelVisibility(!featureLayer.IsLabelVisible);
 });
+```
+  
+### Set Elevation Mode for a layer
+```cs
+//Note: Use QueuedTask.Run
+ElevationTypeDefinition elevationTypeDefinition = featureLayer.GetElevationTypeDefinition();
+elevationTypeDefinition.ElevationType = LayerElevationType.OnGround;
+//elevationTypeDefinition.ElevationType = LayerElevationType.RelativeToGround;
+//elevationTypeDefinition.ElevationType = LayerElevationType.RelativeToScene;
+//elevationTypeDefinition.ElevationType = LayerElevationType.AtAbsoluteHeight;
+//..so on.
+//Optional: Specify the cartographic offset
+elevationTypeDefinition.CartographicOffset = 1000;
+//Optional: Specify the VerticalExaggeration
+elevationTypeDefinition.VerticalExaggeration = 2;
+if (featureLayer.CanSetElevationTypeDefinition(elevationTypeDefinition))
+      featureLayer.SetElevationTypeDefinition(elevationTypeDefinition);
 ```
   
 ### Move a layer in the 2D group to the 3D Group in a Local Scene

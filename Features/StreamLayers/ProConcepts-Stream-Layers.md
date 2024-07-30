@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -238,7 +238,7 @@ Although service capability does not affect the functionality of the stream laye
 
 Service capabilities are also visible on the "Source" tab of the layer properties within the Pro UI.
 
-![StreamLayerProps.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/StreamLayerProps.png)
+![StreamLayerProps.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/StreamLayerProps.png)
 
 ## Track Aware 
  
@@ -339,7 +339,7 @@ Definition query expressions can be applied in three different ways:
 
 Definition queries (whether set on the layer or feature class) are applied on the connection to the stream service. If the stream layer **is currently streaming** its underlying connection is closed and a new connection is established with the query string from the definition query applied. In other words, if a layer or feature class **is** streaming when the query is applied, streaming is automatically stopped and restarted. When streaming is (re)started all previously retrieved observations are always automatically **deleted** from the feature class &#40;see [Start Streaming](#start-streaming)&#41;. Therefore, applying a definition query to a streaming layer (or feature class) truncates all existing rows. This is why, in the UI, the definition query tab shows a warning to the user if the layer is streaming.
 
-![LABus_properties.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/LABus_properties.png)
+![LABus_properties.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/LABus_properties.png)
 
 If a definition query is applied to the feature class, via `realTimeFC.SetFilterWhereClause(query)`, the query is _not_ persisted in the layer and is **not** reflected in the layer UI (same as changing any setting on the feature class). Assuming the feature class was retrieved via a `GetFeatureClass()` call off a stream layer, and a query applied: when the Pro project is closed and reopened, the layer connection will be reestablished either with the _layer's_ definition query, if it had one (persisted in the project) or with no definition query. It will not be reestablished with the query that was set on its feature class.
 

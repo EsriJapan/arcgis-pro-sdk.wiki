@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/16/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -15,6 +15,7 @@ Visual Studio: 2022
 
 <tr><td>acs_cloudStorageFolder</td><td>Container</td></tr>
 <tr><td>ags_serverFolder</td><td>Container</td></tr>
+<tr><td>arcgispro_place_online</td><td></td></tr>
 <tr><td>bigdata_fc_general</td><td>File, BDC, FeatureClass, AddToMap</td></tr>
 <tr><td>bigdata_fc_point</td><td>File, BDC, FeatureClass, Point, AddToMap</td></tr>
 <tr><td>bigdata_fc_polygon</td><td>File, BDC, FeatureClass, Polygon, AddToMap</td></tr>
@@ -40,7 +41,6 @@ Visual Studio: 2022
 <tr><td>cad_fc_point</td><td>CAD, Point, FeatureClass</td></tr>
 <tr><td>cad_fc_polygon</td><td>CAD, Polygon, FeatureClass</td></tr>
 <tr><td>cad_fc_polyline</td><td>CAD, Line, FeatureClass</td></tr>
-<tr><td>cim_agsConnection</td><td>ServerConnection</td></tr>
 <tr><td>cim_layer</td><td>Layer, CIM, Container</td></tr>
 <tr><td>cim_layout</td><td>CIM</td></tr>
 <tr><td>cim_map_basemap</td><td>Map, CIM, Container</td></tr>
@@ -49,10 +49,7 @@ Visual Studio: 2022
 <tr><td>cim_map_scene</td><td>Map, CIM, Container</td></tr>
 <tr><td>cim_map_stereo</td><td>Map, CIM, Container</td></tr>
 <tr><td>cim_standalonetable</td><td>Table, CIM</td></tr>
-<tr><td>cim_wcsConnection</td><td>ServerConnection</td></tr>
 <tr><td>cim_wks_egdb</td><td>EGDB, CIM</td></tr>
-<tr><td>cim_wmsConnection</td><td>ServerConnection</td></tr>
-<tr><td>cim_wmtsConnection</td><td>ServerConnection</td></tr>
 <tr><td>cloudStorageConnection_acs</td><td>Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>core_style</td><td>Container</td></tr>
 <tr><td>database_egdb</td><td>Database, EGDB, Workspace, DontBrowseFiles, Container</td></tr>
@@ -89,11 +86,15 @@ Visual Studio: 2022
 <tr><td>egdb_trace_network</td><td>EGDB, Network, AddToMap</td></tr>
 <tr><td>egdb_utility_network</td><td>EGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
 <tr><td>esri_browsePlaces_Computer</td><td></td></tr>
+<tr><td>esri_browsePlaces_Favorites</td><td></td></tr>
 <tr><td>esri_browsePlaces_Online_FeaturedItems</td><td></td></tr>
+<tr><td>esri_browsePlaces_Online_MyFavorites</td><td></td></tr>
+<tr><td>esri_browsePlaces_Online_MyOrganization</td><td></td></tr>
 <tr><td>esri_browsePlaces_Online_UserContent</td><td></td></tr>
 <tr><td>esri_browsePlaces_Online_UserGroups</td><td></td></tr>
 <tr><td>esri_browsePlaces_OnlineLivingAtlasPlace</td><td></td></tr>
 <tr><td>esri_browsePlaces_OnlineSearch</td><td></td></tr>
+<tr><td>esri_project_container</td><td></td></tr>
 <tr><td>excel_table</td><td>Table, AddToMap</td></tr>
 <tr><td>fgdb_cadastral</td><td>FGDB, AddToMap, Container</td></tr>
 <tr><td>fgdb_fc_annotation</td><td>FGDB, Annotation, FeatureClass</td></tr>
@@ -221,6 +222,7 @@ Visual Studio: 2022
 <tr><td>folder_wellknownchild</td><td>Workspace, Container</td></tr>
 <tr><td>geoprocessing_gpk</td><td>Package</td></tr>
 <tr><td>geoprocessing_gpkx</td><td>Package</td></tr>
+<tr><td>HuffModel</td><td></td></tr>
 <tr><td>huffModel_huffmodel</td><td>File</td></tr>
 <tr><td>layer_feature</td><td>Layer</td></tr>
 <tr><td>layer_general</td><td>Layer, General, AddToMap</td></tr>
@@ -281,6 +283,7 @@ Visual Studio: 2022
 <tr><td>oledb_table</td><td>OLEDB, Table, AddToMap</td></tr>
 <tr><td>oledb_table</td><td>OLEDB, Table, AddToMap</td></tr>
 <tr><td>orthomapping_workspace</td><td>Container</td></tr>
+<tr><td>personal_style</td><td></td></tr>
 <tr><td>portal_aptx</td><td>Portal</td></tr>
 <tr><td>portal_bpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_feed</td><td>Portal</td></tr>
@@ -581,7 +584,6 @@ Visual Studio: 2022
 <tr><td>service_na</td><td>Service</td></tr>
 <tr><td>service_oriented_imagery_dataset</td><td>Service, FeatureService, AddToMap</td></tr>
 <tr><td>service_scene</td><td>Service</td></tr>
-<tr><td>service_search</td><td>Service</td></tr>
 <tr><td>service_stream</td><td>Service</td></tr>
 <tr><td>service_sub_table</td><td>Service, Table, AddToMap</td></tr>
 <tr><td>service_sublayer_feature</td><td>UnspecifiedGeometry, Layer, Service, FeatureClass, AddToMap</td></tr>
@@ -626,10 +628,12 @@ Visual Studio: 2022
 <tr><td>sqlite_raster</td><td>Sqlite, Raster, AddToMap, Container</td></tr>
 <tr><td>sqlite_table</td><td>Sqlite, Table, AddToMap</td></tr>
 <tr><td>stacConnection_astac</td><td>Workspace, DontBrowseFiles, Container</td></tr>
+<tr><td>StatisticalDataCollection</td><td></td></tr>
 <tr><td>statisticalDataCollections_sdcx</td><td>Container</td></tr>
 <tr><td>table_dbase</td><td>Table, AddToMap</td></tr>
 <tr><td>table_general</td><td>Table, General</td></tr>
 <tr><td>targetGroup_sgtargetgroup</td><td></td></tr>
+<tr><td>TargetMarketing</td><td></td></tr>
 <tr><td>text_asc</td><td>Text, AddToMap</td></tr>
 <tr><td>text_cam</td><td>Text</td></tr>
 <tr><td>text_csv</td><td>Text, AddToMap</td></tr>
@@ -651,7 +655,9 @@ Visual Studio: 2022
 <tr><td>trajectory_dataset_egdb</td><td>EGDB, Dataset, Trajectory</td></tr>
 <tr><td>trajectory_dataset_fgdb</td><td>FGDB, Dataset, Trajectory</td></tr>
 <tr><td>trajectory_dataset_general</td><td>General, Dataset, Trajectory</td></tr>
+<tr><td>VariableList</td><td></td></tr>
 <tr><td>variableList_variablelist</td><td>File</td></tr>
+<tr><td>vpf_featureclass_annotation</td><td>Annotation, FeatureClass, AddToMap</td></tr>
 <tr><td>vpf_featureclass_line</td><td>Line, FeatureClass, AddToMap</td></tr>
 <tr><td>vpf_featureclass_point</td><td>Point, FeatureClass, AddToMap</td></tr>
 <tr><td>vpf_featureclass_polygon</td><td>Polygon, FeatureClass, AddToMap</td></tr>

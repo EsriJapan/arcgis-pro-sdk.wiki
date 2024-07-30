@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -20,18 +20,18 @@ This guide walks you through the process of authoring a custom UserControl with 
 #### High Contrast Mode
 In addition to the Light and Dark themes within Pro, Pro also supports the Windows High Contrast mode. High Contrast mode is an OS setting for users who need a high degree of color contrast to read text on their screen. High Contrast mode can be turned on via the Control Panel or the key combination: **left Alt+left Shift+Print Screen**.
 
-![HighContrast](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/HighContrast.png "High Contrast")
+![HighContrast](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/HighContrast.png "High Contrast")
 
 Pro bases its High Contrast mode theme off Dark Mode and for the purpose of this ProGuide it is assumed that if you put your OS in High Contrast mode then your custom dark theme will be applied.
 
 #### Enabling Themes in Pro
 ArcGIS Pro light or dark theme is selected off the pro Backstage, Options, Application settings, General. Scroll down to the *Personalize* section and select the Light or Dark theme. 
 
-![ThemeOptions](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemeOptions.png "Theme Options")
+![ThemeOptions](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemeOptions.png "Theme Options")
 
 To toggle themes, the application must be restarted. Note: the selected theme setting is always overridden by the OS level High Contrast mode.
 
-![ThemeRestartRequired.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemeRestartRequired.png "Restart for Theme")
+![ThemeRestartRequired.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemeRestartRequired.png "Restart for Theme")
 
 
 **Prerequisite**
@@ -47,7 +47,7 @@ Create a new add-in. You can follow the steps in the [ProGuide Build Your First 
 Right-click on the UI project folder. Add an ArcGIS Pro Dockpane (just leave the name as the default 'Dockpane1') from the ArcGIS Pro SDK item templates. Next, add a User Control (WPF) to the UI folder also. Change the name of the UserControl to 'MyCustomControl'.
 
 Your visual studio solution should look like this:
-![SolutionExplorer.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/SolutionExplorer.png "Solution Explorer")
+![SolutionExplorer.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/SolutionExplorer.png "Solution Explorer")
 
 **Step 1**
 
@@ -67,7 +67,7 @@ We are going to add a series of Resource Dictionaries that will contain our cust
   * LightColors.xaml
   * LightResources.xaml
 
-![ResourcesFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ResourcesFolder.png "Resources")
+![ResourcesFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ResourcesFolder.png "Resources")
 
 
 **Step 3**
@@ -143,7 +143,7 @@ Consolidate the light and dark resource dictionaries into a single light and dar
   * DarkTheme.xaml
   * LightTheme.xaml
 
-![ThemesFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemesFolder.png "Themes Folder")
+![ThemesFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemesFolder.png "Themes Folder")
 
 Edit `DarkTheme.xaml`. Add the following entries into the resource dictionary:
 
@@ -208,7 +208,7 @@ Edit the custom User Control `MyCustomControl.xaml`. Add in the following conten
 
 The UserControl should look something like this in the Visual Studio designer. You may have to compile the project first.
 
-![CustomControlInDesigner.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlInDesigner.png "Custom Control in Designer")
+![CustomControlInDesigner.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlInDesigner.png "Custom Control in Designer")
 
 The XAML editor will complain about the DynamicResources in the control and not knowing how to resolve them. To resolve these references at design time (_optional_) add a reference to either the dark or light theme resource dictionary into the UserControl resources. 
 
@@ -327,12 +327,12 @@ Save your work. Compile and fix any errors. Run the Add-in in the debugger.
 
 Open any project. Click on the ADD-IN tab. Find the "Show Themed Dockpane" button. Click it to show your Dockpane.
 
-![ShowThemedDockpaneButton.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ShowThemedDockpaneButton.png "Show Dockpane button")
+![ShowThemedDockpaneButton.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ShowThemedDockpaneButton.png "Show Dockpane button")
 
 If Pro is in Light mode, the corresponding style of the custom UserControl should be light. If Pro is in Dark mode (or you are running the OS in High Contrast), the style of the custom UserControl should be dark.
 
-![CustomControlLightMode.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlLightMode.png "Light Mode")
+![CustomControlLightMode.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlLightMode.png "Light Mode")
 
 Go to the backstage and change the theme of Pro in the Application options, General settings. Restart Pro. Now when you display the dockpane verify the style of the UserControl has also changed.
 
-![CustomControlDarkMode.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlDarkMode.png "Dark Mode")
+![CustomControlDarkMode.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/CustomControlDarkMode.png "Dark Mode")

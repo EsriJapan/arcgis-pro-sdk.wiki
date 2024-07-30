@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -240,7 +240,7 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab. 
 
-![annoModifyGeometry](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
+![annoModifyGeometry](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
 
 Activate the tool and drag a rectangle on the map around one or more of the annotation features. Verify that the annotation text is rotated 90 degrees.  
 
@@ -277,7 +277,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Compile the add-in. Debug and start ArcGIS Pro.  Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab.  You should now see two tools on the ribbon.
 
-![annoModifySymbol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
+![annoModifySymbol](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
 
 Close ArcGIS Pro and return to Visual Studio.
 

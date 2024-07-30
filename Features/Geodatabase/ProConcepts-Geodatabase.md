@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -61,12 +61,15 @@ Visual Studio: 2022
       * [Search](#search)</br>
       * [Working with rows and features](#working-with-rows-and-features) </br>
       * [Recycling](#recycling) </br>
+      * [Pagination](#pagination)</br>
     * [SQL Syntax](#sql-syntax) </br>
     * [Joins](#joins) </br>
     * [Sorting Tables](#sorting-tables)</br>
     * [Calculating Statistics](#calculating-statistics)</br>
     * [When to use different query constructs](#when-to-use-different-query-constructs) </br>
   * [Versioning](#versioning) </br>
+    * [Partial Posting](#partial-posting) </br>
+    * [Conflicts](#conflicts) </br>
   * [Archiving and historical versions](#archiving-and-historical-versions)</br>
   * [Working with relationship classes](#working-with-relationship-classes) </br>
   * [Attachments](#attachments) </br>
@@ -93,19 +96,19 @@ Visual Studio: 2022
     * [QueryDef](#querydef)</br>
     * [QueryTable](#querytable)</br>
   * [データベース](#データベース)</br>
-    * [クエリレイヤー](#クエリレイヤー)</br>
+    * [クエリ レイヤー](#クエリ-レイヤー)</br>
   * [フィーチャ サービス](#フィーチャ-サービス)</br>
   * [シェープファイル](#シェープファイル)</br>
     * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)</br>
     * [フィールドとインデックスの制限](#フィールドとインデックスの制限)</br>
   * [CAD ファイル](#cad-ファイル)</br>
-* [フィーチャデータの操作](#フィーチャ-データの操作)</br>
+* [フィーチャ データの操作](#フィーチャ-データの操作)</br>
   * [データセット](#データセット)</br>
     * [テーブル](#テーブル)</br>
     * [フィーチャクラス](#フィーチャクラス)</br>
-    * [フィーチャデータセット](#フィーチャデータセット)</br>
-    * [リレーションシップクラス](#リレーションシップクラス)</br>
-    * [属性付きのリレーションシップクラス](#属性付きのリレーションシップクラス)</br>
+    * [フィーチャ データセット](#フィーチャ-データセット)</br>
+    * [リレーションシップ クラス](#リレーションシップ-クラス)</br>
+    * [属性付きのリレーションシップ クラス](#属性付きのリレーションシップクラス)</br>
     * [リアルタイム データセット](#リアルタイム-データセット)</br>
   * [Definition](#definition)</br>
   * [フィールド](#フィールド)</br>
@@ -121,6 +124,7 @@ Visual Studio: 2022
       * [ObjectID のクエリ](#objectid-のクエリ)</br>
       * [選択](#選択)</br>
       * [検索](#検索)</br>
+      * [ページネーション](#ページネーション)</br>
       * [行とフィーチャの操作](#行とフィーチャの操作)</br>
       * [リサイクル](#リサイクル)</br>
     * [SQL 構文](#sql-構文)</br>
@@ -129,8 +133,10 @@ Visual Studio: 2022
     * [統計計算](#統計計算)</br>
     * [異なるクエリ構文を使用する場合](#異なるクエリ構文を使用する場合)</br>
   * [バージョニング](#バージョニング)</br>
+    * [パーシャル ポスト](#パーシャル-ポスト)</br>
+    * [コンフリクト](#コンフリクト)</br>
   * [アーカイブと履歴管理](#アーカイブと履歴管理)</br>
-  * [リレーションシップクラスの操作](#リレーションシップクラスの操作)</br>
+  * [リレーションシップクラスの操作](#リレーションシップ-クラスの操作)</br>
   * [添付ファイル](#添付ファイル)</br>
     * [添付ファイルの追加](#添付ファイルの追加)</br>
     * [添付ファイルへのアクセス](#添付ファイルへのアクセス)</br>
@@ -291,13 +297,46 @@ Pro 内では、ジオデータベース コンテンツは、フォルダー接
 <!--
 A [datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) is a container of spatial and non-spatial datasets, such as feature classes, raster datasets, and tables.
 
-In the ArcGIS.Core.Data API, [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) is an abstract class that represents any object that serves as a container for datasets. For example, [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) inherits from [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) and supports the file geodatabase, mobile geodatabase, enterprise geodatabase as well as [feature service](#feature-services) geodatabase Datastore types.
-
->Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
+In the ArcGIS.Core.Data API, [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) is an abstract class that represents any object that serves as a container for datasets. For example, [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) inherits from [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) and supports the file geodatabase, mobile geodatabase, enterprise geodatabase as well as [feature service](#feature-services) geodatabase Datastore types. It is important to note that not all `Datastore` types support all types of attribute fields or storage type properties. The [`GetDatastoreProperties()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22423.html) method returns the `DatastoreProperties` class that specifies which properties are supported by which `Datastore` type. Similarly, some `Datastore` types may not support datastore properties at all. You can check if they are supported by calling the `Datastore.AreDatastorePropertiesSupported` property.
 -->
 [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) は、フィーチャクラス、ラスタデータセット、およびテーブルのような空間および非空間データセットのコンテナです。
 
-ArcGIS.Core.Data API では、[Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) は、データセットのコンテナーとして機能するオブジェクトを表す抽象クラスです。たとえば、[Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) はデータストアを継承し、ファイル ジオデータベース、モバイル ジオデータベース、エンタープライズ ジオデータベース、および [フィーチャ サービス](#feature-services) ジオデータベースのデータストアタイプをサポートします。
+ArcGIS.Core.Data API では、[Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) はデータセットのコンテナとして機能するあらゆるオブジェクトを表す抽象クラスです。例えば、[Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) は [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) を継承し、ファイル ジオデータベース、モバイル ジオデータベース、エンタープライズ ジオデータベース、および [feature service](#feature-services) ジオデータベースの Datastore タイプをサポートします。すべての `Datastore` タイプがすべてのタイプの属性フィールドやストレージ タイプ プロパティをサポートしているわけではないことに注意することが重要です。[`GetDatastoreProperties()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22423.html) メソッドは `DatastoreProperties` クラスを返し、どの `Datastore` タイプがどのプロパティをサポートしているかを指定する。同様に、 `Datastore` 型の中にはデータストアのプロパティをサポートしていないものもあります。サポートされているかどうかは `Datastore.AreDatastorePropertiesSupported` プロパティを呼び出すことで確認できます。
+
+```C#
+// Check if a datastore supports datastore properties
+bool areDatastorePropertiesSupported = geodatabase.AreDatastorePropertiesSupported();
+
+if (areDatastorePropertiesSupported)
+{
+	DatastoreProperties datastoreProperties = geodatabase.GetDatastoreProperties();
+
+	// Supports 64-bit integer field
+	bool supportsBigInteger = datastoreProperties.SupportsBigInteger;
+
+	// Supports pagination
+	bool supportsQueryPagination = datastoreProperties.SupportsQueryPagination;
+
+	// Supports datastore edit 
+	bool canEdit = datastoreProperties.CanEdit;
+
+	// Supports 64-bit Object ID
+	bool supportsBigObjectId = datastoreProperties.SupportsBigObjectID;
+
+	// Supports DateOnly field
+	bool supportsDateOnly = datastoreProperties.SupportsDateOnly;
+
+	// Supports TimeOnly field
+	bool supportsTimeOnly = datastoreProperties.SupportsTimeOnly;
+
+	// Supports TimestampOffset field
+	bool supportsTimestampOffset = datastoreProperties.SupportsTimestampOffset;
+}
+```
+
+<!--
+>Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
+-->
 
 >注：Datastore は、ArcObjects API の Workspace と概念的に同等の抽象化です。
 
@@ -513,7 +552,7 @@ Database database = new Database(new SQLiteConnectionPath(new Uri("path\\to\\sql
 <!--
 #### Query layers
 -->
-#### クエリレイヤー
+#### クエリ レイヤー
 
 <!--
 A query layer allows the results of a SQL query to be accessed as a read-only table or feature class. The following steps are used to create a query layer:
@@ -1008,7 +1047,7 @@ The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS
 <!--
 #### Feature dataset
 -->
-#### フィーチャデータセット
+#### フィーチャ データセット
 
 
 <!--
@@ -1028,7 +1067,7 @@ FeatureDataset FeatureDataset = geodatabase.OpenDataset<FeatureDataset>("Feature
 <!--
 #### Relationship class
 -->
-#### リレーションシップクラス
+#### リレーションシップ クラス
 
 <!--
 A GIS integrates information about various types of geographic and non-geographic entities, many of which can be related.
@@ -1102,7 +1141,7 @@ For more information on working with relationship classes, see [Working with rel
 <!--
 #### Attributed relationship classes
 -->
-#### 属性付きのリレーションシップクラス
+#### 属性付きのリレーションシップ クラス
 
 <!--
 Any relationship class—whether simple or composite and of any particular cardinality—can have attributes. Relationship classes with attributes are stored in a table in the database. This table contains at least the foreign key to the origin feature class or table and the foreign key to the destination feature class or table.
@@ -1190,7 +1229,7 @@ The two options for accessing [Definitions](https://pro.arcgis.com/en/pro-app/la
 -->
 [Definition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6975.html) は、データセットに関するメタデータを表す概念です。データセットは、カプセル化するデータにアクセスする方法を提供しますが、Definition には、データセットのスキーマ、それに関連付けられた一意のプロパティなどが記述されます。
 
-注：定義は、ArcObjects API　の　DataElement　と概念的に同等の抽象化です。
+注：定義は、ArcObjects API の DataElement と概念的に同等の抽象化です。
 
 [ArcGIS.Core.Data.Dataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6958.html) 抽象クラスから継承するすべてのクラスには、そのデータセットから期待される固有の動作であるメソッドがあることに注意してください。ただし、すべてのメタデータには、Definition 抽象クラスを介してアクセスする必要があります。
 
@@ -1803,6 +1842,34 @@ Note that if `RowCursor.MoveNext()` returns true, a `Row` (or `Feature`)  object
 `RowCursor.MoveNext()` が true を返した場合、`Row`（または `Feature`）オブジェクトが作成されることに注意してください。この行（`RowCursor.Current`）が他で必要ない場合でも、`System.IDisposable.Dispose` を呼び出すか、using 文を使用して適切に処分する必要があります。
 
 <!--
+##### Pagination
+-->
+##### ページネーション
+<!--
+The [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) supports pagination. It aims to divide a large query result into smaller discrete query results using `Offset` and `Rowcount` properties. The `Offset` specifies how many rows will be skipped from the result of the query.
+The `RowCount` specifies how many rows will returned by the query.
+-->
+[QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html)はページ分割をサポートしています。これは、 `Offset` プロパティと `Rowcount` プロパティを使用して、大きなクエリ結果を小さなクエリ結果に分割することを目的としています。`Offset` はクエリの結果から何行スキップするかを指定し、 `RowCount` はクエリによって返される行数を指定します。
+```C#
+QueryFilter queryFilter = new QueryFilter()
+{
+  ObjectIDs = objectIDs,
+  
+  // Number of rows to return (return 100 rows)
+  RowCount = 100,
+
+  // Positional offset to skip number of rows (skip 20 rows)
+  Offset = 20,
+
+  PostfixClause = "ORDER BY OBJECTID"
+};
+```
+<!--
+To prevent arbitrary results in some datastores, the `PostfixClause` property should be used in conjunction with the `Offset` or `RowCount` property.
+-->
+データストアによっては恣意的な結果にならないように、 `PostfixClause` プロパティを `Offset` プロパティまたは `RowCount` プロパティと組み合わせて使用する必要があります。
+
+<!--
 ##### Working with rows and features
 -->
 ##### 行とフィーチャの操作
@@ -2060,6 +2127,7 @@ The geodatabase provides powerful tools to calculate statistics on table fields.
 ジオデータベースには、テーブルフィールドの統計を計算する強力なツールがあります。これらの統計は、サポートされている場合はサーバーで計算されます。統計は、Table クラスの `CalculateStatistics()` メソッドを呼び出して計算されます。
 
 `CalculateStatistics()` は、統計の計算方法を指定する TableStatisticsDescription オブジェクトを受け取ります。
+
 ![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
 
 <!--
@@ -2385,12 +2453,29 @@ deletedSupportStructures.Add(deletedSupportStructureObjectIDs);
 <!--
 In both cases, the partial post will fail if the selections contain features that have not been changed in the version.  `Table.Differences` can be used to verify changed features, as described in the section above.
 
-Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later, and is not currently supported with utility networks, parcel fabrics, or topology.
+> Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later, and is not currently supported with parcel fabrics, or topology.
+
+> The Utility Network supports partial posting since ArcGIS Enterprise 11.3 and Pro SDK 3.3.
 -->
 どちらの場合も、選択項目にそのバージョンで変更されていないフィーチャが含まれていると、パーシャル ポストは失敗します。上記のセクションで説明したように、変更されたフィーチャを確認するために `Table.Differences` を使用することができます。
 
-パーシャル ポストは、ArcGIS Enterprise 10.9 以降のブランチ バージョニングでサポートされており、ユーティリティ ネットワーク、パーセル ファブリック、トポロジーでは現在サポートされていません。
+パーシャル ポストは、ArcGIS Enterprise 10.9 以降のブランチ バージョニングでサポートされており、パーセル ファブリック、トポロジーでは現在サポートされていません。
 
+rcGIS Enterprise 11.3 または Pro SDK 3.3 以降、ユーティリティ ネットワークは、パーシャル ポストをサポートしています。
+<!--
+#### Conflicts
+-->
+#### コンフリクト
+<!--
+During a [reconcile operation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19017.html), the changes made in the child version  are compared with the target version where you desire to merge. If conflicts exist, the [`Version.GetConflicts()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22436.html) method returns a list of `Conflict` with the target version. The `Conflict` class contains information about the differences between the two versions by a row's ObjectId including conflict types and before- and after-row values.
+-->
+[リコンサイル操作](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19017.html)の間、子バージョンで行われた変更は、マージしたいターゲット バージョンと比較されます。コンフリクトが存在する場合、[`Version.GetConflicts()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22436.html) メソッドはターゲット バージョンとの `Conflict` のリストを返します。`Conflict` クラスには、コンフリクト タイプや前後の行の値など、行の ObjectId による 2 つのバージョンの違いに関する情報が含まれています。
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ConflictClass.png "Conflict Class Diagram")
+<!--
+> Currently, the `Version.GetConflicts()` method supports conflicts from a branch-versioned datastore.
+ -->
+> 現在のところ、`Version.GetConflicts()` メソッドはブランチ バージョンのデータ ストアからの競合をサポートしています。
 <!--
 ### Archiving and historical versions
 -->
@@ -2597,8 +2682,6 @@ Pro SDK は、整合チェック ルールとバッチ計算ルールを実行�
 #### 属性ルールの管理
 
 <!--
- To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
-
 The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
 
 There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
@@ -2606,7 +2689,6 @@ There are several different types of attribute rules.  Immediate calculation and
 Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
 
 -->
- ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使います。
 
 Pro SDK で属性ルールを扱うための中心となるクラスは [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) クラスです。 このオブジェクトは、`Geodatabase` クラスの[`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) メソッドを呼び出すことで取得できます。 ジオデータベースが属性ルールをサポートしているかどうかは、まず上述の`IsAttributeRuleSupported()` メソッドをチェックする必要があります。
 

@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -163,11 +163,11 @@ private void OnProjectWindowSelectedItem(ProjectWindowSelectedItemsChangedEventA
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Open a new Map project.  Validate the UI by activating the Add-In tab. 
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/Ribbon.png "Show Preview")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/Ribbon.png "Show Preview")
 
 Click the Show Preview button and see the Preview dockpane appear at the bottom of the ArcGIS Pro window.   Navigate to the Catalog pane. Add a new folder connection to the Community Samples Data you previously downloaded by right clicking on Folders and choose Add Folder Connection. Save your project after the connection is made. Navigate to one of the geodatabases in the folder and highlight one of the feature classes.  You should see the data populated in the TableControl. 
 
-![tableControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_1.png "Table Control")
+![tableControl](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_1.png "Table Control")
 
 Explore the default capabilities of the TableControl including the Row and Column context menus.  Explore other datasets in the Community Samples Data by loading them into the TableControl.  Stop debugging and return to Visual Studio when you are ready to continue. 
 
@@ -250,7 +250,7 @@ Debug the add-in and start ArcGIS Pro.  Open your previous project.  Return to t
 
 Now test the buttons added to the toolbar.  Note that because the table control has been loaded from the Catalog item, any table selection will be independent of the map selection even if you add the loaded data to the map. 
 
-![TableControlButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_2.png "Table Control with Buttons")
+![TableControlButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_2.png "Table Control with Buttons")
 
 When finished, close Pro and return to Visual Studio. 
 
@@ -367,7 +367,7 @@ This block of code uses the **GetObjectIdAsync** method passing the **ActiveRowI
  
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Open the previous project.  Load data from the Community Samples Data.  Click the 'Add to Map' button for your data to be added to the active map.  When you right click on a row in the TableControl you should see the custom context menu.  Choose the 'Zoom to Row' option and the map will zoom to that record. 
 
-![TableControlContextMenu](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_ContextMenu.png "Table Control with Context Menu")
+![TableControlContextMenu](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/TableControl_ContextMenu.png "Table Control with Context Menu")
 
 Stop debugging and return to Visual Studio. 
 
@@ -418,7 +418,7 @@ The entire DockPanel tag should look like the following.
 
 Compile and debug the add-in.  Open the previous project and load data from the Community Samples Data.   Click the Find button and see the Find UI display.  Highlight a field header, type in the Find text field and click Enter to execute the Find functionality. 
 
-![tableControlFind](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/tableControl_Find.png "TableControl Find")
+![tableControlFind](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_TableControl/tableControl_Find.png "TableControl Find")
 
 **Step 8**
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -95,7 +95,7 @@ In this construction tool, we will continue to use a SketchType of Point and pas
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Validate the UI by activating an annotation template. 
 
-![simpleAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
+![simpleAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
 
 Select the new construction tool and create some annotation features by digitizing points. Verify that the annotation text is orientated in a horizontal manner. Also note that the feature is created with the default text string of 'Text' and other attributes of the template including SymbolID.  
 
@@ -166,7 +166,7 @@ protected override async Task<bool> OnSketchModifiedAsync()
 
 Build the sample. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Activate an annotation template and ensure that the additional construction tool exists. Activate the Advanced Construction tool and verify that the sketch completes after digitizing two points.
 
-![AdvancedAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
+![AdvancedAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
 
 
 **Step 7**

@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2022
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
  ```
 
@@ -403,7 +403,7 @@ CancellationToken のキャンセル ステータスを定期的にチェック�
 <!-- The majority of methods in the Pro API are synchronous and most all of the Pro synchronous methods require that they are run on the special Pro worker thread called the MCT. Synchronous methods that require the Pro worker thread are marked, in Intellisense, and the API reference, with "This method must be called on the MCT. Use QueuedTask.Run". -->
 ArcGIS Pro API のメソッドの大部分は同期型で、同期型メソッドのほとんどすべては、MCT と呼ばれる特別な ArcGIG Pro のワーカー スレッド上で実行する必要があります。ArcGIS Pro ワーカー スレッドを必要とする同期メソッドは、Intellisense および API リファレンスで、"This method must be called on the MCT. Use QueuedTask.Run (このメソッドは MCT で呼び出す必要があります。QueuedTask.Run を使用してください)" と記載されています。
 
-![call_on_mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
+![call_on_mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
 
 <!-- This tells the developer that the method must be executed (within an operation) within the context of a QueuedTask.Run. The QueuedTask.Run (and BackgroundTask.Run) returns a task to the caller when it is invoked that can be awaited while it completes. -->
 これは、QueuedTask.Run のコンテキスト内でメソッドを (操作の中で) 実行する必要があることを開発者に通知しています。QueuedTask.Run (および BackgroundTask.Run) は、呼び出された際に呼び出し元にタスクを返し、完了するまで待機できます。
@@ -481,7 +481,7 @@ internal class SelectFeaturesButton : Button {
 <!-- When the add-in developer does an initial debug of the code, the developer immediately gets a CalledOnWrongThreadException exception thrown: -->
 アドイン開発者がコードの初期デバッグを行うと、すぐに CalledOnWrongThreadException 例外が発生します:
 
-![call_on_mct2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png)
+![call_on_mct2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png)
 
 
 <!-- OOn examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures requires the use of the MCT and must be invoked within a QueuedTask.Run. Executing MapView.Active.SelectFeatures on the UI thread will throw a CalledOnWrongThreadException. -->

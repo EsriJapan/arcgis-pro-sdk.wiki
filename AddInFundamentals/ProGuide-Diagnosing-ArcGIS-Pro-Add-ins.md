@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          10/02/2022  
-ArcGIS Pro:    3.2  
+Date:          04/04/2024  
+ArcGIS Pro:    3.3  
 Visual Studio: 2022  
 ```
 
@@ -12,6 +12,9 @@ Visual Studio: 2022
 <!-- In this guide, you'll find solutions to the following issues sometimes encountered when developing with ArcGIS Pro add-ins: -->
 このガイドでは、ArcGIS Pro アドインを使用して開発を行う際に時々遭遇する以下の問題の解決策を紹介します。
 
+* [3.0 - 3.2 アドインが ArcGIS Pro 3.3 でコンパイルされない](#30---32-アドインが-arcgis-pro-33-でコンパイルされない)
+* [3.3 でコンパイルすると "The specified RuntimeIdentifier win10-x64 is not recognized" エラーが発生する](#33-でコンパイルすると-the-specified-runtimeidentifier-win10-x64-is-not-recognized-エラーが発生する)
+* [NuGet パッケージを 3.3 に変更すると "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" エラーが表示される](#nuget-パッケージを-33-に変更すると-nu1202-package-esriarcgisproextensions30-is-not-compatible-エラーが表示される)
 * [2.x アドインが ArcGIS Pro 3.0 で読み込まれない](#2.x-アドインが-ArcGIS-Pro-3.0-で読み込まれない)
 * [2.x アドインが ArcGIS Pro 3.0 でコンパイルされない](#2.x-アドインが-ArcGIS-Pro-3.0-でコンパイルされない)
 * [Visual Studio でビルドした後に ArcGIS Pro でアドインが読み込まれない](#Visual-Studio-でビルドした後に-ArcGIS-Pro-でアドインが読み込まれない)
@@ -26,6 +29,54 @@ Visual Studio: 2022
   * [起動時に読み込まれた DAML 要素を表示する: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
   * [ダイナミックモードのイベント ログを有効にする: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
+#### 3.0 - 3.2 アドインが ArcGIS Pro 3.3 でコンパイルされない
+
+<!-- If you are seeing errors similar to the following: -->
+
+以下のようなエラーが表示される場合：
+
+```xml
+Error	CS1705
+Assembly 'ArcGIS.Desktop.Framework' with identity 'ArcGIS.Desktop.Framework, Version=13.3.0.0, Culture=neutral, 
+   PublicKeyToken=8fc3cc631e44ad86' uses 'System.Runtime, Version=8.0.0.0, Culture=neutral, 
+   PublicKeyToken=b03f5f7f11d50a3a' which has a higher version than referenced assembly 'System.Runtime' 
+   with identity 'System.Runtime, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'  
+   "YourProjectName here" ...
+```
+
+<!-- Change your target framework to .NET 8. At 3.3, ArcGIS Pro has moved to .NET 8.0. Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information -->
+
+ターゲット フレームワークを .NET 8 に変更します。3.3 で ArcGIS Pro は .NET 8.0 に移行しました。詳しくは [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) をご参照ください。
+
+#### 3.3 でコンパイルすると "The specified RuntimeIdentifier win10-x64 is not recognized" エラーが発生する 
+
+<!-- With .NET 8, you may need to change the value of your .csproj or .vbproj `<RuntimeIdentifier>`. Open your .csproj and ensure the following lines show the correct content. Change as needed: -->
+
+.NET 8 では、.csproj または.vbproj の`<RuntimeIdentifier>` の値を変更する必要があるかもしれません。.csproj を開き、以下の行が正しい内容を示していることを確認してください。必要に応じて変更してください。
+
+```xml
+<TargetFramework>net8.0-windows</TargetFramework>
+<!--RuntimeIdentifier>win10-x64</RuntimeIdentifier --><!-- old - note win"10"-x64 -->
+<RuntimeIdentifier>win-x64</RuntimeIdentifier><!-- new - "win10-x64" was changed to "win-x64" -->
+
+```
+
+<!-- Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information -->
+詳しくは [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) をご参照ください。
+
+#### NuGet パッケージを 3.3 に変更すると "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" エラーが表示される
+
+<!-- When changing the NuGet package reference at 3.3, I get the following error: -->
+3.3 で NuGet パッケージの参照を変更すると、以下のエラーが発生します。
+
+```xml
+Error	NU1202	Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0 
+(.NETCoreApp,Version=v6.0). Package Esri.ArcGISPro.Extensions30 3.3.0.52579 supports: net8.0-windows7.0 
+(.NETCoreApp,Version=v8.0) AcmeAddin C:\Users\tester\source\AcmeAddin\AcmeAddin.csproj
+```
+
+<!-- You need to change your target framework to .NET 8. At 3.3, ArcGIS Pro has moved to .NET 8.0. Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information -->
+ターゲット フレームワークを .NET 8 に変更する必要があります。3.3 で ArcGIS Pro は .NET 8.0 に移行しました。詳しくは [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) をご参照ください。
 
 #### 2.x アドインが ArcGIS Pro 3.0 で読み込まれない
 <!-- Addins are not forwards compatible across major releases. You will have to [migrate you add-in to 3.0](ProConcepts-3.0-Migration-Guide)-->
@@ -92,7 +143,7 @@ Visual Studio の [ビルド] メニューから [ソリューションのリビ
 <!-- To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the start-up page access the backstage by clicking on "About ArcGIS Pro".  Click on the "Add-In Manager" tab.  Click on Options. You can see the different settings that can be used to control the loading of add-ins.  Check to see if you have either one of the first two radio button options checked on. -->
 アドイン マネージャで定義された設定を確認するには、ArcGIS Pro を起動します。スタートアップ ページから、[ArcGIS Pro について] をクリックして設定にアクセスします。[アドイン マネージャー] タブをクリックします。[オプション] をクリックします。アドインの読み込みを制御するために使用できるさまざまな設定を確認することができます。最初の 2 つのラジオボタンのオプションのいずれかがオンになっているかどうかを確認します。
 
-![addin-manager.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
+![addin-manager.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
 
 <!-- >Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).   -->
 > 注：また、ArcGIS Pro のいくつかの高度な設定を実行して、[レジストリ キー](ArcGIS-Pro-Registry-Keys#blockaddin)を使用しアドインの読み込みを制御することもできます。
@@ -103,7 +154,7 @@ Visual Studio の [ビルド] メニューから [ソリューションのリビ
 <!-- When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWrongThreadException error. -->
 デバッグまたはアドインを使用しているときに、ArcGIS.Core.CalledOnWrongThreadException エラーが発生する。
 
-![called-on-wrong-thread-exception.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
+![called-on-wrong-thread-exception.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 ###### 原因   
 <!-- If an API method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework](ProConcepts-Framework). -->
@@ -123,7 +174,7 @@ ArcGIS Pro フレームワークには、ArcGIS Pro SDK 内の同期メソッド
 <!-- The method in your add-in that is throwing this error is a synchronous method.  Synchronous methods should be called on the worker thread only. Methods of this type are annotated within the API reference, and a code tip will appear when hovering over the method. The code tip will say "This method must be called on the MCT. Use QueuedTask.Run." -->
 このエラーをスローしているアドインのメソッドは同期メソッドです。同期メソッドはワーカースレッドでのみ呼び出される必要があります。このタイプのメソッドは、APIリファレンス内で注釈が付けられており、メソッド上にカーソルを合わせるとコードのヒントが表示されます。コードのヒントには、「このメソッドは MCT で呼び出す必要があります。QueuedTask.Run を使用してください。」と表示されます。
 
-![mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
+![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
 #### ArcGIS Pro でアドインが読み込まれない  
 
@@ -156,7 +207,7 @@ ArcGIS Pro アセンブリ参照の少なくとも 1 つでのローカルのコ
 <!-- When you compile an add-in project, you get a warning in Visual Studio that says "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project." -->
 アドイン・プロジェクトをコンパイルすると、Visual Studioで 「\<AddInAssembly.dll>が見つかりませんでした 。config.daml の defaultAssembly 属性の値は、アドインプロジェクトのアセンブリの名前と一致する必要があります。」という警告が表示されます。
 
-![default-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk//images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
+![default-assembly.png](https://Esri.github.io/arcgis-pro-sdk//images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
 
 ###### 原因   
 <!-- The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly using the defaultAssembly attribute. If the assembly does not exist in the add-in package (.esriAddInX file), a warning appears in Visual Studio when the add-in is compiled. -->
@@ -178,7 +229,7 @@ config.daml ファイルにリストされている defaultAssembly 属性値を
 <!--Notice that the `defaultAssembly` and `defaultNamespace` attribute values in the Config.daml do **not** match the corresponding assembly name and default namespace name shown below in the Visual Studio project properties in this example. So either the Config.daml or the Visual Studio values would need to be changed so that they match.-->
 Config.daml の `defaultAssembly` と `defaultNamespace` 属性の値は、この例では Visual Studio プロジェクトのプロパティにある、対応するアセンブリ名とデフォルト名前空間名に一致していないことに注意してください。そのため、Config.daml または Visual Studio の値が一致するように変更する必要があります。
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 #### 名前空間 (ネームスペース) の不一致により、コントロールが動作しなかったり消えたりする
 
@@ -214,7 +265,7 @@ config.daml ファイルに記載されているdefaultNamespace 属性値を探
 <!-- Access your add-in project's Properties page through its context menu. Make sure that the `defaultNamespace` attribute in the Config.daml matches the Default Namespace in the Visual Studio project properties. Notice that, in this case, the Config.daml `defaultNamespace` is set to `ChangedAssemblyName` whereas the Default Namespace for the project is set to `ProAppModule1`. Therefore, to fix this issue, either the value in the Config.daml or the value in the Visual Studio properties would need to be changed so that they match. -->
 アドインプロジェクトのコンテキストメニューから、プロパティ ページにアクセスします。Config.daml の `defaultNamespace` 属性が、Visual Studio プロジェクトのプロパティにある Default Namespace と一致することを確認します。この場合、Config.daml の `defaultNamespace` は `ChangedAssemblyName` に設定されていますが、プロジェクトの Default Namespace は `ProAppModule1` に設定されていることに注意してください。したがって、この問題を解決するには、Config.daml の値または Visual Studio のプロパティの値が一致するように変更する必要があります。
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 <!-- If your button class (or any ArcGIS Pro Control) is inside a folder in the add-in project or inside a nested namespace, enter the fully qualified class name for the button's className attribute in the config.daml file. The following example shows a button class in the "ProAppModule1.Ribbon.ActivateButton" namespace: -->
 ボタン クラス (または任意の ArcGIS Pro コントロール) がアドイン プロジェクトのフォルダ内、または入れ子になったネームスペース内にある場合は、config.daml ファイルにボタンの className 属性に完全修飾クラス名を入力します。次の例は、"ProAppModule1.Ribbon.ActivateButton" ネームスペース内のボタン クラスを示しています。

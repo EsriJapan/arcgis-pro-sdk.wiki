@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          07/05/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022  
 ```  
   
@@ -95,7 +95,7 @@ if (lic < ArcGIS.Core.Licensing.LicenseLevels.Standard)
 
 The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of attribute rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and evaluating attribute rules may result in the creation of error features that report on rules that are outside their defined limits. To learn more see the help topic [Parcel fabric data model.](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/aboutparcelfabricschema.htm)
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
 # ParcelFabric class
 The `ParcelFabric` class provides an abstraction of the controller dataset. Methods on this class provide an entry point to the other areas of the parcel fabric API, including the topology, the system tables, the definition, and the parcel type information.
@@ -179,7 +179,7 @@ protected async override void OnClick()
     var lyrCreateParams = new ParcelLayerCreationParams(new Uri(path));
     try
     {
-      var parcelLayer = LayerFactory.Instance.CreateLayer<Layer>(
+      var parcelLayer = LayerFactory.Instance.CreateLayer<ParcelLayer>(
         lyrCreateParams, MapView.Active.Map);
     }
     catch (Exception ex)
@@ -368,7 +368,7 @@ IEnumerable<string> parcelTypeNames = await myParcelFabricLayer.GetParcelTypeNam
 
 In the map view a parcel type is represented by a line and polygon feature layer. By default these are presented in a group layer in the table of contents. There is also a sub-group layer called Historic that holds the historic lines and historic parcels for the same type. The historic layers are used to show the parcel features that have been retired by a later record in the parcel lineage.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-parceltype-toc30.png "Parcel type in table of contents ")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-parceltype-toc30.png "Parcel type in table of contents ")
 
 In addition to being able to check if a given feature layer is controlled by a fabric, as described in the Parcel layer section above, you can also get the feature layer for a particular parcel type. For example, the following code returns the polygon feature layer for a parcel type called 'Lot' :
 
@@ -387,7 +387,7 @@ Note that the code above returns an `IEnumerable` for the polygon layer. The rea
 
 Conceptually, seeds are the preliminary geometries for parcels. The seeds are used to help the user work with the parcel by maintaining the parcel's attributes in a compact geometry that is easy to move and place while in its un-built state. A seed is usually a small circular polygon geometry that is inside a closed loop of lines. 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-seeds.png "Parcel seeds ")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-seeds.png "Parcel seeds ")
 
 A seed is a row in the feature class table of a parcel type’s polygon feature class. 
 
@@ -1454,23 +1454,23 @@ The preceding section shows how to return a parcel's line and point features for
 ### Parcel edges
 Parcel edges are derived from the geometry of the polygon's segments and are established based on segment tangency. Each sequence of tangent segments defines a single parcel edge.
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments1.png" height="350"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments1.png" height="350"></a>
 
 The illustration above shows a polygon geometry that has four edges. The east side of the polygon has two tangent segments that define one of the parcel edges. If this same polygon geometry were edited with additional vertices on the eastern side to result in multiple tangent segments there, then the parcel still has the same number of parcel edges, depicted as follows:
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments2.png" height="350"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments2.png" height="350"></a>
 
 For circular arcs the segments that define a single parcel edge must be tangent and must also have the same radius. In the following illustration the polygon geometry has four circular arc segments, and they are all tangent to one another. However there are two parcel edges here because the northern-most segment has a different radius to the others.
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments3.png" height="350"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments3.png" height="350"></a>
 
 The parcel edges returned via the function `GetSequencedParcelEdgeInfoAsync` in the snippet below will always follow a clockwise sequence. By using a hint-point to specify the nearest point-of-beginning you can dictate the first parcel edge in the clockwise sequence.
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point2.png" height="320"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point2.png" height="320"></a>
 
 ***
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point1.png" height="320"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point1.png" height="320"></a>
 
 Note also that the line features returned by the function will always be in the same [parcel type](#parcel-types) as the parcel polygon layer passed in for the first parameter.
 
@@ -1484,13 +1484,13 @@ The hint-point is a point that’s close to your desired point of beginning and 
 
 ### Parcel line-to-edge relationships
 The parcel and boundary lines depicted in the following illustration are used to describe the relationships in this section:
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
 
 The `GetSequencedParcelEdgeInfoAsync` function uses the clockwise parcel edges and queries each one to get the relationships between the edge and the set of boundary line features. The line features that are returned are any that have full or partial overlap with the parcel edge.
 
 For example the following image depicts the two lines 'A' and 'B' returned for the western parcel edge:
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="450"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="450"></a>
 
 These lines are shown graphically separated for visualization purposes. They are exactly coincident, and otherwise differ only in that their geometry is reversed from one another by 180°.
 
@@ -1519,10 +1519,10 @@ The function also returns _quantitative_ properties based on the geometry of eac
 
 For example the following image depicts the `0` and `1` positions on the north parcel edge:
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200"></a>
 
 Introducing the three lines that are fully or partially coincident with this edge reveals that the line feature called 'A' has its start position at `0`, and its end position at `1`:
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275"></a>
 
 Since the other two lines in the image above partially overlap the parcel edge and extend beyond the `0` and `1` positions, they will have start and end positions that are greater than 1 or less than 0. A complete explanation of this is presented in the [conceptual example](#Parcel-line-to-edge-relationships-conceptual-example) topic below.
 
@@ -1569,7 +1569,7 @@ private static string ListToString<T>(IReadOnlyList<T> ids)
 ### Natural boundary line edges
 For natural boundaries and other types of line feature data, there may be multiple edges for a single line boundary as shown in this illustration:
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-natural-boundary-line-edges.png" height="300"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-natural-boundary-line-edges.png" height="300"></a>
 
 In this scenario the EdgeID property in `ParcelLineInfo` returns a list of ids, and this list is repeated for each parcel edge that is shared by the same line feature. The following shows a portion of the returned report for two consecutive edges for a line feature that has multiple parcel edges:
 
@@ -1650,12 +1650,12 @@ ParcelEdgeCollection parcelEdgeCollection =
 
 This section uses the same example as used earlier in this topic, with a detailed break-down of each of the line features' parcel edge relationships. The parcel and its lines are shown again here:
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
 
 ***
 
 #### Edge 1
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="400"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="400"></a>
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|
@@ -1671,7 +1671,7 @@ This section uses the same example as used earlier in this topic, with a detaile
 ***
 
 #### Edge 2
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge2.png" height="400"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge2.png" height="400"></a>
 
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
@@ -1687,13 +1687,13 @@ This section uses the same example as used earlier in this topic, with a detaile
 | B | 2.349436 | 0.000000 |
 | C | 1.000000 | -1.349436 |
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion3.png" height="300"></a>
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion4.png" height="300"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion3.png" height="300"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion4.png" height="300"></a>
 
 ***
 
 #### Edge 3
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge3.png" height="400"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge3.png" height="400"></a>
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|
@@ -1708,12 +1708,12 @@ This section uses the same example as used earlier in this topic, with a detaile
 | B | 0.000000 | 0.499446 |
 | C | 0.500554 | 1.000000|
 
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion5.png" height="300"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion5.png" height="300"></a>
 
 ***
 
 #### Edge 4
-<a href="url"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge4.png" height="400"></a>
+<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge4.png" height="400"></a>
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -1269,6 +1269,190 @@ public string GetDomainStringFromField(Row row, Field field)
     }
   }
 }
+```
+  
+### Get datastore or workspace properties
+```cs
+public void GetDatastoreProperties(Datastore geodatabase)
+{
+  // Check if a data store supports datastore properties
+  bool areDatastorePropertiesSupported = geodatabase.AreDatastorePropertiesSupported();
+
+  if (areDatastorePropertiesSupported)
+  {
+    DatastoreProperties datastoreProperties = geodatabase.GetDatastoreProperties();
+
+    // Supports 64-bit integer field
+    bool supportsBigInteger = datastoreProperties.SupportsBigInteger;
+
+    // Supports pagination
+    bool supportsQueryPagination = datastoreProperties.SupportsQueryPagination;
+
+    // Supports datastore edit 
+    bool canEdit = datastoreProperties.CanEdit;
+
+    // Supports 64-bit Object ID
+    bool supportsBigObjectId = datastoreProperties.SupportsBigObjectID;
+
+    // Supports DateOnly field
+    bool supportsDateOnly = datastoreProperties.SupportsDateOnly;
+
+    // Supports TimeOnly field
+    bool supportsTimeOnly = datastoreProperties.SupportsTimeOnly;
+
+    // Supports TimestampOffset field
+    bool supportsTimestampOffset = datastoreProperties.SupportsTimestampOffset;
+  }
+}
+
+```
+  
+### Pagination in QueryFilter
+```cs
+public void QueryFilterWithPagination(Table table, List<long> objectIDs)
+{
+  int rowsPerBatch = 100;
+  int offset = 0;
+
+  // Query filter
+  // Some datastores support pagination only through an SQL postfix clause
+  QueryFilter queryFilter = new QueryFilter()
+  {
+    ObjectIDs = objectIDs,
+    PostfixClause = "ORDER BY OBJECTID"
+  };
+
+  // Fetch rows in a batch from a table
+  for (int index = offset; index <= objectIDs.Count; index += rowsPerBatch)
+  {
+    // Set number of rows to return from a table
+    queryFilter.RowCount = rowsPerBatch;
+
+    // Set positional offset to skip number of rows from a table 
+    queryFilter.Offset = index;
+      
+    using (RowCursor cursor = table.Search(queryFilter))
+    {
+      while (cursor.MoveNext())
+      {
+        using (Row row = cursor.Current)
+        {
+          Console.WriteLine(row.GetObjectID());
+        }
+      }
+    }
+  }
+}
+
+```
+  
+### Illustrate version conflict information from a reconcile operation
+```cs
+public void GetVersionConflictsInfoInUpdateDeleteType(ServiceConnectionProperties featureServiceConnectionProperties, string featureClassName)
+{
+  // To illustrate the conflict between versions,
+  // the feature is updated in the child version and deleted in the parent version.
+
+  long featureObjectIDForEdit = Int64.MinValue;
+
+  // Get branch versioned service
+  using (Geodatabase fsGeodatabase = new Geodatabase(featureServiceConnectionProperties))
+  using (VersionManager versionManager = fsGeodatabase.GetVersionManager())
+  using (Version defaultVersion = versionManager.GetDefaultVersion())
+  using (Geodatabase defaultGeodatabase = defaultVersion.Connect())
+  using (FeatureClass defaultFeatureClass = defaultGeodatabase.OpenDataset<FeatureClass>(featureClassName))
+  using (FeatureClassDefinition defaultFeatureClassDefinition = defaultFeatureClass.GetDefinition())
+  {
+    // Create a feature in the default version to edit in a branch
+    defaultGeodatabase.ApplyEdits(() =>
+    {
+      using (RowBuffer rowBuffer = defaultFeatureClass.CreateRowBuffer())
+      {
+        rowBuffer["NAME"] = "Loblolly Pine";
+        rowBuffer["TREEAGE"] = 1;
+        rowBuffer[defaultFeatureClassDefinition.GetShapeField()] = new MapPointBuilderEx(new Coordinate2D(1, 1),
+          SpatialReferenceBuilder.CreateSpatialReference(4152, 0)).ToGeometry();
+
+        using (Feature feature = defaultFeatureClass.CreateRow(rowBuffer))
+        {
+          featureObjectIDForEdit = feature.GetObjectID();
+        }
+      }
+    });
+
+    // Add newly created feature in the filter
+    QueryFilter queryFilter = new QueryFilter { ObjectIDs = new List<long> { featureObjectIDForEdit } };
+
+    // Create a branch version
+    VersionDescription versionDescription = new VersionDescription("UpdateDeleteConflictType",
+      "Update-Delete version conflict type", VersionAccessType.Private);
+
+    // Edit the feature in the branch 
+    using (Version editVersion = versionManager.CreateVersion(versionDescription))
+    using (Geodatabase branchGeodatabase = editVersion.Connect())
+    using (FeatureClass featureClass = branchGeodatabase.OpenDataset<FeatureClass>(featureClassName))
+    using (RowCursor rowCursor = featureClass.Search(queryFilter, false))
+    {
+      branchGeodatabase.ApplyEdits(() =>
+      {
+        while (rowCursor.MoveNext())
+        {
+          using (Row row = rowCursor.Current)
+          {
+            row["TREEAGE"] = 100;
+            row["NAME"] = $"{row["Name"]}_EditInBranch";
+            row.Store();
+          }
+        }
+      });
+
+      // Delete the feature from the default version
+      defaultFeatureClass.DeleteRows(queryFilter);
+
+      // Reconcile options
+      ReconcileOptions reconcileOptions = new ReconcileOptions(defaultVersion)
+      {
+        ConflictResolutionType = ConflictResolutionType.FavorEditVersion,
+        ConflictDetectionType = ConflictDetectionType.ByRow,
+        ConflictResolutionMethod = ConflictResolutionMethod.Continue
+      };
+
+      // Reconcile with default
+      ReconcileResult reconcileResult = editVersion.Reconcile(reconcileOptions);
+
+      // Check for conflicts
+      bool hasConflictsReconcileResults = reconcileResult.HasConflicts;
+      bool hasConflictsAfterReconcile = editVersion.HasConflicts();
+
+      // Fetch conflicts
+      IReadOnlyList<Conflict> conflictsAfterReconcile = editVersion.GetConflicts();
+
+      // Iterate conflicts
+      foreach (Conflict conflict in conflictsAfterReconcile)
+      {
+        // Object ID of row where conflict occurs
+        long objectId = conflict.ObjectID;
+
+        ConflictType conflictType = conflict.ConflictType;
+
+        IReadOnlyList<FieldValue> ancestorVersionValues = conflict.AncestorVersionValues;
+        object nameAncestor = ancestorVersionValues.FirstOrDefault(f => f.FieldName.Contains("NAME")).Value;
+        object treeAgeAncestor = ancestorVersionValues.FirstOrDefault(f => f.FieldName.Contains("TREEAGE")).Value;
+
+        IReadOnlyList<FieldValue> childVersionValues = conflict.ChildVersionValues;
+        object nameChild = childVersionValues.FirstOrDefault(f => f.FieldName.Contains("NAME")).Value;
+        object treeAgeChild = childVersionValues.FirstOrDefault(f => f.FieldName.Contains("TREEAGE")).Value;
+
+        IReadOnlyList<FieldValue> parentVersionValues = conflict.ParentVersionValues;
+
+        IReadOnlyList<Field> originalFields = defaultFeatureClassDefinition.GetFields();
+
+        string datasetName = conflict.DatasetName;
+      }
+    }
+  }
+}
+
 ```
   
 
@@ -3535,12 +3719,12 @@ public Geodatabase GetMemoryGeodatabase()
 {
   // Creates the default memory geodatabase if not exist or connects to an existing one if already exists
   Geodatabase memoryGeodatabase = new Geodatabase(new MemoryConnectionProperties());
-  
+
   // Creates schema
   SchemaBuilder schemaBuilder = new SchemaBuilder(memoryGeodatabase);
   schemaBuilder.Create(new TableDescription("MyTable", new List<FieldDescription>()));
   schemaBuilder.Build();
-  
+
   return memoryGeodatabase;
 }
 ```
@@ -3869,10 +4053,10 @@ public void ModifyRelationshipClass(SchemaBuilder schemaBuilder, AttributedRelat
   // Add relationship rules based on subtypes,if available
   // Assuming origin class has subtype with code 1
   attributedRelationshipClassDescription.RelationshipRuleDescriptions.Add(new RelationshipRuleDescription(1, null));
-  
+
   // Enqueue modify operation
   schemaBuilder.Modify(attributedRelationshipClassDescription);
-  
+
   // Execute modify DDL operation
   schemaBuilder.Build();
 }
@@ -3952,10 +4136,10 @@ public void ModifyAnnotationLabelAndSymbols(SchemaBuilder schemaBuilder, Annotat
 
   // Modify annotation feature class 
   AnnotationFeatureClassDescription modifiedAnnotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDescription.Name, annotationFeatureClassDescription.FieldDescriptions, annotationFeatureClassDescription.ShapeDescription, annotationFeatureClassDescription.GeneralPlacementProperties, modifiedLabelClasses);
-  
+
   // Enqueue modify
   schemaBuilder.Modify(modifiedAnnotationFeatureClassDescription);
-  
+
   // DDL execute
   schemaBuilder.Build();
 
@@ -3967,10 +4151,10 @@ public void ModifyAnnotationLabelAndSymbols(SchemaBuilder schemaBuilder, Annotat
 public void Rename(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition, string featureClassNewName)
 {
   AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDefinition);
-  
+
   // Enqueue rename operation
   schemaBuilder.Rename(annotationFeatureClassDescription, featureClassNewName);
-  
+
   // Execute DDL
   schemaBuilder.Build();
 }
@@ -3991,10 +4175,10 @@ private void ModifyExistingField(SchemaBuilder schemaBuilder, TableDefinition ta
 
   // Update the default value
   fieldDescription.SetDefaultValue("123 Main St");
-  
+
   // Enqueue modify operation
   schemaBuilder.Modify(new TableDescription(tableDefinition), field.Name, fieldDescription);
-  
+
   // Execute DDL
   schemaBuilder.Build();
 }

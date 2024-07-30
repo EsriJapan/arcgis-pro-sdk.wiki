@@ -45,6 +45,10 @@
 * [Fetch a named trace configuration by name](ProSnippets-UtilityNetwork#fetch-a-named-trace-configuration-by-name)<br>
 * [Fetch named trace configurations from a utility network layer](ProSnippets-UtilityNetwork#fetch-named-trace-configurations-from-a-utility-network-layer)<br>
 * [Trace a utility network using a named trace configuration](ProSnippets-UtilityNetwork#trace-a-utility-network-using-a-named-trace-configuration)<br>
+* [Trace a utility network with the digitized direction](ProSnippets-UtilityNetwork#trace-a-utility-network-with-the-digitized-direction)<br>
+* [Export a utility network trace as a JSON file](ProSnippets-UtilityNetwork#export-a-utility-network-trace-as-a-json-file)<br>
+* [Fetch features and network attributes from a utility network during trace](ProSnippets-UtilityNetwork#fetch-features-and-network-attributes-from-a-utility-network-during-trace)<br>
+* [Get selected features from a list of elements](ProSnippets-UtilityNetwork#get-selected-features-from-a-list-of-elements)<br>
 
 #### [Network Diagrams](ProSnippets-UtilityNetwork#network-diagrams)
 

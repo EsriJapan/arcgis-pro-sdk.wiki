@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -123,7 +123,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 </controls>
 ```
 
-![Disabled tooltip](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
+![Disabled tooltip](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
 
 <!-- ### Set the extended caption for a button -->
 ### ボタンの拡張キャプションを設定
@@ -156,11 +156,11 @@ ALT キーを使用すると、様々なタブやボタンに関連するキー 
 
 <!-- Key tips for the application (using ALT) -->
 アプリケーションのキー チップ (ALT を使用)
-![keytips](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
+![keytips](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
 
 <!-- Key tips for the Add-Intab (using ALT+Z)<br> -->
 アドインタブのキー チップ (ALT + Z を使用)<br>
-![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
+![keytips_ViewTab](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 <!-- ### Add a menuKeytip to a button
 The **menuKeytip** attribute may be used to assign underline access keys to allow for single-key execution of a button appearing in either a context menu or ribbon menu.

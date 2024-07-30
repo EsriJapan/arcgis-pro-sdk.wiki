@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -44,13 +44,10 @@ ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイ
 
 <!--
  In order to demonstrate organizational branding we create a new Configuration using the Pro SDK's **Managed Configuration** template.  _Organizational branding_ in the context of Managed Configurations means that I can customize user interface elements like application icons, splash screen, startup screen, and about page to reflect my organization's brand.  This section demonstrates how to customize these UI elements.  
-
-**Note:** The process to create a new project has changed in Visual Studio 2019.  This guide shows the steps to create a new project using Visual Studio 2017.  To create a new project using Visual Studio 2019, refer to this link: [Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
 -->
 
 組織のブランディングを示すために、Pro SDKの**構成管理**テンプレートを使用して新しい構成を作成します。構成管理のコンテキストでの _組織のブランディング_ とは、アプリケーションアイコン、スプラッシュ画面、起動画面、「ArcGIS Pro について」ページなどのユーザーインターフェイス要素をカスタマイズして、組織のブランドを反映できることを意味します。このセクションでは、これらのUI要素をカスタマイズする方法を示します。
 
-**注：** 新しいプロジェクトを作成するプロセスは、Visual Studio 2019で変更されました。このガイドでは、Visual Studio 2017を使用して新しいプロジェクトを作成する手順を示します。Visual Studio 2019を使用して新しいプロジェクトを作成するには、次のリンクを参照してください：[Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
 
 <!--
 ### Step 1: Create a new Configuration using the Managed Configurations template
@@ -381,6 +378,6 @@ Save your changes and Build the project. Run the application from Visual Studio.
 <!--
 We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 -->
-構成管理を使用して、ArcGIS Proのユーザーインターフェイスと機能を変更しました。[ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)から完全なサンプルをダウンロードできます
+構成管理を使用して、ArcGIS Proのユーザーインターフェイスと機能を変更しました。[ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)から完全なサンプルをダウンロードできます。
  
 

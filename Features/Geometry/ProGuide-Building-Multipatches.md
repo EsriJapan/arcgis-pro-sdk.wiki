@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -14,7 +14,7 @@ Beginning with ArcGIS Pro 2.5, the .NET SDK added support for multipatch creatio
 ## Overview
 A multipatch is a series of 3-dimensional surfaces used to represent a 3D object. Each part in a multipatch is called a patch and has a list of vertices with 3D coordinates to represent it's shape. A patch geometry can be of type Triangles, Triangle strips, Triangle fans, First Ring and Ring.  The type of the patch determines how to interpret the list of vertices. 
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/PatchGeometryTypes.png "Patch Geometry Types")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/PatchGeometryTypes.png "Patch Geometry Types")
 
 In addition to the geometry, a patch also has optional attributes such as 
 * Ms
@@ -294,11 +294,11 @@ protected override async void OnClick()
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the C:\Data\MultipatchBuilderEx\MultipatchBuilderExCubeDemo.aprx project. Validate the UI by activating the Add-In tab.
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI.png "Create Cube")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI.png "Create Cube")
 
 Click the Create Cube button and a new cube multipatch feature will be created. 
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/BlankCube.png "Blank Cube")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/BlankCube.png "Blank Cube")
 
 Stop debugging and return to Visual Studio when you are ready to continue. Don't save your edits.
 
@@ -539,11 +539,11 @@ The complete `OnClick` method for your button should be as follows.
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the C:\Data\MultipatchBuilderEx\MultipatchBuilderExCubeDemo.aprx project. Validate the UI by activating the Add-In tab.
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI2.png "Apply Materials")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI2.png "Apply Materials")
 
 Click the Create Cube button to create the multipatch feature. Then click the Apply Materials button to have materials applied to the cube. 
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/CubeWithMaterials.png "Cube With Materials")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/CubeWithMaterials.png "Cube With Materials")
 
 Stop debugging and return to Visual Studio when you are ready to continue.
 
@@ -607,7 +607,7 @@ Create a new `MultipatchBuilderEx` object using the source as a parameter and as
 
 Finally assign the texture coordinates. The process of applying a 2D texture image onto a 3D surface is called texture mapping.  The coordinate system for the Rubik's cube image is shown below.
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
 
 We want to make the top face of our Rubik's cube white; hence we map the white face part of the image to the top face by specifying texture coordinates for the top face patch.  This is achieved by specifying which [s,t] image coordinates map to each vertex of the top face patch. 
 
@@ -804,11 +804,11 @@ Here is the final `OnClick` method.
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the C:\Data\MultipatchBuilderEx\MultipatchBuilderExCubeDemo.aprx project. Validate the UI by activating the Add-In tab.
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI3.png "Apply Textures")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RibbonUI3.png "Apply Textures")
 
 Click the Create Cube button to create the multipatch feature. Then click the Apply Materials button to have materials applied to the cube. Finally click the Apply Textures button to have the Rubik's cube image be applied.
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/CubeWithTextures.png "Cube With Textures")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/CubeWithTextures.png "Cube With Textures")
 
 
 

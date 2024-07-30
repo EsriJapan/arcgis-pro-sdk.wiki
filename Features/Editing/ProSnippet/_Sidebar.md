@@ -35,6 +35,7 @@
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [Order edits sequentially](ProSnippets-Editing#order-edits-sequentially)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
+* [Convert vertices in a polyline to a Control Point](ProSnippets-Editing#convert-vertices-in-a-polyline-to-a-control-point)<br>
 
 #### [Enable Editing](ProSnippets-Editing#enable-editing)
 

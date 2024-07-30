@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -967,7 +967,7 @@ When applying a style to graphic elements - points, lines, polygons and texts - 
 
 Display constraints for layout map frames can be modified to set limits on the frame's underlying map extent and its navigation behavior. If the layout contains more than one map frame, additional map frame constraints become available. These additional constraints enable one-directional links between two map frames that tie their views together. Each constraint allows you to select the map frame to which to link the current map frame. This selected map frame is called the linked map frame. If you update the extent of the linked map frame, the map frame where the constraint is set updates automatically.
 
-![layout-mapframe-constraints.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/layout-mapframe-constraints.png "Mapframe Display Constraints")
+![layout-mapframe-constraints.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/layout-mapframe-constraints.png "Mapframe Display Constraints")
 
 Additional constraints are also available if a layout contains a spatial map series. A detailed description of the display constraints can be found in [Map frame constraints](https://pro.arcgis.com/en/pro-app/latest/help/layouts/customizing-your-map-extent.htm) in the Pro online help.
 
@@ -1547,7 +1547,7 @@ internal class PolygonGraphicsTool : LayoutTool
 
 The Pro SDK includes the ArcGIS Pro Layout Tool template which automates much of the daml and code behind class file definition required to create a basic layout tool. Run the Pro SDK layout tool template to auto-generate the tool daml and class file definition.
 
-![layout-tool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/layout-tool.png "Add LayoutTool Item")
+![layout-tool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/layout-tool.png "Add LayoutTool Item")
 
 ### Using Conditions
 
@@ -1674,7 +1674,7 @@ Layout Tray Buttons are the same as Map Tray Buttons except the class inherits f
 
 Below is a snapshot of the layout tray button area, containing the Snapping and a custom Layout Tray Button. 
 
-![layoutTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
+![layoutTrayButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
 
 
 ### Controlling AutoClose Behavior

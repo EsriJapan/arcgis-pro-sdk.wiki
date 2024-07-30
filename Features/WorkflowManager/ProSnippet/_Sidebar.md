@@ -18,4 +18,6 @@
 * [Stop specific running steps on a job](ProSnippets-WorkflowManager#how-to-stop-specific-running-steps-on-a-job)<br>
 * [Finish steps on a job](ProSnippets-WorkflowManager#how-to-finish-steps-on-a-job)<br>
 * [Finish specific steps on a job](ProSnippets-WorkflowManager#how-to-finish-specific-steps-on-a-job)<br>
+* [Subscribe to a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-subscribe-to-a-workflow-connection-changed-event)<br>
+* [Unsubscribe from a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-unsubscribe-from-a-workflow-connection-changed-event)<br>
 

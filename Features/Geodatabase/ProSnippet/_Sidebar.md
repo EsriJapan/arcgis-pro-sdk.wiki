@@ -58,6 +58,9 @@
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
 * [Checking a field value for null](ProSnippets-Geodatabase#checking-a-field-value-for-null)<br>
 * [Get domain string from a field](ProSnippets-Geodatabase#get-domain-string-from-a-field)<br>
+* [Get datastore or workspace properties](ProSnippets-Geodatabase#get-datastore-or-workspace-properties)<br>
+* [Pagination in QueryFilter](ProSnippets-Geodatabase#pagination-in-queryfilter)<br>
+* [Illustrate version conflict information from a reconcile operation](ProSnippets-Geodatabase#illustrate-version-conflict-information-from-a-reconcile-operation)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 

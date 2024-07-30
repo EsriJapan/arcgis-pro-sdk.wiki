@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -43,7 +43,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![6MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool.png "Validate MapTool Ribbon UI") 
+![6MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -226,8 +226,8 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains a dataset that works with this sample.
 Try the selection tool over a map area with a high point feature density as shown here:
 
-![6MapTool2D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D.png "MapTool 2D Dynamic Menu Pop-up") 
+![6MapTool2D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D.png "MapTool 2D Dynamic Menu Pop-up") 
 
 Choose an item from the popup menu add see the feature be selected in the map. 
 
-![6MapTool2D_2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D_2.png "MapTool 2D Dynamic Menu Complete") 
+![6MapTool2D_2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D_2.png "MapTool 2D Dynamic Menu Complete") 

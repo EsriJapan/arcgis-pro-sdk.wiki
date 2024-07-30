@@ -8,13 +8,16 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          10/02/2023 
-    ArcGIS Pro:    3.2  
+    Date:          04/04/2024 
+    ArcGIS Pro:    3.3  
     Visual Studio: 2022
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic 
+<!--
+#### In this topic
+-->
+#### トピック
 
 <!-- 
  * [Overview](#overview)

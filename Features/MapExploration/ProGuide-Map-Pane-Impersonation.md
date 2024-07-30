@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -18,7 +18,7 @@ In some cases, incoming panes may not provide context or only partial context an
 
 In the screenshot below, on the left, the Pro UI context has been set relative to a map pane being active. On the right, the custom pane "Pane1" has been activated. Because Pane1 has no associated content control the TOC has gone blank. The map, insert, analysis, view, edit, and imagery tabs have all been hidden because, contextually, they depend on a map (being active).
 
-![Blank contents](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/blank_contents2.png "Blank contents")
+![Blank contents](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/blank_contents2.png "Blank contents")
 
 ### Impersonation
 
@@ -26,7 +26,7 @@ In certain cases, pane providers want to retain the context of the active map or
 
 For example, when the Pro attribute table pane is activated off a layer context menu, notice that the context of the associated active map view does not change:
 
-![Impersonation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates.png "Impersonating the map")
+![Impersonation](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates.png "Impersonating the map")
 
 The currently active tab, tool, and TOC content have not changed because the attribute table pane is impersonating the active map.
 
@@ -43,7 +43,7 @@ Create a new ArcGIS Pro Module Add-in, and name the project "ImpersonateMapPane"
 
 Add a new `Map Pane Impersonation` item to the add-in. Select the `ArcGIS Pro Map Pane Impersonation` from the ArcGIS templates. 
 
-![ProGuide: MapAuthoring - Map Pane Impersonation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/ImpersonateMapPane_1.png "Add Map Pane Impersonation control.")
+![ProGuide: MapAuthoring - Map Pane Impersonation](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/ImpersonateMapPane_1.png "Add Map Pane Impersonation control.")
 
 Just keep the defaults and click Add. Examine the changes made to the config.daml file after adding the new pane.
 
@@ -195,11 +195,11 @@ When ArcGIS Pro opens, navigate to the location of your CommunitySampleData down
 
 Click on the Add-in tab. Click on the "Open ImpersonateMapPane 1 button"
 
-![Open ImpersonateMapPane 1 button](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/ImpersonateMapPane_2.png "Open ImpersonateMapPane 1 button")
+![Open ImpersonateMapPane 1 button](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/ImpersonateMapPane_2.png "Open ImpersonateMapPane 1 button")
 
 The button creates an instance of the ImpersonateMapPane1ViewModel and activates it.
 
-![ImpersonateMapPane1ViewModel is active](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates2.png "ImpersonateMapPane1ViewModel is active")
+![ImpersonateMapPane1ViewModel is active](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates2.png "ImpersonateMapPane1ViewModel is active")
 
 Notice that your custom ImpersonateMapPane1ViewModel pane has been activated. Because it is impersonating the previously active map, the application UI context is **unchanged** (from that of the map).
 
@@ -221,4 +221,4 @@ The class method you are overriding handles the closing of the impersonating pan
 
 Start debugging the Visual Studio project again and open the same ArcGIS project. Run your impersonation pane button again. Then, close the map view you are impersonating. Now, your pane remains open _however_, the associated map view contents still closed (within the TOC). The key point to remember is that the contents being displayed in the Contents pane is owned by the map view and not your pane. When the impersonated pane is closed, so is its associated contents.
 
-![Impersonation pane with mapview closed](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates3.png "Map Pane Impersonation with no map view.")
+![Impersonation pane with mapview closed](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/impersonates3.png "Map Pane Impersonation with no map view.")

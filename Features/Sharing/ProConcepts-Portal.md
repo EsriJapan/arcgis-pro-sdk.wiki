@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Sharing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023 
-ArcGIS Pro:    3.2  
+Date:          04/04/2024 
+ArcGIS Pro:    3.3  
 Visual Studio: 2022
  ```
 
@@ -56,7 +56,7 @@ At any given point in time there is one Active Portal (or none if there are no p
 
 Note: You can be connected to many portals during a session but only one portal can be "the" active portal. The active portal drives the Pro catalog content, base maps, and so forth. The active portal is shown on the SignOnControl pulldown accessible on the top right of the Pro application ribbon bar.
 
-![portal_signon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Portal/portal1.png "Portal Signon")
+![portal_signon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Portal/portal1.png "Portal Signon")
 
 To access the Active Portal, invoke the `ArcGISPortalManager.Current.GetActivePortal()` method. This will return an `ArcGISPortal` instance for the active portal which you can then manipulate to sign in, sign out, retrieve content, etc. 
 

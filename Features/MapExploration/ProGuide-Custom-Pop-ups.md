@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -39,7 +39,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![5MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool.png "Validate MapTool Ribbon UI") 
+![5MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -289,6 +289,6 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\ElectionData\Election.aprx project that contains a dataset that works the custom pop-up.
 Try the custom pop-up tool, and select some states as shown here:
 
-![5MapTool2D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D.png "MapTool 2D Custom Pop-up") 
+![5MapTool2D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D.png "MapTool 2D Custom Pop-up") 
 
-![5MapTool2D_2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D_2.png "MapTool 2D Custom Pop-up Complete") 
+![5MapTool2D_2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D_2.png "MapTool 2D Custom Pop-up Complete") 

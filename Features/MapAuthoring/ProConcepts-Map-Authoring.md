@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -17,6 +17,7 @@ Visual Studio: 2022
     * [Retrieving and displaying existing maps](#retrieving-and-displaying-existing-maps)
     * [Creating basemaps](#creating-basemaps)
     * [Working with web maps](#working-with-web-maps)
+    * [Working with link charts](#working-with-link-charts)
  * [Map metadata](#map-metadata)
  * [Generating Offline Maps](#generating-offline-maps)
     * [Taking Map Content Offline](#taking-map-content-offline)
@@ -34,9 +35,11 @@ Visual Studio: 2022
  * [Working with Elevation Surface Layers](#working-with-elevation-surface-layers)
  * [Working with Catalog Layers](#working-with-catalog-layers)
  * [Working with 3D Analyst Layers](#working-with-3d-analyst-layers)
+ * [Working with KnowledgeGraph Layers](#working-with-knowledgegraph-layers)
  * [Working with Tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
+ * [Elevation](#elevation)
  * [SelectionSet](#selectionset)
  * [Display Filters](#display-filters)
     * [Modifying Display Filters](#modifying-display-filters)
@@ -139,6 +142,8 @@ QueuedTask.Run(() =>
 });
 ```
 
+Note: Map items are also used to store link charts in the project. A link chart is a special type of map designed to work with Knowledge Graphs. Opening a map item storing a link chart will open a link chart pane, not a map (which might have been what was expected). Additional details on link charts in the API can be found in the ProConcepts for Knowledge Graph [KnowledgeGraph Link Charts](ProConcepts-Knowledge-Graph#knowledgegraph-link-charts) section.
+
 ### Creating basemaps
 A `basemap` is a non-editable layer that provides background, or reference information, in your map. It is typically designed to provide a visual reference for other layers to help orient the user of the map. Aerial imagery, terrain, and streets from ArcGIS Online are examples of basemap layers you can add to your map. In addition, you can create custom basemap layers for your project by creating a map of basemap type and authoring it as if it were a regular map. The map appears in the basemap layer gallery on the ribbon as well as in the Catalog pane with a different icon.
 
@@ -158,6 +163,9 @@ Map map = await QueuedTask.Run(() =>
 
 ### Working with web maps
 ArcGIS Pro supports seamless integration with ArcGIS Online or your organization portal. You can add and open an existing web map in your project, add an existing portal layer item to a map, or publish a map from your project as a web map to share within your organization or with a wider audience.
+
+### Working with link charts
+Starting at Pro 3.3, a new type of map is introduced to the public api - a link chart map. A link chart map has a `map.MapType == MapType.LinkChart`. Layers and content can be queried using the standard `GetLayersAsFlattenedList()` call and the link chart map is shown on a corresponding MapView (same as any 2d or 3d map). Detailed information regarding link charts and their public api can be found in the ProConcepts for Knowledge Graph [KnowledgeGraph Link Charts](ProConcepts-Knowledge-Graph#knowledgegraph-link-charts) section.
 
 ## Map Metadata
 
@@ -779,7 +787,7 @@ rasterLayer.SetColorizer(rasterColorizer);
 ## Working with Elevation Surface Layers
 Starting at 3.0, Elevation surfaces and sources are represented by the [ElevationSurfaceLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76646.html) class. An ElevationSurfaceLayer is derived from [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11534.html) and can contain zero, one or more child elevation source layers (eg a raster, TIN, etc.).  For example, the following TOC shows 3 elevation surface layers. The first is the ground elevation surface layer ("Ground") and it contains 2 elevation source layers.  The second elevation surface layer ("Surface1") contains a single elevation source layer and the third elevation surface layer ("Surface2") contains 0 elevation source layers. 
 
-![ElevationSurfaceLayers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
+![ElevationSurfaceLayers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
 
 You can retrieve the elevation surface layers in the map using `Map.GetElevationSurfaceLayers`. Note that the Map.Layers or Map.GetLayersAsFlattenedList methods will not retrieve elevation surface layers; you must use Map.GetElevationSurfaceLayers. There is an additional method `Map.GetGroundElevationSurfaceLayer` to retrieve the elevation surface layer specified as ground.  There is always only one ground elevation surface layer in the map. The individual elevation source layers are retrieved by accessing the Layers property of the ElevationSurfaceLayer class. 
 
@@ -906,8 +914,10 @@ Retrieve catalog layers from the map:
 ```
 
 ## Working with 3D Analyst Layers
-See the [3D Analyst Data](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data) and [3D Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers) documents for information regarding 3D Analyst data such as TIN, Terrain and LAS dataset and their associated layers.
+See the [Pro Concepts 3D Analyst Data](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data) and [Pro Concepts 3D Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers) documents for information regarding 3D Analyst data such as TIN, Terrain and LAS dataset and their associated layers.
 
+## Working with KnowledgeGraph Layers
+See the [ProConcepts Knowledge Graph](ProConcepts-Knowledge-Graph) for information regarding Knowledge Graphs and their associated Knowledge Graph layers.
 
 ## Working with Tables
 Tables, or "standalone" tables, are used to display attribute information in a tabular format. In the simplest terms, tables are composed of rows and columns, and all rows have the same columns. Additionally, tables do **_not_** contain a shape column. Table data is visualized using a table view (this includes the attributes associated with a feature layer). Multiple tables can be open simultaneously, whether sourced from a standalone table or a layer. The table view can be customized via the UI to modify columns, filter fields, sort records, select records, and edit data.
@@ -1158,6 +1168,45 @@ Selection selection2 = aFeatureLayer2.Select(qf, SelectionCombinationMethod.Add)
 
 ```
 
+## Elevation
+Elevation mode for a layer can be set to specify whether features display on the ground, relative to the ground (for 3D layers only), or at an absolute height. ArcGIS Pro SDK supports setting the elevation mode for both 2D and 3D aware Layers programmatically.
+
+The enumeration `LayerElevationType` is used to specify the Elevation modes for a layer.
+
+|LayerElevationType| Description |
+|:------|:------------|
+|AtAbsoluteHeight | Features that occur at a constant height above a datum, regardless of ground elevation.|
+|None | No applicable elevation type|
+|OnCustomSurface | Features that occur on a surface not represented by ground level.|
+|OnGround | Features that are situated at ground level.|
+|RelativeToCustomSurface | Features are relative to a custom surface.|
+|RelativeToGround | Features that are placed at a known height above the ground.|
+|RelativeToScene | Features will be vertically offset from the scene.|
+
+To set the elevation mode for a layer, follow the steps outlined below:
+1. Get the `ElevationTypeDefinition` of a feature layer using the `GetElevationTypeDefinition()` property.
+2. Set the `ElevationType` type property of the layer's `ElevationTypeDefinition` (acquired in step 1) to the required elevation mode. Use the various values available for the `LayerElevationType` enumeration to set the `ElevationType` property.
+3. Optionally, you can also specify a cartographic offset to features and/or a vertical exaggeration to the map by setting the `CartographicOffset` property and the `VerticalExaggeration` property of the `ElevationTypeDefinition` object.
+4. Apply the modified `ElevationTypeDefinition` to the layer by calling the `SetElevationTypeDefinition` method, passing in the modified `ElevationTypeDefinition`.   
+**Note:** Test if the modified `ElevationTypeDefinition` can be applied to the layer by calling the `CanSetElevationTypeDefinition` method. This method returns true if the `ElevationTypeDefinition` can be applied to the feature layer, false if the `ElevationTypeDefinition` cannot be applied to the layer.
+
+Code snippet to modify the layer's elevation mode is given below.
+
+```cs
+   //Note: Use QueuedTask.Run
+   ElevationTypeDefinition elevationTypeDefinition = featureLayer.GetElevationTypeDefinition();
+   elevationTypeDefinition.ElevationType = LayerElevationType.OnGround;
+   //elevationTypeDefinition.ElevationType = LayerElevationType.RelativeToGround;
+   //elevationTypeDefinition.ElevationType = LayerElevationType.RelativeToScene;
+   //elevationTypeDefinition.ElevationType = LayerElevationType.AtAbsoluteHeight;
+   //..so on.
+   //Optional: Specify the cartographic offset
+   elevationTypeDefinition.CartographicOffset = 1000;
+   elevationTypeDefinition.VerticalExaggeration = 2;
+   if (_featureLayer.CanSetElevationTypeDefinition(elevationTypeDefinition))
+      featureLayer.SetElevationTypeDefinition(elevationTypeDefinition);
+```
+
 ## SelectionSet
 
 At 2.x, operations such as [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html) on the MapView returned a set of MapMembers along with a corresponding list of objectIDs of the form Dictionary<BasicFeatureLayer, List<long>> and Dictionary<Layer, List<long>> respectively.
@@ -1319,19 +1368,19 @@ To remove display filters, delete the relevant CIMDisplayFilter(s) from the laye
 
 The below screenshots show the same USA hydrology dataset, from the snippet above, being drawn at different scale ranges and symbolized by flow volume with no display filter. Notice that the feature density obscures any meaningful information on the map at small scales:
 
-![DetailedHydrology](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
+![DetailedHydrology](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
 
 With the display filters applied, more and more features are progressively displayed as the map scale changes (and is "zoomed in"). At the smallest scales, only the rivers with the largest flow rates are displayed ("StreamOrder > 6"):
   
-![MajorRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
+![MajorRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
 
 At larger scales, the query of the relevant display filter (for "that" scale range) allows smaller flow-rate rivers to be draw, progressively adding to the map detail as the map is "zoomed in" ("StreamOrder > 4"):
 
-![SmallerRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
+![SmallerRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
 
 Finally, at the largest scales, the display filters allow all features to draw, regardless of their flow rate attribution:  
 
-![allRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
+![allRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
 
 A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
@@ -1518,7 +1567,7 @@ The feature cache must be filled before it can be used.  You can choose to fill 
 
 Use the [CanFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76695.html) method to determine whether the application is currently fulfilling an existing fill cache request before calling one of the [FillFeatureCacheAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76700.html) methods. The FillFeatureCacheAsync methods will throw an `InvalidOperationException` if the application is fulfilling an existing fill cache request when called. For this reason it is recommended to wrap the cache methods in a try/catch. Use the `showToast` parameter to signify whether a toast notification is to be displayed in the application during execution of the operation.
 
-![FeatureCacheToast](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
+![FeatureCacheToast](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
 
 
 ```cs  
@@ -2083,7 +2132,7 @@ Configuring the display of the current feed and then zooming to the current snap
 
 Tray buttons can be found at the bottom of a map view or a layout view. There are a number of standard map tray buttons (Snapping, Grid, Constraints, Inference, Corrections) that are at the bottom of a map view.  The number of visible map tray buttons is configurable according to view type (2D, 3D Scene etc). The following screenshot shows the tray button area and the standard map tray buttons for a 2D map. 
 
-![mapTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
+![mapTrayButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
 
 At 3.0, there is a Visual Studio template (ArcGIS Pro Map Tray Button) to allow you to create your own custom map tray buttons. A Map Tray Button is defined and registered in the `esri_mapping_MapTrayButtons` category in the config.daml file. 
 
@@ -2114,7 +2163,7 @@ Custom tray buttons can be positioned using the `placeWith` and `insert` attribu
 
 This image shows the map tray area containing 2 custom map tray buttons, one inserted before Snapping, and the other (of type PopupToggleButton) preceded with a separator. 
 
-![maptraybutton_popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
+![maptraybutton_popup](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
 
 Override the [IsVisibleOnView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76724.html) to customize the visibility of the tray button according to view type or other scenarios. 
 
@@ -2254,7 +2303,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 </Border>
 ```
 
-![coordinatesystempicker](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
+![coordinatesystempicker](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
 
 A sample using the Coordinate System Picker can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -2270,7 +2319,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
          ShowVerticalCSDetails="true"/>
 ```
 
-![coordinatesystemdetails](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
+![coordinatesystemdetails](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -2316,7 +2365,7 @@ The `TransformationsControlProperties` object can be configured in many differen
   };
 ```
 
-![transformationscontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/TransformationsControl.png "Transformations Control")
+![transformationscontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/TransformationsControl.png "Transformations Control")
 
 A sample using the Transformations control showing other configuration options and it's use in projecting geometries can be found at [TransformationsControl](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -2363,7 +2412,7 @@ public StyleItem SelectedPickerStyleItem
 }
 ```
 
-![SymbolSearcherStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
+![SymbolSearcherStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
 
 As you can see, the default search filter type is to search for Point symbols.  To search for a different symbol type, add the SearchFilterType property in the xaml - either with a hardcoded value or binding to a property in the view model.
 
@@ -2467,7 +2516,7 @@ public SymbolPickerGroupOption PickerGroupOption
 }
 ```
 
-![SymbolSearcherPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
+![SymbolSearcherPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
 
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
@@ -2476,7 +2525,7 @@ Samples using the Symbol Searcher and Symbol Picker control can be found at [Usi
 
 The [Symbol Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
 
-![SymbolPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
+![SymbolPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
 
 See the SymbolPickerControl used in conjunction with the SymbolSearcherControl here: [Symbol Searcher/Picker Control](#symbol-searcherpicker-control).
 
@@ -2592,7 +2641,7 @@ private static bool OnUIThread
 
 ```
 
-![SymbolPickerStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
+![SymbolPickerStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
 
@@ -2619,7 +2668,7 @@ public CIMColor SelectedColor
 }
 ```
 
-![colorpickercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
+![colorpickercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
 
 A sample using the Color Picker Control can be found at [Color Picker Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ColorPickerControl).
 
@@ -2635,7 +2684,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
                                ConfigureControl="{Binding Path=ControlProperties}"/>
 ```
 
-![querybuilder](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
+![querybuilder](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
 
 
 A sample using the Query Builder control can be found at [QueryBuilderControl](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/QueryBuilderControl).
@@ -2650,7 +2699,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 <mappingControls:LocatorControl x:Name="locator" />
 ```
 
-![locatorControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
+![locatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
 
 
 A sample using the Geocode Locator control can be found at [GeocodingTools](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).

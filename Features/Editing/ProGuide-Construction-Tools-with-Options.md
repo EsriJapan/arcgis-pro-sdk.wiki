@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -95,7 +95,7 @@ Modify the BufferedLineTool.cs file as follows
 
 Build your add-in.  Debug the add-in.  Open the C:\Data\FeatureTest\FeatureTest.aprx project.  Verify that your construction tool appears on the polygon layer. Activate the tool and create a new polygon feature by sketching a line. 
 
-![ProGuide: Editing - Custom Construction tool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
+![ProGuide: Editing - Custom Construction tool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
 
 **Step 2**
 
@@ -241,7 +241,7 @@ Return to the BufferedLineTool.cs file.  Replace the previously declared BufferD
 Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcGIS Pro.  Open the C:\Data\FeatureTest\FeatureTest.aprx project. Choose the construction tool and see the options page appear.  Enter a buffer distance and sketch a line. See the buffered feature created. Enter a different distance and sketch another line.   Choose a different construction tool for the template.  Then return to the Buffer Line Tool.  Ensure that your buffer distance is retained.
 
 
-![ProGuide: Editing - Custom Construction tool with Option](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
+![ProGuide: Editing - Custom Construction tool with Option](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
 
 
 Additional examples of this pattern have been included in the sample  [Construction Tool with Options](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).

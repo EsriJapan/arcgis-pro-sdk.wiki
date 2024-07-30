@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Multipatches
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,7 +29,7 @@ A multipatch is a series of 3-dimensional surfaces used to represent a 3D object
 ## Patches
 Each part in a multipatch is called a patch and has a list of vertices with 3D coordinates to represent it's shape. A patch can be of type Triangles, Triangle Strip, Triangle Fan, First Ring or Ring. The type of the patch determines how to interpret the list of vertices.  The following image displays examples of the different patch types. 
 
-![showPreview](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/PatchGeometryTypes.png "Patch Geometry Types")
+![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/PatchGeometryTypes.png "Patch Geometry Types")
 
 As with all other geometry builders the general process of constructing a multipatch object is as follows.
 * Create an instance of the appropriate builder object; in this instance the [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27372.html) class. 
@@ -345,7 +345,7 @@ patch.Material = material;
 
 In addition to specifying the texture resource as part of the material on the patch, the [TextureCoords2D](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27429.html) property on the patch object is needed to specify the mapping of the image to the 2D face. There should be the same number of 
 vertices in this list as there are in the Coords property.  Normally textures will map to a (0,0), (1,1) pattern mapping the entire image to the face,  however there may be instances where you want to map a subset of the texture to the face.  For example, the following image displays a flat image of a Rubik's cube mapped to a grid.
-![Rubiks Cube Coordinates](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
+![Rubiks Cube Coordinates](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
 
 If only the part of the image containing the nine white squares is to be mapped to a patch, this can be achieved by specifying which [s,t] image coordinates map to each vertex of the patch. Here is a snippet illustrating this.
 
@@ -417,7 +417,7 @@ catch (Exception)
 
 Special 3D shapes such as cubes, tetrahedrons, diamonds, sphere frames, spheres, cylinders, hexagons, and cones can be created using the MultipatchBuilderEx object. 
 
-![Predefined Multipatches](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/multipatchBuilderExSpecialShapes.png "Predefined Multipatches")
+![Predefined Multipatches](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/multipatchBuilderExSpecialShapes.png "Predefined Multipatches")
 
 
 Here is an example of creating a cube of size 10.

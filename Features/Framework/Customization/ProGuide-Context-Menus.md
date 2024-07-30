@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -53,7 +53,7 @@ Use the ArcGIS Pro Map Tool item template to add a map tool to your addin. Add i
 
 Create the map tool context menu. Use the ArcGIS Pro Menu item template. Add it to the "Menus" project folder. Name the menu "ToolContextMenu".
 
-![Menu Item Template](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/MenuItemTemplate.png)
+![Menu Item Template](https://Esri.github.io/arcgis-pro-sdk/images/Common/MenuItemTemplate.png)
 
 Check your addin project. Open the Config.daml. Verify the menu Item template added a definition for a menu containing (arbitrarily) three menu items - each of which is a button:
 
@@ -172,7 +172,7 @@ Open the source file containing the definition of your map tool (`ContextMenuToo
 
 Compile and run your add-in in the debugger. Open any project in Pro. If you do not have any projects previously opened, create a new one using the "Map" template. On the "Add-in" tab, activate your tool. **_Right click_** anywhere on the map. Observe that your context menu, daml id "ContextMenu_Menus_ToolContextMenu", is shown.
 
-![Context Menu](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/contextmenu1.png)
+![Context Menu](https://Esri.github.io/arcgis-pro-sdk/images/Common/contextmenu1.png)
 
 ## Part 2. Manual Context Menu Popup
 
@@ -514,7 +514,7 @@ In the implementation, the relevant line feature shape (for the clicked menu ite
 
 Compile and run the code. Right click and select a menu item. The feature geometry associated with the clicked item will be appended to the sketch at the right-click location. Pan the map to show different content. Deactivate/reactivate the tool (click any other tool to deactivate) to refresh the retrieved line features. On the right click, notice how the list of menu items will be different when the menu is constructed using different line feature content (retrieved from the view).
 
-![Context Menu 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/contextmenu2.png)
+![Context Menu 2](https://Esri.github.io/arcgis-pro-sdk/images/Common/contextmenu2.png)
 
 If there are no line features visible in the map view when the tool is activated then a "No Features Found" menu item is displayed.
 

@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -40,7 +40,7 @@ Super nodes and their associated  edges and triangles are not typically displaye
 
 In the pictures below, the super nodes have been added to the overlay and are displayed as bright green circles, the super node extent is the area denoted by the red border and the data area is denoted by the black border.  In the second image you can see that the TIN's data area has a hole; an area has been cut from the TIN.  The purple lines inside the hole denote "outside" edges and triangles whereas the other elements are "inside". 
 
-![TIN data](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_3DAnalystData/TIN_Definitions.png "TIN data")
+![TIN data](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_3DAnalystData/TIN_Definitions.png "TIN data")
 
 
 ### Working with TIN data
@@ -289,7 +289,7 @@ As mentioned, the default filter behavior is to use the TIN’s data extent to f
 
 Here are some examples which illustrate the `DataElementsOnly` property.   Consider the following where a region has been cut from the TIN introducing an "outside" area.  The purple colored edges are "outside", the blue colored edges are "hard" edges; that is they represent a breakline.   
 
-![TIN searching](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_3DAnalystData/TIN_Searching.png "TIN searching")
+![TIN searching](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_3DAnalystData/TIN_Searching.png "TIN searching")
 
 Using the following code snippet the following counts are obtained. 
 - nodeCountInside = 8; nodeCountAll  = 8
@@ -669,7 +669,7 @@ Classification codes are used to define the type of surface, or surfaces, that r
 **Return Values**  
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered (eg tops of trees or buildings) and the last returns with the lowest objects encountered (e.g. the ground). 
  
- ![pcl-return-filter.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
+ ![pcl-return-filter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
 
 Use the [ReturnNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17749.html) and [NumberOfReturns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17746.html) properties to obtain the information for a LAS point. The return values that can be specified are represented by the [LasReturnType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18351.html) enumeration. Determine the set of return values present in the dataset via the [LasDataset.GetUniqueReturns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17701.html) method. 
 

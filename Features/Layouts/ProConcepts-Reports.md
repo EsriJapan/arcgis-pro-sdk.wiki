@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -391,14 +391,14 @@ The ReportSection contains a collection of child sections including:
 
 These five sections are available in the ReportSection by default. The ReportDetails section is where the attribute contents will be displayed.
 
-![UnGroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
+![UnGroupedReport](https://Esri.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
 
 If the report is _grouped_ on an attribute, the following two sections also exist in the report:  
 
  * [ReportGroupHeader](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30855.html) 
  * [ReportGroupFooter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30849.html)
 	
-![GroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
+![GroupedReport](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
 
 Summary statistics for a report are added to either the ReportFooter or the ReportGroupFooter sections. See [Sorting and Grouping data](#sorting-and-grouping-data) for how to group fields in a report and [Summary Statistics](#summary-statistics) for how to apply summary statistics.
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Charts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/16/2023  
-ArcGIS Pro:            3.2  
+Date:                  4/22/2024  
+ArcGIS Pro:            3.3  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -18,7 +18,7 @@ Visual Studio:         2022
 ### Create a simple scatter plot
 ```cs
 // For more information on the chart CIM specification:
-// https://github.com/Esri/cim-spec/blob/main/docs/v2/CIMCharts.md
+// https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
 // Define fields names used in chart parameters.
 const string xField = "minimum_nights";
@@ -35,6 +35,7 @@ var scatterPlot = new CIMChart
     GeneralProperties = new CIMChartGeneralProperties
     {
         Title = $"{xField} vs. {yField}",
+        UseAutomaticTitle = false
     },
     Series = new CIMChartSeries[]
     {
@@ -61,7 +62,7 @@ lyrScatter.SetDefinition(lyrDefScatter);
 ### Create a line chart with custom time binning and style
 ```cs
 // For more information on the chart CIM specification:
-// https://github.com/Esri/cim-spec/blob/main/docs/v2/CIMCharts.md
+// https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
 // Define fields names used in chart parameters.
 const string dateField = "last_review";
@@ -78,6 +79,7 @@ var lineChart = new CIMChart
     GeneralProperties = new CIMChartGeneralProperties
     {
         Title = $"Line chart for {dateField} summarized by {numericField}",
+        UseAutomaticTitle = false
     },
     Series = new CIMChartSeries[]
     {
@@ -99,6 +101,10 @@ var lineChart = new CIMChart
         LineSymbolProperties = new CIMChartLineSymbolProperties {
             Style = ChartLineDashStyle.DashDot,
             Color = new CIMRGBColor { R = 0, G = 150, B = 20 },
+        },
+        MarkerSymbolProperties = new CIMChartMarkerSymbolProperties
+        {
+            Color = new CIMRGBColor { R = 0, G = 150, B = 20 }
         }
     },
     }
@@ -116,7 +122,7 @@ lyrLine.SetDefinition(lyrDefLine);
 ### Create a histogram for every field of type Double
 ```cs
 // For more information on the chart CIM specification:
-// https://github.com/Esri/cim-spec/blob/main/docs/v2/CIMCharts.md
+// https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
 var lyrsHistogram = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>();
 var lyrHistogram = lyrsHistogram.First();
@@ -138,6 +144,7 @@ foreach (var field in doubleFields)
         GeneralProperties = new CIMChartGeneralProperties
         {
             Title = $"Histogram for {field}",
+            UseAutomaticTitle = false
         },
         Series = new CIMChartSeries[]
         {
@@ -166,7 +173,7 @@ lyrHistogram.SetDefinition(lyrDefHistogram);
 ### Create a multiseries bar chart
 ```cs
 // For more information on the chart CIM specification:
-// https://github.com/Esri/cim-spec/blob/main/docs/v2/CIMCharts.md
+// https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
 // Define fields names used in chart parameters.
 const string categoryField = "neighbourhood_group";
@@ -195,6 +202,7 @@ var barChart = new CIMChart
     GeneralProperties = new CIMChartGeneralProperties
     {
         Title = $"{categoryField} grouped by {splitByField}",
+        UseAutomaticTitle = false
     },
 };
 

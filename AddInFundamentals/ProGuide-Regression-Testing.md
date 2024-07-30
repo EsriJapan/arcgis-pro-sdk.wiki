@@ -46,31 +46,31 @@ The first step is to add a unit test project in the Add-In solution. You could a
 
 In Visual Studio right click on GetSymbolSwatch solution, click on "Add" and then "New Project".
 
-![Add new project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/1_CreateANewProject.png)
+![Add new project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/1_CreateANewProject.png)
 
 ### Step 2. Create a unit test project
 
 In "Create a New Project" dialog search for "test". From the list of projects that show up select "MSTest Project". Click "Next".
 
-![Create a unit test project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_NewUnitTestProject.png)
+![Create a unit test project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_NewUnitTestProject.png)
 
 In "Configure your new project" dialog edit project name to "GetSymbolSwatchTests". Click "Next".
 
-![Configure unit test project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_ConfigureNewProject.png)
+![Configure unit test project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_ConfigureNewProject.png)
 
 In "Additional information" dialog select ".Net 6.0 (Long-term support)". Click "Create".
 
-![Additional information](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_AdditionalInformation.png)
+![Additional information](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_AdditionalInformation.png)
 
 ### Step 3. Create a runsettings file
 
 In "Solution Explorer", right click on the "GetSymbolSwatchTests" project, click on "Add", and then "New Item". 
 
-![Add runsettings file](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_AddRunsettingsFile.png)
+![Add runsettings file](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_AddRunsettingsFile.png)
 
 Scroll through the list and select "XML File". Name the file "protests.runsettings" and click "Add".
 
-![Create runsettings file](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_CreateARunsettingsFile.png)
+![Create runsettings file](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_CreateARunsettingsFile.png)
 
 Edit "protests.runsettings" file and replace the existing contents of the file with the settings shown below
 
@@ -113,11 +113,11 @@ Note the Pro installation path referenced in `<Directory path="....." />`. Chang
 ### Step 4. Configure runsettings file
 In Visual Studio click on "Test" menu, click on "Configure Run Settings", and then "Select Solution Wide runsettings File".
 
-![Configure Runsettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_ConfigureRunsettings.png)
+![Configure Runsettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_ConfigureRunsettings.png)
 
 In the "Open Settings File" browse dialog that opens navigate to and select the runsettings file from the previous step. Click Open.
 
-![Post Configure Runsettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_PostConfigureRunsettingsFile.png)
+![Post Configure Runsettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_PostConfigureRunsettingsFile.png)
 
 ### Step 5. Add references
 The test project should include all the references that are included in the Add-In project, including the Add-In project itself.
@@ -151,23 +151,23 @@ In "Solution Explorer" expand "GetSymbolSwatchTests" project and right click on 
 
 In the "Reference Manager" dialog expand "Projects" node and select "Solution". Select the option to add "GetSymbolSwatch" project.
 
-![Reference Add-In Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferenceAddInProject.png)
+![Reference Add-In Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferenceAddInProject.png)
 
 In the "Reference Manager" dialog select "Browse" node. Click on the "Browse.." button to navigate and add all the ArcGIS Pro assemblies referenced in the Add-In project. 
 
 Make sure "ArcGISPro.dll" from the "bin" folder is also selected, this isn't referenced in the Add-In project.
 
-![Browse References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_BrowseReferences.png)
+![Browse References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_BrowseReferences.png)
 
 Click OK.
 
 In "Solution Explorer" expand "Dependencies" and then expand "Assemblies" nodes in the "GetSymbolSwatchTests" project. Select all Pro assemblies, right click and select Properties.
 
-![Framework References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_SelectProAssemblies.png)
+![Framework References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_SelectProAssemblies.png)
 
 Modify "Copy Local" property and set it to "No".
 
-![Modify Pro References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferencesCopyLocalFalse.png)
+![Modify Pro References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferencesCopyLocalFalse.png)
 
 In Solution Explorer, right click on the "GetSymbolSwatchTests" project and select the option to "Edit Project File". For each of the Pro assemblies that is referenced add an entry `<Private>False</Private>`. For example,
 ```xml
@@ -180,7 +180,7 @@ In Solution Explorer, right click on the "GetSymbolSwatchTests" project and sele
 
 ### Step 6. Add Helper classes
 
-![Add TestEnvironment class](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/5_AddNewClass.png)
+![Add TestEnvironment class](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/5_AddNewClass.png)
 
 Right click on "GetSymbolSwatchTests" project, click on "Add", and then "Class". Name the new class "TestEnvironment.cs". 
 
@@ -737,4 +737,4 @@ If Test Explorer window isn't already open you can open this window from Visual 
 
 Right click on a test and select the option to "Run".
 
-![Run Tests](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/6_RunTests.png)
+![Run Tests](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/6_RunTests.png)

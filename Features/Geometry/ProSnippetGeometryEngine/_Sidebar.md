@@ -59,11 +59,28 @@
 * [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-GeometryEngine#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
 * [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-GeometryEngine#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
 * [Get the M values at the specified distance along the multipart](ProSnippets-GeometryEngine#get-the-m-values-at-the-specified-distance-along-the-multipart)<br>
-* [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-GeometryEngine#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
 * [Insert M value at the given distance - InsertMAtDistance](ProSnippets-GeometryEngine#insert-m-value-at-the-given-distance---insertmatdistance)<br>
 * [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-GeometryEngine#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
-* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
-* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-GeometryEngine#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
+* [Calibrate M-values using segment lengths and M values from input points - CalibrateMsByDistance](ProSnippets-GeometryEngine#calibrate-m-values-using-segment-lengths-and-m-values-from-input-points---calibratemsbydistance)<br>
+* [Set all the M-values to NaN - DropMs](ProSnippets-GeometryEngine#set-all-the-m-values-to-nan---dropms)<br>
+* [Extrapolate M-values based on a range defined by part and vertex indices - ExtrapolateMs](ProSnippets-GeometryEngine#extrapolate-m-values-based-on-a-range-defined-by-part-and-vertex-indices---extrapolatems)<br>
+* [Get a list of distances along the multipart at points with the specified M-value - GetDistancesAtM](ProSnippets-GeometryEngine#get-a-list-of-distances-along-the-multipart-at-points-with-the-specified-m-value---getdistancesatm)<br>
+* [Get a polyline and other details corresponding to the subcurve(s) between the specified M-values - GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values---getsubcurvebetweenmsex)<br>
+* [Get a combination of monotonicity values that describes all trends in the M-values over the length of the multipart - GetMMonotonicity](ProSnippets-GeometryEngine#get-a-combination-of-monotonicity-values-that-describes-all-trends-in-the-m-values-over-the-length-of-the-multipart---getmmonotonicity)<br>
+* [Generates M-values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
+* [Determine if all the M-values are numbers - IsMSimple](ProSnippets-GeometryEngine#determine-if-all-the-m-values-are-numbers---ismsimple)<br>
+* [Multiply all M-values by a factor - MultiplyMs](ProSnippets-GeometryEngine#multiply-all-m-values-by-a-factor---multiplyms)<br>
+* [Add an offset value to each of the M-values - OffsetMs](ProSnippets-GeometryEngine#add-an-offset-value-to-each-of-the-m-values---offsetms)<br>
+* [Reorient a polyine such that all M-values are non-decreasing, if possible - OrientByMs](ProSnippets-GeometryEngine#reorient-a-polyine-such-that-all-m-values-are-non-decreasing-if-possible---orientbyms)<br>
+* [Get the first and last defined M-values in a polyline - QueryFirstLastM](ProSnippets-GeometryEngine#get-the-first-and-last-defined-m-values-in-a-polyline---queryfirstlastm)<br>
+* [Reverse the order of the M-values along a multipart - ReverseMs](ProSnippets-GeometryEngine#reverse-the-order-of-the-m-values-along-a-multipart---reversems)<br>
+* [Set Ms at the beginning and end of the geometry and interpolate M-values between the two values - SetAndInterpolateMsBetween](ProSnippets-GeometryEngine#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
+* [Set the M-values to the cumulative length of the start of the multipart - SetMsAtDistance](ProSnippets-GeometryEngine#set-the-m-values-to-the-cumulative-length-of-the-start-of-the-multipart---setmsatdistance)<br>
+* [Set the M-values of the vertices as scaled and offset distances measured along a polyline - SetMsAsDistance](ProSnippets-GeometryEngine#set-the-m-values-of-the-vertices-as-scaled-and-offset-distances-measured-along-a-polyline---setmsasdistance)<br>
+* [Snap the M-values to the M-precision of the spatial reference - SnapMsToSpatialReference](ProSnippets-GeometryEngine#snap-the-m-values-to-the-m-precision-of-the-spatial-reference---snapmstospatialreference)<br>
+* [Set the M-values of the vertices as scaled and offset M distances measured along a polyline - UpdateAllMsByMs](ProSnippets-GeometryEngine#set-the-m-values-of-the-vertices-as-scaled-and-offset-m-distances-measured-along-a-polyline---updateallmsbyms)<br>
+* [Update M-values along the shortest path between the specified vertices - UpdateMsByDistance](ProSnippets-GeometryEngine#update-m-values-along-the-shortest-path-between-the-specified-vertices---updatemsbydistance)<br>
+* [Update M-values with the interpolation ratio determined by existing M-values and the input M-values - UpdateMsByMs](ProSnippets-GeometryEngine#update-m-values-with-the-interpolation-ratio-determined-by-existing-m-values-and-the-input-m-values---updatemsbyms)<br>
 * [Move a MapPoint](ProSnippets-GeometryEngine#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-GeometryEngine#move-a-z-aware-mappoint)<br>
 * [Move a Polyline](ProSnippets-GeometryEngine#move-a-polyline)<br>
@@ -93,7 +110,9 @@
 * [SideBuffer](ProSnippets-GeometryEngine#sidebuffer)<br>
 * [SideBuffer Many](ProSnippets-GeometryEngine#sidebuffer-many)<br>
 * [Simplify a polygon](ProSnippets-GeometryEngine#simplify-a-polygon)<br>
+* [Get Non Simple Reason](ProSnippets-GeometryEngine#get-non-simple-reason)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-GeometryEngine#simplify-a-polyline-with-intersections-overlaps)<br>
+* [SimplifyOgc](ProSnippets-GeometryEngine#simplifyogc)<br>
 * [Slice a Polygon into equal parts](ProSnippets-GeometryEngine#slice-a-polygon-into-equal-parts)<br>
 * [Split multipart at point](ProSnippets-GeometryEngine#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-GeometryEngine#polygon-touches-another-polygon)<br>
