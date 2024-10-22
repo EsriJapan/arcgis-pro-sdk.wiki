@@ -7,7 +7,7 @@
 
 * [Overview of the ArcGIS Pro SDK (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-の概要)
 * [What's New for Developers at 3.3 (_ja)](../../arcgis-pro-sdk/wiki#33-での開発者向けの新機能)
-* [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki##arcgis-pro-sdk-for-net-のインストール)
+* [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](../../arcgis-pro-sdk/wiki#リリースノート)
 * [Resources (_ja)](../../arcgis-pro-sdk/wiki#開発リソース)
 * [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
