@@ -1,18 +1,18 @@
-### [Home (_ja)](../wiki)
+### [Home (_ja)](../../arcgis-pro-sdk/wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
 * [ProSnippets (_ja)](ProSnippets)  
 
 ### Developing with ArcGIS Pro
 
-* [Overview of the ArcGIS Pro SDK (_ja)](#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.3 (_ja)](#33-での開発者向けの新機能)
-* [Installing ArcGIS Pro SDK for .NET (_ja)](#arcgis-pro-sdk-for-net-のインストール)
-* [Release notes (_ja)](#リリースノート)
-* [Resources (_ja)](#開発リソース)
+* [Overview of the ArcGIS Pro SDK (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-の概要)
+* [What's New for Developers at 3.3 (_ja)](../../arcgis-pro-sdk/wiki#33-での開発者向けの新機能)
+* [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki##arcgis-pro-sdk-for-net-のインストール)
+* [Release notes (_ja)](../../arcgis-pro-sdk/wiki#リリースノート)
+* [Resources (_ja)](../../arcgis-pro-sdk/wiki#開発リソース)
 * [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
 * [ProSnippets (_ja)](ProSnippets)  
-* [ArcGIS Pro API (_ja)](#arcgis-pro-api) 
+* [ArcGIS Pro API (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
