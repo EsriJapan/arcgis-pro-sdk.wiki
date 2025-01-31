@@ -4,10 +4,10 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -1844,7 +1844,7 @@ if (mapView == null)
 var pictureGraphic = new CIMPictureGraphic
 {
   PictureURL = @"file:///C:/Images/MyImage.png",
-  Box = envelope
+  Shape = envelope
 };
 
 IDisposable _graphic = mapView.AddOverlay(pictureGraphic);
@@ -2089,6 +2089,90 @@ internal class MapTool_WithOverlayControl : MapTool
     });
   }
 }
+```
+  
+
+## Mapping Options
+
+### Get/Set Selection Options
+```cs
+var options = ApplicationOptions.SelectionOptions;
+
+QueuedTask.Run(() =>
+{
+  var defaultColor = options.DefaultSelectionColor;
+
+  var color = options.SelectionColor as CIMRGBColor;
+  options.SetSelectionColor(ColorFactory.Instance.CreateRGBColor(255, 0, 0));
+
+
+  var defaultFill = options.DefaultSelectionFillColor;
+  var fill = options.SelectionFillColor;
+  var isHatched = options.IsSelectionFillHatched;
+  options.SetSelectionFillColor(ColorFactory.Instance.CreateRGBColor(100, 100, 0));
+  if (!isHatched)
+    options.SetSelectionFillIsHatched(true);
+
+  var showSelectionChip = options.ShowSelectionChip;
+  options.SetShowSelectionChip(!showSelectionChip);
+
+  var showSelectionGraphic = options.ShowSelectionGraphic;
+  options.SetShowSelectionGraphic(!showSelectionGraphic);
+
+  var saveSelection = options.SaveSelection;
+  options.SetSaveSelection(!saveSelection);
+
+  var defaultTol = options.DefaultSelectionTolerance;
+  var tol = options.SelectionTolerance;
+  options.SetSelectionTolerance(2 * defaultTol);
+
+  // extension methods available 
+  var selMethod = options.SelectionMethod;
+  options.SetSelectionMethod(SelectionMethod.Contains);
+
+  var combMethod = options.CombinationMethod;
+  options.SetCombinationMethod(SelectionCombinationMethod.Add);
+
+  // note that the following SelectionCombinationMethod is not supported
+  //options.SetCombinationMethod(SelectionCombinationMethod.XOR);
+});
+```
+  
+### Get/Set Table Options
+```cs
+var options = ApplicationOptions.TableOptions;
+
+var hideAddNewRow = options.HideAddNewRow;
+options.HideAddNewRow = !hideAddNewRow;
+
+var overrides = options.HonorSelectionColorOverrides;
+options.HonorSelectionColorOverrides = !overrides;
+
+var activateMapView = options.ActivateMapViewAfterOperations;
+options.ActivateMapViewAfterOperations = !activateMapView;
+
+var defaultFontTName = options.DefaultFontName;
+var fontName = options.FontName;
+if (options.IsValidFontName("Arial"))
+  options.FontName = "Arial";
+
+var defaultFontSize = options.DefaultFontSize;
+var fontSize = options.FontSize;
+if (options.IsValidFontSize(10))
+  options.FontSize = 10;
+
+var heightType = options.ColumnHeaderHeightType;
+options.ColumnHeaderHeightType = TableRowHeightType.Double;
+
+var rowHeightType = options.RowHeightType;
+options.RowHeightType = TableRowHeightType.Single;
+
+var defaultColor = options.DefaultHighlightColor;
+var color = options.HighlightColor;
+QueuedTask.Run(() =>
+{
+  options.SetHighlightColor(ColorFactory.Instance.CreateRGBColor(0, 0, 255));
+});
 ```
   
 

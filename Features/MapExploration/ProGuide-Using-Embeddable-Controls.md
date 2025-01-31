@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -24,7 +24,7 @@ This guide demonstrates how to create a map tool with an embeddable control. The
 
 Modify the Config.daml file tool item as follows:
 * Change the caption to "Show Coordinates".
-* Change the tool heading to "Show Coordinates" and the ToolTip text to "Tool shows Coordinates of clicked location.
+* Change the tool heading to "Show Coordinates" and the ToolTip text to "Tool shows Coordinates of clicked location."
 
 ```xml
 <tool id="MapToolWithOverlayControl_ShowCoordinatesTool" 

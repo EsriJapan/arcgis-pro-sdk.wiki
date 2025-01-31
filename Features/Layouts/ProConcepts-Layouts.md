@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -1878,6 +1878,14 @@ Layout options corresponding to the same options on the Pro options UI are avail
    public bool WarnAboutAssociatedSurrounds { get; set; }
    //Gets and sets the default path for the location of the layout template gallery
    public string LayoutTemplatePath { get; set; }
+
+   //Gets the application default layout guide color.
+   public CIMColor DefaultGuideColor { get; }
+   //Gets the application layout guide color. This method must be called on the MCT.
+   //Use QueuedTask.Run.
+   public CIMColor GetGuideColor();
+   //Sets the layout guide color. This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetGuideColor(CIMColor color);
  }
 
 ```
@@ -1890,6 +1898,7 @@ Example usage:
  var warnOnSurrounds = ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds;
  //eg <Install_Path>\Resources\LayoutTemplates\en-US
  var gallery_path = ApplicationOptions.LayoutOptions.LayoutTemplatePath;
+ var defaultGuideColor = ApplicationOptions.LayoutOptions.DefaultGuideColor;
 
  //Set layout options
  //keep graphic element insert tool active
@@ -1898,6 +1907,13 @@ Example usage:
  ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds = false;
  //path to .pagx files used as templates
  ApplicationOptions.LayoutOptions.LayoutTemplatePath = @"D:\data\layout_templates";
+ QueuedTask.Run(() =>
+ {
+    var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
+    // set guide color
+    ApplicationOptions.LayoutOptions.SetGuideColor(ColorFactory.Instance.RedRGB);
+ });
+
 ```
 
 ### Text and Graphics Elements Options

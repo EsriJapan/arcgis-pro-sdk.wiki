@@ -16,7 +16,7 @@
 #### [Definitions](ProSnippets-Geodatabase#definitions)
 
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
-* [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
+* [Obtaining List of Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-definitions-from-geodatabase)<br>
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
 * [Getting a Table Definition from a Layer](ProSnippets-Geodatabase#getting-a-table-definition-from-a-layer)<br>
 
@@ -61,6 +61,9 @@
 * [Get datastore or workspace properties](ProSnippets-Geodatabase#get-datastore-or-workspace-properties)<br>
 * [Pagination in QueryFilter](ProSnippets-Geodatabase#pagination-in-queryfilter)<br>
 * [Illustrate version conflict information from a reconcile operation](ProSnippets-Geodatabase#illustrate-version-conflict-information-from-a-reconcile-operation)<br>
+* [Explore cotingent attribute values](ProSnippets-Geodatabase#explore-cotingent-attribute-values)<br>
+* [Validate contingent attribute values](ProSnippets-Geodatabase#validate-contingent-attribute-values)<br>
+* [Get possible contingent values](ProSnippets-Geodatabase#get-possible-contingent-values)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 
@@ -70,6 +73,7 @@
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
 * [Writing a value into a Guid column](ProSnippets-Geodatabase#writing-a-value-into-a-guid-column)<br>
 * [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
+* [Split a feature by geometry](ProSnippets-Geodatabase#split-a-feature-by-geometry)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
 * [Deleting Attachments](ProSnippets-Geodatabase#deleting-attachments)<br>

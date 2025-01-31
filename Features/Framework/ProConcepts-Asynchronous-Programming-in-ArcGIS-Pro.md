@@ -9,56 +9,61 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024  
+ArcGIS Pro:    3.4
 Visual Studio: 2022
  ```
 
 ********
 
-<!-- **In this topic** -->
+<!-- **In this topic** 
+* [Overview](#overview)
+ * [Threads in ArcGIS Pro](#threads-in-arcgis-pro)
+   * [QueuedTask](#queuedtask)
+   * [BackgroundTask](#backgroundtask)
+   * [System.Threading.Tasks.Task](#systemthreadingtaskstask)
+ * [API Characteristics](#api-characteristics)
+ * [Using Asynchronous Methods](#using-asynchronous-methods)
+   * [Async and await](#async-and-await)
+   * [Returned Values from Asynchronous Functions](#returned-values-from-asynchronous-functions)
+   * [Exception Handling](#exception-handling)
+   * [Progress and Cancellation](#progress-and-cancellation)
+ * [Synchronous methods](#synchronous-methods)
+   * [Using QueuedTask](#using-queuedtask)
+   * [Exception Handling](#exception-handling-1)
+   * [Returning Values from a QueuedTask](#returning-values-from-a-queuedtask)
+   * [Calling Asynchronous Methods Within a QueuedTask](#calling-asynchronous-methods-within-a-queuedtask)
+ * [Developing Custom Methods](#developing-custom-methods)
+   * [Synchronous methods](#synchronous-methods-1)
+     * [Thread Checks](#thread-checks)
+   * [Updating the UI](#updating-the-ui)
+   * [Asynchronous Method Alternatives](#asynchronous-method-alternatives)
+ * [Using BackgroundTask](#using-backgroundtask) -->
+
 **トピック**
 
- <!-- * [Overview](#overview) -->
  * [概要](#概要)
- <!-- * [Threads in ArcGIS Pro](#threads-in-arcgis-pro) -->
  * [ArcGIS Pro のスレッド](#arcgis-pro-のスレッド)
    * [QueuedTask](#queuedtask)
    * [BackgroundTask](#backgroundtask)
    * [System.Threading.Tasks.Task](#systemthreadingtaskstask)
- <!-- * [API Characteristics](#api-characteristics) -->
  * [API の特徴](#api-の特徴)
- <!-- * [Using Asynchronous Methods](#using-asynchronous-methods) -->
  * [非同期メソッドの使用](#非同期メソッドの使用)
    * [Async と await](#async-と-await)
-   <!-- * [Returned Values from Asynchronous Functions] -->
    * [非同期関数からの戻り値](#非同期関数からの戻り値)
-   <!-- * [Exception Handling](#exception-handling) -->
    * [例外処理](#例外処理)
-   <!-- * [Progress and Cancellation](#progress-and-cancellation) -->
    * [進行状況とキャンセル](#進行状況とキャンセル)
- <!-- * [Synchronous methods](#synchronous-methods) -->
  * [同期メソッド](#同期メソッド)
-   <!-- * [Using QueuedTask](#using-queuedtask) -->
 (#calling-asynchronous-methods-within-a-queuedtask)
    * [QueuedTask の使用](#queuedtask-の使用)
-   <!-- * [Exception Handling](#exception-handling-1) -->
    * [例外処理](#例外処理-1)
-   <!-- * [Returning Values from a QueuedTask](#returning-values-from-a-queuedtask) -->
    * [QueuedTask からの戻り値](#queuedtask-からの戻り値)
-   <!-- * [Calling Asynchronous Methods Within a QueuedTask] -->
    * [QueuedTask 内での非同期メソッドの呼び出し](#queuedtask-内での非同期メソッドの呼び出し)
- <!-- * [Developing Custom Methods](#developing-custom-methods) -->
  * [カスタム メソッドの開発](#カスタム-メソッドの開発)
-   <!-- * [Synchronous methods](#synchronous-methods-1) -->
    * [同期メソッド](#同期メソッド-1)
-     <!-- * [Thread Checks](#thread-checks) -->
      * [スレッドのチェック](#スレッドのチェック)
-   <!-- * [Updating the UI](#updating-the-ui) -->
    * [UI の更新](#ui-の更新)
-   <!-- * [Asynchronous Method Alternatives](#asynchronous-method-alternatives) -->
    * [非同期メソッドの代替](#非同期メソッドの代替)
- <!-- * [Using BackgroundTask](#using-backgroundtask) -->
  * [BackgroundTask の使用](#backgroundtask-の使用)
 *********
 

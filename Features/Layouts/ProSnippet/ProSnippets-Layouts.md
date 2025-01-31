@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -223,7 +223,7 @@ EllipticArcSegment circle_seg = EllipticArcBuilderEx.CreateCircle(
 var circle_poly = PolygonBuilderEx.CreatePolygon(PolylineBuilderEx.CreatePolyline(circle_seg));
 
 //PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
   ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Dash);
 
@@ -253,7 +253,7 @@ var cir = eabCir.ToSegment();
 var poly = PolygonBuilderEx.CreatePolygon(
   PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
   ColorFactory.Instance.GreenRGB, 10, "Arial", "Regular");
 string text = "Circle, circle, circle";
@@ -279,7 +279,7 @@ var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
 var bezSeg = bez.ToSegment();
 Polyline bezPl = PolylineBuilderEx.CreatePolyline(bezSeg, AttributeFlags.AllAttributes);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
       ColorFactory.Instance.BlackRGB, 24, "Comic Sans MS", "Regular");
 
@@ -307,7 +307,7 @@ plyCoords.Add(new Coordinate2D(2.75, 2));
 plyCoords.Add(new Coordinate2D(3, 1));
 Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
           ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
 CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -414,7 +414,7 @@ var eabElp = new EllipticArcBuilderEx(center, 0, 1, 0.45,
                                        ArcOrientation.ArcClockwise);
 var ellipse = eabElp.ToSegment();
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
                                 ColorFactory.Instance.GreenRGB, 2.0,
                         SimpleLineStyle.Dot);
@@ -445,7 +445,7 @@ plCoords.Add(new Coordinate2D(0.75, 2));
 plCoords.Add(new Coordinate2D(1, 1));
 Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
           ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
 //var graphic = GraphicFactory.Instance.CreateShapeGraphic(linePl, lineSym);
@@ -470,7 +470,7 @@ plyCoords.Add(new Coordinate2D(2.75, 2));
 plyCoords.Add(new Coordinate2D(3, 1));
 Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
             ColorFactory.Instance.BlackRGB, 2.0, SimpleLineStyle.Solid);
 CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -499,7 +499,7 @@ var symStyle = style.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Marker
 CIMLineSymbol lineSym = symStyle.Symbol as CIMLineSymbol;
 lineSym.SetSize(20);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
 ElementFactory.Instance.CreateGraphicElement(
   container, linePl, lineSym, "New Line");
@@ -553,7 +553,7 @@ plyCoords.Add(new Coordinate2D(3, 6.1));
 plyCoords.Add(new Coordinate2D(1, 6.1));
 Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
   ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.DashDotDot);
 CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -573,7 +573,7 @@ Coordinate2D ll = new Coordinate2D(1.0, 4.75);
 Coordinate2D ur = new Coordinate2D(3.0, 5.75);
 Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
   ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
 CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -776,10 +776,10 @@ await QueuedTask.Run(() =>
   CIMPointSymbol pointSym = ptSymStyleItm.Symbol as CIMPointSymbol;
   pointSym.SetSize(50);
 
-  //Set symbolology, create and add element to layout
+  //Set symbology, create and add element to layout
 
   //An alternative simple symbol is also commented out below.
-  //This would elminate the four optional lines of code above that
+  //This would eliminate the four optional lines of code above that
   //reference a style.
 
   //CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
@@ -819,10 +819,10 @@ await QueuedTask.Run(() =>
   CIMLineSymbol lineSym = lnSymStyleItm.Symbol as CIMLineSymbol;
   lineSym.SetSize(20);
 
-  //Set symbolology, create and add element to layout
+  //Set symbology, create and add element to layout
 
   //An alternative simple symbol is also commented out below.
-  //This would elminate the four optional lines of code above that
+  //This would eliminate the four optional lines of code above that
   //reference a style.
   //
   //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
@@ -851,7 +851,7 @@ await QueuedTask.Run(() =>
   //At 2.x - Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
   Envelope rec_env = EnvelopeBuilderEx.CreateEnvelope(rec_ll, rec_ur);
 
-  //Set symbolology, create and add element to layout
+  //Set symbology, create and add element to layout
   CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
     ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
   CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -884,7 +884,7 @@ await QueuedTask.Run(() =>
   //Build 2D point geometry
   Coordinate2D coord2D = new Coordinate2D(3.5, 10);
 
-  //Set symbolology, create and add element to layout
+  //Set symbology, create and add element to layout
   CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
                 ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
   string textString = "Point text";
@@ -931,7 +931,7 @@ await QueuedTask.Run(() =>
   //At 2.x - Polygon poly = PolygonBuilder.CreatePolygon(plyCoords);
   Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
-  //Set symbolology, create and add element to layout
+  //Set symbology, create and add element to layout
   //Also notice how formatting tags are using within the text string.
   CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
                     ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
@@ -987,7 +987,7 @@ await QueuedTask.Run(() =>
 //Build geometry
 Coordinate2D coord2D = new Coordinate2D(3.5, 10);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
   ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
 string textString = "Point text";
@@ -1013,7 +1013,7 @@ plyCoords.Add(new Coordinate2D(5.5, 6.1));
 plyCoords.Add(new Coordinate2D(3.5, 6.1));
 Polygon poly = PolygonBuilderEx.CreatePolygon(plyCoords);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
      ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
 string text = "Some text string that is really long and " +
@@ -1034,7 +1034,7 @@ Coordinate2D ll = new Coordinate2D(3.5, 4.75);
 Coordinate2D ur = new Coordinate2D(5.5, 5.75);
 Envelope env = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
            ColorFactory.Instance.WhiteRGB, 10, "Arial", "Regular");
 string text = "Some text string that is really long and " +
@@ -1075,7 +1075,7 @@ var cir = eabCir.ToSegment();
 var poly = PolygonBuilderEx.CreatePolygon(
   PolylineBuilderEx.CreatePolyline(cir, AttributeFlags.AllAttributes));
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
                 ColorFactory.Instance.GreenRGB, 10, "Arial", "Regular");
 string text = "Circle, circle, circle";
@@ -1098,7 +1098,7 @@ var bez = new CubicBezierBuilderEx(pt1, pt2, pt3, pt4);
 var bezSeg = bez.ToSegment();
 Polyline bezPl = PolylineBuilderEx.CreatePolyline(bezSeg, AttributeFlags.AllAttributes);
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
   ColorFactory.Instance.BlackRGB, 24, "Comic Sans MS", "Regular");
 
@@ -1120,7 +1120,7 @@ var ellipse = eabElp.ToSegment();
 var poly = PolygonBuilderEx.CreatePolygon(
   PolylineBuilderEx.CreatePolyline(ellipse, AttributeFlags.AllAttributes));
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(
                       ColorFactory.Instance.BlueRGB, 10, "Arial", "Regular");
 string text = "Ellipse, ellipse, ellipse";
@@ -1184,7 +1184,7 @@ var eabElp = new EllipticArcBuilderEx(
                          center, 0, 1, 0.45, ArcOrientation.ArcClockwise);
 var ellipse = eabElp.ToSegment();
 
-//Set symbolology, create and add element to layout
+//Set symbology, create and add element to layout
 CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
                       ColorFactory.Instance.GreenRGB, 2.0, SimpleLineStyle.Dot);
 CIMPolygonSymbol ellipseSym = SymbolFactory.Instance.ConstructPolygonSymbol(
@@ -1933,7 +1933,7 @@ QueuedTask.Run(() =>
   var polyStroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 0);
   var haloPoly = SymbolFactory.Instance.ConstructPolygonSymbol(polyFill, polyStroke);
   
-  //Set the north arrow defintion of HaloSymbol and HaloSize 
+  //Set the north arrow definition of HaloSymbol and HaloSize 
   ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSymbol = haloPoly;
   ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSize = 3;//size of the halo
     
@@ -2387,7 +2387,7 @@ if (layout.GetCanEditMetadata())
 //Reference a map frame on a layout
 MapFrame mfrm = layout.FindElement("Map Frame") as MapFrame;
 
-//Peform on worker thread
+//Perform on worker thread
 await QueuedTask.Run(() =>
 {
   //Reference map from the project item 
@@ -2641,7 +2641,7 @@ internal class GetMapCoordinates : MapTool
 //Perform on the worker thread
 await QueuedTask.Run(() =>
 {
-  SpatialMapSeries SMS = layout.MapSeries as SpatialMapSeries; //cast as spatial map seris for additional members
+  SpatialMapSeries SMS = layout.MapSeries as SpatialMapSeries; //cast as spatial map series for additional members
   SMS.SortField = "State_Name";
   SMS.SortAscending = true;
   SMS.PageNumberField = "PageNum";
@@ -2766,21 +2766,18 @@ LayoutView lytView = LayoutView.Active;
 
 //Reference the map frame and its map view
 MapFrame mf_bmp = layout.FindElement("Map Frame") as MapFrame;
-MapView mv_bmp = mf_bmp.GetMapView(lytView);
-
-if (mv_bmp != null)
-{
-  //Export on the worker thread
+//Export on the worker thread
   await QueuedTask.Run(() =>
   {
-
-    //Check to see if the path is valid and export
-    if (BMP.ValidateOutputFilePath())
-    {
-      mv_bmp.Export(BMP);  //Export to BMP
+    MapView mv_bmp = mf_bmp.GetMapView(lytView);
+    if (mv_bmp != null) { 
+      //Check to see if the path is valid and export
+      if (BMP.ValidateOutputFilePath())
+      {
+        mv_bmp.Export(BMP);  //Export to BMP
+      }
     }
   });
-}
 ```
   
 ### Export a map series to single PDF
@@ -2863,7 +2860,11 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
 var warnOnSurrounds = ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds;
 //eg <Install_Path>\Resources\LayoutTemplates\en-US
 var gallery_path = ApplicationOptions.LayoutOptions.LayoutTemplatePath;
-
+var defaultGuideColor = ApplicationOptions.LayoutOptions.DefaultGuideColor;
+QueuedTask.Run(() =>
+{
+  var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
+});
 ```
   
 ### Set LayoutOptions
@@ -2875,6 +2876,12 @@ ApplicationOptions.LayoutOptions.WarnAboutAssociatedSurrounds = false;
 //path to .pagx files used as templates
 ApplicationOptions.LayoutOptions.LayoutTemplatePath = @"D:\data\layout_templates";
 
+QueuedTask.Run(() =>
+{
+  var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
+  // set guide color
+  ApplicationOptions.LayoutOptions.SetGuideColor(ColorFactory.Instance.RedRGB);
+});
 ```
   
 
@@ -2987,6 +2994,7 @@ if (mf.ValidateAutoCamera(autoCamera) &&
   
 ### SetAutoCameraFixedCenter
 ```cs
+//Note: run within the QueuedTask
 var layout = LayoutView.Active.Layout;
 var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
   .First(mf => mf.Name == mapFrame);
@@ -3023,6 +3031,7 @@ if (mf.ValidateAutoCamera(autoCamera) &&
   
 ### SetAutoCameraFixedCenterAndScale
 ```cs
+//Note: run within the QueuedTask
 var layout = LayoutView.Active.Layout;
 var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
   .First(mf => mf.Name == mapFrame);
@@ -3060,6 +3069,7 @@ if (mf.ValidateAutoCamera(autoCamera) &&
   
 ### SetAutoCameraFixedScale
 ```cs
+//Note: run within the QueuedTask
 var layout = LayoutView.Active.Layout;
 var mf = layout.GetElementsAsFlattenedList().OfType<MapFrame>()
   .First(mf => mf.Name == mapFrame);

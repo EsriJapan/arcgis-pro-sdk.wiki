@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -229,7 +229,7 @@ Close ArcGIS Pro and return to Visual Studio.
 
 ### Map Tray Popup Button  
 The tray popup is a small popup window that opens when the mouse hovers over the tray button in the status bar. When clicked on, the tray button will still execute the code in `OnButtonChecked()`. The Tray Button SDK template includes a view and view model for developers to follow the recommended pattern for adding user interface controls to the tray popup window.     
-![EditingToolbarOptions.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/EditingToolbarOptions.PNG "Editing Toolbar Options")   
+![EditingToolbarOptions.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/EditingToolbarOptions.PNG "Editing Toolbar Options")   
 
 **Step 1. Create a new map tray button.**    
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tray Button and name the item MiniToolbarTrayButton.cs. Change the `ButtonType` to PopupToggleButton in the `Initialize` method.
@@ -487,7 +487,7 @@ Once the project builds successfully, open ArcGIS Pro and open a project with ed
 
 Toggling the tray button main toggle will make the editing mini toolbar no longer visible. Toggling it back on will make the toolbar visible again. Hovering over the tray button icon will open the popup. It should look like this:
     
-![MiniToolbarPopup.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/MiniToolbarPopup.png "Mini Toolbar Tray Popup")
+![MiniToolbarPopup.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/MiniToolbarPopup.png "Mini Toolbar Tray Popup")
    
 With the toolbar toggled back on test out the checkboxes that control the position and size of the toolbar to verify it works. 
 

@@ -2,7 +2,9 @@
 
 ### ProSnippets: 3DAnalystLayers
 
-* [PrSnippet Group: Layer Methods for TIN, Terrain, LasDataset](ProSnippets-3D-Analyst-Layers#prsnippet-group-layer-methods-for-tin-terrain-lasdataset)<br>
+
+#### [Layer Methods for TIN, Terrain, LasDataset](ProSnippets-3D-Analyst-Layers#layer-methods-for-tin-terrain-lasdataset)
+
 * [Retrieve layers](ProSnippets-3D-Analyst-Layers#retrieve-layers)<br>
 * [Retrieve dataset objects](ProSnippets-3D-Analyst-Layers#retrieve-dataset-objects)<br>
 * [Create a TinLayer](ProSnippets-3D-Analyst-Layers#create-a-tinlayer)<br>
@@ -50,6 +52,7 @@
 #### [LAS Dataset Layer Searching](ProSnippets-3D-Analyst-Layers#las-dataset-layer-searching)
 
 * [Search for LAS Points](ProSnippets-3D-Analyst-Layers#search-for-las-points)<br>
+* [Search using pre initialized arrays](ProSnippets-3D-Analyst-Layers#search-using-pre-initialized-arrays)<br>
 
 #### [LAS Dataset Layer Eye Dome Lighting](ProSnippets-3D-Analyst-Layers#las-dataset-layer-eye-dome-lighting)
 
@@ -58,4 +61,13 @@
 #### [Line of Sight](ProSnippets-3D-Analyst-Layers#line-of-sight)
 
 * [Get Line of Sight](ProSnippets-3D-Analyst-Layers#get-line-of-sight)<br>
+
+#### [TIN Layer Functionalities](ProSnippets-3D-Analyst-Layers#tin-layer-functionalities)
+
+* [Get Elevation, Slope, Aspect from TIN layer at a location](ProSnippets-3D-Analyst-Layers#get-elevation-slope-aspect-from-tin-layer-at-a-location)<br>
+* [Get Z values from a TIN Layer](ProSnippets-3D-Analyst-Layers#get-z-values-from-a-tin-layer)<br>
+* [Interpolate Shape](ProSnippets-3D-Analyst-Layers#interpolate-shape)<br>
+* [Interpolate Shape Verticies](ProSnippets-3D-Analyst-Layers#interpolate-shape-verticies)<br>
+* [Interpolate Z at an x,y location](ProSnippets-3D-Analyst-Layers#interpolate-z-at-an-xy-location)<br>
+* [Get 3D length of multipart by interpolating heights](ProSnippets-3D-Analyst-Layers#get-3d-length-of-multipart-by-interpolating-heights)<br>
 

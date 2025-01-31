@@ -139,3 +139,8 @@
 * [Tool with an Embeddable Control](ProSnippets-MapExploration#tool-with-an-embeddable-control)<br>
 * [Tool with an Overlay Embeddable Control](ProSnippets-MapExploration#tool-with-an-overlay-embeddable-control)<br>
 
+#### [Mapping Options](ProSnippets-MapExploration#mapping-options)
+
+* [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
+* [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
+

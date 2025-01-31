@@ -7,14 +7,15 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
 
 * [Workflow connection](#workflow-connection)
+* [Sample Code](#sample-code)
 * [Jobs Manager](#jobs-manager)
   * [Search](#searches)
   * [Job Statistics](#job-statistics)
@@ -35,6 +36,10 @@ A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow
 An ArcGIS Pro project only supports one workflow connection at a time. The active workflow connection item id and server url can be accessed directly using the ```ItemId``` and ```ServerUrl``` properties from the ```WorkflowClientModule``` class.
 
 For more information on Workflow Manager, see [An introduction to ArcGIS Workflow Manager](https://pro.arcgis.com/en/pro-app/help/workflow/an-introduction-to-arcgis-workflow-manager.htm).
+
+## Sample Code
+
+For an example using the Workflow Manager Pro SDK in a [Pro Add-In](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm), see [Workflow Manager ArcGIS Pro Add-In Sample](https://github.com/Esri/workflowmanager-samples/tree/master/ServiceBased/ProAddIn).
 
 ## Jobs Manager
 

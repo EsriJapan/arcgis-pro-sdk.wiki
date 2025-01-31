@@ -4,10 +4,10 @@ Language:              C#
 Subject:               WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -43,6 +43,40 @@ var jobId = jobManager.GetJobId();
 mapUri = "myMapUri"; // Get a reference to a map using the ArcGIS.Desktop.Mapping API (active view, project item, etc.)
 var jobManager = WorkflowClientModule.JobsManager;
 var jobId = jobManager.GetJobId(mapUri);
+```
+  
+### How to get the job Id associated with a running OpenProProjectItems step
+```cs
+// Get the job Id associated with a running OpenProItems step for a Pro Add-In module
+
+// In the Add-In Module class, override the ExecuteCommandArgs(string id) method and return a Func<Object[], Task> object like the sample below
+// Refer to the Workflow Manager ProConcepts Sample Code link for an example
+
+//protected override Func<Object[], Task> ExecuteCommandArgs(string id)
+//{
+//    return func1;
+//}
+
+Func<Object[], Task> func1 = (object[] args) => QueuedTask.Run(() =>
+{
+    try
+    {
+        // Get the jobId property from the OpenProProjectItemsStep arguments and store it.
+        OpenProProjectItemsStepCommandArgs stepArgs = (OpenProProjectItemsStepCommandArgs)args[0];
+        var jobId = stepArgs.JobId;
+        ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"Got job id from ProMappingStep args: {jobId}", "Project Info");
+
+        // Run the command specified by the id passed into ExecuteCommandArgs
+        IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper(id);
+        var command = wrapper as ICommand;
+        if (command != null && command.CanExecute(null))
+            command.Execute(null);
+    }
+    catch (System.Exception e)
+    {
+        ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"ERROR: {e}", "Error running command");
+    }
+});
 ```
   
 ### How to get a job

@@ -1,6 +1,7 @@
 
 * [General](#general)
 * [Installation](#installation)
+* [Issues after installation of Security Vulnerability Patches: 3.3.3 and 3.4.1](#issues-after-installation-of-security-vulnerability-patches-333-and-341)
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
 * [Upgrading to .NET 8](#upgrading-to-net-8)
@@ -190,11 +191,19 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 As of ArcGIS Pro 3.3, ArcGIS Pro SDK requires .NET 8.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 8.0 or higher.
 
-Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
+Refer to the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
 Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a private gallery](ProGuide-Installation-and-Upgrade#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
+
+### Issues after installation of Security Vulnerability Patches: 3.3.3 and 3.4.1
+
+#### I can't debug my Add-in when using the Esri.ArcGISPro.Extensions30 NuGet in my project
+This can occur after you applied either ArcGIS Pro patches: 3.3.3 or 3.4.1 patch.  After applying those patches building your project is not able to register the .esriaddinx with ArcGIS Pro to the well-known folder and as a consequence the project cannot be debugged anymore.  To fix this issue you can upgrade your Esri.ArcGISPro.Extensions30 NuGet to match your ArcGIS Pro release: Esri.ArcGISPro.Extensions30 3.3.3 or 3.4.1.
+
+#### I am not able double click and install my Add-in
+This can occur after you applied the security vulnerability patches for both ArcGIS Pro and ArcGIS AllSource and then uninstalled either ArcGIS Pro or ArcGIS AllSource.  The cause for this is that the file association for .esriaddinx extensions has been broken.  To resolve this issue, change the path for this registry key to a valid path: HKEY_CLASSES_ROOT\ESRIAddInXFile\Shell\Open\Command
 
 ### Availability
 

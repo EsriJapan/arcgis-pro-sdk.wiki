@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,7 +29,9 @@ Visual Studio: 2022
       * [Predefined relational operations](#predefined-relational-operations)
       * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
       * [Acceleration to improve performance of relational operations](#acceleration-to-improve-performance-of-relational-operations)
-    * [SimplifyAsFeature and IsSimpleAsFeature](#simplifyasfeature-and-issimpleasfeature)
+    * [Performing topological operations](#performing-topological-operations)
+      * [Cut operation](#cut-operation)
+      * [SimplifyAsFeature and IsSimpleAsFeature](#simplifyasfeature-and-issimpleasfeature)
  * [Datum transformation](#datum-transformation)
     * [Geographic transformation](#geographic-transformation)
     * [Vertical transformation](#vertical-transformation)
@@ -439,8 +441,6 @@ A multipart polygon with m-values. The first part contains three line segments, 
 ```
 
 ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
-
-
  
 ## GeometryEngine.Instance
 
@@ -518,30 +518,17 @@ Each type of geometry has an interior, a boundary, and an exterior, which are im
 The boundary of a polyline is the set of start and end points of each path, the interior is the set of points in the polyline that are not in the boundary, and the exterior is the set of points that are not in the boundary or the interior. 
 For the polyline shown below, the set of points comprising the boundary is shown in red. The interior of the polyline is shown in black.
 
-
-
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
-
-
-
-
 
 * Polygon—A polygon is defined by a collection of rings. Each ring is a collection of contiguous segments such that the start point and the end point are the same.
 
 The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
-
 
 Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
 
-
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
-
-
 
 In the following images, the blue geometry is A, and the red geometry is B.
 
@@ -550,62 +537,39 @@ In the following images, the blue geometry is A, and the red geometry is B.
 The predefined relational operations in GeometryEngine.Instance are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
 
 * Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
 
-
 * Disjoint—Two geometries are disjoint if they don’t have any points in common.
-
-
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
 
-
 * Equals—Two geometries are equal if they occupy the same space. 
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
 
-
-
 * Intersects—Two geometries intersect if they share at least one point in common. 
-
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
 
-
-
-
 * Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
 
-
 * Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
-
-
 
 * Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
-
 
 #### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
 
@@ -618,19 +582,12 @@ An explanation of DE-9IM, as well as examples, are given below. More information
 For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
                          
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
-                            
-               
+                                       
 For example, consider two overlapping polygons and the associated DE-9IM. 
 
-
 ![Image](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
-
-                     
-
-
+                    
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
-
-
 
 The intersection of the interiors, I(A)∩I(B), is a polygon that has dimension 2. The intersection of the interior of A and the boundary of B, I(A)∩B(B), is a line that has dimension 1, and so forth.
 
@@ -661,25 +618,17 @@ Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing
 	      
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
 
- 
 **Pattern matrix for Contains relationship**
-
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\*\*\*\*FF\*”. 
 ##### Example 2: Does Geometry A completely contain Geometry B?
 The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
- 	 
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
-
-
-
-
 
 As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be empty, E(A)∩I(B) must be  empty, and E(A)∩B(B) must be empty (or T\*\*\*\*\*FF\*).
 
 Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
-
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
 
@@ -697,43 +646,19 @@ Recall that two geometries, A and B, touch if the intersection of their interior
 
 The DE-9IM matrix for this case is:
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
-
-
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*T\*\*\*\*\*”.
 
 What geometry types does this case apply to? The boundary of A is not empty, so you know that A is not a point or a multipoint. Therefore, A is a polygon or a polyline. B cannot be a polygon because then the interiors would intersect. If A is a polygon, then B must be a point or multipoint. If A is a polyline, then B must be a point, multipoint, or polyline. 
 
-
-
-
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
-
-
-
-
-
-
-
-
-
-
-
- 
 
 ###### Case 2: Interior of A intersect boundary of B is not empty
 
-
-
-
 The DE-9IM matrix for this case is:
 
-
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
-
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*\*\*\*\*\*\*”.
 
@@ -838,18 +763,115 @@ int numPoints = listOfPoints.Count;
 for (int i = 0; i < numPoints; i++)
 {
   //note the accelerated polygon is passed in as the first argument
-  bool intersects = GeometryEngine.Instance.Intersects(
-                                            acceleratedPolygon, listOfPoints[i]);
+  bool intersects = GeometryEngine.Instance.Intersects(acceleratedPolygon, listOfPoints[i]);
   if (intersects)
     intersectedPoints.Add(i);
 }
 ```
 
-### SimplifyAsFeature and IsSimpleAsFeature
+### Performing topological operations
+#### Cut operation
+There are two `Cut` methods in the `GeometryEngine` class.  
+
+The signatures of the methods are  
+
+> IReadOnlyList<Geometry> Cut(Multipart multipart, Polyline cutter)  
+
+and  
+
+> IReadOnlyList<Geometry> Cut(Multipart cuttee, Polyline cutter, bool considerTouch)  
+
+where the first parameter is the multipart to be cut, and the second parameter is the polyline that will perform the cut. The parameter `considerTouch` indicates whether to consider a touch event to be a cut. It applies only when the cuttee is a polyline. The cut method that doesn't have the `considerTouch` parameter behaves as if `considerTouch` is set to true. 
+
+The goal of the `Cut` operation is to divide the cuttee into two sets of paths, those to the left of the cutter and those to the right of the cutter. In addition, there could be uncut cuttee paths, coincident cuttee paths that overlap cutter segments, and undefined cuttee paths that intersect the cutter in some way but cannot be classified as left or right of the cutter.
+
+When a polyline/polygon is cut, it is split where it intersects the cutter polyline. For polylines, all left cuts will be grouped together in the first polyline, right cuts and coincident cuts will be grouped together in the second polyline, and each undefined cut and any uncut parts are output as separate polylines. For polygons, all left cuts are grouped together in the first polygon, all right cuts are grouped together in the second polygon, and each undefined cut and any uncut parts are output as separate polygons. 
+
+Some parts may be empty or non-existent. If there are no cuts, then an empty list is returned. If the left cut doesn't exist but the right cut does exist, then the first geometry will be empty. Similarly, if the right cut doesn't exist but the left cut does exist, the second geometry will be empty. If both the left and right cuts don't exist, an empty list is returned.  
+
+##### Examples
+In the images shown below, the cuttee is shown in blue and the cutter is shown in red. Start points are shown in green, and end points are red.  
+
+In the first set of examples, `considerTouch` can be true or false, and it won't make a difference because the cutter either crosses or overlaps the cuttee.
+
+* The cutter intersects the cuttee, creating a path that is to the left of it and another that is to to the right.
+
+| ![Cut1](https://github.com/user-attachments/assets/9fb2f5e4-5970-411d-a444-7e1d85d16535)  |
+|:-:|
+| Basic cut decision |
+
+* No undefined parts
+
+| ![Cut2](https://github.com/user-attachments/assets/76e99887-4c60-4da5-b95b-50bed9625ab8) |
+|:-:|
+| Two left parts and one right part |
+
+* An undefined part exists because the cutter assigns conflicting left/right labels to the same cuttee segment.
+
+| ![Cut3](https://github.com/user-attachments/assets/c997c7e5-ea98-4237-944f-701d1c5e2fe7) |
+|:-:|
+| A left part, a right part, and an undefined part |
+
+* Each cuttee part is treated separately, so two parts that don’t intersect the cutter are uncut even though they share a vertex with the right part.
+
+| ![Cut4](https://github.com/user-attachments/assets/53f3dcf4-d7ed-4fd6-9dcd-deeceded38ec) |
+|:-:|
+| Three part cuttee that has two uncut parts in addition to the left and right parts |
+
+* As a result of treating parts separately, an intersecting segment could have different classifications if it belongs to different parts.
+
+| ![Cut5](https://github.com/user-attachments/assets/41d8eb44-e743-478f-8d66-4733d7d1b69d) |
+|:-:|
+| Intersects with conflicting edge classifications |
+
+* Cutter parts that overlap in the same direction at an intersection behave as a single cutter segment.
+
+| ![Cut7](https://github.com/user-attachments/assets/a123b1b8-4a59-43cd-b8f2-8ae97078ea2d) |
+|:-:|
+| Same segment duplicated |
+
+* Cutter parts that overlap in an anti-parallel way at a cuttee intersection assigns conflicting labels to cuttee and produce undefined parts.
+
+| ![Cut6](https://github.com/user-attachments/assets/d78fa3b8-a75e-4a54-bed2-51d1ddca585a) |
+|:-:|
+| Same segment but start and end points are switched |
+
+* Cutters that overlap the cuttee or have an endpoint touch with the cuttee can produce different kinds of output, depending on what else happens to the cuttee. Here, an overlapping cutter is the only interaction with the cuttee and causes the adjacent cuttee segments to be classified as undefined. The overlapping segments themselves are always grouped with the right output part.
+
+| ![Cut10](https://github.com/user-attachments/assets/e7ae3d0a-b9aa-4f68-bf43-6bff2166e37f) |
+|:-:|
+| Cutter only overlaps cuttee |
+
+* If additional information is available about what happens to a cuttee segment next to an overlap, that information is used.
+
+| ![Cut11](https://github.com/user-attachments/assets/113059d5-cced-433c-a259-d2a8b504b1f8) |
+|:-:|
+| Cutter overlaps and crosses cuttee |
+
+* Overlapping segments are always put into the right part, so the conflicting classification caused by the non-overlapping parts of the cutter does not matter.
+
+| ![Cut12](https://github.com/user-attachments/assets/e6639cb4-1c5b-480e-9f97-7a816628f717) |
+|:-:|
+| Cutter overlaps and has non-intersecting segments |  
+
+**The following examples show the behavior when considerTouch = true and the cuttee is a polyline.**
+* A cutter that ends in the interior of a cuttee still divides the cuttee into left and right parts, based on the cutter orientation. (moving towards the cuttee or away from it). Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
+
+| ![Cut8](https://github.com/user-attachments/assets/49e23fd1-0c4b-4609-a3e2-6c0a41c1b107) |
+|:-:|
+| Cutter touches cuttee |
+
+* A cuttee that stays to one side of a cutter is split into parts but has the same label for both parts. Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
+
+| ![Cut9](https://github.com/user-attachments/assets/a29a6e1b-689f-4f42-b2cc-a9cda9fe507c) |
+|:-:|
+| Cutter touches cuttee |
+
+#### SimplifyAsFeature and IsSimpleAsFeature
 
 The output of the `GeometryEngine.Instance.SimplifyAsFeature` method is a “simple” geometry. Similarly, the method `GeometryEngine.Instance.IsSimpleAsFeature` determines if the input geometry is “simple”. 
 
-#### What is a simple geometry?
+##### What is a simple geometry?
 
 A simple geometry is one that is topologically correct so that it can be stored in a geodatabase. Furthermore, some operations may have undefined behavior if the input geometry is not simple.
 

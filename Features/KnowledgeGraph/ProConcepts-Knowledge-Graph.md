@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          03/22/2024
-ArcGIS Pro:    3.3
+Date:          09/09/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
  ```
 
@@ -36,6 +36,18 @@ Visual Studio: 2022
    * [KnowledgeGraphCursor WaitForRowsAsync](#knowledgegraphcursor-waitforrowsasync)
      * [KnowledgeGraphCursor WaitForRowsAsync Cancellation](#knowledgegraphcursor-waitforrowsasync-cancellation)
    * [KnowledgeGraph Graph Query and Text Search Results](#knowledgegraph-graph-query-and-text-search-results)
+ * [KnowledgeGraph Editing](#knowledgegraph-editing)
+   * [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row)
+   * [Create Entity Rows Together With a New Relationship Row](#create-entity-rows-together-with-a-new-relationship-row)
+   * [Create a Document Row](#create-a-document-row)
+   * [Create a Provenance Row](#create-a-provenance-row)
+   * [Modify an Entity or Relationship](#modify-an-entity-or-relationship)
+   * [Delete an Entity or Relationship](#delete-an-entity-or-relationship)
+   * [Additional Considerations for Row Events and Link Chart Edits](#additional-considerations-for-row-events-and-link-chart-edits)
+ * [KnowledgeGraph Construction Tools](#knowledgegraph-construction-tools)
+ * [KnowledgeGraph Schema Editing](#knowledgegraph-schema-editing)
+   * [Additional Considerations For Modifying Fields and Properties](#additional-considerations-for-modifying-fields-and-properties)
+   * [Additional Considerations For Adding Indexes to Fields and Properties](#additional-considerations-for-adding-indexes-to-fields-and-properties)
  * [Additional Reading](#additional-reading)
 
 
@@ -907,7 +919,7 @@ The different types of entities present within a knowledge graph are represented
 
 The `KnowledgeGraphDataModel` and primary associated classes (and enums) are diagrammed and described below:
 
-![kg_data_model](https://arcgis.github.io/arcgis-pro-sdk/images/Common/kg_data_model2.png "Knowledge graph data model")
+![kg_data_model](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_data_model2.png "Knowledge graph data model")
 
  * **KnowledgeGraphDataModel** represents the data model for the knowledge graph, including but not limited to entity and relationship types, spatial reference, and information about generation of unique identifiers. Access via a `knowledgeGraph.GetDataModel()` method call.
  * **KnowledgeGraphNamedObjectType** is the abstract base class for all entity and relationship types. Named object types contain metadata about the entity and relationship types in the knowledge graph including their role and properties.
@@ -1462,7 +1474,7 @@ Graph queries can also return "paths". Graph queries that take the general form 
 
 The complete KnowledgeGraphValue data model in the `ArcGIS.Core.Data.Knowledge` namespace is shown below:
 
-![kg_graph_value](https://arcgis.github.io/arcgis-pro-sdk/images/Common/kg_graph_value.png "Knowledge graph value")
+![kg_graph_value](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_graph_value.png "Knowledge graph value")
 
  * **KnowledgeGraphValue** is the abstract base class for all derived knowledge graph values. Examine `public KnowledgeGraphValueType KnowledgeGraphValueType` to determine the value type and/or check using a cast (to the derived type).
  * **KnowledgeGraphPrimitiveValue** can wrap any (supported) primitive value - text, numeric, data/time, guid, geometry, blob. The primitive value itself can be retrieved via the `public object GetValue()` method. Note: queries and searches return primitive values directly (as ints, longs, strings, doubles, etc.). They do not use `KnowledgeGraphPrimitiveValue`. `KnowledgeGraphPrimitiveValue` is for future use in the api.
@@ -1749,6 +1761,603 @@ private void PrintGraphNamedObjectValue(int level,
 #endregion Read KG Values
 
 ```
+
+## KnowledgeGraph Editing
+
+To create and update knowledge graph data use the same `EditOperation`&#42; patterns in conjunction with datasets or map members as with any other geodatabase data. The application context can be a map, an investigation, or a link chart. Map members, including feature layers and standalone tables that represent knowledge graph entity and relationship data (added to a map or link chart), as well as datasets including feature classes and tables, that also represent knowledge graph entity and relationship data (retrieved from the knowledge graph datastore), can be used as inputs to edit operations. The named object types (i.e. the data model constructs used by the graph) namely `KnowledgeGraphEntityType` and `KnowledgeGraphRelationshipType` cannot be used with edit operation (or the attribute inspector).
+
+&#42;`ArcGIS.Desktop.Editing.Attributes.Inspector` can also be used.
+
+### Create an Entity or Relationship Row
+
+If the context is a map or a link chart, you can use the relevant map members as input to the edit operation, otherwise if there are no KnowledgeGraph map members within the table of contents (which could be the case in a map) or the context is an investigation, retrieve the datasets to be edited from the (relevant) KnowledgeGraph data source. A create edit operation can be configured in the usual way. When creating a relationship record, the two global ids of the source and destination entities must be provided as attributes for the new relationship row. The knowledge graph class `KnowledgeGraphPropertyInfo` and its `kg_prop_info.OriginIDPropertyName` and `kg_prop_info.DestinationIDPropertyName` properties can be used to avoid hardcoding of a relationship's origin and destination id property names. Examples follow.
+
+```cs
+ //Create a new entity record
+ await QueuedTask.Run(() => {
+    
+    //Instantiate an operation for the Create
+    var edit_op = new EditOperation() { .... };
+    
+    //Get a reference to the KnowledgeGraph
+    using(var kg = ... ) {
+
+      //Open the feature class or Table to be edited  -in this case the entity
+      //type "Organization"
+      var org_fc = kg.OpenDataset<FeatureClass>("Organization");
+
+      //Alternatively, use the feature layer for 'Organization' if your context is a map
+      //Get the parent KnowledgeGraphLayer - "mv" is the current MapView
+      var kg_layer = mv.Map.GetLayersAsFlattenedList()?
+              .OfType<ArcGIS.Desktop.Mapping.KnowledgeGraphLayer>().First();
+      //From the KG Layer get the relevant child feature layer
+      var org_fl = kg_layer.GetLayersAsFlattenedList().OfType<FeatureLayer>()
+                .First(child_layer => child_layer.Name == "Organization");
+
+      //Define attributes
+      var attribs = new Dictionary<string, object>();
+      attribs["Name"] = "Acme Ltd.";
+      attribs["Description"] = "Specializes in household items";
+      attribs["SHAPE"] = org_location;// org_location is a geometry - usually a MapPoint
+
+      edit_op.Create(org_fc, attribs);//Configure the edit op create
+      //....or use the feature layer/stand alone table if preferred and available
+      //edit_op.Create(org_fl, attribs);
+      ...
+      if (edit_op.Execute()) {
+        //TODO - operation succeeded
+      }
+    }
+ });
+
+```
+
+```cs
+ //Create a new relationship record
+ //The primary difference is that we need the global ids of the entities that
+ //are to be related...
+ var src_global_id = src_entity_row.GetGlobalID();
+ var dest_global_id = dest_entity_row.GetGlobalID();
+
+ //Use the KnowledgeGraphPropertyInfo to get the names of the id fields for the relate
+ var kg_prop_info = kg.GetPropertyNameInfo();
+ 
+ //assign attributes
+ var attribs = new Dictionary<string, object>();
+ attribs[kg_prop_info.OriginIDPropertyName] = src_global_id;//required
+ attribs[kg_prop_info.DestinationIDPropertyName] = dest_global_id;//required
+
+ //Add any extra attribute information for the relation as needed
+ attribs["Foo"] = "Bar";
+ 
+ //Add a create for the relationship to the operation
+ edit_op.Create(emp_tbl, attribs);
+
+ ...
+ if (edit_op.Execute()) {
+   //TODO - operation succeeded
+ }
+ ...
+```
+
+### Create Entity Rows Together With a New Relationship Row
+
+This is a common scenario in knowledge graph editing where the user wants to create two or more entities and a relationship/relationships to relate them together within a single operation. The challenge here being that the entities must be created _before_ they can be related. There are two ways:
+
+ * Use a chained edit operation (similar to the workflow for creating a row/feature with an associated attachment)
+ * Use a `ArcGIS.Desktop.Editing.KnowledgeGraphRelationshipDescription` class (modeled after associations used in utility network feature creation workflows) to create the relationship row(s).
+
+**Chained Edit Operation**  
+When using a chained edit operation, two or more edit operations are involved. The first edit operation creates the entity records and a second edit operation (or more) is created that is "chained" to the first operation to create the relationship row(s). Any edit operations that are chained will end up as a single undo/redo item on the application undo stack. Therefore, when the original edit is undone, all chained edits are undone along with it. Ditto for a redo. 
+
+When each "Create" operation is invoked, the addin code _must_ hold on to the returned `RowToken`. Each rowtoken returned from a "Create" operation call will act as a "placeholder" for the entity "to be" created. A second edit operation to create the relationship rows is chained to the first edit operation by executing a special method call called `editOperation.CreateChainedOperation()` _on the **first**_ edit operation. CreateChainedOperation is called _after_ the first edit operation has executed successfully and will "chain" the subsequent operation to the first (one). 
+
+When `editOperation.Execute()` is called on the first edit operation, the rowtoken oids and global ids (for the new entities) are all provisioned (assuming the first "execute" succeeeded) and can be safely referenced in the addin code. The second "chained" operation uses the global id values from the associated rowtokens to create the relevant relationship rows. The second operation is executed by using a standard "editOperation.Execute()" call. The general pattern looks like this:
+
+```cs
+  //hold on to the rowtokens returned when calling editOperation.Create
+  //Assume 3 "source" entities are being related to a 4th "destination: entity
+  //Perhaps "persons" related to an "organization" via an "IsEmployee" relationship
+  var rowToken1 = edit_op.Create(src_entity_fl_or_fc1, attribs);//person1
+  var rowToken2 = edit_op.Create(src_entity_fl_or_fc1, attribs2);//person2
+  var rowToken3 = edit_op.Create(src_entity_fl_or_fc1, attribs3);//person3
+  var rowToken4 = edit_op.Create(dest_entity_fl_or_fc1, attribs4);//org1
+
+  //Note: referring to a rowtoken oid or global id before "Execute" has been 
+  //called will return null...
+  var oid = rowToken1.ObjectID; //null
+  var gid = rowToken1.GlobalID; //null
+
+  //Create the entities
+  if (edit_op.Execute()) {//Call execute on the edit operation
+
+     //The entities were created successfully
+     //Create the relevant relationship records using a chained edit operation
+     //allowing the entity and relationship creates to be undone together
+
+     var chained_edit_op = edit_op.CreateChainedOperation();//Chain a 2nd operation to the 1st
+     ...
+     //Create the relationship features using the relevant Global IDs from the row tokens
+     //provisioned by the first edit operation .Execute call.
+     var kg_prop_info = kg.GetPropertyNameInfo();
+     ...
+     attribs_rel1[kg_prop_info.OriginIDPropertyName] = rowtoken1.GlobalID;//person1
+     attribs_rel2[kg_prop_info.OriginIDPropertyName] = rowtoken2.GlobalID;//person2
+     attribs_rel3[kg_prop_info.OriginIDPropertyName] = rowtoken3.GlobalID;//person3
+     
+     attribs_rel1[kg_prop_info.DestinationIDPropertyName] = rowtoken4.GlobalID;//org1
+     attribs_rel2[kg_prop_info.DestinationIDPropertyName] = rowtoken4.GlobalID;//org1
+     attribs_rel3[kg_prop_info.DestinationIDPropertyName] = rowtoken4.GlobalID;//org1
+
+     //Configure creates for the relationship rows w/ the chained edit op
+     chained_edit_op.Create(rel_dataset, attribs_rel1);
+     chained_edit_op.Create(rel_dataset, attribs_rel2);
+     chained_edit_op.Create(rel_dataset, attribs_rel3);
+
+     //Create the relationship rows
+     chained_edit_op.Execute();
+```
+
+More information about chaining edits and row tokens can be found here [ProConcepts-Editing Chaining Edit Operations](ProConcepts-Editing#chaining-edit-operations) and [ProConcepts-Editing RowTokens](ProConcepts-Editing#rowtokens).
+
+**KnowledgeGraphRelationshipDescription**  
+The edit operation also provides a Create overload that consumes a `KnowledgeGraphRelationshipDescription`. A KnowledgeGraphRelationshipDescription instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
+
+The addin instantiates an edit operation in the usual way and, as before with the chained edit operation pattern, invokes `.Create` on the edit operation for each of the entities to be created holding on to the returned row tokens. Next, the addin instantiates a KnowledgeGraphRelationshipDescription instance for each relationship row that is also to be created. To use the returned row tokens to specify the relationships (whose global ids are still null), the addin code wraps the tokens in a `RowHandle`. The `RowHandle` acts as a placeholder for the "To Be" created entity rows, using the rowtokens, in much the same way as the rowtoken oid and global id acts as a placeholder for the "To Be" created entity id values. The RowHandles are then used to instantiate a KnowledgeGraphRelationshipDescription which is passed to the relevant edit operation `.Create` overload. When execute is called, the entities are created. The RowHandles are provisioned with the newly created entity and relationship rows, defined by the KnowledgeGraphRelationshipDescription instances. The general pattern looks like this:
+
+```cs
+  //Same as when we are "chaining", hold on to the rowtokens returned when calling 
+  //editOperation.Create
+  //Assume 3 "source" entities are being related to a 4th "destination: entity
+  //Perhaps "persons" related to an "organization" via an "IsEmployee" relationship
+  var rowToken1 = edit_op.Create(src_entity_fl_or_fc1, attribs);//person1
+  var rowToken2 = edit_op.Create(src_entity_fl_or_fc1, attribs2);//person2
+  var rowToken3 = edit_op.Create(src_entity_fl_or_fc1, attribs3);//person3
+  var rowToken4 = edit_op.Create(dest_entity_fl_or_fc1, attribs4);//org1
+
+  //Note: referring to a rowtoken oid or global id before "Execute" has been 
+  //called will return null...
+  var oid = rowToken1.ObjectID; //null
+  var gid = rowToken1.GlobalID; //null
+
+  //Define the relevant relationship features using a KnowledgeGraphRelationshipDescription.
+  //Provision the KnowledgeGraphRelationshipDescription using RowHandles created w/ the
+  //returned rowtokens from the preceding edit_op.Create calls
+  var rel_desc1 = new KnowledgeGraphRelationshipDescription(
+                       new RowHandle(rowtoken1), new RowHandle(rowtoken4), attribs_rel1);
+  var rel_desc2 = new KnowledgeGraphRelationshipDescription(
+                       new RowHandle(rowtoken2), new RowHandle(rowtoken4), attribs_rel2);
+  var rel_desc3 = new KnowledgeGraphRelationshipDescription(
+                       new RowHandle(rowtoken3), new RowHandle(rowtoken4), attribs_rel3);
+  
+  //Add the relate descriptions to the _same_ edit operation being used to create the
+  //entities...
+  edit_op.Create(rel_dataset, rel_desc1);
+  edit_op.Create(rel_dataset, rel_desc2);
+  edit_op.Create(rel_dataset, rel_desc3);
+
+  //Call execute to create all the entities and relationship rows _together_
+  edit_op.Execute();
+
+```
+
+### Create a Document Row
+
+Creating a document follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the document is related) and "Enable documents" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). 
+
+Documents are stored in a special entity, typically called "Documents", and are related to the "owning" entity via a "HasDocument" relationship. The origin id for the relationship will be the global id of the entity and the destination id will be the global id of the document (being related to the entity). Same as with adding other entities or relationship rows, either the datasets or relevant map members can be used with the edit operation. To create the document and the HasDocument relationship (with the relevant entity) as a single undo-able/re-doable operation, addins should use a chained edit operation. The document entity type uses a set of default fields for the name, title, extension, type of document, and so forth but the names (of the default fields) can be customized by the user. When creating a document row, addins should provide, as a minimum, values for the `name`, `url`, and `contentType` fields. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the document entity type fields:
+
+ * **name**: The file name of the document.
+ * **text**: Any text in a document is extracted and stored in this property.
+ * **url**: The location of the document. The value can be a URL or file path.
+ * **contentType**: The type of data stored as a Multipurpose Internet Mail Extensions (MIME) type.
+ * **title**: A document title.
+ * **fileExtension**: A file extension is recorded when the referenced document is a file (as opposed to a stream).
+ * **keywords**: Specify any keywords to help search for the document.
+ * **metadata**: Specify any relevant metadata that describes the document.
+
+Documents may also have a Shape field which would store the document location, if there is one. An example follows:
+
+```cs
+ await QueuedTask.Run(() => {
+   using (var kg = ...) {
+
+     var edit_op = new EditOperation() {
+       Name = "Create Document Example",
+       SelectNewFeatures = true
+     };
+
+     //Could also use map members if the app context is a map...
+     var doc_tbl = kg.OpenDataset<Table>("Document");//Can also be a feature class
+     var doc_rel_tbl = kg.OpenDataset<Table>("HasDocument");
+
+     var related_entity_global_id = .... ;//Gid of the entity who/which "has" the document
+     
+     //Set document entity properties
+     var attribs = new Dictionary<string, object>();
+
+     //These should always be provided
+     attribs["name"] = System.IO.Path.GetFileName(url);
+     attribs["url"] = @"E:\Temp\HelloWorld.txt";
+     attribs["contentType"] = @"text/plain";
+     //Add geometry if relevant
+     //attribs["Shape"] = doc_location;
+
+     //optional
+     attribs["title"] = System.IO.Path.GetFileNameWithoutExtension(url);//Arbitrary
+     attribs["fileExtension"] = System.IO.Path.GetExtension(url);
+     attribs["text"] = System.IO.File.ReadAllText(url);
+     attribs["keywords"] = @"text,file,example";//Arbitrary
+     attribs["metadata"] = "";
+
+     //Specify any additional custom attributes added to the document
+     //entity schema by the user....
+     //attribs["custom_attrib"] = "Foo";
+     //attribs["custom_attrib2"] = "Bar";
+
+     //Create the document row/feature
+     var rowtoken = edit_op.Create(doc_tbl, attribs);
+     if (edit_op.Execute())
+     {
+       //Create the relationship row using a chained edit operation
+       attribs.Clear();
+       //Chain the relationship create to the entity create edit operation
+       var edit_op_rel = edit_op.CreateChainedOperation();
+
+       //we need the names of the origin and destination relation properties
+       var kg_prop_info = kg.GetPropertyNameInfo();
+       //Specify the origin entity (i.e. the document 'owner') and
+       //the document being related to (i.e. the document 'itself')
+       attribs[kg_prop_info.OriginIDPropertyName] = origin_org_id;//entity
+       attribs[kg_prop_info.DestinationIDPropertyName] = rowtoken.GlobalID;//document
+
+       //Specify any custom attributes added to the has document
+       //schema by the user....
+       //attribs["custom_attrib"] = "Foo";
+       //attribs["custom_attrib2"] = "Bar";
+
+       //Create the relationship row
+       edit_op_rel.Create(doc_rel_tbl, attribs);
+       edit_op_rel.Execute();
+       
+```
+
+Some background information on adding documents within the Pro application can be found in [Add documents to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.htm) in the Pro help.
+
+### Create a Provenance Row
+
+Creating a provenance record follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the provenance is related) and "Enable provenance" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). Provenance is never added to a map by default so access for editing purposes is usually via the provenance dataset, a special entity type called "Provenance".
+
+The provenance entity type uses a set of default fields created by default when provenance is enabled on the knowledge graph. However, the default names can be customized by the user. To avoid having to hard-code the names of the Provenance fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.ProvenancePropertyInfo` (retrieved via a `kg.GetPropertyNameInfo()` call). The provenance `instanceID` field must store the global id of the entity or relationship row to which the provenance is related and the `propertyName` field must store the name of the field/property on the entity or relationship which is associated with the provenance. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the provenance entity type fields:
+
+* **instanceID**: The global ID value of the entity or relationship associated with the provenance record.
+* **propertyName**: This property identifies the property of the entity or relationship associated with the provenance record. For example, if the provenance record establishes the birth date of a person, the property name birthDate would be stored. The default property name is propertyName.
+* **typeName**: This property stores the type of entity or relationship type associated with the provenance record
+* **sourceType**: The type of source material associated with the provenance record. `sourceType` uses the `esri__provenanceSourceType` coded value domain. The supported source type values are "Document", "URL", and "String"&#42;. The values are case sensitive.
+* **sourceName**: The name for the source material. When the sourceType is "Document", this value should be set to the Document entity's `name` property. When the sourceType is URL or String, this value can be arbitrarily set to the name of the website, the name of the person providing the provenance, etc., etc. It is somewhat arbitrary.
+* **source**: Identifies the source of the provenance information.
+* **comment**: Arbitrary value. Can be used to store additional information relevant to the source material or the entity or relationship associated with the provenance record
+
+An example follows:
+
+```cs
+ await QueuedTask.Run(() => {
+   using (var kg = ...) {
+
+     var edit_op = new EditOperation() {
+       Name = "Create Provenance Example",
+       SelectNewFeatures = true
+     };
+
+   //lets get the provenance table
+   var provenance_tbl = kg.OpenDataset<Table>("Provenance");
+
+   var instance_id = .... ;//Gid of the entity/relationship who/which "has" the provenance
+   var entity_or_relate_property_name = ... ; //Name of the property associated with the provenance
+
+   //Define the provenance attributes - we can get the names
+   //of the provenance fields/properties from the KG ProvenancePropertyInfo
+   var kg_prop_info = kg.GetPropertyNameInfo();
+   var ppi = kg_prop_info.ProvenancePropertyInfo;
+
+   var attribs = new Dictionary<string, object>();
+   //Add in the id of the provenance owner
+   attribs[ppi.ProvenanceInstanceIDPropertyName] = instance_id;
+   attribs[ppi.ProvenanceTypeNamePropertyName] = "Person";//entity or relationship "type"
+   attribs[ppi.ProvenanceFieldNamePropertyName] = entity_or_relate_property_name;//Must be a property/field on the entity
+   attribs[ppi.ProvenanceSourceNamePropertyName] = "Annual Review 2024";//can be anything - can be null
+   //Source type is controlled by the CodedValueDomain "esri__provenanceSourceType"
+   attribs[ppi.ProvenanceSourceTypePropertyName] = "Document";//one of ["Document", "String", "URL"].
+   attribs[ppi.ProvenanceSourcePropertyName] = "HR records";//can be anything, not null
+   attribs[ppi.ProvenanceCommentPropertyName] = "Rock star";//can be anything - can be null
+
+   //Specify any additional custom attributes added to the provenance
+   //schema by the user as needed....
+   //attribs["custom_attrib"] = "Foo";
+   //attribs["custom_attrib2"] = "Bar";
+
+   //Create the provenance row
+   edit_op.Create(provenance_tbl, attribs);
+   edit_op.Execute();
+
+```
+
+Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.htm) in the Pro help.
+
+### Modify an Entity or Relationship
+
+As with creating entity and relationship rows, either map members or datasets relevant for the entity and relationship types in question can be used with the relevant edit operation. Edit operations contain a number of different operators for modifying features and rows including both geometry and attributes. The editor attribute inspector can also be used (same as with geodatabase features and rows). In this example, the addin code is using the general purpose "Modify" operation but addins can use any of the available edit operation operators as appropriate.
+
+```cs
+
+ var edit_op = new EditOperation() {
+   Name = "Modify an Entity and Relationship record",
+   SelectModifiedFeatures = true
+ };
+
+ //We are  going to use mapmembers in this example, assume the application
+ //context is a map
+ var kg_layer = mv.Map.GetLayersAsFlattenedList()?
+              .OfType<ArcGIS.Desktop.Mapping.KnowledgeGraphLayer>().First();
+ //Entity
+ var org_fl = kg_layer.GetLayersAsFlattenedList().OfType<FeatureLayer>()
+                .First(child_layer => child_layer.Name == "Organization");
+ //and/or Relationship
+ var rel_stbl = kg_layer.GetStandaloneTablesAsFlattenedList()
+                .First(child_layer => child_layer.Name == "HasEmployee");
+
+ //Get the entity feature oid to be modified
+ long org_oid = ....; //set to the oid of the organization record to be modified
+ long rel_oid = ...; //set to the oid of the relation record to be modified
+
+ var attribs = new Dictionary<string, object>();
+
+ //Specify whichever attributes are to be updated
+ attribs["Name"] = "Acme Ltd.";
+ attribs["Description"] = "Specializes in household items";
+ attribs["SHAPE"] = org_updated_location;
+
+ //Add to the edit operation
+ edit_op.Modify(org_fl, org_oid, attribs);
+
+ attribs.Clear();//re-use the dictionary
+
+ //add relate row updates to the edit operation
+ attribs["StartDate"] = new DateTimeOffset(DateTime.Now);
+ attribs["custom_attrib"] = "Foo";
+ attribs["custom_attrib2"] = "Bar";
+ //Add to the edit operation
+ edit_op.Modify(rel_stbl, rel_oid, attribs);
+
+ //do the update(s)
+ edit_op.Execute();
+
+```
+
+### Delete an Entity or Relationship
+
+As with creating and updating entity and relationship rows, either map members or datasets relevant for the entity and relationship types in question can be used with the delete edit operation. There is no cascading delete so if addins want to delete entities and their relationship records within a single operation, they need to select the relevant associated relationship records as part of their delete workflow.
+
+```cs
+await QueuedTask.Run(() => {
+
+  var edit_op = new EditOperation() {
+    Name = "Delete an Entity record"
+  };
+
+ //We are  going to use mapmembers in this example, assume the application
+ //context is a map
+ var kg_layer = mv.Map.GetLayersAsFlattenedList()?
+              .OfType<ArcGIS.Desktop.Mapping.KnowledgeGraphLayer>().First();
+ //Entity
+ var org_fl = kg_layer.GetLayersAsFlattenedList().OfType<FeatureLayer>()
+                .First(child_layer => child_layer.Name == "Organization");
+ //and/or Relationship
+ var rel_stbl = kg_layer.GetStandaloneTablesAsFlattenedList()
+                .First(child_layer => child_layer.Name == "HasEmployee");
+
+ //Get the entity feature(s) to delete
+ long org_oid = -1;
+ var org_gid = Guid.Empty;
+ var qf = new QueryFilter() {
+    WhereClause = "name = 'Acme'",
+    SubFields = "*"
+ };
+ using (var rc = org_fl.Search(qf)) {
+   if (!rc.MoveNext())
+      return;//nothing to delete
+   org_oid = rc.Current.GetObjectID();
+   org_gid = rc.Current.GetGlobalID();
+ } 
+
+  edit_op.Delete(org_fl, org_oid);
+
+  //Select any associated relationship records as/if needed
+  //if the addin wants to include them within the context of the
+  //same edit operation - let's assume the origin id of the relate holds
+  //the organization ids in this case.
+  var kg_prop_info = kg.GetPropertyNameInfo();
+  var qf2 = new QueryFilter() {
+    WhereClause = $"{kg_prop_info.OriginIDPropertyName} = '{org_gid.ToString("B").ToUpper()}'",
+    SubFields = "*"
+  };
+
+  using (var rc = rel_stbl.Search(qf)) {
+    while(rc.MoveNext()) {
+      edit_op.Delete(rel_stbl, rc.Current.GetObjectID());
+    }
+  }
+  edit_op.Execute();//Do the delete
+```
+
+### Additional Considerations for Row Events and Link Chart Edits
+
+Within the application, edits made to link chart data (i.e. the nodes and links data rendered on the view) are propagated by hidden joins to the underlying graph datasets being visualized in the link chart. The intent being that as, or if, the user makes edits to the link chart, the changes are propagated to the underlying graph data to keep it in-sync&#42; This propagation of edits from the node and link data can cause row events to fire multiple times when data edits occur, depending on which dataset the addin subscribes to: the link chart feature layer datasource (containing either nodes or links) or the actual graph datasource itself (containing the underlying entity or relationship features or rows). To avoid receiving multiple row events for individual link chart edits, addins should subscribe to row events using the graph datasources rather than the link chart node or link datasources. 
+
+Note: Generic addin code can end up with a node or link datasource unintentionally - depending on the implementation. For example:
+
+```cs
+ //within a QTR
+
+ //Addin uses some generic code to retrieve a dataset, "Fruit_Locations", in this
+ //case, to register for row events
+ var kg_layer = mv.Map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>()
+                    .First();
+
+ var fl_fruit = kg_layer.GetLayersAsFlattenedList()
+                    .First(l => l.Name == "Fruit_Locations") as FeatureLayer;
+ var fruit_dataset = fl_fruit.GetTable();
+
+
+ //Subscribe to row events - behavior of row events can change depending
+ //on whether fruit_dataset is a link chart node entity dataset or a graph
+ //entity dataset.
+ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe( (args) => {
+       ...
+ }, fruit_dataset);
+ ArcGIS.Desktop.Editing.Events.RowCreatedEvent.Subscribe( (args) => {
+       ...
+ }, fruit_dataset);
+ ArcGIS.Desktop.Editing.Events.RowDeletedEvent.Subscribe( (args) => {
+       ...
+ }, fruit_dataset);
+ 
+```
+
+If an addin is not specifically targeting the link chart datasets as the source for the row events, an issue can occur here:
+
+
+```cs
+ var fl_fruit = kg_layer.GetLayersAsFlattenedList()
+                    .First(l => l.Name == "Fruit_Locations") as FeatureLayer;//What is this layer?
+ var fruit_dataset = fl_fruit.GetTable();//What is this table?
+
+```
+
+If the application context is a link chart view when this code is executed, `kg_layer.GetLayersAsFlattenedList().First(...)` will return a LinkChartFeatureLayer. The cast "as FeatureLayer" will succeed as LinkChartFeatureLayer is derived from FeatureLayer and the call to `fl_fruit.GetTable()` will also succeed returning the link chart data source containing the node features (used by the link chart) and _not_ the underlying graph datasource. The addin will then be registering for row events on the link chart node dataset rather than the graph dataset. The addin is likely now going to receive multiple row events triggered by the hidden join behavior of the link chart.
+
+Instead, if the intent of the addin is to receive just the events for edits to the underlying graph dataset then the addin code should retrieve the relevant knowledge graph dataset directly or add additional logic to guard against retrieving LinkChartFeatureLayers when the link chart is the active view. For example:
+
+```cs
+
+ //Retrieve the relevant graph dataset "directly" - regardless of application context
+ using(var kg = kg_layer.GetDatastore()) {
+   //Get the fruit locations
+   var fruit_dataset = kg.OpenDataset<Table>("Fruit_Locations");
+   //register for events
+   ...
+ }
+
+ //Or, check for LinkChartFeatureLayer
+ var fl_fruit = kg_layer.GetLayersAsFlattenedList()
+                    .First(l => l.Name == "Fruit_Locations") as FeatureLayer;
+ if (fl_fruit is LinkChartFeatureLayer) {
+   //get dataset from the KG
+   ...
+ }
+
+ //Or check application context
+ if (mv?.Map?.IsLinkChart) {
+  //context is a link chart, query the KG directly for datasets
+
+ }
+  //etc, etc.
+
+```
+
+Additional information on link charts and link chart editing within Pro can be found here: [https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.htm](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.htm) and here: [What is a link chart?](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/what-is-a-link-chart.htm)
+
+## KnowledgeGraph Construction Tools
+
+When the active view is a link chart, a schematic representation of the entities and relates in a knowledge graph is displayed. Entities are represented by "nodes" with point geometries and relationships are represented by "links" which run between nodes and have line geometries. Construction tools specific to link charts are used to create the data in this view. These construction tools are associated with the categories of `esri_editing_construction_knowledge_graph_entity` or `esri_editing_construction_knowledge_graph_relationship` instead of the standard `esri_editing_construction_point`, `esri_editing_construction_polyline` or `esri_editing_construction_polygon` categories used with geometry types on a map. 
+
+Custom construction tools for link charts can be created.  Use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool for entities or relates. Configure the SketchType property in the tool constructor to the correct geometry that you wish to sketch (rectangle, circle, polygon, point, line etc) and set the categoryRefID tag in the config.daml file for your tool to esri_editing_construction_knowledge_graph_entity or esri_editing_construction_knowledge_graph_relationship depending upon the type the tool is to be associated with.
+
+General information about developing custom construction tools can be found here [Construction Tools](ProConcepts-Editing#construction-tools).  See the [ProGuide Knowledge Graph Construction Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Knowledge-Graph-Construction-Tools) for samples of entity and relate tools for use in a link chart.
+
+## KnowledgeGraph Schema Editing
+
+Changes to knowledge graph entity and relationship types' schemas can be made using the "standard" [SchemaBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) class and relevant schema [description](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25506.html) objects. A general overview of DDL and SchemaBuilder can be found in [ProConcepts DDL](ProConcepts-DDL). Modifying knowledge graph datastore schemas are supported with SchemaBuilder using the same patterns as with a geodatabase. With SchemaBuilder, addins can:
+
+ * Create, Modify, and Delete Entity and Relationship types via [KnowledgeGraphEntityTypeDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25432.html) and [KnowledgeGraphRelationshipTypeDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25478.html) classes.
+ * Add and Modify kg type properties via the [KnowledgeGraphPropertyDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25460.html)&#42;
+ * Add and Delete attribute indexes using the [AttributeIndexDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15844.html) and [TableDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) (and/or  * FeatureClassDescription) classes (same as would be used against a geodatabase).
+ * Create and Delete domains using [CodedValueDomainDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40797.html) and [RangeDomainDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40891.html) with TableDescription or FeatureClassDescription (same as would be used against a geodatabase).
+
+The general pattern for using SchemaBuilder with knowledge graph datastores, same as with geodatabase datastores, is as follows:
+
+```cs
+ //On the QueuedTask...
+
+ //1. Instantiate a SchemaBuilder instance w/ the KG to be modified
+ var sb = new SchemaBuilder(kg);
+
+ //2. Instantiate and configure the relevant description object(s) needed for the schema change(s)
+ var prop_descs = new List<KnowledgeGraphPropertyDescription>();
+ 
+ prop_descs.Add(new KnowledgeGraphPropertyDescription(...));
+ prop_descs.Add(
+  KnowledgeGraphPropertyDescription.CreateStringProperty("foo", 10));
+
+ var entityDesc = new KnowledgeGraphEntityTypeDescription(
+			entity_name, prop_descs, new ShapeDescription(...));
+ var relateDesc = new KnowledgeGraphRelationshipTypeDescription(relate_name, ...); 
+
+ var entityDesc2 = new KnowledgeGraphEntityTypeDescription(
+                    kg.GetDefinition<TableDefinition>(entity_name2));
+
+ //3. Configure the relevant schema builder operations
+ sb.Create(entityDesc);
+ sb.Modify(relateDesc);
+ sb.Delete(entityDesc2);
+
+ //4. Execute the builder*
+ kg.ApplySchemaEdits(sb); //Extension method on the KG is preferred
+ // or use sb.Build(); - however does not refresh/invalidate the KG UI.
+ 
+```
+
+Note: Entity and relationship types contain a number of predefined fields such as object id and global id, and for relationships only, an origin and destination id. These fields do not have to be included in the input type description passed to the "Create". They will always be automatically be added to the new object schema. Shape, however, does have to be explicitly defined as including a shape column (or not) is optional at the discretion of the user/addin.
+
+&#42; Depending on the current application context, addins may want the knowledge graph UI to refresh to show schema updates. To refresh the UI, use the [ApplySchemaEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26096.html) extension method to apply schema changes rather than the "standard" `sb.Build()`. If using `sb.Build()`, the knowledge graph UI, if active, may show messages similar to this:
+
+![kg_data_model_out_of_sync](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_out_of_sync_msg.png "Knowledge graph data model out of sync")
+
+The message alerts the user that the UI is aware that the underlying datamodel has changed but not what the change is/was and needs to be refreshed. To manually refresh the UI at any time, users will execute the `Refresh All` button on the investigation tab.
+
+![kg_refresh_all_btn](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_refresh_all_btn.png "Knowledge graph refresh all button")
+
+From within core host applications, `sb.Build()` will always be used as application context and UI refresh considerations are moot. For code snippets illustrating various common schema builder operations (create, modify, and delete), consult the [ProSnippets KnowledgeGraph Schema Edits](ProSnippets-KnowledgeGraph#schema-edits) section.
+
+### Additional Considerations For Modifying Fields and Properties
+
+SchemaBuilder provides a series of "Modify" overloads for this purpose. Fields/Properties can be added, deleted, and/or modified using `schemaBuilder.Modify(...)` (it is probably more accurate to describe "modify" as a "redefine" of the schema rather than a "modify" per se). Adds, deletes, modifies are applied, via the schema builder, by comparing the input description passed to Modify with the relevant object's schema and altering the schema, as needed, so that the two match. The general logic is as follows:
+
+ * Fields/properties defined in the type description but not present on the object's schema are _added_.
+ * Fields/properties present on the object's schema but not present in the type description are _deleted_.&#42;
+ * Fields/properties defined in the type description with a different definition to that on the object schema are _modified_.&#42;&#42;
+ * Fields/properties defined in the type description with the same definition to that on the object schema are ignored - i.e. are a no-op.
+
+&#42;This can catch a lot of users out when the intent is just to add new fields. The addin code adds the new fields in to the description but forgets to add the existing fields (to prevent them from being deleted). Adding fields requires including the existing fields in the description in addition to the new ones to be added (think "redefine" schema rather than "modify"). Conversely to delete fields, simply exclude them from the input description. In other words include all fields you want to _keep_ in the description and exclude those you do not.
+
+There are caveats. Certain fields/properties are protected in a knowledge graph. They **cannot** be deleted or modified. These fields include Object id, Global Id, and Shape. Relationship types also have a source and destination id field that cannot be deleted or modified either. Addins do not have to explicitly include protected fields in the type description for a Modify. Protected field adds, modifies and deletes will always be ignored whether present in the type description for Modify or not. Note also - If a new entity or relationship type is being created, the required protected fields are always added automatically. They do not have to be defined in the description.
+
+&#42;&#42;Knowledge graph schemas are pretty limited in what modifications can be made to a field/property schema definition. Excluding protected fields whose schema cannot be modified, schema modifications in a knowledge graph are limited to changing an alias name and field length if the field is an empty text field. Additionally, a field can be modified to add or remove a domain and/or to add or remove an attribute index.
+
+### Additional Considerations For Adding Indexes to Fields and Properties
+
+Attribute indexes can be added to knowledge graph types using the [AttributeIndexDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15844.html) via a modify operation (in-conjunction with the underlying kg type's `TableDefinition`. When defining a new attribute index, the index must be **_Ascending_**. The index may also be, optionally, unique. Attempting to define a descending attribute index on a knowledge graph dataset will fail.
+
+```cs
+ var attr_index_desc = new AttributeIndexDescription(
+  "Attrib_Index_1", kg_entity_table_desc, new List<string> { fld_to_be_indexed.Name }) {
+    IsAscending = true, //Must be _true_
+    IsUnique = true //optional - unique if all values are to be unique - otherwise leave as false
+ };
+
+```
+
+Refer to the snippet [Create Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-attribute-indexes-on-kg-schemas-with-schemabuilder) for an example.
 
 ## Additional Reading
 

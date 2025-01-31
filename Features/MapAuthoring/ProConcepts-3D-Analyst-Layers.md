@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -693,7 +693,9 @@ Use [GetActiveSurfaceConstraints](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 ```
 
 ### Searching LAS data
-You can search for points from the layer using [SearchPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18598.html).  If a display filter has been set on the layer, then the filter is respected and only points that match the search filter and display filter will be returned. 
+You can search for points from the layer using [SearchPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18598.html).  If a display filter has been set on the layer, then the filter is respected and only points that match the search filter AND display filter will be returned.   
+
+Iterate through the `LasPointCursor` and retrieve the individual `LasPoint` objects with the [MoveNext](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17759.html).  Alternatively if you are processing large numbers of results and interested in only the coordinates or file index and point ID identifiers, use the [MoveNextArray](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27829.html) method with pre-initialized arrays to gain faster performance.   You cannot mix using MoveNext and MoveNextArray within the same search result. 
 
 ```cs
   // search all points
@@ -721,6 +723,40 @@ You can search for points from the layer using [SearchPoints](https://pro.arcgis
       {
 
       }
+    }
+  }
+```
+
+```cs
+  // search all points and process with a set size of array retrieving only coordinates
+  using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.SearchPoints(null))
+  {
+    int count;
+    Coordinate3D[] lasPointsRetrieved = new Coordinate3D[10000];
+    while (ptCursor.MoveNextArray(lasPointsRetrieved, null, null, null, out count))
+    {
+      var points = lasPointsRetrieved.ToList();
+      
+      // ...
+    }
+  }
+```
+
+```cs
+  // search within an extent
+  // use MoveNextArray retrieving coordinates, fileIndex and pointIds
+  ArcGIS.Core.Data.Analyst3D.LasPointFilter pointFilter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
+  pointFilter.FilterGeometry = envelope;
+  using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.SearchPoints(pointFilter))
+  {
+    int count;
+    Coordinate3D[] lasPointsRetrieved = new Coordinate3D[50000];
+    int[] fileIndexes = new int[50000];
+    double[] pointIds = new double[50000];
+    while (ptCursor.MoveNextArray(lasPointsRetrieved, null, fileIndexes, pointIds, out count))
+    {
+      var points = lasPointsRetrieved.ToList();
+
     }
   }
 ```

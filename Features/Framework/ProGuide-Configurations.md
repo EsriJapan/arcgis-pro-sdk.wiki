@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -59,7 +59,7 @@ Open Visual Studio, select File | New | Project, drill down to Installed | Templ
 -->
 Visual Studio を開き、ファイル | 新規作成 | プロジェクト、インストール済みを展開 | テンプレート | Visual C# | ArcGIS | ArcGIS Pro アドイン | ArcGIS Pro 構成管理を選択します。ソリューション名を"MyConfiguration"とします。 
 
-![ProGuide: Configuration Manager - Organizational Branding - Create New Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration1.png "Configuration Manager - Organizational Branding - Create New Project")
+![ProGuide: Configuration Manager - Organizational Branding - Create New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration1.png "Configuration Manager - Organizational Branding - Create New Project")
 
 <!--
 ### Step 2: Debugging a Configuration project
@@ -71,7 +71,7 @@ In Visual Studio build the project and open the properties page of the MyConfigu
 -->
 Visual Studioでプロジェクトをビルドし、MyConfigurationプロジェクトのプロパティページを開いて、デバッグ タブを選択します。ArcGISPro.exeは、 `/config:{configuration name}` コマンドライン パラメーターを使用して実行されることに注意してください
 
-![ProGuide: Configuration Manager - Debugging and using a Configuration](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration2.png "Configuration Manager - Debugging and using a Configuration")
+![ProGuide: Configuration Manager - Debugging and using a Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration2.png "Configuration Manager - Debugging and using a Configuration")
 
 <!--
 The Managed Configuration template adds the correct command line parameter to your project automatically. When the project is built, a configuration package with a .ProConfigX file extension is installed to the default location for configurations: `C:\Users\<Username>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. 
@@ -97,7 +97,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowSplashScreen` override me
 -->
 「ConfigurationManager1.cs」を開きます。`OnShowSplashScreen`オーバーライドメソッドまでスクロールします。構成管理テンプレートには、カスタマイズ可能なスプラッシュ画面ウィンドウのデフォルトの実装が「SplashScreen.xaml」に追加されます（または、コールバックを削除するか、nullを返して元のスプラッシュ画面を保持します）。
 
-![ProGuide: Configuration Manager - Overriding the Splash Screen](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration3.png "Configuration Manager - Overriding the Splash Screen")
+![ProGuide: Configuration Manager - Overriding the Splash Screen](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration3.png "Configuration Manager - Overriding the Splash Screen")
 
 <!--
 ### Step 4: Overriding the Startup Page
@@ -135,7 +135,7 @@ ArcGIS Pro プロジェクトファイルを開くと、スタートアップペ
 	}
 ```  
 
-![ProGuide: Configuration Manager - Overriding the Startup Screen](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration4.png "Configuration Manager - Overriding the Startup Screen")
+![ProGuide: Configuration Manager - Overriding the Startup Screen](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration4.png "Configuration Manager - Overriding the Startup Screen")
 
 <!--
 To see a variety of startup page implementations please refer to following community sample:  
@@ -167,16 +167,17 @@ Open "ConfigurationManager1.cs". Scroll to the `Icon` and override it. By defaul
 
 <!--
 The Application Icon on Startup  
---> 
+-->
 起動時のアプリケーション アイコン
 
-![ProGuide: Configuration Manager - The Application Icon on Startup](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration5.png "Configuration Manager - The Application Icon on Startup")
+![ProGuide: Configuration Manager - The Application Icon on Startup](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration5.png "Configuration Manager - The Application Icon on Startup")
 
 <!--
 The Application Icon with a Project Open  
---> 
+-->
 プロジェクトを開いた状態でのアプリケーション アイコン
-![ProGuide: Configuration Manager - The Application Icon and Name with a Project Open](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration6.png "Configuration Manager - The Application Icon and Name with a Project Open")
+
+![ProGuide: Configuration Manager - The Application Icon and Name with a Project Open](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration6.png "Configuration Manager - The Application Icon and Name with a Project Open")
 
 <!--
 Note: Use the full pack URI format as shown below. Set the icon file's build action to "Resource" in your Visual Studio project:
@@ -205,7 +206,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override metho
 -->
 「ConfigurationManager1.cs」を開きます。`OnShowAboutPage`オーバーライドメソッドまでスクロールします。オプションで、このメソッドをオーバーライドして、「Pro について」タブ内でホストされている`System.Windows.FrameworkElement`（通常はユーザーコントロール）を返します。構成管理テンプレートは、カスタマイズ可能な「AboutPage.xaml」にアバウトページ コンテンツのデフォルト実装を追加します（またはコールバックを削除して、元のアバウトページを変更しないでください）。
 
-![ProGuide: Configuration Manager - Overriding the About Page](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration7.png "Configuration Manager - Overriding the About Page")  
+![ProGuide: Configuration Manager - Overriding the About Page](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration7.png "Configuration Manager - Overriding the About Page")  
 
 
 <!--
@@ -232,9 +233,9 @@ Open the MyConfiguration solution we built in the previous section. Click the St
 -->
 前のセクションで作成したMyConfigurationソリューションを開きます。Visual Studioのスタート ボタンをクリックして、デバッグセッションを開始します。デフォルトのArcGIS Pro リボンは変更されていないことに注意してください（他のアドインがシステムにインストールされていないことを前提としています）。
 
-![ProGuide: Configuration Manager - Default ArcGIS Pro UI](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration8.png "Configuration Manager - Default ArcGIS Pro UI")  
-<!--
+![ProGuide: Configuration Manager - Default ArcGIS Pro UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration8.png "Configuration Manager - Default ArcGIS Pro UI")  
 
+<!--
 Close ArcGIS Pro and stop debugging.  
 -->
 ArcGIS Proを閉じて、デバッグを停止します。
@@ -373,7 +374,7 @@ Save your changes and Build the project. Run the application from Visual Studio.
 -->
 変更を保存してプロジェクトをビルドします。Visual Studioからアプリケーションを実行します。プロジェクトを開きます。リボンに「Test UI Tab」が表示されていることを確認します。Proの他の標準タブがすべてリボンから削除されていることを確認します。カスタムTestUserInterfaceボタンをクリックします。メッセージボックスが表示されます。
 
-![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration9.png "Configuration Manager - Customized Pro UI and functionality")  
+![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration9.png "Configuration Manager - Customized Pro UI and functionality")  
 
 <!--
 We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)

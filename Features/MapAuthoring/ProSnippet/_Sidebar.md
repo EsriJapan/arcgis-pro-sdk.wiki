@@ -3,6 +3,68 @@
 ### ProSnippets: MapAuthoring
 
 
+#### [Style Management](ProSnippets-MapAuthoring#style-management)
+
+* [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
+* [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
+* [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
+* [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
+* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
+* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
+* [Determine if a style can be upgraded](ProSnippets-MapAuthoring#how-to-determine-if-a-style-can-be-upgraded)<br>
+* [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
+* [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
+* [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
+
+#### [Symbols](ProSnippets-MapAuthoring#symbols)
+
+* [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
+* [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
+* [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
+* [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
+* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
+* [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
+* [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
+* [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
+* [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
+* [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
+* [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
+* [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
+* [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
+* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
+* [Get a List of Available Fonts](ProSnippets-MapAuthoring#get-a-list-of-available-fonts)<br>
+* [Get/Set Default Font](ProSnippets-MapAuthoring#getset-default-font)<br>
+* [Construct a Text Symbol With Options](ProSnippets-MapAuthoring#construct-a-text-symbol-with-options)<br>
+* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
+* [Convert Point Symbol to SVG](ProSnippets-MapAuthoring#convert-point-symbol-to-svg)<br>
+* [Convert Point Symbol to PNG](ProSnippets-MapAuthoring#convert-point-symbol-to-png)<br>
+* [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
+
+#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
+
+* [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
+* [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
+* [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
+* [Search for polygon symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-polygon-symbols-in-a-style)<br>
+* [Search for colors in a style](ProSnippets-MapAuthoring#how-to-search-for-colors-in-a-style)<br>
+* [Search for color ramps in a style](ProSnippets-MapAuthoring#how-to-search-for-color-ramps-in-a-style)<br>
+* [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
+* [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
+* [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
+* [Search for legends in a style](ProSnippets-MapAuthoring#how-to-search-for-legends-in-a-style)<br>
+* [Search for legend items in a style](ProSnippets-MapAuthoring#how-to-search-for-legend-items-in-a-style)<br>
+* [Search for grids in a style](ProSnippets-MapAuthoring#how-to-search-for-grids-in-a-style)<br>
+* [Search for map surrounds in a style](ProSnippets-MapAuthoring#how-to-search-for-map-surrounds-in-a-style)<br>
+* [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
+* [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
+
+#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
+
+* [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
+* [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
+* [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
+
 #### [Maps](ProSnippets-MapAuthoring#maps)
 
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
@@ -47,6 +109,9 @@
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Create multiple layers](ProSnippets-MapAuthoring#create-multiple-layers)<br>
+* [Create mutliple layers with BulkLayerCreationParams](ProSnippets-MapAuthoring#create-mutliple-layers-with-bulklayercreationparams)<br>
+* [Add a GeoPackage to the Map](ProSnippets-MapAuthoring#add-a-geopackage-to-the-map)<br>
 * [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
 * [Create Topology Layer using Topology dataset](ProSnippets-MapAuthoring#create-topology-layer-using-topology-dataset)<br>
 * [Create Catalog Layer using Uri to a Catalag Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalag-feature-class)<br>
@@ -124,7 +189,12 @@
 * [Get the elevation surface layers and elevation source layers from a map](ProSnippets-MapAuthoring#get-the-elevation-surface-layers-and-elevation-source-layers-from-a-map)<br>
 * [Find an elevation surface layer](ProSnippets-MapAuthoring#find-an-elevation-surface-layer)<br>
 * [Remove elevation surface layers](ProSnippets-MapAuthoring#remove-elevation-surface-layers)<br>
-* [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
+* [Get Z values from the default ground surface](ProSnippets-MapAuthoring#get-z-values-from-the-default-ground-surface)<br>
+* [Get Z values from a specific surface](ProSnippets-MapAuthoring#get-z-values-from-a-specific-surface)<br>
+* [Get Z values from a layer](ProSnippets-MapAuthoring#get-z-values-from-a-layer)<br>
+* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
+* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
+* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
 
 #### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
 
@@ -174,6 +244,10 @@
 * [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
 
+#### [Selection Options](ProSnippets-MapAuthoring#selection-options)
+
+* [Get/Set Selection Options](ProSnippets-MapAuthoring#getset-selection-options)<br>
+
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
@@ -204,64 +278,4 @@
 #### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
 
 * [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
-
-#### [Style Management](ProSnippets-MapAuthoring#style-management)
-
-* [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
-* [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
-* [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
-* [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
-* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
-* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
-* [Determine if a style can be upgraded](ProSnippets-MapAuthoring#how-to-determine-if-a-style-can-be-upgraded)<br>
-* [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
-* [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
-* [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
-
-#### [Symbols](ProSnippets-MapAuthoring#symbols)
-
-* [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
-* [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
-* [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
-* [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
-* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
-* [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
-* [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
-* [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
-* [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
-* [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
-* [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
-* [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
-* [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
-* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
-* [Get a List of Available Fonts](ProSnippets-MapAuthoring#get-a-list-of-available-fonts)<br>
-* [Get/Set Default Font](ProSnippets-MapAuthoring#getset-default-font)<br>
-* [Construct a Text Symbol With Options](ProSnippets-MapAuthoring#construct-a-text-symbol-with-options)<br>
-* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
-* [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
-
-#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
-
-* [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
-* [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
-* [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
-* [Search for polygon symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-polygon-symbols-in-a-style)<br>
-* [Search for colors in a style](ProSnippets-MapAuthoring#how-to-search-for-colors-in-a-style)<br>
-* [Search for color ramps in a style](ProSnippets-MapAuthoring#how-to-search-for-color-ramps-in-a-style)<br>
-* [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
-* [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
-* [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
-* [Search for legends in a style](ProSnippets-MapAuthoring#how-to-search-for-legends-in-a-style)<br>
-* [Search for legend items in a style](ProSnippets-MapAuthoring#how-to-search-for-legend-items-in-a-style)<br>
-* [Search for grids in a style](ProSnippets-MapAuthoring#how-to-search-for-grids-in-a-style)<br>
-* [Search for map surrounds in a style](ProSnippets-MapAuthoring#how-to-search-for-map-surrounds-in-a-style)<br>
-* [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
-* [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
-
-#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
-
-* [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
-* [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
-* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
-* [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 

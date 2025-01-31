@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -78,6 +78,7 @@ Visual Studio: 2022
     * [Updating attachments](#updating-attachments) </br>
     * [Deleting attachments](#deleting-attachments) </br>
   * [Attribute Rules](#attribute-rules) </br>
+  * [Contingent Values](#contingent-values) </br>
 * [Editing datastores](#editing-datastores) </br>
   * [Editing in add-in mode](#editing-in-add-in-mode) </br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
@@ -142,6 +143,7 @@ Visual Studio: 2022
     * [添付ファイルへのアクセス](#添付ファイルへのアクセス)</br>
     * [添付ファイルの更新](#添付ファイルの更新)</br>
     * [添付ファイルの削除](#添付ファイルの削除)</br>
+  * [条件値](#条件値) </br>
   * [属性ルール](#属性ルール)</br>
 * [データストアの編集](#データストアの編集)</br>
   * [アドイン モードでの編集](#アドイン-モードでの編集)</br>
@@ -350,7 +352,7 @@ Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of va
 -->
 概念的には、ArcGIS ジオデータベースは、共通のファイルシステムフォルダーに保持されている、REST サービスによって管理されている、またはマルチユーザーリレーショナル DBMS（Oracle、Microsoft SQL Server、PostgreSQL、SAP HANA、IBM DB2 等）に格納されているさまざまなタイプの地理データセットのコレクションです。ジオデータベースには様々なサイズがあり、ユーザー数も様々で、ファイルをベースにした小規模なシングルユーザーのデータベースから、多くのユーザーがアクセスする大規模なワークグループ、部門、企業のジオデータベースまで幅広く対応しています。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
 
 <!--
 In the ArcGIS.Core.Data API, the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
@@ -902,7 +904,7 @@ In the geodatabase, attributes are managed in tables based on the following simp
 * 各列には、整数、10進数、文字、日付などのデータ型があります。
 * 一連のリレーショナル関数と演算子（SQLなど）を使用して、テーブルとそのデータ要素を操作できます。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />  
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />  
 
 
 <!--
@@ -967,7 +969,7 @@ In the following images, points, lines, and polygons are used to represent three
 
 次の画像では、ポイント、ライン、およびポリゴンを使用して、同じエリアの3つのデータセットを表します。ポイントとしての公園およびレクリエーションエリアの場所、ラインとしての道路、およびポリゴンとしての施設です。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
 
 <!--
 In the ArcGIS.Core.Data API, the [FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) class inherits from the [Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) class. Obtaining [FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) objects is similar to obtaining [Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) objects as shown in the following examples:
@@ -1102,7 +1104,7 @@ GIS は、さまざまなタイプの地理的および非地理的エンティ�
 
 注：多対多のリレーションシップクラスは、属性付きのリレーションシップクラスと見なされます。これらは引き続きリレーションシップクラスとして開くことができますが、[属性付きのリレーションシップクラス](#属性付きのリレーションシップクラス) として開くこともできます。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
 
 <!--
 The [ArcGIS.Core.Data.RelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7565.html) object can be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object. If the name of the relationship class is known, it can be opened using the `Geodatabase.OpenDataset<RelationshipClass>` method:
@@ -1410,7 +1412,7 @@ rowBuffer["Earthquake_TimestampOffset_Local"] = new DateTimeOffset(2014, 9, 28, 
 Diagram of the date and time data type components.
 -->
 日付と時刻のデータ型コンポーネントの図。
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
 
 <!--
 > Note: Postgres Enterprise Geodatabases don't support `TimestampOffset` field.
@@ -1430,7 +1432,7 @@ The precision property of a field represents the maximum number of a digits in a
 -->
 フィールドの精度プロパティは、数値の最大桁数を表します。スケールは、数値の小数点以下の桁数を表します。例えば、4703338.13 という数値のスケールは 2 で、精度は 9 です。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
 
 ```C#
  FieldDescription fieldDescription = new FieldDescription("LandArea", FieldType.Double)
@@ -1790,6 +1792,8 @@ To Search a [Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/t
 
 * [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html)—Specifies the filter for fetching the rows matching the filter. The default value is null, and a null value fetches all the rows in the table.
 * Boolean for Recycling—Specifies whether successive rows obtained from the row cursor will use a new memory location for each row or use the same memory location as MoveNext is called. [Recycling](#recycling) is explained in more detail in later sections. The default is true.
+
+> If you intend to modify a row, do not use `Subfields` in a `QueryFilter`.
 -->
 [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) または [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) で指定したクエリに一致する行のデータを読み込んで修正するには、Table または FeatureClass の検索が必要です。
 
@@ -1799,6 +1803,8 @@ To Search a [Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/t
 
 * [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) -フィルタにマッチする行をフェッチするためのフィルタを指定します。既定値は NULL で、NULL を指定するとテーブルのすべての行が取得されます。
 * リサイクルのブール値 - 行カーソルから取得した連続した行が、行ごとに新しいメモリ位置を使用するか、MoveNext が呼び出されたときに同じメモリ位置を使用するかを指定します。リサイクルについては、後のセクションで詳しく説明します。デフォルトはtrue です。
+
+> 行を変更する場合は、`QueryFilter` で `Subfields` を使用しないでください。
 
 ```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
@@ -1845,11 +1851,13 @@ Note that if `RowCursor.MoveNext()` returns true, a `Row` (or `Feature`)  object
 ##### Pagination
 -->
 ##### ページネーション
+
 <!--
 The [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) supports pagination. It aims to divide a large query result into smaller discrete query results using `Offset` and `Rowcount` properties. The `Offset` specifies how many rows will be skipped from the result of the query.
 The `RowCount` specifies how many rows will returned by the query.
 -->
 [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html)はページ分割をサポートしています。これは、 `Offset` プロパティと `Rowcount` プロパティを使用して、大きなクエリ結果を小さなクエリ結果に分割することを目的としています。`Offset` はクエリの結果から何行スキップするかを指定し、 `RowCount` はクエリによって返される行数を指定します。
+
 ```C#
 QueryFilter queryFilter = new QueryFilter()
 {
@@ -1864,6 +1872,7 @@ QueryFilter queryFilter = new QueryFilter()
   PostfixClause = "ORDER BY OBJECTID"
 };
 ```
+
 <!--
 To prevent arbitrary results in some datastores, the `PostfixClause` property should be used in conjunction with the `Offset` or `RowCount` property.
 -->
@@ -2074,14 +2083,14 @@ The geodatabase also provides the ability to create row cursors in a sorted orde
 -->
 ジオデータベースでは、ソートされた順序で行カーソルを作成する機能もあります。これは、`Table.Sort()` メソッドによって実現されます。`Sort` は、QueryFilter と SortDescription のセットを組み合わせた TableSortDescription オブジェクトを引数として受け取ります。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableSortDescription.png "TableSortDescription class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableSortDescription.png "TableSortDescription class diagram")
 
 <!--
 The SortDescription class allows sorting on a particular field.  Properties on this object allow the caller to specify whether the sort is ascending or descending, and case-sensitive or case-insensitive.
 -->
 SortDescription クラスは、特定のフィールドでのソートを可能にします。このオブジェクトのプロパティにより、呼び出し元は、ソートが昇順か降順か、大文字と小文字を区別するかしないかを指定することができます。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SortDescriptionClass.png "SortDescription class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SortDescriptionClass.png "SortDescription class diagram")
 
 <!--
 The following snippet returns a sorts a *World Cities* table by country name, and then city name:
@@ -2128,7 +2137,7 @@ The geodatabase provides powerful tools to calculate statistics on table fields.
 
 `CalculateStatistics()` は、統計の計算方法を指定する TableStatisticsDescription オブジェクトを受け取ります。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
 
 <!--
 The QueryFilter property allows the table rows to be filtered before statistics calculation takes place.  The optional GroupBy property will group the rows together, and the optional OrderBy property will sort those groups.  If the underlying datastore doesn't support Group By and Order By (e.g., shape files), these properties are ignored.  
@@ -2139,7 +2148,7 @@ QueryFilter プロパティを使用すると、統計計算を行う前にテ�
 
 最後に、StatisticsDescriptions プロパティには、計算する統計値のセットが含まれています。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsDescriptionClass.png "StatisticsDescription class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsDescriptionClass.png "StatisticsDescription class diagram")
 
 <!--
 The StatisticsDescription class allows the caller to specify a set of different functions to calculate on a given field.  The classes above can be use to calculate multiple statistics on multiple fields in a single call to `Table.CalculateStatistics()`.
@@ -2150,7 +2159,7 @@ StatisticsDescription クラスを使用すると、指定されたフィール�
 
 戻り値は、TableStatisticsResult オブジェクトのセットです。GroupBy が指定されていない場合、またはベースとなるデータストアが GroupBy をサポートしていない場合、1つの TableStatisticsResult が返されます。それ以外の場合は、フィールドのグルーピングごとに1つの TableStatisticsResult インスタンスが返されます。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultClass.png "TableStatisticsResult class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultClass.png "TableStatisticsResult class diagram")
 
 <!--
 The GroupBy property on the TableStatisticsResult object describes the grouping that was returned.  The key-value pair represents the Field and value of that field for the group.  One key-value pair is returned for each field in the original GroupBy.
@@ -2161,7 +2170,7 @@ TableStatisticsResult オブジェクトの GroupBy プロパティは、返さ�
 
 StatisticsResults リストには、計算された統計情報のリストが含まれています。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsResultClass.png "StatisticsResult class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsResultClass.png "StatisticsResult class diagram")
 
 <!--
 In the StatisticsResults object, only the appropriate properties are filled-in, based on which statistics were requested for each field.
@@ -2171,14 +2180,14 @@ For example, consider a Country table that contains three fields of interest— 
 StatisticsResults オブジェクトでは、各フィールドに対してどの統計が要求されたかに基づいて、適切なプロパティのみが入力されます。
 
 例えば、3つのフィールド（Region、Population_1990、Population_2000）を含む Country テーブルを考えてみましょう。4つの地域、"North"、"South"、"East"、"West" があります。これらの地域のそれぞれについて、Population_1990 と Population_2000 フィールドの合計と平均を計算したいと考えます。この計算を行うために、TableStatisticsDescription を以下のように組み立てます。
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionExample.png "Example TableStatisticsDescription object")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionExample.png "Example TableStatisticsDescription object")
 
 <!--
 The `Table.CalculateStatistics()` method would return a list of TableStatisticsResults objects like the following:
 -->
 `Table.CalculateStatistics()` メソッドは、以下のようなTableStatisticsResults オブジェクトのリストを返します。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
 
 <!--
 The following code sample matches the example above:
@@ -2269,11 +2278,11 @@ The [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/
 
 [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) オブジェクトは、[Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトからアクセスできます。[VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) は、現在接続されているバージョン、履歴バージョンのリスト、および現在接続されているユーザーが所有するすべてのパブリック バージョン、保護されたバージョン、およびプライベート バージョンのリストへのアクセスを提供します。[VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) は、[Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトの [IsVersioningSupported](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7102.html) メソッドが `true` を返した場合にのみアクセス可能です。特定のジオデータベースで使用されているバージョニングのタイプ（ブランチまたはトラディショナル）は、[`VersionManager.GetVersioningType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28928.html) を呼び出すことで確認できます。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
 
 The `VersionBase` class represents either a [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) or a  [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
 
 
 <!--
@@ -2407,17 +2416,21 @@ To post a version immediately after the reconcile in the same edit session, the 
 
 >ノート: トラディショナル バージョニングはスタンドアロン ポスト、`Version.Post(PostOptions)` をサポートしないので、ポストには `Version.Reconcile(ReconcileOptions, PostOptions)` を使用しなければなりません。ブランチ バージョニングはスタンドアロン ポスト `Version.Post(PostOptions)` をサポートしますが、`Version.Reconcile()` をあらかじめ呼び出しておく必要があります。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileOrPostOptionsClassDiagram.png "ReconcileOrPostOptionsClassDiagram class diagram")  
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileOrPostOptionsClassDiagram.png "ReconcileOrPostOptionsClassDiagram class diagram")  
 
 <!--
 When using traditional versioning, you can also specify whether to resolve conflicts in favor of the target or edit version by setting the conflict resolution type.
 
 The owner of a branch version can be changed by calling the [`Version.ChangeOwner`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28840.html) routine.
+
+>When you reconcile, the version you are editing gets updated with changes from the target version. It doesn't merge changes into the target version. After finishing the reconciliation and reviewing [conflicts](#conflicts), you complete the merging process by posting your changes to the target version.
+
 -->
 トラディショナルのバージョニングを使用する場合、競合解決のタイプを設定することで、ターゲットバージョンと編集バージョンのどちらを優先して競合を解決するかを指定することもできます。
 
 ブランチ バージョンのオーナーを変更するには、[`Version.ChangeOwner`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28840.html) ルーチンを呼び出します。
 
+>リコンサイルを行う際、編集中のバージョンはターゲット バージョンからの変更で更新されます。ターゲット バージョンに変更をマージすることはありません。リコンサイル後、[コンフリクト](#コンフリクト)を確認した後、ターゲット バージョンに変更をポストすることでマージプロセスが完了します。
 <!--
 #### Partial posting
 -->
@@ -2453,7 +2466,7 @@ deletedSupportStructures.Add(deletedSupportStructureObjectIDs);
 <!--
 In both cases, the partial post will fail if the selections contain features that have not been changed in the version.  `Table.Differences` can be used to verify changed features, as described in the section above.
 
-> Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later, and is not currently supported with parcel fabrics, or topology.
+> Partial posting is supported with branch versioning on ArcGIS Enterprise 10.9 or later, and is not currently supported with parcel fabrics or topology.
 
 > The Utility Network supports partial posting since ArcGIS Enterprise 11.3 and Pro SDK 3.3.
 -->
@@ -2639,6 +2652,157 @@ To delete an attachment, you need to get the attachment from the row first, and 
 添付ファイルを削除するには、まず行から添付ファイルを取得し、[Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) または[Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) に対して、削除したい添付ファイルの ID のリストを渡して[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) を使用する必要があります。戻り値は、対応する添付ファイルの削除に失敗したときにスローされる例外に対する添付ファイルの ID のディクショナリです。ディクショナリが空の場合、要求された添付ファイルは正常に削除されたことになります。[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) に引数が渡されない場合、その行のすべての添付ファイルが削除されます。添付ファイルの削除の例については、[添付ファイルの削除](ProSnippets-Geodatabase#deleting-attachments)を参照してください。
 
 <!--
+### Contingent Values
+
+[Contingent values](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/introduction-to-contingent-values.htm) are a data design feature that allows the values of one field to depend on the values of another field.
+A field with a domain forces an editor to select from a valid list of values, but with contingent values, you can go a step further to limit the list of values based on other fields. Several fields are linked together in a field group and combinations of contingent values are defined within the field group. When editing, instead of seeing the entire list of domain values, you only see the contingent values.
+Thus, contingent values help enforce data integrity by applying additional constraints to reduce the number of valid  inputs.
+
+Contingent values can be accessed from the [`Contingency`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29226.html) class using the `GetContingentValues()` method, which returns a dictionary of `ContingentValue` by the `FieldGroup` name.
+The `ContingentValue` is a base class that defines a possible value for a field participating in a field group. 
+A contingent value can be one of the following:
+
+* `ContingentCodedValue` &mdash; A value from a coded value domain.
+* `ContingentRangeValue` &mdash; Defines maximum and minimum range domain values.
+* `ContingentAnyValue` &mdash; Indicates that any value in the field's domain is considered valid (as well as `null`).
+* `ContingentNullValue` &mdash; Indicates that a `null` value is valid for the field.
+
+A `FieldGroup` includes the names of the fields that support contingencies and their restrictions.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyOMD.png)  
+
+The `GetContingencies()` method in the `TableDefinition` or `FeatureClassDefinition` class returns a list of `Contingency` applied in the dataset.
+-->
+### 条件値
+
+[条件値](https://pro.arcgis.com/ja/pro-app/latest/help/data/geodatabases/overview/introduction-to-contingent-values.htm)はあるフィールドの値が他のフィールドの値に依存することを可能にするデータ設計機能です。  
+ドメインを持つフィールドは、エディターに有効な値のリストから選択することを制限しますが、条件値では、さらに一歩進んで、他のフィールドに基づいて値のリストを制限することができます。いくつかのフィールドはフィールド グループでリンクされ、条件値の組み合わせはフィールド グループ内で定義されます。編集時には、ドメイン値のリスト全体が表示されるのではなく、条件値のみが表示されます。  
+このように、条件値は有効な入力の数を減らすために追加の制約を適用することによって、データの整合性を強化するのに役立ちます。
+
+[`Contingency`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29226.html)クラスの `GetContingentValues()` メソッドを使用することで条件値にアクセスすることができます。このメソッドは、`FieldGroup` 名による `ContingentValue` の辞書を返します。  
+`ContingentValue` は、FieldGroup に属するフィールドの可能な値を定義する基本クラスです。  
+条件値は次のいずれかです。
+
+* `ContingentCodedValue` &mdash; コード値ドメインの値
+* `ContingentRangeValue` &mdash; 最大および最小範囲ドメイン値の定義
+* `ContingentAnyValue` &mdash; フィールドのドメインに含まれる任意の値が有効であるとみなされることを示す（`null`も同様）
+* `ContingentNullValue` &mdash; `null` 値がフィールドに対して有効であることを示す
+
+`FieldGroup` には、条件値をサポートするフィールド名とその制限が含まれます。
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyOMD.png) 
+
+`TableDefinition` または `FeatureClassDefinition` クラスの `GetContingencies()` メソッドは、データセットに適用された `Contingency` のリストを返します。
+
+```C#
+using (TableDefinition tableDefinition = table.GetDefinition())
+{
+  IReadOnlyList<Contingency> contingencies = tableDefinition.GetContingencies();
+  foreach (Contingency contingency in contingencies)
+  {
+    // Field group 
+    FieldGroup filedGroup = contingency.FieldGroup;
+    string fieldGroupName = filedGroup.Name;
+    IReadOnlyList<string> fieldInFieldGroup = filedGroup.FieldNames;
+    bool isEditRestriction = filedGroup.IsRestrictive;
+
+    int contingencyId = contingency.ID;
+    Subtype subtype = contingency.Subtype;
+    bool isContingencyRetired = contingency.IsRetired;
+
+    // Contingent values 
+    IReadOnlyDictionary<string, ContingentValue> contingentValuesByFieldName = contingency.GetContingentValues();
+    foreach (KeyValuePair<string, ContingentValue> contingentValueKeyValuePair in contingentValuesByFieldName)
+    {
+      string attributeFieldName = contingentValueKeyValuePair.Key;
+
+      // Contingent value type associated with the attribute field
+      ContingentValue contingentValue = contingentValueKeyValuePair.Value;
+
+      switch (contingentValue)
+      {
+        case ContingentCodedValue contingentCodedValue:
+          string codedValueDomainName = contingentCodedValue.Name;
+          object codedValueDomainValue = contingentCodedValue.CodedValue;
+          break;
+        case ContingentRangeValue contingentRangeValue:
+          object rangeDomainMaxValue = contingentRangeValue.Max;
+          object rangeDomainMinValue = contingentRangeValue.Min;
+          break;
+        case ContingentAnyValue contingentAnyValue:
+          // Any value type
+          break;
+        case ContingentNullValue contingentNullValue:
+          // Null value
+          break;
+      }
+    }
+  }
+}
+
+```
+
+<!--
+Additionally, the [`Table.GetContingentValues`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29275.html) method retrieves a list of potential contingent values for a given `RowBuffer` and attribute field.
+-->
+
+さらに、[`Table.GetContingentValues`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29275.html) メソッドは、与えられた `RowBuffer` と属性フィールドの潜在的な条件値のリストを取得します。
+
+```C#
+using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
+{
+  IReadOnlyDictionary<FieldGroup, IReadOnlyList<ContingentValue>> possibleZonings = parcels.GetContingentValues(rowBuffer, "Zone");
+  IEnumerable<FieldGroup> possibleFieldGroups = possibleZonings.Keys;
+  foreach (FieldGroup possibleFieldGroup in possibleFieldGroups)
+  {
+    IReadOnlyList<ContingentValue> possibleZoningValues = possibleZonings[possibleFieldGroup];
+  }
+}
+```
+
+<!--
+The [`Table.ValidateContingencies`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29276.html) method validates a row against contingent values and returns the `ContingencyValidationResult`, which provides information about matched (valid) and violated (invalid) contingency constraints.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyValidation.png)  
+-->
+
+[Table.ValidateContingencies] メソッドは、行を条件値に対して検証し、`ContingencyValidationResult` を返します。この結果には、一致した (有効な) 条件および反した (無効な) 条件に関する情報が含まれます。
+
+```C#
+using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
+{
+  // Insert values in a row buffer
+  rowBuffer["Zone"] = "Business";
+  rowBuffer["TaxCode"] = "TaxB";
+
+  // Validate contingency values of the parcels' row 
+  ContingencyValidationResult contingencyValidationResult = parcels.ValidateContingencies(rowBuffer);
+
+  // Valid contingencies
+  IReadOnlyList<Contingency> matchedContingencies = contingencyValidationResult.Matches;
+  if (matchedContingencies.Count > 0)
+  {
+    // Create a row with valid contingency values
+    parcels.CreateRow(rowBuffer);
+  }
+
+  // Invalid contingencies
+  IReadOnlyList<ContingencyViolation> violatedContingencies = contingencyValidationResult.Violations;
+  foreach (ContingencyViolation contingencyViolation in violatedContingencies)
+  {
+    ContingencyViolationType violationType = contingencyViolation.Type;
+    Contingency violatedContingency = contingencyViolation.Contingency;
+  }
+}
+```
+
+<!--
+> A `Contingency` can be retired. When it retires, it should remain in existing data but not be available for editing.
+-->
+
+> `Contingency` は廃止することができます。廃止されると、既存のデータには残りますが、編集には利用できなくなります。
+
+<!--
 ### Attribute Rules
 -->
 ### 属性ルール
@@ -2674,7 +2838,7 @@ The Pro SDK also provides routines to execute validation rules and batch calcula
 
 Pro SDK は、整合チェック ルールとバッチ計算ルールを実行するルーチンを提供します。これらの属性ルールを実行するためのクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
 
 <!--
 #### The Attribute Rule Manager
@@ -2913,9 +3077,36 @@ geodatabase.ApplyEdits(() =>
 ```
 
 
-<!-- #### Topologies -->
-<!-- #### Query Classes -->
+<!--
+#### Editing with Update Cursors
 
+The `UpdateCursor` class is designed to update rows fast. It is guaranteed to deliver performance at least as good as making repeated calls to `Table.CreateRow()` and `Row.Store()` methods. In many cases, its performance may be significantly better. 
+-->
+
+#### 更新カーソルによる編集
+
+`UpdateCursor` クラスは、行を高速に更新するように設計されています。少なくとも、`Table.CreateRow()` メソッドと `Row.Store()` メソッドを繰り返し呼び出すのと同等以上のパフォーマンスが保証されています。多くの場合、そのパフォーマンスは大幅に向上するでしょう。
+
+```C#
+using (UpdateCursor updateCursor = citiesTable.CreateUpdateCursor(queryFilter, false))
+{
+  if (updateCursor.MoveNext())
+  {
+    using (Row row = updateCursor.Current)
+    {
+      int stateIndex = row.FindField("State");
+      row[stateIndex] = "Colorado";
+
+      updateCursor.Update(row);
+    }
+  }
+}
+```
+<!--
+Update cursors should be used within an edit operation callback when used in an ArcGIS Pro add-in. For stand-alone CoreHost applications, update cursor usage should be enclosed within a call to [`Geodatabase.ApplyEdits`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7093.html).
+-->
+
+ArcGIS Pro アドインで使用する場合、更新カーソルは編集操作のコールバック内で使用する必要があります。スタンドアロンの CoreHost アプリケーションでは、更新カーソルの使用は [`Geodatabase.ApplyEdits`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7093.html) の呼び出し内に囲む必要があります。
 <!--
 ## Miscellaneous topics
 -->

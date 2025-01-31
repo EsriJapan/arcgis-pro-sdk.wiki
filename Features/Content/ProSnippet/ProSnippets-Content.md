@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -212,7 +212,7 @@ var folder = await QueuedTask.Run(() =>
 {
   //Create the folder connection project item
   var item = ItemFactory.Instance.Create(folderPath) as IProjectItem;
-  //If it is succesfully added to the project, return it otherwise null
+  //If it is successfully added to the project, return it otherwise null
   return Project.Current.AddItem(item) ? item as FolderConnectionProjectItem : null;
 });
 
@@ -222,7 +222,7 @@ var newlyAddedGDB = await QueuedTask.Run(() =>
 {
   //Create the File GDB project item
   var item = ItemFactory.Instance.Create(gdbPath) as IProjectItem;
-  //If it is succesfully added to the project, return it otherwise null
+  //If it is successfully added to the project, return it otherwise null
   return Project.Current.AddItem(item) ? item as GDBProjectItem : null;
 });
 
@@ -592,7 +592,7 @@ ProjectWindowSelectedItemsChangedEvent.Subscribe(async (ProjectWindowSelectedIte
       // datasetType
       var dataType = ItemFactory.Instance.GetDatasetType(selectedItem);
 
-      // get the dataset Defintion
+      // get the dataset Definition
       if (ItemFactory.Instance.CanGetDefinition(selectedItem))
       {
         using (var def = ItemFactory.Instance.GetDefinition(selectedItem))
@@ -1124,7 +1124,7 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
 //Options are mutually exclusive.
 
 //Setting ApplicationOptions.DownloadOptions.AskForUnpackPPKXLocation = true
-//superseeds any value in ApplicationOptions.DownloadOptions.UnpackPPKXLocation
+//supersedes any value in ApplicationOptions.DownloadOptions.UnpackPPKXLocation
 //and will prompt the user on an unpack. The value of 
 //ApplicationOptions.DownloadOptions.UnpackPPKXLocation will be unaffected
 //and is ignored. This is the same behavior as on the Pro UI.
@@ -1216,6 +1216,24 @@ ApplicationOptions.DownloadOptions.AskForOfflineMapsLocation = true;
 //This is the same behavior as on the Pro UI.
 ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation = true;
 
+```
+  
+### Portal Project Options
+```cs
+// access the current options
+var def_home = ApplicationOptions.GeneralOptions.PortalProjectCustomHomeFolder;
+var def_gdb = ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultGeodatabase;
+var def_tbx = ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultToolbox;
+var deleteOnClose = ApplicationOptions.GeneralOptions.PortalProjectDeleteLocalCopyOnClose;
+var def_location = ApplicationOptions.GeneralOptions.PortalProjectDownloadLocation;
+
+
+// set the options
+ApplicationOptions.GeneralOptions.PortalProjectCustomHomeFolder = @"E:\data";
+ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultGeodatabase = @"E:\data\usa.gdb";
+ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultToolbox = @"E:\data\usa.tbx";
+ApplicationOptions.GeneralOptions.PortalProjectDeleteLocalCopyOnClose = false;
+ApplicationOptions.GeneralOptions.PortalProjectDownloadLocation = @"E:\data";
 ```
   
 

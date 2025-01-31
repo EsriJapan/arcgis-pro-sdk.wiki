@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -359,10 +359,10 @@ using (var rc = featureLayer.Search(queryFilter))
 var modifyFeatures = new EditOperation() { Name = "Modify features" };
 modifyFeatures.ShowProgressor = true;
 
-var muultipleFeaturesInsp = new Inspector();
-muultipleFeaturesInsp.Load(featureLayer, oidSet);
-muultipleFeaturesInsp["MOMC"] = 24;
-modifyFeatures.Modify(muultipleFeaturesInsp);
+var multipleFeaturesInsp = new Inspector();
+multipleFeaturesInsp.Load(featureLayer, oidSet);
+multipleFeaturesInsp["MOMC"] = 24;
+modifyFeatures.Modify(multipleFeaturesInsp);
 if (!modifyFeatures.IsEmpty)
 {
   var result = modifyFeatures.ExecuteAsync(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
@@ -470,12 +470,12 @@ if (!planarizeFeatures.IsEmpty)
   
 ### Edit Operation ParallelOffset
 ```cs
-//Create parrallel features from the selected features
+//Create parallel features from the selected features
 
 //find the roads layer
 var roadsLayer = MapView.Active.Map.FindLayers("Roads").FirstOrDefault();
 
-//instatiate paralleloffset builder and set parameters
+//instantiate parallelOffset builder and set parameters
 var parOffsetBuilder = new ParallelOffset.Builder()
 {
   Selection = MapView.Active.Map.GetSelection(),
@@ -714,7 +714,7 @@ if (!clipCutPlanarizeFeatures.IsEmpty)
 //Chaining operations is a special case. Use "Chained Operations" when you require multiple transactions 
 //to be undo-able with a single "Undo".
 
-//The most common use case for operation chaining is creating a feature with an attachement. 
+//The most common use case for operation chaining is creating a feature with an attachment. 
 //Adding an attachment requires the object id (of a new feature) has already been created. 
 var editOperation1 = new EditOperation() { Name = string.Format("Create point in '{0}'", CurrentTemplate.Layer.Name) };
 
@@ -731,7 +731,7 @@ if (editOperation1.IsSucceeded)
   //can be undone as part of the "Undo Create" operation. In other words, only one undo operation will show on the 
   //Pro UI and not two.
   var editOperation2 = editOperation1.CreateChainedOperation();
-  //Add the attachement using the new feature id
+  //Add the attachment using the new feature id
   editOperation2.AddAttachment(this.CurrentTemplate.Layer, newFeatureID, @"C:\data\images\Hydrant.jpg");
   //Execute the chained edit operation. editOperation1 and editOperation2 show up as a single Undo operation
   //on the UI even though we had two transactions
@@ -742,7 +742,7 @@ if (editOperation1.IsSucceeded)
   
 ### Edit Operation add attachment via RowToken
 ```cs
-//ArcGIS Pro 2.5 extends the EditOperation.AddAttachment method to take a RowToken as a paramter.
+//ArcGIS Pro 2.5 extends the EditOperation.AddAttachment method to take a RowToken as a parameter.
 //This allows you to create a feature, using EditOperation.CreateEx, and add an attachment in one transaction.
 
 var editOpAttach = new EditOperation();
@@ -793,7 +793,7 @@ QueuedTask.Run(() =>
   
 ### SetOnUndone, SetOnRedone, SetOnComitted
 ```cs
-// SetOnUndone, SetOnRedone and SetOnComittedManage can be used to manage 
+// SetOnUndone, SetOnRedone and SetOnComitted can be used to manage 
 // external actions(such as writing to a log table) that are associated with 
 // each edit operation.
 

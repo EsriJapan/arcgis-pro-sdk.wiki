@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -51,7 +51,7 @@ ArcGIS Pro は、Microsoft Office の新しいバージョンで普及したリ�
 各タブは、1つ以上のグループから構成され、小さな長方形の領域にキャプションと1つ以上のコントロールが含まれます。グループ内のコントロールの表現は、コントロールが使用される頻度によって異なり、DAML カスタマイズ ファイルで宣言的に構成されます。使用頻度の高いコントロールは大きくて分かりやすく、使用頻度の低いツールは小さくする必要があります。さらに、コントロールは通常、機能をより明確にするためにキャプションとペアになっています。
 
 サイズや相対的な配置など、リボン内のコントロールの位置は、グループ要素とタブ要素を使用して設定されます。
-![Sample Group](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
+![Sample Group](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
 
 <!--
 ### Groups
@@ -113,7 +113,7 @@ Groups may optionally support a “more” button—a small link widget located 
 </group>
 ```
 
-![Group With Popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
+![Group With Popup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
 
 <!--
 ### How to modify the contents of a group
@@ -192,7 +192,7 @@ The Layer group on the Map tab is defined using multiple subGroups within the gr
 -->
 [マップ] タブの [レイヤー] グループは、グループ内で複数のサブグループを使用して定義されています。
 
-![subGroups1_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
+![subGroups1_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
 
 <!--
 Here is the group definition. 
@@ -225,13 +225,13 @@ You can use the size attribute on the subGroups to manipulate the look and feel 
 サブグループの size 属性を使用して、グループの見た目を操作することができます。
 
 Large  
-![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+![subGroups2_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
 
 Medium  
-![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+![subGroups3_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
 
 Small   
-![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
+![subGroups4_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 
 
@@ -275,7 +275,7 @@ Collections of related tabs can be grouped together to improve clarity. These co
 -->
 関連するタブのコレクションをグループ化することで、より分かりやすくすることができます。このようなタブの集まりをタブグループと呼びます。下図のリボンでは、3つのタブを含むタブグループがあります。2.x 以前は、タブグループはキャプションと背景色をサポートしていました。 
 
-![TabGroup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)
+![TabGroup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)
 
 <!--
 Tab groups are declared within a tabGroups collection element and consist of an **ID**.  The Tabs are associated with a tab group using the **tabGroupID** attribute. The DAML below creates the tabs and tab group as displayed above. 
@@ -332,7 +332,7 @@ The ribbon group supports an inner collection and grouping of buttons into a too
 -->
 リボン グループは、ツールバーへのボタンの内部コレクションとグループ化をサポートします。ツールバーは純粋に宣言型であり、複数のグループをサポートしています。グループ定義は、ツールバーの外観を設定します。適切なコントロール要素を refID とともに使用して、ツールバーに表示する要素を指定します。以下の例は、いくつかのコンボボックスとボタンを備えたツールバーを示しています。
 
-![Toolbar](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
+![Toolbar](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
 
 ```xml
 <toolbars>

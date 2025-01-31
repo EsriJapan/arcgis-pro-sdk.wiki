@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -155,7 +155,7 @@ internal class DynamicSelectPointMenu : DynamicMenu
 
 
 DynamicSelectPointMenu will use an image in its pop-up display.  Add the image (use the file shown below) to the image folder of your project, name the image **esri_PntFeature.png**, and set the build action to **Content**. 
-![esri_PntFeature.png](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/images/ProGuide-Map-Tools/esri_PntFeature.png "esri_PntFeature.png") 
+![esri_PntFeature.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/esri_PntFeature.png "esri_PntFeature.png") 
 
 Add the following code to the DynamicSelectPointMenu class. A brief explanation of the code follows.  The static method called **SetMenuPoints** is used to cache the tripleTuplePoints (holding your selected feature record set) into an internal variable.  These items will form the menu items to be displayed in the **OnPopup** method. Each menu item will be defined to reference the image and have a click action - OnMenuItemClicked along with a reference to the feature via its layer name and objectID before being added to the dynamic menu.   The OnMenuItemClicked method takes the layer name and objectID of the menu item, finds the layer in the map and uses the **Select** method with a query filter referencing the objectID to select the feature in the active map.   
 

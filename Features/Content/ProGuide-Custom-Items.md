@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -17,7 +17,7 @@ This guide demonstrates how to create a *Custom Project Item* which is used to '
 * Create a new ArcGIS Pro Module Add-in, and name the project *QuakeItem*. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Once the Solution is open in Visual Studio right click on the project, select *Add New Item*, drill down to the *ArcGIS Pro Add-ins*, select *ArcGIS Pro Custom Project Item*, and name the item *QuakeProjectItem*.
 
-![custom-item0.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item0.png "Add New Custom Project Item")
+![custom-item0.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item0.png "Add New Custom Project Item")
 
 **Note for developers**
 
@@ -46,7 +46,7 @@ Modify the Config.daml *QuakeItem_Module* module:
 Build the sample and start debugging.  Open the ArcGIS Pro. Create a new map with a 2D Map. In the catalog window, under the "Folders" project container, add a new Folder connection to where-ever is the location of the "QuakeCustomItem" data downloaded from the community samples data. In this guide, the data was copied to a folder called "QuakeCustomItemData" but your location may be different. Expand or double-click on the QuakeCustomItemData folder. The `earthquakes.quake` file should be displayed using the *Bex the dog* icon:
 
 
-![custom-item1.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "ProGuide: Step 1")
+![custom-item1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "ProGuide: Step 1")
 
 **Step 2**  
 *Add Child records (Quake Events) to a *Custom Project Item**
@@ -158,7 +158,7 @@ public override void Fetch()
 
 Rebuild the add-in. Fix any compilation errors.  Run the Add-in in debug mode. Open your project. After it has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItemData* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon. Now, when you expand *earthquakes.quake*, you should now see all the quake event children rendered with the *T-Rex* icon.
 
-![custom-item2.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item2.png "ProGuide: Step 3")
+![custom-item2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item2.png "ProGuide: Step 3")
 
 **Step 4**  
 *Add *Custom Project Item* to project*
@@ -194,9 +194,9 @@ public QuakeProjectItem(string name, string catalogPath, string typeID, string o
 
 Build the sample and start debugging.  Open your Pro project. After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItemData* | *earthquakes.quake*.  *earthquakes.quake* should display the *Bex the dog* icon, right click on this item to bring up the context menu and then click on *Add To Project* to add the *Item* to the current project. Note, in this case, the caption for the button has been changed to "Add Quake to Project" but you can leave it with the default caption "Add to Project" if you prefer.
 
-![custom-item3.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item3.png "ProGuide: Step 4")
+![custom-item3.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item3.png "ProGuide: Step 4")
 
-![custom-item4.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item4.png "ProGuide: Step 4 b")
+![custom-item4.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item4.png "ProGuide: Step 4 b")
 
 
 **Step 5**  
@@ -247,9 +247,9 @@ To rename a *Custom Project Item* from within the ArcGIS Pro Catalog pane we can
 Build the sample and start debugging. Open your Pro project and the QuakeCustomItemData folder. Right-click and rename *earthquakes.quake* by using the "Rename" Context Menu button or by simply double-clicking on the *Custom Project Item* name to enable editing of the name.
 
 
-![custom-item5](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item5.png "Custom project item Rename Context Menu")
+![custom-item5](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item5.png "Custom project item Rename Context Menu")
 
-![custom-item6](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item6.png "Custom project item renaming")
+![custom-item6](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item6.png "Custom project item renaming")
 
 **Step 6**  
 *Add support for browsing for custom project items*  
@@ -354,11 +354,11 @@ internal static string AddToGraphicsLayer(IEnumerable<QuakeEventCustomItem> quak
 
 Rebuild the add-in solution. Run the add-in in debug mode. Open your project sample. When the map has completed opening, go to the Map tab and click the "Add Graphics Layer" button to add a graphics layer to your map. Save the project.
 
-![custom-item7.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item7.png "Add a Graphics Layer")
+![custom-item7.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item7.png "Add a Graphics Layer")
 
 Click the Add-In tab and click the newly added *QuakeEventItemDialog* "Add Event to Map" button. The OpenItemDialog will display.  Browse to your .quake data file. Double click the .quake item to display its contents. You will see the quake event child items displayed in the browse dialog. Select one and click OK.
 
-![custom-item8.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item8.png "Add a Quake Event to the Map")
+![custom-item8.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item8.png "Add a Quake Event to the Map")
 
 The selected quake event will be added to the map.
 
@@ -366,7 +366,7 @@ The selected quake event will be added to the map.
 
 In this step we add the capability to browse to .quake files and .quake events using the built-in 'Add Data' button on the Map tab.
 
-![custom-item9.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item9.png "Add Data")
+![custom-item9.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item9.png "Add Data")
 
 In order to implement browsing / adding data to the map via the "Add Data" the QuakeEventProjectItem class which inherits CustomProjectItemBase has to implement `IMappableItem`. The AddData dialog uses IMappableItem to determine if an item that has been browsed to can be added to the map. This will allow our items to be selected and added (via the built-in dialog):
 
@@ -426,6 +426,6 @@ Finally an update to the config.daml is also required, you had to add the follow
 ```
 Rebuild the add-in solution. Run the add-in in debug mode. Open your project sample. Open the AddData dialog from the Map tab. Browse to your .quake event data and add an event to the map.
 
-![custom-item10.png](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item10.png "Add Event Data to the Map")
+![custom-item10.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item10.png "Add Event Data to the Map")
 
 A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/QuakeItem).

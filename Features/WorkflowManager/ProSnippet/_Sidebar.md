@@ -7,6 +7,7 @@
 * [Get the Workflow Manager server url](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-server-url)<br>
 * [Get the job Id associated with the active map view](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-the-active-map-view)<br>
 * [Get the job Id associated with a map](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-map)<br>
+* [Get the job Id associated with a running OpenProProjectItems step](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-running-openproprojectitems-step)<br>
 * [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
 * [Search for jobs using a detailed query](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query)<br>
 * [Search for jobs using a detailed query with an arcade expression](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query-with-an-arcade-expression)<br>

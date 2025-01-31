@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!--
@@ -26,13 +26,13 @@ Visual Studio: 2022
 ## 概要
 
 <!--
-At release 3.3, ArcGIS Pro has moved to **.NET 8**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS.
+At release 3.3, ArcGIS Pro moved to **.NET 8**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS.
 
 1. This is **not** a breaking change.
-1. There are no changes to Pro APIs that require re-compilation
-1. Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
+2. There are no changes to Pro APIs that require re-compilation
+3. Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
 -->
-リリース 3.3 で、ArcGIS Pro は Microsoft の .NET の最新バージョンである **.NET 8** (旧称「.NET Core」) と LTS (Long Term Support) に対応しました。
+リリース 3.3 で、ArcGIS Pro は Microsoftの.NETの最新バージョン（旧称「.NET Core」）である **.NET 8** に移行し、Long Term Support（LTS）が提供されました。
 
 1. これは **変更ではありません**。
 2. Pro API には、再コンパイルが必要な変更はありません。

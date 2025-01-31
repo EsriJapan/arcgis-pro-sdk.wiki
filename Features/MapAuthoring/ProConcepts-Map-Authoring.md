@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -38,6 +38,7 @@ Visual Studio: 2022
  * [Working with KnowledgeGraph Layers](#working-with-knowledgegraph-layers)
  * [Working with Tables](#working-with-tables)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
+ * [Loading multiple layers](#loading-multiple-layers)
  * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
  * [Elevation](#elevation)
  * [SelectionSet](#selectionset)
@@ -74,6 +75,8 @@ Visual Studio: 2022
     * [Color Picker Control](#color-picker-control)
     * [Query Builder Control](#query-builder-control)
     * [Geocode Control](#geocode-control)
+ * [Mapping Options](#mapping-options)
+
 
 ## Map Class
 The [Map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11850.html) class is the primary object used for the organization of geographic data in ArcGIS Pro. It is a container of layers and stand-alone tables. The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers and stand-alone tables. Typical tasks with the `Map` object include adding a new layer, setting a basemap, changing the spatial reference, obtaining the currently selected features and elements and managing spatio-temporal bookmarks. 
@@ -1129,6 +1132,43 @@ var fLayer = MapView.Active.Map.GetLayersAsFlattenedList().
             FirstOrDefault(l => l.Name == "Landuse") as FeatureLayer;
 if (fLayer != null)
   fLayer.SetRenderer(renderer);
+
+```
+
+## Loading multiple layers
+The preceding sections discuss creation and loading of individual layers. If you are needing to create multiple layers in your map, this approach may result in slow performance as the map provides messages about each layer after it is added. It will also create multiple items on the undo / redo stack  (one for each CreateLayer method) which may not be desired.  
+
+To increase the performance when adding multiple layers into a map at once, a [BulkLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26104.html) has been added to the API along with `CreateLayers` methods on the LayerFactory.  This approach has the advantage of having the map process the layers in a single operation, minimizing the messaging which increases the speed. It will also create a single item on the undo / redo stack. 
+
+There are only a few properties on the `BulkLayerCreationParams` object for pre-initializing the layers;  the ability to set the layers positions via the MapMemberPosition and MapMemberIndex properties. And to set the initial visibility of all the layers via the [IsVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26111.html) property. 
+
+Here are some code examples.
+
+```c#
+var uriShp = new Uri(@"c:\data\roads.shp");
+var uriSde = new Uri(@"c:\MyDataConnections\MySDE.sde\Census");
+var uri = new Uri(@"http://sampleserver6.arcgisonline.com/arcgis/rest/services/NapervilleShelters/FeatureServer/0");
+
+var uris = new List<Uri>() {uriShp, uriSde, uri};
+
+var layers = LayerFactory.Instance.CreateLayers(uris, MapView.Active.Map);
+
+```
+
+```c#
+var uriShp = new Uri(@"c:\data\roads.shp");
+var uriSde = new Uri(@"c:\MyDataConnections\MySDE.sde\Census");
+var uri = new Uri(@"http://sampleserver6.arcgisonline.com/arcgis/rest/services/NapervilleShelters/FeatureServer/0");
+
+var uris = new List<Uri>() {uriShp, uriSde, uri};
+
+// set the index and visibility
+var blkParams = new BulkLayerCreationParams(uris);
+blkParams.MapMemberPosition = MapMemberPosition.Index;
+blkParams.MapMemberIndex = 2;
+blkParams.IsVisible = false;  
+
+var layers = LayerFactory.Instance.CreateLayers(blkParams, MapView.Active.Map);
 
 ```
 
@@ -2704,3 +2744,118 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 
 A sample using the Geocode Locator control can be found at [GeocodingTools](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
 
+## Mapping Options
+
+Selection options corresponding to the selection options on the Pro options UI are available in the API via the static ApplicationOptions.SelectionOptions property - refer to [ProConcepts Content - ApplicationOptions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#application-options)  for more information.  These are coordinated with the [SelectionEnvironment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14140.html) settings defined in the ArcGIS.Desktop.Mapping namespace. 
+
+The available options include:
+
+```cs
+  // Gets and sets the application selection options.
+  public class SelectionOptions
+  {
+    // Gets the selection color.
+    public CIMColor SelectionColor { get; }
+    // Gets the value indicating whether click tolerance is enabled.
+    public bool EnableClickTolerance { get; }
+    // Gets a value indicating whether to keep invisible features selected with a new
+    // selection.
+    public bool KeepInvisibleFeaturesSelected { get; }
+    // Gets a value indicating whether to display the Selection Chip, when coincident
+    // or overlapping features are selected.
+    public bool ShowSelectionChip { get; }
+    // Gets a value indicating whether to display the selection graphic during selection.
+    public bool ShowSelectionGraphic { get; }
+    // Gets a value indicating whether to save layer and standalone table selection
+    // with maps.
+    public bool SaveSelection { get; }
+    // Gets if the selection fill is hatched.
+    public bool IsSelectionFillHatched { get; }
+    // Gets the selection fill color. A null value indicates that no color is applied
+    // to polygon interiors.
+    public CIMColor SelectionFillColor { get; }
+    // Gets the default selection fill color.
+    public CIMColor DefaultSelectionFillColor { get; }
+    // Gets the default search tolerance in device units.
+    public int DefaultSelectionTolerance { get; }
+    // Gets the search tolerance in device units.
+    public int SelectionTolerance { get; }
+    // Gets the default selection color.
+    public CIMColor DefaultSelectionColor { get; }
+    // Sets the value indicating whether click tolerance is enabled. This method must
+    // be called on the MCT. Use QueuedTask.Run.
+    public void SetEnableClickTolerance(bool enable);
+    // Sets a value indicating whether to keep invisible features selected with a new
+    // selection. This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetKeepInvisibleFeaturesSelected(bool keepInvisibleFeaturesSelected);
+    // Sets a value indicating whether to save layer and standalone table selection
+    // with maps. This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetSaveSelection(bool saveSelection);
+    // Sets the selection color. This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetSelectionColor(CIMColor color);
+    // Sets the selection fill color. Use this in conjunction with ArcGIS.Desktop.Core.SelectionOptions.SetSelectionFillIsHatched(System.Boolean)
+    // to set solid or hatched fills as appropriate. This method must be called on the
+    // MCT. Use QueuedTask.Run.
+    public void SetSelectionFillColor(CIMColor color);
+    // Sets the selection fill to be hatched or solid. Use this in conjunction with
+    // ArcGIS.Desktop.Core.SelectionOptions.SetSelectionFillColor(ArcGIS.Core.CIM.CIMColor).
+    // This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetSelectionFillIsHatched(bool isHhatched);
+    // Sets the search tolerance in device units. This method must be called on the
+    // MCT. Use QueuedTask.Run.
+    public void SetSelectionTolerance(int tolerance);
+    // Sets a value indicating whether to display the Selection Chip, when coincident
+    // or overlapping features are selected. This method must be called on the MCT.
+    // Use QueuedTask.Run.
+    public void SetShowSelectionChip(bool showSelectionChip);
+    // Sets a value indicating whether to display the selection graphic during selection.
+    // This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetShowSelectionGraphic(bool showSelectionGraphic);
+  }
+```
+
+Example:
+
+```cs
+      var options = ApplicationOptions.SelectionOptions;
+
+      QueuedTask.Run(() =>
+      {
+        var defaultColor = options.DefaultSelectionColor;
+
+        var color = options.SelectionColor as CIMRGBColor;
+        options.SetSelectionColor(ColorFactory.Instance.CreateRGBColor(255, 0, 0));
+
+
+        var defaultFill = options.DefaultSelectionFillColor;
+        var fill = options.SelectionFillColor;
+        var isHatched = options.IsSelectionFillHatched;
+        options.SetSelectionFillColor(ColorFactory.Instance.CreateRGBColor(100, 100, 0));
+        if (!isHatched)
+          options.SetSelectionFillIsHatched(true);
+
+        var showSelectionChip = options.ShowSelectionChip;
+        options.SetShowSelectionChip(!showSelectionChip);
+
+        var showSelectionGraphic = options.ShowSelectionGraphic;
+        options.SetShowSelectionGraphic(!showSelectionGraphic);
+
+        var saveSelection = options.SaveSelection;
+        options.SetSaveSelection(!saveSelection);
+
+        var defaultTol = options.DefaultSelectionTolerance;
+        var tol = options.SelectionTolerance;
+        options.SetSelectionTolerance(2 * defaultTol);
+
+        // extension methods available 
+        var selMethod = options.SelectionMethod;
+        options.SetSelectionMethod(SelectionMethod.Contains);
+
+        var combMethod = options.CombinationMethod;
+        options.SetCombinationMethod(SelectionCombinationMethod.Add);
+
+       
+        // note that the following SelectionCombinationMethod is not supported
+        //options.SetCombinationMethod(SelectionCombinationMethod.XOR);
+      });
+```

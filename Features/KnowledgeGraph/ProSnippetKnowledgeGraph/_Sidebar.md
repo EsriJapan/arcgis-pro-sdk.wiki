@@ -20,6 +20,7 @@
 * [Get Data Model Identifier Info](ProSnippets-KnowledgeGraph#get-data-model-identifier-info)<br>
 * [Get Data Model MetaEntityTypes/Provenance](ProSnippets-KnowledgeGraph#get-data-model-metaentitytypesprovenance)<br>
 * [Get Whether KG Supports Provenance](ProSnippets-KnowledgeGraph#get-whether-kg-supports-provenance)<br>
+* [Get Whether KG Supports Provenance using KnowledgeGraphPropertyInfo](ProSnippets-KnowledgeGraph#get-whether-kg-supports-provenance-using-knowledgegraphpropertyinfo)<br>
 * [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
 * [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
 * [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
@@ -74,4 +75,38 @@
 
 * [Get the ID Set of a KG layer](ProSnippets-KnowledgeGraph#get-the-id-set-of-a-kg-layer)<br>
 * [Create an ID set from a SelectionSet](ProSnippets-KnowledgeGraph#create-an-id-set-from-a-selectionset)<br>
+
+#### [Root Nodes](ProSnippets-KnowledgeGraph#root-nodes)
+
+* [Toggle Root Node Display](ProSnippets-KnowledgeGraph#toggle-root-node-display)<br>
+* [Get records that are set as Root Nodes](ProSnippets-KnowledgeGraph#get-records-that-are-set-as-root-nodes)<br>
+* [Assign a set of records as Root Nodes](ProSnippets-KnowledgeGraph#assign-a-set-of-records-as-root-nodes)<br>
+* [Assign a selection as Root Nodes](ProSnippets-KnowledgeGraph#assign-a-selection-as-root-nodes)<br>
+* [Select the records that are Root Node](ProSnippets-KnowledgeGraph#select-the-records-that-are-root-node)<br>
+* [Define and select a set of records as Root Nodes](ProSnippets-KnowledgeGraph#define-and-select-a-set-of-records-as-root-nodes)<br>
+* [Clear Root Nodes](ProSnippets-KnowledgeGraph#clear-root-nodes)<br>
+
+#### [Editing](ProSnippets-KnowledgeGraph#editing)
+
+* [Create a new Entity](ProSnippets-KnowledgeGraph#create-a-new-entity)<br>
+* [Create a new Relationship from Existing Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-from-existing-entities-1)<br>
+* [Create a new Relationship from Existing Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-from-existing-entities-2)<br>
+* [Create a new Relationship and New Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-1)<br>
+* [Create a new Relationship and New Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-2)<br>
+* [Create a Provenance Record](ProSnippets-KnowledgeGraph#create-a-provenance-record)<br>
+* [Create a Document Record](ProSnippets-KnowledgeGraph#create-a-document-record)<br>
+* [Modify an Entity and Relationship record](ProSnippets-KnowledgeGraph#modify-an-entity-and-relationship-record)<br>
+* [Delete an Entity record](ProSnippets-KnowledgeGraph#delete-an-entity-record)<br>
+* [Delete a Relationship record 1](ProSnippets-KnowledgeGraph#delete-a-relationship-record-1)<br>
+* [Delete a Relationship record 2](ProSnippets-KnowledgeGraph#delete-a-relationship-record-2)<br>
+
+#### [Schema Edits](ProSnippets-KnowledgeGraph#schema-edits)
+
+* [Create Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#create-entity-and-relationship-types-with-schemabuilder)<br>
+* [Delete Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-entity-and-relationship-types-with-schemabuilder)<br>
+* [Modify Entity and Relationship Type Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#modify-entity-and-relationship-type-schemas-with-schemabuilder)<br>
+* [Create Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-attribute-indexes-on-kg-schemas-with-schemabuilder)<br>
+* [Delete Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-attribute-indexes-on-kg-schemas-with-schemabuilder)<br>
+* [Create Domain and Field Definition on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-domain-and-field-definition-on-kg-schemas-with-schemabuilder)<br>
+* [Delete Domain on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-domain-on-kg-schemas-with-schemabuilder)<br>
 

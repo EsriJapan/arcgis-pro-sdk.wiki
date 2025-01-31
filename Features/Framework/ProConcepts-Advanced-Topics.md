@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          04/04/2024 
-ArcGIS Pro:    3.3  
+Date:          10/06/2024 
+ArcGIS Pro:    3.4  
 Visual Studio: 2022 
 ```
 
@@ -136,7 +136,7 @@ ArcGIS Pro framework will detect and load add-ins from "well-known" folders and 
  1. Current user well-known folders. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys-1)
  1. Default folder
 
-Add-ins within a given well-known folder are loaded in alphabetical order determined by their id.
+Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
 
 #### 1. Configurations defined well-known folders
 

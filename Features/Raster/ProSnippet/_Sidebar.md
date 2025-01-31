@@ -12,3 +12,7 @@
 * [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>
 * [Calculate Raster statistics](ProSnippets-Raster#calculate-raster-statistics)<br>
 
+#### [Raster and Imagery Options](ProSnippets-Raster#raster-and-imagery-options)
+
+* [Get/Set Raster and Imagery Options](ProSnippets-Raster#getset-raster-and-imagery-options)<br>
+

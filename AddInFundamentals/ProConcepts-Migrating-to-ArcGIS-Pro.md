@@ -8,8 +8,8 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          04/04/2024 
-    ArcGIS Pro:    3.3  
+    Date:          10/06/2024 
+    ArcGIS Pro:    3.4
     Visual Studio: 2022
 ```
 
@@ -428,15 +428,15 @@ ArcGIS Pro SDK には、カスタム UI で使用できる多数のスタイル�
 
 <!--
 * [ProGuide Style Guide](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-style-guide) – This ProGuide provides styling considerations for each of the different WPF UI controls.
-* [Esri Brushes](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) – This page lists the Esri XAML brushes.
-* [Esri Colors](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) – This page lists the Esri XAML colors.
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) – This page lists the Esri XAML brushes.
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) – This page lists the Esri XAML colors.
 * [ProGuide – Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – This ProGuide provides a walk-through of custom styling to support both light and dark themes.
 * [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.
 
 -->
 * [ProGuide: Style Guide](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-style-guide) – この ProGuide では、異なる WPF UI コントロールのそれぞれのスタイリングに関する考慮事項を説明しています。
-* [Esri Brushes](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) – このページでは、Esri XAML ブラシの一覧を表示します。
-* [Esri Colors](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) – このページでは、 Esri XAML カラーの一覧を表示します。
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) – このページでは、Esri XAML ブラシの一覧を表示します。
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) – このページでは、 Esri XAML カラーの一覧を表示します。
 * [ProGuide: Applying Custom Styles](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – この ProGuide では、ライトとダークの両方のテーマをサポートするカスタム スタイリングのウォークスルーを提供しています。
 * [Custom Styling コミュニティ サンプル](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – このコミュニティ サンプルでは、ライトとダークの両方のテーマをサポートするようにスタイリングされたカスタム ArcGIS Pro ユーザー コントロールを備えたドックペインを提供しています。
 

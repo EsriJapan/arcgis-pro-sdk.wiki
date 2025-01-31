@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -36,6 +36,7 @@ Visual Studio: 2022
 * [Related reports](#related-reports)
 * [Supplemental pages](#supplemental-pages)
 * [A complete, working example](#a-complete-working-example)
+* [Report Options](#report-options)
 
 ## Report class
 
@@ -110,7 +111,7 @@ Report report = reportProjItem.GetReport();
 ReportDataSource dataSource = report.DataSource;
 ```
 
-To create a ReportDatasource, use one of two available constructors. The first constructor requires: a MapMember, an optional string definition query for features selection in the MapMember (pass an empty string if there is no definition query), a boolean that specifies if the existing selection (on the map member) should be used, and a collection of [CIMReportFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16932.html) to include in the Report. The map member should point to either a standalone table or a feature layer.
+To create a ReportDatasource, use one of two available constructors. The first constructor requires: a MapMember, an optional string definition query for features selection in the MapMember (pass an empty string if there is no definition query), and a collection of [CIMReportFields](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16932.html) to include in the Report. The map member should point to either a standalone table or a feature layer.
 
 ```C#
 //Get the MapMember whose datasource you want to use for the report
@@ -124,7 +125,7 @@ var listOfFields = new List<CIMReportField>
   new CIMReportField{Name = "ELEVATION"}
 };
 //Create the ReportDatasource using the MapMember, list of fields...
-var reportDataSource = new ReportDataSource(featureLayerToUse, "", false, listOfFields);
+var reportDataSource = new ReportDataSource(featureLayerToUse, "", listOfFields);
 ```
 
 The second constructor is similar, but takes a [CIMDataConnection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic943.html) instead of a standalone table or feature layer map member. In this example, a CIMDataConnection is defined for a feature class "NewCities" within a local file geodatabase "TestingReports.gdb".
@@ -620,8 +621,8 @@ To export a report to a pdf format, use [Report.ExportToPDF](https://pro.arcgis.
 
  //Create PDF format with appropriate settings
  var pdfFormat = new PDFFormat() {
-    Resolution = 300;
-    OutputFileName = Path.Combine(Project.Current.HomeFolderPath, report.Name)
+    Resolution = 300,
+    OutputFileName = Path.Combine(Project.Current.HomeFolderPath)
  };
 
  //Define Export Options
@@ -682,3 +683,32 @@ Supplemental pages are also by-ref. Any updates made to the underlying layouts w
 
 A complete working example of creating a report from a data source and then modifying it to include new attribute fields is provided in this sample:
 [CreateReport](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)
+
+## Report Options
+
+Report options corresponding to the report options on the Pro options UI are available in the API via the static ApplicationOptions.ReportOptions property - refer to [ProConcepts Content - ApplicationOptions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#application-options) for more information. The available options include:
+
+```cs
+//Gets and sets the application report options.
+public class ReportOptions
+{
+  // Gets and sets the default path for the location of the custom template paths.
+  public string ReportCustomTemplatePath { get; set; }
+  // Gets and sets if all pages of the report are previewed.
+  public bool PreviewAllPages { get; set; }
+  // Gets and sets the number of preview pages in a report.
+  public int NumberOfPreviewPages { get; set; }
+}
+```
+
+Example:
+
+```cs
+  //toggle/switch option values
+  var options = ApplicationOptions.ReportOptions;
+
+  options.PreviewAllPages = false;
+  options.NumberOfPreviewPages = 25;
+
+  options.ReportCustomTemplatePath  = @"c:\temp";
+```

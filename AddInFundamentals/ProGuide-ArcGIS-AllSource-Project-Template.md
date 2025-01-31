@@ -3,14 +3,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
 **Overview** 
 
-At release 3.3, the ArcGIS Pro SDK for .NET provides a new project template for creating a module add-in for [ArcGIS AllSource](https://www.esri.com/en-us/arcgis/products/arcgis-allsource/overview).  This guide will walk you through the steps to create a new module add-in project for ArcGIS AllSource using this new project template.
+As of release 3.3, the ArcGIS Pro SDK for .NET provides a project template for creating a module add-in for [ArcGIS AllSource](https://www.esri.com/en-us/arcgis/products/arcgis-allsource/overview).  This guide will walk you through the steps to create a new module add-in project for ArcGIS AllSource using this new project template.
 
 Note: Configurations are **not** supported with ArcGIS AllSource.
 
@@ -23,7 +23,7 @@ Note: Configurations are **not** supported with ArcGIS AllSource.
 
 **Prerequisite:** 
 
-Before you can build an ArcGIS AllSource add-in, you must have ArcGIS AllSource 1.2+ installed along with the corresponding version of the ArcGIS Pro SDK on your development machine (currently at version 3.3). For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).  
+Before you can build an ArcGIS AllSource add-in, you must have ArcGIS AllSource 1.2+ installed along with the corresponding version of the ArcGIS Pro SDK on your development machine (version 3.3+). For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).  
 
 **Step 1**
 
@@ -71,11 +71,9 @@ The prerequisites for these steps are the same as for [creating a new ArcGIS All
 
 **Either convert an existing ArcGIS Pro Add-in project into an AllSource Add-in project**
 
-In your ArcGIS Pro Add-in Project open the 'config.daml' file, and add the 'product' attribute to the AddInInfo tag if it is missing. Set the 'product' attribute value to 'AllSource'. Change the desktopVersion attribute to be the minimum AllSource release version that you want to support.  For example, to support AllSource v1.2, you would set the desktopVersion attribute value to 1.2.  Configurations **cannot** be converted to use ArcGIS AllSource. Add-ins only.
+As of release 3.3, a 'product' attribute, with a value of "ArcGISPro", was added to the`<AddInInfo  />` element in the Config.daml by the SDK addin project template and with a value of "ArcGISAllSource" for AllSource addins (by the AllSource addin project template). This attribute is _optional_ for ArcGIS Pro Add-ins so if it is not present (as will be the case for **_all_** addins made prior to 3.3) then a value of "ArcGISPro" is always assumed. An AllSource Add-in, however, must **always have** a product attribute with a `product="ArcGISAllSource"` value assigned. As AllSource uses a different versioning scheme to Pro, the `desktopVersion` attribute must also be changed to reflect the correct version of AllSource being targeted.
 
-Note: Starting at release 3.3, ArcGIS Pro Add-ins made with the Pro SDK will have a new 'product' attribute, with a value of "ArcGISPro", that has been added to their `<AddInInfo  />` element at the top of the Config.daml. This attribute is _optional_ for ArcGIS Pro Add-ins so if it is not present (as will be the case for **_all_** addins made prior to 3.3) then a value of "ArcGISPro" is always assumed. This attribute does not need to be added unless you want to change an Add-in to use AllSource. An AllSource Add-in must **always have** a product="ArcGISAllSource" attribute.
-
-For example to change this ArcGIS Pro Add-in Config.daml file to use AllSource:
+For example, to change the Config.daml of these Pro addins to use AllSource....:
 
 ```xml
 <AddInInfo id="{f..1}" version="1.0" 
@@ -91,7 +89,7 @@ For example to change this ArcGIS Pro Add-in Config.daml file to use AllSource:
 </AddInInfo>
 ```
 
-Change _both_ the **desktopVersion** _and_ the **product** attribute. If the product attribute is missing from `<AddInInfo  />` then you must add one:
+Add the `product="ArcGISAllSource"` attribute to the `<AddInInfo ... />` element (or change its value from "ArcGISPro" if there is one there already) **_and_** change the `desktopVersion` attribute to target the desired version of AllSource - v1.2 in this case, i.e. `desktopVersion="1.2"`. 
 
 ```xml
 <AddInInfo id="{f..1}" version="1.0" 
@@ -100,11 +98,13 @@ Change _both_ the **desktopVersion** _and_ the **product** attribute. If the pro
 </AddInInfo>
 ```
 
-Note: AllSource has a different product versioning scheme than Pro, hence the need to always change the `desktopVersion`. Current AllSource versioning at the time of the Pro 3.3 release is AllSource version 1.2.
+After changing the Confog.daml, change the project references in Visual Studio to point to the AllSource product (or back to the ArcGIS Pro product depending on whether you are switching _to_ or _from_ AllSource). Simply right-click on the project in the Solution Explorer and select the ArcGIS Pro SDK 'Pro Fix References' tool. It works for both AllSource and Pro projects. This tool reads the "product" attribute. If the product attribute is set to "ArcGISAllSource", it fixes the references to point to AllSource. If the product attribute is missing or is set to "ArcGISPro", it fixes the references to point to Pro. You can install it as part of the [ArcGIS Pro SDK for .NET utilities](wiki#arcgis-pro-sdk-for-net-utilities) .vsix.
 
-**Or convert an existing AllSource Add-in project into an ArcGIS Pro Add-in project**
+To check that the conversion was successful, compile and rebuild the project and validate the output.
 
-Perform the Config.daml update steps above in reverse. You can either change the product attribute back to "ArcGISPro" or delete it entirely. Make sure to change the `desktopVersion` back to the relevant Pro version. In this case, the desktopVersion is changed back to 3.3:
+**To convert an AllSource Add-in back to an ArcGIS Pro Add-in**
+
+Perform the Config.daml update and 'Pro Fix References' steps above in reverse. In the Config.daml, either change the product attribute back to "ArcGISPro" or delete it entirely. Change the `desktopVersion` back to the relevant Pro version. Then run the ArcGIS Pro SDK 'Pro Fix References' tool.
 
 ```xml
 <AddInInfo id="{f..1}" version="1.0" 
@@ -114,10 +114,4 @@ Perform the Config.daml update steps above in reverse. You can either change the
 
 ```
 
-**Step 2**
-
-You must also change the project references to point to the AllSource product (or back to the ArcGIS Pro product depending on whether you are switching _to_ or _from_ AllSource). Right-click on the project in the Solution Explorer and select the ArcGIS Pro SDK 'Pro Fix References' tool.  This tool fixes the references for both AllSource and Pro projects. You can install it as part of the [ArcGIS Pro SDK for .NET utilities](wiki#arcgis-pro-sdk-for-net-utilities) .vsix.
-
-**Step 3**
-
-To check that the conversion was successful, compile and rebuild the project and validate the output.
+Compile and rebuild the project and validate the output.

@@ -3,14 +3,14 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
 The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
 
-Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources.
+Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources. Please refer to [Manage Add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm) in the Pro application help for more information on the add-in manager.
 
 ## HKey Local Machine
 
@@ -106,7 +106,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Add-in folders have been added: `C:\Data\AddinFolder1` and `C:\Data\AddinFolder2`
 
-<div><span title="Add-in Folders Registry Key"><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/Reference/AddInFoldersRegKey.png"></span></div>
+<div><span title="Add-in Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/AddInFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>

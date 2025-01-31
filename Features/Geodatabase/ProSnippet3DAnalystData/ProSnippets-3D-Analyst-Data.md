@@ -4,10 +4,10 @@ Language:              C#
 Subject:               3DAnalystData  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -636,7 +636,7 @@ using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoi
   }
 }
 
-// search within an extent and limited to specific classsification codes
+// search within an extent and limited to specific classification codes
 pointFilter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
 pointFilter.FilterGeometry = envelope;
 pointFilter.ClassCodes = new List<int> { 4, 5 };
@@ -650,7 +650,41 @@ using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoi
     }
   }
 }
-// 
+
+```
+  
+### Search using pre initialized arrays
+```cs
+// search all points
+using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoints(null))
+{
+  int count;
+  Coordinate3D[] lasPointsRetrieved = new Coordinate3D[10000];
+  while (ptCursor.MoveNextArray(lasPointsRetrieved, null, null, null, out count))
+  {
+    var points = lasPointsRetrieved.ToList();
+  
+    // ...
+  }
+}
+
+// search within an extent
+// use MoveNextArray retrieving coordinates, fileIndex and pointIds
+ArcGIS.Core.Data.Analyst3D.LasPointFilter filter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
+filter.FilterGeometry = envelope;
+using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoints(filter))
+{
+  int count;
+  Coordinate3D[] lasPointsRetrieved = new Coordinate3D[50000];
+  int[] fileIndexes = new int[50000];
+  double[] pointIds = new double[50000];
+  while (ptCursor.MoveNextArray(lasPointsRetrieved, null, fileIndexes, pointIds, out count))
+  {
+    var points = lasPointsRetrieved.ToList();
+
+  }
+}
+
 ```
   
 

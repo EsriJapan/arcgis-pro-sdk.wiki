@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -40,7 +40,7 @@ Visual Studio: 2022
  * [TableControl](#tablecontrol)
  * [MapView Graphic Overlay](#mapView-graphic-overlay)
  * [MapView Overlay Control](#mapview-overlay-control)
-
+ * [Table Options](#table-options)
 
 ## MapView
 A project can contain multiple maps, either 2D or 3D, and each defines the collection of layers that make up that map. A map view is simply a view of a map. Map views are the primary interface used to display, navigate, select, identify, and edit data in a 2D or 3D map. The [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html) class provides properties and methods to navigate and interact with layers in the map. The map being visualized in the view can be accessed via the Map property.  
@@ -888,3 +888,84 @@ The MapViewOverlayControl object should be held in a member variable if access i
 [Sample: ScribbleControl_ArcGISPro](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ScribbleControl_ArcGISPro)
 
 [ProSnippet: MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)  
+
+## Table Options
+
+Table options corresponding to the table options on the Pro options UI are available in the API via the static ApplicationOptions.TableOptions property - refer to [ProConcepts Content - ApplicationOptions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#application-options) 
+for more information. The available options include:
+
+```cs
+  // Gets and sets the application table options.
+  public class TableOptions
+  {
+    // Gets and sets whether the "Click to add new row" option is hidden for feature
+    // class tables.
+    public bool HideAddNewRow { get; set; }
+    // Gets and sets whether selection color overrides are honored.
+    public bool HonorSelectionColorOverrides { get; set; }
+    // Gets the default highlight color.
+    public CIMColor DefaultHighlightColor { get; }
+    // Gets the highlight color.
+    public CIMColor HighlightColor { get; }
+    // Get the default font name.
+    public string DefaultFontName { get; }
+    // Gets the default font size.
+    public double DefaultFontSize { get; }
+    // Gets and sets the font name.
+    public string FontName { get; set; }
+    // Gets and sets the font size.
+    public double FontSize { get; set; }
+    // Gets and sets the column header height type
+    public TableRowHeightType ColumnHeaderHeightType { get; set; }
+    // Gets and sets the row height type.
+    public TableRowHeightType RowHeightType { get; set; }
+    // Gets and sets if the mapview is to be activated after using Flash, Pan or Zoom
+    // from the table.
+    public bool ActivateMapViewAfterOperations { get; set; }
+
+    // Determines if a specified font name is valid for use in the TableOptions.
+    public bool IsValidFontName(string fontName);
+    // Determines if a specified font size is valid for use in the TableOptions.
+    public bool IsValidFontSize(double fontSize);
+    // Sets the highlight color. This method must be called on the MCT. Use QueuedTask.Run.
+    public void SetHighlightColor(CIMColor highlightColor);
+  }
+```
+
+Example:
+
+```cs
+      var options = ApplicationOptions.TableOptions;
+
+      var hideAddNewRow = options.HideAddNewRow;
+      options.HideAddNewRow = !hideAddNewRow;
+
+      var overrides = options.HonorSelectionColorOverrides;
+      options.HonorSelectionColorOverrides = !overrides;
+
+      var activateMapView = options.ActivateMapViewAfterOperations;
+      options.ActivateMapViewAfterOperations = !activateMapView;
+
+      var defaultFontTName = options.DefaultFontName;
+      var fontName = options.FontName;
+      if (options.IsValidFontName("Arial"))
+        options.FontName = "Arial";
+
+      var defaultFontSize = options.DefaultFontSize;
+      var fontSize = options.FontSize;
+      if (options.IsValidFontSize(10))
+        options.FontSize = 10;
+
+      var heightType = options.ColumnHeaderHeightType;
+      options.ColumnHeaderHeightType = TableRowHeightType.Double;
+
+      var rowHeightType = options.RowHeightType;
+      options.RowHeightType = TableRowHeightType.Single;
+
+      var defaultColor = options.DefaultHighlightColor;
+      var color = options.HighlightColor;
+      QueuedTask.Run(() =>
+      {
+        options.SetHighlightColor(ColorFactory.Instance.CreateRGBColor(0, 0, 255));
+      });
+```

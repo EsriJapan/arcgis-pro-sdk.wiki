@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -91,7 +91,7 @@ In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navi
   </insertModule>
 </modules>
 ```
-3. Build and run the Add-in and the result should look like this:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by Reference DAML changes](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand1.png)
+3. Build and run the Add-in and the result should look like this:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by Reference DAML changes](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand1.png)
 
 ### Reusing ArcGIS Pro Commands in your Add-in Ribbon UI in Code-Behind
 The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element's code-behind in your Add-in tab.  This capability allows you to create your own button images and/or supplement the 'reused' ArcGIS Pro command's code-behind.  You can use the ArcGIS Pro Framework’s **“GetPlugInWrapper”** method which be default returns and object that implements IPlugInWrapper, however, if that element is a command the returned objects will also implement the ICommand interface.  Once you get a hold of the ICommand interface you are then able to utilize the Command’s “Execute” and “CanExecute” functionality.
@@ -136,7 +136,7 @@ protected override void OnClick()
 
 ```
 
-6. Build and run the Add-in and the result should look like this and show the Create Bookmark dialog first:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by using existing code-behind](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand2.png)
+6. Build and run the Add-in and the result should look like this and show the Create Bookmark dialog first:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by using existing code-behind](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand2.png)
 7. After the "Borrowed code-behind" completes (after closing the Create Bookmark dialog) the add-on function will start running popping up the message box with the `Here is my own optional add-on functionality` string displayed.
 
 ### Reusing ArcGIS Pro Commands in MVVM
@@ -177,7 +177,7 @@ public ICommand CmdCreateBookmark =>
 
 5. Make sure the button reference  to open the dockpane is added into the `ReusingProCommands_Group1` group.
 6. Build and run the Add-in.
-7. Show your dockpane and click the "Create Bookmark" button. The result should look like this: ![Reusing ArcGIS Pro Commands in MVVM](https://Arcgis.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand3.png)
+7. Show your dockpane and click the "Create Bookmark" button. The result should look like this: ![Reusing ArcGIS Pro Commands in MVVM](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand3.png)
 
 ### Reusing ArcGIS Pro Commands in MVVM with code-behind customization
 

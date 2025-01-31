@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -717,7 +717,9 @@ Retrieve specific elements from the LAS dataset using the [GetPointByID](https:/
 
 **Using a Filter**
 
-Search the `LasDataset` for points using the [SearchPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17703.html) method which returns a cursor of points: a [LasPointCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17757.html); Use the LasPointCursor to iterate through (and retrieve) the individual `LasPoint` objects. The `SearchPoints` method uses a [LasPointFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17764.html) object to allow you to define a set of parameters to refine the search.  Pass `null` to retrieve all points or create a `LasPointFilter` with a [FilterGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17768.html) to search (for points) in a specific area.  You can further refine the search by specifying a set of classification codes or return values via the [ClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17767.html) and/or [Returns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17771.html) properties.  You can also filter by the point classification flags if desired. 
+Search the `LasDataset` for points using the [SearchPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17703.html) method which returns a [LasPointCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17757.html). The `SearchPoints` method uses a [LasPointFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17764.html) object to allow you to define a set of parameters to refine the search.  Pass `null` to retrieve all points or create a `LasPointFilter` with a [FilterGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17768.html) to search (for points) in a specific area.  You can further refine the search by specifying a set of classification codes or return values via the [ClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17767.html) and/or [Returns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17771.html) properties.  You can also filter by the point classification flags if desired. 
+
+Iterate through the `LasPointCursor` and retrieve the individual `LasPoint` objects with the [MoveNext](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17759.html).  Alternatively if you are processing large numbers of results and interested in only the coordinates or file index and point ID identifiers, use the [MoveNextArray](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27829.html) method with pre-initialized arrays to gain faster performance.   You cannot mix using MoveNext and MoveNextArray within the same search result. 
 
 Here are a few snippets illustrating SearchPoints with different LasPointFilter options: 
 
@@ -764,6 +766,43 @@ Here are a few snippets illustrating SearchPoints with different LasPointFilter 
       {
 
       } 
+    }
+  }
+```
+
+And examples using the `MoveNextArray` method.
+
+
+```cs
+  // search all points and process with a set size of array retrieving only coordinates
+  using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoints(null))
+  {
+    int count;
+    Coordinate3D[] lasPointsRetrieved = new Coordinate3D[10000];
+    while (ptCursor.MoveNextArray(lasPointsRetrieved, null, null, null, out count))
+    {
+      var points = lasPointsRetrieved.ToList();
+      
+      // ...
+    }
+  }
+```
+
+```cs
+  // search within an extent
+  // use MoveNextArray retrieving coordinates, fileIndex and pointIds
+  ArcGIS.Core.Data.Analyst3D.LasPointFilter pointFilter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
+  pointFilter.FilterGeometry = envelope;
+  using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDataset.SearchPoints(pointFilter))
+  {
+    int count;
+    Coordinate3D[] lasPointsRetrieved = new Coordinate3D[50000];
+    int[] fileIndexes = new int[50000];
+    double[] pointIds = new double[50000];
+    while (ptCursor.MoveNextArray(lasPointsRetrieved, null, fileIndexes, pointIds, out count))
+    {
+      var points = lasPointsRetrieved.ToList();
+
     }
   }
 ```

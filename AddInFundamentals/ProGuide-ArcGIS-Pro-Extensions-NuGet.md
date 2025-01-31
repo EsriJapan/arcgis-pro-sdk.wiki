@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 #### ArcGIS Pro Extensions30 NuGet
@@ -57,16 +57,16 @@ ArcGIS Pro Extensions30 NuGetには、ArcGIS Pro バージョン 3.0 以降で�
 ### 要件
 
 <!--
-The ArcGIS Pro Extensions30 NuGet will only work with the NuGet Package Management format setting in Visual Studio must be `PackageReference`.  
+The ArcGIS Pro Extensions30 NuGet will only work with the `PackageReference` NuGet Package Management format setting in Visual Studio.   
 -->
-ArcGIS Pro Extensions30 NuGetは、Visual Studio の NuGet パッケージ管理形式の設定が `PackageReference` である場合のみ動作するようになります。
+ArcGIS Pro Extensions30 NuGetは、Visual Studio の `PackageReference` NuGet パッケージ管理形式の設定である場合のみ動作するようになります。
 
 <!--
 The NuGet Package Management format in Visual Studio needs to be `PackageReference` in order for the ArcGIS Pro Assemblies in the NuGet to be included correctly as references in your add-in or configuration project (the default is `Packages.config` which is incorrect). Within Visual Studio Select "Tools-&gt;Options-&gt;NuGet Package Manager-&gt;General" and change the Default package management format to `PackageReference`:
 -->
 NuGetのArcGIS Proアセンブリをアドインまたは構成プロジェクトの参照として正しく含めるには、Visual StudioのNuGetパッケージ管理形式を `PackageReference` にする必要があります（デフォルトは `Packages.config` です）。 Visual Studio内で "ツール-&gt;オプション-&gt;NuGet パッケージ マネージャ-&gt;全般"を選択し、既定のパッケージ管理形式を `PackageReference` に変更します。
 
-![PackageReference](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
+![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 
 <!--
 This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the NuGet assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the NuGet assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default NuGet behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
@@ -103,7 +103,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 1. In the Options dialog, under NuGet Package Manager, select PackageReference from the drop-down for "Default Package Reference Format".  Click OK to dismiss the Options dialog. 
 -->
 4. [オプション] ダイアログの [NuGet パッケージ マネージャー]で、[既定のパッケージ管理形式] のドロップダウンから [PackageReference] を選択します。 [OK] をクリックして、[オプション] ダイアログを閉じます。
-     ![PackageReferences.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageReferences.png "Package References")
+     ![PackageReferences.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageReferences.png "Package References")
 
 <!--
 1. Right click the project node and select "Manage NuGet Packages.." from the context menu.
@@ -124,7 +124,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 1. Type "ArcGIS Pro Extensions30" in the Search text box.
 -->
 8. [検索] テキストボックスに「ArcGIS Pro Extensions30」と入力します。
-    ![SearchNuGetGallery.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/SearchNuGetGallery.png "Search NuGet")
+    ![SearchNuGetGallery.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/SearchNuGetGallery.png "Search NuGet")
 
 <!--
 1. Select the Esri.ArcGISPro.Extensions30 NuGet package.
@@ -135,7 +135,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 1. Confirm that the version drop down lists the "Latest Stable xxxx" version.  Click the Install button.
 -->
 10. バージョン ドロップダウンに「最新の安定板 xxxx」バージョンが表示されていることを確認します。 [インストール] ボタンをクリックします。
-    ![LatestStable.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/LatestStable.png "Latest Stable") 
+    ![LatestStable.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/LatestStable.png "Latest Stable") 
 
 <!--
 1. View the License Agreement and click 'I Accept' assuming you want to complete the download and installation of the ArcGIS Pro Extensions30.
@@ -151,7 +151,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 1. In your Solution Explorer in Visual Studio, expand the Dependencies > Packages node.  Notice that the Esri.ArcGISPro.Extensions is now listed as a **NuGet reference**.  
 -->
 13. Visual Studioのソリューション エクスプローラーで、[依存関係] > [パッケージ] ノードを展開します。 Esri.ArcGISPro.Extensionsが **NuGet参照** としてリストされていることに注意してください。
-   <img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
+   <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
 <!--
 1. Compile your Add-in or Configuration project. The compilation will now use the ArcGIS Pro Extensions30 NuGet. 
   **Note:** if, after adding the NuGet, you do **not** see a package reference but instead see a `packages.config` has been added to the project as well as copies of the ArcGIS Pro API assemblies check your NuGet Package Manager default package format (as explained in Step 4 and in the Requirements section above). Make sure the default package format is set to `PackageReference`. 
@@ -216,7 +216,7 @@ There are a few benefits to using a NuGet package reference over file-based refe
      *  If you build an add-in or configuration project without ArcGIS Pro installed, you will get a warning that ArcGIS.Desktop.Framework.xsd schema is not found. This is the schema that is used for the Config.daml file included in the add-in and configuration project. This should not affect the compilation process.    
      -->
      * ArcGIS Proをインストールせずにアドインまたは構成プロジェクトをビルドすると、ArcGIS.Desktop.Framework.xsdスキーマが見つからないという警告が表示されます。これは、アドインおよび構成プロジェクトに含まれるConfig.damlファイルに使用されるスキーマです。これはコンパイルプロセスに影響を与えるものではありません。
-          <img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/schemawarning.png"> 
+          <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/schemawarning.png"> 
 <!--
 * **Build add-ins easily against different versions of ArcGIS Pro**:  Assuming that, over time, multiple versions of the ArcGIS Pro Extensions30 NuGet become available, the NuGet package manager in Visual Studio makes switching between different versions of the NuGet easy to accomplish. On the "Manage NuGet Packages for Solution..." tab select the ArcGIS Pro Extensions30 NuGet and toggle between available versions using the "**Version:**" combo on the tab.
 -->

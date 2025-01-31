@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:         05/19/2022
-ArcGIS Pro:    3.3
+ArcGIS Pro:    3.4
 Visual Studio: 2022  
 ```  
   
@@ -444,7 +444,21 @@ Elements are created using the `CreateElement()` factory methods on the `Utility
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/element-class-diagram.png "Element class diagram")
 
-If an Element object represents an edge and is being used as input for a trace, the `PercentAlongEdge` property can be used to specify the exact starting point along the edge (0.5 represents a starting point 50% along the edge, starting at the *to* junction).
+If an `Element` object represents an edge and is being used as input for a trace, the `PercentAlongEdge` property can be used to specify the exact starting point along the edge (0.5 represents a starting point 50% along the edge, starting at the *to* junction).
+
+When creating a utility network feature, you should always specify which subtype to use when creating the [row buffer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7710.html). This will ensure the row is initialized with all the expected default values for that subtype. Failure to do so may result in unexpected behavior with attribute rules, contingent values, or other configurations that expect default values for specific subtypes.  
+
+```C#
+using(RowBuffer lineRowBuffer = table.CreateRowBuffer(mediumVoltageSubtype))
+{
+  lineRowBuffer["Name"] = "Overhead Line";
+  
+  using(Row lineRow = table.CreateRow(lineRowBuffer))
+  {
+    Element lineElement = utilityNetwork.CreateElement(lineRow);
+  }
+}
+```
 
 The `ObjectID` property is only set if the `Element` is created from a `Row` or is returned from a trace.  Otherwise the property returns -1. Likewise, calling the `CreateElement` overrides that do not specify a terminal will create an `Element` object without a terminal (no default is set).
 
@@ -557,7 +571,7 @@ Certain data models make extensive use of non-spatial objects and associations. 
 
 The `TraverseAssoctions()` method in the `UtilityNetwork` class provides the information about [associations](#associations) and the field values of [elements](#element-class) involved in a traverse associations operation. It takes a set of starting [elements](#element-class) and `TraverseAssociationsDescription` object as parameters to initiate a traverse associations operation.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-description.png "Traverse associations description class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-description.png "Traverse associations description class diagram")
 
 The `TraverseAssociationsDescription` describes a direction (ascending or descending) and the depth for a traverse associations operation. The depth value determines the maximum number of hops through the association graph to traverse in a specified direction. By default, the depth is set to maximum for full traversal.
 
@@ -586,7 +600,7 @@ AdditionalFields = additionalFieldsToFetch
 
 The `TraverseAssociationsResult` class represents a collection of [associations](#associations) and the mapping between involved elements and their field name-values.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-result.png "Traverse associations result class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-result.png "Traverse associations result class diagram")
 
 ```
 // Get traverse associations result from the staring element up the depth defined in traverseAssociationsDescription

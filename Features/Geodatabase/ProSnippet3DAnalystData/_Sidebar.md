@@ -38,4 +38,5 @@
 * [Get classification codes / Returns from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-classification-codes--returns-from-a-las-dataset)<br>
 * [Access LAS Points by ID](ProSnippets-3D-Analyst-Data#access-las-points-by-id)<br>
 * [Search LAS Points](ProSnippets-3D-Analyst-Data#search-las-points)<br>
+* [Search using pre initialized arrays](ProSnippets-3D-Analyst-Data#search-using-pre-initialized-arrays)<br>
 

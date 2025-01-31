@@ -4,10 +4,10 @@ Language:              C#
 Subject:               VoxelLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -638,13 +638,11 @@ var slice2 = volume.GetSlices().First(s => s.Id == my_slice_id);
 ```cs
 //Must be on the QueuedTask.Run()
 
-// cref: ArcGIS.Desktop.Mapping.MapView.GetSelectedSlices()
-// cref: ArcGIS.Desktop.Mapping.Voxel.SliceDefinition
 var slice = MapView.Active?.GetSelectedSlices()?.FirstOrDefault();
-if (slice != null)
-{
+      if (slice != null)
+      {
 
-}
+      }
 
 ```
   

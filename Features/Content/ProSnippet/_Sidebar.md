@@ -116,4 +116,5 @@
 * [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
 * [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
 * [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
+* [Portal Project Options](ProSnippets-Content#portal-project-options)<br>
 

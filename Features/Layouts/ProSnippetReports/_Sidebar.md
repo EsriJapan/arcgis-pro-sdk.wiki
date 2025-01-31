@@ -46,3 +46,7 @@
 * [Delete Elements](ProSnippets-Reports#delete-elements)<br>
 * [Create a new field in the report](ProSnippets-Reports#create-a-new-field-in-the-report)<br>
 
+#### [Raster and Imagery Options](ProSnippets-Reports#raster-and-imagery-options)
+
+* [Get/Set Report Options](ProSnippets-Reports#getset-report-options)<br>
+

@@ -6,6 +6,12 @@ This document provides links to down-loadable material covering any of the **Arc
 -->
 このドキュメントでは、パームスプリングスとベルリンで開催された Esri Developer Summit、および Esri Federal GIS Conference で発表された ArcGIS Pro SDK for .NET のテクニカルセッションを網羅したダウンロード可能な資料へのリンクを提供します。
 
+#### 2024 Berlin
+
+##### Technical Sessions
+* [ArcGIS Pro SDK for .NET Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/ApproachesForProExtensibility.zip)
+* [Data Visualization Patterns in Pro using the Pro SDK](DataVisualizationPatternsInProUsingTheProSDK.zip)
+
 #### 2024 Palm Springs
 
 ##### Technical Sessions
@@ -27,6 +33,8 @@ This document provides links to down-loadable material covering any of the **Arc
 * [ArcGIS Pro SDK for .NET: What’s New for the Parcel Editing API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/WhatsNewForParcelEditingAPI.zip)
 
 ##### Plenary Demo  
+
+* [Persons of Interest](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/POITracking.zip)
 
 #### 2023 Palm Springs
 

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022  
 ```  
   
@@ -106,6 +106,29 @@ Note that a particular parcel feature will belong to both controller datasets, t
 
 The `Geodatabase.OpenDataset()` routine takes the name of a dataset to open. When using feature services, the name of the dataset in the feature service workspace is typically obtained from the corresponding definition object.
 
+The following code shows how to access the parcel fabric from its REST end-point:
+
+```C#
+static void Main(string[] args)
+{
+  Host.Initialize();
+
+  Uri service = new("https://myserver.esri.com/server/rest/services/myFeatureServiceName/FeatureServer");
+  ServiceConnectionProperties serviceConnectionProperties = new(service);
+  Uri portal_uri = new("https://myserver.esri.com/portal/");
+  ArcGIS.Core.SystemCore.ArcGISSignOn.Instance.SignInWithCredentials(
+    portal_uri, "admin", "adminpassword", out _, out _);
+
+  if (serviceConnectionProperties != null)
+  {
+    //connect
+    using var featService = new Geodatabase(serviceConnectionProperties);
+    ParcelFabric myFabric = featService.OpenDataset<ParcelFabric>("L0MyParcelFabric");
+    var schemaVersion = myFabric.GetDefinition().GetSchemaVersion();
+  }
+}
+```
+
 A ParcelFabric object can be obtained from a table as follows:
 
 ```C#
@@ -191,7 +214,16 @@ protected async override void OnClick()
 ```
 Hence there is a reasonable expectation that there will only be one fabric layer in the map view. Consequently the following line of code is reliable for accessing the parcel layer.
 ```C#
-var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+var myParcelFabricLayer = 
+        MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+```
+
+When the fabric layer is added to the active map view using the code above, the associated parcel layers are, by default, preconfigured with their expected role to be for parcel editing. The layers can also be added to the map with the intent that they are to be published. For publication, the layers have different requirements than for editing. For example, the layers must not have any definition queries and there cannot be repeated feature layers pointing to the same data source.
+
+To programmatically add a parcel layer for publication, the code above would be written to include a line to assign the layer creation role:
+```C#
+var lyrCreateParams = new ParcelLayerCreationParams(new Uri(path));
+lyrCreateParams.LayerCreationRole = ParcelLayerCreationRole.ParcelPublicationLayers;
 ```
 
 The parcel fabric controller dataset can be obtained from the ParcelLayer as follows:

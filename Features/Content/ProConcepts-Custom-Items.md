@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024  
-ArcGIS Pro:    3.3  
+Date:          10/06/2024  
+ArcGIS Pro:    3.4  
 Visual Studio: 2022
  ```
 ********
@@ -38,11 +38,11 @@ Custom items, however, are **not** a mechanism for extending or overriding _exis
 
 In the screenshot below, a custom item has been defined for a file content type of ".quake" and as a result, "quake content" is shown in the catalog pane whenever a ".quake" file is browsed on disk &#40;".quake" is a made-up xml file format used in the [ProjectCustomItemEarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) sample to illustrate use of custom items&#41;
 
-![Sample Custom Item](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "Sample screen shot of a custom item implementation")
+![Sample Custom Item](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "Sample screen shot of a custom item implementation")
 
 In the second screen shot, the same ".quake" file has also been added as content _to the project_. Notice that `earthquakes.quake` appears under a custom project container "Earthquakes". Adding ".quake" content to the project (to include the "Earthquakes" container) requires implementation of a custom _project_ item (which derives from the custom item base class). Custom project items (or references to their underlying file content) are persisted in the project whenever the project is saved.
 
-![Sample Project Custom Item](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item4.png "Sample screen shot of a project custom item implementation")
+![Sample Project Custom Item](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item4.png "Sample screen shot of a project custom item implementation")
 
 ### A Use Case for Custom Items
 
@@ -52,7 +52,7 @@ The combination of a *Plugin datasource* and *Custom Item* is illustrated in the
 
 ProDataReader sample:
 
-![Sample Custom Item and Plugin Datasource](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/ProDataReaderSample.png "ProDataReader a Sample Custom Item and Plugin Datasource")
+![Sample Custom Item and Plugin Datasource](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/ProDataReaderSample.png "ProDataReader a Sample Custom Item and Plugin Datasource")
 
 ### A Note for Developers
 
@@ -140,13 +140,13 @@ LargeImage and SmallImage specify the icon(s) used within catalog panes and brow
 
 Assuming the custom item shown in the above daml and code snippet is implemented, and proprietary file content with the extension `.xyz123` (from the daml `fileExtension="xyz123"` attribute) is encountered, Pro would display the file:
 
-![Basic Custom Item Sample](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item11.png "Sample screen shot of a basic custom item implementation")
+![Basic Custom Item Sample](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item11.png "Sample screen shot of a basic custom item implementation")
 
 ### Custom Item Containers
 
 *Custom Item* file content may contain data elements that need to be displayed as *children* of the file in the ArcGIS Pro Catalog TreeView. For example, a file that contains "records" where each record "is an" item or a proprietary database accessed via a connection file where the database contents are shown:
 
-![Custom Item with Children](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item12.png "Custom item with children implementation")
+![Custom Item with Children](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item12.png "Custom item with children implementation")
 
 To implement container behavior in your custom item:
  1. Override IsContainer to return **true**.
@@ -239,7 +239,7 @@ You can also specify the context menu programmatically via the `ContextMenuID ` 
 
 It is assumed that the menu "CustomItem_ProCustomItem1_ContextMenu" is defined within the add-in config.daml.
 
-![Custom Item Context Menu](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item13.png "Custom item Context Menu sample")
+![Custom Item Context Menu](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item13.png "Custom item Context Menu sample")
 
 Within your context menu items (typically buttons), use the catalog pane's `SelectedItems` property to retrieve the current (catalog) context. The selected item(s) can then be used for the desired custom action:
 
@@ -307,9 +307,9 @@ To add rename to an item context menu, we can simply use the existing out-of-box
  </menu>
 ```
 
-![Custom Item Context Menu](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item14.png "Custom item Context Menu sample")
+![Custom Item Context Menu](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item14.png "Custom item Context Menu sample")
 
-![Custom Item Context Menu](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item15.png "Custom item Context Menu sample")
+![Custom Item Context Menu](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item15.png "Custom item Context Menu sample")
 
 An item that overrides `CanRename` to return true also "picks up" built-in <F2> support for rename. The F2 key toggles the selected item node into rename mode (if CanRename = **true** ) same as if a rename context menu item had been selected.
 
@@ -436,7 +436,7 @@ If you have problems adding your custom item content to a map double check the f
 
 *Custom Project Items* are custom items that can be persisted in your ArcGIS Pro project file (same as maps, layouts, styles, toolboxes, folders, etc.).  *Custom Project Items* can also be included in Project package files and Project Templates.  To implement *Custom Project Items*, derive from the `ArcGIS.Desktop.Core.CustomProjectItemBase` base class. Custom project items also require a project item container (to hold the custom project item content). To implement a *Custom Project Item* you must also implement a *Custom Project Item Container* class. The project item container is associated with the custom project item within the config.daml. The details are provided in the following sections.
 
-![Custom Project Item Overview](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item16.png "Custom Project Item Overview")
+![Custom Project Item Overview](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/custom-item16.png "Custom Project Item Overview")
 
 ### Implementation
 

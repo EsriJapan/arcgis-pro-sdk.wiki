@@ -4,18 +4,17 @@ Language:              C#
 Subject:               3DAnalystLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-### PrSnippet Group: Layer Methods for TIN, Terrain, LasDataset
-```cs
-```
-  
+
+## Layer Methods for TIN, Terrain, LasDataset
+
 ### Retrieve layers
 ```cs
 // find the first TIN layer
@@ -757,7 +756,7 @@ using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.Sear
   }
 }
 
-// search within an extent and limited to specific classsification codes
+// search within an extent and limited to specific classification codes
 pointFilter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
 pointFilter.FilterGeometry = envelope;
 pointFilter.ClassCodes = new List<int> { 4, 5 };
@@ -772,6 +771,39 @@ using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.Sear
   }
 }
 
+```
+  
+### Search using pre initialized arrays
+```cs
+// search all points and process with a set size of array retrieving only coordinates
+using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.SearchPoints(null))
+{
+  int count;
+  Coordinate3D[] lasPointsRetrieved = new Coordinate3D[10000];
+  while (ptCursor.MoveNextArray(lasPointsRetrieved, null, null, null, out count))
+  {
+    var points = lasPointsRetrieved.ToList();
+
+    // ...
+  }
+}
+
+// search within an extent
+// use MoveNextArray retrieving coordinates, fileIndex and pointIds
+ArcGIS.Core.Data.Analyst3D.LasPointFilter filter = new ArcGIS.Core.Data.Analyst3D.LasPointFilter();
+filter.FilterGeometry = envelope;
+using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.SearchPoints(filter))
+{
+  int count;
+  Coordinate3D[] lasPointsRetrieved = new Coordinate3D[50000];
+  int[] fileIndexes = new int[50000];
+  double[] pointIds = new double[50000];
+  while (ptCursor.MoveNextArray(lasPointsRetrieved, null, fileIndexes, pointIds, out count))
+  {
+    var points = lasPointsRetrieved.ToList();
+
+  }
+}
 ```
   
 
@@ -821,8 +853,9 @@ catch (Exception ex)
 if (results != null)
 {
   bool targetIsVisibleFromObserverPoint = results.IsTargetVisibleFromObserverPoint;
-  bool targetVisibleFromVisibleLine = results.IsTargetVisibleFromVisibleLine;
-  bool targetVisibleFromInVisibleLine = results.IsTargetVisibleFromInvisibleLine;
+  //These properties are not used. They will always be false
+  // results.IsTargetVisibleFromVisibleLine;
+  // results.IsTargetVisibleFromInvisibleLine;
 
 
   if (results.VisibleLine != null)
@@ -832,6 +865,127 @@ if (results != null)
   if (results.ObstructionPoint != null)
     MapView.Active.AddOverlay(results.ObstructionPoint, obstructionPointSymbol.MakeSymbolReference());
 }
+```
+  
+
+## TIN Layer Functionalities
+
+### Get Elevation, Slope, Aspect from TIN layer at a location
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // get elevation, slope and aspect values
+  SurfaceValues values = tinLayer.GetSurfaceValues(mapPoint);
+  var elev = values.Elevation;
+  var slopeRadians = values.Slope;
+  var slopeDegrees = values.SlopeDegrees;
+  var slopePercent = values.SlopePercent;
+  var aspectRadians = values.Aspect;
+  var aspectDegrees = values.AspectDegrees;
+});
+```
+  
+### Get Z values from a TIN Layer
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  if (tinLayer.CanGetZs())
+  {
+    // get z value for a mapPoint
+    var zResult = tinLayer.GetZs(mapPoint);
+    if (zResult.Status == SurfaceZsResultStatus.Ok)
+    {
+      // cast to a mapPoint
+      var mapPointZ = zResult.Geometry as MapPoint;
+      var z = mapPointZ.Z;
+    }
+
+    // get z values for a polyline
+    zResult = tinLayer.GetZs(polyline);
+    if (zResult.Status == SurfaceZsResultStatus.Ok)
+    {
+      // cast to a Polyline
+      var polylineZ = zResult.Geometry as Polyline;
+    }
+  }
+});
+```
+  
+### Interpolate Shape
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  Geometry output = null;
+  // interpolate z values for a geometry
+  if (tinLayer.CanInterpolateShape(polyline))
+    output = tinLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+
+  if (output != null)
+  {
+    // process the output
+  }
+
+
+  // densify the shape before interpolating
+  if (tinLayer.CanInterpolateShape(polygon))
+    output = tinLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.Linear, 0.01, 0);
+
+  if (output != null)
+  {
+    // process the output
+  }
+
+});
+```
+  
+### Interpolate Shape Verticies
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate z values at the geometry vertices only
+  Geometry output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+  if (output != null)
+  {
+    // process the output
+  }
+
+  // or use a different interpolation method
+  output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear);
+});
+```
+  
+### Interpolate Z at an x,y location
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate values at the specified x,y location
+  double z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
+
+  // or use a different interpolation method
+  z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
+});
+```
+  
+### Get 3D length of multipart by interpolating heights
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate heights and calculate the sum of 3D distances between the vertices
+  double length3d = tinLayer.GetSurfaceLength(polygon, SurfaceInterpolationMethod.NaturalNeighbor);
+
+  // or use a different interpolation method
+  length3d = tinLayer.GetSurfaceLength(polyline, SurfaceInterpolationMethod.NaturalNeighborZNearest);
+
+
+  // densify the shape before interpolating
+  length3d = tinLayer.GetSurfaceLength(polygon, SurfaceInterpolationMethod.NaturalNeighbor, 0.01, 0);
+});
 ```
   
 

@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!--
@@ -24,7 +24,7 @@ Open Visual Studio and select New Project.
 -->
 Visual Studio を起動して、新規プロジェクトを選択します。
 
-![New Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewProject.png "New Project")
+![New Project](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewProject.png "New Project")
 
 **Step 2**
 
@@ -40,7 +40,7 @@ The ArcGIS Pro Module Add-in Visual Studio project item template displays. Selec
 -->
 ArcGIS Pro モジュール アドイン Visual Studio プロジェクト アイテム テンプレートが表示されます。これを選択し、名前に _ProAppModule1_ と入力します。場所を変更するか、デフォルトのままにします。[OK] をクリックします。
 
-![NewModuleAddin](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewModuleAddin.png "Module")
+![NewModuleAddin](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewModuleAddin.png "Module")
 
 **Step 4**
 
@@ -49,7 +49,7 @@ Visual Studio creates a new Visual C# or Visual Basic project for you. For the p
 -->
 Visual Studioで、新しいVisual C# またはVisual Basic プロジェクトを作成します。このドキュメントでは、Visual C# を想定していますが、手順は Visual Basic の場合もほぼ同じです。新しいプロジェクトでは以下の内容が含まれていることに気づくでしょう。
 
-![NewContent](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewContent.png "Add-in Project content")
+![NewContent](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewContent.png "Add-in Project content")
 
 
 <!--
@@ -109,7 +109,7 @@ Double-click the folder. You will see your add-in file within the folder.
 -->
 フォルダをダブルクリックします。フォルダ内にアドイン ファイルが表示されます。
 
-![guid-folder2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/guid-folder2.png "Add-in guid")
+![guid-folder2](https://Esri.github.io/arcgis-pro-sdk/images/Common/guid-folder2.png "Add-in guid")
 
 **Step 7**
 <!--
@@ -117,18 +117,18 @@ Right-click the project title within Visual Studio and select Add > New Item fro
 -->
 Visual Studio 内のプロジェクト タイトルを右クリックし、プロジェクト コンテキスト メニューから[Add] → [New Item] （日本語UI：[追加] → [新しい項目]）を選択します。
 
-![AddNewItem](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/AddNewItem.png "Add new item")
+![AddNewItem](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddNewItem.png "Add new item")
 
 <!--
 From the Visual Studio Add New Item dialog box, choose ArcGIS Pro Button from the list of available ArcGIS Pro SDK Item templates. Keep the default name Button1.cs and click OK.
 -->
 Visual Studio の新しい項目の追加 ダイアログ ボックスで、使用可能な ArcGIS Pro SDK アイテム テンプレートから ArcGIS Pro ボタン を選択します。デフォルトの名前 Button1.cs のままにして、[Add]（日本語UI：[追加]） をクリックします。
 
-![NewButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewButton.png "Item template")
+![NewButton](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewButton.png "Item template")
 
 <!--Note: If your Config.daml file is open in Visual Studio, you get the following prompt:
 
-![config-daml-warning](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/config-daml-warning.png "DAML warning")
+![config-daml-warning](https://Esri.github.io/arcgis-pro-sdk/images/Common/config-daml-warning.png "DAML warning")
 
 Click Yes or Yes to All. -->
 
@@ -164,7 +164,7 @@ Place a breakpoint in the margin of your OnClick method and run your add-in in t
 -->
 OnClick メソッドの余白にブレークポイントを設定し、Visual Studio デバッガでアドインを実行します。
 
-![Breakpoint](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/Breakpoint.png "Break point")
+![Breakpoint](https://Esri.github.io/arcgis-pro-sdk/images/Common/Breakpoint.png "Break point")
 
 **Step 11**
 
@@ -172,7 +172,7 @@ OnClick メソッドの余白にブレークポイントを設定し、Visual St
 ArcGIS Pro starts. Allow ArcGIS Pro to complete its initialization. Create a new empty project using the template of your choice or open one of your existing projects.
 -->
 ArcGIS Pro が起動します。ArcGIS Pro の初期化が完了するまで待ちます。任意のテンプレートを使用して新しい空のプロジェクトを作成するか、既存のプロジェクトの 1 つを開きます。
-![NewProProject](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewProProject.png "New ArcGIS Pro Project")
+![NewProProject](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewProProject.png "New ArcGIS Pro Project")
 
 
 **Step 12**
@@ -182,7 +182,7 @@ Click Add-In tab and click the Button 1 add-in button.
 -->
 アドイン タブをクリックして、Button 1 のアドイン ボタンをクリックします。
 
-![AddinTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/AddinTab.png "Add-in tab")
+![AddinTab](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinTab.png "Add-in tab")
 
 **Step 13**
 
@@ -191,8 +191,8 @@ Your breakpoint will be hit in Visual Studio. Press F5 or click the Continue but
 -->
 Visual Studio でブレークポイントがヒットします。[F5] を押すか、[続行] ボタンをクリックして実行を続けます。以下のメッセージ・ボックスが表示されます。
 
-![Breakpoint2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/Breakpoint2.png "Code break point")
-![NewProProject2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewProProject2.png "Message Box")
+![Breakpoint2](https://Esri.github.io/arcgis-pro-sdk/images/Common/Breakpoint2.png "Code break point")
+![NewProProject2](https://Esri.github.io/arcgis-pro-sdk/images/Common/NewProProject2.png "Message Box")
 
 <!--
 Click OK. Stop debugging.

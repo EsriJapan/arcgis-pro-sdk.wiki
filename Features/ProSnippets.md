@@ -1,13 +1,13 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
+Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!--
@@ -220,7 +220,8 @@ The following ProSnippets are available:
 * [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
 * [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
 * [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
- 
+* [Portal Project Options](ProSnippets-Content#portal-project-options)<br>
+
 <!--
 ### CoreHost Snippets
 -->
@@ -405,7 +406,74 @@ The following ProSnippets are available:
 * [Utility Network](ProSnippets-Editing#utility-network)<br>
 * [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
- 
+
+#### Geodatabase-3DAnalystData Snippets
+
+#### [TIN](ProSnippets-3D-Analyst-Data#tin)
+
+* [Open a TIN Dataset](ProSnippets-3D-Analyst-Data#open-a-tin-dataset)<br>
+* [Get a TIN Defintion](ProSnippets-3D-Analyst-Data#get-a-tin-defintion)<br>
+* [Get Super Node Extent](ProSnippets-3D-Analyst-Data#get-super-node-extent)<br>
+* [Get Data Area](ProSnippets-3D-Analyst-Data#get-data-area)<br>
+* [Element Counts](ProSnippets-3D-Analyst-Data#element-counts)<br>
+* [Tin Properties](ProSnippets-3D-Analyst-Data#tin-properties)<br>
+* [Access TIN Elements By Index](ProSnippets-3D-Analyst-Data#access-tin-elements-by-index)<br>
+* [Search for TIN Nodes](ProSnippets-3D-Analyst-Data#search-for-tin-nodes)<br>
+* [Search for TIN Edges](ProSnippets-3D-Analyst-Data#search-for-tin-edges)<br>
+* [Search for TIN Triangles](ProSnippets-3D-Analyst-Data#search-for-tin-triangles)<br>
+* [Access TIN Elements by MapPoint](ProSnippets-3D-Analyst-Data#access-tin-elements-by-mappoint)<br>
+* [TIN Nodes](ProSnippets-3D-Analyst-Data#tin-nodes)<br>
+* [TIN Edges](ProSnippets-3D-Analyst-Data#tin-edges)<br>
+* [TIN Triangles](ProSnippets-3D-Analyst-Data#tin-triangles)<br>
+
+#### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
+
+* [Open a Terrain](ProSnippets-3D-Analyst-Data#open-a-terrain)<br>
+* [Get a Terrain Definition](ProSnippets-3D-Analyst-Data#get-a-terrain-definition)<br>
+* [Get datasources from a Terrain](ProSnippets-3D-Analyst-Data#get-datasources-from-a-terrain)<br>
+* [Get Pyramid Level Information from a Terrain](ProSnippets-3D-Analyst-Data#get-pyramid-level-information-from-a-terrain)<br>
+* [Get Tile Information from a Terrain](ProSnippets-3D-Analyst-Data#get-tile-information-from-a-terrain)<br>
+* [Get Pyramid Information from a TerrainDefinition](ProSnippets-3D-Analyst-Data#get-pyramid-information-from-a-terraindefinition)<br>
+
+#### [LAS Dataset](ProSnippets-3D-Analyst-Data#las-dataset)
+
+* [Open a LAS Dataset](ProSnippets-3D-Analyst-Data#open-a-las-dataset)<br>
+* [Get a LAS Dataset Defintion](ProSnippets-3D-Analyst-Data#get-a-las-dataset-defintion)<br>
+* [Get Individual File Information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-individual-file-information-from-a-las-dataset)<br>
+* [Get Surface Constraint information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-surface-constraint-information-from-a-las-dataset)<br>
+* [Get classification codes / Returns from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-classification-codes--returns-from-a-las-dataset)<br>
+* [Access LAS Points by ID](ProSnippets-3D-Analyst-Data#access-las-points-by-id)<br>
+* [Search LAS Points](ProSnippets-3D-Analyst-Data#search-las-points)<br>
+* [Search using pre initialized arrays](ProSnippets-3D-Analyst-Data#search-using-pre-initialized-arrays)<br>
+
+<!--
+#### Geodatabase-LinearReferencing Snippets
+-->
+#### ジオデータベース-リニア リファレンス スニペット
+
+#### [Linear Referencing](ProSnippets-LinearReferencing#linear-referencing)
+
+* [Create a routes feature class using the DDL](ProSnippets-LinearReferencing#create-a-routes-feature-class-using-the-ddl)<br>
+* [Create an events table using the DDL](ProSnippets-LinearReferencing#create-an-events-table-using-the-ddl)<br>
+* [Get route information from a polyline feature class with M-values](ProSnippets-LinearReferencing#get-route-information-from-a-polyline-feature-class-with-m-values)<br>
+* [Get event information](ProSnippets-LinearReferencing#get-event-information)<br>
+* [Create a RouteEventSource via dynamic segmentation process for point events](ProSnippets-LinearReferencing#create-a-routeeventsource-via-dynamic-segmentation-process-for-point-events)<br>
+* [Create a RouteEventSource via dynamic segmentation process for line events](ProSnippets-LinearReferencing#create-a-routeeventsource-via-dynamic-segmentation-process-for-line-events)<br>
+* [Locate features along routes](ProSnippets-LinearReferencing#locate-features-along-routes)<br>
+
+<!--
+#### Geodatabase-Topology Snippets
+-->
+#### ジオデータベース-トポロジー スニペット
+* [OpenTopologyAndProcessDefinition](ProSnippets-Topology#opentopologyandprocessdefinition)<br>
+* [GetTopologyRules](ProSnippets-Topology#gettopologyrules)<br>
+* [ValidateTopology](ProSnippets-Topology#validatetopology)<br>
+* [GetTopologyErrors](ProSnippets-Topology#gettopologyerrors)<br>
+* [MarkAndUnmarkAsErrors](ProSnippets-Topology#markandunmarkaserrors)<br>
+* [ExploreTopologyGraph](ProSnippets-Topology#exploretopologygraph)<br>
+* [FindClosestElement](ProSnippets-Topology#findclosestelement)<br>
+
+
 <!--
 ### Geodatabase Snippets
 -->
@@ -424,7 +492,7 @@ The following ProSnippets are available:
 #### [Definitions](ProSnippets-Geodatabase#definitions)
 
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
-* [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
+* [Obtaining List of Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-definitions-from-geodatabase)<br>
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
 * [Getting a Table Definition from a Layer](ProSnippets-Geodatabase#getting-a-table-definition-from-a-layer)<br>
 
@@ -469,6 +537,9 @@ The following ProSnippets are available:
 * [Get datastore or workspace properties](ProSnippets-Geodatabase#get-datastore-or-workspace-properties)<br>
 * [Pagination in QueryFilter](ProSnippets-Geodatabase#pagination-in-queryfilter)<br>
 * [Illustrate version conflict information from a reconcile operation](ProSnippets-Geodatabase#illustrate-version-conflict-information-from-a-reconcile-operation)<br>
+* [Explore contingent attribute values](ProSnippets-Geodatabase#explore-contingent-attribute-values)<br>
+* [Validate contingent attribute values](ProSnippets-Geodatabase#validate-contingent-attribute-values)<br>
+* [Get possible contingent values](ProSnippets-Geodatabase#get-possible-contingent-values)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 
@@ -481,6 +552,7 @@ The following ProSnippets are available:
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
 * [Deleting Attachments](ProSnippets-Geodatabase#deleting-attachments)<br>
+* [Split a feature by geometry](ProSnippets-Geodatabase#split-a-feature-by-geometry)<br>
 * [Writing a Blob field](ProSnippets-Geodatabase#writing-a-blob-field)<br>
 * [Reading a Blob field](ProSnippets-Geodatabase#reading-a-blob-field)<br>
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
@@ -560,58 +632,7 @@ The following ProSnippets are available:
 * [Modifying annotation labels and symbols](ProSnippets-Geodatabase#modifying-annotation-labels-and-symbols)<br>
 * [Rename annotation feature class](ProSnippets-Geodatabase#rename-annotation-feature-class)<br>
 * [Modifying an existing field](ProSnippets-Geodatabase#modifying-an-existing-field)<br>
- 
-<!--
-#### Geodatabase-3DAnalystData Snippets
--->
-#### ジオデータベース-3D解析データ スニペット
 
-
-#### [TIN](ProSnippets-3D-Analyst-Data#tin)
-
-* [Open a TIN Dataset](ProSnippets-3D-Analyst-Data#open-a-tin-dataset)<br>
-* [Get a TIN Defintion](ProSnippets-3D-Analyst-Data#get-a-tin-defintion)<br>
-* [Get Super Node Extent](ProSnippets-3D-Analyst-Data#get-super-node-extent)<br>
-* [Get Data Area](ProSnippets-3D-Analyst-Data#get-data-area)<br>
-* [Element Counts](ProSnippets-3D-Analyst-Data#element-counts)<br>
-* [Tin Properties](ProSnippets-3D-Analyst-Data#tin-properties)<br>
-* [Access TIN Elements By Index](ProSnippets-3D-Analyst-Data#access-tin-elements-by-index)<br>
-* [Search for TIN Nodes](ProSnippets-3D-Analyst-Data#search-for-tin-nodes)<br>
-* [Search for TIN Edges](ProSnippets-3D-Analyst-Data#search-for-tin-edges)<br>
-* [Search for TIN Triangles](ProSnippets-3D-Analyst-Data#search-for-tin-triangles)<br>
-* [Access TIN Elements by MapPoint](ProSnippets-3D-Analyst-Data#access-tin-elements-by-mappoint)<br>
-* [TIN Nodes](ProSnippets-3D-Analyst-Data#tin-nodes)<br>
-* [TIN Edges](ProSnippets-3D-Analyst-Data#tin-edges)<br>
-* [TIN Triangles](ProSnippets-3D-Analyst-Data#tin-triangles)<br>
-
-#### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
-
-* [Open a Terrain](ProSnippets-3D-Analyst-Data#open-a-terrain)<br>
-* [Get a Terrain Definition](ProSnippets-3D-Analyst-Data#get-a-terrain-definition)<br>
-* [Get datasources from a Terrain](ProSnippets-3D-Analyst-Data#get-datasources-from-a-terrain)<br>
-* [Get Pyramid Level Information from a Terrain](ProSnippets-3D-Analyst-Data#get-pyramid-level-information-from-a-terrain)<br>
-* [Get Tile Information from a Terrain](ProSnippets-3D-Analyst-Data#get-tile-information-from-a-terrain)<br>
-* [Get Pyramid Information from a TerrainDefinition](ProSnippets-3D-Analyst-Data#get-pyramid-information-from-a-terraindefinition)<br>
-
-#### [LAS Dataset](ProSnippets-3D-Analyst-Data#las-dataset)
-
-* [Open a LAS Dataset](ProSnippets-3D-Analyst-Data#open-a-las-dataset)<br>
-* [Get a LAS Dataset Defintion](ProSnippets-3D-Analyst-Data#get-a-las-dataset-defintion)<br>
-* [Get Individual File Information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-individual-file-information-from-a-las-dataset)<br>
-* [Get Surface Constraint information from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-surface-constraint-information-from-a-las-dataset)<br>
-* [Get classification codes / Returns from a LAS Dataset](ProSnippets-3D-Analyst-Data#get-classification-codes--returns-from-a-las-dataset)<br>
-* [Access LAS Points by ID](ProSnippets-3D-Analyst-Data#access-las-points-by-id)<br>
-* [Search LAS Points](ProSnippets-3D-Analyst-Data#search-las-points)<br>
- 
-#### Geodatabase-Topology Snippets
-* [OpenTopologyAndProcessDefinition](ProSnippets-Topology#opentopologyandprocessdefinition)<br>
-* [GetTopologyRules](ProSnippets-Topology#gettopologyrules)<br>
-* [ValidateTopology](ProSnippets-Topology#validatetopology)<br>
-* [GetTopologyErrors](ProSnippets-Topology#gettopologyerrors)<br>
-* [MarkAndUnmarkAsErrors](ProSnippets-Topology#markandunmarkaserrors)<br>
-* [ExploreTopologyGraph](ProSnippets-Topology#exploretopologygraph)<br>
-* [FindClosestElement](ProSnippets-Topology#findclosestelement)<br>
- 
 <!--
 ### Geometry Snippets
 -->
@@ -971,6 +992,7 @@ The following ProSnippets are available:
 * [Get Data Model Identifier Info](ProSnippets-KnowledgeGraph#get-data-model-identifier-info)<br>
 * [Get Data Model MetaEntityTypes/Provenance](ProSnippets-KnowledgeGraph#get-data-model-metaentitytypesprovenance)<br>
 * [Get Whether KG Supports Provenance](ProSnippets-KnowledgeGraph#get-whether-kg-supports-provenance)<br>
+* [Get Whether KG Supports Provenance using KnowledgeGraphPropertyInfo](ProSnippets-KnowledgeGraph#get-whether-kg-supports-provenance-using-knowledgegraphpropertyinfo)<br>
 * [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
 * [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
 * [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
@@ -1025,6 +1047,40 @@ The following ProSnippets are available:
 
 * [Get the ID Set of a KG layer](ProSnippets-KnowledgeGraph#get-the-id-set-of-a-kg-layer)<br>
 * [Create an ID set from a SelectionSet](ProSnippets-KnowledgeGraph#create-an-id-set-from-a-selectionset)<br>
+
+#### [Root Nodes](ProSnippets-KnowledgeGraph#root-nodes)
+
+* [Toggle Root Node Display](ProSnippets-KnowledgeGraph#toggle-root-node-display)<br>
+* [Get records that are set as Root Nodes](ProSnippets-KnowledgeGraph#get-records-that-are-set-as-root-nodes)<br>
+* [Assign a set of records as Root Nodes](ProSnippets-KnowledgeGraph#assign-a-set-of-records-as-root-nodes)<br>
+* [Assign a selection as Root Nodes](ProSnippets-KnowledgeGraph#assign-a-selection-as-root-nodes)<br>
+* [Select the records that are Root Node](ProSnippets-KnowledgeGraph#select-the-records-that-are-root-node)<br>
+* [Define and select a set of records as Root Nodes](ProSnippets-KnowledgeGraph#define-and-select-a-set-of-records-as-root-nodes)<br>
+* [Clear Root Nodes](ProSnippets-KnowledgeGraph#clear-root-nodes)<br>
+
+#### [Editing](ProSnippets-KnowledgeGraph#editing)
+
+* [Create a new Entity](ProSnippets-KnowledgeGraph#create-a-new-entity)<br>
+* [Create a new Relationship from Existing Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-from-existing-entities-1)<br>
+* [Create a new Relationship from Existing Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-from-existing-entities-2)<br>
+* [Create a new Relationship and New Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-1)<br>
+* [Create a new Relationship and New Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-2)<br>
+* [Create a Provenance Record](ProSnippets-KnowledgeGraph#create-a-provenance-record)<br>
+* [Create a Document Record](ProSnippets-KnowledgeGraph#create-a-document-record)<br>
+* [Modify an Entity and Relationship record](ProSnippets-KnowledgeGraph#modify-an-entity-and-relationship-record)<br>
+* [Delete an Entity record](ProSnippets-KnowledgeGraph#delete-an-entity-record)<br>
+* [Delete a Relationship record 1](ProSnippets-KnowledgeGraph#delete-a-relationship-record-1)<br>
+* [Delete a Relationship record 2](ProSnippets-KnowledgeGraph#delete-a-relationship-record-2)<br>
+
+#### [Schema Edits](ProSnippets-KnowledgeGraph#schema-edits)
+
+* [Create Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#create-entity-and-relationship-types-with-schemabuilder)<br>
+* [Delete Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-entity-and-relationship-types-with-schemabuilder)<br>
+* [Modify Entity and Relationship Type Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#modify-entity-and-relationship-type-schemas-with-schemabuilder)<br>
+* [Create Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-attribute-indexes-on-kg-schemas-with-schemabuilder)<br>
+* [Delete Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-attribute-indexes-on-kg-schemas-with-schemabuilder)<br>
+* [Create Domain and Field Definition on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-domain-and-field-definition-on-kg-schemas-with-schemabuilder)<br>
+* [Delete Domain on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-domain-on-kg-schemas-with-schemabuilder)<br>
 
 <!--
 ### GraphicsLayers Snippets
@@ -1309,11 +1365,77 @@ The following ProSnippets are available:
 * [Find specific elements in the report based on their Name.](ProSnippets-Reports#find-specific-elements-in-the-report-based-on-their-name)<br>
 * [Delete Elements](ProSnippets-Reports#delete-elements)<br>
 * [Create a new field in the report](ProSnippets-Reports#create-a-new-field-in-the-report)<br>
- 
+
+#### [Raster and Imagery Options](ProSnippets-Reports#raster-and-imagery-options)
+
+* [Get/Set Report Options](ProSnippets-Reports#getset-report-options)<br>
+
 <!--
 ### MapAuthoring Snippets
 -->
 ### マップ オーサリング スニペット
+
+#### [Style Management](ProSnippets-MapAuthoring#style-management)
+
+* [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
+* [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
+* [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
+* [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
+* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
+* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
+* [Determine if a style can be upgraded](ProSnippets-MapAuthoring#how-to-determine-if-a-style-can-be-upgraded)<br>
+* [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
+* [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
+* [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
+
+#### [Symbols](ProSnippets-MapAuthoring#symbols)
+
+* [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
+* [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
+* [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
+* [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
+* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
+* [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
+* [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
+* [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
+* [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
+* [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
+* [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
+* [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
+* [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
+* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
+* [Get a List of Available Fonts](ProSnippets-MapAuthoring#get-a-list-of-available-fonts)<br>
+* [Get/Set Default Font](ProSnippets-MapAuthoring#getset-default-font)<br>
+* [Construct a Text Symbol With Options](ProSnippets-MapAuthoring#construct-a-text-symbol-with-options)<br>
+* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
+* [Convert Point Symbol to SVG](ProSnippets-MapAuthoring#convert-point-symbol-to-svg)<br>
+* [Convert Point Symbol to PNG](ProSnippets-MapAuthoring#convert-point-symbol-to-png)<br>
+* [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
+
+#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
+
+* [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
+* [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
+* [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
+* [Search for polygon symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-polygon-symbols-in-a-style)<br>
+* [Search for colors in a style](ProSnippets-MapAuthoring#how-to-search-for-colors-in-a-style)<br>
+* [Search for color ramps in a style](ProSnippets-MapAuthoring#how-to-search-for-color-ramps-in-a-style)<br>
+* [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
+* [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
+* [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
+* [Search for legends in a style](ProSnippets-MapAuthoring#how-to-search-for-legends-in-a-style)<br>
+* [Search for legend items in a style](ProSnippets-MapAuthoring#how-to-search-for-legend-items-in-a-style)<br>
+* [Search for grids in a style](ProSnippets-MapAuthoring#how-to-search-for-grids-in-a-style)<br>
+* [Search for map surrounds in a style](ProSnippets-MapAuthoring#how-to-search-for-map-surrounds-in-a-style)<br>
+* [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
+* [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
+
+#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
+
+* [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
+* [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
+* [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 
 #### [Maps](ProSnippets-MapAuthoring#maps)
 
@@ -1359,6 +1481,9 @@ The following ProSnippets are available:
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Create multiple layers](ProSnippets-MapAuthoring#create-multiple-layers)<br>
+* [Create multiple layers with BulkLayerCreationParams](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams)<br>
+* [Add a GeoPackage to the Map](ProSnippets-MapAuthoring#add-a-geopackage-to-the-map)<br>
 * [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
 * [Create Topology Layer using Topology dataset](ProSnippets-MapAuthoring#create-topology-layer-using-topology-dataset)<br>
 * [Create Catalog Layer using Uri to a Catalag Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalag-feature-class)<br>
@@ -1436,7 +1561,12 @@ The following ProSnippets are available:
 * [Get the elevation surface layers and elevation source layers from a map](ProSnippets-MapAuthoring#get-the-elevation-surface-layers-and-elevation-source-layers-from-a-map)<br>
 * [Find an elevation surface layer](ProSnippets-MapAuthoring#find-an-elevation-surface-layer)<br>
 * [Remove elevation surface layers](ProSnippets-MapAuthoring#remove-elevation-surface-layers)<br>
-* [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
+* [Get Z values from the default ground surface](ProSnippets-MapAuthoring#get-z-values-from-the-default-ground-surface)<br>
+* [Get Z values from a specific surface](ProSnippets-MapAuthoring#get-z-values-from-a-specific-surface)<br>
+* [Get Z values from a layer](ProSnippets-MapAuthoring#get-z-values-from-a-layer)<br>
+* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
+* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
+* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
 
 #### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
 
@@ -1486,6 +1616,10 @@ The following ProSnippets are available:
 * [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
 
+#### [Selection Options](ProSnippets-MapAuthoring#selection-options)
+
+* [Get/Set Selection Options](ProSnippets-MapAuthoring#getset-selection-options)<br>
+
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
@@ -1517,66 +1651,6 @@ The following ProSnippets are available:
 
 * [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
 
-#### [Style Management](ProSnippets-MapAuthoring#style-management)
-
-* [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
-* [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
-* [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
-* [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
-* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
-* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
-* [Determine if a style can be upgraded](ProSnippets-MapAuthoring#how-to-determine-if-a-style-can-be-upgraded)<br>
-* [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
-* [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
-* [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
-
-#### [Symbols](ProSnippets-MapAuthoring#symbols)
-
-* [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
-* [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
-* [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
-* [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
-* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
-* [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
-* [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
-* [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
-* [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
-* [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
-* [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
-* [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
-* [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
-* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
-* [Get a List of Available Fonts](ProSnippets-MapAuthoring#get-a-list-of-available-fonts)<br>
-* [Get/Set Default Font](ProSnippets-MapAuthoring#getset-default-font)<br>
-* [Construct a Text Symbol With Options](ProSnippets-MapAuthoring#construct-a-text-symbol-with-options)<br>
-* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
-* [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
-
-#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
-
-* [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
-* [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
-* [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
-* [Search for polygon symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-polygon-symbols-in-a-style)<br>
-* [Search for colors in a style](ProSnippets-MapAuthoring#how-to-search-for-colors-in-a-style)<br>
-* [Search for color ramps in a style](ProSnippets-MapAuthoring#how-to-search-for-color-ramps-in-a-style)<br>
-* [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
-* [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
-* [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
-* [Search for legends in a style](ProSnippets-MapAuthoring#how-to-search-for-legends-in-a-style)<br>
-* [Search for legend items in a style](ProSnippets-MapAuthoring#how-to-search-for-legend-items-in-a-style)<br>
-* [Search for grids in a style](ProSnippets-MapAuthoring#how-to-search-for-grids-in-a-style)<br>
-* [Search for map surrounds in a style](ProSnippets-MapAuthoring#how-to-search-for-map-surrounds-in-a-style)<br>
-* [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
-* [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
-
-#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
-
-* [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
-* [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
-* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
-* [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
- 
 <!--
 #### MapAuthoring-Annotation Snippets
 -->
@@ -1600,7 +1674,8 @@ The following ProSnippets are available:
 * [Create a line chart with custom time binning and style](ProSnippets-Charts#create-a-line-chart-with-custom-time-binning-and-style)<br>
 * [Create a histogram for every field of type Double](ProSnippets-Charts#create-a-histogram-for-every-field-of-type-double)<br>
 * [Create a multiseries bar chart](ProSnippets-Charts#create-a-multiseries-bar-chart)<br>
- 
+* [Create a pie chart with custom legend formatting](ProSnippets-Charts#create-a-pie-chart-with-custom-legend-formatting)<br>
+
 <!--
 #### MapAuthoring-Labeling Snippets
 -->
@@ -1618,9 +1693,14 @@ The following ProSnippets are available:
 * [Modify label Rotation - Point geometry](ProSnippets-Labeling#modify-label-rotation---point-geometry)<br>
 * [Spread labels across Polygon geometry](ProSnippets-Labeling#spread-labels-across-polygon-geometry)<br>
 * [Modify label's Leader Line Anchor point properties - Polygon geometry](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties---polygon-geometry)<br>
- 
+
+<!--
 #### MapAuthoring-3DAnalystLayers Snippets
-* [PrSnippet Group: Layer Methods for TIN, Terrain, LasDataset](ProSnippets-3D-Analyst-Layers#prsnippet-group-layer-methods-for-tin-terrain-lasdataset)<br>
+-->
+#### マップ オーサリング-3D アナリスト レイヤー スニペット
+
+#### [Layer Methods for TIN, Terrain, LasDataset](ProSnippets-3D-Analyst-Layers#layer-methods-for-tin-terrain-lasdataset)
+
 * [Retrieve layers](ProSnippets-3D-Analyst-Layers#retrieve-layers)<br>
 * [Retrieve dataset objects](ProSnippets-3D-Analyst-Layers#retrieve-dataset-objects)<br>
 * [Create a TinLayer](ProSnippets-3D-Analyst-Layers#create-a-tinlayer)<br>
@@ -1676,7 +1756,16 @@ The following ProSnippets are available:
 #### [Line of Sight](ProSnippets-3D-Analyst-Layers#line-of-sight)
 
 * [Get Line of Sight](ProSnippets-3D-Analyst-Layers#get-line-of-sight)<br>
- 
+
+#### [TIN Layer Functionalities](ProSnippets-3D-Analyst-Layers#tin-layer-functionalities)
+
+* [Get Elevation, Slope, Aspect from TIN layer at a location](ProSnippets-3D-Analyst-Layers#get-elevation-slope-aspect-from-tin-layer-at-a-location)<br>
+* [Get Z values from a TIN Layer](ProSnippets-3D-Analyst-Layers#get-z-values-from-a-tin-layer)<br>
+* [Interpolate Shape](ProSnippets-3D-Analyst-Layers#interpolate-shape)<br>
+* [Interpolate Shape Verticies](ProSnippets-3D-Analyst-Layers#interpolate-shape-verticies)<br>
+* [Interpolate Z at an x,y location](ProSnippets-3D-Analyst-Layers#interpolate-z-at-an-xy-location)<br>
+* [Get 3D length of multipart by interpolating heights](ProSnippets-3D-Analyst-Layers#get-3d-length-of-multipart-by-interpolating-heights)<br>
+
 <!--
 #### MapAuthoring-VoxelLayers Snippets
 -->
@@ -1897,7 +1986,12 @@ The following ProSnippets are available:
 * [Change the cursor of a Tool](ProSnippets-MapExploration#change-the-cursor-of-a-tool)<br>
 * [Tool with an Embeddable Control](ProSnippets-MapExploration#tool-with-an-embeddable-control)<br>
 * [Tool with an Overlay Embeddable Control](ProSnippets-MapExploration#tool-with-an-overlay-embeddable-control)<br>
- 
+
+#### [Mapping Options](ProSnippets-MapExploration#mapping-options)
+
+* [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
+* [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
+
 <!--
 ### Sharing Snippets
 -->
@@ -2031,7 +2125,11 @@ The following ProSnippets are available:
 * [Read and Write pixels from and to a raster dataset using pixel blocks](ProSnippets-Raster#read-and-write-pixels-from-and-to-a-raster-dataset-using-pixel-blocks)<br>
 * [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>
 * [Calculate Raster statistics](ProSnippets-Raster#calculate-raster-statistics)<br>
- 
+
+#### [Raster and Imagery Options](ProSnippets-Raster#raster-and-imagery-options)
+
+* [Get/Set Raster and Imagery Options](ProSnippets-Raster#getset-raster-and-imagery-options)<br>
+
 <!--
 ### SceneLayers Snippets
 -->
@@ -2167,12 +2265,13 @@ The following ProSnippets are available:
 <!--
 ### WorkflowManager Snippets
 -->
-### Workflow Manager スニペット
+### ワークフロー マネージャー スニペット
 * [Determine if there is an active Workflow Manager connection](ProSnippets-WorkflowManager#how-to-determine-if-there-is-an-active-workflow-manager-connection)<br>
 * [Get the Workflow Manager item Id](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-item-id)<br>
 * [Get the Workflow Manager server url](ProSnippets-WorkflowManager#how-to-get-the-workflow-manager-server-url)<br>
 * [Get the job Id associated with the active map view](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-the-active-map-view)<br>
 * [Get the job Id associated with a map](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-map)<br>
+* [Get the job Id associated with a running OpenProProjectItems step](ProSnippets-WorkflowManager#how-to-get-the-job-id-associated-with-a-running-openproprojectitems-step)<br>
 * [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
 * [Search for jobs using a detailed query](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query)<br>
 * [Search for jobs using a detailed query with an arcade expression](ProSnippets-WorkflowManager#search-for-jobs-using-a-detailed-query-with-an-arcade-expression)<br>
@@ -2187,7 +2286,10 @@ The following ProSnippets are available:
 * [Subscribe to a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-subscribe-to-a-workflow-connection-changed-event)<br>
 * [Unsubscribe from a workflow connection changed event.](ProSnippets-WorkflowManager#how-to-unsubscribe-from-a-workflow-connection-changed-event)<br>
 
+<!-- 
 #### WorkflowManager-WorkflowManagerClassic Snippets
+ -->
+#### ワークフロー マネージャー-ワークフロー マネージャー クラシック スニペット
 * [Get managers objects](ProSnippets-WorkflowManagerClassic#how-to-get-managers-objects)<br>
 * [Get groups](ProSnippets-WorkflowManagerClassic#how-to-get-groups)<br>
 * [Get users](ProSnippets-WorkflowManagerClassic#how-to-get-users)<br>

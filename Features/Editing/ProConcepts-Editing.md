@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024 
-ArcGIS Pro:    3.3
+Date:          10/06/2024 
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -20,6 +20,7 @@ Visual Studio: 2022
      * [Key Properties](#key-properties)
      * [UseSelection](#useselection)
    * [Construction Tools](#construction-tools)
+     * [Knowledge Graph Construction Tools](#knowledge-graph-construction-tools)
    * [Table Construction Tools](#table-construction-tools)
    * [Modules](#modules)
    * [Enable and Disable Editing](#enable-and-disable-editing)
@@ -44,6 +45,7 @@ Visual Studio: 2022
    * [Active Template Changed Event](#active-template-changed-event)
  * [Annotation Feature Editing](#annotation-feature-editing)
  * [Dimension Feature Editing](#dimension-feature-editing)
+ * [Knowledge Graph Feature Editing](#knowledge-graph-feature-editing)
  * [Snapping](#snapping)
     * [Layer Snap Modes](#Layer-Snap-Modes)
     * [Snapping in Tools](#Snapping-in-Tools)
@@ -140,6 +142,22 @@ public CustomEditTool() {
 
 ![SketchTip](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchTip.png "Sketch Tipe")
 
+If you are using an embeddable control for a sketch tip, then from 3.4 onwards you can customize some additional properties.  By default a sketch tip is located to the lower-right of the cursor and has a grey background.  Change the position of the sketch tip by specifying a value for the `SketchTipControlPosition` property.  The background of the sketch tip can also be set to transparent by setting the `IsSketchTipControlTransparent` to true.   Note that these two properties can only be used if a `SketchTipID` is set. 
+
+```cs
+public SketchToolHalo()
+{
+  IsSketchTool = true;
+  SketchType = SketchGeometryType.Line;
+  SketchOutputMode = SketchOutputMode.Map;
+
+  SketchTipID = "SketchToolWithHalos_HaloEmbeddableControl";
+  SketchTipControlPosition = SketchTipControlPosition.Center;
+  IsSketchTipControlTransparent = true;
+}
+```
+
+See the [ProGuide Sketch Tip With Halos](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Sketch-Tool-With-Halo) and the associated [Sketch Tool Halo Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos) for an example of using the `SketchTipID`, `SketchTipControlPosition` and `IsSketchTipControlTransparent` properties. 
 
 #### UseSelection ####
 
@@ -332,7 +350,11 @@ internal class Module1 : Module {
 
 Construction tools-such as the Point, Line, Polygon, and Circle tools—are sketch tools used to create features. They have additional properties that define the type of edit template geometry they are associated with.
 
-You can use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool. Configure the `categoryRefID` tag in the config.daml file for your tool to set the type of geometry feature class the tool will be associated with.  Configure the `SketchType` property in the tool constructor to the correct geometry that you wish to sketch (rectangle, polygon, point, line etc).
+You can use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool. Configure the `SketchType` property in the tool constructor to the correct geometry that you wish to sketch (rectangle, circle, polygon, point, line etc). Configure the `categoryRefID` tag in the config.daml file for your tool to set the type of geometry feature class the tool will be associated with.  Valid values for the categoryRefID tag are esri_editing_construction_point, esri_editing_construction_polyline, esri_editing_construction_polygon, esri_editing_construction_multipoint.   
+
+See [Table Construction Tools](#table-construction-tools) for specifics about creating construction tools for tables. 
+
+See [Knowledge Graph Construction Tools](#knowledge-graph=construction-tools) for specifics about creating construction tools for Knowledge Graph entity and relates.  
 
 Here is the default implementation of a construction tool provided by the Visual Studio template. 
 
@@ -395,6 +417,12 @@ Here is the default implementation of a construction tool provided by the Visual
     }
   }
 ```
+
+#### Knowledge Graph Construction Tools ####
+
+When the active view is a link chart, construction tools can be used to create Knowledge Graph entities and relates.  On a link chart, entities are displayed as points and relates are displayed as lines.  Use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool for entities or relates. Configure the `SketchType` property in the tool constructor to the correct geometry that you wish to sketch (rectangle, circle, polygon, point, line etc) and set the `categoryRefID` tag in the config.daml file for your tool to esri_editing_construction_knowledge_graph_entity or esri_editing_construction_knowledge_graph_relationship depending upon the type the tool is to be associated with.  
+
+See the [ProGuide Knowledge Graph Construction Tools](ProGuide-Knowledge-Graph-Construction-Tools) for samples of entity and relate tools for use in a link chart. 
 
 ### Table Construction Tools ###
 
@@ -1433,6 +1461,9 @@ Annotation features differ from other geodatabase features in a few small but fu
 
 Dimension features are also a little different from standard geodatabase features. As with annotation editing it is important to keep these differences in mind when developing custom dimension editing tools. See the [Dimension Editing Concepts](ProConcepts-Editing-Dimensions) document for specifics about editing dimensions.
 
+## Knowledge Graph Feature Editing ##
+See the [Knowledge Graph Concepts](ProConcepts-Knowledge-Graph) document and the section on [Knowledge Graph Editing](ProConcepts-Knowledge-Graph#knowledgegraph-editing) for specifics about Knowledge Graph and editing. 
+
 ## Snapping ##
 
 Within ArcGIS Pro you can toggle snapping, set the application snap modes (point, edge, vertex, and so on) and other environment options such as snapping tolerance through the snapping drop-down menu and settings dialog from the Snapping group on the Edit tab. Additionally, you can control what layers to snap to through the List by Snapping view in the Contents pane. The snapping API reflects these UI options.
@@ -2429,6 +2460,16 @@ The code snippet below shows how to insert a custom tab before Pro's Geometry ta
 ```
 
 ![customTabLocation.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/customTabLocation.png "Custom Tab Location")
+
+In order to change the tab title of the custom tab you can use the 'L_name' attribute of the content tag as shown below.
+```xml
+ <categories>
+    <updateCategory refID="esri_editing_AttributeTabs">
+      <insertComponent ....
+         <content guid="XXX"... L_name="My tab title" />
+      </insertComponent>
+    </updateCategory>
+```
 
 #### Step 3: Register the table(s) and feature class with a unique guid
 

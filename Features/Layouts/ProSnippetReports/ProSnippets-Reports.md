@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  4/22/2024  
-ArcGIS Pro:            3.3  
+Date:                  10/22/2024  
+ArcGIS Pro:            3.4  
 Visual Studio:         2022  
-.NET Target Framework: .Net 6  
+.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -110,8 +110,7 @@ var listFields = new List<CIMReportField> {
 //Definition query to use for the data source
 var defQuery = "STATE_NAME LIKE 'C%'";
 //Define the Datasource
-//pass true to use the selection set
-var reportDataSource = new ReportDataSource(featureLayer, defQuery, false, listFields);
+var reportDataSource = new ReportDataSource(featureLayer, defQuery, listFields);
 //The CIMPage defintion - page size, units, etc
 var cimReportPage = new CIMPage
 {
@@ -378,6 +377,21 @@ Envelope newFieldEnvelope = EnvelopeBuilderEx.CreateEnvelope(newMinPoint, newMax
 
 //Create field
 GraphicElement fieldGraphic = ReportElementFactory.Instance.CreateFieldValueTextElement(reportDetailsSection, newFieldEnvelope, newReportField);
+```
+  
+
+## Raster and Imagery Options
+
+### Get/Set Report Options
+```cs
+//toggle/switch option values
+var options = ApplicationOptions.ReportOptions;
+
+options.PreviewAllPages = false;
+options.NumberOfPreviewPages = 25;
+
+options.ReportCustomTemplatePath = @"c:\temp";
+
 ```
   
 

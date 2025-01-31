@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -33,11 +33,11 @@ Shortcuts and Accelerators are end-user customizable. Users can add or edit them
 
 The Keyboard Shortcuts dialog:
 
-![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialog1.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialog1.png)
 
 Users can expand the groups to view and modify existing Shortcuts or add a new one:
 
-![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialog2.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialog2.png)
 
 
 ### Shortcut Context and Processing
@@ -120,11 +120,11 @@ Modify the Config.daml file by adding a `<shortcutTables>` element below the `mo
 **Step 3**
 Build your add-in and run ArcGIS Pro. Open a Map and press the "k" key. The shortcut will call the OnClick method in the corresponding button class for the command ProAppModule1_Button1, causing the MessageBox to appear. Because `targetID` is set to the mapPane context, the shortcut will only be enabled when a map view is active.
 
-![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsMsgBox.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsMsgBox.png)
 
 Press F12 to open the Keyboard Shortcuts dialog. You should see your new custom "Add-in Shortcuts" category listed below built-in the Global category.
 
-![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialogCustom1.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialogCustom1.png)
 
 **Note:** unchecking "Show currently active shortcuts" undoes the dialog's context filter, allowing you to see the full list of shortcuts in the application.
 
@@ -188,7 +188,7 @@ Modify Config.daml to include the following DAML elements. Simply add an `<accel
 
 Rebuild the add-in, start ArcGIS Pro, and press F12 to check if the Global Accelerator is registered in the Keyboard Shortcut dialog. It should appear in the Global group.
 
-![image](https://arcgis.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialogCustom2.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Keyboard-shortcuts/KeyboardShortcutsDialogCustom2.png)
 
 ### Bypassing Pro Shortcut Key Filtering on Dockpanes
 

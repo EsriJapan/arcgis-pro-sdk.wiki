@@ -6,11 +6,11 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.3 (_ja)](../../arcgis-pro-sdk/wiki#33-での開発者向けの新機能)
+* [What's New for Developers at 3.4 (_ja)](../../arcgis-pro-sdk/wiki#34-での開発者向けの新機能)
 * [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](../../arcgis-pro-sdk/wiki#リリースノート)
 * [Resources (_ja)](../../arcgis-pro-sdk/wiki#開発リソース)
-* [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
+* [Pro SDK Videos](https://mediaspace.esri.com/channel/ArcGIS+Pro+SDK+for+.NET/256320933)
 * [ProSnippets (_ja)](ProSnippets)  
 * [ArcGIS Pro API (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
@@ -116,9 +116,11 @@
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
+* [ProGuide: Sketch Tool With Halo ](ProGuide-Sketch-Tool-With-Halo)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 * [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
 * [ProGuide: Annotation Editing Tools](ProGuide-Annotation-Editing-Tools)
+* [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 * [ProGuide: Templates](ProGuide-Templates)
 
 --------------------------
@@ -142,6 +144,11 @@
 
 * [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Topology](ProConcepts-Topology)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Linear Referencing**
+
+* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
+* [ProConcepts: Linear Referencing](ProConcepts-Linear-Referencing)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
@@ -175,6 +182,7 @@
 ### Knowledge Graph
 * [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
 * [ProConcepts: Knowledge Graph](ProConcepts-Knowledge-Graph)
+* [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 
 --------------------------
 
@@ -294,7 +302,6 @@
 * [ProConcepts: Workflow Manager Classic](ProConcepts-Workflow-Manager-Classic)
 
 --------------------------
-
 ### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)

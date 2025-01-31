@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/22/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -24,6 +24,7 @@ Visual Studio: 2022
 <tr><td>bimCloud_connection</td><td>File, BIM, Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>bimfile_dataset</td><td>Dataset, File, BIM, Container</td></tr>
 <tr><td>bimfile_featureclass_multipatch</td><td>FeatureClass, File, Multipatch, BIM</td></tr>
+<tr><td>bimfile_featureclass_multipoint</td><td>FeatureClass, File, Multipoint, BIM</td></tr>
 <tr><td>bimfile_featureclass_point</td><td>FeatureClass, File, Point, BIM</td></tr>
 <tr><td>bimfile_featureclass_polygon</td><td>FeatureClass, File, Polygon, BIM</td></tr>
 <tr><td>bimfile_featureclass_polyline</td><td>FeatureClass, File, Line, BIM</td></tr>
@@ -52,6 +53,7 @@ Visual Studio: 2022
 <tr><td>cim_wks_egdb</td><td>EGDB, CIM</td></tr>
 <tr><td>cloudStorageConnection_acs</td><td>Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>core_style</td><td>Container</td></tr>
+<tr><td>database_dbconn</td><td>Database, dbconn, Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>database_egdb</td><td>Database, EGDB, Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>database_excel</td><td>Database, DontBrowseFiles, Container</td></tr>
 <tr><td>database_fgdb</td><td>Database, FGDB, Workspace, DontBrowseFiles, Container</td></tr>
@@ -61,6 +63,12 @@ Visual Studio: 2022
 <tr><td>dataset_egdb</td><td>Dataset, EGDB, Workspace, Container</td></tr>
 <tr><td>dataset_fgdb</td><td>Dataset, FGDB, Workspace, Container</td></tr>
 <tr><td>dataset_mgdb</td><td>Dataset, MGDB, Workspace, Container</td></tr>
+<tr><td>dbconn_fc_general</td><td>UnspecifiedGeometry, NOSQLDB, FeatureClass, General, AddToMap</td></tr>
+<tr><td>dbconn_fc_line</td><td>NOSQLDB, Line, FeatureClass, AddToMap</td></tr>
+<tr><td>dbconn_fc_multipoint</td><td>NOSQLDB, Point, Multipoint, FeatureClass, AddToMap</td></tr>
+<tr><td>dbconn_fc_point</td><td>NOSQLDB, Point, FeatureClass, AddToMap</td></tr>
+<tr><td>dbconn_fc_polygon</td><td>NOSQLDB, Polygon, FeatureClass, AddToMap</td></tr>
+<tr><td>dbconn_table</td><td>NOSQLDB, Table, AddToMap</td></tr>
 <tr><td>egdb_cadastral</td><td>EGDB, AddToMap, Container</td></tr>
 <tr><td>egdb_cdw_table</td><td>EGDB, Table, AddToMap</td></tr>
 <tr><td>egdb_db_table</td><td>EGDB, Table, AddToMap</td></tr>
@@ -143,6 +151,7 @@ Visual Studio: 2022
 <tr><td>file_exe</td><td>File</td></tr>
 <tr><td>file_fbx</td><td>File</td></tr>
 <tr><td>file_fdp</td><td>File</td></tr>
+<tr><td>file_ffpcfg</td><td>File</td></tr>
 <tr><td>file_fieldmap</td><td></td></tr>
 <tr><td>file_flt</td><td>File</td></tr>
 <tr><td>file_fmw</td><td>File</td></tr>
@@ -161,6 +170,7 @@ Visual Studio: 2022
 <tr><td>file_las</td><td>File</td></tr>
 <tr><td>file_lasd</td><td>File</td></tr>
 <tr><td>file_laz</td><td>File</td></tr>
+<tr><td>file_ldcfg</td><td>File</td></tr>
 <tr><td>file_lpk</td><td>File, Layer, Package, AddToMap</td></tr>
 <tr><td>file_lpk_schema</td><td>File, Layer, Package</td></tr>
 <tr><td>file_lpkx</td><td>File, Layer, LayerX, Package, AddToMap</td></tr>
@@ -174,9 +184,9 @@ Visual Studio: 2022
 <tr><td>file_mp2</td><td>File, Video</td></tr>
 <tr><td>file_mp4</td><td>File, Video</td></tr>
 <tr><td>file_mpeg</td><td>File, Video</td></tr>
+<tr><td>file_mpeg-4</td><td>File, Video</td></tr>
 <tr><td>file_mpeg2</td><td>File, Video</td></tr>
 <tr><td>file_mpeg4</td><td>File, Video</td></tr>
-<tr><td>file_mpeg-4</td><td>File, Video</td></tr>
 <tr><td>file_mpg</td><td>File, Video</td></tr>
 <tr><td>file_mpg2</td><td>File, Video</td></tr>
 <tr><td>file_mpg4</td><td>File, Video</td></tr>
@@ -187,7 +197,7 @@ Visual Studio: 2022
 <tr><td>file_osgb</td><td>File</td></tr>
 <tr><td>file_pcotd</td><td>File</td></tr>
 <tr><td>file_pctd</td><td>File</td></tr>
-<tr><td>file_pdf</td><td>File</td></tr>
+<tr><td>file_pdf</td><td>File, AddToMap</td></tr>
 <tr><td>file_ppkx</td><td>File, Package</td></tr>
 <tr><td>file_ps</td><td>File, Video</td></tr>
 <tr><td>file_py</td><td>File</td></tr>
@@ -253,6 +263,7 @@ Visual Studio: 2022
 <tr><td>map_mspk</td><td>Map, Package</td></tr>
 <tr><td>map_mxd</td><td>Map</td></tr>
 <tr><td>map_pagx</td><td>Map</td></tr>
+<tr><td>map_prsx</td><td>Map</td></tr>
 <tr><td>map_rptx</td><td>Map</td></tr>
 <tr><td>map_sxd</td><td>Map</td></tr>
 <tr><td>mfc_fc_general</td><td>File, MFC, FeatureClass, AddToMap</td></tr>
@@ -284,6 +295,7 @@ Visual Studio: 2022
 <tr><td>oledb_table</td><td>OLEDB, Table, AddToMap</td></tr>
 <tr><td>orthomapping_workspace</td><td>Container</td></tr>
 <tr><td>personal_style</td><td></td></tr>
+<tr><td>portal_3dtilepackage</td><td>Portal, Package</td></tr>
 <tr><td>portal_aptx</td><td>Portal</td></tr>
 <tr><td>portal_bpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_feed</td><td>Portal</td></tr>
@@ -313,18 +325,22 @@ Visual Studio: 2022
 <tr><td>portal_lyr</td><td>Portal, Layer, AddToMap</td></tr>
 <tr><td>portal_lyrx</td><td>Portal, Layer, LayerX, AddToMap</td></tr>
 <tr><td>portal_mapx</td><td>Portal, Map, MapX</td></tr>
+<tr><td>portal_mission</td><td>AddToMap, Container</td></tr>
 <tr><td>portal_mmpk</td><td>Portal, Map, Package</td></tr>
 <tr><td>portal_mpk</td><td>Portal, Map, Package</td></tr>
 <tr><td>portal_mpkx</td><td>Portal, Map, MapX, Package</td></tr>
 <tr><td>portal_mspk</td><td>Portal, Package</td></tr>
 <tr><td>portal_netcdf</td><td>Portal</td></tr>
 <tr><td>portal_oic</td><td>Portal</td></tr>
+<tr><td>portal_ortho_mapping_project</td><td>Portal</td></tr>
 <tr><td>portal_pagx</td><td>Portal</td></tr>
 <tr><td>portal_ppkx</td><td>Portal</td></tr>
 <tr><td>portal_pro_project</td><td>Portal</td></tr>
+<tr><td>portal_reality_mapping_project</td><td>Portal</td></tr>
 <tr><td>portal_rft</td><td>Portal</td></tr>
 <tr><td>portal_rpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_rptx</td><td>Portal</td></tr>
+<tr><td>portal_sac</td><td>Portal</td></tr>
 <tr><td>portal_sam</td><td>Portal</td></tr>
 <tr><td>portal_spk</td><td>Portal, Package</td></tr>
 <tr><td>portal_stylx</td><td>Portal</td></tr>
@@ -366,6 +382,8 @@ Visual Studio: 2022
 <tr><td>portal_task</td><td>Portal</td></tr>
 <tr><td>portal_tpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_tpkx</td><td>Portal, Package</td></tr>
+<tr><td>portal_url_3dtilesservice_3dobject</td><td>Portal, Service, Hosted</td></tr>
+<tr><td>portal_url_3dtilesservice_integratedmesh</td><td>Portal, Service, Hosted</td></tr>
 <tr><td>portal_url_datastore</td><td>Portal, Datastore, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_datastore_dataset</td><td>Portal, Datastore, Dataset, Container</td></tr>
 <tr><td>portal_url_datastore_featureclass</td><td>Portal, FeatureClass, Datastore, UnspecifiedGeometry</td></tr>
@@ -385,8 +403,11 @@ Visual Studio: 2022
 <tr><td>portal_url_featureservice_spatiotemporal_table</td><td>Portal, Service, FeatureService, Table, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_featureservice_table</td><td>Portal, Service, FeatureService, Table, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_geocodingservice</td><td>Portal, Service</td></tr>
+<tr><td>portal_url_grouplayer_2d</td><td>Portal, Service, DontBrowsePortal</td></tr>
+<tr><td>portal_url_grouplayer_3d</td><td>Portal, Service, DontBrowsePortal</td></tr>
 <tr><td>portal_url_imageservice</td><td>Portal, Service, Image, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_imageservice_hosted</td><td>Portal, Service, Image, DontBrowsePortal, Container</td></tr>
+<tr><td>portal_url_indoorpositioningservice</td><td>Portal, Service</td></tr>
 <tr><td>portal_url_mapimage</td><td>Portal, Map, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_mapimage_hosted</td><td>Portal, Map, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_mapservice</td><td>Portal, Map, Service, DontBrowsePortal, Container</td></tr>
@@ -417,6 +438,8 @@ Visual Studio: 2022
 <tr><td>portal_url_tilesonlyimageservice_hosted</td><td>Portal, Service, Image, DontBrowsePortal</td></tr>
 <tr><td>portal_url_vectortileservice</td><td>Portal, Service</td></tr>
 <tr><td>portal_url_vectortileservice_hosted</td><td>Portal, Service, Hosted</td></tr>
+<tr><td>portal_url_videoservice</td><td>Portal, Service</td></tr>
+<tr><td>portal_url_videoservice_Live</td><td>Portal, Service</td></tr>
 <tr><td>portal_url_webmap</td><td>Portal, Map</td></tr>
 <tr><td>portal_url_webscene</td><td>Portal</td></tr>
 <tr><td>portal_url_webstyle</td><td>Portal</td></tr>
@@ -559,6 +582,8 @@ Visual Studio: 2022
 <tr><td>rfx_definition</td><td></td></tr>
 <tr><td>rfx_definition_otb</td><td></td></tr>
 <tr><td>rfx_system_subcat</td><td></td></tr>
+<tr><td>sa_compare_model_type</td><td></td></tr>
+<tr><td>sa_compare_models</td><td>DontBrowseFiles, Container</td></tr>
 <tr><td>sa_model_type</td><td></td></tr>
 <tr><td>samodels</td><td>DontBrowseFiles, Container</td></tr>
 <tr><td>schematic_dataset</td><td></td></tr>

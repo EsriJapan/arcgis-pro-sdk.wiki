@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024  
-ArcGIS Pro:    3.3  
+Date:          10/06/2024  
+ArcGIS Pro:    3.4  
 Visual Studio: 2022
  ```
 
@@ -18,11 +18,12 @@ Visual Studio: 2022
  * [Project Content](#project-content)
    * [Project Units](#project-units)
  * [Application Options](#application-options)
-   * [Download Options](#downloadoptions)
+   * [Download Options](#download-options)
  * [Portal Content](#portal-content)
    * [Portal Items](#portal-items)
    * [Portal Folders](#portal-folders)
    * [Portal Groups](#portal-groups)
+   * [Portal Project Options](#portal-project-options)
  * [External Content](#external-content)
  * [ItemFactory and AddItem](#itemfactory-and-additem)
  * [ItemFactory and Import](#itemfactory-and-import)
@@ -50,7 +51,14 @@ Visual Studio: 2022
    * [Recent Projects](#recent-projects)
    * [Recent Templates](#recent-templates)
  
-   
+<!--
+ * [Portal Projects - Beta](#portal-projects---beta)
+   * [Create Portal Project - Beta](#create-portal-project---beta)
+   * [Open Portal Project - Beta](#open-portal-project---beta)
+   * [Retrieve Portal Projects - Beta](#retrieve-portal-projects---beta)
+   * [Save Portal Projects - Beta](#save-portal-project---beta)
+-->
+
 ## Overview
 
 In Pro, content is represented as [Items](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html). There are two categories of Items:
@@ -254,14 +262,26 @@ public static class ApplicationOptions {
   public static DownloadOptions DownloadOptions { get; }
   ///<summary>Gets the available application geoprocessing options</summary>
   public static GeoprocessingOptions GeoprocessingOptions { get; }
+  ///<summary>Gets the application mapping options</summary>
+  public static MappingOptions MappingOptions { get; }
+  ///<summary>Gets the application selection options</summary>
+  public static SelectionOptions SelectionOptions { get; }
   ///<summary>Gets the application layout options</summary>
   public static LayoutOptions LayoutOptions { get; }
+  ///<summary>Gets the application report options</summary>
+  public static ReportOptions ReportOptions { get; }
   ///<summary>Gets the application text and graphics elements options</summary>
   public static TextAndGraphicsElementsOptions TextAndGraphicsElementsOptions { get; }
   ///<summary>Gets the application editing options</summary>
   public static EditingOptions EditingOptions { get; }
+  ///<summary>Gets the application table options</summary>
+  public static TableOptions TableOptions { get; }
   ///<summary>Gets the application versioning options</summary>
   public static VersioningOptions VersioningOptions { get; }
+  ///<summary>Gets the application raster and imagery options</summary>
+  public static RasterImageryOptions RasterImageryOptions { get; }
+  ///<summary>Gets the application exploratory analysis options</summary>
+  public static ExploratoryAnalysisOptions ExploratoryAnalysisOptions { get; }
 }
 
 ```
@@ -354,7 +374,7 @@ In this example, the add-in is accessing and setting `ApplicationOptions.TextAnd
 });
 ```
 
-#### DownloadOptions
+#### Download Options
 
 Download options control where content being downloaded from online or staged for uploading to online is located. Download options also control the various different locations for unpacking Pro content and for writing ofline map content. Individual download option settings are organized into the same "groupings" of settings as are available on the Pro "Sharing and Download" options UI. In many cases, such "groupings" of settings are mutually exclusive meaning that settingone property "true" in the api will set the other "related" property/properties to false. This is consistent with the operation of the Pro options UI. 
 
@@ -502,6 +522,224 @@ QueuedTask.Run(() => {
  foreach (var group in groups) {
    ...
 ```
+
+<!--
+### Portal Projects - Beta
+Starting with ArcGIS Pro 3.4, Pro projects can be stored and updated in an ArcGIS Enterprise portal version 11.4 or newer. This functionality is being released in the application as a **beta** and is not final. Projects stored in an ArcGIS Enterprise portal are referred to as "Portal Projects". Portal projects can be configured for use by one person or by many people working together. The portal project .aprx is maintained and actively updated on the portal. The components of a portal project are the same as those of a local project. The project file contains maps, layouts, reports, presentations, tasks, link charts, and similar items. A portal project also has a home folder, default geodatabase, and default toolbox. These items are not stored on the portal, but on local or network drives or in databases. A portal project can also contain folder connections and connections to other resources.  
+
+#### Create Portal Project - Beta
+
+At 3.4, portal projects cannot be created programmatically via the API but via the UI only - either via a "Create New" or "Save As" workflow. Portal projects can only be created in the current active portal&#42; to which the logged on user must be signed in. [FOR MORE INFORMATION SEE XXXXXXX](https://pro.arcgis.com/en/pro-app/latest/help/projects/what-is-a-project.htm) link from the Pro help for Pro portal project docs.
+
+When a portal project item is created, a local copy of the project file is downloaded to the signed-on user's computer and opens in ArcGIS Pro. This local copy is the working copy of the portal project and is stored to the "download location" specified in the signed-on user's Pro Application general options (typically `C:\Users\<username>\Documents\ArcGIS\OnlineProjects`). A backup copy of the local project is also created in the download location in accordance with the signed-on user's Pro application portal backup settings.
+
+&#42;Portal projects are not yet supported on ArcGIS Online.
+
+#### Open Portal Project - Beta
+
+Addins use the same `Portal.OpenAsnc(projectUri)` api method to open a portal project as is used to open a local project. To open a portal project, the specified `projectUri` must be a fully qualified URL to the portal project item on the portal. The portal referred to in the URI must be the current active portal and the logged on user _must be signed in_ or OpenAsync will fail. The portal project item URI is comprised of the portal address (containing the portal project), the portal's [[content root]](https://developers.arcgis.com/rest/users-groups-and-items/content-root/) for items and the portal project item's unique [[item]](https://developers.arcgis.com/rest/users-groups-and-items/publish-item/) id. For example, given the following portal project item URI: `https://myportal.acme.com/portal/sharing/rest/content/items/10ba62fe50864339a8a3e0f18ca85506`, `https://myportal.acme.com/portal` is the portal address, `sharing/rest/content` is the portal's content root and `sharing/rest/content/items` refers to the "items", and `10ba62fe50864339a8a3e0f18ca85506` is the particular portal project's items unique id.
+
+Access to the portal project item is governed by the sharing rules in-place for the specific portal item content (same as any other portal item content). Depending on the sharing privileges in-place, a given portal project may open as read-write (normal workflow) as read-only, or, if the (portal project) item is not shared with the signed on user, then the "OpenAync" call will fail. Addins can call the `Project.CanOpen(projectUri, out docVersion)` method, [[CanOpen]](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9195.html), to determine if the current signed-on user has permissions to open the specified portal project.&#42;
+
+&#42;As of 3.4, `Project.CanOpen(projectUri, out docVersion)` will return **null** for the "out" docVersion when the projectUri references a portal project item.
+
+```cs
+
+ var portalProjectUri = 
+    @"https://myportal.acme.com/portal/sharing/rest/content/items/10ba62fe50864339a8a3e0f18ca85506";
+ var proDocVer = string.Empty;
+ 
+ //portalProjectUri must refer to the current active portal and the logged-on user must be signed in
+ //Note: for a portal project item uri the out "proDocVer" param will be _null_
+ bool canOpen = Project.CanOpen(portalProjectUri, out proDocVer);
+ if (canOpen) {
+   var openedProject = await Project.OpenAsync(portalProjectUri);
+   ...
+ }
+```
+Note: Even if a user cannot edit/save the _project_ per se, he or she may still have permissions to edit/save to the project _data_: e.g. create and modify features, run geoprocessing tools, etc.
+
+#### Browsing Portal Projects - Beta
+
+Addins can use the standard [ArcGIS.Desktop.Catalog.OpenItemDialog](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8992.html) with a  `esri_browseDialogFilters_projects_online_proprojects`&#42; filter to browse for portal projects in the active, signed-on enterprise portal. Addins can either construct a [BrowseProjectFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8992.html) or call `BrowseProjectFilter.GetFilter(...)`. Conversely, use the dialog [[Filter]](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8979.html) property with a value of `ArcGIS.Desktop.Catalog.ItemFilters.Projects` -  [[ItemFilters.Projects]](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75979.html).
+
+For example:
+
+```cs
+ var bpf = new BrowseProjectFilter("esri_browseDialogFilters_projects_online_proprojects") {
+   Name = "Portal Projects"
+ };
+
+ var openDialog = new OpenItemDialog();
+ var openDlg = new OpenItemDialog {
+   Title = "Select a Portal Project",
+   MultiSelect = false,
+   BrowseFilter = bpf
+ };
+ //Or use the dialog Filter property and 
+ //openDialog.Filter = ArcGIS.Desktop.Catalog.ItemFilters.Projects;
+ 
+ //show the browse dialog
+ bool? ok = openDlg.ShowDialog();
+ if (!ok.HasValue || openDlg.Items.Count() == 0)
+   return;   //nothing selected
+
+ var selectedItem = openDlg.Items.FirstOrDefault();
+ var openPortalProject = await Project.OpenAsync(selectedItem.Path);
+```
+
+![OpenItemDialogPortalProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-projects-openitemdialog.png "OpenItemDialog Portal Projects")
+
+
+&#42;At 3.4, The `esri_browseDialogFilters_projects_online_proprojects` filter is not supported for use with the SaveItemDialog. `saveDlg.FilePath` will return null if a portal is selected as the target location (for the save).
+
+#### Retrieve Portal Projects - Beta
+
+Portal projects can be retrieved from the portal via the [ArcGISPortalManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14685.html) and [ArcGISPortal](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14672.html) classes. Use a portal item type of `PortalItemType.ProProject`. For example:
+
+```cs
+ //Retrieve the current active portal.
+ var portal = ArcGISPortalManager.Current.GetActivePortal();
+ string owner = string.Empty;
+ await QueuedTask.Run(() => {
+  owner = portal.GetSignOnUsername();
+ });
+ //Get the signed on user's portal content and select project items
+ var userContent = await portal.GetUserContentAsync(owner);
+ var portalProjects = userContent.PortalItems.Where(
+    pi => pi.PortalItemType == PortalItemType.ProProject).ToList();
+ ...
+```
+
+Use the `ItemUri` property of the retrieved portal project to get the fully qualified Uri and pass it to the `Project.OpenAsync` method. The ending slash ('/') on the item url **must** be trimmed before passing it to the OpenAsync method, or OpenAsync will fail.
+
+```cs
+ ...
+ var itemUri = portalProjects.First().ItemUri;
+ //trim the end slash before passing to OpenAsync
+ var portalProjectUri = itemUri.ToString().TrimEnd('/');
+
+ //Determine if the current signed-on user has permissions to open 
+ //the specified portal project...
+ //Note: as of 3.4, out param "proVersion will be null for portal projects
+ var proVersion = string.Empty;
+ var canOpen = Project.CanOpen(portalProjectUri, out proVersion);
+ if (canOpen)
+     await Project.OpenAsync(portalProjectUri);
+```
+
+
+#### Save Portal Project - Beta
+
+To save a portal project call `project.SaveAsync()`&#42;. The project will be saved to the current, active portal. The signed on user must have the appropriate permissions on the portal project to allow him or her to save changes. If the current, active portal is not the correct portal then a `ArcGIS.Desktop.Core.ProjectSaveNotActivePortalException` will be thrown. If a portal project was opened as read-only by a user (e.g. their signed-on user account did not have sufficient permissions for read-write access) then calling `project.SaveAsync()` will throw a `System.InvalidOperationException` exception. (Note: clicking "Save" on the application QAT for a read-only portal project will show a "Save As" dialog to the user prompting him or her to save "as" to a local project).
+
+When a portal project is saved, only information relevant to the changes that were made will be written to the portal (item). When a save is in progress, the portal item is locked on the portal to prevent other processes from reading and writing from/to it.
+ 
+```cs
+if (Project.Current.IsDirty) {
+  if (Project.Current.IsPortalProject && Project.Current.ReadOnly) {
+    //TODO - SaveAsync() cannot be called for read-only portal projects at 3.4
+    //using the QAT UI save via the application UI is ok...
+    MessageBox.Show(
+      "A read-only portal project cannot be saved via an addin. To save-as, please use the application save",
+      "Save Failed");
+  }
+  else {
+    //Save as usual...
+    //If the current project is a portal project, ArcGIS.Desktop.Core.ProjectSaveNotActivePortalException can 
+    //be thrown if the project portal and the current portal do not match...
+    var ok = await Project.Current.SaveAsync();
+    ...
+  
+``` 
+
+**Save As Portal Project (Beta)**
+Calling `project.SaveAsAsync(...)` in an add-in when the current project is a portal project will throw a `System.NotSupported` exception - regardless of whether the portal project was opened read-only or read-write and regardless of the input URL (portal, share, or local folder). 
+
+**Conflict Detection (Beta)**
+Portal projects can be configured via portal sharing options to allow multiple users to update the same project. In this scenario it is possible that conflicts during a save can occur For example, if two or more users have updated the same layer within a map. At 3.4, the conflict resolution experience initiated via the Pro application UI is not accessible programmatically via the public api. Any conflicts on a portal project will automatically be resolved by `project.SaveAsync()`. The resolution direction can be set via the `ApplicationOptions.GeneralOptions.ConflictResolutionFlowDirection` property. Setting the flow direction to `ConflictResolutionFlowDirection.Push` will resolve conflicts by "pushing" the conflicts from the local copy to the portal. This is the default flow direction. Setting the flow direction to `ConflictResolutionFlowDirection.Pull` will resolve conflicts by "pulling" the conflicts from the portal to the local copy. In a push, conflicting changes (made by other users) in the portal project item are overwritten by the changes in the local copy, whereas, in a pull, changes in the local copy are overwritten by the conflicting changes in the portal project item.
+
+Note: Setting or changing the `ApplicationOptions.GeneralOptions.ConflictResolutionFlowDirection` has no effect on the behavior of the conflict resolution dialog in the UI conflict resolution experience. It controls the programmatic SaveAsync conflict resolution behavior of portal projects for addins only.
+
+```cs
+  //Assume we have a writeable portal project...
+  if (Project.Current.IsPortalProject && !Project.Current.ReadOnly) {
+    //toggle conflict resolution direction behavior before calling save
+    if (ApplicationOptions.GeneralOptions.ConflictResolutionFlowDirection ==
+       ConflictResolutionFlowDirection.Push)
+      ApplicationOptions.GeneralOptions.ConflictResolutionFlowDirection = 
+        ConflictResolutionFlowDirection.Pull; //Pull is in favor of conflicts in the portal
+    else
+      ApplicationOptions.GeneralOptions.ConflictResolutionFlowDirection = 
+        ConflictResolutionFlowDirection.Push; //Push is in favor of conflicts in the local copy
+
+    //save - push or pull any conflicts based on the "ConflictResolutionFlowDirection"
+    //default, if not set, is always ConflictResolutionFlowDirection.Push - in favor of the
+    //local copy
+    await Project.Current.SaveAsync();
+    ...
+
+```
+
+**Interrupted Saves (Beta)**
+
+Loss of connectivity, power outages, or other unspecified problems can cause an interruption of the save process. If a save is interrupted while changes are being pushed (uploaded) or pulled (downloaded), the portal project can be compromised. If the portal project item save process _is_ interrupted (regardless of whether initiated via the UI or via a call to  `project.SaveAsync()`) the "Interrupted Save" modal dialog is automatically invoked. It allows the user making the save that was interrupted to select a previous state (from the dialog) to which the portal project item can be restored. At 3.4, restoring a previous project state cannot be accomplished programmatically. It can only be done via the via the Interrupted Save" modal dialog UI.
+
+![Interrupted Save Dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-project-save-interrupted.png)
+
+Refer to [TODO INSERT LINK HERE TO THE PRO HELP FOR PROJECT SAVE]() in the Pro application help for more information.
+
+#### Portal Project Options
+
+Properties are available on the `GeneralOptions` object (retrieved via the static call to `ApplicationOptions.GeneralOptions`) to specify portal project options such as the default home folder, default geodatabase, and default toolbox locations for a portal project. 
+
+```cs
+
+  // Gets and sets the application general options.
+  public class GeneralOptions
+  {
+      ...
+
+    // Gets and sets the default location for geoprocessing models created in the local
+    // copy. A toolbox stored in a geodatabase cannot be the default toolbox
+    public string PortalProjectCustomDefaultToolbox { get; set; }
+    // Gets and sets the default location for output files created in the local copy
+    // that are saved to a geodatabase.
+    public string PortalProjectCustomDefaultGeodatabase { get; set; }
+    // Gets and sets the default location for output files created in the local copy
+    // that are not saved to a geodatabase.
+    public string PortalProjectCustomHomeFolder { get; set; }
+    // Gets and sets whether the downloaded local copy of a portal project is preserved
+    // when you close the project.
+    public bool PortalProjectDeleteLocalCopyOnClose { get; set; }
+    // Gets and sets the download location for portal projects
+    public string PortalProjectDownloadLocation { get; set; }
+    // Gets and sets how the project will be used
+    public PortalProjectUsageEnum PortalProjectUsageOption { get; set; }
+  }
+```
+
+Here's a snippet example showing how to access these
+
+```cs
+
+  // access the current options
+  var def_home = ApplicationOptions.GeneralOptions.PortalProjectCustomHomeFolder;
+  var def_gdb = ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultGeodatabase;//can be null
+  var def_tbx = ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultToolbox;//can be null
+  var deleteOnClose = ApplicationOptions.GeneralOptions.PortalProjectDeleteLocalCopyOnClose;
+  var def_location = ApplicationOptions.GeneralOptions.PortalProjectDownloadLocation;
+
+
+  // set the options
+  ApplicationOptions.GeneralOptions.PortalProjectCustomHomeFolder = @"E:\data";
+  ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultGeodatabase = @"E:\data\usa.gdb";
+  ApplicationOptions.GeneralOptions.PortalProjectCustomDefaultToolbox = @"E:\data\usa.tbx";
+  ApplicationOptions.GeneralOptions.PortalProjectDeleteLocalCopyOnClose = false;
+  ApplicationOptions.GeneralOptions.PortalProjectDownloadLocation = @"E:\data";
+```
+
+-->
 
 ### External Content
 
@@ -1665,4 +1903,3 @@ The [SelectedTemplateChanged](https://pro.arcgis.com/en/pro-app/latest/sdk/api-r
 ![RecentTemplates](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
 
 A configuration using the RecentTemplatesControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ProStartPageConfig).
-

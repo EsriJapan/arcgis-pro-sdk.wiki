@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -31,6 +31,18 @@ The example below shows the declaration of a dockpane. This dockpane specifies a
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
+             className="TOC.TOCDockPaneViewModel" dock="group" 
+			 condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
+      <content className="TOC.TOCDockPane"/>
+   </dockPane>
+</dockPanes>
+```
+
+Use the **smallImage** attribute to assign an image to your dockpane tab that will display when it is docked with other dock panes.
+
+```xml
+<dockPanes>
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" smallImage="ContentsWindowShow16"
              className="TOC.TOCDockPaneViewModel" dock="group" 
 			 condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
       <content className="TOC.TOCDockPane"/>

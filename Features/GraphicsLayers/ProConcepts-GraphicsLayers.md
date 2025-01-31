@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -220,8 +220,8 @@ When selecting elements programmatically, only a group element or its children c
 <table>
 <tr><th>Group can be selected...or</th><th>Its children can be selected....but not both</th></tr>
 <tr>
-  <td><img src="https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
-  <td><img src="https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
+  <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
+  <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
 </table>
 
 In this example, a group element and its children are being specified for selection. The selection logic will filter out the children selecting only the (top most) parent - the group element in this case.

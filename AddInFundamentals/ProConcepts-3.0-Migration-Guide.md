@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -459,7 +459,7 @@ With Visual Studio 2019 | 2017 and .NET _Framework_ projects, xaml resources (i.
 
 When migrating from 2x to 3.x, the migration tool will make the xaml resource build action change for you automatically, however, if converting your addins by hand, ensure that your xaml resources are changed to build action "Page". 
 
-![resource-page.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
+![resource-page.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
 
 When adding a new Resource Dictionary at 3.x via the Visual Studio 2022 item template, Visual Studio will automatically set the correct build action for you so new xaml resource references do not have to be changed. -->
 #### ページとしてマークされた XAML リソース
@@ -468,7 +468,7 @@ Visual Studio 2019 | 2017 および .NET _Framework_ プロジェクトでは、
 
 2x から 3.x に移行する場合、移行ツールによって xaml リソースのビルド アクションが自動的に変更されますが、アドインを手動で変換する場合は、xaml リソースがビルド アクション「Page」に変更されていることを確認してください。
 
-![resource-page.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml リソース ビルド アクション「Page」")
+![resource-page.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml リソース ビルド アクション「Page」")
 
 Visual Studio 2022 項目テンプレートを介して 3.x で新しいリソース ディクショナリを追加すると、Visual Studio は自動的に正しいビルド アクションを設定するため、新しい xaml リソース参照を変更する必要はありません。
 
@@ -1281,8 +1281,8 @@ Config.daml では、埋め込み可能なコントロールは `esri_editing_to
 
 ```
 
-<!-- ![app-title1.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title") -->
-![app-title1.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "アプリケーション タイトル")
+<!-- ![app-title1.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title") -->
+![app-title1.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "アプリケーション タイトル")
 
 ```cs
 //At 3.x, title is set to "", title defaults to FrameworkApplication.Name
@@ -1293,8 +1293,8 @@ Config.daml では、埋め込み可能なコントロールは `esri_editing_to
 
 ```
 
-<!-- ![app-title2.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name") -->
-![app-title2.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "アプリケーション名")
+<!-- ![app-title2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name") -->
+![app-title2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "アプリケーション名")
 
 ```cs
 //At 3.x Subtitle is ignored in the bar
@@ -1305,8 +1305,8 @@ Config.daml では、埋め込み可能なコントロールは `esri_editing_to
 
 ```
 
-<!-- ![app-title3.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle") -->
-![app-title3.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "アプリケーション サブタイトル")
+<!-- ![app-title3.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle") -->
+![app-title3.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "アプリケーション サブタイトル")
 
 <!-- At 3.x, for **Configurations** and `ConfigurationManager` the new title behavior has ramifications for how the [ConfigurationManager.ApplicationName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14873.html) is shown in the title bar. At 2.x, the `ConfigurationManager.ApplicationName` could be used to override the title bar text. However, at 3.x, because the title bar only shows the application _title_ (if a title is defined), the configuration ApplicationName is **_ignored_**. To show the ApplicationName at 3.x, configurations should implement the new [TitleBarText](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77926.html) override. -->
 3.x では、**Configurations** と `ConfigurationManager` の新しいタイトルの動作により、[ConfigurationManager.ApplicationName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14873.html) がタイトル バーに表示されます。2.x では、`ConfigurationManager.ApplicationName` を使用してタイトル バーのテキストをオーバーライドできました。ただし、3.x では、タイトル バーにはアプリケーション _title_ (タイトルが定義されている場合) しか表示されないため、構成の ApplicationName は **_ignored_** になります。3.x で ApplicationName を表示するには、構成で新しい [TitleBarText](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77926.html) のオーバーライドを実装する必要があります。
@@ -2373,7 +2373,7 @@ var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
 
 ```
 
-<!-- Consult [What's New](https://pro.arcgis.com/en/pro-app//sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0. -->
+<!-- Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0. -->
 3.0 の API の変更の完全なリストについては、API リファレンスの [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) を参照してください。
 
 ### ArcGIS.Desktop.Workflow.dll

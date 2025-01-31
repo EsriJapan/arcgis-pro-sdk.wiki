@@ -8,10 +8,15 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
+<!----
+---
+scriban: false
+---
+-->
 
 <!-- Do not remove this sub-title -->
 <!--
@@ -179,7 +184,7 @@ Generally, Description objects are either hand-created using a set of properties
 -->
 一般的に、Description オブジェクトはプロパティのセットを使用して手作業で作成されるか、既存のスキーマオブジェクトを使用して作成されます。
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
 
 <!--
 Schema modifications are made using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) object, which is constructed with a `Geodatabase`.  File, mobile, enterprise, and memory geodatabases support schema operations.
@@ -224,7 +229,7 @@ DDL ルーチンは、同等のジオプロセシングツールと同じ理由�
 
 同じ `SchemaBuilder` オブジェクトを複数の DDL 操作に使用することができ、それぞれ `Build` の呼び出しによって実行されます。`Build` が複数回呼び出された場合、`ErrorMessages` プロパティを使用して、最新の呼び出しからのメッセージのみを取得することができます。
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
 
 <!--
 ### Tokens
@@ -251,7 +256,7 @@ The Pro SDK can be used to create tables and feature classes.  To begin, create 
 -->
 Pro SDK を使ってテーブルやフィーチャクラスを作成することができます。まず始めに、一連の [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) オブジェクトを作成します。 
 
- ![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 <!--
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
@@ -275,7 +280,7 @@ After creating the desired set of `FieldDescription` objects, the next step is t
 -->
 必要な `FieldDescription` オブジェクトのセットを作成した後、次のステップとして、テーブル自体の定義を表す [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) オブジェクトを作成します。
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 <!--
 The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) is used to actually create the table.
@@ -309,9 +314,9 @@ Creating a feature class follows much of the same principles as creating a table
 
 フィーチャクラスの作成は、テーブルの作成とほぼ同じ原理です。ただし、shape フィールドの定義を表すために、[`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40936.html) オブジェクトを作成する必要があります。
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 <!--
 `ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
@@ -578,7 +583,7 @@ bool success = schemaBuilder.Build();
 Both coded value and range domains can be created with the DDL APIs in the Pro SDK.
 -->
 コード値と範囲のドメインの両方を Pro SDK の　DDL API で作成することができます。
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
 
 <!--
 ### Creating Domains
@@ -670,7 +675,7 @@ Feature datasets can be created and deleted using the same pattern as other DDL 
 -->
 フィーチャ データセットは、他の DDL 操作と同じパターンを使用して作成および削除できます。
 
-![](https://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
 
 ```C#
 // Creating a FeatureDataset named as 'Parcel_Information'
@@ -754,7 +759,7 @@ The DDL API also supports the creation of annotation feature classes. Similar to
 -->
 DDL API はアノテーション フィーチャークラスの作成もサポートしています。[テーブルとフィーチャクラスの作成](#テーブルとフィーチャクラスの作成)と同様に、アノテーション フィーチャークラスの作成は、`FieldDescription` オブジェクトと `ShapeDescription` オブジェクトのリストから始まります。
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
 
 ```C#
 // Create fields
@@ -1035,7 +1040,7 @@ The Pro SDK DDL APIs support the creation of subtypes in a dataset. Subtypes are
 -->
 Pro SDK DDL API は、データセットでのサブタイプの作成をサポートしています。 サブタイプは、データを分類する方法として使用されます。 これらは、同じ属性を共有するフィーチャ クラス内のフィーチャまたはテーブル内のオブジェクトのサブセットです。
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
 
 
 <!--
@@ -1156,7 +1161,7 @@ Relationship classes create an association between fields or features in the ori
 -->
 リレーションシップ クラスは、関連元クラスと関連先クラスのフィーチャまたはフィールド間の関連付けを作成します。
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
 
 <!--
 ### Creating Relationship Classes
@@ -1357,7 +1362,7 @@ The DDL APIs also support creating and removing of both spatial and attribute in
 -->
 DDL API は、空間インデックスと属性インデックスの両方の作成と削除もサポートしています。 `AttributeIndexDescription` および `SpatialIndexDescription` クラスは、それぞれ属性インデックスと空間インデックスを定義します。 インデックスの作成または削除プロセスは、他の DDL 操作と同様の DDL 作成および削除パターンに従います。
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
 
 <!--
 ### Creating Attribute Indexes
