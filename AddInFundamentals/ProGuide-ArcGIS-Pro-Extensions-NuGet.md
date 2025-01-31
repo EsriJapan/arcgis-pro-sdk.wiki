@@ -151,11 +151,13 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 1. In your Solution Explorer in Visual Studio, expand the Dependencies > Packages node.  Notice that the Esri.ArcGISPro.Extensions is now listed as a **NuGet reference**.  
 -->
 13. Visual Studioのソリューション エクスプローラーで、[依存関係] > [パッケージ] ノードを展開します。 Esri.ArcGISPro.Extensionsが **NuGet参照** としてリストされていることに注意してください。
-   <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
+    
+    <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
 <!--
 1. Compile your Add-in or Configuration project. The compilation will now use the ArcGIS Pro Extensions30 NuGet. 
   **Note:** if, after adding the NuGet, you do **not** see a package reference but instead see a `packages.config` has been added to the project as well as copies of the ArcGIS Pro API assemblies check your NuGet Package Manager default package format (as explained in Step 4 and in the Requirements section above). Make sure the default package format is set to `PackageReference`. 
   -->
+
 14. アドインまたは構成プロジェクトをコンパイルします。コンパイルでは、ArcGIS Pro Extensions30 NuGetが使用されます。
   **注：** NuGetを追加した後、パッケージ参照が**表示されない**場合は、代わりに `packages.config` がプロジェクトに追加され、ArcGIS Pro API アセンブリのコピーが表示されます。NuGet パッケージ マネージャーのデフォルトのパッケージ形式（手順4および上記の要件セクションを参照）を確認してください。
   デフォルトのパッケージ形式が `PackageReference` に設定されていることを確認してください。
