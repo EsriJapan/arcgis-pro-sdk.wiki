@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -14,36 +14,39 @@ ProGuide では、ボタンを宣言する方法を段階的に説明してい�
 <!-- ##### In this topic -->
 ##### トピック
 
-<!-- [How to declare a button](#how-to-declare-a-button)<br/>
-[Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)<br/>
-[Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br/>
-[Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br/>
-[Add a key tip to a button](#add-a-key-tip-to-a-button)<br/>
-[Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)<br/>
-[Preload a button](#preload-a-button)<br/>
-[Delegate Commands](#delegate-commands)<br/>
-[Change a button caption](#change-a-button-caption)<br/>
-[Change a button condition](#change-a-button-condition)<br/>
-[Remove a button](#remove-a-button)<br/>
-[Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)<br/>
-[Access a button at runtime](#access-a-button-at-runtime)<br/>
-[Execute a button at runtime](#execute-a-button-at-runtime)<br/>
-[Create a checked button](#create-a-checked-button)<br/> -->
-[ボタンの宣言方法](#ボタンの宣言方法)<br/>
-[condition を使用してボタンの有効状態を制御](#condition-を使用してボタンの有効状態を制御)<br/>
-[ボタンの無効時にツールチップにカスタム テキストを表示](#ボタンの無効時にツールチップにカスタム-テキストを表示)<br/>
-[ボタンの拡張キャプションを設定](#ボタンの拡張キャプションを設定)<br/>
-[ボタンにキー チップを追加](#ボタンにキー-チップを追加)<br/>
-[ボタンにメニュー キー チップを追加](#ボタンにメニュー‐キー-チップを追加)<br/>
-[ボタンのプリロード](#ボタンのプリロード)<br/>
-[コマンドのデリゲート](#コマンドのデリゲート)<br/>
-[ボタンのキャプションを変更](#ボタンのキャプションを変更)<br/>
-[ボタンの condition を変更](#ボタンの-condition-を変更)<br/>
-[ボタンの削除](#ボタンの削除)<br/>
-[別のモジュールが所有するグループにボタンを配置](#別のモジュールが所有するグループにボタンを配置)<br/>
-[プラグラム実行時にボタンにアクセス](#プラグラム実行時にボタンにアクセス)<br/>
-[プログラム実行時にボタンを実行](#プログラム実行時にボタンを実行)<br/>
-[チェック ボタンの作成](#チェック-ボタンの作成)<br/>
+<!-- 
+ * [How to declare a button](#how-to-declare-a-button)
+ * [Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)
+ * [Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)
+ * [Set the extended caption for a button](#set-the-extended-caption-for-a-button)
+ * [Add a key tip to a button](#add-a-key-tip-to-a-button)
+ * [Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)
+ * [Preload a button](#preload-a-button)
+ * [Delegate Commands](#delegate-commands)
+ * [Change a button caption](#change-a-button-caption)
+ * [Change a button condition](#change-a-button-condition)
+ * [Remove a button](#remove-a-button)
+ * [Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)
+ * [Access a button at runtime](#access-a-button-at-runtime)
+ * [Change the button image at runtime](#change-the-button-image-at-runtime)
+ * [Execute a button at runtime](#execute-a-button-at-runtime)
+ * [Create a checked button](#create-a-checked-button) -->
+ * [ボタンの宣言方法](#ボタンの宣言方法)
+ * [condition を使用してボタンの有効状態を制御](#condition-を使用してボタンの有効状態を制御)
+ * [ボタンの無効時にツールチップにカスタム テキストを表示](#ボタンの無効時にツールチップにカスタム-テキストを表示)
+ * [ボタンの拡張キャプションを設定](#ボタンの拡張キャプションを設定)
+ * [ボタンにキー チップを追加](#ボタンにキー-チップを追加)
+ * [ボタンにメニュー キー チップを追加](#ボタンにメニュー‐キー-チップを追加)
+ * [ボタンのプリロード](#ボタンのプリロード)
+ * [コマンドのデリゲート](#コマンドのデリゲート)
+ * [ボタンのキャプションを変更](#ボタンのキャプションを変更)
+ * [ボタンの condition を変更](#ボタンの-condition-を変更)
+ * [ボタンの削除](#ボタンの削除)
+ * [別のモジュールが所有するグループにボタンを配置](#別のモジュールが所有するグループにボタンを配置)
+ * [プラグラム実行時にボタンにアクセス](#プラグラム実行時にボタンにアクセス)
+ * [プログラム実行時にボタンの画像を変更](#プログラム実行時にボタンの画像を変更)
+ * [プログラム実行時にボタンを実行](#プログラム実行時にボタンを実行)
+ * [チェック ボタンの作成](#チェック-ボタンの作成)
 
 ***
 
@@ -203,7 +206,7 @@ For cases where a button may appear on both the Ribbon and inside of menus, **ke
 <!-- ### Delegate Commands -->
 ### コマンドのデリゲート
 <!-- Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class.  -->
-モジュールは、リボン内のボタンの作成を簡素化するためのパターンであるDelegateCommands をサポートしています。抽象ボタン クラスを継承する完全なボタン プラグイン クラスを作成する代わりに、ボタンが実際にはモジュール クラスの単なる _static_ メソッドであることを宣言できます。
+モジュールは、リボン内のボタンの作成を簡素化するためのパターンである DelegateCommands をサポートしています。抽象ボタン クラスを継承する完全なボタン プラグイン クラスを作成する代わりに、ボタンが実際にはモジュール クラスの単なる _static_ メソッドであることを宣言できます。
 
 <!-- In the sample below we are implementing a DelegateCommand using a static method (on the Module1 class) named `OnCustomButtonClick`. In the DAML, the button element's className attribute holds the id of the Module plus the name of the static method to call separated by a colon ':'. -->
 以下のサンプルでは、`OnCustomButtonClick` という名前の静的メソッド (Module1 クラス上) を使用して DelegateCommand を実装しています。DAML では、ボタン要素の className 属性は、Module クラスの ID と、呼び出す静的メソッドの名前をコロン ":" で区切って保持します。
@@ -325,6 +328,28 @@ protected override void OnClick()
 }
 ```
 
+### プログラム実行時にボタンの画像を変更
+
+<!-- The button image(s) can be changed at runtime via its inherited SmallImage and LargeImage properties off the base `ArcGIS.Desktop.Framework.Contracts.Plugin` class. Simply assign a different image source into either of the image properties to change them. In this example, the large image of a button is being toggled between the Pro SDK `BexDog32` and `MarsCat32` images on each consecutive button click.-->
+ボタン画像は、基底クラス `ArcGIS.Desktop.Framework.Contracts.Plugin` から継承された `SmallImage` および `LargeImage` プロパティを介して実行時に変更可能です。画像プロパティのいずれかに異なる画像ソースを割り当てることで、画像を置き換えることができます。この例では、ボタンの大画像が、連続するボタンクリックごとに Pro SDK の `BexDog32` と `MarsCat32` 画像の間で切り替わっています。
+
+```cs
+internal class Button3 : Button
+{
+   static int count = 0;
+   protected override void OnClick()
+   {
+     if (count % 2 == 0)
+       this.LargeImage = new BitmapImage(
+          new Uri(
+            @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/BexDog32.png"));
+     else
+      this.LargeImage = new BitmapImage(
+          new Uri(
+            @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/MarsCat32.png"));
+     count++;
+     ...
+```
 <!-- ### Execute a button at runtime -->
 ### プログラム実行時にボタンを実行
 
@@ -369,6 +394,8 @@ internal class MyCheckedButton : Button
 
       if (IsChecked)
       {
+         //Toggle the small and large button images on the ribbon to reflect
+         //the changed state of the button
          Caption = "Unlock";
          SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
  "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png"));

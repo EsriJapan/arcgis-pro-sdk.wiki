@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/22/2024
-ArcGIS Pro:    3.4
+Date:          4/17/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -18,7 +18,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 ```
 
 
-<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 
 <table class="tg table table-bordered table-striped">
 
@@ -33,6 +33,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: 3D Tiles Archive Files (3TZ)<br/>ID: esri_browseDialogFilters_3tz_files</td></tr>
 <tr><td>Name: Cloud Storage Connections<br/>ID: esri_browseDialogFilters_acsFiles</td></tr>
 <tr><td>Name: ArcGIS Server Connections<br/>ID: esri_browseDialogFilters_agsFiles</td></tr>
+<tr><td>Name: AI Service Connection Files (.ais)<br/>ID: esri_browseDialogFilters_ais_files</td></tr>
 <tr><td>Name: All Types<br/>ID: esri_browseDialogFilters_all</td></tr>
 <tr><td>Name: Tables and Raster Catalogs<br/>ID: esri_browseDialogFilters_all_CatalogTables</td></tr>
 <tr><td>Name: All supported<br/>ID: esri_browseDialogFilters_All_Supported_CreateSceneLayerPackage</td></tr>
@@ -41,6 +42,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Any<br/>ID: esri_browseDialogFilters_any_addToMap</td></tr>
 <tr><td>Name: STAC Connections<br/>ID: esri_browseDialogFilters_astac_file</td></tr>
 <tr><td>Name: Windows Batch Files (BAT)<br/>ID: esri_browseDialogFilters_bat_file</td></tr>
+<tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_batch_geocode_tables</td></tr>
 <tr><td>Name: BDS Files<br/>ID: esri_browseDialogFilters_bdsFiles</td></tr>
 <tr><td>Name: BIM File Workspaces<br/>ID: esri_browseDialogFilters_bimfile_workspace</td></tr>
 <tr><td>Name: Files<br/>ID: esri_browseDialogFilters_browseFiles</td></tr>
@@ -288,8 +290,10 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Rule Packages (RPK)<br/>ID: esri_browseDialogFilters_packages_rule</td></tr>
 <tr><td>Name: Tile Packages (TPK, TPKX)<br/>ID: esri_browseDialogFilters_packages_tile</td></tr>
 <tr><td>Name: Vector Tile Packages (VTPK)<br/>ID: esri_browseDialogFilters_packages_vectorTile</td></tr>
+<tr><td>Name: Parquet Files (Parquet)<br/>ID: esri_browseDialogFilters_parquet_files</td></tr>
 <tr><td>Name: Adobe Portable Document Format Files (PDF)<br/>ID: esri_browseDialogFilters_pdf_files</td></tr>
 <tr><td>Name: Point Cloud Training Datasets<br/>ID: esri_browseDialogFilters_pointCloudTrainingDataset</td></tr>
+<tr><td>Name: Pop-up Configuration Files (POP)<br/>ID: esri_browseDialogFilters_popup_file</td></tr>
 <tr><td>Name: Presentation Files (PRSX)<br/>ID: esri_browseDialogFilters_presentations_prsx</td></tr>
 <tr><td>Name: Coordinate System Files (PRJ)<br/>ID: esri_browseDialogFilters_prjFile</td></tr>
 <tr><td>Name: Project Templates (APTX)<br/>ID: esri_browseDialogFilters_project_templates</td></tr>
@@ -328,6 +332,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: ASCII Remap Files (RMP)<br/>ID: esri_browseDialogFilters_rmp_file</td></tr>
 <tr><td>Name: Topology Rule Sets (RUL)<br/>ID: esri_browseDialogFilters_rul_file</td></tr>
 <tr><td>Name: Spatial Analyst Comparison Models<br/>ID: esri_browseDialogFilters_saCompareModels</td></tr>
+<tr><td>Name: Spatial Analyst Model Containers<br/>ID: esri_browseDialogFilters_saModelContainers</td></tr>
 <tr><td>Name: Spatial Analyst Models<br/>ID: esri_browseDialogFilters_saModels</td></tr>
 <tr><td>Name: Scene Service Layer<br/>ID: esri_browseDialogFilters_sceneServiceLayer</td></tr>
 <tr><td>Name: Scene Layer Packages (SLPK)<br/>ID: esri_browseDialogFilters_sceneServiceLayerAndSlpkFiles</td></tr>
@@ -345,6 +350,13 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Elevation Layers<br/>ID: esri_browseDialogFilters_services_elevation</td></tr>
 <tr><td>Name: Elevation Services (All Types)<br/>ID: esri_browseDialogFilters_services_elevation_all</td></tr>
 <tr><td>Name: Feature Layers and Services<br/>ID: esri_browseDialogFilters_services_feature</td></tr>
+<tr><td>Name: CDW Web Feature Layers / Map Image Layers<br/>ID: esri_browseDialogFilters_services_features_cdw</td></tr>
+<tr><td>Name: DocDb Web Feature Layers / Map Image Layers<br/>ID: esri_browseDialogFilters_services_features_docdb</td></tr>
+<tr><td>ID: esri_browseDialogFilters_services_features_map_image</td></tr>
+<tr><td>ID: esri_browseDialogFilters_services_features_map_image_admin</td></tr>
+<tr><td>Name: Web Feature Layers / Map Image Layers<br/>ID: esri_browseDialogFilters_services_features_map_image_all</td></tr>
+<tr><td>Name: Web Feature Layers<br/>ID: esri_browseDialogFilters_services_features_new_exclude_view</td></tr>
+<tr><td>Name: Web Feature Layers<br/>ID: esri_browseDialogFilters_services_features_new_exclude_view_admin</td></tr>
 <tr><td>Name: Geocoding Services<br/>ID: esri_browseDialogFilters_services_geocoding</td></tr>
 <tr><td>Name: Geodata Services<br/>ID: esri_browseDialogFilters_services_geodata</td></tr>
 <tr><td>Name: Web Toolboxes<br/>ID: esri_browseDialogFilters_services_geoprocessing</td></tr>

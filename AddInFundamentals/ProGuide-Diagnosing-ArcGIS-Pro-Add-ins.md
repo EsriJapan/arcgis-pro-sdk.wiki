@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          10/06/2024  
-ArcGIS Pro:    3.4  
+Date:          04/25/2025  
+ArcGIS Pro:    3.5  
 Visual Studio: 2022  
 ```
 
@@ -75,7 +75,7 @@ Change your target framework to .NET 8. At 3.3, ArcGIS Pro has moved to .NET 8.0
 ターゲット フレームワークを .NET 8 に変更します。3.3 で ArcGIS Pro は .NET 8.0 に移行しました。詳しくは [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) をご参照ください。
 
 <!--
-#### Compiling in 3.3 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error
+#### Compiling in 3.3 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error 
 -->
 #### 3.3 でコンパイルすると "The specified RuntimeIdentifier win10-x64 is not recognized" エラーが発生する 
 
@@ -144,7 +144,7 @@ ArcGIS Pro 3.0 は **重大な変更を伴うリリース** です。ArcGIS Pro 
 #### Visual Studio でビルドした後に ArcGIS Pro でアドインが読み込まれない
 
 <!--
-###### Issue
+###### Issue  
 -->
 ###### 問題  
 
@@ -160,7 +160,7 @@ There are multiple causes for this issue.
 
 
 <!--
-###### Cause 1
+###### Cause 1   
 -->
 ###### 原因 1
 
@@ -176,7 +176,7 @@ There are multiple causes for this issue.
 * コードを変更せずに、Visual Studio でアドイン プロジェクトをビルドして ArcGIS Pro を起動するか、Visual Studio の [開始] ボタンをクリックしてデバッガーを起動する。
 
 <!--
-###### Solution
+###### Solution     
 -->
 ###### 解決策
 
@@ -191,7 +191,7 @@ When you Build the add-in project, Visual Studio performs an incremental build. 
 アドインプロジェクトをビルドすると Visual Studio はインクリメンタル ビルドを実行します。これは、前回のビルドからコードの変更がない場合、アセンブリとアドインは再作成されないことを意味します。C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro フォルダからアドインファイル (*.esriAddinX ファイル) を削除したため ArcGIS Pro で読み込むことができません。Visual Studio でリビルドすると、すべての中間ファイルとコンパイル済みファイル (C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\\\*.esriAddinX ファイルを含む) が削除され、コンパイル後に再作成されます。
 
 <!--
-###### Cause 2
+###### Cause 2   
 -->
 ###### 原因 2
 
@@ -209,12 +209,12 @@ The add-in you are attempting to load has a higher (newer) `desktopVersion` attr
 ```
 
 <!--
-###### Solution
+###### Solution  
 -->
 ###### 解決策
 
 <!--
-Upgrade the ArcGIS Pro version on your machine to match the add-in version. The add-in could be using API calls that are available only in the newer version of ArcGIS Pro.
+Upgrade the ArcGIS Pro version on your machine to match the add-in version. The add-in could be using API calls that are available only in the newer version of ArcGIS Pro. 
 -->
 マシンの ArcGIS Pro のバージョンをアドインのバージョンに一致するようアップグレードします。アドインは新しいバージョンの ArcGIS Pro でのみ利用可能な API を使用している可能性があります。
 
@@ -241,7 +241,7 @@ Note: ArcGIS Pro **3.0** is a breaking change release. All 2.x addins must be [m
 ###### 原因 3
 
 <!--
-The add-in you are attempting to load might not be digitally signed. ArcGIS Pro on your system could be configured to load only digitally signed add-ins.  These settings are defined in ArcGIS Pro using the Add-In Manager. Add-In Manager can be accessed from Pro's backstage.  Using the Add-In Manager you can configure ArcGIS Pro to load only digitally signed add-ins.
+The add-in you are attempting to load might not be digitally signed. ArcGIS Pro on your system could be configured to load only digitally signed add-ins.  These settings are defined in ArcGIS Pro using the Add-In Manager. Add-In Manager can be accessed from Pro's backstage.  Using the Add-In Manager you can configure ArcGIS Pro to load only digitally signed add-ins.  
 -->
 読み込もうとしているアドインがデジタル署名されていない可能性があります。システム上の ArcGIS Pro は、デジタル署名されたアドインのみをロードするように構成できます。これらの設定は、ArcGIS Pro でアドイン マネージャーを使用して定義されます。アドイン マネージャーには Pro の設定からアクセスできます。アドイン マネージャを使用して、デジタル署名されたアドインのみを読み込むように ArcGIS Pro を構成できます。
 
@@ -280,7 +280,7 @@ Execute RegisterAddIn.exe "E:\Data\SDK\TestAddin\bin\Debug\net8.0-windows\TestAd
 ```
 
 <!--
-###### Solution
+###### Solution 
 -->
 ###### 解決策
 
@@ -295,7 +295,7 @@ RegisterAddin.exeの登録に失敗した原因を調べ、問題を解決して
 #### ArcGIS.Core.CalledOnWrongThreadException の例外が発生する
 
 <!--
-###### Issue
+###### Issue   
 -->
 ###### 問題
 
@@ -307,7 +307,7 @@ When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWro
 ![called-on-wrong-thread-exception.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 <!--
-###### Cause
+###### Cause   
 -->
 ###### 原因
 
@@ -317,7 +317,7 @@ If an API method on a particular object in your add-in is called on the wrong th
 アドイン内の特定のオブジェクトの API メソッドが間違ったスレッドで呼び出された場合、その呼び出しによって ArcGIS.Core.CalledOnWrongThreadException エラーが発生します。[ProConcepts: Framework](ProConcepts-Framework) の [タスクとタスクの非同期パターン](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) を参照してください。
 
 <!--
-###### Solution
+###### Solution  
 -->
 ###### 解決策
 
@@ -336,17 +336,17 @@ ArcGIS Pro フレームワークには、ArcGIS Pro SDK 内の同期メソッド
 <!--
 The method in your add-in that is throwing this error is a synchronous method.  Synchronous methods should be called on the worker thread only. Methods of this type are annotated within the API reference, and a code tip will appear when hovering over the method. The code tip will say "This method must be called on the MCT. Use QueuedTask.Run."
 -->
-このエラーをスローしているアドインのメソッドは同期メソッドです。同期メソッドはワーカースレッドでのみ呼び出される必要があります。このタイプのメソッドは、APIリファレンス内で注釈が付けられており、メソッド上にカーソルを合わせるとコードのヒントが表示されます。コードのヒントには、「このメソッドは MCT で呼び出す必要があります。QueuedTask.Run を使用してください。」と表示されます。
+このエラーをスローしているアドインのメソッドは同期メソッドです。同期メソッドはワーカースレッドでのみ呼び出される必要があります。このタイプのメソッドは、API リファレンス内で注釈が付けられており、メソッド上にカーソルを合わせるとコードのヒントが表示されます。コードのヒントには、「このメソッドは MCT で呼び出す必要があります。QueuedTask.Run を使用してください。」と表示されます。
 
 ![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
 <!--
-#### ArcGIS Pro cannot load your Add-in
+#### ArcGIS Pro cannot load your Add-in  
 -->
 #### ArcGIS Pro でアドインが読み込まれない  
 
 <!--
-###### Issue
+###### Issue 
 -->
 ###### 問題
 
@@ -363,10 +363,10 @@ The method in your add-in that is throwing this error is a synchronous method.  
 <!--
 * Your add-in is no longer being loaded by Pro, even after you have deleted the assembly cache folder for the add-in.
 -->
-* アドインのアセンブリキャッシュフォルダを削除した後でも、アドインはProによってロードされなくなります。
+* アドインのアセンブリキャッシュフォルダを削除した後でも、アドインは Pro によってロードされなくなります。
 
 <!--
-###### Cause
+###### Cause   
 -->
 ###### 原因  
 
@@ -458,7 +458,7 @@ Config.daml の `defaultAssembly` と `defaultNamespace` 属性の値は、こ�
 ###### 問題  
 
 <!--
-When you click a button on the ArcGIS Pro ribbon created by your add-in, the button disappears.
+When you click a button on the ArcGIS Pro ribbon created by your add-in, the button disappears. 
 -->
 アドインで作成した ArcGIS Pro のリボン上のボタンをクリックすると、ボタンが消えてしまいます。
 
@@ -489,7 +489,7 @@ This macro can cause a mismatch if you change the name of your project file in a
 ###### 解決策  
 
 <!--
-Find the defaultNamespace attribute value listed in your config.daml file.
+Find the defaultNamespace attribute value listed in your config.daml file. 
 -->
 config.daml ファイルに記載されているdefaultNamespace 属性値を探します。
 

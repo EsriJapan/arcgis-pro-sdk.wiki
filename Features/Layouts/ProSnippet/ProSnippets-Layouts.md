@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -15,6 +15,31 @@ Visual Studio:         2022
 
 ## Layout Project Items
 
+### Create an IProjectItem from a layout template pagx file and add it to the project
+```cs
+// Get layout Template Path from the project's home folder and combine it with a file name
+var projectPath = CoreModule.CurrentProject.HomeFolderPath;
+var layoutTemplateFilePath = System.IO.Path.Combine(projectPath, templateFileName);
+// Create a new layout project item with the layout file path
+await QueuedTask.Run(() =>
+{
+  // Create an IProjectItem using a layout template pagx file
+  IProjectItem pagx = ItemFactory.Instance.Create(layoutTemplateFilePath) as IProjectItem;
+  // Add the IProjectItem to the current project
+  Project.Current.AddItem(pagx);
+});
+```
+  
+### Get a Layout by name from the current project
+```cs
+Layout foundLayout = await QueuedTask.Run<Layout>(() =>
+{
+  LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>()
+  .FirstOrDefault((lpi) => lpi.Name == layoutName);
+  return layoutItem.GetLayout();
+});
+```
+  
 ### Reference layout project items and their associated layout
 ```cs
 //Reference layout project items and their associated layout.
@@ -2384,7 +2409,7 @@ if (layout.GetCanEditMetadata())
 ```cs
 //Change the map associated with a map frame
 
-//Reference a map frame on a layout
+//Find a map frame element from a layout by the map frame's element name
 MapFrame mfrm = layout.FindElement("Map Frame") as MapFrame;
 
 //Perform on worker thread

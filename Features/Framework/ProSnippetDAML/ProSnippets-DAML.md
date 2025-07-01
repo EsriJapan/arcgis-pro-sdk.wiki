@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -32,7 +32,7 @@ Visual Studio:         2022
   
 ### ボタン: リボンからコアボタンを削除
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/DeleteCoreButton.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/DeleteCoreButton.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -49,7 +49,7 @@ Visual Studio:         2022
   
 ### ボタン: リボン上の既存のグループに新しいボタンを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewButtonCoreGroup.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewButtonCoreGroup.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -66,7 +66,7 @@ Visual Studio:         2022
   
 ### メニュー: レイヤーのコンテキスト メニューに新しいボタンを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewMenuItemInContextMenu.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewMenuItemInContextMenu.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -84,7 +84,7 @@ Visual Studio:         2022
   
 ### メニュー:マップ コンテナのコンテキスト メニューに新しいメニューを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContainerContextMenu.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContainerContextMenu.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -102,7 +102,7 @@ Visual Studio:         2022
   
 ### メニュー: 2D マップのコンテキスト メニューに新しいボタンを挿入 
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/2DMapContextMenu.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/2DMapContextMenu.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -156,7 +156,7 @@ Visual Studio:         2022
   
 ### メニュー: シーン コンテンツのコンテキストメニューに新しいボタンを挿入 
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContentContextMenu.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContentContextMenu.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -174,7 +174,7 @@ Visual Studio:         2022
   
 ### メニュー: グループ レイヤーのコンテキスト メニューに新しいボタンを挿入 
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Group-layer-context-menu.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Group-layer-context-menu.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -191,7 +191,7 @@ Visual Studio:         2022
   
 ### スプリット ボタン:データの追加メニューのスプリット ボタンとして新しいボタンを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注：「updateModule」タグは「modules」タグ内にある必要があります。
@@ -208,7 +208,7 @@ Visual Studio:         2022
   
 ### サブグループ: グループ内のサブグループを挿入、削除 
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-subgroup-in-group.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-subgroup-in-group.png" width="40%">
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注："updateModule" タグは "modules" タグ内に記述してください。
@@ -223,10 +223,12 @@ Visual Studio:         2022
   </groups>
 </updateModule>
 ```
-
+<!--
+### Subgroup: Insert and delete within a subgroup 
+-->
 ### サブグループ: サブグループ内での挿入・削除
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-within-subgroup.png" width="40%"> 
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/insert-delete-within-subgroup.png" width="40%"> 
   
 <!-- Note: "updateModule" tag should be within the "modules" tag -->
 注："updateModule" タグは "modules" タグ内に記述してください。
@@ -242,9 +244,10 @@ Visual Studio:         2022
 </updateModule>
 ```
 
+<!-- ### Backstage tab: Delete Pro's tabs and insert your own tab -->
 ### バックステージタブ: Pro のタブを削除し、独自のタブを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/BackstageDeleteExistingTabsInsertNewTabs.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/BackstageDeleteExistingTabsInsertNewTabs.png" width="40%">
   
 <!-- Note: The "backstage" tag comes after the closing "modules" tag -->
 注："modules" タグの後に "backstage" タグを記述してください。
@@ -261,10 +264,12 @@ Visual Studio:         2022
   </insertTab>
 </backstage>
 ```
-
+<!--
+### PropertySheet: Insert Property Page into the Options Dialog Property sheet
+-->
 ### プロパティシート: オプションダイアログのプロパティシートにプロパティページを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetOptionsDialog.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetOptionsDialog.png" width="40%">
   
 <!-- Note: The "propertySheets" tag comes after the closing "modules" tag. -->
 注："propertySheets" タグは、"modules" タグの後に記述してください。
@@ -282,9 +287,10 @@ Visual Studio:         2022
 </propertySheets>
 ```
   
-### PropertySheet: Insert Property Page into the Layer Properties Property sheet
+<!-- ### PropertySheet: Insert Property Page into the Layer Properties Property sheet -->
+### レイヤー プロパティのプロパティシートにプロパティページを挿入
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetLayerProperties.png" width="40%">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetLayerProperties.png" width="40%">
 
 ```xml
 <updateSheet refID="esri_mapping_featureLayerPropertySheet">

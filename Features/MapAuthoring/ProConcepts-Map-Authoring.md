@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -26,6 +26,7 @@ Visual Studio: 2022
     * [MapMember metadata](#mapmember-metadata)
  * [Working with Layers](#working-with-layers)
  * [Working with Feature Layers](#working-with-feature-layers)
+    * [Definition Query Filter Geometry](#definition-query-filter-geometry)
     * [Renderers](#renderers)
     * [Labeling](#labeling)
  * [Working with Raster Layers](#working-with-raster-layers)
@@ -40,11 +41,11 @@ Visual Studio: 2022
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Loading multiple layers](#loading-multiple-layers)
  * [Querying and Selecting features or rows](#querying-and-selecting-features-or-rows)
- * [Elevation](#elevation)
+ * [Layer Elevation Mode](#layer-elevation-mode)
  * [SelectionSet](#selectionset)
  * [Display Filters](#display-filters)
     * [Modifying Display Filters](#modifying-display-filters)
- * [Time filters](#time-filters)
+ * [Time Filters](#time-filters)
     * [Set time properties on data](#set-time-properties-on-data)
         * [Set time properties using attribute fields](#set-time-properties-using-attribute-fields)
         * [Set time properties using a fixed time extent](#set-time-properties-using-a-fixed-time-extent)
@@ -52,6 +53,7 @@ Visual Studio: 2022
         * [Time Interval settings](#time-interval-settings)
         * [Time format](#time-format)
     * [Clear time](#clear-time)
+ * [Elevation Profiles](#elevation-profiles)
  * [Replacing data sources](#replacing-data-sources)
  * [Display and Feature Cache](#display-and-feature-cache)
  * [Styles](#styles)
@@ -168,7 +170,7 @@ Map map = await QueuedTask.Run(() =>
 ArcGIS Pro supports seamless integration with ArcGIS Online or your organization portal. You can add and open an existing web map in your project, add an existing portal layer item to a map, or publish a map from your project as a web map to share within your organization or with a wider audience.
 
 ### Working with link charts
-Starting at Pro 3.3, a new type of map is introduced to the public api - a link chart map. A link chart map has a `map.MapType == MapType.LinkChart`. Layers and content can be queried using the standard `GetLayersAsFlattenedList()` call and the link chart map is shown on a corresponding MapView (same as any 2d or 3d map). Detailed information regarding link charts and their public api can be found in the ProConcepts for Knowledge Graph [KnowledgeGraph Link Charts](ProConcepts-Knowledge-Graph#knowledgegraph-link-charts) section.
+Starting at Pro 3.3, a new type of map is introduced to the public API - a link chart map. A link chart map has a `map.MapType == MapType.LinkChart`. Layers and content can be queried using the standard `GetLayersAsFlattenedList()` call and the link chart map is shown on a corresponding MapView (same as any 2d or 3d map). Detailed information regarding link charts and their public API can be found in the ProConcepts for Knowledge Graph [KnowledgeGraph Link Charts](ProConcepts-Knowledge-Graph#knowledgegraph-link-charts) section.
 
 ## Map Metadata
 
@@ -401,7 +403,7 @@ Any pending changes saved in the local replica will _not_ be synchronized with t
 AnnotationLayer    FeatureLayer  RasterLayer  ImageServiceLayer    GroupLayer  MosaicLayer  (etc.)
 ```
 
-To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. There is also a 'FindLayers' and 'FindStandaloneTables' method to find layers or standalone tables by name.  Because the map supports nested grouping of layers and standalone tables use the `GetLayersAsFlattenedList` and `GetStandaloneTablesAsFlattenedList` methods to recursively obtain the layers and standalone tables from the map. The GroupLayer and CompositeLayer classes provide similar methods to find layers and standalone tables within that context. 
+To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. There is also a 'FindLayers' and 'FindStandaloneTables' method to find layers or standalone tables by name.  Because the map supports nested grouping of layers and standalone tables use the `GetLayersAsFlattenedList` and `GetStandaloneTablesAsFlattenedList` methods to recursively obtain the layers and standalone tables from the map. The [GroupLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11657.html) and [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11533.html) classes provide similar methods to find layers and standalone tables within that context. 
 
 These functions do not support partial searches, but you can achieve that by using the .NET lambda expression.  You can also use the `OfType<T>` construct to restrict the return list to layers of a specified type.  A number of examples are below. 
 
@@ -504,7 +506,7 @@ Each type of layer object represents different types of data. Examples of layer 
 * GroupLayer
 * FeatureSceneLayer
 * StreamLayer
-* Graphicslayer
+* GraphicsLayer
 
 Layer create methods allow you to use the following:
 * Local or shared paths to shapefiles, FeatureClasses, and so on
@@ -612,11 +614,15 @@ As shown above, use the LayerFactory.Instance.CreateLayer methods to create feat
 
 ```c#
 //create a feature layer to ONLY cities in California
+// Note that in this example the layer is created and added 
+//  to the map and THEN the definition query is set
 FeatureLayer flyr = LayerFactory.Instance.CreateLayer(new Uri(strUri), map) as FeatureLayer;
 flyr.SetDefinitionQuery("state_name = 'California'");
 
 
 // or use the FeatureLayerCreationParams
+// In this example the definition query is applied 
+// when the layer is created
 var featureCreateParams = new FeatureLayerCreationParams(new Uri(strUri))
 {
   Name = "States",
@@ -649,6 +655,36 @@ var createParams = new FeatureLayerCreationParams(uri)
    DefinitionQuery = new DefinitionQuery("Population greater than 1000", "POP > 1000"), 
 };
 FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams, myMap);
+```
+### Definition Query Filter Geometry
+
+Starting at 3.5, a filter geometry can now be added to a definition query. There can only be one filter geometry per definition query. The filter geometry must be in the same spatial reference as the layer to which it is being applied. The filter geometry is intersected against the underlying layer features to identify those features that will be displayed (in addition to any where clause). A convenient `featureLayer.GetFeatureOutline(mapView, FeatureOutlineType.All | Selected | Visible)` has also been added to the feature layer to allow you to use the outline geometries from other feature layers as the spatial geometry filter (in addition to whatever other geometry you may wish to construct for use as the filter). A where clause is **_not_** required in order to add a filter geometry.
+
+```cs
+var greatLakes = map.GetLayersAsFlattenedList()
+      	.OfType<FeatureLayer>().First(l => l.Name == "Great Lakes");
+var usa_states = map.GetLayersAsFlattenedList()
+.OfType<FeatureLayer>().First(l => l.Name == "US_States");
+
+QueuedTask.Run(() =>
+{
+  //name must be unique
+  var def_query = new DefinitionQuery("GreatLakes",
+                     "NAME in ('Huron','Michigan','Erie')");
+
+  //create a filter geometry using the outline geometry
+  //of all visible features from a us states layer...
+  var filter_geom = usa_states.GetFeatureOutline(mv, FeatureOutlineType.Visible);
+
+  //Geometry must have a valid SR and be point, multi-point, line, or poly
+  if (def_query.CanSetFilterGeometry(filter_geom))
+  {
+    def_query.SetFilterGeometry(filter_geom);
+  }
+
+   //Apply the def query and set it as the active query
+   greatLakes.InsertDefinitionQuery(def_query, true);
+});
 ```
 
 ### Renderers
@@ -1177,7 +1213,7 @@ var layers = LayerFactory.Instance.CreateLayers(blkParams, MapView.Active.Map);
 
 To access the base table including joined tables, you need to use the `GetTable` method.
 
-There is also a `Search` method for performing a search on a layer or a stand-alone table. This method returns a cursor of features or rows from the layer or the stand-alone table that meet a given search criteria. If there is a definition query set, `Search` will work on the subset that meets the definition criteria. Note that the `Search` method will not work on joined fields and returned values from joined fields; you do not need to anything special.
+There is also a `Search` method for performing a search on a layer or a stand-alone table. This method returns a cursor of features or rows from the layer or the stand-alone table that meet a given search criteria. If there is a definition query set, `Search` will work on the subset that meets the definition criteria. Note that the `Search` method will work on joined fields and returned values from joined fields; you do not need to do anything special.
 
 ```c#
 //searching and returning number of features where value in 'Class' field in 'city'
@@ -1208,8 +1244,8 @@ Selection selection2 = aFeatureLayer2.Select(qf, SelectionCombinationMethod.Add)
 
 ```
 
-## Elevation
-Elevation mode for a layer can be set to specify whether features display on the ground, relative to the ground (for 3D layers only), or at an absolute height. ArcGIS Pro SDK supports setting the elevation mode for both 2D and 3D aware Layers programmatically.
+## Layer Elevation Mode
+The elevation mode for a layer can be set to specify whether features display on the ground, relative to the ground (for 3D layers only), or at an absolute height. ArcGIS Pro SDK supports setting the elevation mode for both 2D and 3D aware Layers programmatically.
 
 The enumeration `LayerElevationType` is used to specify the Elevation modes for a layer.
 
@@ -1424,7 +1460,7 @@ Finally, at the largest scales, the display filters allow all features to draw, 
 
 A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
-## Time filters
+## Time Filters
 
 A layer or stand-alone table can be configured to work with time by setting its temporal properties that indicate where the data exists in time. This configuration can be either based on attribute fields in the data, such as the date and time of earthquakes, or setting a fixed extent for the entire layer, such as an aerial image with an effective lifespan of three months. Layers and tables that have temporal properties are often referred to as time-aware. 
 
@@ -1557,6 +1593,193 @@ if (lyr.CanClearTime()){
     lyr.ClearTime();
 }
 ```
+
+## Elevation Profiles
+Elevation profiles can be calculated for lines within a map.  The Z values for the profile line are populated from the ground surface layer in the map or scene or from a specific elevation surface layer.  The simplest example is generating an elevation profile from an existing polyline. Use the [GetElevationProfileFromSurface](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30283.html) or [GetElevationProfileFromSurfaceAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30317.html) methods to generate an elevation profile using the ground surface layer.  If you wish to specify a different elevation surface layer use this overload of the [GetElevationProfileFromSurface](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30286.html) method (or it's async version). 
+
+Other overloads of these methods exist, so you can specify the profile line using a set of points, or using a start point, an end point and the number of intermediate points to be generated at equal distances. 
+
+The `GetElevationProfileFromSurface` methods return an [ElevationProfileResult](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30141.html) which contains a [Status](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30149.html) value indicating the state of the calculation along with the resulting [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30148.html) with the calculated Z values if the calculation was successful.  You should always check the `Status` value before attempting to access and use the resulting `Polyline`. 
+
+Here are some code examples of generating elevation profiles.
+
+```cs
+
+  // find the elevation profile for a polyline using the ground surface
+  var result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync([lineGeom]);
+  if (result.Status == SurfaceZsResultStatus.Ok)
+  {
+    var polylineZ = result.Polyline;
+
+    // process the polylineZ
+  }
+
+  // find the elevation profile for a set of points using the ground surface
+  result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(pts);
+  if (result.Status == SurfaceZsResultStatus.Ok)
+  {
+    var polylineZ = result.Polyline;
+
+    // process the polylineZ
+  }
+
+
+  // interpolate a line between two points and calculate the elevation profile
+  // use a specific elevation surface
+  var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+  result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, numPoints, eleLayer);
+  if (result.Status == SurfaceZsResultStatus.Ok)
+  {
+    var polylineZ = result.Polyline;
+
+    // process the polylineZ
+  }
+```
+
+Within a 3D scene, elevation profiles can also be displayed as a graph. The profile graph shows a two-dimensional (2D) cross-section view of the elevation profile and is displayed in an overlay window at the bottom of the active view.
+
+You should always use [CanShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32405.html) to determine if an elevation profile can be displayed in the view.  If this function returns true, use one of the `ShowElevationProfileGraph` overloads to generate and display the elevation profile. 
+
+If you already have an `ElevationProfileResult` from an earlier `GetElevationProfileFromSurface` or `GetElevationProfileFromSurfaceAsync` call, use [ShowElevationProfileGraph(ElevationProfileResult)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32414.html) to display the graph. With this method, no additional Z calculations are performed as the Z values for the profile line were obtained in the previous call.   
+
+Alternatively, to generate and display an elevation profile in one line of code use [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32411.html) with one or more polylines,  this version of [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32412.html) with a set of points, this [version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32413.html) with a start point and end point to interpolate values or if you have a set of line features defined by a MapMember and list of objectIds use this version of the [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32410.html) method. 
+
+Each of these `ShowElevationProfileGraph` methods has an [ElevationProfileParameters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32366.html) parameter which allows you to specify a specific elevation surface layer to use for the Z calculations (rather than using the default ground surface layer).  You can also specify if the profile line is to be densified when generated. If no `ElevationProfileParameters` is specified, then the Z calculations are performed using the ground elevation surface and the profile line is densified.
+
+Here are some code snippets.  First an example of displaying an elevation profile graph using an `ElevationProfileResult`.
+
+```cs
+   var elevProfileResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, 10);
+   if (elevProfileResult.Status != SurfaceZsResultStatus.Ok)
+     return;
+
+   if (!MapView.Active.CanShowElevationProfileGraph())
+     return;
+
+   // show the elevation profile using the result
+   MapView.Active.ShowElevationProfileGraph(elevProfileResult);
+```
+
+Next are examples of displaying elevation profiles generated from polylines and points
+
+```cs
+  // check if the view can show elevation profile graphs
+  if (!MapView.Active.CanShowElevationProfileGraph())
+    return;
+
+  // show the elevation profile for a polyline  - using ground surface
+  MapView.Active.ShowElevationProfileGraph([lineGeom]);
+
+  // show the elevation profile for a set of points - using ground surface
+  MapView.Active.ShowElevationProfileGraph(pts);
+
+```
+
+And an example of using the `ElevationProfileParameters` to generate the profile from a specific elevation surface layer. 
+
+```cs
+  // set up an ElevationProfileParameters to allow a specific elevation surface layer to be used
+  var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+      
+  var profileParams = new ElevationProfileParameters();
+  profileParams.SurfaceLayer = eleLayer;
+  profileParams.Densify = true;
+
+  // show the elevation profile for a polyline  - using the parameters
+  MapView.Active.ShowElevationProfileGraph([lineGeom], profileParams);
+
+```
+
+When the elevation profile graph window is added to the view an [ElevationProfileGraphAdded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32415.html) event is raised.  Use this event to gain access to the [ElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32350.html) object. The `ElevationProfileGraph` class gives you access to the profile graph window and the results of the Z calculations.  
+
+To aid in the responsiveness of the application the profile graph window is added to the view while the Z value calculations are performed. Because of this it is possible to cancel the calculation processing if required using the [Cancel](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32352.html) method.  Note that cancelling the calculations does not cause the profile graph window to disappear. Use the [Close](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32351.html) method to hide the profile graph window.
+
+If the calculation is not cancelled, then the [ElevationProfileGraph.ContentLoaded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32364.html) event will fire when the calculation is complete. At this point you can obtain the elevation profile line geometry (and hence the calculated Z values) with the [Geometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32359.html) property. The statistics for the generated profile line are also available at this time in the [ElevationProfileStatistics](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32358.html) property. 
+
+Here is an example showing the `ElevationProfileGraphAdded` and `ContentLoaded` events. 
+
+```cs
+
+  var mv = MapView.Active;
+  // subscribe to the Added, Removed events for the elevation profile graph
+  mv.ElevationProfileGraphAdded += Mv_ElevationProfileGraphAdded;
+  mv.ElevationProfileGraphRemoved += Mv_ElevationProfileGraphRemoved;
+
+  
+private void Mv_ElevationProfileGraphRemoved(object sender, EventArgs e)
+{
+  ;
+}
+
+private void Mv_ElevationProfileGraphAdded(object sender, EventArgs e)
+{
+  // get the elevation profile graph from the view
+  // this will be non-null since we are in a ElevationProfileGraphAdded handler
+  var mv = MapView.Active;
+  var graph = mv.GetElevationProfileGraph();
+
+  // subscribe to the ContentLoaded event
+  graph.ContentLoaded += Graph_ContentLoaded;
+}
+
+private void Graph_ContentLoaded(object sender, EventArgs e)
+{
+  // get the elevation profile graph
+  var graph = sender as ArcGIS.Desktop.Mapping.ElevationProfileGraph;
+
+  // get the elevation profile geometry
+  var polyline = graph.Geometry;
+  // get the elevation profile statistics
+  var stats = graph.ElevationProfileStatistics;
+}
+
+```
+
+You can also use the [MapView.GetElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32405.html) method to obtain the current elevation profile graph.  This function may return null if no elevation profile graph is visible. 
+
+At any time, you can reverse the direction of the elevation profile with the [IsReversed](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32362.html) property.  You can also expand and collapse the graph window with the [IsExpanded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32361.html) property. 
+
+The profile graph displayed in the view is temporary and is not saved with the project. If required you can export the profile graph as an image file or the elevation profile values in CSV format. Use the [CanExport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32357.html) function before an [ExportToImage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32355.html) or [ExportToCSV](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32354.html) call.
+
+Here is a snippet showing the export functionality. 
+
+```cs
+  var elevProfileGraph = MapView.Active.GetElevationProfileGraph();
+  if (elevProfileGraph == null)
+    return;
+
+  if (elevProfileGraph.CanExport)
+  {
+    elevProfileGraph.ExportToImage("c:\\temp\\myprofileImage.png");
+    elevProfileGraph.ExportToCSV("c:\\temp\\myprofile.csv");
+  }
+
+```
+
+Finally, you can close the graph window with the [Close](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32353.html) method.  When the window is removed from the view, the [ElevationProfileGraphRemoved](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32416.html) event will fire allowing you to perform any cleanup required. 
+
+Customize the elevation profile graph window by using the [SetElevationProfileOptionsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29642.html) method on the `ApplicationOptons.ExploratoryAnalysisOptions` object.  You can choose which statistics to display along with modifying the background, graph, highlight and line colors. 
+
+```cs
+    // customize the elevation profile graph options
+    var options = new ElevationProfileOptions()
+    {
+      LineColor = ColorFactory.Instance.CreateRGBColor(0, 0, 100),
+      ShowAverageSlope = false, 
+      ShowMaximumSlope = false
+    };
+
+    var eaOptions = ApplicationOptions.ExploratoryAnalysisOptions;
+    if (eaOptions.CanSetElevationProfileOptions(options))
+      await eaOptions.SetElevationProfileOptionsAsync(options);
+
+
+    // or reset to default options
+    var defaultOptions = eaOptions.GetDefaultElevationProfileOptions();
+    if (eaOptions.CanSetElevationProfileOptions(defaultOptions))
+      await eaOptions.SetElevationProfileOptionsAsync(defaultOptions);
+```
+
 
 ## Replacing data sources
 There are numerous reasons why data sources need to be repaired or redirected to different locations. The idea of making these changes manually in every affected map document can be overwhelming. Methods are available with Map, Layer, and StandaloneTable classes to make these changes programmatically. You have control of updating data sources for individual map members, or you can update those that have a common workspace all at once.

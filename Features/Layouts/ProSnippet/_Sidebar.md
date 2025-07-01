@@ -5,6 +5,8 @@
 
 #### [Layout Project Items](ProSnippets-Layouts#layout-project-items)
 
+* [Create an IProjectItem from a layout template pagx file and add it to the project](ProSnippets-Layouts#create-an-iprojectitem-from-a-layout-template-pagx-file-and-add-it-to-the-project)<br>
+* [Get a Layout by name from the current project](ProSnippets-Layouts#get-a-layout-by-name-from-the-current-project)<br>
 * [Reference layout project items and their associated layout](ProSnippets-Layouts#reference-layout-project-items-and-their-associated-layout)<br>
 * [Open a layout project item in a new view](ProSnippets-Layouts#open-a-layout-project-item-in-a-new-view)<br>
 * [Activate an already open layout view](ProSnippets-Layouts#activate-an-already-open-layout-view)<br>

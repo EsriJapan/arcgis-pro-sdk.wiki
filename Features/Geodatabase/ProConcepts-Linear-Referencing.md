@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -32,7 +32,7 @@ and the feature's location is determined using a linear system of measured value
 For example, the road construction starts at <i> Mile 15 </i> instead of <i>30<sup>o</sup>40'25'' N, 96<sup>o</sup>22'32'' W </i>.
 
 <p align="left">
-    <img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/ConstructionMarker.png" width="45%" height="45%"></img>
+    <img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/ConstructionMarker.png" width="45%" height="45%"></img>
 </p>
 
 The `ArcGIS.Core.Data.LinearReferencing` namespace provides functionality for working with
@@ -54,7 +54,7 @@ using (FeatureClass routesFeatureClass = geodatabase.OpenDataset<FeatureClass>("
 ```
 
 <p align="left">
-    <img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteInfo.png" width="70%" height="70%"></img>
+    <img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteInfo.png" width="70%" height="70%"></img>
 </p>
 
 A route feature class can be created using the [DDL operation](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-DDL), as shown below.
@@ -89,7 +89,7 @@ Event features can be identified using measurements along the line (route) in th
 * line event starts at measurement 18 and ends at 26
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DistanceAlongLine.png" width="40%" height=40%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DistanceAlongLine.png" width="40%" height=40%"></img>
 </p>
 
 
@@ -120,7 +120,7 @@ using (Table eventsTable = geodatabase.OpenDataset<Table>("Accidents"))
 ```
 
 <p align="left">
-    <img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/EventInfo.png" width="75%" height="75%"></img>
+    <img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/EventInfo.png" width="75%" height="75%"></img>
 </p>
 
 ## Dynamic Segmentation
@@ -128,7 +128,7 @@ using (Table eventsTable = geodatabase.OpenDataset<Table>("Accidents"))
 Dynamic segmentation is the process of computing the shape (map location) of events stored in an event table along linear features.
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DynamicSegmentation.png" width="45%" height="45%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DynamicSegmentation.png" width="45%" height="45%"></img>
 </p>
 Linear features such as highways, railroads, rivers, and pipelines typically have only one set of attributes, but dynamic segmentation
 provides an intuitive way to allow multiple attributes to be independently associated with any portion of an existing linear feature.
@@ -137,7 +137,7 @@ These attributes can be displayed, queried, edited, and analyzed without affecti
 For example, users often have to document various characteristics of roads. Without using linear referencing, this could result in roads being divided into multiple small segments at each point where attribute values like number of lanes, road material, speed, and condition change. Dynamic segmentation enables these scenarios to be handled as linear referencing events along the roads, as illustrated in the figure below:
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DynamicSegmentationMultipleAttributes.png" width="45%" height="35%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/DynamicSegmentationMultipleAttributes.png" width="45%" height="35%"></img>
 </p>
 
 The result of the dynamic segmentation process is a dynamic feature class between routes and route events,  known as the route event source.
@@ -147,7 +147,7 @@ The result of the dynamic segmentation process is a dynamic feature class betwee
 A route event source is a dynamic feature class that stores and manages information about events occurring along routes. Events are typically stored in an event table, which can be operated as a dynamic feature class by computing each row as an individual feature.
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteEventSource.png" width="60%" height="60%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteEventSource.png" width="60%" height="60%"></img>
 </p>
 
 The `RouteEventSource` constructor takes `RouteInfo`, `EventInfo`, and `RouteEventSourceOptions` as parameters to create a dynamic feature class,
@@ -158,7 +158,7 @@ Advanced dynamic segmentation options such as event locating angles, point event
 and event locating errors are also available depending on whether you are visualizing point events or line events.
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteEventSourceOptions.png" width="75%" height="75%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/RouteEventSourceOptions.png" width="75%" height="75%"></img>
 </p>
 
 The `PointEventRouteSourceOptions` defines a configuration to create a `RouteEventSource` from point events.
@@ -241,20 +241,20 @@ The `PointEventTableConfiguration` describes the configuration for creating an e
 and the `LineEventTableConfiguration` defines the configuration for storing [line events](#events).
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/EventTableConfiguration.png" width="75%" height="75%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/EventTableConfiguration.png" width="75%" height="75%"></img>
 </p>
 
 When locating point features along routes, each point feature's route and measure information is computed and written to a point event table.
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/LocatePoints.png" width="35%" height="30%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/LocatePoints.png" width="35%" height="30%"></img>
 </p>
 
 Similarly, when locating line or polygon features along route, the feature's start and end measure information is calculated at the intersection
 of the line or polygon and route data and written to a line event table.
 
 <p align="left">
-<img src="http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/LocatePolygons.png" width="35%" height="30%"></img>
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_LinearReferencing/LocatePolygons.png" width="35%" height="30%"></img>
 </p>
 
 ```C#

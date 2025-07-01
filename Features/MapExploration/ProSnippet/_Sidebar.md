@@ -5,9 +5,11 @@
 
 #### [MapView](ProSnippets-MapExploration#mapview)
 
+* [Find a MapView by its Caption](ProSnippets-MapExploration#find-a-mapview-by-its-caption)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Set ViewingMode](ProSnippets-MapExploration#set-viewingmode)<br>
 * [Enable View Linking](ProSnippets-MapExploration#enable-view-linking)<br>
+* [Export the contents of a scene to an exchange format such as STL.](ProSnippets-MapExploration#export-the-contents-of-a-scene-to-an-exchange-format-such-as-stl)<br>
 
 #### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
 
@@ -18,10 +20,12 @@
 * [Fixed Zoom Out](ProSnippets-MapExploration#fixed-zoom-out)<br>
 * [Zoom To an Extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
 * [Zoom To a Point](ProSnippets-MapExploration#zoom-to-a-point)<br>
-* [Zoom To Selected Features](ProSnippets-MapExploration#zoom-to-selected-features)<br>
+* [Zoom To Selected Features with a timespan](ProSnippets-MapExploration#zoom-to-selected-features-with-a-timespan)<br>
+* [Zoom To Selected Features asynchronously](ProSnippets-MapExploration#zoom-to-selected-features-asynchronously)<br>
 * [Zoom To Bookmark by name](ProSnippets-MapExploration#zoom-to-bookmark-by-name)<br>
 * [Zoom To Visible Layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
 * [Zoom To Selected Layers](ProSnippets-MapExploration#zoom-to-selected-layers)<br>
+* [Zoom to ObjectIDs](ProSnippets-MapExploration#zoom-to-objectids)<br>
 * [Pan To an Extent](ProSnippets-MapExploration#pan-to-an-extent)<br>
 * [Pan To Selected Features](ProSnippets-MapExploration#pan-to-selected-features)<br>
 * [Pan To Bookmark](ProSnippets-MapExploration#pan-to-bookmark)<br>

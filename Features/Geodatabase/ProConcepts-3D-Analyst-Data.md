@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -17,6 +17,7 @@ Visual Studio: 2022
     * [Working with TIN data](#working-with-tin-data)
     * [TIN elements](#tin-elements)
     * [Accessing TIN elements](#accessing-tin-elements)
+    * [Editing TIN elements](#editing-tin-elements)
 * [Terrain](#terrain)
     * [Working with Terrain data](#working-with-terrain-data)
 * [LAS Dataset](#las-dataset)
@@ -516,6 +517,111 @@ If you wish to search by edge type, use the `TinEdgeFilter` with the following p
   }
 ```
 
+### Editing TIN elements
+You can create a new TIN and edit TIN elements by using the [TinEditor class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31725.html).
+
+#### Creating an instance of `TinEditor` 
+
+##### Using an existing TIN on disk
+The constructor takes a [TinDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17845.html) as an input parameter. The new `TinEditor` will be ready to make edits, i.e. it will be in edit mode. See [Working with TIN data](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data#working-with-tin-data) for instructions to open a `TinDataset`.  
+
+```cs
+TinEditor editor = new TinEditor(tinDataset);
+bool isInEditMode = editor.IsInEditMode;  // isInEditMode = true
+```
+
+Note that after you have made edits, if you call [SaveEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31749.html), then the original TIN will be modified. If you want to preserve the original TIN, call [SaveAs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31748.html) instead.
+
+##### Using the extent of the data
+
+If you are creating a new TIN, you can use the `TinEditor` constructor that takes an [Envelope](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8071.html) as input. The envelope is the intended 2-dimensional domain of the TIN. Data subsequently added to the TIN should fall within this extent. If the envelope has a spatial reference, it will be copied and assigned to the TIN. The newly created `TinEditor` will be ready to make edits, i.e. it will be in edit mode.
+
+Four software synthesized nodes (called super nodes) will be used to form an initial triangulation. These will be positioned outside the declared extent. You should be fairly accurate with the extent so the positions of the super nodes is estimated correctly. Providing an unnecessarily large extent would result in the nodes being placed farther away than necessary from the data which can hurt performance and increase the likelihood of precision related issues.
+
+```cs
+Envelope envelope = EnvelopeBuilderEx.CreateEnvelope(0, 0, 1000, 1000, SpatialReferenceBuilderEx.CreateSpatialReference(54004));
+TinEditor tinEditor = new TinEditor(envelope);
+bool isInEditMode = TinEditor.IsInEditMode;  // isInEditMode = true
+```
+
+##### Using a feature class
+
+If you are creating a new `TinEditor`, you can use a feature class as input. The newly created `TinEditor` will be ready to make edits, i.e. it will be in edit mode. See [TinEditor.CreateFromFeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31742.html).
+
+In this example, we use the geometry z-value for the height. The query filter is null, so all geometries will be added to the TIN. The tag field parameter is null which means no tag values will be added. Since the `TinSurfaceType` is `MassPoint`, the vertices of the geometries will be added as nodes.
+```cs
+Field heightField = featureClass.GetDefinition().GetFields().First(f => f.FieldType == FieldType.Geometry);
+tinEditor = TinEditor.CreateFromFeatureClass(featureClass, null, heightField, null, TinSurfaceType.MassPoint);
+```
+
+Here, the feature class has a numeric field used for height, the object id field is used for tag values, and a query filter is used to add specific geometries to the new TIN. Since the `TinSurfaceType` is `HardLine`, the segments of the multipart geometries will be added as edges.
+```cs
+var fields = featureClass.GetDefinition().GetFields();
+Field heightField = featureClass.GetDefinition().GetFields().First(f => f.Name == "Height");
+Field tagField = fields.First(f => f.FieldType == FieldType.OID);
+QueryFilter filter = new QueryFilter()
+{
+  ObjectIDs = new List<long> { 2, 6, 7, 8, 9, 10, 14, 17, 21, 22 }
+};
+
+TinEditor tinEditor = TinEditor.CreateFromFeatureClass(featureClass, filter, heightField, tagField, TinSurfaceType.HardLine);
+```
+ 
+#### Adding geometries to a TIN
+There are several methods to add geometries to a TIN. If the name of a method ends with "Z", then the `HasZ` property of the input geometry or geometries  must be set to true. If the name of a method doesn't end with "Z", then the z-value for the added geometry or geometries is an input parameter. 
+
+[AddGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31731.html) and [AddGeometryZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31732.html) can be used to add any geometry type. There is also a convenience method, [AddPointZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31737.html), to add a 3D point as a node. To add multiple points at once, you can use [AddMassPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31733.html), [AddMassPointsZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31735.html) with a group of [Coordinate3D](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15610.html) structures, or [AddMassPointsZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31736.html) with a group of [MapPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8402.html). 
+
+[AddPolylines](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31740.html) and [AddPolylinesZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31741.html) can be used to add multiple polylines at once, while [AddPolygons](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31738.html) and [AddPolygonsZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31739.html) can be used to add multiple polygons at once. 
+
+To add geometries from a feature class, use [AddFromFeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31730.html).
+
+#### Saving TIN edits
+Once you have made your edits, you can save your edits so far and keep editing, you can save your edits and stop editing, or you can discard your edits and stop editing. Note, that once you have saved your edits they cannot be undone. 
+
+To save your edits and keep editing, call either [SaveEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31749.html) or [SaveAs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31748.html). `SaveEdits` persists all edits back to the current TIN. If the TIN does not exist on disk, you must use `SaveAs` the first time you save your edits. If the TIN does exist on disk and you want to preserve the original TIN, you can either make a copy of the TIN folder or save edits to a copy by using `SaveAs`. If you use the `SaveAs` method, then the tin editor will be pointed at the new TIN.
+
+To stop editing, call [StopEditing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31760.html) which takes a bool argument, `saveEdits`, indicating whether edits should be committed to disk or discarded. If `saveEdits` is true, and the TIN is new and has not yet been saved to disk, call `SaveAs` first, then call `StopEditing`. 
+
+To start editing again, call [StartEditing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31759.html).
+
+Here's a complete example of editing a TIN.
+
+```cs
+  // Create an instance of TinEditor from an existing TinDataset
+  tinEditor = new TinEditor(tinDataset);
+  int numNodes = tinDataset.GetNodeCount();  // numNodes = 10
+
+  // add an additional point with Z. Set a tagValue of 7
+  tinEditor.AddPointZ(pointZ, 7);
+
+  // Calling SaveEdits modifies the existing TIN
+  tinEditor.SaveEdits();
+  numNodes = tinDataset.GetNodeCount();  // numNodes = 11
+
+  // add a set of points w a tagValue of 10 and a zValue of 112.5
+  tinEditor.AddMassPoints(points, 10, 112.5);
+
+  // Calling SaveAs creates a new TIN on disk, and 
+  // the tin editor points to the new TIN.
+  string tinPath2 = "C:\\Tin2";
+  tinEditor.SaveAs(tinPath2, true);
+
+  // stop editing
+  tinEditor.StopEditing(true);
+
+  // open the saved TIN
+  TinDataset tinDataset2 = OpenTin(tinPath2); 
+  numNodes = tinDataset2.GetNodeCount(); // numNodes = 31
+
+  // The edits still show up in the original TIN while it is in memory, but if you open it
+  // again you will see that it only has the edits that were saved before SaveAs was called.
+  numNodes = tinDataset.GetNodeCount(); // numNodes = 31
+
+  // force an open to obtain the correct node count
+  tinDataset = OpenTin(tinPath);
+  numNodes = tinDataset.GetNodeCount(); // numNodes = 11
+```
 
 ## Terrain
 A terrain dataset is a multiresolution, TIN-based surface. That is, it has a series of TINs, each of which is used within a specific map scale range. A coarse-grained TIN is used at larger map extents (such as when you are zoomed out to the entire study area). More surface points and increasing levels of detail are used as you zoom in and focus on larger map scales and specific map extents.  Terrains reside in the geodatabase inside feature datasets with the features used to construct them. The measurements are typically made from LiDAR, sonar, and photogrammetric sources.

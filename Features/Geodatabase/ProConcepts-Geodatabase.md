@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -88,7 +88,7 @@ Visual Studio: 2022
   * [Unique instancing](#unique-instancing) </br>
   * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing) </br>
 -->
-* [アーキテクチャ](#アーキテクチャ)</br>
+* [アーキテクチャー](#アーキテクチャー)</br>
   * [リソース管理](#リソース管理)</br>
   * [名前空間と拡張メソッド](#名前空間と拡張メソッド)</br>
   * [ジオデータベース アイテム](#geodatabase-items)</br>
@@ -97,7 +97,7 @@ Visual Studio: 2022
     * [QueryDef](#querydef)</br>
     * [QueryTable](#querytable)</br>
   * [データベース](#データベース)</br>
-    * [クエリ レイヤー](#クエリ-レイヤー)</br>
+    * [クエリー レイヤー](#クエリー-レイヤー)</br>
   * [フィーチャ サービス](#フィーチャ-サービス)</br>
   * [シェープファイル](#シェープファイル)</br>
     * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)</br>
@@ -119,10 +119,10 @@ Visual Studio: 2022
     * [Precision と Scale](#precision-と-scale)</br>
   * [ドメイン](#ドメイン)</br>
   * [サブタイプ](#サブタイプ)</br>
-  * [データのクエリ](#データのクエリ)</br>
+  * [データのクエリー](#データのクエリー)</br>
     * [QueryFilter](#queryfilter)</br>
       * [Where 句](#where-句)</br>
-      * [ObjectID のクエリ](#objectid-のクエリ)</br>
+      * [ObjectID のクエリー](#objectid-のクエリー)</br>
       * [選択](#選択)</br>
       * [検索](#検索)</br>
       * [ページネーション](#ページネーション)</br>
@@ -132,7 +132,7 @@ Visual Studio: 2022
     * [結合](#結合)</br>
     * [テーブルのソート](#テーブルのソート)</br>
     * [統計計算](#統計計算)</br>
-    * [異なるクエリ構文を使用する場合](#異なるクエリ構文を使用する場合)</br>
+    * [異なるクエリー構文を使用する場合](#異なるクエリー構文を使用する場合)</br>
   * [バージョニング](#バージョニング)</br>
     * [パーシャル ポスト](#パーシャル-ポスト)</br>
     * [コンフリクト](#コンフリクト)</br>
@@ -164,7 +164,7 @@ Visual Studio: 2022
 <!--
 ## Architecture
 -->
-## アーキテクチャ
+## アーキテクチャー
 
 <!--
 * The [ArcGIS.Core.Data API](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6813.html) is primarily focused on DML (Data Manipulation Language). Limited DDL (Data Definition Language) capabilities are described in the [DDL ProConcepts document](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-DDL). 
@@ -189,7 +189,7 @@ The implicit control pattern that uses Finalize should be considered a fail-safe
 
 Although the usage of Dispose may appear obvious, developers should be careful about code that unintentionally acquires Core.Data instances. For example, consider code that chains together sequences of .NET calls to navigate across the geodatabase hierarchy. The following two statements that appear to be convenient and compact are actually problematic:  
 -->
-ほとんどの場合、メモリ管理の問題を処理するために、.NET によって提供される組み込みのガベージコレクションに安全に依存できます。ガベージコレクターは、実行時に、デッド .NET オブジェクトからすべてのメモリを再利用し、ライブ オブジェクトが使用するメモリを圧縮して、マネージヒープのサイズを縮小します（ガベージコレクションの詳細については、[こちら](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals) をご覧ください）。ただし、Pro SDK Core.Data API は管理されていないリソース（つまり、ガベージコレクションによって管理されていないリソース）を使用するため、アプリケーションによって明示的に解放される必要があります。管理されていないリソースには、ファイルロック、データベース接続、ネットワーク接続などがあります。
+ほとんどの場合、メモリー管理の問題を処理するために、.NET によって提供される組み込みのガベージコレクションに安全に依存できます。ガベージコレクターは、実行時に、デッド .NET オブジェクトからすべてのメモリを再利用し、ライブ オブジェクトが使用するメモリーを圧縮して、マネージヒープのサイズを縮小します（ガベージコレクションの詳細については、[こちら](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals) をご覧ください）。ただし、Pro SDK Core.Data API は管理されていないリソース（つまり、ガベージコレクションによって管理されていないリソース）を使用するため、アプリケーションによって明示的に解放される必要があります。管理されていないリソースには、ファイルロック、データベース接続、ネットワーク接続などがあります。
 
 アンマネージリソースを処理するための .NET には、[Object.Finalizeを使用する暗黙的な制御パターン](https://docs.microsoft.com/en-us/dotnet/api/system.object.finalize?view=netframework-4.7.1#System_Object_Finalize) と [IDisposable.Disposeを使用する明示的な制御パターン](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netframework-4.7.1#System_IDisposable_Dispose) の2つのパターンがあります。
 ArcGIS.Core.Data API は、両方を提供します。推奨されるパターンは、使用が終了したら Dispose を呼び出して、基になるアンマネージリソースを明示的に解放することです。Dispose は、アンマネージリソースを解放して、基になるファイルロックまたはアクティブなデータベース接続を解放します（Dispose を呼び出す「using」構造を使用することもできます。Pro スニペットとサンプルには「using」の例が多数あります）。
@@ -214,7 +214,7 @@ var id = row.GetTable().GetID();
 <!--
 In the first case, a feature class instance is acquired and in the second case, a table instance is acquired and neither of them is disposed.  The developer is probably unaware that they indirectly instantiated a feature class and/or table instance that will hold on to their unmanaged resources until such a time as they are garbage collected. Instead, the correct way to code these statements is to explicitly acquire the Core.Data instances as variables and Dispose of them after their use. A using statement is a convenient way of accomplishing this:
 -->
-前者の場合、フィーチャクラスインスタンスが取得され、後者の場合、テーブルインスタンスが取得され、どちらも破棄されません。開発者は、ガベージコレクションが行われるまで、管理されていないリソースを保持するフィーチャクラスやテーブルインスタンスを間接的にインスタンス化したことにおそらく気づいていません。代わりに、これらのステートメントをコーディングする正しい方法は、Core.Data インスタンスを変数として明示的に取得し、使用後にそれらを破棄することです。using ステートメントは、これを実現するための便利な方法です。
+前者の場合、フィーチャクラス インスタンスが取得され、後者の場合、テーブル インスタンスが取得され、どちらも破棄されません。開発者は、ガベージ コレクションが行われるまで、管理されていないリソースを保持するフィーチャクラスやテーブルインスタンスを間接的にインスタンス化したことにおそらく気づいていません。代わりに、これらのステートメントをコーディングする正しい方法は、Core.Data インスタンスを変数として明示的に取得し、使用後にそれらを破棄することです。using ステートメントは、これを実現するための便利な方法です。
  
 ```cs
 using (FeatureClass featureClass = featureLayer.GetFeatureClass())
@@ -272,12 +272,12 @@ These steps allow these extension methods to appear as if they were regular meth
 These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
 
 -->
-Geodatabase API のほとんどのクラスは、`ArcGIS.Core.Data` 名前空間に存在します。`ArcGIS.Core.Data` の必要なオブジェクトを、アーキテクチャスタックの上位レベルで ArcGIS Pro と統合する必要がある場合があります。このような場合、C#拡張メソッドが提供されます。これらの拡張メソッドを使用するには：
+Geodatabase API のほとんどのクラスは、`ArcGIS.Core.Data` 名前空間に存在します。`ArcGIS.Core.Data` の必要なオブジェクトを、アーキテクチャー スタックの上位レベルで ArcGIS Pro と統合する必要がある場合があります。このような場合、C# 拡張メソッドが提供されます。これらの拡張メソッドを使用するには：
 
 * `ArcGIS.Desktop.Extensions` への参照をソリューションに追加します
 * `using ArcGIS.Core.Data.Extensions;` をソースファイルの先頭に追加します
 
-これらの手順により、これらの拡張メソッドを、ジオデータベースクラスの通常のメソッドであるかのように表示できます。
+これらの手順により、これらの拡張メソッドを、ジオデータベース クラスの通常のメソッドであるかのように表示できます。
 
 これらの拡張メソッドは、ArcGIS Pro アドインでの使用を目的としており、[CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションでは使用できません。
 
@@ -301,7 +301,7 @@ A [datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic69
 
 In the ArcGIS.Core.Data API, [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) is an abstract class that represents any object that serves as a container for datasets. For example, [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) inherits from [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) and supports the file geodatabase, mobile geodatabase, enterprise geodatabase as well as [feature service](#feature-services) geodatabase Datastore types. It is important to note that not all `Datastore` types support all types of attribute fields or storage type properties. The [`GetDatastoreProperties()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22423.html) method returns the `DatastoreProperties` class that specifies which properties are supported by which `Datastore` type. Similarly, some `Datastore` types may not support datastore properties at all. You can check if they are supported by calling the `Datastore.AreDatastorePropertiesSupported` property.
 -->
-[Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) は、フィーチャクラス、ラスタデータセット、およびテーブルのような空間および非空間データセットのコンテナです。
+[Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) は、フィーチャクラス、ラスター データセット、およびテーブルのような空間および非空間データセットのコンテナです。
 
 ArcGIS.Core.Data API では、[Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) はデータセットのコンテナとして機能するあらゆるオブジェクトを表す抽象クラスです。例えば、[Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) は [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) を継承し、ファイル ジオデータベース、モバイル ジオデータベース、エンタープライズ ジオデータベース、および [feature service](#feature-services) ジオデータベースの Datastore タイプをサポートします。すべての `Datastore` タイプがすべてのタイプの属性フィールドやストレージ タイプ プロパティをサポートしているわけではないことに注意することが重要です。[`GetDatastoreProperties()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22423.html) メソッドは `DatastoreProperties` クラスを返し、どの `Datastore` タイプがどのプロパティをサポートしているかを指定する。同様に、 `Datastore` 型の中にはデータストアのプロパティをサポートしていないものもあります。サポートされているかどうかは `Datastore.AreDatastorePropertiesSupported` プロパティを呼び出すことで確認できます。
 
@@ -350,7 +350,7 @@ if (areDatastorePropertiesSupported)
 <!--
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service, or stored in a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, SAP HANA, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 -->
-概念的には、ArcGIS ジオデータベースは、共通のファイルシステムフォルダーに保持されている、REST サービスによって管理されている、またはマルチユーザーリレーショナル DBMS（Oracle、Microsoft SQL Server、PostgreSQL、SAP HANA、IBM DB2 等）に格納されているさまざまなタイプの地理データセットのコレクションです。ジオデータベースには様々なサイズがあり、ユーザー数も様々で、ファイルをベースにした小規模なシングルユーザーのデータベースから、多くのユーザーがアクセスする大規模なワークグループ、部門、企業のジオデータベースまで幅広く対応しています。
+概念的には、ArcGIS ジオデータベースは、共通のファイルシステムフォルダーに保持されている、REST サービスによって管理されている、またはマルチユーザー リレーショナル DBMS（Oracle、Microsoft SQL Server、PostgreSQL、SAP HANA、IBM DB2 等）に格納されているさまざまなタイプの地理データセットのコレクションです。ジオデータベースには様々なサイズがあり、ユーザー数も様々で、ファイルをベースにした小規模なシングルユーザーのデータベースから、多くのユーザーがアクセスする大規模なワークグループ、部門、企業のジオデータベースまで幅広く対応しています。
 
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
 
@@ -383,7 +383,7 @@ Geodatabase mobileGeodatabase = new Geodatabase(new MobileGeodatabaseConnectionP
 <!--
 There are two ways to open an enterprise geodatabase, via an [SDE connection file](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6936.html) or a set of [connection properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14997.html):
 -->
-[SDE接続ファイル](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6936.html) または一連の [接続プロパティ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14997.html) を使用してエンタープライズジオデータベースを開くには、次の2つの方法があります。
+[SDE 接続ファイル](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6936.html) または一連の [接続プロパティ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14997.html) を使用してエンタープライズジオデータベースを開くには、次の2つの方法があります。
 
 ```cs
 Geodatabase enterpriseGeodatabaseViaConnectionFile = new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
@@ -417,9 +417,9 @@ QueryDef is a construct that allows for querying the Geodatabase Datastore to ob
 
 The [QueryDef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14111.html) class provides the properties to specify the [query details](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14113.html). The [Evaluate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14110.html) method on the Geodatabase class takes a QueryDef object and returns the [RowCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7621.html) providing access to the rows that satisfy the query. The Evaluate method also has a Boolean parameter to specify whether recycling should be used while returning the successive rows from the cursor.
 -->
-QueryDef は、ジオデータベース データストアにクエリを実行してカーソルを取得できるようにする構造です。QueryDef を使用すると、where 句、prefix 句、postfix 句、サブフィールド、およびクエリを実行するテーブルを含むクエリに基づいて、単一のテーブルからカーソルを生成できます。また、ジオデータベース内の2つ以上のテーブル間の結合を作成するために使用することもできます。
+QueryDef は、ジオデータベース データストアにクエリーを実行してカーソルを取得できるようにする構造です。QueryDef を使用すると、where 句、prefix 句、postfix 句、サブフィールド、およびクエリーを実行するテーブルを含むクエリーに基づいて、単一のテーブルからカーソルを生成できます。また、ジオデータベース内の2つ以上のテーブル間の結合を作成するために使用することもできます。
 
- [QueryDef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14111.html) クラスは、[クエリの詳細](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14113.html) を指定するためのプロパティを提供します。Geodatabase クラスの [Evaluate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14110.html) メソッドは、QueryDef オブジェクトを受け取り、クエリを満たす行へのアクセスを提供する [RowCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7621.html) を返します。Evaluate メソッドには、カーソルから連続する行を返すときにリサイクルを使用するかどうかを指定するブール パラメーターもあります。
+ [QueryDef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14111.html) クラスは、[クエリの詳細](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14113.html) を指定するためのプロパティを提供します。Geodatabase クラスの [Evaluate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14110.html) メソッドは、QueryDef オブジェクトを受け取り、クエリーを満たす行へのアクセスを提供する [RowCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7621.html) を返します。Evaluate メソッドには、カーソルから連続する行を返すときにリサイクルを使用するかどうかを指定するブール パラメーターもあります。
 
 ```cs
 QueryDef queryDef = new QueryDef
@@ -469,7 +469,7 @@ The following are some things to consider when performing a QueryDef evaluation:
 * サブフィールドに Shape フィールドが指定されている場合、[RowCursor.Current](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7629.html) から返されるオブジェクトは Feature オブジェクトです。
 * 結合が含まれている場合、QueryDef の評価では、結合の左側のテーブルの Shape フィールドのみがサポートされます。
 
-> 注：ジオメトリは [不変](ProConcepts-Geometry#immutable-geometries) であるため、.NET ガベージコレクタによって管理されます。IDisposable を実装する Row と同じ意味でリサイクル可能ではありません（リサイクルでは、メモリが再利用される前にオブジェクトの処理が完了することが想定されます。マルチスレッド環境では、同時に使用できるため、これはできません）。将来のリリースでは、ジオメトリのリサイクルのサポートが追加される可能性があります。
+> 注：ジオメトリーは [不変](ProConcepts-Geometry#immutable-geometries) であるため、.NET ガベージコレクタによって管理されます。IDisposable を実装する Row と同じ意味でリサイクル可能ではありません（リサイクルでは、メモリが再利用される前にオブジェクトの処理が完了することが想定されます。マルチスレッド環境では、同時に使用できるため、これはできません）。将来のリリースでは、ジオメトリーのリサイクルのサポートが追加される可能性があります。
 
 #### QueryTable
 
@@ -478,9 +478,9 @@ Query tables are virtual tables that represent queries involving one or more tab
 
 To create a query table, the first step is to create a [QueryDef](#querydef).  The QueryDef is then used to create a [QueryTableDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14547.html). Other properties that can be set include the name of the query table, and a comma-delimited list of key fields to manufacture the ObjectID. When the MakeCopy boolean property is set to true, and the key fields are not set, a local client-side copy of the data is used to generate the query table. Finally, the QueryTableDescription is used to obtain an ArcGIS.Core.Data.Table by invoking  [Geodatabase.OpenQueryTable(QueryTableDescription)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14519.html).
 -->
-クエリテーブルは、**同じ** ジオデータベースの1つ以上のテーブルを含むクエリを表す仮想テーブルです。クエリテーブルが作成されると、shape 列が含まれているかどうかに応じて、読み取り専用テーブルまたはフィーチャクラスとして返されます。クエリテーブルの主な用途のいくつかは、クエリテーブルをレイヤーとしてマップに追加し、他の読み取り専用テーブルまたはフィーチャクラスとして使用して検索を実行し、テーブルを使用してジオプロセシング分析ツールを操作することです。QueryTable に対する選択は、エンタープライズ ジオデータベースではサポートされていません。マップに追加すると、クエリテーブルは保存時にプロジェクト内に保持されます。クエリに含まれるテーブルに変更が加えられた場合、それは仮想テーブルであるため、クエリテーブルに反映されます。
+クエリーテーブルは、**同じ** ジオデータベースの1つ以上のテーブルを含むクエリーを表す仮想テーブルです。クエリーテーブルが作成されると、shape 列が含まれているかどうかに応じて、読み取り専用テーブルまたはフィーチャクラスとして返されます。クエリーテーブルの主な用途のいくつかは、クエリーテーブルをレイヤーとしてマップに追加し、他の読み取り専用テーブルまたはフィーチャクラスとして使用して検索を実行し、テーブルを使用してジオプロセシング分析ツールを操作することです。QueryTable に対する選択は、エンタープライズ ジオデータベースではサポートされていません。マップに追加すると、クエリーテーブルは保存時にプロジェクト内に保持されます。クエリーに含まれるテーブルに変更が加えられた場合、それは仮想テーブルであるため、クエリーテーブルに反映されます。
 
-クエリテーブルを作成するための最初のステップは、[QueryDef](#querydef) を作成することです。次に、QueryDef を使用して [QueryTableDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14547.html) を作成します。設定できるその他のプロパティには、クエリテーブルの名前、および ObjectID を作成するためのキーフィールドのコンマ区切りリストが含まれます。MakeCopy ブール プロパティが true に設定されていて、キーフィールドが設定されていない場合、データのローカル クライアント側のコピーがクエリテーブルの生成に使用されます。最後に、QueryTableDescription を使用して、[Geodatabase.OpenQueryTable(QueryTableDescription)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14519.html) を呼び出して ArcGIS.Core.Data.Table を取得します。
+クエリーテーブルを作成するための最初のステップは、[QueryDef](#querydef) を作成することです。次に、QueryDef を使用して [QueryTableDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14547.html) を作成します。設定できるその他のプロパティには、クエリーテーブルの名前、および ObjectID を作成するためのキーフィールドのコンマ区切りリストが含まれます。MakeCopy ブール プロパティが true に設定されていて、キーフィールドが設定されていない場合、データのローカル クライアント側のコピーがクエリーテーブルの生成に使用されます。最後に、QueryTableDescription を使用して、[Geodatabase.OpenQueryTable(QueryTableDescription)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14519.html) を呼び出して ArcGIS.Core.Data.Table を取得します。
 
 ```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
@@ -554,7 +554,7 @@ Database database = new Database(new SQLiteConnectionPath(new Uri("path\\to\\sql
 <!--
 #### Query layers
 -->
-#### クエリ レイヤー
+#### クエリー レイヤー
 
 <!--
 A query layer allows the results of a SQL query to be accessed as a read-only table or feature class. The following steps are used to create a query layer:
@@ -570,13 +570,13 @@ One requirement of a query layer is that it must have a unique ID. This can be a
 
 In the following table, a query result with a string field and an integer field that are not individually unique but form unique tuples (and contain no null values) can be used for ID mapping:
 -->
-クエリレイヤーを使用すると、SQL クエリの結果に読み取り専用のテーブルまたはフィーチャクラスとしてアクセスできます。次の手順を使用して、クエリレイヤーを作成します。
+クエリー レイヤーを使用すると、SQL クエリーの結果に読み取り専用のテーブルまたはフィーチャクラスとしてアクセスできます。次の手順を使用して、クエリー レイヤーを作成します。
 
 1.  [Database.GetQueryDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6923.html) を使用して [QueryDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7517.html) を作成します。QueryDescription については、このセクションの後半で詳しく説明します。
-2. オブジェクト ID 列、shape タイプ、SR ID、空間参照などの詳細を使用して、QueryDescription を変更します（クエリによっては不要な場合があります）。
-3. QueryDescription を [Database.OpenTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6928.html) に渡して、クエリレイヤーを表すテーブルまたはフィーチャクラスを取得します。
+2. オブジェクト ID 列、shape タイプ、SR ID、空間参照などの詳細を使用して、QueryDescription を変更します（クエリーによっては不要な場合があります）。
+3. QueryDescription を [Database.OpenTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6928.html) に渡して、クエリー レイヤーを表すテーブルまたはフィーチャクラスを取得します。
 
-クエリレイヤーの要件の1つは、一意の ID が必要であることです。これは、自然なユニーク ID（ArcGIS でオブジェクト ID として使用される既存のフィールド）またはマップされた一意の ID（1つ以上の既存のフィールドの値を整数にマッピングすることによって作成された仮想フィールド）にすることができます。クエリの結果には、次のいずれかが含まれている必要があります。
+クエリー レイヤーの要件の1つは、一意の ID が必要であることです。これは、自然なユニーク ID（ArcGIS でオブジェクト ID として使用される既存のフィールド）またはマップされた一意の ID（1つ以上の既存のフィールドの値を整数にマッピングすることによって作成された仮想フィールド）にすることができます。クエリーの結果には、次のいずれかが含まれている必要があります。
 
 * null を許可しない整数フィールド（自然なユニーク ID）
 * 一意のタプル（マップされた一意の ID）になる1つ以上の整数、文字列、または GUID フィールドの組み合わせ
@@ -621,22 +621,22 @@ The QueryDescription object defines several getters that can be used to determin
 * 一意性 - 単一のフィールド（自然またはマップ）を使用する場合、すべての値が一意である必要があります。複数のフィールドを使用する場合、各行のタプルは一意である必要があります。一意でない値がマッピングに使用されている場合、エラーは発生しませんが、予期しない動作が発生し、分析結果が正しくない可能性があります。
 * null 値なし - マップされた ID が使用されている場合、ID の作成に使用されるフィールドに null 値を含めることはできません。null 値を使用すると、マッピング中にエラーが発生します。
 * 負の自然値 - 自然なユニーク ID を使用する場合、フィールドに負の値を含めることはできません。自然なユニーク ID が0未満の行は無視されます。
-* ジオメトリ フィールド-ジオメトリ フィールドは必要ありません。結果セットには、最大1つのジオメトリ フィールドを含めることができます。
+* ジオメトリー フィールド-ジオメトリー フィールドは必要ありません。結果セットには、最大1つのジオメトリー フィールドを含めることができます。
 
-覚えておくべき1つの特別なケースは、同じ shape フィールド内の複数のジオメトリタイプです。これは通常、ArcGIS Pro では無効ですが、1つのタイプの行のみを使用するように指定することでクエリレイヤーを作成できます。たとえば、shape 列にポイント ジオメトリとポリゴン ジオメトリの両方がある場合、[QueryDescription.SetShapeType(GeometryType)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7533.html) メソッドを使用して、このクエリレイヤーで考慮するジオメトリタイプを指定できます。
+覚えておくべき1つの特別なケースは、同じ shape フィールド内の複数のジオメトリー タイプです。これは通常、ArcGIS Pro では無効ですが、1つのタイプの行のみを使用するように指定することでクエリ レイヤーを作成できます。たとえば、shape 列にポイント ジオメトリーとポリゴン ジオメトリーの両方がある場合、[QueryDescription.SetShapeType(GeometryType)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7533.html) メソッドを使用して、このクエリー レイヤーで考慮するジオメトリー タイプを指定できます。
 
-QueryDescription は、クエリレイヤーを表すテーブルまたはフィーチャクラスの作成に使用される中間オブジェクトです。前に説明したように、QueryDescription は[Database.GetQueryDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6923.html) メソッドから取得されます。このメソッドは、可能であればクエリの説明のプロパティを自動検出します。たとえば、クエリ結果で null を許可しない整数フィールドが見つかった場合、[QueryDescription.IsObjectIDMappedColumnRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7530.html) は false になり、 [QueryDescription.GetObjectIDField()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75097.html) は選択された整数フィールドを指定します。ID マッピングが必要で、適切なマッピング フィールドを自動的に決定できない場合、[QueryDescription.IsObjectIDMappedColumnRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7530.html) は true になり、[QueryDescription.SetObjectIDFields()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7532.html) を使用して、クエリクラスの作成に使用する前に、マップされた一意の ID を指定する必要があります。
+QueryDescription は、クエリー レイヤーを表すテーブルまたはフィーチャクラスの作成に使用される中間オブジェクトです。前に説明したように、QueryDescription は[Database.GetQueryDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6923.html) メソッドから取得されます。このメソッドは、可能であればクエリーの説明のプロパティを自動検出します。たとえば、クエリー結果で null を許可しない整数フィールドが見つかった場合、[QueryDescription.IsObjectIDMappedColumnRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7530.html) は false になり、 [QueryDescription.GetObjectIDField()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75097.html) は選択された整数フィールドを指定します。ID マッピングが必要で、適切なマッピング フィールドを自動的に決定できない場合、[QueryDescription.IsObjectIDMappedColumnRequired()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7530.html) は true になり、[QueryDescription.SetObjectIDFields()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7532.html) を使用して、クエリー クラスの作成に使用する前に、マップされた一意の ID を指定する必要があります。
 
 GetQueryDescription メソッドには、次の3つのオーバーロードがあります。
 
-* GetQueryDescription(string tableName) - tableName 引数で指定された単一の（つまり、スタンドアロンの）テーブルに関連付けられた QueryDescription オブジェクトを作成します。つまり、結果のオブジェクトにより、ShapeType、SpatialReference などのパラメーターのデフォルトの推論を使用して、データベーステーブルのすべてのフィールドを使用してクエリレイヤーが作成されます。
-* GetQueryDescription(ArcGIS.Core.Data.Table) - ArcGIS.Core.Data.Table への参照が与えられた場合、このメソッドを使用して、テーブル参照によって表される対応するクエリレイヤーのパラメーターを検出できます。これは、別のクエリレイヤーを表す別のテーブルまたはフィーチャクラスを作成する前に、クエリの説明をカスタマイズする場合にも役立ちます。
-* GetQueryDescription(string queryStatement, string queryLayerName) - カスタムフィールドまたは複数のテーブル間の結合を持つクエリレイヤーが必要な場合、このメソッドの最初のパラメーターは必要なクエリを指定する文字列であり、2番目のパラメーターは結果のクエリレイヤーの名前です。
+* GetQueryDescription(string tableName) - tableName 引数で指定された単一の（つまり、スタンドアロンの）テーブルに関連付けられた QueryDescription オブジェクトを作成します。つまり、結果のオブジェクトにより、ShapeType、SpatialReference などのパラメーターのデフォルトの推論を使用して、データベーステーブルのすべてのフィールドを使用してクエリー レイヤーが作成されます。
+* GetQueryDescription(ArcGIS.Core.Data.Table) - ArcGIS.Core.Data.Table への参照が与えられた場合、このメソッドを使用して、テーブル参照によって表される対応するクエリー レイヤーのパラメーターを検出できます。これは、別のクエリー レイヤーを表す別のテーブルまたはフィーチャクラスを作成する前に、クエリーの説明をカスタマイズする場合にも役立ちます。
+* GetQueryDescription(string queryStatement, string queryLayerName) - カスタムフィールドまたは複数のテーブル間の結合を持つクエリー レイヤーが必要な場合、このメソッドの最初のパラメーターは必要なクエリーを指定する文字列であり、2番目のパラメーターは結果のクエリー レイヤーの名前です。
 
-QueryDescription オブジェクトは、クエリ結果がどのようになるかを決定するために使用できるいくつかのゲッターを定義します。たとえば、[QueryDescription.GetFields()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7522.html) メソッドは、クエリ結果の読み取り専用リストを返します。QueryDescriptionは、クエリレイヤーの作成方法を定義するために使用できる次のゲッター/セッターも定義します。
+QueryDescription オブジェクトは、クエリー結果がどのようになるかを決定するために使用できるいくつかのゲッターを定義します。たとえば、[QueryDescription.GetFields()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7522.html) メソッドは、クエリー結果の読み取り専用リストを返します。QueryDescriptionは、クエリー レイヤーの作成方法を定義するために使用できる次のゲッター/セッターも定義します。
 
 * GetSpatialReference/SetSpatialReference - フィーチャクラスが作成されたときに適用される空間参照。空間参照を定義するには、SetSpatialReference メソッドを使用する必要があります。
-* GetShapeType/SetShapeType - shape フィールドにあるジオメトリのタイプ。shape フィールドに複数のジオメトリタイプが含まれている場合、このプロパティを設定すると、クエリクラスから取得される行のサブセットが指定されます（単一のジオメトリタイプに一致する行のみを使用できます）。
+* GetShapeType/SetShapeType - shape フィールドにあるジオメトリーのタイプ。shape フィールドに複数のジオメトリー タイプが含まれている場合、このプロパティを設定すると、クエリクラスから取得される行のサブセットが指定されます（単一のジオメトリタイプに一致する行のみを使用できます）。
 * GetObjectIDFields/SetObjectIDFields - 自然な ID 列が見つかった場合、GetObjectIDFields はその名前を返します。マッピングが必要な場合は、SetObjectIDFields メソッドを使用して、使用するフィールドを指定する必要があります。
 * GetSRID/SetSRID - 作成時にフィーチャクラスに適用される空間参照に対応するSRID。SRID を指定するには、SetSRID を使用する必要があります。
 
@@ -827,7 +827,7 @@ Additionally, field names are restricted to 10 characters, and, as previously me
 * バイナリ ラージ オブジェクト（BLOB）
 * ラスター
 
-さらに、フィールド名は10文字に制限されており、前述のように、エイリアス名とモデル名はサポートされていません。
+さらに、フィールド名は 10 文字に制限されており、前述のように、エイリアス名とモデル名はサポートされていません。
 
 <!--
 ### CAD Files
@@ -839,7 +839,7 @@ The Pro SDK also supports CAD file workspaces, created from a directory containi
 
 A CAD file workspace can be opened using the [FileSystemDatastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15342.html) constructor, which takes a [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15333.html) whose constructor is specified as [FileSystemDatastoreType.Cad](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15327.html):
 -->
-Pro SDK は、CAD ファイルを含むディレクトリから作成される CAD ファイル ワークスペースもサポートしています。 CAD データセットは読み取り専用で、単一の DXF、DWG、DGN ファイルをベースにしています。 CAD ファイルは、空間参照（PRJ）や座標変換（WLD）のための補助ファイルと関連している場合があります。 
+Pro SDK は、CAD ファイルを含むディレクトリーから作成される CAD ファイル ワークスペースもサポートしています。 CAD データセットは読み取り専用で、単一の DXF、DWG、DGN ファイルをベースにしています。 CAD ファイルは、空間参照（PRJ）や座標変換（WLD）のための補助ファイルと関連している場合があります。 
 
 CAD ファイルのワークスペースは、[FileSystemDatastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15342.html) のコンストラクタで開くことができます。このコンストラクタは、コンストラクタで [FileSystemDatastoreType.Cad](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15327.html) が指定される [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15333.html) を受け取ります。
 
@@ -857,7 +857,7 @@ Metadata about the CAD dataset, including the list of available feature classes 
 -->
 [OpenDataset&lt;T&gt;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15345.html) というジェネリックなメソッドを使うことで、特定の CAD ファイルを [`CadDataset`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73155.html) として開くことができます。_T_ は _CadDataset_ でなければなりません。もし T が他のタイプであると、InvalidOperationException がスローされます。
 
-CAD データセットは、デフォルトでは、ジオメトリ的なタイプに基づいて、POINTS、POLYLINES、POLYGON、MULTIPATCH、ANNOTATION の各フィーチャ クラスに解釈されます。 フィーチャの属性は、選択された CAD エンティティのプロパティから、仮想テーブルとしてメモリに組み立てられます。 ソースジオメトリは、複数のデフォルト フィーチャ クラスに含まれる場合があります。例えば、POLYGONS フィーチャ クラスに含まれる全てのフィーチャは、POLYLINES フィーチャ クラスにも表現されます。 AutoCAD ファイルの場合、DWG ファイルには、ArcGIS for AutoCAD で作成された、または ArcGIS Desktop からエクスポートされたデータから作成された明示的な ArcGIS フィーチャ クラスが含まれている場合があります。この場合、フィーチャ属性は、オリジナルの GIS フィーチャ属性データ、または ArcGIS for AutoCAD から追加された GIS データからエンコードされます。
+CAD データセットは、デフォルトでは、ジオメトリー的なタイプに基づいて、POINTS、POLYLINES、POLYGON、MULTIPATCH、ANNOTATION の各フィーチャ クラスに解釈されます。 フィーチャの属性は、選択された CAD エンティティーのプロパティから、仮想テーブルとしてメモリーに組み立てられます。 ソースジオメトリーは、複数のデフォルト フィーチャ クラスに含まれる場合があります。例えば、POLYGONS フィーチャ クラスに含まれる全てのフィーチャは、POLYLINES フィーチャ クラスにも表現されます。 AutoCAD ファイルの場合、DWG ファイルには、ArcGIS for AutoCAD で作成された、または ArcGIS Desktop からエクスポートされたデータから作成された明示的な ArcGIS フィーチャ クラスが含まれている場合があります。この場合、フィーチャ属性は、オリジナルの GIS フィーチャ属性データ、または ArcGIS for AutoCAD から追加された GIS データからエンコードされます。
 
 利用可能なフィーチャ クラスのリストを含む CAD データセットに関するメタデータは、[GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15344.html) を呼び出すことで取得でき、[`CadDatasetDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73165.html) オブジェクトが返されます。CAD ファイル内の個々のフィーチャークラスは、`CadDataset` の `OpenDataset` メソッドで開くことができます。
 
@@ -878,7 +878,7 @@ The classes that represent Dataset entities and inherit from Dataset are describ
 -->
 [Dataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6958.html) 抽象クラスは、ArcGIS Pro で意味のある一貫したデータの集合体であるエンティティを表します。たとえば、[ArcGIS.Core.Data.Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) はデータセットを継承し、指定されたスキーマに準拠するデータのコレクションを表します（たとえば、各行には同じフィールドがあります）。
 
-データセット エンティティを表し、データセットから継承するクラスを以下に説明します。
+データセット エンティティーを表し、データセットから継承するクラスを以下に説明します。
 
 <!--
 #### Table
@@ -1058,7 +1058,7 @@ A feature dataset is a collection of related feature classes that share a common
 The [ArcGIS.Core.Data.FeatureDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7032.html) object can only be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object.
 -->
 
-フィーチャデータセットは、共通の座標系を共有する関連するフィーチャクラスのコレクションです。フィーチャデータセットは空間的に使用されます。それらの主な目的は、トポロジ、ネットワークデータセット、またはテレインデータセットを構築するための共通のデータセットに関連するフィーチャクラスを編成することです。データを保存するのではなく、他のデータセットのコンテナとして機能し、含まれているデータセットと共通の空間参照の範囲を維持します。
+フィーチャデータセットは、共通の座標系を共有する関連するフィーチャクラスのコレクションです。フィーチャデータセットは空間的に使用されます。それらの主な目的は、トポロジ、ネットワークデータセット、またはテレイン データセットを構築するための共通のデータセットに関連するフィーチャクラスを編成することです。データを保存するのではなく、他のデータセットのコンテナとして機能し、含まれているデータセットと共通の空間参照の範囲を維持します。
 
 [ArcGIS.Core.Data.FeatureDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7032.html) オブジェクトは [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトからのみ取得できます。
 
@@ -1088,18 +1088,18 @@ Relationship classes help validate, and in some cases ensure, referential integr
 
 Note: Many-to-many relationship classes are considered attributed relationship classes. They can still be opened as relationship classes, but they can also be opened as [attributed relationship classes](#attributed-relationship-classes).
 -->
-GIS は、さまざまなタイプの地理的および非地理的エンティティに関する情報を統合します。これらのエンティティの多くは関連している可能性があります。
+GIS は、さまざまなタイプの地理的および非地理的エンティティーに関する情報を統合します。これらのエンティティーの多くは関連している可能性があります。
 
-* 地理的エンティティは、他の地理的エンティティに関連付けることができます。たとえば、建物を区画に関連付けることができます。
-* 地理的エンティティは、非地理的エンティティに関連付けることができます。たとえば、土地の区画を所有者に関連付けることができます。
-* 非地理的エンティティは、他の非地理的エンティティに関連付けることができます。たとえば、区画の所有者に税コードを割り当てることができます。
+* 地理的エンティティーは、他の地理的エンティティーに関連付けることができます。たとえば、建物を区画に関連付けることができます。
+* 地理的エンティティーは、非地理的エンティティーに関連付けることができます。たとえば、土地の区画を所有者に関連付けることができます。
+* 非地理的エンティティーは、他の非地理的エンティティーに関連付けることができます。たとえば、区画の所有者に税コードを割り当てることができます。
 
-ジオデータベースのリレーションシップクラスは、あるデータセットのオブジェクト（フィーチャクラスまたはテーブル）と別のデータセットのオブジェクト間の関連付けを管理します。リレーションシップの両端にあるオブジェクトは、テーブル内のジオメトリまたはレコードを持つフィーチャにすることができます。
+ジオデータベースのリレーションシップクラスは、あるデータセットのオブジェクト（フィーチャクラスまたはテーブル）と別のデータセットのオブジェクト間の関連付けを管理します。リレーションシップの両端にあるオブジェクトは、テーブル内のジオメトリーまたはレコードを持つフィーチャにすることができます。
 
-リレーションシップクラスは、参照整合性を検証し、場合によっては保証するのに役立ちます。たとえば、1つのフィーチャを削除または変更すると、関連するフィーチャが削除または変更される可能性があります。さらに、リレーションシップクラスはジオデータベースに格納されているため、ジオデータベースを使用するすべてのユーザーがアクセスできます。リレーションシップクラスは、次のカーディナリティをサポートします。
+リレーションシップクラスは、参照整合性を検証し、場合によっては保証するのに役立ちます。たとえば、1つのフィーチャを削除または変更すると、関連するフィーチャが削除または変更される可能性があります。さらに、リレーションシップクラスはジオデータベースに格納されているため、ジオデータベースを使用するすべてのユーザーがアクセスできます。リレーションシップクラスは、次のカーディナリティーをサポートします。
 
-* 1対1
-* 1対多
+* 1 対 1
+* 1 対多
 * 多対多
 
 注：多対多のリレーションシップクラスは、属性付きのリレーションシップクラスと見なされます。これらは引き続きリレーションシップクラスとして開くことができますが、[属性付きのリレーションシップクラス](#属性付きのリレーションシップクラス) として開くこともできます。
@@ -1154,7 +1154,7 @@ In the ArcGIS.Core.Data API, the [AttributedRelationshipClass](https://pro.arcgi
 
 The [ArcGIS.Core.Data.AttributedRelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6861.html) object can be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object. If the name of the attributed relationship class is known, it can be opened using the `Geodatabase.OpenDataset<AttributedRelationshipClass>` method:
 -->
-シンプルまたはコンポジットで、特定のカーディナリティのリレーションシップクラスは、属性を持つことができます。属性を持つリレーションシップクラスは、データベースのテーブルに格納されます。このテーブルには、少なくとも関連元フィーチャクラスまたはテーブルへの外部キーと、関連先フィーチャクラスまたはテーブルへの外部キーが含まれています。
+シンプルまたはコンポジットで、特定のカーディナリティーのリレーションシップクラスは、属性を持つことができます。属性を持つリレーションシップクラスは、データベースのテーブルに格納されます。このテーブルには、少なくとも関連元フィーチャクラスまたはテーブルへの外部キーと、関連先フィーチャクラスまたはテーブルへの外部キーが含まれています。
 
 属性付きのリレーションシップには、他の属性を含めることもできます。たとえば、給水管を格納するフィーチャクラスと消火栓を格納するフィーチャクラスを関連付ける属性付きリレーションシップクラスを検討する場合、給水管オブジェクトには独自の属性があり、消火栓オブジェクトには独自の属性があります。リレーションシップクラスは、どの給水管がどの消火栓に給水するかを示します。2つを接続するライザーのタイプなど、そのリレーションシップに関するある種の情報を格納する必要があるため、この情報を属性としてリレーションシップクラスに格納できます。
 
@@ -1170,7 +1170,7 @@ AttributedRelationshipClass attrRelationshipClass = geodatabase.OpenDataset<Attr
 <!--
 Alternatively, you can fetch all of the relationship classes between two tables or feature classes by using the [OpenRelationshipClasses](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75085.html)  method. The first parameter is the origin table name or object and the second parameter is the destination table name or object. The return value is an IReadOnlyList of Relationship class objects, because there could be more than one relationship between the specified tables. Note that the order of the parameters makes a difference as to what relationship classes are returned.
 -->
-または、[OpenRelationshipClasses](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75085.html) メソッドを使用して、2つのテーブルまたはフィーチャクラス間のすべてのリレーションシップクラスをフェッチすることもできます。最初のパラメーターは関連元テーブル名またはオブジェクトであり、2番目のパラメーターは関連先テーブル名またはオブジェクトです。指定されたテーブル間に複数の関係が存在する可能性があるため、戻り値はRelationship クラスオブジェクトの IReadOnlyList です。パラメータの順序によって、返されるリレーションシップクラスが異なることに注意してください。
+または、[OpenRelationshipClasses](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75085.html) メソッドを使用して、2つのテーブルまたはフィーチャクラス間のすべてのリレーションシップクラスをフェッチすることもできます。最初のパラメーターは関連元テーブル名またはオブジェクトであり、2番目のパラメーターは関連先テーブル名またはオブジェクトです。指定されたテーブル間に複数の関係が存在する可能性があるため、戻り値はRelationship クラスオブジェクトの IReadOnlyList です。パラメーターの順序によって、返されるリレーションシップクラスが異なることに注意してください。
 
 ```cs
 IReadOnlyList<RelationshipClass> relationshipClasses = geodatabase.OpenRelationshipClasses("SourceTableName", "DestinationTableName");
@@ -1180,7 +1180,7 @@ IReadOnlyList<RelationshipClass> relationshipClassesAlternate= geodatabase.OpenR
 <!--
 If using a feature service geodatabase, the table names should be layer ID strings or the names of the feature classes as they are exposed via the feature service.
 -->
-フィーチャサービス ジオデータベースを使用する場合、テーブル名は、レイヤ ID 文字列、またはフィーチャサービスを介して公開されるフィーチャクラスの名前である必要があります。
+フィーチャサービス ジオデータベースを使用する場合、テーブル名は、レイヤー ID 文字列、またはフィーチャサービスを介して公開されるフィーチャクラスの名前である必要があります。
 
 ```cs
 IReadOnlyList<RelationshipClass> srcToDestRelClasses = geodatabase.OpenRelationshipClasses("0", "2"));
@@ -1235,14 +1235,14 @@ The two options for accessing [Definitions](https://pro.arcgis.com/en/pro-app/la
 
 [ArcGIS.Core.Data.Dataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6958.html) 抽象クラスから継承するすべてのクラスには、そのデータセットから期待される固有の動作であるメソッドがあることに注意してください。ただし、すべてのメタデータには、Definition 抽象クラスを介してアクセスする必要があります。
 
-メタデータを Definition に分離する理由の1つは、データセットを開く場合と比較して、[Definition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6975.html) を開くことが軽量な操作であるためです。たとえば、Polyline FeatureClass に関する情報のみが必要な場合は、すべてのFeatureClass を開いて同じことを行うよりも、Definition の取得とフィルタリングの方が効率的です。
+メタデータを Definition に分離する理由の1つは、データセットを開く場合と比較して、[Definition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6975.html) を開くことが軽量な操作であるためです。たとえば、Polyline FeatureClass に関する情報のみが必要な場合は、すべての FeatureClass を開いて同じことを行うよりも、Definition の取得とフィルタリングの方が効率的です。
 
 Definition 抽象クラスから継承するクラスは次のとおりです。
 
 * [TableDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7722.html) - ArcGIS.Core.Data.Table データセットのメタデータ。TableDefinition からアクセスできる主要なオブジェクトには、フィールド、サブタイプ、インデックス、ObjectIDField、SubtypeField、GlobalIDField などの名前があります。
 * [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) - TableDefinition から継承し、FeatureClass に固有のメタデータ、特に ShapeField、ShapeType、SpatialReference、Area、Length などにアクセスするためのメソッドへの追加アクセスがあります。
 * [FeatureDatasetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7041.html) — FeatureDataset  のSpatialReference およびExtent へのアクセスを提供するメタデータ。
-* [RelationshipClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7576.html) - ArcGIS.Core.Data.RelationshipClass の メタデータで、カーディナリティ、関連元と関連先のデータセット、関連元の外部キーフィールド、それがコンポジットかどうか、データセットとそのアタッチメント テーブルを関連付ける RelationshipClass を表しているかどうかなどの情報にアクセスできます。
+* [RelationshipClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7576.html) - ArcGIS.Core.Data.RelationshipClass の メタデータで、カーディナリティー、関連元と関連先のデータセット、関連元の外部キーフィールド、それがコンポジットかどうか、データセットとそのアタッチメント テーブルを関連付ける RelationshipClass を表しているかどうかなどの情報にアクセスできます。
 * [AttributedRelationshipClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6875.html) - RelationshipClassDefinition から継承し、関連先の外部キーフィールド、属性列名を表すフィールドなどへの追加アクセスを提供します。
 * [UnknownDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7751.html) - API でまだサポートされていないデータセットの Definition にアクセスしようとしていることを表します。これには、ジオメトリックネットワーク、パーセルファブリック、およびトポロジが含まれます。
 
@@ -1351,7 +1351,7 @@ FieldDescription bigIntegerFieldDescription = new FieldDescription("BigInt", Fie
 <!--
 > The 32-bit ObjectID has a length of 4 bytes, and the 64-bit ObjectID has a length of 8 bytes.
 -->
-> 32ビットの ObjectID の長さは4バイト、64ビットの ObjectID の長さは8バイトです。
+> 32ビットの ObjectID の長さは 4 バイト、64 ビットの ObjectID の長さは8バイトです。
 
 
 <!--
@@ -1483,9 +1483,9 @@ Another way to access Domains is via the Geodatabase object's [GetDomains](https
 * コード化された値 - 有効な値のリストを指定し、それぞれを文字列で表現します。
 * 範囲ドメイン - 有効な値の範囲を最小値と最大値の数値で指定します。
 
-ArcGIS.Core.Data API では、[ArcGIS.Core.Data.Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) は抽象クラスとしてモデル化されたファーストクラスのエンティティです。抽象クラスである [Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) を継承するクラスとして、[RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html) と [CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) があります。[Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html)は、[Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) のName、FieldType、Description へのアクセスを提供します。[RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html) では、さらに Min と Max の値へのアクセスが可能です。[CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) は、コードをキーとする <object,string> の C# Generic Sorted List として返されるコードと値のペアへのアクセスを提供します。
+ArcGIS.Core.Data API では、[ArcGIS.Core.Data.Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) は抽象クラスとしてモデル化されたファーストクラスのエンティティーです。抽象クラスである [Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) を継承するクラスとして、[RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html) と [CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) があります。[Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html)は、[Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) のName、FieldType、Description へのアクセスを提供します。[RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html) では、さらに Min と Max の値へのアクセスが可能です。[CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) は、コードをキーとする <object,string> の C# Generic Sorted List として返されるコードと値のペアへのアクセスを提供します。
 
-ドメインには2つの方法でアクセスできます。ドメインにアクセスするには、 [Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7066.html) オブジェクトの [GetDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7072.html) メソッドを使用します。これはドメインの参照を返すもので、ベースとなる [Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) のタイプ（[CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) または [RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html)）に応じて安全にキャストする必要があります。[GetDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7072.html) メソッドには、オプションで Subtype パラメータがあります。これは、引数として渡された Subtype オブジェクトで表されるサブタイプの値に対応するフィールドに割り当てられたドメインを取得するために使用できます。指定されたサブタイプに割り当てられたドメインがない場合は、NULL 値が返されます。サブタイプが指定されていない場合は、フィールドのデフォルトのドメインが返されます。フィールドにドメインが割り当てられていない場合は、NULL 値が返されます。
+ドメインには2つの方法でアクセスできます。ドメインにアクセスするには、 [Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7066.html) オブジェクトの [GetDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7072.html) メソッドを使用します。これはドメインの参照を返すもので、ベースとなる [Domain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6990.html) のタイプ（[CodedValueDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6886.html) または [RangeDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7551.html)）に応じて安全にキャストする必要があります。[GetDomain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7072.html) メソッドには、オプションで Subtype パラメーターがあります。これは、引数として渡された Subtype オブジェクトで表されるサブタイプの値に対応するフィールドに割り当てられたドメインを取得するために使用できます。指定されたサブタイプに割り当てられたドメインがない場合は、NULL 値が返されます。サブタイプが指定されていない場合は、フィールドのデフォルトのドメインが返されます。フィールドにドメインが割り当てられていない場合は、NULL 値が返されます。
 
 ドメインにアクセスするもう 1 つの方法は、Geodatabase オブジェクトの [GetDomains](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15002.html) メソッドを使用することです。このメソッドを呼び出すと、派生タイプが _CodedValueDomain_ および _RangeDomain_ である _Domain_ インスタンスの読み取り専用リストが返されます。
 
@@ -1556,7 +1556,7 @@ using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClas
 <!--
 ### Querying data
 -->
-### データのクエリ
+### データのクエリー
 
 <!--
 The following are the two ways to query data using this API:
@@ -1577,9 +1577,9 @@ Query filters are used to create cursors and selections and are common throughou
 
 [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) represents the class for creating a query filter. It is one of the very few objects in the ArcGIS.Core.Data API that is thread-agnostic (that is, you can create a [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) on a non-MCT thread).
 -->
-クエリフィルターは、クエリ中にデータベースから取得されるレコードを制限し（QueryFilter.WhereClause プロパティを使用）、クエリ結果のどのフィールドにデータを入力するかを指定し（QueryFilter.SubFields プロパティを使用）、返された結果を特定の順序で並べ替えるために使用されます。（QueryFilter.PostfixClause プロパティを使用して）順序付けし、場合によっては（QueryFilter.PrefixClause プロパティを使用して）一意の/異なる結果のみを取得します。クエリフィルターはカーソルと選択範囲を作成するために使用され、Geodatabase API 全体で共通です。
+クエリーフィルターは、クエリー中にデータベースから取得されるレコードを制限し（QueryFilter.WhereClause プロパティを使用）、クエリー結果のどのフィールドにデータを入力するかを指定し（QueryFilter.SubFields プロパティを使用）、返された結果を特定の順序で並べ替えるために使用されます。（QueryFilter.PostfixClause プロパティを使用して）順序付けし、場合によっては（QueryFilter.PrefixClause プロパティを使用して）一意の/異なる結果のみを取得します。クエリー フィルターはカーソルと選択範囲を作成するために使用され、Geodatabase API 全体で共通です。
 
-[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) は、クエリフィルターを作成するためのクラスを表します。これは、ArcGIS.Core.Data API でスレッドに依存しない数少ないオブジェクトの1つです（つまり、MCT 以外のスレッドで [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) を作成できます）。
+[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) は、クエリー フィルターを作成するためのクラスを表します。これは、ArcGIS.Core.Data API でスレッドに依存しない数少ないオブジェクトの 1 つです（つまり、MCT 以外のスレッドで [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) を作成できます）。
 
 ```cs
 QueryFilter queryFilter = new QueryFilter();
@@ -1604,7 +1604,7 @@ queryFilter.SubFields = subFields;
 -->
 （prefix 句や postfix 句などの `Distinct` キーワードの使用は、これらのキーワードをサポートするデータベースでのみ機能することに注意してください。）
 
-[ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) は、[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) を継承し、結果をフィルタリングするためのフィルタ ジオメトリと、フィルタ ジオメトリに使用する空間関係タイプ（[ArcGIS.Core.Data.SpatialRelationship](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6828.html) 列挙型を使用）を指定するためのプロパティが追加されています。
+[ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) は、[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) を継承し、結果をフィルタリングするためのフィルター ジオメトリーと、フィルター ジオメトリーに使用する空間関係タイプ（[ArcGIS.Core.Data.SpatialRelationship](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6828.html) 列挙型を使用）を指定するためのプロパティが追加されています。
 
 ```cs
 MapPoint minPoint = new MapPointBuilder(-123, 41).ToGeometry();
@@ -1631,11 +1631,11 @@ operand1 predicate operand2
 
 Operands can consist of a field name from a table, a numeric constant, a character string, a simple arithmetic expression, a function call, or a subquery.
 -->
-Where 句は、Structured Query Language (SQL) ステートメントのコンポーネントで、クエリの属性制約を定義します。QueryFilter と SpatialQueryFilter では、Where 句がプロパティとして使用されます。Where 句は、論理結合子（AND および OR）で結ばれた1対多の式で構成できます。以下は、Where 条件式の有効なフォーマットです。
+Where 句は、Structured Query Language (SQL) ステートメントのコンポーネントで、クエリーの属性制約を定義します。QueryFilter と SpatialQueryFilter では、Where 句がプロパティとして使用されます。Where 句は、論理結合子（AND および OR）で結ばれた 1 対多の式で構成できます。以下は、Where 条件式の有効なフォーマットです。
 
-オペランド1 述語 オペランド2
+オペランド 1 述語 オペランド 2
 
-オペランドは、テーブルからのフィールド名、数値定数、文字列、単純な算術式、関数呼び出し、またはサブクエリで構成されます。
+オペランドは、テーブルからのフィールド名、数値定数、文字列、単純な算術式、関数呼び出し、またはサブクエリーで構成されます。
 <!--
 | Predicate | Meaning | Example |
 | ---| --- | --- |
@@ -1661,8 +1661,8 @@ Where 句は、Structured Query Language (SQL) ステートメントのコンポ
 | > | より大きい | HEIGHT > 10 |
 | < | より少ない | SPD_LIMIT < 65 |
 | [NOT] BETWEEN | 最小値と最大値の間にある | DIAMETER BETWEEN 5 AND 10 |
-| [NOT] IN | リストまたはサブクエリの結果に存在する | TYPE IN ('City', 'Town') |
-| [NOT] EXISTS | サブクエリの結果を確認する	 | EXISTS (SELECT * FROM PARCELS WHERE TYPE='RES') |
+| [NOT] IN | リストまたはサブクエリーの結果に存在する | TYPE IN ('City', 'Town') |
+| [NOT] EXISTS | サブクエリーの結果を確認する	 | EXISTS (SELECT * FROM PARCELS WHERE TYPE='RES') |
 | [NOT] LIKE | 文字列パターンに一致する	 | CITY_NAME LIKE 'Montr_al' |
 | IS [NOT] NULL | 値が NULL | WEBSITE IS NULL |
 
@@ -1681,7 +1681,7 @@ The following are example statements:
 
 When writing a where clause that tests for a Guid field, you should always format the Guid as follows:
 -->
-以下は、LIKE 述語で使用できる2種類のワイルドカードです。
+以下は、LIKE 述語で使用できる 2 種類のワイルドカードです。
 
 * 1文字のワイルドカード（アンダースコア、_）
 * 複数文字のワイルドカード（パーセント記号、%）
@@ -1709,7 +1709,7 @@ The call to `ToUpper` is required because some databases store Guids as a native
 <!--
 ##### ObjectID Queries
 -->
-##### ObjectID のクエリ
+##### ObjectID のクエリー
 
 <!--
 The `ObjectIDs` property on the QueryFilter class provides a shortcut for fetching a set of rows that correspond to a set of ObjectIDs.  Notably, some underlying database systems limit the number of values that can be specified within an SQL `in` clause.  This property works around this limitation by automatically breaking up the request into multiple requests,  as needed. The `ObjectIDs` property  can also be combined with a Where clause.
@@ -1742,10 +1742,10 @@ In the ArcGIS.Core.Data API, to obtain a [Selection](https://pro.arcgis.com/en/p
   * SelectionOption.OnlyOne—Gives the first record matching the filter.
   * SelectionOption.None—Gives an empty selection. This is intended to be used for combining multiple selections.
 -->
-ArcGIS.Core.Data API で、[Selection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7630.html) を取得するには、Table/FeatureClass または Selection オブジェクトで Select メソッドを呼び出す必要があります。Select メソッドは、次の2つのパラメーターを取ります。
+ArcGIS.Core.Data API で、[Selection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7630.html) を取得するには、Table/FeatureClass または Selection オブジェクトで Select メソッドを呼び出す必要があります。Select メソッドは、次の 2 つのパラメーターを取ります。
 
 * QueryFilter - Table/FeatureClass 用の [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) または FeatureClass 用の [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) のいずれかを指定します。デフォルト値は null で、Selection はオブジェクト ID をフィルタリングしないことを意味します。
-* [SelectionOption](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6825.html) - SelectionOption.Normal、SelectionOption.None、SelectionOption.OnlyOne のいずれかの enum 値を取ります。これはデフォルトのパラメータで、デフォルト値は SelectionOption.Normal です。
+* [SelectionOption](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6825.html) - SelectionOption.Normal、SelectionOption.None、SelectionOption.OnlyOne のいずれかの enum 値を取ります。これはデフォルトのパラメーターで、デフォルト値は SelectionOption.Normal です。
   * SelectionOption.Normal - フィルターに一致するすべてのレコードを提供します。
   * SelectionOption.OnlyOne - フィルターに一致する最初のレコードを提供します。
   * SelectionOption.None - 空の選択を提供します。これは、複数の選択を組み合わせるために使用することを目的としています。
@@ -1795,14 +1795,14 @@ To Search a [Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/t
 
 > If you intend to modify a row, do not use `Subfields` in a `QueryFilter`.
 -->
-[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) または [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) で指定したクエリに一致する行のデータを読み込んで修正するには、Table または FeatureClass の検索が必要です。
+[ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) または [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7679.html) で指定したクエリーに一致する行のデータを読み込んで修正するには、Table または FeatureClass の検索が必要です。
 
 検索結果は  [ArcGIS.Core.Data.RowCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7621.html) で、System.Collections.IEnumerator インターフェイスに似たインターフェイスを持ちます（Reset メソッドを除く）。[RowCursor.MoveNext()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7628.html) は、結果の最後のレコードが返されたかどうかを表すブール値を返します。結果が空の場合、[RowCursor.MoveNext()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7628.html) の最初の呼び出しは false を返します。通常、[RowCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7621.html) のすべての行にアクセスするには、MoveNext と while ループを組み合わせて使用します。[RowCursor.MoveNext()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7628.html) が true の場合、[RowCursor.Current](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7629.html) には  [ArcGIS.Core.Data.Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) の参照が与えられます。対象となるオブジェクトは、[Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) の場合は [ArcGIS.Core.Data.Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html)、[FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) の場合は [ArcGIS.Core.Data.Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) です。オブジェクトが実際に Feature オブジェクトの場合は、Feature にキャストして Shape にアクセスできます。
 
-[Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) または [FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) を検索するには、次の 2 つのパラメータを持つ [Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7715.html) メソッドを使用します。
+[Table](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7702.html) または [FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) を検索するには、次の 2 つのパラメーターを持つ [Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7715.html) メソッドを使用します。
 
-* [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) -フィルタにマッチする行をフェッチするためのフィルタを指定します。既定値は NULL で、NULL を指定するとテーブルのすべての行が取得されます。
-* リサイクルのブール値 - 行カーソルから取得した連続した行が、行ごとに新しいメモリ位置を使用するか、MoveNext が呼び出されたときに同じメモリ位置を使用するかを指定します。リサイクルについては、後のセクションで詳しく説明します。デフォルトはtrue です。
+* [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) -フィルターにマッチする行をフェッチするためのフィルターを指定します。既定値は NULL で、NULL を指定するとテーブルのすべての行が取得されます。
+* リサイクルのブール値 - 行カーソルから取得した連続した行が、行ごとに新しいメモリー位置を使用するか、MoveNext が呼び出されたときに同じメモリー位置を使用するかを指定します。リサイクルについては、後のセクションで詳しく説明します。デフォルトはtrue です。
 
 > 行を変更する場合は、`QueryFilter` で `Subfields` を使用しないでください。
 
@@ -1856,7 +1856,7 @@ Note that if `RowCursor.MoveNext()` returns true, a `Row` (or `Feature`)  object
 The [QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html) supports pagination. It aims to divide a large query result into smaller discrete query results using `Offset` and `Rowcount` properties. The `Offset` specifies how many rows will be skipped from the result of the query.
 The `RowCount` specifies how many rows will returned by the query.
 -->
-[QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html)はページ分割をサポートしています。これは、 `Offset` プロパティと `Rowcount` プロパティを使用して、大きなクエリ結果を小さなクエリ結果に分割することを目的としています。`Offset` はクエリの結果から何行スキップするかを指定し、 `RowCount` はクエリによって返される行数を指定します。
+[QueryFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7540.html)はページ分割をサポートしています。これは、 `Offset` プロパティと `Rowcount` プロパティを使用して、大きなクエリー結果を小さなクエリー結果に分割することを目的としています。`Offset` はクエリーの結果から何行スキップするかを指定し、 `RowCount` はクエリーによって返される行数を指定します。
 
 ```C#
 QueryFilter queryFilter = new QueryFilter()
@@ -1892,9 +1892,9 @@ To work with geometries, [GetShape()](https://pro.arcgis.com/en/pro-app/latest/s
 -->
 [ArcGIS.Core.Data.Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) は、[ArcGIS.Core.Data.Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) を継承し、フィーチャ上の Shape を取得・設定するメソッドを追加しています。
 
-Row（および Feature）には、行の属性にアクセスするための整数ベースのインデクサと文字列ベースのインデクサがあります。フィールドのインデックスがわかっている場合は [整数ベースのインデクサ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7609.html) が使われ、フィールド名がわかっている場合は [文字列ベースのインデクサ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7610.html) が使われます。戻り値は常に System.Object で、対応する [Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7066.html) オブジェクトから推測されるフィールドタイプに基づいて、対応するタイプにキャストする必要があります。
+Row（および Feature）には、行の属性にアクセスするための整数ベースのインデクサーと文字列ベースのインデクサーがあります。フィールドのインデックスがわかっている場合は [整数ベースのインデクサー](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7609.html) が使われ、フィールド名がわかっている場合は [文字列ベースのインデクサー](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7610.html) が使われます。戻り値は常に System.Object で、対応する [Field](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7066.html) オブジェクトから推測されるフィールドタイプに基づいて、対応するタイプにキャストする必要があります。
 
-ジオメトリを扱うには、[GetShape()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7004.html) と [SetShape(Geometry)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7006.html) を使用する必要があります。[Geometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8158.html) は [不変](ProConcepts-Geometry#immutable-geometries) のオブジェクトであるため、Shape を新しいジオメトリに設定するには、対応するビルダーを使用して [新しいジオメトリを構築](ProConcepts-Geometry#building-geometries) する必要があります（Feature.GetShape() で取得した既存のジオメトリを使用する場合もあります）。
+ジオメトリーを扱うには、[GetShape()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7004.html) と [SetShape(Geometry)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7006.html) を使用する必要があります。[Geometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8158.html) は [不変](ProConcepts-Geometry#immutable-geometries) のオブジェクトであるため、Shape を新しいジオメトリに設定するには、対応するビルダーを使用して [新しいジオメトリーを構築](ProConcepts-Geometry#building-geometries) する必要があります（Feature.GetShape() で取得した既存のジオメトリを使用する場合もあります）。
 
 <!--
 ##### Recycling
@@ -1980,18 +1980,18 @@ The [SQLSyntax](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic
 
 その一部を紹介します。
 
-* クエリを実行するデータベースの現在の種類に応じた特定の関数名
+* クエリーを実行するデータベースの現在の種類に応じた特定の関数名
 * テーブル名やカラム名が正しいかどうか
 * 完全修飾されたテーブル名の所有者名
 * 文字列比較で大文字小文字を区別するかどうか
 * 受け入れるまたは返されるタイムスタンプ、日付、または時間の形式
 * テーブル名またはフィールド名が特定の文字で始まるか、特定の文字を含むかどうか
 * 指定された単語がデータベースのキーワードとみなされるかどうか
-* クエリの中でどのような SQL 句や述語が使用できるか
+* クエリーの中でどのような SQL 句や述語が使用できるか
 
 複数のデータプラットフォームに対応したアプリケーションを開発するためには、これらの点を考慮する必要があります。
 
- [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) から取得した [SQLSyntax](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14564.html) クラスは、これらの問い合わせに答え、実行に成功するコードを書くための機能を提供します。例として、[SQLSyntax を使用したプラットフォームに依存しないクエリの作成](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries) を参照してください。
+ [Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) から取得した [SQLSyntax](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14564.html) クラスは、これらの問い合わせに答え、実行に成功するコードを書くための機能を提供します。例として、[SQLSyntax を使用したプラットフォームに依存しないクエリーの作成](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries) を参照してください。
 
 <!--
 #### Joins
@@ -2003,9 +2003,9 @@ Joins are used to combine fields from two tables into a single table representat
 
 To obtain a [Join](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14520.html) in ArcGIS.Core.Data API, the first step is to obtain the relationship class. This can be a RelationshipClass that is opened from the geodatabase, or you can create an in-memory RelationshipClass using the [VirtualRelationshipClassDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14586.html). To create a VirtualRelationshipClassDescription you need both the left and right tables.  For example,
 -->
-結合は、2つのテーブルのフィールドを1つのテーブル表現にまとめるために使用されます。結合に参加するテーブルは、同じデータストアからでも、異なるデータストアからでも可能です。結合は、リレーションシップクラスから作成されます。リレーションシップクラスは、ジオデータベースからのものでも、仮想リレーションシップクラスとしてメモリ内に定義されたものでも構いません。仮想リレーションシップクラス（Relate にも使用）は重要な概念であり、これにより結合は異なるデータストアのテーブルを結合することができます。例えば、エンタープライズ フィーチャクラスをクエリレイヤーと結合したり、シェイプファイルのフィーチャクラスをファイルジオデータベースのフィーチャクラスと結合したりすることができます。結合は、データストア間で実行できるという点で、QueryDef とは異なります。 結合は、一対多のカーディナリティをサポートしません。結合は読み取り専用ですが、ベース テーブルに加えられたデータ変更は反映されます。結合を作成するには、2つのテーブル（またはフィーチャクラス）とリレーションシップクラスが必要です。
+結合は、2 つのテーブルのフィールドを 1 つのテーブル表現にまとめるために使用されます。結合に参加するテーブルは、同じデータストアからでも、異なるデータストアからでも可能です。結合は、リレーションシップクラスから作成されます。リレーションシップクラスは、ジオデータベースからのものでも、仮想リレーションシップクラスとしてメモリ内に定義されたものでも構いません。仮想リレーションシップクラス（Relate にも使用）は重要な概念であり、これにより結合は異なるデータストアのテーブルを結合することができます。例えば、エンタープライズ フィーチャクラスをクエリー レイヤーと結合したり、シェープファイルのフィーチャクラスをファイル ジオデータベースのフィーチャクラスと結合したりすることができます。結合は、データストア間で実行できるという点で、QueryDef とは異なります。 結合は、一対多のカーディナリティーをサポートしません。結合は読み取り専用ですが、ベース テーブルに加えられたデータ変更は反映されます。結合を作成するには、2つのテーブル（またはフィーチャクラス）とリレーションシップクラスが必要です。
 
-ArcGIS.Core.Data API で [Join](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14520.html) を取得するには、まずリレーションシップクラスを取得する必要があります。これは、ジオデータベースから開かれた RelationshipClass であるか、または [VirtualRelationshipClassDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14586.html) を使用してインメモリの RelationshipClass を作成することができます。VirtualRelationshipClassDescription を作成するには、左テーブルと右テーブルの両方が必要です。例えば、以下のようになります。
+ArcGIS.Core.Data API で [Join](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14520.html) を取得するには、まずリレーションシップクラスを取得する必要があります。これは、ジオデータベースから開かれた RelationshipClass であるか、または [VirtualRelationshipClassDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14586.html) を使用してインメモリーの RelationshipClass を作成することができます。VirtualRelationshipClassDescription を作成するには、左テーブルと右テーブルの両方が必要です。例えば、以下のようになります。
 
 ```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
@@ -2041,7 +2041,7 @@ Once you have a relationship class, use the JoinDescription to specify the attri
 * JoinType: 結合が内部結合か左外部結合か
 * JoinDirection: 結合が左のテーブルから右のテーブルに行くのか（Forward）、右のテーブルから左のテーブルに行くのか（Backward）
 * TargetFields: 左テーブルのフィールドを含める必要がある（結合が Backward の場合、対象となるフィールドは右テーブルのものであることに注意してください）
-* QueryFilter: クエリに基づいて結合の内容をフィルタリングする
+* QueryFilter: クエリーに基づいて結合の内容をフィルタリングする
 * Selection: 結合を作成する際に使用する選択項目
 
 ```cs
@@ -2185,7 +2185,7 @@ StatisticsResults オブジェクトでは、各フィールドに対してど�
 <!--
 The `Table.CalculateStatistics()` method would return a list of TableStatisticsResults objects like the following:
 -->
-`Table.CalculateStatistics()` メソッドは、以下のようなTableStatisticsResults オブジェクトのリストを返します。
+`Table.CalculateStatistics()` メソッドは、以下のような TableStatisticsResults オブジェクトのリストを返します。
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
 
@@ -2224,7 +2224,7 @@ public void CalculateStatistics(FeatureClass countryFeatureClass)
 <!--
 #### When to use different query constructs
 -->
-#### 異なるクエリ構文を使用する場合
+#### 異なるクエリー構文を使用する場合
 
 <!--
 There are many different constructs for querying data such as [searching a table or featureclass](#search), [QueryDefs](#querydef), [QueryTables](#querytable), [Query Layers](#query-layers), and [Joins](#joins). The following shows the advantages of certain constructs in specific scenarios:
@@ -2238,14 +2238,14 @@ There are many different constructs for querying data such as [searching a table
 * Executing a join that spans across multiple datastores (such as a file geodatabase and a sql server database): Join is the only construct that allows joining data from multiple datastores.
 
 -->
-データのクエリには、[テーブルまたはフィーチャクラスの検索](#検索)、[QueryDef](#querydef)、[QueryTable](#querytable)、[クエリレイヤー](#クエリレイヤー)、[結合](#結合) など、さまざまな構成があります。以下に、特定のシナリオにおける特定の構成要素の利点を示します。
+データのクエリーには、[テーブルまたはフィーチャクラスの検索](#検索)、[QueryDef](#querydef)、[QueryTable](#querytable)、[クエリー レイヤー](#クエリー-レイヤー)、[結合](#結合) など、さまざまな構成があります。以下に、特定のシナリオにおける特定の構成要素の利点を示します。
 
-* ジオデータベースに登録されている1つのテーブルを対象とした単純なクエリ: Table.Search や FeatureClass.Search が最も適しています。
-* データを取得するためにジオデータベース内で結合を行う単発のクエリ: QueryDef は、クエリに一致するデータを含む行カーソルを返すので、最も適しています。
-* ジオデータベース内の2つ以上のテーブルを結合する同じクエリを複数回使用する場合: QueryTable の方が適しているかもしれません。QueryDef の評価を複数回実行するのに比べて、パフォーマンス上の利点があるためです。
-* ジオデータベース内の1つのテーブルを含むクエリの結果をマップに追加したり、ジオプロセシングツールで結果を使用したりする場合: この目的には、QueryTable が最も適しています。さらに、QueryTable はバージョン管理されたデータ（子孫バージョンを使用する場合）やアーカイブされたデータ（過去の時点のデータを使用する場合）でも機能します。
-* ジオデータベース内の2つ以上のテーブルを結合するクエリの結果をマップに追加したり、ジオプロセシングツールで結果を使用する: この場合、QueryTable または結合が適しています。どちらの構造も再帰的な結合が可能であり（結合テーブルから結合を作成したり、クエリテーブルからクエリテーブルを作成したり）、バージョン管理されたデータやアーカイブされたデータを扱うことができます。
-* 単純なクエリや結合をデータベース内で実行する場合（ジオデータベースのスキーマがない場合）: クエリレイヤーが最も適した構成です。
+* ジオデータベースに登録されている1つのテーブルを対象とした単純なクエリー: Table.Search や FeatureClass.Search が最も適しています。
+* データを取得するためにジオデータベース内で結合を行う単発のクエリー: QueryDef は、クエリーに一致するデータを含む行カーソルを返すので、最も適しています。
+* ジオデータベース内の2つ以上のテーブルを結合する同じクエリーを複数回使用する場合: QueryTable の方が適しているかもしれません。QueryDef の評価を複数回実行するのに比べて、パフォーマンス上の利点があるためです。
+* ジオデータベース内の1つのテーブルを含むクエリーの結果をマップに追加したり、ジオプロセシングツールで結果を使用したりする場合: この目的には、QueryTable が最も適しています。さらに、QueryTable はバージョン管理されたデータ（子孫バージョンを使用する場合）やアーカイブされたデータ（過去の時点のデータを使用する場合）でも機能します。
+* ジオデータベース内の2つ以上のテーブルを結合するクエリーの結果をマップに追加したり、ジオプロセシングツールで結果を使用する: この場合、QueryTable または結合が適しています。どちらの構造も再帰的な結合が可能であり（結合テーブルから結合を作成したり、クエリー テーブルからクエリー テーブルを作成したり）、バージョン管理されたデータやアーカイブされたデータを扱うことができます。
+* 単純なクエリーや結合をデータベース内で実行する場合（ジオデータベースのスキーマがない場合）: クエリー レイヤーが最も適した構成です。
 * 複数のデータストア（ファイルジオデータベースと SQL Server データベースなど）にまたがる結合を実行する場合: 結合は、複数のデータストアのデータを結合できる唯一の構成要素です。
 
 <!--
@@ -2280,9 +2280,14 @@ The [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
 
-The `VersionBase` class represents either a [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) or a  [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
+<!--
+The `VersionBase` class represents either a [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) or a [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
+-->
+
+`VersionBase` クラスは、ジオデータベース内の [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) または [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) を表します。[`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) は、現在のジオデータベースが `Version` または `HistoricalVersion` に接続されているかどうかを返します。
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
+
 
 
 <!--
@@ -2316,7 +2321,7 @@ On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.
 * 名前、アクセス タイプ、説明などの属性
 * 親バージョン オブジェクト
 * 子バージョン オブジェクトのリスト
-* 現在のユーザがそのバージョンの所有者であるかどうか
+* 現在のユーザーがそのバージョンの所有者であるかどうか
 
 [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) から取得した [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) オブジェクトで表されるバージョンに接続するには、[Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) オブジェクトの [Connect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html) メソッドを呼び出し、対応する [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトを返すことで、Geodatabase のそのバージョンのデータセットを取得することができます。
 
@@ -2332,7 +2337,7 @@ On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.
 4. 両方の Geodatabase オブジェクトから対応する Table/FeatureClasses を開きます。
 5. Differences メソッドを使用して、[DifferenceCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6982.html) を取得します。
 
-差分のタイプは、[ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6818.html) 列挙体を使用して [Differences](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7712.html) メソッドのパラメータとして指定できます。
+差分のタイプは、[ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6818.html) 列挙体を使用して [Differences](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7712.html) メソッドのパラメーターとして指定できます。
 
 フィーチャ サービス ワークスペースでは、ArcGIS Enterprise 10.7 以降のブランチ バージョニングのみがサポートされます。ソース テーブルは子ブランチのもので、ターゲット テーブルは DEFAULT のものでなければなりません。差分タイプの `DeleteNoChange` は子バージョンで行われた削除を、`Insert` は子バージョンで行われた挿入を、`UpdateNoChange` は子バージョンで行われたすべての更新を返します。その他の差分タイプはサポートされていません。
 
@@ -2441,7 +2446,7 @@ Partial posting allows developers to post a subset of changes made in a version.
 
 The `PostOptions.PartialPostSelections` property is used to specify which features should be posted. The property holds a list of ObjectID-based Selections. For updates and inserts, creating these selections is relatively straight-forward. For example, you may use a ConstructedStatus field on your feature classes to indicate that a feature is ready to be posted:
 -->
-パーシャル ポストすることで、開発者はバージョンで行われた変更のサブセットをポストすることができます。使用例としては、電力会社が新しい分譲住宅の設備を設計するためにバージョンを使用する場合があります。プロセスのある時点で、新しい住宅の1ブロックは完成しているが、残りの分譲地は未建設のままです。部分的にポストすることで、ユーザは完成した作業をポストする一方で、まだ建設されていないフィーチャをバージョンに残し、後でポストすることができます。 
+パーシャル ポストすることで、開発者はバージョンで行われた変更のサブセットをポストすることができます。使用例としては、電力会社が新しい分譲住宅の設備を設計するためにバージョンを使用する場合があります。プロセスのある時点で、新しい住宅の1ブロックは完成しているが、残りの分譲地は未建設のままです。部分的にポストすることで、ユーザーは完成した作業をポストする一方で、まだ建設されていないフィーチャをバージョンに残し、後でポストすることができます。 
 
 どのフィーチャをポストするかを指定するには、`PostOptions.PartialPostSelections` プロパティを使います。このプロパティは、ObjectID ベースの選択リストを保持します。更新や挿入の場合、これらの選択項目の作成は比較的簡単です。例えば、フィーチャクラスの ConstructedStatus フィールドを使用して、フィーチャがポストできる状態であることを示すことができます。
 
@@ -2474,7 +2479,7 @@ In both cases, the partial post will fail if the selections contain features tha
 
 パーシャル ポストは、ArcGIS Enterprise 10.9 以降のブランチ バージョニングでサポートされており、パーセル ファブリック、トポロジーでは現在サポートされていません。
 
-rcGIS Enterprise 11.3 または Pro SDK 3.3 以降、ユーティリティ ネットワークは、パーシャル ポストをサポートしています。
+rcGIS Enterprise 11.3 または Pro SDK 3.3 以降、ユーティリティー ネットワークは、パーシャル ポストをサポートしています。
 <!--
 #### Conflicts
 -->
@@ -2522,12 +2527,12 @@ Although you can view individual archived tables as shown above, it is often eas
 
 履歴管理は、データの変化を保存することで、このような質問への回答を支援します。履歴管理は、履歴管理が有効になった瞬間から無効になるまで、データセットの変更を維持するということを理解することが重要です。
 
-データセット上の履歴管理の有効化と無効化は、Python またはジオプロセシングツールによって行われます。ジオデータベース API の2つのルーチンが履歴管理へのアクセスを提供します。
+データセット上の履歴管理の有効化と無効化は、Python またはジオプロセシング ツールによって行われます。ジオデータベース API の 2 つのルーチンが履歴管理へのアクセスを提供します。
 
 * `Table.IsArchiveEnabled()` は、テーブルで履歴管理が有効になっている場合に true を返します。
 * 有効な場合は、`Table.GetArchiveTable()` を使用して実際の履歴管理テーブルを返すことができます。
 
-上記のように個々の履歴管理テーブルを表示することもできますが、VersionManager クラスのルーチンを使用して*履歴バージョン*に接続する方が簡単な場合が多いです。履歴バージョンは、ジオデータベース内のすべての履歴管理されたデータセットが特定の時間にどのような状態であったかを示す読み取り専用の表現を提供します。履歴バージョンは、日付と時刻、または名前付きの履歴マーカーを使用してアクセスできます。履歴マーカーとは、名前が付けられた特定の日時のことです。たとえば、「Twin Pines Mall safety incident」という名前の履歴マーカーは、1985年10月26日の午前1時15分という日時を参照しています。履歴マーカーの作成には、[`CreateHistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27280.html) メソッドを使用します。
+上記のように個々の履歴管理テーブルを表示することもできますが、VersionManager クラスのルーチンを使用して*履歴バージョン*に接続する方が簡単な場合が多いです。履歴バージョンは、ジオデータベース内のすべての履歴管理されたデータセットが特定の時間にどのような状態であったかを示す読み取り専用の表現を提供します。履歴バージョンは、日付と時刻、または名前付きの履歴マーカーを使用してアクセスできます。履歴マーカーとは、名前が付けられた特定の日時のことです。たとえば、「Twin Pines Mall safety incident」という名前の履歴マーカーは、1985 年 10 月 26 日の午前1時15分という日時を参照しています。履歴マーカーの作成には、[`CreateHistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27280.html) メソッドを使用します。
 
 ``` CS
 HistoricalVersion historicalVersion = versionManager.CreateHistoricalVersion(new HistoricalVersionDescription("Historical marker snapshot at the moment", DateTime.Now));
@@ -2629,7 +2634,7 @@ To set the data on the attachment, a memory stream must be created from the file
 <!--
 To get attachments, the [GetAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7599.html) method on the Row can be used. If there are no arguments passed in, all the attachments for that row are returned. If there is a list of attachment IDs passed in as the first argument, the attachments matching the IDs are returned. The second argument is a Boolean, which is used to specify whether or not the data of the attachment should be returned. For an example of accessing attachments, see [Updating attachments](ProSnippets-Geodatabase#updating-attachments).
 -->
-添付ファイルを取得するには、Row の [GetAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7599.html) メソッドを使用できます。引数が渡されていない場合は、その行のすべての添付ファイルが返されます。第1引数に添付ファイルの ID のリストが渡された場合は、ID に一致する添付ファイルが返されます。2番目の引数は Boolean で、添付ファイルのデータを返すかどうかを指定するのに使われます。添付ファイルへのアクセスの例については、[添付ファイルの更新](ProSnippets-Geodatabase#updating-attachments) を参照してください。
+添付ファイルを取得するには、Row の [GetAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7599.html) メソッドを使用できます。引数が渡されていない場合は、その行のすべての添付ファイルが返されます。第1引数に添付ファイルの ID のリストが渡された場合は、ID に一致する添付ファイルが返されます。2 番目の引数は Boolean で、添付ファイルのデータを返すかどうかを指定するのに使われます。添付ファイルへのアクセスの例については、[添付ファイルの更新](ProSnippets-Geodatabase#updating-attachments) を参照してください。
 
 <!--
 #### Updating attachments
@@ -2649,7 +2654,7 @@ After getting the attachments from the row or feature, the getters and setters o
 <!--
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) or [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments](ProSnippets-Geodatabase#deleting-attachments).
 -->
-添付ファイルを削除するには、まず行から添付ファイルを取得し、[Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) または[Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) に対して、削除したい添付ファイルの ID のリストを渡して[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) を使用する必要があります。戻り値は、対応する添付ファイルの削除に失敗したときにスローされる例外に対する添付ファイルの ID のディクショナリです。ディクショナリが空の場合、要求された添付ファイルは正常に削除されたことになります。[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) に引数が渡されない場合、その行のすべての添付ファイルが削除されます。添付ファイルの削除の例については、[添付ファイルの削除](ProSnippets-Geodatabase#deleting-attachments)を参照してください。
+添付ファイルを削除するには、まず行から添付ファイルを取得し、[Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) または [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) に対して、削除したい添付ファイルの ID のリストを渡して [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) を使用する必要があります。戻り値は、対応する添付ファイルの削除に失敗したときにスローされる例外に対する添付ファイルの ID のディクショナリです。ディクショナリが空の場合、要求された添付ファイルは正常に削除されたことになります。[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) に引数が渡されない場合、その行のすべての添付ファイルが削除されます。添付ファイルの削除の例については、[添付ファイルの削除](ProSnippets-Geodatabase#deleting-attachments)を参照してください。
 
 <!--
 ### Contingent Values
@@ -2675,7 +2680,7 @@ The `GetContingencies()` method in the `TableDefinition` or `FeatureClassDefinit
 -->
 ### 条件値
 
-[条件値](https://pro.arcgis.com/ja/pro-app/latest/help/data/geodatabases/overview/introduction-to-contingent-values.htm)はあるフィールドの値が他のフィールドの値に依存することを可能にするデータ設計機能です。  
+[条件値](https://pro.arcgis.com/ja/pro-app/latest/help/data/geodatabases/overview/introduction-to-contingent-values.htm) はあるフィールドの値が他のフィールドの値に依存することを可能にするデータ設計機能です。  
 ドメインを持つフィールドは、エディターに有効な値のリストから選択することを制限しますが、条件値では、さらに一歩進んで、他のフィールドに基づいて値のリストを制限することができます。いくつかのフィールドはフィールド グループでリンクされ、条件値の組み合わせはフィールド グループ内で定義されます。編集時には、ドメイン値のリスト全体が表示されるのではなく、条件値のみが表示されます。  
 このように、条件値は有効な入力の数を減らすために追加の制約を適用することによって、データの整合性を強化するのに役立ちます。
 
@@ -2832,9 +2837,9 @@ The Pro SDK also provides routines to execute validation rules and batch calcula
 -->
 属性ルールはジオデータベースのフィーチャクラスまたはテーブルのプロパティとして作成されます。そのため、データセットの属性ルールは `TableDefinition` の [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) メソッドを使用して取得できます。これは、[AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) オブジェクトの読み取り専用リストを返します。データセットのすべての属性ルールを取得することもできますし、特定のルール タイプ（計算、制約、整合チェック）の属性ルールを取得することもできます。属性ルールを取得したら、そのプロパティを調べることができます。
 
-属性ルールには、[GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html)メソッドと[GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html)メソッドを使用して取得した名前と説明があります。[GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html)を使用して、[AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html)を決定します。ルールの詳細は、[GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html)で取得できるスクリプト式で定義され、[GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html)を調べることで、どのイベントがルールをトリガーするかを判断できます。ルールが作成された時期によっては、ルールの実行または評価に必要な Arcade の最小バージョンを確認することが役立ちます。 この情報を取得するには、[GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) を使用します。
+属性ルールには、[GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) メソッドと[GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) メソッドを使用して取得した名前と説明があります。[GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) を使用して、[AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) を決定します。ルールの詳細は、[GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) で取得できるスクリプト式で定義され、[GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html) を調べることで、どのイベントがルールをトリガーするかを判断できます。ルールが作成された時期によっては、ルールの実行または評価に必要な Arcade の最小バージョンを確認することが役立ちます。 この情報を取得するには、[GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) を使用します。
 
-属性ルールの作成時に、エラー番号、エラーメッセージ、重大度を定義することができます。 [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html)、[GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html)、[GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) メソッドを使用して、これらを取得することができます。評価に関するステータス プロパティは、[GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html)、[GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html)、[GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html) を使用して取得できます。
+属性ルールの作成時に、エラー番号、エラーメッセージ、重大度を定義することができます。[GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html)、[GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html)、[GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) メソッドを使用して、これらを取得することができます。評価に関するステータス プロパティは、[GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html)、[GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html)、[GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html) を使用して取得できます。
 
 Pro SDK は、整合チェック ルールとバッチ計算ルールを実行するルーチンを提供します。これらの属性ルールを実行するためのクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
 
@@ -2868,7 +2873,7 @@ Pro SDK で属性ルールを扱うための中心となるクラスは [`Attrib
 <!--
 The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
 -->
-属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) メソッドを使用します。 `EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
+属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) メソッドを使用します。`EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
 
 <!--
 | Property  | Description  |
@@ -2883,8 +2888,8 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 | ------------- |:-------------|
 | AttributeRuleType  | [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) パラメータは、バッチ計算ルール、検証ルール、またはその両方を実行するために使用できます。
 | Extent |   エクステント パラメータは、どのフィーチャを評価するかを制御するために使用されます。見つからない場合は、エクステント全体が評価されます。
-| Selections | 評価する機能を指定する、1つ以上の選択項目のリストです。既定値は空のリストです。
-| VersionEvaluationScope | [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) パラメータでは、バージョン内の全ての行を評価するか、あるいはそのバージョン内で変更された行のみを評価するかを指定します。
+| Selections | 評価する機能を指定する、1 つ以上の選択項目のリストです。既定値は空のリストです。
+| VersionEvaluationScope | [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) パラメーターでは、バージョン内の全ての行を評価するか、あるいはそのバージョン内で変更された行のみを評価するかを指定します。
 
 <!--
   The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) object, which is used to determine the number of errors found.
@@ -2903,9 +2908,9 @@ The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 -->
-フィーチャ サービスで呼び出されると、`EvaluateInEditOperation()` メソッドはREST エンドポイントへの呼び出しを行い、同期して実行されます。このルーチンは処理のオーバーヘッドが少ないです。残念ながら、処理に時間がかかりすぎるとサーバーのタイムアウトの影響を受けやすくなります。この問題を回避するために、Evaluate REST エンドポイントはこのルーチンの非同期バージョンを提供しています。処理は、検証サーバーからジオプロセシング サーバーにオフロードされます。これによりパフォーマンスが低下しますが、ジオプロセシング サーバは長時間実行されるジョブを処理するように設計されており、タイムアウトの影響を受けません。このサービスでは、操作が完了するまで ArcGIS Pro がサービスをポーリングします。多くの評価コールは多数のフィーチャに対して実行されるため、非同期バージョンがデフォルトとなっています。
+フィーチャ サービスで呼び出されると、`EvaluateInEditOperation()` メソッドは REST エンドポイントへの呼び出しを行い、同期して実行されます。このルーチンは処理のオーバーヘッドが少ないです。残念ながら、処理に時間がかかりすぎるとサーバーのタイムアウトの影響を受けやすくなります。この問題を回避するために、Evaluate REST エンドポイントはこのルーチンの非同期バージョンを提供しています。処理は、検証サーバーからジオプロセシング サーバーにオフロードされます。これによりパフォーマンスが低下しますが、ジオプロセシング サーバーは長時間実行されるジョブを処理するように設計されており、タイムアウトの影響を受けません。このサービスでは、操作が完了するまで ArcGIS Pro がサービスをポーリングします。多くの評価コールは多数のフィーチャに対して実行されるため、非同期バージョンがデフォルトとなっています。
 
-`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメータは、どのバージョンのサービスを呼び出すかを制御できます。これには2つの値を持つ[`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメータに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
+`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメーターは、どのバージョンのサービスを呼び出すかを制御できます。これには 2 つの値を持つ [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメーターに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
 
 > [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `Evaluate()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うため，`Geodatabase.ApplyEdits()` で作成された編集操作の内部では発行できません。
 
@@ -2924,7 +2929,7 @@ The attribute rule error tables are, for the most part, read-only.  New rows can
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 -->
-属性ルールの検証に失敗すると、エラーが一連のエラーテーブルに書き込まれます。同様に、バッチ計算ルールの実行で問題が発生した場合も、これらのテーブルにエラーが書き込まれます。使用されるエラー テーブルは、ソースのフィーチャクラスまたはテーブルのジオメトリに応じて4つあります。これらのエラーテーブルは Pro のユーザーインターフェースで見ることができ、Pro SDK でも `AttributeRuleManager` の [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) メソッドでアクセスすることができます。これらのテーブルは取得後、他のジオデータベースのテーブルと同様に読み込んだりクエリすることができます。これらのテーブルの各行はエラーを表しています。 
+属性ルールの検証に失敗すると、エラーが一連のエラーテーブルに書き込まれます。同様に、バッチ計算ルールの実行で問題が発生した場合も、これらのテーブルにエラーが書き込まれます。使用されるエラー テーブルは、ソースのフィーチャクラスまたはテーブルのジオメトリーに応じて4つあります。これらのエラーテーブルは Pro のユーザー インターフェースで見ることができ、Pro SDK でも `AttributeRuleManager` の [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) メソッドでアクセスすることができます。これらのテーブルは取得後、他のジオデータベースのテーブルと同様に読み込んだりクエリーすることができます。これらのテーブルの各行はエラーを表しています。 
 
 [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) ルーチンは、エラーテーブルの1つから行を取り、それを使って [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) オブジェクトを生成します。このオブジェクトはテーブルをよりユーザーフレンドリーに表示します。機能的に重要なのは、このオブジェクトを使って、エラーの原因となったフィーチャを取り出すことができることです。`OriginClass` プロパティはテーブルまたはフィーチャのクラス名を返します。これは `Geodatabase.OpenDataset()` を使ってテーブルを開くのに使用できます。 `AttributeRuleError` クラスの `OriginGlobalID` または `OriginObjectID` プロパティを使用すると、エラーの原因となった特定の行を取得することができます。
 
@@ -2943,7 +2948,7 @@ The ArcGIS.Core.Data API provides support for performing multiple edits as a sin
 * Editing in addin mode
 * Editing in standalone mode
 -->
-ArcGIS.Core.Data API は、複数の編集を1つのトランザクションとして実行することをサポートしています（ロングトランザクションとも呼ばれます）。トランザクションでの編集には、以下の2つのモードがあります。
+ArcGIS.Core.Data API は、複数の編集を 1 つのトランザクションとして実行することをサポートしています（ロングトランザクションとも呼ばれます）。トランザクションでの編集には、以下の 2 つのモードがあります。
 
 * アドイン モードでの編集
 * スタンドアロン モードでの編集
@@ -2995,7 +3000,7 @@ Enterprise geodatabases automatically default to using versioned edit sessions. 
 -->
 上の例で示したように、`ApplyEdits` メソッドは Action デリゲートを受け取ります。Action デリゲートは、トランザクション内で実行しなければならないすべての編集をカプセル化します。トランザクションは、Action デリゲートの実行中にスローされる例外がない場合にのみコミットされます。実行中に処理されない例外が発生した場合は、それまでに行われたすべての編集がロールバックされ、トランザクションは中止されます。
 
-Enterprise ジオデータベースは、デフォルトでバージョン管理された編集セッションを使用するように自動的に設定されます。バージョン管理されていないデータを編集したい場合は、バージョン管理されていない編集セッションを使用することを示す追加のBoolean パラメータを持つ `ApplyEdits` オーバーロードを使用する必要があります。
+Enterprise ジオデータベースは、デフォルトでバージョン管理された編集セッションを使用するように自動的に設定されます。バージョン管理されていないデータを編集したい場合は、バージョン管理されていない編集セッションを使用することを示す追加のBoolean パラメーターを持つ `ApplyEdits` オーバーロードを使用する必要があります。
 
 ```cs
 // The non-versioned edit of States feature class that participates in a composite relationship 
@@ -3031,7 +3036,7 @@ The following are the differences between how [EditOperation.ExecuteAsync](https
 It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. For all editing in an add-in, EditOperation should be used.
 
 -->
-1つの編集セッションで、バージョン管理されたデータとバージョン管理されていないデータの両方に対する編集を混在させることは推奨されません。
+1 つの編集セッションで、バージョン管理されたデータとバージョン管理されていないデータの両方に対する編集を混在させることは推奨されません。
 
 [EditOperation.ExecuteAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9521.html) と [Geodatabase.ApplyEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7093.html) の動作の違いを以下に示します。
 

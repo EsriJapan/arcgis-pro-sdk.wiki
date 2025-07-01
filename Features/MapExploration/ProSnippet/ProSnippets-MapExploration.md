@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -15,6 +15,25 @@ Visual Studio:         2022
 
 ## MapView
 
+### Find a MapView by its Caption
+```cs
+// find a mapview by its Caption using the FrameworkApplication Panes collection
+var mapPaneCaption = "USNationalParks";
+var mapViewPane = FrameworkApplication.Panes.OfType<IMapPane>().FirstOrDefault((p) => p.Caption == mapPaneCaption);
+if (mapViewPane != null)
+{
+  // activate the MapPane
+  (mapViewPane as Pane).Activate();
+  var mapView = mapViewPane.MapView;
+  if (mapView != null)
+  {
+    // get the layers selected in the map's TOC
+    var selectedLayers = mapView.GetSelectedLayers();
+  }
+}
+
+```
+  
 ### Test if the view is 3D
 ```cs
 public bool IsView3D()
@@ -57,6 +76,30 @@ public void EnableViewLinking()
 
   //Set the view linking mode to Center and Scale.
   MapView.LinkMode = LinkMode.Center | LinkMode.Scale;
+}
+```
+  
+### Export the contents of a scene to an exchange format such as STL.
+```cs
+public void ExportSceneContents()
+{
+  // Validate the current active view. Only a local scene can be exported.
+  bool CanExportScene3DObjects = MapView.Active?.ViewingMode == MapViewingMode.SceneLocal;
+  if (CanExportScene3DObjects)
+  {
+    //Gets the active map view.
+    MapView mapView = MapView.Active;
+    // Create a scene content export format, export the scene context as a stereolithography format
+    var exportFormat = new STLExportSceneContentsFormat()
+    {
+      Extent = mapView.Extent, // sets Extent property
+      FolderPath = @"C:\Temp", // sets FolderPath property
+      FileName = "my-3d-objects.stl", //sets FileName property
+      IsSingleFileOutput = true // sets whether to export to one single file
+    };
+    // Export the scene content as 3D objects
+    mapView.ExportScene3DObjects(exportFormat);
+  }
 }
 ```
   
@@ -231,32 +274,17 @@ public Task<bool> ZoomToPoint(double x, double y, ArcGIS.Core.Geometry.SpatialRe
 
 ```
   
-### Zoom To Selected Features
+### Zoom To Selected Features with a timespan
 ```cs
-public Task<bool> ZoomToSelected()
-{
-  return QueuedTask.Run(() =>
-  {
-    //Get the active map view.
-    var mapView = MapView.Active;
-    if (mapView == null)
-      return false;
-
-    //Zoom to the map's selected features.
-    return mapView.ZoomToSelected();
-  });
-}
-
-public Task<bool> ZoomToSelectedAsync()
-{
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return Task.FromResult(false);
-
-  //Zoom to the map's selected features.
-  return mapView.ZoomToSelectedAsync(TimeSpan.FromSeconds(2));
-}
+//Note: Run within QueuedTask
+//Zoom to the map's selected features.
+mapView.ZoomToSelected(TimeSpan.FromSeconds(3));
+```
+  
+### Zoom To Selected Features asynchronously
+```cs
+//Zoom to the map's selected features.
+mapView.ZoomToSelectedAsync(TimeSpan.FromSeconds(2));
 ```
   
 ### Zoom To Bookmark by name
@@ -328,6 +356,31 @@ public Task<bool> ZoomToTOCSelectedLayersAsync()
   var selectedLayers = mapView.GetSelectedLayers();
   return mapView.ZoomToAsync(selectedLayers);
 }
+```
+  
+### Zoom to ObjectIDs
+```cs
+//Execute a query on a layer to get a RowCursor.
+//You can pass in null (to get all the features)
+//or a "ArcGIS.Core.Data.QueryFilter" to filter the features.
+//var queryFilter = new QueryFilter
+//{
+//  WhereClause = whereClause
+//};
+using (var rowCursor = featureLayer.Search())
+{
+  var objectIds = new List<long>();
+  while (rowCursor.MoveNext())
+  {
+    using (var feature = rowCursor.Current as Feature)
+    {
+      objectIds.Add(feature.GetObjectID());
+    }
+  }
+  if (objectIds.Count > 0)
+  {
+    MapView.Active.ZoomTo(featureLayer, objectIds, TimeSpan.FromSeconds(2));
+  }
 ```
   
 ### Pan To an Extent
@@ -1279,7 +1332,7 @@ public void ShowCustomPopup()
 public void ShowPopupWithWindowDef(MapMember mapMember, long objectID)
 {
   if (MapView.Active == null) return;
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1305,7 +1358,7 @@ public void ShowCustomPopupWithWindowDef()
             new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
             new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
         };
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1821,29 +1874,17 @@ var mapView = MapView.Active;
 if (mapView == null)
   return;
 
-//Valid formats for PictureURL are:
-// e.g. local file URL:
-// file:///<path>
-// file:///c:/images/symbol.png
+      // Use SourceURL for the URL to the image content. For
+      // a local file, use a file path. For a web/internet file
+// location, use its URL
+      //
+      // Supported image types are:
 //
-// e.g. network file URL:
-// file://<host>/<path>
-// file://server/share/symbol.png
-//
-// e.g. data URL:
-// data:<mediatype>;base64,<data>
-// data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAU ...
-//
-// image/bmp
-// image/gif
-// image/jpeg
-// image/png
-// image/tiff
-// image/x-esri-bglf
+// png, jpg, tiff, bmp, gif, svg
 
-var pictureGraphic = new CIMPictureGraphic
+      var pictureGraphic = new CIMPictureGraphic
 {
-  PictureURL = @"file:///C:/Images/MyImage.png",
+  SourceURL = @"C:\Images\MyImage.png",
   Shape = envelope
 };
 

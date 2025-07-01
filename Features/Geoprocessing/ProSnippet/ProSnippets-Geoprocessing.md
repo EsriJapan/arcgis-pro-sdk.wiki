@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -286,41 +286,8 @@ Geoprocessing.ExecuteToolAsync(tool_name, val_array,
   null, null, null, GPExecuteToolFlags.InheritGPOptions);
 
 ```
-### How to construct and use a field map string parameter value
-The field map string is a semi-colon delimited list of fields and properties that are used in tools like Export Features, Export Table, Merge, Append, Spatial Join, Join Field, and others.
-Each field can be constructed as one string, then the field strings joined together with a semi-colon for use in the parameter array. The first nine values in the string define an output field and are space delimited.
-* The name of the output field.
-* The alias of the output field.
-* Whether the output field is editable (true or false).
-* Whether the output field supports nulls (true or false).
-* Whether the output field is required (true or false).
-* The length of the output field (text fields only).
-* The field type of the output field.
-* The precision of the output field (float and double fields only).
-* The scale of the output field (float and double fields only).
   
-The remaining values define the field map characteristics and are comma delimited.
-* The field map merge rule.
-* The concatenator to join values.
-* The path to the input table.
-* The field name from the input table.
-* The start position of an input text value.
-* The end position of an input text value.
-```cs
-var in_feature = @"C:\Data\FeatureTest\FeatureTest.gdb\TestPoints";
-var output = @"C:\Data\FeatureTest\FeatureTest.gdb\TestPoints_export";
-var fields = new string[] { 
-          @"TheDate ""TheDate"" true true false 8 Date 0 0,First,#,TestPoints,TheDate,-1,-1",
-          @"CodePoint ""CodePoint"" true true false 4 Long 0 0,First,#,TestPoints,CodePoint,-1,-1",
-          @"TheString ""TheString"" true true false 255 Text 0 0,First,#,TestPoints,TheString,0,255",
-          @"TheInteger ""TheInteger"" true true false 4 Long 0 0,First,#,TestPoints,TheInteger,-1,-1",
-          @"TheDouble ""TheDouble"" true true false 8 Double 0 0,First,#,TestPoints,TheDouble,-1,-1",
-          @"NewString ""NewString"" true true false 255 Text 0 0,First,#,TestPoints,TheString,0,255'" };
-var fieldMap = string.Join (";", fields);
-var toolParameters = Geoprocessing.MakeValueArray(in_feature, output, null, null, fieldMap, null);
-IGPResult gpResult = await Geoprocessing.ExecuteToolAsync("conversion.ExportFeatures", toolParameters);
-Geoprocessing.ShowMessageBox(gpResult.Messages, "GP Messages", gpResult.IsFailed ? GPMessageBoxStyle.Error : GPMessageBoxStyle.Default);
-```
+
 ## Geoprocessing Options
 
 ### Get GeoprocessingOptions

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Charts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -119,54 +119,91 @@ lyrLine.SetDefinition(lyrDefLine);
 
 ```
   
+### Create a bar chart
+```cs
+var layerDefinition = featureLayer.GetDefinition();
+string fieldXAxis = "textField";
+string fieldYAxis = "NumericField";
+
+var myBarChart = new CIMChart
+{
+  Name = "Bar chart",
+  GeneralProperties = new CIMChartGeneralProperties
+  {
+    Title = $"{fieldXAxis} vs. {fieldYAxis}",
+    UseAutomaticTitle = false
+  },
+  Series =
+  [
+      new CIMChartBarSeries
+      {
+        Name = "Bar chart",
+        UniqueName = "Bar chart",
+        Fields = new string[] { fieldXAxis, fieldYAxis },
+        //Create green fill symbols
+        FillSymbolProperties = new CIMChartFillSymbolProperties
+          {
+            Color = CIMColor.CreateRGBColor(38, 115, 0, 70)
+          }
+      }
+  ]
+};
+// Add new chart to layer's existing list of charts (if any exist)
+var newBarCharts = new CIMChart[] { myBarChart };
+var allChartsBar = (layerDefinition.Charts == null) ? newBarCharts : layerDefinition.Charts.Concat(newBarCharts);
+// Add CIM chart to layer definition 
+layerDefinition.Charts = allChartsBar.ToArray();
+featureLayer.SetDefinition(layerDefinition);
+```
+  
 ### Create a histogram for every field of type Double
 ```cs
 // For more information on the chart CIM specification:
 // https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
 var lyrsHistogram = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>();
-var lyrHistogram = lyrsHistogram.First();
-var lyrDefHistogram = lyrHistogram.GetDefinition();
+      var lyrHistogram = lyrsHistogram.First();
+      var lyrDefHistogram = lyrHistogram.GetDefinition();
 
-// Get list names for fields of type Double
-var doubleFields = lyrHistogram.GetFieldDescriptions().Where(f => f.Type == FieldType.Double).Select(f => f.Name);
+      // Get list names for fields of type Double
+      var doubleFields = lyrHistogram.GetFieldDescriptions().Where(f => f.Type == FieldType.Double).Select(f => f.Name);
 
-// Create list that will contain all histograms
-var histograms = new List<CIMChart>();
+      // Create list that will contain all histograms
+      var histograms = new List<CIMChart>();
 
-// Create histogram for each Double field
-foreach (var field in doubleFields)
-{
-    // Define histogram CIM properties
-    var histogram = new CIMChart
-    {
-        Name = $"histogram_{field}",
-        GeneralProperties = new CIMChartGeneralProperties
-        {
-            Title = $"Histogram for {field}",
-            UseAutomaticTitle = false
-        },
-        Series = new CIMChartSeries[]
-        {
-        new CIMChartHistogramSeries {
-            UniqueName = "histogramSeries",
-            Name = $"histogram_{field}",
-            BinCount = 15,
-            // Specify the number field
-            Fields = new string[] { field },
-        }
-        }
-    };
+      // Create histogram for each Double field
+      foreach (var field in doubleFields)
+      {
+          // Define histogram CIM properties
+          var histogram = new CIMChart
+          {
+              Name = $"histogram_{field}",
+              GeneralProperties = new CIMChartGeneralProperties
+              {
+                  Title = $"Histogram for {field}",
+                  UseAutomaticTitle = false
+              },
+              Series = new CIMChartSeries[]
+              {
+              new CIMChartHistogramSeries {
+                  UniqueName = "histogramSeries",
+                  Name = $"histogram_{field}",
+                  BinCount = 15,
+                  // Specify the number field
+                  Fields = new string[] { field },
+              }
+              }
+          };
 
 
-    histograms.Add(histogram);
-};
+          histograms.Add(histogram);
+      };
 
-// Add new chart to layer's existing list of charts (if any exist)
-var allChartsHistogram = (lyrDefHistogram == null) ? histograms : lyrDefHistogram.Charts.Concat(histograms);
-// Add CIM chart to layer defintion 
-lyrDefHistogram.Charts = allChartsHistogram.ToArray();
-lyrHistogram.SetDefinition(lyrDefHistogram);
+      // Add new chart to layer's existing list of charts (if any exist)
+      var allChartsHistogram = (lyrDefHistogram == null) ? histograms : lyrDefHistogram.Charts.Concat(histograms);
+      // Add CIM chart to layer defintion 
+      lyrDefHistogram.Charts = allChartsHistogram.ToArray();
+      lyrHistogram.SetDefinition(lyrDefHistogram);
 
 ```
   
@@ -234,9 +271,9 @@ barChart.Series = allSeries.ToArray();
 
 // Add new chart to layer's existing list of charts (if any exist)
 var newChartsBar = new CIMChart[] { barChart };
-var allChartsBar = (lyrDefBar == null) ? newChartsBar : lyrDefBar.Charts.Concat(newChartsBar);
+var allBarCharts = (lyrDefBar == null) ? newChartsBar : lyrDefBar.Charts.Concat(newChartsBar);
 // Add CIM chart to layer defintion 
-lyrDefBar.Charts = allChartsBar.ToArray();
+lyrDefBar.Charts = allBarCharts.ToArray();
 lyrBar.SetDefinition(lyrDefBar);
 
 ```

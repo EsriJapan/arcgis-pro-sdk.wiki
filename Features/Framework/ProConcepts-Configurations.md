@@ -13,8 +13,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5  
 Visual Studio: 2022
  ```
 
@@ -60,7 +60,7 @@ Visual Studio: 2022
 ## 概要
 
 <!--
-Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are primarily restricted to ArcGIS Pro UI enhancements, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role.
+Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are primarily restricted to ArcGIS Pro UI enhancements, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role. 
 -->
 構成管理ではアドインよりも高レベルでのカスタマイズが可能です。アドインのカスタマイズは、主に ArcGIS Pro の UI の拡張に限定されますが、構成管理のカスタマイズはより詳細に行うことができます。構成管理により、アドインのセキュリティレベルを上げ、管理者以外が指定した既知のフォルダーを追加することができます。構成管理は、アドインよりも広範囲なカスタマイズが可能であり、DAML 実行時の変更（ログインしたユーザーの役割に基づく）も提供します。
 
@@ -153,7 +153,7 @@ ArcGIS Pro 構成管理プロジェクト テンプレートは、DAML、構成�
 ## 実行時
 
 <!--
-Configurations are singletons. Although any number of configurations can be installed on a single system, **only one configuration can ever be active**. A configuration is activated by specifying it on the ArcGISPro.exe command line with the /config:{Configuration_name} command-line option. For example: `C:\ArcGIS\bin\ArcGISPro.exe /config:Acme` will start ArcGISPro with the Acme.proConfigX configuration active.
+Configurations are singletons. Although any number of configurations can be installed on a single system, **only one configuration can ever be active**. A configuration is activated by specifying it on the ArcGISPro.exe command line with the /config:{Configuration_name} command-line option. For example: `C:\ArcGIS\bin\ArcGISPro.exe /config:Acme` will start ArcGISPro with the Acme.proConfigX configuration active. 
 -->
 構成管理はシングルトンです。1 つのシステムにはいくつでも構成管理をインストールすることができますが、アクティブにできる構成管理は1つだけです。構成管理は、ArcGISPro.exe のコマンド ラインで /config:{構成管理名} コマンド ライン オプションを使用して指定することでアクティブになります。例：C:\ArcGIS\bin\ArcGISPro.exe /config:Acme とすると Acme.proConfigX の設定を有効にして ArcGISPro を起動します。
 
@@ -244,7 +244,7 @@ Default value: false
 -->
 
 <!--
-When set to true, the `blockCustomizeDialog` attribute removes the “Customize the Ribbon” option from the ArcGIS Pro options property sheet. This blocks all user level customizations made from the ‘Customize the Ribbon’ page in the ‘Options’ property sheet.
+When set to true, the `blockCustomizeDialog` attribute removes the “Customize the Ribbon” option from the ArcGIS Pro options property sheet. This blocks all user level customizations made from the ‘Customize the Ribbon’ page in the ‘Options’ property sheet. 
 -->
 `blockCustomizeDialog` 属性が true に設定されると、ArcGIS Pro の [オプション] から [リボンのカスタマイズ] オプションが削除されます。これにより、[オプション] の [リボンのカスタマイズ] ページから行ったユーザーレベルのカスタマイズがすべてブロックされます。
 
@@ -338,7 +338,7 @@ Default value: 0
 -->
 
 <!--
-The `securityLevel` attribute can be set with an integer value from 0 to 5 specifying the add-in security level. These levels are identical to the [BlockAddins](ArcGIS-Pro-Registry-Keys#blockaddins) add-in security levels that can be set in the registry.
+The `securityLevel` attribute can be set with an integer value from 0 to 5 specifying the add-in security level. These levels are identical to the [BlockAddins](ArcGIS-Pro-Registry-Keys#blockaddins) add-in security levels that can be set in the registry. 
 -->
 `securityLevel` 属性には、アドインのセキュリティレベルを示す 0～5 の整数値を設定できます。これらのレベルは、レジストリで設定できる [BlockAddins](ArcGIS-Pro-Registry-Keys#blockaddins) アドインのセキュリティレベルと同じです。
 
@@ -401,7 +401,7 @@ All configurations must implement a configuration manager class that derives fro
 すべての構成管理は、`ArcGIS.Desktop.Framework.Contracts.ConfigurationManager` から派生した設定マネージャクラスを実装する必要があります。ConfigurationManager コールバックはオプションです。ArcGIS Pro のアスペクトをオーバーライドしたいものだけをオーバーライドします。デフォルトでは、ArcGIS Pro 構成管理 テンプレートは、アプリケーション名、アイコン、スタートページ、スプラッシュ画面、およびページ コンテンツのコールバックについてデフォルトのオーバーライドを実装した ConfigurationManager クラスを生成します。
 
 <!--
-Configurations are instantiated very early on in the startup sequence of Pro. The active configuration is loaded before any other module (Core or otherwise). Many of the configuration callbacks are executed before the host WPF application has been constructed and the underlying window and background threads of ArcGIS Pro have been started. This means that implementing configurations imposes rigid constraints on developers when executing custom code in callbacks during the Pro startup sequence relevant to the underlying application state.
+Configurations are instantiated very early on in the startup sequence of Pro. The active configuration is loaded before any other module (Core or otherwise). Many of the configuration callbacks are executed before the host WPF application has been constructed and the underlying window and background threads of ArcGIS Pro have been started. This means that implementing configurations imposes rigid constraints on developers when executing custom code in callbacks during the Pro startup sequence relevant to the underlying application state. 
 -->
 構成管理は、Pro の起動シーケンスの非常に早い段階でインスタンス化されます。アクティブな構成管理は、他のモジュール (Coreまたはその他) よりも先にロードされます。構成管理コールバックの多くは、ホスト WPF アプリケーションが構築され、ArcGIS Pro の基となるウィンドウとバックグラウンド スレッドが開始される前に実行されます。つまり、構成管理を実装すると、アプリケーションの状態に関連する Pro 起動時のコールバックでカスタムコードを実行する際に、開発者に厳しい制約が課せられることになります。
 
@@ -648,7 +648,7 @@ Initializing begins with the `OnApplicationInitializing` callback. Initializing 
 初期化は `OnApplicationInitializing` コールバックで始まります。初期化することで、初めて Pro API にアクセスできるようになりますが、まだ制限があります。API では、`EsriHttpClient`、`ArcGISPortalManager`、`ArcGISPortal`を安全に呼び出すことができますが、それだけのことです。ポータルやオンラインにアクセスするためのコードを集約する便利な場所として、`OnApplicationInitializing`コールバックを使うことができます。例えば、構成管理がポータルのコンテンツやポータルの設定、ロールなどにアクセスして、今後の Pro セッションの構成管理に影響を与える必要がある場合です。
 
 <!--
-None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" or `QueuedTask` **must not** be used to wrap any portal calls related to sign in/sign out or this will hang the app. This is indicated in the summary comments for the relevant methods. For example, note the comment for `portal.SignIn()`.
+None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" or `QueuedTask` **must not** be used to wrap any portal calls related to sign in/sign out or this will hang the app. This is indicated in the summary comments for the relevant methods. For example, note the comment for `portal.SignIn()`. 
 -->
 Pro の他の機能は初期化中にはインスタンス化されず (この時点ではマップ、レイヤー、プロジェクトなどは存在しません)、親のWPF アプリケーションもまだありませんが、初期化中に作成され、`OnShowStartPage` コールバックの直後に表示されます。Pro のメインバックグラウンドスレッド"MCT" または `QueuedTask` は、サインイン/サインアウトに関連するポータル呼び出しをラップするために使用しないでください。このことは関連するメソッドの概要コメントに記載されています。例えば、`portal.SignIn()`のコメントに注目してください。
 
@@ -774,7 +774,7 @@ Failure to follow these constraints will crash the application.
  &#42;スタート ページは表示しても問題ありません。
 
 <!--
-&#42;A custom login UI or similar is appropriate as needed. Do not use Pro WPF resources.
+&#42;A custom login UI or similar is appropriate as needed. Do not use Pro WPF resources.  
 -->
  &#42;必要に応じて、カスタムログイン UI などが適切です。 Pro WPF リソースを使用しないでください。
 
@@ -794,7 +794,7 @@ Override this function to provide DAML in the form of an XML string at run-time.
 
 #### ApplicationName
 <!--
-Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown.
+Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown. 
 -->
 このプロパティをオーバーライドして、アプリケーションのタイトルバーの名前を指定します。ApplicationName は複数回呼び出せます。
 Note：3.0 では、タイトル文字列が存在する場合、アプリケーションのデフォルトはタイトルのみ表示されます。アプリケーション名は表示されません。
@@ -857,7 +857,7 @@ This callback gives the configuration a chance to perform its own license checki
 
 #### TitleBarText
 <!--
-Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened.
+Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened. 
 --> 
 
 このプロパティをオーバーライドして、アプリケーションのタイトルバーテキストを指定します。TitleBarTextは、アプリケーション タイトルバーのテキストを更新する必要があるたびに呼び出されます。TitleBarText は、スタートページが表示される前に (初めて) 呼び出されますが、プロジェクトが開かれるまで、アプリケーションのタイトルバーには実際にタイトルは表示されません。
@@ -922,14 +922,14 @@ Note: Your start page is _requested_ during Initializing and _shown_ in _Ready_.
 #### オプションのリセット  
 
 <!--
-Users can customize the appearance of the application via the (project) Options property page accessible from the Pro Backstage (use `<Configuration blockCustomizeDialog="false" ...>` to prevent ribbon customization). If users change the ribbon or Quick Access Toolbar, QAT, or reset customizations on the ribbon or QAT they have previously made (during the session on the options dialog) then the application re-initializes the ribbon and/or QAT resulting in your `OnApplicationInitializing`, `OnCreateDaml` and `OnUpdateDatabase` callbacks being called as well as the application name and icon. This allows your configuration to respond to customization changes made via the application UI once it is already up and running and re-apply any modifications, etc.
+Users can customize the appearance of the application via the (project) Options property page accessible from the Pro Backstage (use `<Configuration blockCustomizeDialog="false" ...>` to prevent ribbon customization). If users change the ribbon or Quick Access Toolbar, QAT, or reset customizations on the ribbon or QAT they have previously made (during the session on the options dialog) then the application re-initializes the ribbon and/or QAT resulting in your `OnApplicationInitializing`, `OnCreateDaml` and `OnUpdateDatabase` callbacks being called as well as the application name and icon. This allows your configuration to respond to customization changes made via the application UI once it is already up and running and re-apply any modifications, etc. 
 -->
 ユーザーは、Pro Backstage からアクセスできる(プロジェクトの) オプション プロパティ ページを使って、アプリケーションの外観をカスタマイズすることができます (リボンをカスタマイズしないようにするには、`<Configuration blockCustomizeDialog="false" ...>` を使用します)。ユーザーがリボンやクイックアクセスツールバー (QAT) を変更したり、以前に行ったリボンや QAT のカスタマイズをリセットしたりすると(セッション中にオプションダイアログで)、アプリケーションはリボンや QAT を再初期化し、`OnApplicationInitializing`、`OnCreateDaml`、`OnUpdateDatabase` のコールバックが呼び出され、アプリケーション名とアイコンが表示されます。これにより、すでに稼働しているアプリケーションの UI を介して行われたカスタマイズの変更に対応し、修正を再適用するなどの構成が可能になります。
 
 ### Ready
 
 <!--
-**Application State**
+**Application State**  
 -->
 **アプリケーションの状態**
 
@@ -957,12 +957,12 @@ Called after the application has fully initialized. This is called right after t
 #### OnCreateQuickAccessToolbar
 
 <!--
-Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework/#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run.
+Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework/#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run. 
 -->
 アプリケーションがスタートページを閉じて、セッションの最初のプロジェクトを開いているときに呼び出されます。OnCreateQuickAccessToolbar を使って、アプリケーション [クイックアクセスツールバー](ProConcepts-Framework/#quick-access-toolbar-qat) のデフォルトの設定を上書きします。OnCreateQuickAccessToolbar の目的は、QAT の初期設定を行うことです。Configuration Manager がコールバックを介して提供する QAT の構成管理は、初回の構成管理実行後に、アプリケーションによって `C:Users\\AppDataLocalESRI#{ApplicationName}Settings.xml` ファイルに永続化されます。
 
 <!--
-After the configuration has been run the first time, the Pro application _will use the persisted `{ApplicationName}Settings.xml` file for the QAT configuration for subsequent sessions running under your Configuration Manager (not its OnCreateQuickAccessToolbar callback even though it will still be called). Changes made to the QAT via the options dialog (by users) on the Pro backstage will be saved to _that_ settings file (so they can be re-applied the next time the Pro application is started under your Configuration Manager).
+After the configuration has been run the first time, the Pro application _will use the persisted `{ApplicationName}Settings.xml` file for the QAT configuration for subsequent sessions running under your Configuration Manager (not its OnCreateQuickAccessToolbar callback even though it will still be called). Changes made to the QAT via the options dialog (by users) on the Pro backstage will be saved to _that_ settings file (so they can be re-applied the next time the Pro application is started under your Configuration Manager). 
 -->
 構成管理が最初に実行された後、Pro アプリケーションは、構成管理マネージャーの下で実行される以降のセッションの QAT 構成管理に対して、永続化された `{ApplicationName}Settings.xml` ファイルを使用します(OnCreateQuickAccessToolbar コールバックは呼び出されますが、使用されません)。Pro のバックステージにあるオプションダイアログ (ユーザーによる) で QAT に加えられた変更は、その構成管理ファイルに保存されます (そのため、「Configuration Manager」で「Pro」アプリケーションを次回起動したときに、再度適用することができます)。
 

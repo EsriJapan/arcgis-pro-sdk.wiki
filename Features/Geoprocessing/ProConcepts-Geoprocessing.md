@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -299,7 +299,7 @@ return Geoprocessing.ExecuteToolAsync(tool_path, args);
 ```
 
 ### Executing a geoprocessing service
-First create an *.ags file in ArcGIS Pro, and pass the full path of the service. Use the GPThread execute flag as best practice.
+First create an *.ags file in ArcGIS Pro, and pass the full path of the service. Geoprocessing services published with Asynchronous Execution Mode must be run using the GPThread execution flag.
 ```csharp
 // pass the full path of the service
 string tool_path = @"C:\data\agsonline.ags\Network/ESRI_DriveTime_US\CreateDriveTimePolygons";
@@ -436,7 +436,39 @@ ArcGIS.Desktop.Core.Events.GPExecuteToolEvent.Subscribe(e =>
             });
 var t = await Geoprocessing.ExecuteToolAsync("management.GetCount", Core.Geoprocessing.Geoprocessing.MakeValueArray(@"c:\shape_file.shp"));
 ```
+## Get Geoprocessing Tool's attributes
 
+IGPItemInfo can be used to get a geoprocessing tool's attributes, such as name, description, tool type, toolbox name, full path, whether it is valid and whether it is system tool, etc. 
+
+```csharp
+//A button is created to a geoprocessing tool context menu, right click the gp tool and select the button will give you the gp tool info
+ var toolInfo = FrameworkApplication.ContextMenuDataContext as IGPItemInfo;
+ string name = toolInfo.ItemName;
+ string description = toolInfo.Description;
+ string toolType = toolInfo.ItemType;
+ string toolBoxName = toolInfo.GetContainerPath();
+ string fullPath = toolInfo.GetPhysicalPath();
+ bool isValid = toolInfo.IsValid;
+ bool isSystem = toolInfo.IsSystem;
+ string nl = Environment.NewLine;
+ MessageBox.Show($@"Type of toolInfo: {toolInfo.GetType()}{nl}"
+   + $@"name: {name}{nl}"
+   + $@"description: {description}{nl}"
+   + $@"toolType: {toolType}{nl}"
+   + $@"toolBoxName: {toolBoxName}{nl}"
+   + $@"fullPath: {fullPath}{nl}"         
+   + $@"isValid: {isValid}{nl}"
+   + $@"isSystem: {isSystem}{nl}");
+```
+In the .daml file, update the button to the gp context menu
+```csharp
+//The button refID "insertButton refID="GPToolRightClick_GPToolRightClick"" will be the button you created
+<updateModule refID="esri_geoprocessing_module">
+  <menus>
+    <updateMenu refID="esri_geoprocessing_SystemToolMenu">
+      <insertButton refID="GPToolRightClick_GPToolRightClick" placeWith="esri_geoprocessing_BatchTool" />
+    </updateMenu>
+```
 ## Running ArcPy Python from Pro Addin
 
 The test1.py script (in C:\scripts folder) runs a geoprocessing tool and returns messages as a string. In .NET, you can intercept that value and use it. This mechanism offers a way to implement workflows in a simpler, yet powerful ArcPy module's methods and functions, and use them in .NET.

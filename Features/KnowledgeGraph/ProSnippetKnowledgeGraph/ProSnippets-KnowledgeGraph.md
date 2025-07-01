@@ -4,8 +4,8 @@ Language:              C#
 Subject:               KnowledgeGraph  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -383,6 +383,11 @@ internal bool KnowledgeGraphHasDocumentType(KnowledgeGraph kg)
   //uncommon for there not to be a document type
   return !string.IsNullOrEmpty(
     GetDocumentEntityTypeName(kg.GetDataModel()));
+
+
+  // OR use the KnowledgeGraphPropertyInfo
+  var propInfo = kg.GetPropertyNameInfo();
+  return propInfo.SupportsDocuments;
 }
 ```
   
@@ -397,6 +402,19 @@ protected bool GetEntityIsDocument(KnowledgeGraphEntityValue entity,
   if (string.IsNullOrEmpty(documentNameType))
     return false;
   return entity.GetTypeName() == documentNameType;
+}
+
+```
+  
+### Get Whether KG Supports Documents using KnowledgeGraphPropertyInfo
+```cs
+internal void KnowledgeGraphDocuments(KnowledgeGraph kg)
+{
+  // use the KnowledgeGraphPropertyInfo
+  var propInfo = kg.GetPropertyNameInfo();
+  var supportsDocs = propInfo.SupportsDocuments;
+  var documentType = propInfo.DocumentTypeName;
+  var documentInfo = propInfo.DocumentPropertyInfo;
 }
 
 ```
@@ -494,6 +512,169 @@ QueuedTask.Run(() =>
   }
 });
 
+```
+  
+
+## KnowledgeGraph Investigations
+
+### Create an Investigation
+```cs
+var URL = @"https://acme.com/server/rest/services/Hosted/Acme_KG/KnowledgeGraphServer";
+
+QueuedTask.Run(() =>
+{
+  var investigation = KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation(URL, "myInvestigation");
+
+  
+});
+```
+  
+### Create and open an investigation pane
+```cs
+var URL = @"https://acme.com/server/rest/services/Hosted/Acme_KG/KnowledgeGraphServer";
+
+QueuedTask.Run(() =>
+{
+  var investigation = KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation(URL, "myInvestigation");
+
+  ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+});
+```
+  
+### Open an existing investigation
+```cs
+// open an existing investigation
+var investigationProjectItems = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>();
+var investigationProjectItem = investigationProjectItems.FirstOrDefault(ipi => ipi.Name.Equals("myInvestigation")); 
+await QueuedTask.Run(async () =>
+{
+  KnowledgeGraphInvestigation investigation = investigationProjectItem.GetInvestigation();
+  await ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+});
+```
+  
+### Get the Knowlege Graph Investigation container
+```cs
+var path = "KnowledgeGraph";
+
+// find the first container with the correct path (key)
+var invContainer = Project.Current.ProjectItemContainers.FirstOrDefault(c => c.Path == path);
+
+// or use the path/key directly
+
+```
+  
+### "Select an investigation in the catalog pane
+```cs
+var investigationContainer = Project.Current.GetProjectItemContainer("KnowledgeGraph");
+var item = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>().FirstOrDefault();
+
+//Select the fc
+if (item != null)
+{
+  var projectWindow = Project.GetCatalogPane();
+  await projectWindow.SelectItemAsync(item, true, true, investigationContainer);
+}
+```
+  
+
+## KnowledgeGraphInvestigationView
+
+### Get the active KnowledgeGraphInvestigationView, KnowledgeGraphInvestigation
+```cs
+// access the currently active knowledge graph investigation view
+KnowledgeGraphInvestigationView activeView = KnowledgeGraphInvestigationView.Active;
+KnowledgeGraphInvestigation investigation = activeView?.Investigation;
+if (investigation != null)
+{
+  // perform some action
+}
+```
+  
+### Activate an existing investigation view
+```cs
+//Confirm if investigation exists as a project item
+KnowledgeGraphInvestigationProjectItem investigationItem = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>().FirstOrDefault(
+                                                      item => item.Name.Equals("myInvestigation"));
+if (investigationItem != null)
+{
+  KnowledgeGraphInvestigation investigation = await QueuedTask.Run(() => investigationItem.GetInvestigation());
+
+  // see if a view is already open that references the same investigation
+  foreach (var investigationPane in ProApp.Panes.OfType<IKnowledgeGraphInvestigationPane>())
+  {
+    //if there is a match, activate the view
+    if (investigationPane.InvestigationView.Investigation == investigation)
+    {
+      (investigationPane as Pane).Activate();
+      return;
+    }
+  }
+}
+```
+  
+### Select entity, relationship types in an investigation view
+```cs
+// get the active investigation view
+var iv = KnowledgeGraphInvestigationView.Active;
+
+// clear any TOC selection
+iv.ClearTOCSelection();
+
+// select entities
+List<string> entities = new List<string>();
+entities.Add("Person");
+entities.Add("Org");
+iv.SelectEntities(entities);
+
+// or select relationships
+List<string> relationships = new List<string>();
+relationships.Add("HasEmployee");
+iv.SelectRelationships(relationships);
+
+// or select a combination
+List<string> namedObjectTypes =  new List<string>();
+namedObjectTypes.Add("Person");
+namedObjectTypes.Add("Org");
+namedObjectTypes.Add("HasEmployee");
+iv.SelectNamedObjectTypes(namedObjectTypes);
+```
+  
+### Select records in an investigation view
+```cs
+// get the active investigation view 
+var iv = KnowledgeGraphInvestigationView.Active;
+var serviceUri = iv.Investigation.ServiceUri;
+
+// build a dictionary of records
+var dict = new Dictionary<string, List<long>>();
+//Each entry consists of the type name and corresponding lists of ids
+dict.Add(first_entity, new List<long>() { 1, 5, 18, 36, 78 });
+
+//Create the id set...
+var idSet = KnowledgeGraphLayerIDSet.FromDictionary(new Uri(serviceUri), dict);
+
+// select the records on the investigation view
+iv.SetSelectedRecords(idSet, SelectionCombinationMethod.New);
+```
+  
+### Get Selected records and open in a new link chart
+```cs
+// get the active investigation view
+var iv = KnowledgeGraphInvestigationView.Active;
+
+QueuedTask.Run(() =>
+{
+  // get the investigation
+  var inv = iv.Investigation;
+
+  // get the set of selected records
+  var idSet = iv.GetSelectedRecords();
+
+  // view these records in a link chart
+  var map = MapFactory.Instance.CreateLinkChart("myLinkChart", new Uri(inv.ServiceUri), idSet);
+  ProApp.Panes.CreateMapPaneAsync(map);
+});
 ```
   
 
@@ -1740,6 +1921,29 @@ await QueuedTask.Run(() =>
 
 ```
   
+### PrSnippet Group: Non Spatial Data
+```cs
+```
+  
+### Non spatial data
+```cs
+await QueuedTask.Run(() =>
+{
+  // display non spatial data
+  MapView.Active.SetShowNonSpatialData(true);
+
+  // select the current set of non spatial data
+  var selNonSpatial = MapView.Active.SelectNonSpatialData();
+  
+  // perform some action
+
+  // select the current set of spatial data
+  var selSpatial = MapView.Active.SelectSpatialData();
+  
+  // perform some other action
+});
+```
+  
 
 ## Editing
 
@@ -2104,7 +2308,89 @@ await QueuedTask.Run(() =>
 
 ```
   
-### Create a Document Record
+### Create a Provenance Record 2
+```cs
+await QueuedTask.Run(() =>
+{
+
+  // check if provenance supported
+  var propInfo = kg.GetPropertyNameInfo();
+  if (!propInfo.SupportsProvenance)
+    return;
+
+  //Instantiate an operation for the Create
+  var edit_op = new EditOperation()
+  {
+    Name = "Create a new provenance record",
+    SelectNewFeatures = true
+  };
+
+  var provName = propInfo.ProvenanceTypeName;
+
+  //we will add a row to the provenance for person entity
+  var person_tbl = kg.OpenDataset<Table>("Person");
+
+  //Arbitrarily retrieve the first "person" row
+  var instance_id = Guid.Empty;
+  using (var rc = person_tbl.Search())
+  {
+    if (!rc.MoveNext())
+      return;
+    instance_id = rc.Current.GetGlobalID();//Get the global id
+  }
+
+  var originHandle = new RowHandle(person_tbl, instance_id);
+  var pd = new KnowledgeGraphProvenanceDescription(originHandle, "name", KnowledgeGraphSourceType.Document, "Annual Review 2024", "HR records", "Rock star");
+
+  //Create the provenance row
+  edit_op.Create(pd);
+  if (edit_op.Execute())
+  {
+    //TODO: Operation succeeded
+  }
+
+});
+
+```
+  
+### Create an Entity, a Document, a HasDocument and a Provenance record
+```cs
+await QueuedTask.Run(() =>
+{
+  //Instantiate an operation for the Create
+  var edit_op = new EditOperation()
+  {
+    Name = "Create a records",
+    SelectNewFeatures = true
+  };
+
+  // create the entity
+  var personToken = edit_op.Create(personLayer, personAtts);
+
+  // create the document
+  var kgDocDesc = new KnowledgeGraphDocumentDescription(@"D:\Data\BirthCertificate.jpg");
+  var docToken = edit_op.Create(docLayer, kgDocDesc);
+
+  // create RowHandles from the returned RowTokens
+  var personHandle = new RowHandle(personToken);
+  var docHandle = new RowHandle(docToken);
+
+  // create the "hasDocument" relationship
+  var rd = new KnowledgeGraphRelationshipDescription(personHandle, docHandle);
+  edit_op.Create(hasDocLayer, rd);
+
+  // create the provenance record for the person entity using the document entity
+  // provenance record is on the "name" field 
+  var pd = new KnowledgeGraphProvenanceDescription(personHandle, "name", docHandle, "", "comments");
+  edit_op.Create(pd);
+
+  // execute - create all the entities and relationship rows _together_
+  edit_op.Execute();
+});
+
+```
+  
+### Create a Document Record 1
 ```cs
 internal static string GetDocumentTypeName(KnowledgeGraphDataModel kg_dm)
 {
@@ -2225,6 +2511,94 @@ internal async void AddDocumentRecord()
   });
 }
 
+```
+  
+### Create a Document Record 2
+```cs
+internal async void AddDocumentRecord2()
+{
+
+  await QueuedTask.Run(() =>
+  {
+    using (var kg = GetKnowledgeGraph())
+    {
+
+      var propInfo = kg.GetPropertyNameInfo();
+      if (!propInfo.SupportsDocuments)
+        return false;
+
+      var edit_op = new EditOperation()
+      {
+        Name = "Create Document Example",
+        SelectNewFeatures = true
+      };
+
+      var doc_entity_name = propInfo.DocumentTypeName;
+      var hasdoc_rel_name = GetHasDocumentTypeName(kg.GetDataModel());
+
+      //Document can also be FeatureClass
+      var doc_tbl = kg.OpenDataset<Table>(doc_entity_name);
+      var doc_rel_tbl = kg.OpenDataset<Table>(hasdoc_rel_name);
+
+      //This is the document to be added...file, image, resource, etc.
+      var url = @"E:\Data\Temp\HelloWorld.txt";
+
+      // create the KnowledgeGraphDocumentDescription
+      var kgDocDesc = new KnowledgeGraphDocumentDescription(url);
+
+      // if there is a geometry use the following ctor
+      // var kgDocDesc = new KnowledgeGraphDocumentDescription(url, doc_location);
+
+      // if you have additional custom attributes 
+      //var customDocAtts = new Dictionary<string, object>();
+      //customDocAtts.Add("custom_attrib", "Foo");
+      //customDocAtts.Add("custom_attrib2", "Bar");
+      //var kgDocDesc = new KnowledgeGraphDocumentDescription(url, null, customDocAtts);
+
+      // add additional properties if required
+      kgDocDesc.Keywords = @"text,file,example";
+      
+      /// The Create method will auto-populate the Url, Name, FileExtension and contentType fields of the document row
+      /// from the path supplied.  
+      var rowToken = edit_op.Create(doc_tbl, kgDocDesc);
+
+      //Get the entity whose document this is...
+      var org_fc = kg.OpenDataset<FeatureClass>("Organization");
+      var qf = new QueryFilter()
+      {
+        WhereClause = "name = 'Acme'",
+        SubFields = "*"
+      };
+      var origin_org_id = Guid.Empty;
+      using (var rc = org_fc.Search(qf))
+      {
+        if (!rc.MoveNext())
+          return false;
+        origin_org_id = rc.Current.GetGlobalID();//For the relate
+      }
+
+      // set up the row handles
+      var originHandle = new RowHandle(org_fc, origin_org_id);    // entity
+      var destinationHandle = new RowHandle(rowToken);            // document
+
+      // create the KnowledgeGraphRelationshipDescription
+      var rd = new KnowledgeGraphRelationshipDescription(originHandle, destinationHandle);
+
+      // if you have additional custom attributes for the "HasDocument" relationship
+      //var customHasDocAtts = new Dictionary<string, object>();
+      //customHasDocAtts.Add("custom_attrib", "Foo");
+      //customHasDocAtts.Add("custom_attrib2", "Bar");
+      //var rd = new KnowledgeGraphRelationshipDescription(originHandle, destinationHandle, customHasDocAtts);
+
+      // create the relate record using the same edit operation
+      edit_op.Create(doc_rel_tbl, rd);
+
+      //Call execute to create all the entities and relationship rows _together_
+      return edit_op.Execute();
+    }
+    return false;
+  });
+}
 ```
   
 ### Modify an Entity and Relationship record

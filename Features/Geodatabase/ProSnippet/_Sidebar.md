@@ -135,6 +135,7 @@
 * [Creating an annotation feature class](ProSnippets-Geodatabase#creating-an-annotation-feature-class)<br>
 * [Creating a feature-linked annotation feature class](ProSnippets-Geodatabase#creating-a-feature-linked-annotation-feature-class)<br>
 * [Creating an annotation feature class inside feature dataset](ProSnippets-Geodatabase#creating-an-annotation-feature-class-inside-feature-dataset)<br>
+* [Creating  a dimension feature class](ProSnippets-Geodatabase#creating--a-dimension-feature-class)<br>
 * [Creating the memory geodatabase](ProSnippets-Geodatabase#creating-the-memory-geodatabase)<br>
 * [Spatial query filter with DE9-IM spatial relationships](ProSnippets-Geodatabase#spatial-query-filter-with-de9-im-spatial-relationships)<br>
 * [Check if table is versioned](ProSnippets-Geodatabase#check-if-table-is-versioned)<br>

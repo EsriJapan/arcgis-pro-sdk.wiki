@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -796,74 +796,74 @@ In the first set of examples, `considerTouch` can be true or false, and it won't
 
 * The cutter intersects the cuttee, creating a path that is to the left of it and another that is to to the right.
 
-| ![Cut1](https://github.com/user-attachments/assets/9fb2f5e4-5970-411d-a444-7e1d85d16535)  |
+| ![Cut1](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut1.jpg)  |
 |:-:|
 | Basic cut decision |
 
 * No undefined parts
 
-| ![Cut2](https://github.com/user-attachments/assets/76e99887-4c60-4da5-b95b-50bed9625ab8) |
+| ![Cut2](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut2.jpg) |
 |:-:|
 | Two left parts and one right part |
 
 * An undefined part exists because the cutter assigns conflicting left/right labels to the same cuttee segment.
 
-| ![Cut3](https://github.com/user-attachments/assets/c997c7e5-ea98-4237-944f-701d1c5e2fe7) |
+| ![Cut3](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut3.jpg) |
 |:-:|
 | A left part, a right part, and an undefined part |
 
 * Each cuttee part is treated separately, so two parts that don’t intersect the cutter are uncut even though they share a vertex with the right part.
 
-| ![Cut4](https://github.com/user-attachments/assets/53f3dcf4-d7ed-4fd6-9dcd-deeceded38ec) |
+| ![Cut4](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut4.jpg) |
 |:-:|
 | Three part cuttee that has two uncut parts in addition to the left and right parts |
 
 * As a result of treating parts separately, an intersecting segment could have different classifications if it belongs to different parts.
 
-| ![Cut5](https://github.com/user-attachments/assets/41d8eb44-e743-478f-8d66-4733d7d1b69d) |
+| ![Cut5](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut5.jpg) |
 |:-:|
 | Intersects with conflicting edge classifications |
 
 * Cutter parts that overlap in the same direction at an intersection behave as a single cutter segment.
 
-| ![Cut7](https://github.com/user-attachments/assets/a123b1b8-4a59-43cd-b8f2-8ae97078ea2d) |
+| ![Cut7](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut7.jpg) |
 |:-:|
 | Same segment duplicated |
 
 * Cutter parts that overlap in an anti-parallel way at a cuttee intersection assigns conflicting labels to cuttee and produce undefined parts.
 
-| ![Cut6](https://github.com/user-attachments/assets/d78fa3b8-a75e-4a54-bed2-51d1ddca585a) |
+| ![Cut6](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut6.jpg) |
 |:-:|
 | Same segment but start and end points are switched |
 
 * Cutters that overlap the cuttee or have an endpoint touch with the cuttee can produce different kinds of output, depending on what else happens to the cuttee. Here, an overlapping cutter is the only interaction with the cuttee and causes the adjacent cuttee segments to be classified as undefined. The overlapping segments themselves are always grouped with the right output part.
 
-| ![Cut10](https://github.com/user-attachments/assets/e7ae3d0a-b9aa-4f68-bf43-6bff2166e37f) |
+| ![Cut10](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut10.jpg) |
 |:-:|
 | Cutter only overlaps cuttee |
 
 * If additional information is available about what happens to a cuttee segment next to an overlap, that information is used.
 
-| ![Cut11](https://github.com/user-attachments/assets/113059d5-cced-433c-a259-d2a8b504b1f8) |
+| ![Cut11](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut11.jpg) |
 |:-:|
 | Cutter overlaps and crosses cuttee |
 
 * Overlapping segments are always put into the right part, so the conflicting classification caused by the non-overlapping parts of the cutter does not matter.
 
-| ![Cut12](https://github.com/user-attachments/assets/e6639cb4-1c5b-480e-9f97-7a816628f717) |
+| ![Cut12](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut12.jpg) |
 |:-:|
 | Cutter overlaps and has non-intersecting segments |  
 
 **The following examples show the behavior when considerTouch = true and the cuttee is a polyline.**
 * A cutter that ends in the interior of a cuttee still divides the cuttee into left and right parts, based on the cutter orientation. (moving towards the cuttee or away from it). Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut8](https://github.com/user-attachments/assets/49e23fd1-0c4b-4609-a3e2-6c0a41c1b107) |
+| ![Cut8](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut8.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
 * A cuttee that stays to one side of a cutter is split into parts but has the same label for both parts. Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut9](https://github.com/user-attachments/assets/a29a6e1b-689f-4f42-b2cc-a9cda9fe507c) |
+| ![Cut9](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut9.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
@@ -879,7 +879,7 @@ A simple geometry is one that is topologically correct so that it can be stored 
 * A non-empty geometry must have finite x- and y-coordinates to be simple. 
 * Assuming all x- and y-coordinates are finite:
   * A `MapPoint` is simple.
-  * A `Multipoint` such that the distance between all points is >= 2 * sqrt(2) * xy-tolerance of the spatial reference is simple.
+  * A `Multipoint` with no duplicate points is simple.
   * A `Polyline` with no degenerate segments is simple. Given a segment, if the HasZ property is false or the segment is a curve, then it is degenerate if its 2D-length is less than or equal to 2 *  xy-resolution of the spatial reference. If the HasZ property is true and the segment is a line segment, then it is degenerate if its 2D-length is less than or equal to 2 * xy-resolution and its 3D-length is less than or equal to the  z-tolerance of the spatial reference. 
 For a quick reference, think of a degenerate segment this way:
     * Not 3D and 2D-length <= 2 * xy-resolution

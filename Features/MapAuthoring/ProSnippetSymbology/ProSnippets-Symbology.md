@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -20,7 +20,7 @@ Visual Studio:         2022
 ### Markers placed at a 45 degree angle
 
  Create a line symbol with the markers placed at a 45 degree angle. <br/>
- ![LineSymbolAngleMarker](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-marker-angle.png)
+ ![LineSymbolAngleMarker](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-marker-angle.png)
  
 ```cs
 internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
@@ -61,7 +61,7 @@ internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
  1. A solid stroke that has dashes.
  1. A circle marker.
  1. A square marker.
- ![LineSymbolTwoMarkers](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
+ ![LineSymbolTwoMarkers](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 ```cs
 internal static Task<CIMLineSymbol> CreateLineDashTwoMarkersAync()
@@ -154,7 +154,7 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
  1. A solid stroke that has dashes.
  1. A circle marker.
  1. A square marker.
- ![LineSymbolTwoMarkers](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
+ ![LineSymbolTwoMarkers](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 ```cs
 internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
@@ -242,7 +242,7 @@ internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
  
  A mesh symbol is a CIMMeshSymbol object.  Define an array of CIMSymbolLayers which contains a CIMMaterialSymbol layer with the specified properties such as Color, etc.
  Assign this array of CIMSymbolLayers to the CIMMeshSymbol.
- ![MeshSymbolOrange](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
+ ![MeshSymbolOrange](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
  
 ```cs
 public static Task<CIMMeshSymbol> CreateMeshSymbolAsync()
@@ -269,7 +269,7 @@ public static Task<CIMMeshSymbol> CreateMeshSymbolAsync()
 ### Mesh procedural texture symbol
 
  Creates Mesh procedural symbol with various textures.
- ![MeshProceduralTexture](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-procedural-texture.png)
+ ![MeshProceduralTexture](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-procedural-texture.png)
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
 ```cs
 private static readonly string _rulePkgPath = @"C:\Data\RulePackages\MultipatchTextures.rpk";
@@ -300,7 +300,7 @@ public static Task<CIMMeshSymbol> CreateProceduralMeshSymbolAsync()
 ### Custom fill and outline
 
  Creates a point symbol with custom fill and outline
- ![PointSymbolMarker](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-fill-outline.png)
+ ![PointSymbolMarker](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-fill-outline.png)
  
 ```cs
 internal static Task<CIMPointSymbol> CreatePointSymbolAsync()
@@ -325,7 +325,7 @@ internal static Task<CIMPointSymbol> CreatePointSymbolAsync()
 ### Point Symbol from a font
 
  Create a point symbol from a character in a font file
- ![PointSymbolFont](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-marker.png)
+ ![PointSymbolFont](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-marker.png)
  
 ```cs
 internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
@@ -345,7 +345,7 @@ internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
 ### Diagonal cross hatch fill
 
  Create a polygon symbol with a diagonal cross hatch fill. <br/>
- ![PolygonSymbolDiagonalCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-diagonal-crosshatch.png)
+ ![PolygonSymbolDiagonalCrossHatch](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-diagonal-crosshatch.png)
  
 ```cs
 public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
@@ -388,7 +388,7 @@ public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
 ### Cross hatch
 
  Create a polygon symbol using the ConstructHatchFill method . <br/>
- ![PolygonSymbolDiagonalCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructHatchFill.png)
+ ![PolygonSymbolDiagonalCrossHatch](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructHatchFill.png)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreateHatchFillPolygonAsync()
@@ -411,7 +411,7 @@ private static Task<CIMPolygonSymbol> CreateHatchFillPolygonAsync()
 ### Dash dot fill
 
  Create a polygon symbol with a dash dot fill. <br/>
- ![PolygonSymbolDashDot](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-dash-dot.png)
+ ![PolygonSymbolDashDot](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-dash-dot.png)
  
 ```cs
 public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
@@ -452,7 +452,7 @@ public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
 ### Gradient color fill using CIMGradientFill
 
  Create a polygon symbol with a gradient color fill. <br/>
- ![PolygonSymbolGradientColor](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-gradient-color.png)
+ ![PolygonSymbolGradientColor](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-gradient-color.png)
  
  1. Create a solid colored stroke with 50% transparency
  1. Create a fill using gradient colors red through green
@@ -486,7 +486,7 @@ public static Task<CIMPolygonSymbol> CreateGradientFillAsync()
 ### Gradient fill between two colors
 
  Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill between two colors passed to the method. <br/>
- ![PolygonSymbolTwoColors](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolTwoColors.png)
+ ![PolygonSymbolTwoColors](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolTwoColors.png)
  
 ```cs
 public static Task<CIMPolygonSymbol> CreateGradientTwoColorsPolygonAsync()
@@ -508,7 +508,7 @@ public static Task<CIMPolygonSymbol> CreateGradientTwoColorsPolygonAsync()
 ### Gradient fill using Color ramp
 
  Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill using the specified color ramp. <br/>
- ![PolygonSymbolColorRamp](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolColorRamp.png)
+ ![PolygonSymbolColorRamp](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolColorRamp.png)
  
 ```cs
 public static Task<CIMPolygonSymbol> CreateGradientColorRampPolygonAsync()
@@ -535,7 +535,7 @@ public static Task<CIMPolygonSymbol> CreateGradientColorRampPolygonAsync()
 ### Picture fill
 
  Constructs a picture fill with the specified parameters.
- ![ConstructPictureFill](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructPictureFill.png)
+ ![ConstructPictureFill](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructPictureFill.png)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreatePictureFillPolygonAsync()
@@ -560,7 +560,7 @@ private static Task<CIMPolygonSymbol> CreatePictureFillPolygonAsync()
 ### Animation water
 
  Constructs a water fill of specific color, waterbody size and wave strength. This fill can be used on polygon feature classes in a Scene view only.
- ![ConstructWaterFill](https://github.com/Esri/arcgis-pro-sdk/blob/master/Images/waterAnimation.gif)
+ ![ConstructWaterFill](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/Images/waterAnimation.gif)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreateWaterFillPolygonAsync()
@@ -582,7 +582,7 @@ private static Task<CIMPolygonSymbol> CreateWaterFillPolygonAsync()
 ### Pen and Ink: Ripple
 
  Constructs a polygon symbol in the specified color representing a pen and ink ripple water fill. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonRipple.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonRipple.png)
+ ![polygonRipple.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonRipple.png)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreateRippleFillPolygonAsync()
@@ -599,7 +599,7 @@ private static Task<CIMPolygonSymbol> CreateRippleFillPolygonAsync()
 ### Pen and Ink: Stipple
 
  Constructs a polygon symbol in the specified color representing a pen and ink stipple effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonStipple.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonStipple.png)
+ ![polygonStipple.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonStipple.png)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreateStippleFillPolygonAsync()
@@ -616,7 +616,7 @@ private static Task<CIMPolygonSymbol> CreateStippleFillPolygonAsync()
 ### Pen and Ink: Cross Hatch
 
  Constructs a polygon symbol in the specified color representing a pen and ink cross hatch effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonPNHatch.png](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonPNHatch.png)
+ ![polygonPNHatch.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonPNHatch.png)
  
 ```cs
 private static Task<CIMPolygonSymbol> CreatePenInkCrossHatchFillPolygonAsync()
@@ -633,7 +633,7 @@ private static Task<CIMPolygonSymbol> CreatePenInkCrossHatchFillPolygonAsync()
 ### Procedural Symbol
 
  Create a procedural symbol that can be applied to a polygon building footprint layer
- ![ProceduralSymbol](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-procedural.png)
+ ![ProceduralSymbol](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-procedural.png)
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
 ```cs
 private static readonly string _rulePkgPath = @"C:\Data\RulePackages\Venice_2014.rpk";

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -16,7 +16,7 @@ If you want a refresher or need help on how to build an add-in, read [ProGuide: 
 
 **States and Conditions**
 
-ArcGIS Pro incorporates a mechanism for activating and deactivating customizations based on user defined conditions.  This binding between condition and customizations is provided using DAM and provides a simple way for expressing when various GUI elements such as ribbon tabs, dock panes, buttons and tools should and shouldn’t be enabled within the application. 
+ArcGIS Pro incorporates a mechanism for activating and deactivating customizations based on user defined conditions.  This binding between condition and customizations is provided using DAML and provides a simple way for expressing when various GUI elements such as ribbon tabs, dock panes, buttons and tools should and shouldn’t be enabled within the application. 
 
 **Condition**: Conditions are DAML *expressions* composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by DAML elements which permit the use of conditions; for instance, a custom ribbon tab can be caused to show up on the ribbon only when a map view is active, and hide when any other type of view is active.
 

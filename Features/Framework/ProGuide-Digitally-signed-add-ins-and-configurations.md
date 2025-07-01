@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -113,6 +113,44 @@ ArcGISSignAddIn.exe can be used to sign your add-in with a code signing certific
 
 Starting on June 1, 2023, trusted digital certificates issued by a Commercial Certification Authority (such as DigiCert, Thawte, or Geotrust) will require private keys for standard code signing certificates to be stored on hardware certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. Digital certificates issued by commercial certification authorities on HSMs or cloud HSMs can be imported into your computer's certificate store (the imported certificate will **_not_** contain the private key, that remains on the HSM). For example, if you have a certificate issued by DigiCert, you can use the DigiCert Certificate Utility to import a certificate from the HSM into your windows computer's certificate store. Imported digital certificates from HSMs are typically visible in the **Current User section of your machine's Windows Certificate Sore**. At this point, you will be able to run ArcGISSignAddIn.exe to sign your add-in. ArcGISSignAddIn.exe can be run in "UI Mode" or in "Command line Mode" to sign your add-ins using this certificate (or any other valid certificate in the computer's certificate store).
 
+**Important:**<br/>
+If your digital certificate's key is stored in a cloud based HSM such as AWS, Azure, or Google Vault, you must ensure that the associated digital certificate is imported into your computer's certificate store. Follow the instructions provided by your cloud vendor to import the certificate into your computer's certificate store and to link the key from the HSM to the certificate. Once the certificate is imported and linked to the key, you can use ArcGISSignAddIn.exe to sign your add-in.
+
+Here is an example workflow where the digital certificate's key file is stored on an AWS CloudHSM:
+* Install and configure the AWS CloudHSM client service. To work with a hardware security module (HSM) in your AWS CloudHSM cluster on Windows to sign your addins, you need the AWS CloudHSM client software for Windows. 
+* Import your digital certificate into your local machine or user certificate store. A recommended approach is to use [Microsoft's certutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil) command-line utility to install the certificate. For example, if your certificate is called AcmeInc.crt, here are the commands to use.
+```
+certutil -addstore "My" C:\Certs\AcmeInc.crt  
+```
+* Before you can use AWS CloudHSM keys with third-party tools, such as Esri's ArcGISSignAddIn.exe, you must import the key's metadata into the local certificate store and associate the metadata with a certificate. To import the key's metadata, use the import_key.exe utility which is included in CloudHSM version 3.0 and higher.  
+
+Set the following environment variable with the Crypto User and password:
+```
+n3fips_password=<CU USERNAME>:<CU PASSWORD>
+```
+Import the key from the HSM:
+```
+.\Import_key.exe -from HSM -privateKeyHandle XXXXXX -publicKeyHandle XXXXXX
+```
+Connect the key to your store:
+```
+certutil -repairstore my XXXXXXXX C:\tools\repair.txt
+```
+To verify that your store and key are linked:
+```
+certutil -store ca
+Note: Look for Digicert (if that is your cert provider) and Cavian (Cavium Key Storage Provider (KSP)).
+
+```
+
+* You are now ready to use ArcGISSignAddIn.exe in UI mode or command-line mode to sign your add-in with the certificate stored in your local machine or user certificate store.
+In the code snippet below, and .esriAddInX file is being signed by a certificate issued to "Acme, In". The "Issued To" value passed in to the /n command line is the substring "Acme".
+
+```
+"C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" <Full-Path-To-EsriAddinX-File>\AcmeAddin.esriAddinX /n:"Acme"
+```
+
+
 **ArcGISSignAddIn.exe: UI Mode** <br/>
 Double click the ArcGISSignAddIn.exe from the bin folder of your ArcGIS Pro installation location. This launches the wizard that will guide you through the process of code signing your add-in.
 
@@ -121,21 +159,23 @@ Double click the ArcGISSignAddIn.exe from the bin folder of your ArcGIS Pro inst
 * You may be prompted for a password to complete the signing process (if a login credential has not been cached)
 * Click Finish.
 
+**Note:** When launched in the UI mode, ArcGISSignAddIn.exe does not display the digital certificates stored in the your local machine store. The UI mode of ArcGISSignAddIn.exe will only display the digital certificates stored in the Current User store. This limitation will be addressed in the ArcGIS Pro 3.6 release. If you have digital certificates stored in your local machine store, you must use the command line mode of ArcGISSignAddIn.exe to sign your add-in with those certificates.  
+
 ![UI-Mode.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/UI-Mode.png)
 
 &#42;If you are using a certificate imported from an HSM, the HSM **must be connected to the physical machine** on which the signing is being performed to provide the necessary private key to complete the signing process. A cloud based HSM will perform in a similar fashion via a secure connection. To disable any password prompt, please refer to the instructions provided by your Digital Certificate vendor on how to cache user/pwd credentials**.
 
 **ArcGISSignAddIn.exe: Command line Mode** <br/>
-Use the ArcGISSignAddIn.exe `/n` command line parameter. Pass in the "Issued To" value of your certificate as seen in the Windows Certificate Store as the /n command line parameter value. This value can also be a substring of the entire "Issued To" value, however, if _multiple_ certificates share the same substring value chosen, then ArcGISSignAddIn.exe will use the first certificate in the store with a substring that matches the passed-in value. The "Issued To" value of your certificate can be found by viewing your certificate in the Certificate Manager Tool (certmgr.exe). You can reference _any_ certificate stored on your Windows Certificate Store, including a certificate imported from your Hardware Security Module (HSM).
+Use the ArcGISSignAddIn.exe `/n` command line parameter. Pass in the "Issued To" value of your certificate as seen in the Windows Certificate Store as the /n command line parameter value. This value can also be a substring of the entire "Issued To" value, however, if _multiple_ certificates share the same substring value chosen, then ArcGISSignAddIn.exe will use the first certificate in the store with a substring that matches the passed-in value. The "Issued To" value of your certificate can be found by viewing your certificate in the Certificate Manager Tool (certmgr.exe). You can reference _any_ certificate stored on your local machine and user Windows Certificate Store, including a certificate imported from your Hardware Security Module (HSM) or a cloud based HSM such as AWS and Azure vault.
 
 In the example below, the Issued To value of the certificate to be used for signing is "Environmental Systems Research Institute, Inc" in the Windows Certificate Store.
 
 ![IssuedTo.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/IssuedToValue.png)
 
-In the code snippet below, the Issued To value passed in to the /n command line is the substring "Environmental" .
+In the code snippet below, the Issued To value passed in to the /n command line is the substring "Acme" .
 
 ```
-"C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" <Full-Path-To-EsriAddinX-File>\AcmeAddin.esriAddinX /n:"Environmental"
+"C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" <Full-Path-To-EsriAddinX-File>\AcmeAddin.esriAddinX /n:"Acme"
 ```
 
 Same as when using ArcGISSignAddin.exe interactively, via its UI, you may be prompted to enter a password when you sign your add-in especially if the certificate was imported from an HSM. Also, same as in the interactive process, the HSM **must be connected to the physical machine** on which the signing is being performed to provide the necessary private key to complete the signing process and/or a cloud-based HSM would likewise need a secure connection to the machine. To disable the password prompt, please refer to the instructions provided by your Digital Certificate vendor for caching user/pwd credentials**.

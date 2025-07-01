@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -28,7 +28,10 @@ Often you need to include content and resources within your add-in. For example,
 In general, follow these guidelines:
 
 * To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g. a dockpane) content.
-* To use a custom image deployed in the addin, use build action **Resource** and its pack uri. Set the module autoLoad attribute to **true**.
+* To use a custom image deployed in the addin:
+  * use build action **Content** and the relative path to the image (i.e. Images\\_<image name\>_) 
+  * use build action **Resource** and its pack uri. Set the module autoLoad attribute to **true**.
+
 
 Each of these options is described further.
 
@@ -85,22 +88,37 @@ public class Dockpane1ViewModel : Dockpane, ... {
 ```
 
 #### Referencing Custom Images From Your Addin
-
-To add your own image content into the addin, use a Build Action of **Resource** and reference it, either in the Config.daml _or_ in custom UI content using a pack Uri (as before). Additionally, to use custom image content on the ribbon you must set the **insertModule** autoLoad attribute to **true** in your Config.daml* (the default is false for delay loading). The pack Uri will be referencing the custom image content deployed in the addin rather than a Pro image resource (as was the case in the previous section). 
-
-*autoLoad=true is only needed for use with custom image pack Uris in the Config.daml.
-
-In this example, assume the custom image "AddinDesktop32.png" has been added to an "Images" folder in the addin project. Its Build Action is "Resource" and the module `autoLoad` attribute is set to **true**. The pack Uri is being used for the `largeImage` attribute of a button on the Pro ribbon:
+To add your own image content into the addin, there are two approaches:
+ * Use a Build Action of **Content** and reference it using a relative path to the image
+ 
+     See [AddinContent](#addincontent) for more information on the **Content** build action
 
 
+    In this example, assume the custom images "AddinDesktopSmall.png" and "AddinDesktopLarge.png" have been added to an "Images" folder in the addin project. Their Build Action is `Content` and the module `autoLoad` attribute value doesn't impact the resulting behavior. The relative path in the .esriAddInX archive file is being used for the `smallImage` and the `largeImage` attribute of a button on the Pro ribbon:
+```XML
+<insertModule id="ProAppModule1_Module1" 
+ className="Module1" autoLoad="false" caption="Module1">
+
+<!-- Use a relative path uri on the relevant control DAML declaration -->
+<button id="ProAppModule1_Button1" caption="Button1" className="Button1" loadOnClick="true"
+  smallImage="Images/AddinDesktopSmall.png"
+  largeImage="Images/AddinDesktopLarge.png"/>
+```
+
+ * Use a Build Action of **Resource** and reference it, either in the Config.daml _or_ in custom UI content using a pack Uri (as before). Additionally, to use custom image content on the ribbon you must set the **insertModule** autoLoad attribute to **true** in your Config.daml* (the default is false for delay loading). The pack Uri will be referencing the custom image content deployed in the addin rather than a Pro image resource (as was the case in the previous section). 
+
+    *autoLoad=true* is only needed for use with custom image pack Uris in the Config.daml.
+
+    As the previous example, assume the custom images "AddinDesktopSmall.png" and "AddinDesktopLarge.png" have been added to an "Images" folder in the addin project. Their Build Action is `Resource` and the module `autoLoad` attribute is set to **true**. The pack Uri is being used for the `smallImage` and the `largeImage` attribute of a button on the Pro ribbon:
 ```XML
 <!-- in the Config.daml: note the autoLoad attribute is true  -->
-<insertModule id="ProModule_Module1" 
+<insertModule id="ProAppModule1_Module1" 
      className="Module1" autoLoad="true" caption="Module1">
 
 <!-- Use a pack uri on the relevant control DAML declaration -->
-<button id="ProModule_Button1" caption="Button1" className="Button1" loadOnClick="true"
-      largeImage="pack://application:,,,/Module1;component/Images/AddinDesktop32.png"/>
+<button id="ProAppModule1_Button1" caption="Button1" className="Button1" loadOnClick="true"
+      smallImage="pack://application:,,,/ProAppModule1;component/Images/AddinDesktopSmall.png"
+      largeImage="pack://application:,,,/ProAppModule1;component/Images/AddinDesktopLarge.png"/>
 
 ```
 
@@ -221,7 +239,7 @@ To locate the document content, get the path to the add-in assembly location at 
 
 Step 1: To get the location of your assembly use:
 ```C#
-string uri = System.Reflection.Assembly.GetExecutingAssembly().CodeBase;
+string uri = System.Reflection.Assembly.GetExecutingAssembly().Location;
 ```
 You can also use this handy function:
 ```C#
@@ -279,7 +297,8 @@ Note: use "Add as Link" to add a _link_ to a file in its original location rathe
 
  ![AddAsLink](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/AddAsLink2.png)
 
- 6. Set the Build Action for your content files to "Content".
+ 6. Set the **Build Action** for your content files to _Content_.
+    Set **Copy to Output Directory** to _Copy always_. 
 
 ![Toolbox Content](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/toolbox-after.png)
 

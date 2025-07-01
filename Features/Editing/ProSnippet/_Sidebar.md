@@ -28,6 +28,7 @@
 * [Edit Operation Rotate Features](ProSnippets-Editing#edit-operation-rotate-features)<br>
 * [Edit Operation Scale Features](ProSnippets-Editing#edit-operation-scale-features)<br>
 * [Edit Operation Split Features](ProSnippets-Editing#edit-operation-split-features)<br>
+* [Edit Operation: Transfer Attributes](ProSnippets-Editing#edit-operation-transfer-attributes)<br>
 * [Edit Operation Transform Features](ProSnippets-Editing#edit-operation-transform-features)<br>
 * [Edit Operation Rubbersheet Features](ProSnippets-Editing#edit-operation-rubbersheet-features)<br>
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
@@ -110,6 +111,7 @@
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Find table templates belonging to a standalone table](ProSnippets-Editing#find-table-templates-belonging-to-a-standalone-table)<br>
 * [Current template](ProSnippets-Editing#current-template)<br>
+* [Trigger template editing tool](ProSnippets-Editing#trigger-template-editing-tool)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
@@ -139,7 +141,7 @@
 * [Get map topology properties](ProSnippets-Editing#get-map-topology-properties)<br>
 * [Get geodatabase topology properties by name](ProSnippets-Editing#get-geodatabase-topology-properties-by-name)<br>
 * [Set Map Topology as the current topology](ProSnippets-Editing#set-map-topology-as-the-current-topology)<br>
-* [Set 'No Tpology' as the current topology](ProSnippets-Editing#set-no-tpology-as-the-current-topology)<br>
+* [Set 'No Topology' as the current topology](ProSnippets-Editing#set-no-topology-as-the-current-topology)<br>
 * [Set the current topology by name](ProSnippets-Editing#set-the-current-topology-by-name)<br>
 * [Set the current topology by topologyProperties](ProSnippets-Editing#set-the-current-topology-by-topologyproperties)<br>
 

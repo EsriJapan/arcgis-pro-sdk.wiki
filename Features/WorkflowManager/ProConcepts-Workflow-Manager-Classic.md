@@ -1,3 +1,6 @@
+### ArcGIS Workflow Manager (Classic) has been deprecated
+[Learn more about the deprecation of ArcGIS Workflow Manager (Classic)](https://support.esri.com/en-us/knowledge-base/arcgis-workflow-manager-classic-deprecation-000031190)
+
 The ArcGIS.Desktop.Workflow namespace provides access to classes and members that allow you to: 
 * Establish and manage a Workflow Manager database connection
 * Create jobs and configure their properties
@@ -11,8 +14,8 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->

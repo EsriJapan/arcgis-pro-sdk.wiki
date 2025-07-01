@@ -24,9 +24,26 @@
 * [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
 * [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
 * [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
+* [Get Whether KG Supports Documents using KnowledgeGraphPropertyInfo](ProSnippets-KnowledgeGraph#get-whether-kg-supports-documents-using-knowledgegraphpropertyinfo)<br>
 * [Check Whether A Graph Type has a Spatial Property](ProSnippets-KnowledgeGraph#check-whether-a-graph-type-has-a-spatial-property)<br>
 * [Get KnowledgeGraph Relationship Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-relationship-types)<br>
 * [Get All KnowledgeGraph Graph Types](ProSnippets-KnowledgeGraph#get-all-knowledgegraph-graph-types)<br>
+
+#### [KnowledgeGraph Investigations](ProSnippets-KnowledgeGraph#knowledgegraph-investigations)
+
+* [Create an Investigation](ProSnippets-KnowledgeGraph#create-an-investigation)<br>
+* [Create and open an investigation pane](ProSnippets-KnowledgeGraph#create-and-open-an-investigation-pane)<br>
+* [Open an existing investigation](ProSnippets-KnowledgeGraph#open-an-existing-investigation)<br>
+* [Get the Knowlege Graph Investigation container](ProSnippets-KnowledgeGraph#get-the-knowlege-graph-investigation-container)<br>
+* ["Select an investigation in the catalog pane](ProSnippets-KnowledgeGraph#select-an-investigation-in-the-catalog-pane)<br>
+
+#### [KnowledgeGraphInvestigationView](ProSnippets-KnowledgeGraph#knowledgegraphinvestigationview)
+
+* [Get the active KnowledgeGraphInvestigationView, KnowledgeGraphInvestigation](ProSnippets-KnowledgeGraph#get-the-active-knowledgegraphinvestigationview-knowledgegraphinvestigation)<br>
+* [Activate an existing investigation view](ProSnippets-KnowledgeGraph#activate-an-existing-investigation-view)<br>
+* [Select entity, relationship types in an investigation view](ProSnippets-KnowledgeGraph#select-entity-relationship-types-in-an-investigation-view)<br>
+* [Select records in an investigation view](ProSnippets-KnowledgeGraph#select-records-in-an-investigation-view)<br>
+* [Get Selected records and open in a new link chart](ProSnippets-KnowledgeGraph#get-selected-records-and-open-in-a-new-link-chart)<br>
 
 #### [KnowledgeGraphLayer Creation with Maps](ProSnippets-KnowledgeGraph#knowledgegraphlayer-creation-with-maps)
 
@@ -85,6 +102,8 @@
 * [Select the records that are Root Node](ProSnippets-KnowledgeGraph#select-the-records-that-are-root-node)<br>
 * [Define and select a set of records as Root Nodes](ProSnippets-KnowledgeGraph#define-and-select-a-set-of-records-as-root-nodes)<br>
 * [Clear Root Nodes](ProSnippets-KnowledgeGraph#clear-root-nodes)<br>
+* [PrSnippet Group: Non Spatial Data](ProSnippets-KnowledgeGraph#prsnippet-group-non-spatial-data)<br>
+* [Non spatial data](ProSnippets-KnowledgeGraph#non-spatial-data)<br>
 
 #### [Editing](ProSnippets-KnowledgeGraph#editing)
 
@@ -94,7 +113,10 @@
 * [Create a new Relationship and New Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-1)<br>
 * [Create a new Relationship and New Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-2)<br>
 * [Create a Provenance Record](ProSnippets-KnowledgeGraph#create-a-provenance-record)<br>
-* [Create a Document Record](ProSnippets-KnowledgeGraph#create-a-document-record)<br>
+* [Create a Provenance Record 2](ProSnippets-KnowledgeGraph#create-a-provenance-record-2)<br>
+* [Create an Entity, a Document, a HasDocument and a Provenance record](ProSnippets-KnowledgeGraph#create-an-entity-a-document-a-hasdocument-and-a-provenance-record)<br>
+* [Create a Document Record 1](ProSnippets-KnowledgeGraph#create-a-document-record-1)<br>
+* [Create a Document Record 2](ProSnippets-KnowledgeGraph#create-a-document-record-2)<br>
 * [Modify an Entity and Relationship record](ProSnippets-KnowledgeGraph#modify-an-entity-and-relationship-record)<br>
 * [Delete an Entity record](ProSnippets-KnowledgeGraph#delete-an-entity-record)<br>
 * [Delete a Relationship record 1](ProSnippets-KnowledgeGraph#delete-a-relationship-record-1)<br>

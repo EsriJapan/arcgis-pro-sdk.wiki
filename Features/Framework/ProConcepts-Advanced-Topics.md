@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          10/06/2024 
-ArcGIS Pro:    3.4  
+Date:          04/25/2025 
+ArcGIS Pro:    3.5  
 Visual Studio: 2022 
 ```
 
@@ -27,6 +27,7 @@ This guide contains advanced concepts regarding ArcGIS Add-ins and Configuration
 * [Configuration loading scheme](#configurations-loading-scheme)
 * [ArcGIS Pro Assembly references in your project](#arcgis-pro-assembly-references-in-your-project)
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
+  * [Side by Side Loading to Resolve Addin Dependencies](#side-by-side-loading-to-resolve-addin-dependencies)
 * [Obfuscation](#obfuscation)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 * [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
@@ -101,7 +102,7 @@ An add-in was created with a desktopVersion=`2.8.xxxx` (build number is ignored 
 Consult the [ProConcepts 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide) if you need to migrate your 2.x add-in or configuration to 3.0.
 
 **version**  
-`version` is the version of the add-in or configuration and is metadata provided to the add-in or configuration author for their own use. It should be edited by hand as necessary. 
+`version` is the version of the add-in or configuration and is metadata provided to the add-in or configuration author for their own use. It should be edited by hand as necessary or see the [ProGuide: How to Increment Addin Version Number](ProGuide-‐-How-to-Increment-Addin-Version-Number) on how to automate that change.
 
 If multiple versions of the **same** Add-in are installed on the **same** machine (eg in different well-known folders) then the latest add-in version is the version that will be loaded _[[regardless]]_ of the order in which the well-known folders and default user folder are processed. Version comparison is evaluated for `Major.Minor.Build.Revision` components. The order or precedence being from left (Major version component - highest precedence) to right (Revision version component - lowest precedence).
 
@@ -257,6 +258,17 @@ Each archive's Install content is copied to a subfolder within the AssemblyCache
 The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro\AssemblyCache` folder but is hidden by default (within Windows Explorer). Change your folder view settings to see the `AssemblyCache` directory (uncheck 'Hide protected operating system files' in Folder Options).  Note: plugins are deployed to a versioned ArcGIS Pro assembly cache folder. So, for example, at ArcGIS Pro 3.0, plugin assemblies would be copied to `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro3.0\AssemblyCache`, at 3.1 `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro3.1\AssemblyCache`, and so forth.
 
 **.NET does not support the GAC. The GAC is supported for .NET Framework applications only.
+
+#### Side by Side Loading to Resolve Addin Dependencies
+
+Starting at 3.5, addins and configurations will be loaded into their own assembly load context. Each assembly load context can load it's own version of an assembly allowing addins to each load their own version of addin assembly dependencies (to avoid conflicts), something that is not currently possible at 3.4 and earlier. More information on assembly load contexts can be found here: [Microsoft Learn - About System.Runtime.Loader.AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext).
+
+At 3.5, addins and configurations **must set a registry key** to be loaded into their own context. The default behavior, at 3.5, without the registry key being set or set to 0, will be to continue to use the `AssemblyLoadContext.Default` for addins and their dependencies. To opt-in for the independent AssemblyLoadContext behavior, set either the:
+
+ `HKLM\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD) or 
+ `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
+
+At 3.6, the registry key requirement will be removed and addins and configurations will load into an independent assembly load context as the default behavior.
 
 ### Obfuscation
 

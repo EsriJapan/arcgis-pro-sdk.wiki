@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -308,6 +308,8 @@ Results from the analysis are returned in a [LineOfSightResult](https://pro.arcg
 You can visualize the geometry results in your map by adding them to the overlay or saving them into feature classes depending on your use case. 
 
 ![LineOfSight.png](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/3DAnalyst/GetLineOfSight/Screenshots/LineOfSightAndObstructionPoint.png)
+
+At ArcGISPro 3.5, an additional property was added to the `LineOfSightParams` object; the [ObstructionsMultipatchFeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32402.html) property.  This property allows you to specify a multipatch feature class that defines additional obstructing features to be incorporated into the Line of Sight analysis. 
 
 A complete sample that illustrates the line of sight functionality is available in the arcgis-pro-sdk-community-samples repository. [Get Line Of Sight Sample.](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/3DAnalyst/GetLineOfSight)  Here is a snippet showing how to execute a line of sight analysis for an observer and target point: 
 

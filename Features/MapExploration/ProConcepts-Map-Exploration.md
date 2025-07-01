@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -61,7 +61,7 @@ In some cases, you may want to provide a tool that allows the user to interactiv
 
 ### Link Chart views
 
-Starting at ArcGIS Pro 3.3, a new type of map, the "link chart" or "link chart map" is added to the public api. Link charts are displayed on link chart views. Link chart views use the `MapView` class same as 2d and 3d map and scene views. Link chart maps are accessed off the `MapView.Active.Map` application context same as any other map type if a link chart is the current active view. To determine if a given `MapView` is for a link chart or not, use the [MapView.IsLinkChartView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22925.html) property.
+Starting at ArcGIS Pro 3.3, a new type of map, the "link chart" or "link chart map" is added to the public API. Link charts are displayed on link chart views. Link chart views use the `MapView` class; same as 2d and 3d map and scene views. Link chart maps are accessed off the `MapView.Active.Map` application context same as any other map type if a link chart is the current active view. To determine if a given `MapView` is for a link chart or not, use the [MapView.IsLinkChartView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22925.html) property.
 
 ```cs
   //Check the active view...
@@ -335,7 +335,7 @@ As mentioned before, the table view can contain data that is either within the m
 
 The table pane is represented by the following API interfaces; [ITablePane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18695.html), [ITablePaneEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11191.html) and [IExternalTablePane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11165.html) depending upon the data hosted in the view. 
 
-ITablePaneEx and IExternalTablePane were introduced at 3.1, ITablePane was an existing interface which provided a few customization methods.  Developers should use the ITablePaneEx and IExternalTablePane interfaces to obtain the TableView for access to the full set of table view capabilities. 
+`ITablePaneEx` and `IExternalTablePane` were introduced at 3.1, `ITablePane` was an existing interface which provided a few customization methods.  Developers should use the `ITablePaneEx` and `IExternalTablePane` interfaces to obtain the TableView for access to the full set of table view capabilities. 
 
 ```cs
    // find all the table panes (table panes hosting map data)
@@ -382,7 +382,7 @@ ITablePaneEx and IExternalTablePane were introduced at 3.1, ITablePane was an ex
 [ArcGIS.Desktop.Mapping.MapTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9984.html) is an abstract base class that provides a basic implementation of `ArcGIS.Desktop.Framework.Contracts.Tool` and represents a tool command used to perform interactive operations on a [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html). It provides virtual methods that can be overridden to perform actions when keyboard and mouse events occur in the map view. It also provides properties that can be set to configure the behavior of the tool, as well as methods that wrap common functions when interacting with the view. This base class will be used to create tools to interactively identify and select features in the view as well as when creating custom construction and editing tools. 
 
 ### Declaring a Map Tool
-Map tools are added to the `<controls>` section of the add-in Config.daml. Same as buttons, map tools should be referenced within the groups that will contain them and the groups are, themselves, referenced within the individual tabs on which they should be shown. They have a corresponding code behind file which contains the map tool "class" implementation and it should also be referenced in the tool daml. For example:
+Map tools are added to the `<controls>` section of the add-in Config.daml. Same as buttons, map tools should be referenced within the groups that will contain them and the groups are, themselves, referenced within the individual tabs on which they should be shown. They have a corresponding code file which contains the map tool "class" implementation and it should also be referenced in the tool daml. For example:
 
 ```xml
 <modules>
@@ -405,7 +405,7 @@ Map tools are added to the `<controls>` section of the add-in Config.daml. Same 
   </modules>
 ```
 
-This is the map tool code behind:
+This is the map tool code:
 
 ```c#
 ///<summary>MapTool1 derives from the class. Note: MapTool1 is referenced in the className attribute of
@@ -420,7 +420,7 @@ internal class MapTool1 : MapTool
 }
 ```
 
-The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of the daml and code behind class file definition required to create a basic map tool. Simply run the Pro SDK map tool template to auto-generate the tool daml and class file definition.
+The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of the daml and code class file definition required to create a basic map tool. Simply run the Pro SDK map tool template to auto-generate the tool daml and class file definition.
 
 ![3MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3MapTool.png "Add MapTool Item")
 

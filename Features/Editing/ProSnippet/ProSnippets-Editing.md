@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -612,6 +612,44 @@ if (!splitFeatures.IsEmpty)
 //or use async flavor
 //await splitAtPointsFeatures.ExecuteAsync();
 
+```
+  
+### Edit Operation: Transfer Attributes
+```cs
+var transferAttributes = new EditOperation() { Name = "Transfer Attributes" };
+
+// transfer attributes using the stored field mapping
+transferAttributes.TransferAttributes(featureLayer, oid, destinationLayer, targetOID);
+
+// OR transfer attributes using an auto-match on the attributes
+transferAttributes.TransferAttributes(featureLayer, oid, destinationLayer, targetOID, "");
+
+// OR transfer attributes using a specified set of field mappings
+//  dictionary key is the field name in the destination layer, dictionary value is the field name in the source layer
+var fldMapping = new Dictionary<string, string>();
+fldMapping.Add("NAME", "SURNAME");
+fldMapping.Add("ADDRESS", "ADDRESS");
+transferAttributes.TransferAttributes(featureLayer, oid, destinationLayer, targetOID, fldMapping);
+
+// OR transfer attributes using a custom field mapping expression
+string expression = "return {\r\n  " +
+    "\"ADDRESS\" : $sourceFeature['ADDRESS'],\r\n  " +
+    "\"IMAGE\" : $sourceFeature['IMAGE'],\r\n  + " +
+    "\"PRECINCT\" : $sourceFeature['PRECINCT'],\r\n  " +
+    "\"WEBSITE\" : $sourceFeature['WEBSITE'],\r\n  " +
+    "\"ZIP\" : $sourceFeature['ZIP']\r\n " +
+    "}";
+transferAttributes.TransferAttributes(featureLayer, oid, destinationLayer, targetOID, expression);
+
+//Execute to execute the operation
+//Must be called within QueuedTask.Run
+if (!transferAttributes.IsEmpty)
+{
+  var result = transferAttributes.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
+}
+
+//or use async flavor
+//await transferAttributes.ExecuteAsync();
 ```
   
 ### Edit Operation Transform Features
@@ -2102,6 +2140,22 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 EditingTemplate template = EditingTemplate.Current;
 ```
   
+### Trigger template editing tool
+```cs
+// DAML ID of the tool to activate - for example "esri_editing_SketchTwoPointLineTool" Pro Tool or a custom tool
+string _editToolname = "esri_editing_SketchTwoPointLineTool";
+
+// Get the first template - alternatively get a specific template
+var template = templates.First();
+
+// Confirm the tool is available in the template
+if (template.ToolIDs.FirstOrDefault(_editToolname) == null)
+  return;
+
+// Activate the tool
+template.ActivateToolAsync(_editToolname);
+```
+  
 ### Change Default Edit tool for a template
 ```cs
 public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer flayer,
@@ -2639,7 +2693,7 @@ if (map.CanSetMapTopology())
 }
 ```
   
-### Set 'No Tpology' as the current topology
+### Set 'No Topology' as the current topology
 ```cs
 if (map.CanClearTopology())
 {

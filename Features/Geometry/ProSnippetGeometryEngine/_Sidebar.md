@@ -65,7 +65,7 @@
 * [Set all the M-values to NaN - DropMs](ProSnippets-GeometryEngine#set-all-the-m-values-to-nan---dropms)<br>
 * [Extrapolate M-values based on a range defined by part and vertex indices - ExtrapolateMs](ProSnippets-GeometryEngine#extrapolate-m-values-based-on-a-range-defined-by-part-and-vertex-indices---extrapolatems)<br>
 * [Get a list of distances along the multipart at points with the specified M-value - GetDistancesAtM](ProSnippets-GeometryEngine#get-a-list-of-distances-along-the-multipart-at-points-with-the-specified-m-value---getdistancesatm)<br>
-* [Get a polyline and other details corresponding to the subcurve(s) between the specified M-values - GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values---getsubcurvebetweenmsex)<br>
+* [Get a polyline and other details corresponding to the subcurves between the specified M-values GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values-getsubcurvebetweenmsex)<br>
 * [Get a combination of monotonicity values that describes all trends in the M-values over the length of the multipart - GetMMonotonicity](ProSnippets-GeometryEngine#get-a-combination-of-monotonicity-values-that-describes-all-trends-in-the-m-values-over-the-length-of-the-multipart---getmmonotonicity)<br>
 * [Generates M-values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
 * [Determine if all the M-values are numbers - IsMSimple](ProSnippets-GeometryEngine#determine-if-all-the-m-values-are-numbers---ismsimple)<br>
@@ -114,6 +114,7 @@
 * [Simplify a polyline with intersections, overlaps](ProSnippets-GeometryEngine#simplify-a-polyline-with-intersections-overlaps)<br>
 * [SimplifyOgc](ProSnippets-GeometryEngine#simplifyogc)<br>
 * [Slice a Polygon into equal parts](ProSnippets-GeometryEngine#slice-a-polygon-into-equal-parts)<br>
+* [Smooth a multipart](ProSnippets-GeometryEngine#smooth-a-multipart)<br>
 * [Split multipart at point](ProSnippets-GeometryEngine#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-GeometryEngine#polygon-touches-another-polygon)<br>
 * [Transform2D](ProSnippets-GeometryEngine#transform2d)<br>
@@ -122,5 +123,6 @@
 * [Union two Polygons](ProSnippets-GeometryEngine#union-two-polygons)<br>
 * [Union many Polylines](ProSnippets-GeometryEngine#union-many-polylines)<br>
 * [Union many Polygons](ProSnippets-GeometryEngine#union-many-polygons)<br>
+* [Generalize a multipart - Weed](ProSnippets-GeometryEngine#generalize-a-multipart---weed)<br>
 * [MapPoints, Polylines, Polygons within Polygon](ProSnippets-GeometryEngine#mappoints-polylines-polygons-within-polygon)<br>
 

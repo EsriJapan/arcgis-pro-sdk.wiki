@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -98,6 +98,26 @@ string projectPath = Project.Current.URI;
 ### Get the project's default gdb path
 ```cs
 var projGDBPath = Project.Current.DefaultGeodatabasePath;
+```
+  
+### Change the Project's default gdb path
+```cs
+string newGDDItemPath = @"C:\path\ArcGIS\Project\NewLocation.gdb";
+string oldGDBItemPath = @"C:\Path\Project\OldLocation.gdb";
+
+//Create a new GDB item and add it to the project
+var newGDBItem = ItemFactory.Instance.Create(newGDDItemPath) as IProjectItem;
+if (newGDBItem == null)
+  return;
+var success = Project.Current.AddItem(newGDBItem);
+//make the newly added GDB item the default
+if (success)
+  Project.Current.SetDefaultGeoDatabasePath(newGDDItemPath);
+//Now remove the old item
+var oldGDBItem = Project.Current.GetItems<Item>().FirstOrDefault(i => i.Path == oldGDBItemPath) as IProjectItem;
+if (oldGDBItem == null)
+  return;
+var removeSuccess = Project.Current.RemoveItem(oldGDBItem);
 ```
   
 ### Save project
@@ -525,6 +545,207 @@ var mapItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.N
 //Map only occurs under "Maps" so the container need not be specified
 projectWindow.SelectItemAsync(mapItem, true, false, null);
 
+```
+  
+
+## Portal Projects
+
+### Workflow to open an ArcGIS Pro project
+```cs
+// A portal project path looks like this:
+//@"https://<ServerName>.<Domain>.com/portal/sharing/rest/content/items/1a434faebbe7424d9982f57d00223baa";
+//A local project path looks like this:
+//@"C:\Users\<UserName>\Documents\ArcGIS\Projects\MyProject\MyProject.aprx";
+
+//Check if the project can be opened
+if (Project.CanOpen(projectPath, out docVer))
+{
+  //Open the project
+  await Project.OpenAsync(projectPath);
+}
+else //The project cannot be opened
+{
+  //One possible reason: If the project is a portal project, the active portal must match the portal of the project
+  //Check if this is a portal project
+  bool isPortalProject = Uri.TryCreate(projectPath, UriKind.Absolute, out Uri uriResult)
+       && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+
+  if (isPortalProject)
+  {
+    //Parse the project path to get the portal
+    var uri = new Uri(projectPath);
+    var portalUrlOfProjectToOpen = $"{uri.Scheme}://{uri.Host}/portal/";
+
+    //Get the current active portal
+    var activePortal = ArcGIS.Desktop.Core.ArcGISPortalManager.Current.GetActivePortal();
+    //Compare to see if the active Portal is the same as the portal of the project
+    bool isSamePortal = (activePortal != null && activePortal.PortalUri.ToString() == portalUrlOfProjectToOpen);
+    if (!isSamePortal) //not the same. 
+    {
+      //Set new active portal to be the portal of the project
+      //Find the portal to sign in with using its Uri...
+      var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(portalUrlOfProjectToOpen, UriKind.Absolute));
+      await QueuedTask.Run(() => {
+        if (!projectPortal.IsSignedOn())
+        {
+          //Calling "SignIn" will trigger the OAuth popup if your credentials are
+          //not cached (eg from a previous sign in in the session)
+          if (projectPortal.SignIn().success)
+          {
+            //Set this portal as my active portal
+            ArcGISPortalManager.Current.SetActivePortal(projectPortal);
+            return;
+          }
+        }
+        //Set this portal as my active portal
+        ArcGISPortalManager.Current.SetActivePortal(projectPortal);
+      });
+      //Now try opening the project again
+      if (Project.CanOpen(projectPath, out docVer))
+      {
+        await Project.OpenAsync(projectPath);
+      }
+      else
+      {
+        System.Diagnostics.Debug.WriteLine("The project cannot be opened.");
+      }
+    }
+    else //The portals are the same. So the problem could be something else - permissions, portal is down?
+    {
+      System.Diagnostics.Debug.WriteLine("The project cannot be opened.");
+    }
+  }
+  else //Project is on disk and cannot be opened. 
+  {
+    System.Diagnostics.Debug.WriteLine("The project cannot be opened.");
+  }
+}
+```
+  
+### Determine if the project is a portal project from a project's path
+```cs
+// A portal project path looks like this:
+//@"https://<ServerName>.<Domain>.com/portal/sharing/rest/content/items/1a434faebbe7424d9982f57d00223baa";
+//A local project path looks like this:
+//@"C:\Users\<UserName>\Documents\ArcGIS\Projects\MyProject\MyProject.aprx";
+bool isPortalProject = Uri.TryCreate(projectPath, UriKind.Absolute, out Uri uriResult)
+     && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+
+if (isPortalProject)
+{
+  System.Diagnostics.Debug.WriteLine("This is a portal project");
+}
+else
+{
+  System.Diagnostics.Debug.WriteLine("This is not a portal project");
+}
+```
+  
+### Determine if the project is a portal project from a project object
+```cs
+var isPortalProject2 = Project.Current.IsPortalProject;
+```
+  
+### Get the portal from a portal project's path
+```cs
+// A portal project path looks like this:
+//@"https://<ServerName>.<Domain>.com/portal/sharing/rest/content/items/1a434faebbe7424d9982f57d00223baa";
+//A local project path looks like this:
+//@"C:\Users\<UserName>\Documents\ArcGIS\Projects\MyProject\MyProject.aprx";
+
+//Check if the project is a portal project
+bool isPortalProject = Uri.TryCreate(projectPath, UriKind.Absolute, out Uri uriResult)
+     && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+if (isPortalProject)
+{
+  //Parse the project path to get the portal
+  var uri = new Uri(projectPath);
+  var fullUri = $"{uri.Scheme}://{uri.Host}/portal/";
+  System.Diagnostics.Debug.WriteLine($"The Url of the project is: {fullUri}");
+  //Now get the ArcGISPortal object from the portal Uri
+  var arcgisPortal = ArcGISPortalManager.Current.GetPortal(new Uri(fullUri, UriKind.Absolute));
+  System.Diagnostics.Debug.WriteLine($"The portal of the project is: {arcgisPortal.PortalUri}");
+  //Note: You can set the active portal to be the portal of the project. Refer to this snippet: [ArcGISPortalManager: Get a portal and Sign In, Set it Active](ProSnippets-sharing#arcgisportalmanager-get-a-portal-and-sign-in-set-it-active)
+}
+```
+  
+### Workflow to open an ArcGIS Pro project using the OpenItemDialog
+```cs
+BrowseProjectFilter portalAndLocalProjectsFilter = new BrowseProjectFilter();
+//A filter to pick projects from the portal
+//This filter will allow selection of ppkx and portal project items on the portal
+portalAndLocalProjectsFilter.AddFilter(BrowseProjectFilter.GetFilter("esri_browseDialogFilters_projects_online_proprojects"));
+//A filter to pick projects from the local machine
+portalAndLocalProjectsFilter.AddFilter(BrowseProjectFilter.GetFilter("esri_browseDialogFilters_projects"));
+//Create the OpenItemDialog and set the filter to the one we just created
+var openDlg = new OpenItemDialog()
+{
+  Title = "Select a Project",
+  MultiSelect = false,
+  BrowseFilter = portalAndLocalProjectsFilter
+};
+//Show the dialog
+var result = openDlg.ShowDialog();
+//Check if the user clicked OK and selected an item
+bool? ok = openDlg.ShowDialog();
+if (!ok.HasValue || openDlg.Items.Count() == 0)
+  return; //nothing selected
+var selectedItem = openDlg.Items.FirstOrDefault();
+//Open the project use the OpenAsync method.
+```
+  
+### Retrieve a project item from a portal and open it
+```cs
+var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(@"https://<serverName>.<domain>.com/portal/", UriKind.Absolute));
+string owner = string.Empty;
+await QueuedTask.Run(() => {
+  //Get the signed on user name
+  owner = projectPortal.GetSignOnUsername();
+});
+//Get the user content from the portal
+var userContent = await projectPortal.GetUserContentAsync(owner);
+//Get the first portal project item
+var firstPortalProject = userContent.PortalItems.FirstOrDefault(pi => pi.PortalItemType == PortalItemType.ProProject);
+var portalProjectUri = firstPortalProject.ItemUri.ToString();
+//Check if project can be opened
+string docVer = string.Empty;
+if (Project.CanOpen(portalProjectUri, out docVer))
+{
+  await Project.OpenAsync(portalProjectUri);
+}
+//Note: If Project.CanOpen returns false, the project cannot be opened. One reason could be 
+// the active portal is not the same as the portal of the project. Refer to the snippet: [Workflow to open an ArcGIS Pro project](ProSnippets-sharing#workflow-to-open-an-arcgis-pro-project)
+```
+  
+### Retrieve the list of recently opened projects
+```cs
+IReadOnlyList<Tuple<string, string>> result = [];
+//A list of Tuple instances containing two strings.
+//The first string: full path to the .aprx. In case of Portal projects, 
+//this is the cached location of the project on the local machine.
+//Second string:  url for portal projects
+result = Project.GetRecentProjectsEx();
+foreach (var project in result)
+{
+  string projectPath;
+  string projectName;
+  string projectUrl;
+  if (!string.IsNullOrEmpty(project.Item2))
+  {
+    //this is a portal project
+    //Url
+    projectUrl = project.Item2;
+    //local cached location of the portal project
+    projectPath = project.Item1;
+  }
+  else
+  {
+    //this is a local project
+    //path to local project
+    projectPath = project.Item1;
+  }
+  projectName = new FileInfo(project.Item1).Name;
+}
 ```
   
 
@@ -1218,7 +1439,7 @@ ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation = true;
 
 ```
   
-### Portal Project Options
+### Get/Set Portal Project Options
 ```cs
 // access the current options
 var def_home = ApplicationOptions.GeneralOptions.PortalProjectCustomHomeFolder;

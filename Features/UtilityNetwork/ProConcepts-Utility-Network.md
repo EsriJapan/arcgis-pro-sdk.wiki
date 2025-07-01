@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:         05/19/2022
-ArcGIS Pro:    3.4
+ArcGIS Pro:    3.5
 Visual Studio: 2022  
 ```  
   
@@ -539,7 +539,7 @@ The `UtilityNetwork` class contains methods that query and edit associations. Fo
 
 Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17474.html) object as a parameter.
 
- ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
+ ![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
 
  The meaning of the `FromElement` and `ToElement` properties is described in the table below.
 

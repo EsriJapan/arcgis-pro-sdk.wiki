@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -272,6 +272,26 @@ while (currentCount < numberOfTotalItems && currentCount <= 50)
   currentCount = currentCount + resultItems.num.Value;
 }
 
+```
+  
+### EsriHttpClient: Upload CSV file to ArcGIS Online
+```cs
+// Create the item to be uploaded, based on a local file
+var itemToUpload = ItemFactory.Instance.Create(@"C:\Data\AddToMapCustomItem\AlaskaCitiesXY.csv");
+// Define the tags for the item
+string[] tags = new string[] { "ArcGIS Pro", "SDK", "Internal Demo" };
+// Create the upload definition for the above item
+UploadDefinition uploadDefinition = new UploadDefinition(
+  ArcGISPortalManager.Current.GetActivePortal().PortalUri.ToString(),
+  itemToUpload,
+  tags
+  );
+// Upload the item to the Portal
+var result = httpClient.Upload(uploadDefinition);
+
+// Manage the result of the operation appropriately
+if (result.Item1 == false)
+  return;
 ```
   
 ### EsriHttpClient: Get a Web Map for the Current User and Add it to Pro

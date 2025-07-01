@@ -1,12 +1,12 @@
-This ProConcepts covers the KnowledgeGraph API. Knowledge graphs, also known as graph networks, consist of nodes (or "entities") linked between them with relationships. Knowledge graphs support both relational GDB (sql) queries and openCypher graph network queries.  The classes and methods discussed here are delivered through the ArcGIS.Core, ArcGIS.Desktop.Mapping and ArcGIS.Desktop.KnowledgeGraph assemblies. 
+This ProConcepts covers the KnowledgeGraph API. Knowledge graphs, also known as graph networks, consist of nodes (or "entities") linked by relationships. Knowledge graphs support both relational GDB (sql) queries and openCypher graph network queries.  The classes and methods discussed here are delivered through the ArcGIS.Core, ArcGIS.Desktop.Mapping and ArcGIS.Desktop.KnowledgeGraph assemblies. 
 
 ```
 Language:      C#
 Subject:       Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          09/09/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
  ```
 
@@ -16,6 +16,13 @@ Visual Studio: 2022
  * [Background](#background)
  * [Overview](#overview)
  * [KnowledgeGraph Datastore](#knowledgegraph-datastore)
+ * [KnowledgeGraphInvestigation class](#knowledgegraphinvestigation-class)
+   * [Creating and Displaying Investigations](#creating-and-displaying-investigations)
+   * [Retrieving and Displaying Existing Investigations](#retrieving-and-displaying-existing-investigations)
+ * [KnowledgeGraphInvestigationView class](#knowledgegraphinvestigationview-class)
+   * [Activate an Existing View](#activate-an-existing-view)
+   * [Open a New View](#open-a-new-view)
+   * [Viewing items](#viewing-items)
  * [KnowledgeGraph Layer](#knowledgegraph-layer)
    * [Creating a KnowledgeGraph Layer for a Map](#creating-a-knowledgegraph-layer-for-a-map)
    * [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets)
@@ -27,6 +34,7 @@ Visual Studio: 2022
    * [KnowledgeGraphLayer in Link Chart](#knowledgegraphlayer-in-link-chart)
    * [Appending data to a Link Chart](#appending-data-to-a-link-chart)
    * [Link Chart Layout Algorithm](#link-chart-layout-algorithm)
+   * [Other Link Chart Functions](#other-link-chart-functions)
  * [KnowledgeGraph Graph Data Model](#knowledgegraph-graph-data-model)
    * [KnowledgeGraph Graph Data Model Types](#knowledgegraph-graph-data-model-types)
  * [KnowledgeGraph Graph Queries and Text Search](#knowledgegraph-graph-queries-and-text-search)
@@ -148,6 +156,182 @@ using(var kg = new KnowledgeGraph(kg_props)) //connect
   }
 }
 ```
+
+## KnowledgeGraphInvestigation class
+
+A [KnowledgeGraphInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31938.html) provides access to the entities, relationships and other items in a knowledge graph. When working with investigations, one of the primary steps is to either reference an existing investigation or create a new investigation. A project can contain zero to many investigations. 
+
+Within the application, existing investigations appear in the Catalog pane as individual project items, or as open views. Investigation views are associated with a single investigation. You can have multiple views for a single investigation. For a project, only one view can be active at a time. The active view may, or may not be an investigation view.
+
+### Creating and Displaying Investigations
+
+You can create a new knowledge graph investigation using the SDK with the [KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31953.html) method.  There are two overloads allowing you to create an investigation using either a service uri or a CIMWorkspaceConnection.   
+
+```cs
+public class KnowledgeGraphInvestigationFactory : IKnowledgeGraphInvestigationFactory {
+
+   //Create a knowledge graph investigation using the service
+   public KnowledgeGraphInvestigation CreateInvestigation(string knowledgeGraphServiceUri, string name);
+
+   //Create a knowledge graph investigation using the data connection
+   public KnowledgeGraphInvestigation CreateInvestigation(CIMWorkspaceConnection dataConnection, string name);
+```
+
+At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation()`, an investigation has been created and added to the Investigations folder collection in the Catalog window, however the investigation has not been opened. To open an investigation, create a [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31966.html) to host the investigation using [FrameworkApplication.Panes.CreateInvestigationPaneAsync(investigation)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31906.html). The investigation view pane will open and display its associated investigation. The TOC will be populated with the investigation content.
+
+```cs
+
+  var URL = @"https://acme.com/server/rest/services/Hosted/Acme_KG/KnowledgeGraphServer";
+
+  QueuedTask.Run(() =>
+  {
+    var investigation = KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation(URL, "myInvestigation");
+
+    ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+  });
+```
+
+### Retrieving and Displaying Existing Investigations
+
+To retrieve an investigation stored in a project (and open it) use [Project.Current.GetItems<T>()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [KnowledgeGraphInvestigationProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31958.html). Use LINQ to filter the returned collection to just the investigation item you are looking for. Next, call [investigationProjectItem.GetInvestigation()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31962.html) to retrieve the investigation. The investigation, once retrieved, can be passed to `FrameworkApplication.Panes.CreateInvestigationPaneAsync` to open the investigation.
+
+```cs
+  // open an existing investigation
+  var investigationProjectItems = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>();
+  var investigationProjectItem = investigationProjectItems.FirstOrDefault(ipi => ipi.Name.Equals("myInvestigation")); 
+  await QueuedTask.Run(async () =>
+  {
+    KnowledgeGraphInvestigation investigation = investigationProjectItem.GetInvestigation();
+    await ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+  });
+```
+
+Once an investigation is open and an investigation view is the active view, addins can use the application context via the [KnowledgeGraphInvestigationView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31982.html) static property to get a handle to the current active investigation view (or null if there is no active investigation view) and `KnowledgeGraphInvestigationView.Active.Investigation` to access the investigation:
+
+```cs
+  // access the currently active knowledge graph investigation view
+  KnowledgeGraphInvestigationView activeView = KnowledgeGraphInvestigationView.Active;
+  KnowledgeGraphInvestigation investigation = activeView?.Investigation;
+  if (investigation != null)
+  {
+    // perform some action
+  }
+
+```
+
+## KnowledgeGraphInvestigationView class
+
+A [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31966.html) is simply a view of a knowledge graph investigation.  Investigation views are the primary interface used to display, navigate and select data in an investigation. The investigation being visualized in the view can be accessed via the Investigation property. 
+
+### Activate an Existing View
+
+In the [Retrieving and Displaying Existing Investigations](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#retrieving-and-displaying-existing-investigations) section there is a sample that shows how to reference an investigation associated with the active investigation view. But another scenario involves making an already open investigation view active. This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.  Note that KnowledgeGraphInvestigationView panes are of type [IKnowledgeGraphInvestigationPane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32009.html).
+
+```cs
+ //Confirm if investigation exists as a project item
+ KnowledgeGraphInvestigationProjectItem investigationItem = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>().
+                                                     FirstOrDefault(item => item.Name.Equals("myInvestigation"));
+ if (investigationItem != null)
+ {
+   KnowledgeGraphInvestigation investigation = await QueuedTask.Run(() => investigationItem.GetInvestigation());
+
+   // see if a view is already open that references the same investigation
+   foreach (var investigationPane in ProApp.Panes.OfType<IKnowledgeGraphInvestigationPane>())
+   {
+     //if there is a match, activate the view
+     if (investigationPane.InvestigationView.Investigation == investigation)
+     {
+       (investigationPane as Pane).Activate();
+       return;
+     }
+   }
+ }
+
+```
+
+### Open a New View
+
+As previously mentioned, when a knowledge graph investigation is created using the SDK, a knowledge graph investigation view is not automatically generated. You must open the investigation in a new view using the [CreateInvestigationPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31906.html) method. Be sure to call this on the main GUI thread and use the await statement.
+
+```cs
+  //Must be on the UI thread
+  await ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+  return;
+```
+
+### Viewing items
+
+Once the view has been opened, it displays the content of the investigation in the TOC, including the types of entities and relationships defined in the investigation's knowledge graph data model. 
+
+You can view specific entity type or relationship type records by modifying the selection of named object types in the TOC.  Use the [SelectEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31974.html), [SelectRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31976.html), or [SelectNamedObjectTypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31975.html) methods to select a group of named object types. The view will display records of those object types. [ClearTOCSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31969.html) will remove any selection. Obtain the set of selected named object types with the [GetSelectedEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31971.html) and [GetSelectedRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31973.html) methods. 
+
+```cs
+  // get the active investigation view
+  var iv = KnowledgeGraphInvestigationView.Active;
+
+  // clear any TOC selection
+  iv.ClearTOCSelection();
+
+  // select entities
+  List<string> entities = new List<string>();
+  entities.Add("Person");
+  entities.Add("Org");
+  iv.SelectEntities(entities);
+
+  // or select relationships
+  List<string> relationships = new List<string>();
+  relationships.Add("HasEmployee");
+  iv.SelectRelationships(relationships);
+
+  // or select a combination
+  List<string> namedObjectTypes =  new List<string>();
+  namedObjectTypes.Add("Person");
+  namedObjectTypes.Add("Org");
+  namedObjectTypes.Add("HasEmployee");
+  iv.SelectNamedObjectTypes(namedObjectTypes);
+```
+
+You can also customize the set of selected records within the contents list to view specific details and properties of the entity or relationship records. Start by creating an "id set" or a [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html) (explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section) which contains a set of entries, one for each entity and/or relate type along with a list of ids for each type (in the id set) for the collection of records to be selected. Then use the [SetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31978.html) method to make the selection. 
+
+```cs
+  // get the active investigation view 
+  var iv = KnowledgeGraphInvestigationView.Active;
+  var serviceUri = iv.Investigation.ServiceUri;
+
+  // build a dictionary of records
+  var dict = new Dictionary<string, List<long>>();
+  //Each entry consists of the type name and corresponding lists of ids
+  dict.Add(first_entity, new List<long>() { 1, 5, 18, 36, 78 });
+
+  //Create the id set...
+  var idSet = KnowledgeGraphLayerIDSet.FromDictionary(new Uri(serviceUri), dict);
+
+  // select the records on the investigation view
+  iv.SetSelectedRecords(idSet, SelectionCombinationMethod.New);
+
+```
+
+Retrieve the currently selected items with [GetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31972.html).  Use the resulting set of records as an input for a new link chart for further investigation. 
+
+```cs
+  // get the active investigation view
+  var iv = KnowledgeGraphInvestigationView.Active;
+
+  QueuedTask.Run(() =>
+  {
+    // get the investigation
+    var inv = iv.Investigation;
+
+    // get the set of selected records
+    var idSet = iv.GetSelectedRecords();
+
+    // view these records in a link chart
+    var map = MapFactory.Instance.CreateLinkChart("myLinkChart", new Uri(inv.ServiceUri), idSet);
+    ProApp.Panes.CreateMapPaneAsync(map);
+  });
+```
+
+Additional functionality will be added to the `KnowledgeGraphInvestigationView` in future releases. 
 
 ## KnowledgeGraph Layer
 
@@ -907,6 +1091,68 @@ When a new link chart is created the content is arranged using the layout algori
   });
 ```
 
+### Other Link Chart Functions
+
+Other functions available on the link chart allow you to manipulate the root nodes in the view and also to modify the display of spatial and non-spatial data. 
+
+**Root Nodes**
+
+When you use a tree, radial, or hierarchical layout in a link chart, you can optionally specify a specific entity and use it as the root of the tree. You can specify more than one root entity, but this is only meaningful when there are disjoined sets of content on the link chart that form more than one tree. Use the following API methods to manipulate the root nodes in the view.  
+
+To set or determine whether root nodes are displayed for the link chart view use the [SetShowRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28354.html) and [GetShowRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28308.html) methods.  You can assign a set of records to be the root nodes in the view by using the [SetRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28351.html) method. If you wish to select the current set of root nodes use [SelectAllRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28335.html). Alternatively you can set **and** select root nodes in a single operation by using the [SelectRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28338.html) method. Finally clear the root nodes by using [ClearRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28301.html). 
+
+Here are some code examples
+
+```cs
+
+  await QueuedTask.Run(() =>
+  {
+    // turn on the root node display
+    MapView.Active.SetShowRootNodes(true);
+
+    // get the current link chart (map) selection
+    var mapSel = MapView.Active.Map.GetSelection();
+    // assign those items to be root nodes
+    MapView.Active.SetRootNodes(mapSel);
+});
+```
+
+```cs
+  await QueuedTask.Run(() =>
+  {
+    // assign a set of items to be root nodes (and select them)
+    var dict = new Dictionary<MapMember, List<long>>();
+    dict.Add(entityLayer, oids);
+    MapMemberIDSet mmIDSet = MapMemberIDSet.FromDictionary(dict);
+
+    MapView.Active.SelectRootNodes(mmIDSet);
+  });
+```
+
+**Show Spatial or Non Spatial Data**
+
+Manipulate the link chart view to show or hide non-spatial data by using the [SetShowNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32020.html) method. When non-spatial data is displayed, you may wish to separately select the spatial and non-spatial data for different processing purposes.  Use the [SelectNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32018.html) method to select the non-spatial data and [SelectSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32019.html) to select the spatial data. 
+
+```cs
+
+  await QueuedTask.Run(() =>
+  {
+    // display non spatial data
+    MapView.Active.SetShowNonSpatialData(true);
+
+    // select the current set of non spatial data
+    var selNonSpatial = MapView.Active.SelectNonSpatialData();
+    // perform some action
+    .....
+
+    // select the current set of spatial data
+    var selSpatial = MapView.Active.SelectSpatialData();
+    // perform some other action
+    .....
+});
+```
+
+
 ## KnowledgeGraph Graph Data Model
 
 A `KnowledgeGraph` datastore also provides access to the components of the _graph_ data model (in addition to the afore mentioned gdb relational model components). Graph data model components are retrieved via openCypher graph query and (text) search results. The KnowledgeGraph datastore provides a `KnowledgeGraphDataModel` that can be traversed for the metadata that describes the individual knowledge graph "graph" entity and relationship _types_ within the graph data model as well as their provenance (if any). The graph data model is detailed in the following section.
@@ -954,6 +1200,27 @@ Additional knowledge graph data model descriptions can be found in the [Essentia
    return "";//Not all knowledge graphs have Provenance
  }
 
+```
+
+At ArcGIS Pro 3.4 and 3.5, you can also access the [KnowledgeGraphPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27063.html) class from the Knowledge Graph data store for information about the Document and Provenance entities. Use the [SupportsDocuments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31797.html) to ensure that the knowledge graph supports documents, the [DocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31796.html) property to obtain the Document entity type name and the [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31795.html) property to retrieve the individual property names used within the Document entity type. 
+
+Similarly the `KnowledgeGraphPropertyInfo` class has [SupportsProvenance](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29283.html), [ProvenanceTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29282.html) and [ProvenancePropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29281.html) properties which provides information about the Provenance entity type. 
+
+See the snippet below. 
+
+```cs
+  // use the KnowledgeGraphPropertyInfo
+  var propInfo = kg.GetPropertyNameInfo();
+
+  // documents
+  var supportsDocs = propInfo.SupportsDocuments;
+  var documentType = propInfo.DocumentTypeName;
+  var documentInfo = propInfo.DocumentPropertyInfo;
+
+  // provenance
+  var supportsProvenance = propInfo.SupportsProvenance;
+  var provenanceTypeName = propInfo.ProvenanceTypeName;
+  var provenanceInfo = propInfo.ProvenancePropertyInfo;
 ```
 
 The KnowledgeGraphDataModel also contains meta data describing how unique identifiers in the knowledge graph are generated (not shown in the above class diagram). Identifier metadata can be accessed off the KnowledgeGraphDataModel via the `public KnowledgeGraphIdentifierInfo GetIdentifierInfo()` method. KnowledgeGraphIdentifierInfo is the abstract base class for knowledge graph identifier information. There are two concrete classes that derive from KnowledgeGraphIdentifierInfo: `KnowledgeGraphNativeIdentifier` meaning that the knowledge graph is using a database native identifier as the unique identifier for entities and relationships, or a `KnowledgeGraphUniformIdentifier` meaning that the knowledge graph is using a specific property as the unique identifier for entities and relationships.
@@ -1092,7 +1359,7 @@ using(var kg = new KnowledgeGraph(
 
 ##  KnowledgeGraph Graph Queries and Text Search
 
-The KnowledgeGraph api supports both graph query and text searches. Graph queries via the api are based on the [openCypher](https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf) declarative query language. Text searches via the api use the [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax. Graph queries and text searches are asynchronous and both use a similar pattern derived from the [RealtimeCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25744.html), via [KnowledgeGraphCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20216.html) to retrieve query or text search results. Similar to real-time/stream layer queries, when a graph query or text search has been specified, callers wait or "a-wait" for rows to be returned (asynchronously) from the server. Returned rows can contain either primitives (such as ints, strings, doubles, etc.) or knowledge graph values of type [KnowledgeGraphValue](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20542.html). 
+The KnowledgeGraph API supports both graph query and text searches. Graph queries via the API are based on the [openCypher](https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf) declarative query language. Text searches via the API use the [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax. Graph queries and text searches are asynchronous and both use a similar pattern derived from the [RealtimeCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25744.html), via [KnowledgeGraphCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20216.html) to retrieve query or text search results. Similar to real-time/stream layer queries, when a graph query or text search has been specified, callers wait or "a-wait" for rows to be returned (asynchronously) from the server. Returned rows can contain either primitives (such as ints, strings, doubles, etc.) or knowledge graph values of type [KnowledgeGraphValue](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20542.html). 
 
 The general pattern for processing queries and searches is as follows:
 
@@ -1477,7 +1744,7 @@ The complete KnowledgeGraphValue data model in the `ArcGIS.Core.Data.Knowledge` 
 ![kg_graph_value](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_graph_value.png "Knowledge graph value")
 
  * **KnowledgeGraphValue** is the abstract base class for all derived knowledge graph values. Examine `public KnowledgeGraphValueType KnowledgeGraphValueType` to determine the value type and/or check using a cast (to the derived type).
- * **KnowledgeGraphPrimitiveValue** can wrap any (supported) primitive value - text, numeric, data/time, guid, geometry, blob. The primitive value itself can be retrieved via the `public object GetValue()` method. Note: queries and searches return primitive values directly (as ints, longs, strings, doubles, etc.). They do not use `KnowledgeGraphPrimitiveValue`. `KnowledgeGraphPrimitiveValue` is for future use in the api.
+ * **KnowledgeGraphPrimitiveValue** can wrap any (supported) primitive value - text, numeric, data/time, guid, geometry, blob. The primitive value itself can be retrieved via the `public object GetValue()` method. Note: queries and searches return primitive values directly (as ints, longs, strings, doubles, etc.). They do not use `KnowledgeGraphPrimitiveValue`. `KnowledgeGraphPrimitiveValue` is for future use in the API.
  * **KnowledgeGraphPathValue** represents a series of connected entities and relationships usually described by an openCypher query of the form `p=(e1)-[]->(e2), p=(e1)-[]->(e2)<-[]->(e3)` and so on. Entities and relationships connected by a path can be retrieved via the `public KnowledgeGraphEntityValue GetEntity(ulong index)` and `public KnowledgeGraphRelationshipValue GetRelationship(ulong index)` methods respectively.
  * **KnowledgeGraphArrayValue** can contain an array of 0 or more `KnowledgeGraphValue` values and/or primitive values depending on the nature of the query. 
  * **KnowledgeGraphObjectValue** is the base class for any object value in the knowledge graph. An object value stores values as properties (not unlike the fields of a row or feature). Each property consists of a key|value pair. The value can be any `KnowledgeGraphValue` or primitive. The list of property keys can be retrieved via the `public IReadOnlyList<string> GetKeys()` method. Use the keys with the object value indexer `public object this[string key]` to retrieve the corresponding property value. Queries typically return named objects like entities and relationships (_derived_ from `KnowledgeGraphObjectValue`), however, `KnowledgeGraphObjectValue` instances _themselves_ can be returned in queries when the query defines an anonymous type "on-the-fly". For example, the query string `MATCH (b:Beer) RETURN { Xbeer: { Xname: b.name, Xid: b.id } }` defines an anonymous type "XBeer" (based on the entity "Beer") which would be returned as a KnowledgeGraphObjectValue (and not as an entity).
@@ -1901,7 +2168,7 @@ When `editOperation.Execute()` is called on the first edit operation, the rowtok
 More information about chaining edits and row tokens can be found here [ProConcepts-Editing Chaining Edit Operations](ProConcepts-Editing#chaining-edit-operations) and [ProConcepts-Editing RowTokens](ProConcepts-Editing#rowtokens).
 
 **KnowledgeGraphRelationshipDescription**  
-The edit operation also provides a Create overload that consumes a `KnowledgeGraphRelationshipDescription`. A KnowledgeGraphRelationshipDescription instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
+The edit operation also provides a Create overload that consumes a [KnowledgeGraphRelationshipDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29935.html). A `KnowledgeGraphRelationshipDescription` instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
 
 The addin instantiates an edit operation in the usual way and, as before with the chained edit operation pattern, invokes `.Create` on the edit operation for each of the entities to be created holding on to the returned row tokens. Next, the addin instantiates a KnowledgeGraphRelationshipDescription instance for each relationship row that is also to be created. To use the returned row tokens to specify the relationships (whose global ids are still null), the addin code wraps the tokens in a `RowHandle`. The `RowHandle` acts as a placeholder for the "To Be" created entity rows, using the rowtokens, in much the same way as the rowtoken oid and global id acts as a placeholder for the "To Be" created entity id values. The RowHandles are then used to instantiate a KnowledgeGraphRelationshipDescription which is passed to the relevant edit operation `.Create` overload. When execute is called, the entities are created. The RowHandles are provisioned with the newly created entity and relationship rows, defined by the KnowledgeGraphRelationshipDescription instances. The general pattern looks like this:
 
@@ -1945,7 +2212,9 @@ The addin instantiates an edit operation in the usual way and, as before with th
 
 Creating a document follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the document is related) and "Enable documents" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). 
 
-Documents are stored in a special entity, typically called "Documents", and are related to the "owning" entity via a "HasDocument" relationship. The origin id for the relationship will be the global id of the entity and the destination id will be the global id of the document (being related to the entity). Same as with adding other entities or relationship rows, either the datasets or relevant map members can be used with the edit operation. To create the document and the HasDocument relationship (with the relevant entity) as a single undo-able/re-doable operation, addins should use a chained edit operation. The document entity type uses a set of default fields for the name, title, extension, type of document, and so forth but the names (of the default fields) can be customized by the user. When creating a document row, addins should provide, as a minimum, values for the `name`, `url`, and `contentType` fields. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the document entity type fields:
+Documents are stored in a special entity, typically called "Documents", and are related to the "owning" entity via a "HasDocument" relationship. The origin id for the relationship will be the global id of the entity and the destination id will be the global id of the document (being related to the entity). Same as with adding other entities or relationship rows, either the datasets or relevant map members can be used with the edit operation. 
+
+The document entity type uses a set of default fields for the name, title, extension, type of document, and so forth but the names (of the default fields) can be customized by the user. When creating a document row, addins should provide, as a minimum, values for the `name`, `url`, and `contentType` fields. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the document entity type fields:
 
  * **name**: The file name of the document.
  * **text**: Any text in a document is extracted and stored in this property.
@@ -1956,7 +2225,21 @@ Documents are stored in a special entity, typically called "Documents", and are 
  * **keywords**: Specify any keywords to help search for the document.
  * **metadata**: Specify any relevant metadata that describes the document.
 
-Documents may also have a Shape field which would store the document location, if there is one. An example follows:
+Documents may also have a Shape field which would store the document location, if there is one. 
+
+To avoid having to hard-code the names of the Document fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.DocumentPropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). This returns a [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31783.html) class (available at ArcGIS Pro 3.5). 
+
+There are two ways to create a Document record. 
+
+ * Use the standard EditOperation.Create method with a dictionary of attributes 
+ * Use a `ArcGIS.Desktop.Editing.KnowledgeGraphDocumentDescription` class and a new EditOperation.Create overload (available at ArcGIS Pro 3.5). 
+
+Creating the HasDocument relationship can be achieved in two ways:
+
+ * Use a chained edit operation 
+ * Use a `ArcGIS.Desktop.Editing.KnowledgeGraphRelationshipDescription` class to create the relationship row(s).
+
+The first example shows how to create the Document and HasDocument rows using a dictionary of attributes and a chained edit operation. 
 
 ```cs
  await QueuedTask.Run(() => {
@@ -2022,13 +2305,76 @@ Documents may also have a Shape field which would store the document location, i
        
 ```
 
+**KnowledgeGraphDocumentDescription**  
+A [KnowledgeGraphDocumentDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31847.html) can be used to simplify adding a document entity. In the most simple scenario, specify the path of the document to the `KnowledgeGraphDocumentDescription` constructor and use with an `EditOperation.Create` overload that consumes it. 
+
+```cs
+  var url = @"E:\Data\Temp\HelloWorld.txt";
+
+  // create the KnowledgeGraphDocumentDescription
+  var kgDocDesc = new KnowledgeGraphDocumentDescription(url);
+
+  var rowToken = edit_op.Create(doc_tbl, kgDocDesc);
+```
+
+The Create method will auto-populate the Url, Name, FileExtension and contentType fields of the document row from the path supplied. Use the `Text` property in the KnowledgeGraphDocumentDescription to specify custom text. If no value is supplied and text can be extracted from the document (for example a .txt file), then the Text field will be auto-populated with this extracted value. Specify values for the `Title`, `Keywords` and `Metadata` properties to populate values in those fields when the row is created if required.
+
+Additional constructors exist if the Document entity has a shape field or if there are additional custom fields. 
+
+```cs
+  var url = @"E:\Data\Temp\HelloWorld.txt";
+
+  // create the KnowledgeGraphDocumentDescription
+  var customDocAtts = new Dictionary<string, object>();
+  customDocAtts.Add("custom_attrib", "Foo");
+  customDocAtts.Add("custom_attrib2", "Bar");
+  var kgDocDesc = new KnowledgeGraphDocumentDescription(url, geometry, customDocAtts);
+```
+
+In the scenario where you wish to only assign notes to an entity (no document is actually involved), use the default constructor and specify the notes in the Text property. 
+
+```cs
+  var kgDocDesc = new KnowledgeGraphDocumentDescription();
+  kgDocDesc.Text = "my notes for an entity";
+```
+ 
+As with all the `EditOperation.Create` methods, the one using a `KnowledgeGraphDocumentDescription` returns a `RowToken`; a placeholder for the "To Be" created document row.  This rowToken can be wrapped in a `RowHandle` and used within a `KnowledgeGraphRelationshipDescription` with the "owning" entity to create the "hasDocuments" or relationship row. The "owning" entity can either be an existing row (wrapped in a RowHandle) or a "To Be" created row. The following example illustrates the `KnowledgeGraphDocumentDescription` used in conjunction with a `KnowledgeGraphRelationshipDescription`.  
+
+```cs
+
+  var url = @"E:\Data\Temp\HelloWorld.txt";
+
+  // create the KnowledgeGraphDocumentDescription
+  var kgDocDesc = new KnowledgeGraphDocumentDescription(url);
+
+  /// The Create method will auto-populate the Url, Name, FileExtension and contentType fields of the document row
+  /// from the path supplied.  
+  var rowDocToken = edit_op.Create(doc_tbl, kgDocDesc);
+
+  // create the "owning" entity  
+  var rowToken1 = edit_op.Create(src_entity_fl_or_fc1, attribs);  //person1
+
+  // set up the row handles
+  var originHandle = new RowHandle(rowToken1);             // entity
+  var destinationHandle = new RowHandle(rowDocToken);      // document
+
+  // create the KnowledgeGraphRelationshipDescription between the entity and the document
+  var rd = new KnowledgeGraphRelationshipDescription(originHandle, destinationHandle);
+
+  // create the "HasDocument" relationship
+  edit_op.Create(hasDoc_tbl, rd); 
+
+  //Call execute to create all the entities and relationship rows _together_
+  edit_op.Execute();
+```
+
 Some background information on adding documents within the Pro application can be found in [Add documents to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.htm) in the Pro help.
 
 ### Create a Provenance Row
 
 Creating a provenance record follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the provenance is related) and "Enable provenance" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). Provenance is never added to a map by default so access for editing purposes is usually via the provenance dataset, a special entity type called "Provenance".
 
-The provenance entity type uses a set of default fields created by default when provenance is enabled on the knowledge graph. However, the default names can be customized by the user. To avoid having to hard-code the names of the Provenance fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.ProvenancePropertyInfo` (retrieved via a `kg.GetPropertyNameInfo()` call). The provenance `instanceID` field must store the global id of the entity or relationship row to which the provenance is related and the `propertyName` field must store the name of the field/property on the entity or relationship which is associated with the provenance. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the provenance entity type fields:
+The provenance entity type uses a set of default fields created by default when provenance is enabled on the knowledge graph. However, the default names can be customized by the user. To avoid having to hard-code the names of the Provenance fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.ProvenancePropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). The provenance `instanceID` field must store the global id of the entity or relationship row to which the provenance is related and the `propertyName` field must store the name of the field/property on the entity or relationship which is associated with the provenance. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the provenance entity type fields:
 
 * **instanceID**: The global ID value of the entity or relationship associated with the provenance record.
 * **propertyName**: This property identifies the property of the entity or relationship associated with the provenance record. For example, if the provenance record establishes the birth date of a person, the property name birthDate would be stored. The default property name is propertyName.
@@ -2082,7 +2428,68 @@ An example follows:
 
 ```
 
-Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.htm) in the Pro help.
+**KnowledgeGraphProvenanceDescription**  
+A [KnowledgeGraphProvenanceDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31860.html) can be used to simplify adding a provenance record.  As with previous discussions on adding relationship and document rows there is an `EditOperation.Create` overload which takes a `KnowledgeGraphProvenanceDescription` object. 
+
+As mentioned above, there are three types of sourceType which can be used for the provenance record.  Within the `KnowledgeGraphProvenanceDescription` these are represented with the [KnowledgeGraphSourceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31876.html) enumeration. 
+
+Here are some examples showing how to create provenance records.
+
+```cs
+  var originHandle = ... // a RowHandle around an existing entity/relationship row which "has" the provenance
+
+  // add provenance of type string to the "name" field of the originHandle record
+  var pd = new KnowledgeGraphProvenanceDescription(originHandle, "name", KnowledgeGraphSourceType.String, "Name identified manually);
+  edit_op.Create(pd);
+
+  // add provenance of type URL to the "org" field of the originHandle record
+  var pd2 = new KnowledgeGraphProvenanceDescription(originHandle, "org", KnowledgeGraphSourceType.URL, "Https://www.myMagicCompany.com");
+  edit_op.Create(pd2);
+
+  // add provenance of type Document to the "address" field of the originHandle record
+  // use an existing Document row
+  var docHandle = ... //  a RowHandle around an existing Document row
+  var pd3 = new KnowledgeGraphProvenanceDescription(sourceHandle, "address", docHandle);
+  edit_op.Create(pd3);
+
+  edit_op.Execute();
+```
+
+Here's a complete example showing how to create an entity, a Document, a HasDocument and a provenance record all within the one EditOperation
+
+```cs
+ 
+  // create the entity
+  var personToken = edit_op.Create(personLayer, personAtts);
+
+  // create the document
+  var kgDocDesc = new KnowledgeGraphDocumentDescription(@"D:\Data\BirthCertificate.jpg");
+  var docToken = edit_op.Create(docLayer, kgDocDesc);
+
+  // create RowHandles from the returned RowTokens
+  var personHandle = new RowHandle(personToken);
+  var docHandle = new RowHandle(docToken);
+
+  // create the "hasDocument" relationship
+  var rd = new KnowledgeGraphRelationshipDescription(personHandle, docHandle);
+  edit_op.Create(hasDocLayer, rd);
+  
+  // create the provenance record for the person entity using the document entity
+  // provenance record is on the "name" field 
+  var pd = new KnowledgeGraphProvenanceDescription(personHandle, "name", docHandle, "", "comments");
+  edit_op.Create(pd);
+
+  // execute - create all the entities and relationship rows _together_
+  edit_op.Execute();
+```
+
+
+
+
+
+
+
+Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-provenance-to-a-knowledge-graph.htm) in the Pro help.
 
 ### Modify an Entity or Relationship
 
@@ -2372,3 +2779,4 @@ Refer to the snippet [Create Attribute Indexes on KG Schemas with SchemaBuilder]
  * [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax.
  * Neo4j [Cypher](https://neo4j.com/developer/cypher/intro-cypher/) query language.
  * [ArcGIS Enterprise Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.htm)
+

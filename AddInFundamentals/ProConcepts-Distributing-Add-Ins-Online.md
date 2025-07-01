@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -46,11 +46,11 @@ Here is an overview of the basic process:
 
   *  You can then add information about your add-in listing, such as a summary, description, terms of use, thumbnail image and other details.  See the [Item Details](https://doc.arcgis.com/en/arcgis-online/manage-data/item-details.htm) document for further information.
 
-![Distributing Add-Ins Online - ArcGIS Online - 2](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
+![Distributing Add-Ins Online - ArcGIS Online - 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
  
 After entering information for your add-in When you’re ready, you can then Share your add-in and set the sharing level. 
 
-![Distributing Add-Ins Online - ArcGIS Online - 3](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/PSharePermissions.png)
+![Distributing Add-Ins Online - ArcGIS Online - 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/PSharePermissions.png)
 
 Finally, if you have shared with the public sharing level, you can then share your new item listing link as you like, e.g., such as announcing availability in a blog post on the [ArcGIS Pro SDK Group](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) on Esri Community.
 

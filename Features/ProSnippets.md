@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager, WorkflowManager  
+Subject:               Framework, Arcade, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, KnowledgeGraph, GraphicsLayers, Layouts, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -118,6 +118,7 @@ The following ProSnippets are available:
 * [Get the Current project](ProSnippets-Content#get-the-current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
 * [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
+* [Change the Project's default gdb path](ProSnippets-Content#change-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
@@ -165,6 +166,16 @@ The following ProSnippets are available:
 * [Select project containers - for use with SelectItemAsync](ProSnippets-Content#select-project-containers---for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+
+#### [Portal Projects](ProSnippets-Content#portal-projects)
+
+* [Workflow to open an ArcGIS Pro project](ProSnippets-Content#workflow-to-open-an-arcgis-pro-project)<br>
+* [Determine if the project is a portal project from a project's path](ProSnippets-Content#determine-if-the-project-is-a-portal-project-from-a-projects-path)<br>
+* [Determine if the project is a portal project from a project object](ProSnippets-Content#determine-if-the-project-is-a-portal-project-from-a-project-object)<br>
+* [Get the portal from a portal project's path](ProSnippets-Content#get-the-portal-from-a-portal-projects-path)<br>
+* [Workflow to open an ArcGIS Pro project using the OpenItemDialog](ProSnippets-Content#workflow-to-open-an-arcgis-pro-project-using-the-openitemdialog)<br>
+* [Retrieve a project item from a portal and open it](ProSnippets-Content#retrieve-a-project-item-from-a-portal-and-open-it)<br>
+* [Retrieve the list of recently opened projects](ProSnippets-Content#retrieve-the-list-of-recently-opened-projects)<br>
 
 #### [Geodatabase Content](ProSnippets-Content#geodatabase-content)
 
@@ -220,8 +231,8 @@ The following ProSnippets are available:
 * [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
 * [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
 * [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
-* [Portal Project Options](ProSnippets-Content#portal-project-options)<br>
-
+* [Get/Set Portal Project Options](ProSnippets-Content#getset-portal-project-options)<br>
+ 
 <!--
 ### CoreHost Snippets
 -->
@@ -258,6 +269,7 @@ The following ProSnippets are available:
 * [Edit Operation Rotate Features](ProSnippets-Editing#edit-operation-rotate-features)<br>
 * [Edit Operation Scale Features](ProSnippets-Editing#edit-operation-scale-features)<br>
 * [Edit Operation Split Features](ProSnippets-Editing#edit-operation-split-features)<br>
+* [Edit Operation: Transfer Attributes](ProSnippets-Editing#edit-operation-transfer-attributes)<br>
 * [Edit Operation Transform Features](ProSnippets-Editing#edit-operation-transform-features)<br>
 * [Edit Operation Rubbersheet Features](ProSnippets-Editing#edit-operation-rubbersheet-features)<br>
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
@@ -340,6 +352,7 @@ The following ProSnippets are available:
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Find table templates belonging to a standalone table](ProSnippets-Editing#find-table-templates-belonging-to-a-standalone-table)<br>
 * [Current template](ProSnippets-Editing#current-template)<br>
+* [Trigger template editing tool](ProSnippets-Editing#trigger-template-editing-tool)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
@@ -369,7 +382,7 @@ The following ProSnippets are available:
 * [Get map topology properties](ProSnippets-Editing#get-map-topology-properties)<br>
 * [Get geodatabase topology properties by name](ProSnippets-Editing#get-geodatabase-topology-properties-by-name)<br>
 * [Set Map Topology as the current topology](ProSnippets-Editing#set-map-topology-as-the-current-topology)<br>
-* [Set 'No Tpology' as the current topology](ProSnippets-Editing#set-no-tpology-as-the-current-topology)<br>
+* [Set 'No Topology' as the current topology](ProSnippets-Editing#set-no-topology-as-the-current-topology)<br>
 * [Set the current topology by name](ProSnippets-Editing#set-the-current-topology-by-name)<br>
 * [Set the current topology by topologyProperties](ProSnippets-Editing#set-the-current-topology-by-topologyproperties)<br>
 
@@ -406,7 +419,7 @@ The following ProSnippets are available:
 * [Utility Network](ProSnippets-Editing#utility-network)<br>
 * [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
-
+ 
 #### Geodatabase-3DAnalystData Snippets
 
 #### [TIN](ProSnippets-3D-Analyst-Data#tin)
@@ -425,6 +438,26 @@ The following ProSnippets are available:
 * [TIN Nodes](ProSnippets-3D-Analyst-Data#tin-nodes)<br>
 * [TIN Edges](ProSnippets-3D-Analyst-Data#tin-edges)<br>
 * [TIN Triangles](ProSnippets-3D-Analyst-Data#tin-triangles)<br>
+* [Create TinEditor from envelope](ProSnippets-3D-Analyst-Data#create-tineditor-from-envelope)<br>
+* [Create TinEditor from TinDataset](ProSnippets-3D-Analyst-Data#create-tineditor-from-tindataset)<br>
+* [Create TinEditor from feature class](ProSnippets-3D-Analyst-Data#create-tineditor-from-feature-class)<br>
+* [Add geometries from feature class](ProSnippets-3D-Analyst-Data#add-geometries-from-feature-class)<br>
+* [Add a geometry](ProSnippets-3D-Analyst-Data#add-a-geometry)<br>
+* [Add mass points](ProSnippets-3D-Analyst-Data#add-mass-points)<br>
+* [Add z-aware point](ProSnippets-3D-Analyst-Data#add-z-aware-point)<br>
+* [Add polygons](ProSnippets-3D-Analyst-Data#add-polygons)<br>
+* [Add polylines](ProSnippets-3D-Analyst-Data#add-polylines)<br>
+* [Delete tag values](ProSnippets-3D-Analyst-Data#delete-tag-values)<br>
+* [Set tag values](ProSnippets-3D-Analyst-Data#set-tag-values)<br>
+* [Delete node](ProSnippets-3D-Analyst-Data#delete-node)<br>
+* [Delete nodes outside of data area](ProSnippets-3D-Analyst-Data#delete-nodes-outside-of-data-area)<br>
+* [Set edge type](ProSnippets-3D-Analyst-Data#set-edge-type)<br>
+* [Set z-value of a node](ProSnippets-3D-Analyst-Data#set-z-value-of-a-node)<br>
+* [Set the spatial reference](ProSnippets-3D-Analyst-Data#set-the-spatial-reference)<br>
+* [Set to constrained Delaunay](ProSnippets-3D-Analyst-Data#set-to-constrained-delaunay)<br>
+* [Set triangle in/out of data area](ProSnippets-3D-Analyst-Data#set-triangle-inout-of-data-area)<br>
+* [Create a new TIN and save edits](ProSnippets-3D-Analyst-Data#create-a-new-tin-and-save-edits)<br>
+* [Edit an existing TIN](ProSnippets-3D-Analyst-Data#edit-an-existing-tin)<br>
 
 #### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
 
@@ -445,7 +478,7 @@ The following ProSnippets are available:
 * [Access LAS Points by ID](ProSnippets-3D-Analyst-Data#access-las-points-by-id)<br>
 * [Search LAS Points](ProSnippets-3D-Analyst-Data#search-las-points)<br>
 * [Search using pre initialized arrays](ProSnippets-3D-Analyst-Data#search-using-pre-initialized-arrays)<br>
-
+ 
 <!--
 #### Geodatabase-LinearReferencing Snippets
 -->
@@ -460,7 +493,7 @@ The following ProSnippets are available:
 * [Create a RouteEventSource via dynamic segmentation process for point events](ProSnippets-LinearReferencing#create-a-routeeventsource-via-dynamic-segmentation-process-for-point-events)<br>
 * [Create a RouteEventSource via dynamic segmentation process for line events](ProSnippets-LinearReferencing#create-a-routeeventsource-via-dynamic-segmentation-process-for-line-events)<br>
 * [Locate features along routes](ProSnippets-LinearReferencing#locate-features-along-routes)<br>
-
+ 
 <!--
 #### Geodatabase-Topology Snippets
 -->
@@ -472,8 +505,7 @@ The following ProSnippets are available:
 * [MarkAndUnmarkAsErrors](ProSnippets-Topology#markandunmarkaserrors)<br>
 * [ExploreTopologyGraph](ProSnippets-Topology#exploretopologygraph)<br>
 * [FindClosestElement](ProSnippets-Topology#findclosestelement)<br>
-
-
+ 
 <!--
 ### Geodatabase Snippets
 -->
@@ -549,10 +581,10 @@ The following ProSnippets are available:
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
 * [Writing a value into a Guid column](ProSnippets-Geodatabase#writing-a-value-into-a-guid-column)<br>
 * [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
+* [Split a feature by geometry](ProSnippets-Geodatabase#split-a-feature-by-geometry)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
 * [Deleting Attachments](ProSnippets-Geodatabase#deleting-attachments)<br>
-* [Split a feature by geometry](ProSnippets-Geodatabase#split-a-feature-by-geometry)<br>
 * [Writing a Blob field](ProSnippets-Geodatabase#writing-a-blob-field)<br>
 * [Reading a Blob field](ProSnippets-Geodatabase#reading-a-blob-field)<br>
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
@@ -611,6 +643,7 @@ The following ProSnippets are available:
 * [Creating an annotation feature class](ProSnippets-Geodatabase#creating-an-annotation-feature-class)<br>
 * [Creating a feature-linked annotation feature class](ProSnippets-Geodatabase#creating-a-feature-linked-annotation-feature-class)<br>
 * [Creating an annotation feature class inside feature dataset](ProSnippets-Geodatabase#creating-an-annotation-feature-class-inside-feature-dataset)<br>
+* [Creating  a dimension feature class](ProSnippets-Geodatabase#creating--a-dimension-feature-class)<br>
 * [Creating the memory geodatabase](ProSnippets-Geodatabase#creating-the-memory-geodatabase)<br>
 * [Spatial query filter with DE9-IM spatial relationships](ProSnippets-Geodatabase#spatial-query-filter-with-de9-im-spatial-relationships)<br>
 * [Check if table is versioned](ProSnippets-Geodatabase#check-if-table-is-versioned)<br>
@@ -632,11 +665,11 @@ The following ProSnippets are available:
 * [Modifying annotation labels and symbols](ProSnippets-Geodatabase#modifying-annotation-labels-and-symbols)<br>
 * [Rename annotation feature class](ProSnippets-Geodatabase#rename-annotation-feature-class)<br>
 * [Modifying an existing field](ProSnippets-Geodatabase#modifying-an-existing-field)<br>
-
+ 
 <!--
 ### Geometry Snippets
 -->
-### ジオメトリ スニペット
+### ジオメトリー スニペット
 
 #### [SpatialReference](ProSnippets-Geometry#spatialreference)
 
@@ -884,7 +917,7 @@ The following ProSnippets are available:
 * [Set all the M-values to NaN - DropMs](ProSnippets-GeometryEngine#set-all-the-m-values-to-nan---dropms)<br>
 * [Extrapolate M-values based on a range defined by part and vertex indices - ExtrapolateMs](ProSnippets-GeometryEngine#extrapolate-m-values-based-on-a-range-defined-by-part-and-vertex-indices---extrapolatems)<br>
 * [Get a list of distances along the multipart at points with the specified M-value - GetDistancesAtM](ProSnippets-GeometryEngine#get-a-list-of-distances-along-the-multipart-at-points-with-the-specified-m-value---getdistancesatm)<br>
-* [Get a polyline and other details corresponding to the subcurve(s) between the specified M-values - GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values---getsubcurvebetweenmsex)<br>
+* [Get a polyline and other details corresponding to the subcurves between the specified M-values GetSubCurveBetweenMsEx](ProSnippets-GeometryEngine#get-a-polyline-and-other-details-corresponding-to-the-subcurves-between-the-specified-m-values-getsubcurvebetweenmsex)<br>
 * [Get a combination of monotonicity values that describes all trends in the M-values over the length of the multipart - GetMMonotonicity](ProSnippets-GeometryEngine#get-a-combination-of-monotonicity-values-that-describes-all-trends-in-the-m-values-over-the-length-of-the-multipart---getmmonotonicity)<br>
 * [Generates M-values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
 * [Determine if all the M-values are numbers - IsMSimple](ProSnippets-GeometryEngine#determine-if-all-the-m-values-are-numbers---ismsimple)<br>
@@ -933,6 +966,7 @@ The following ProSnippets are available:
 * [Simplify a polyline with intersections, overlaps](ProSnippets-GeometryEngine#simplify-a-polyline-with-intersections-overlaps)<br>
 * [SimplifyOgc](ProSnippets-GeometryEngine#simplifyogc)<br>
 * [Slice a Polygon into equal parts](ProSnippets-GeometryEngine#slice-a-polygon-into-equal-parts)<br>
+* [Smooth a multipart](ProSnippets-GeometryEngine#smooth-a-multipart)<br>
 * [Split multipart at point](ProSnippets-GeometryEngine#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-GeometryEngine#polygon-touches-another-polygon)<br>
 * [Transform2D](ProSnippets-GeometryEngine#transform2d)<br>
@@ -941,6 +975,7 @@ The following ProSnippets are available:
 * [Union two Polygons](ProSnippets-GeometryEngine#union-two-polygons)<br>
 * [Union many Polylines](ProSnippets-GeometryEngine#union-many-polylines)<br>
 * [Union many Polygons](ProSnippets-GeometryEngine#union-many-polygons)<br>
+* [Generalize a multipart - Weed](ProSnippets-GeometryEngine#generalize-a-multipart---weed)<br>
 * [MapPoints, Polylines, Polygons within Polygon](ProSnippets-GeometryEngine#mappoints-polylines-polygons-within-polygon)<br>
  
 <!--
@@ -996,9 +1031,26 @@ The following ProSnippets are available:
 * [Get KnowledgeGraph Entity Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-entity-types)<br>
 * [Get Whether KG Has a Document Type](ProSnippets-KnowledgeGraph#get-whether-kg-has-a-document-type)<br>
 * [Check Whether A KG Entity Is a Document](ProSnippets-KnowledgeGraph#check-whether-a-kg-entity-is-a-document)<br>
+* [Get Whether KG Supports Documents using KnowledgeGraphPropertyInfo](ProSnippets-KnowledgeGraph#get-whether-kg-supports-documents-using-knowledgegraphpropertyinfo)<br>
 * [Check Whether A Graph Type has a Spatial Property](ProSnippets-KnowledgeGraph#check-whether-a-graph-type-has-a-spatial-property)<br>
 * [Get KnowledgeGraph Relationship Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-relationship-types)<br>
 * [Get All KnowledgeGraph Graph Types](ProSnippets-KnowledgeGraph#get-all-knowledgegraph-graph-types)<br>
+
+#### [KnowledgeGraph Investigations](ProSnippets-KnowledgeGraph#knowledgegraph-investigations)
+
+* [Create an Investigation](ProSnippets-KnowledgeGraph#create-an-investigation)<br>
+* [Create and open an investigation pane](ProSnippets-KnowledgeGraph#create-and-open-an-investigation-pane)<br>
+* [Open an existing investigation](ProSnippets-KnowledgeGraph#open-an-existing-investigation)<br>
+* [Get the Knowlege Graph Investigation container](ProSnippets-KnowledgeGraph#get-the-knowlege-graph-investigation-container)<br>
+* ["Select an investigation in the catalog pane](ProSnippets-KnowledgeGraph#select-an-investigation-in-the-catalog-pane)<br>
+
+#### [KnowledgeGraphInvestigationView](ProSnippets-KnowledgeGraph#knowledgegraphinvestigationview)
+
+* [Get the active KnowledgeGraphInvestigationView, KnowledgeGraphInvestigation](ProSnippets-KnowledgeGraph#get-the-active-knowledgegraphinvestigationview-knowledgegraphinvestigation)<br>
+* [Activate an existing investigation view](ProSnippets-KnowledgeGraph#activate-an-existing-investigation-view)<br>
+* [Select entity, relationship types in an investigation view](ProSnippets-KnowledgeGraph#select-entity-relationship-types-in-an-investigation-view)<br>
+* [Select records in an investigation view](ProSnippets-KnowledgeGraph#select-records-in-an-investigation-view)<br>
+* [Get Selected records and open in a new link chart](ProSnippets-KnowledgeGraph#get-selected-records-and-open-in-a-new-link-chart)<br>
 
 #### [KnowledgeGraphLayer Creation with Maps](ProSnippets-KnowledgeGraph#knowledgegraphlayer-creation-with-maps)
 
@@ -1057,6 +1109,8 @@ The following ProSnippets are available:
 * [Select the records that are Root Node](ProSnippets-KnowledgeGraph#select-the-records-that-are-root-node)<br>
 * [Define and select a set of records as Root Nodes](ProSnippets-KnowledgeGraph#define-and-select-a-set-of-records-as-root-nodes)<br>
 * [Clear Root Nodes](ProSnippets-KnowledgeGraph#clear-root-nodes)<br>
+* [PrSnippet Group: Non Spatial Data](ProSnippets-KnowledgeGraph#prsnippet-group-non-spatial-data)<br>
+* [Non spatial data](ProSnippets-KnowledgeGraph#non-spatial-data)<br>
 
 #### [Editing](ProSnippets-KnowledgeGraph#editing)
 
@@ -1066,7 +1120,10 @@ The following ProSnippets are available:
 * [Create a new Relationship and New Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-1)<br>
 * [Create a new Relationship and New Entities 2](ProSnippets-KnowledgeGraph#create-a-new-relationship-and-new-entities-2)<br>
 * [Create a Provenance Record](ProSnippets-KnowledgeGraph#create-a-provenance-record)<br>
-* [Create a Document Record](ProSnippets-KnowledgeGraph#create-a-document-record)<br>
+* [Create a Provenance Record 2](ProSnippets-KnowledgeGraph#create-a-provenance-record-2)<br>
+* [Create an Entity, a Document, a HasDocument and a Provenance record](ProSnippets-KnowledgeGraph#create-an-entity-a-document-a-hasdocument-and-a-provenance-record)<br>
+* [Create a Document Record 1](ProSnippets-KnowledgeGraph#create-a-document-record-1)<br>
+* [Create a Document Record 2](ProSnippets-KnowledgeGraph#create-a-document-record-2)<br>
 * [Modify an Entity and Relationship record](ProSnippets-KnowledgeGraph#modify-an-entity-and-relationship-record)<br>
 * [Delete an Entity record](ProSnippets-KnowledgeGraph#delete-an-entity-record)<br>
 * [Delete a Relationship record 1](ProSnippets-KnowledgeGraph#delete-a-relationship-record-1)<br>
@@ -1081,7 +1138,7 @@ The following ProSnippets are available:
 * [Delete Attribute Indexes on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-attribute-indexes-on-kg-schemas-with-schemabuilder)<br>
 * [Create Domain and Field Definition on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-domain-and-field-definition-on-kg-schemas-with-schemabuilder)<br>
 * [Delete Domain on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-domain-on-kg-schemas-with-schemabuilder)<br>
-
+ 
 <!--
 ### GraphicsLayers Snippets
 -->
@@ -1134,6 +1191,8 @@ The following ProSnippets are available:
 
 #### [Layout Project Items](ProSnippets-Layouts#layout-project-items)
 
+* [Create an IProjectItem from a layout template pagx file and add it to the project](ProSnippets-Layouts#create-an-iprojectitem-from-a-layout-template-pagx-file-and-add-it-to-the-project)<br>
+* [Get a Layout by name from the current project](ProSnippets-Layouts#get-a-layout-by-name-from-the-current-project)<br>
 * [Reference layout project items and their associated layout](ProSnippets-Layouts#reference-layout-project-items-and-their-associated-layout)<br>
 * [Open a layout project item in a new view](ProSnippets-Layouts#open-a-layout-project-item-in-a-new-view)<br>
 * [Activate an already open layout view](ProSnippets-Layouts#activate-an-already-open-layout-view)<br>
@@ -1318,6 +1377,49 @@ The following ProSnippets are available:
 * [SetAutoCameraLinkedMapSeriesShape](ProSnippets-Layouts#setautocameralinkedmapseriesshape)<br>
 * [SetAutoCameraLinkedMapSeriesCenter](ProSnippets-Layouts#setautocameralinkedmapseriescenter)<br>
  
+#### Layouts-Presentations Snippets
+
+#### [Presentations Project Items](ProSnippets-Presentations#presentations-project-items)
+
+* [Gets all the presentation items in the current project](ProSnippets-Presentations#gets-all-the-presentation-items-in-the-current-project)<br>
+* [Reference an existing presentation](ProSnippets-Presentations#reference-an-existing-presentation)<br>
+* [Get a specific presentation](ProSnippets-Presentations#get-a-specific-presentation)<br>
+* [Open a presentation project item in a new view](ProSnippets-Presentations#open-a-presentation-project-item-in-a-new-view)<br>
+
+#### [Create and export Presentation](ProSnippets-Presentations#create-and-export-presentation)
+
+* [Create presentation](ProSnippets-Presentations#create-presentation)<br>
+* [Export a presentation](ProSnippets-Presentations#export-a-presentation)<br>
+
+#### [Presentation View](ProSnippets-Presentations#presentation-view)
+
+* [Activate a presentation view](ProSnippets-Presentations#activate-a-presentation-view)<br>
+
+#### [Presentation Page](ProSnippets-Presentations#presentation-page)
+
+* [Blank page](ProSnippets-Presentations#blank-page)<br>
+* [Image page](ProSnippets-Presentations#image-page)<br>
+* [Video page](ProSnippets-Presentations#video-page)<br>
+* [Map page](ProSnippets-Presentations#map-page)<br>
+
+#### [Map Page](ProSnippets-Presentations#map-page)
+
+* [Change map page camera settings](ProSnippets-Presentations#change-map-page-camera-settings)<br>
+* [Zoom map page to extent of a single layer](ProSnippets-Presentations#zoom-map-page-to-extent-of-a-single-layer)<br>
+* [Activate a map page](ProSnippets-Presentations#activate-a-map-page)<br>
+* [Presentation page design](ProSnippets-Presentations#presentation-page-design)<br>
+
+#### [Elements in presentations](ProSnippets-Presentations#elements-in-presentations)
+
+* [Create elements on a presentation page](ProSnippets-Presentations#create-elements-on-a-presentation-page)<br>
+* [Element selection and navigation](ProSnippets-Presentations#element-selection-and-navigation)<br>
+* [Element selection manipulation](ProSnippets-Presentations#element-selection-manipulation)<br>
+
+#### [Presentation events](ProSnippets-Presentations#presentation-events)
+
+* [Detect changes to the presentation](ProSnippets-Presentations#detect-changes-to-the-presentation)<br>
+* [Detect changes to the presentation view](ProSnippets-Presentations#detect-changes-to-the-presentation-view)<br>
+ 
 <!--
 #### Layouts-Reports Snippets
 -->
@@ -1369,7 +1471,7 @@ The following ProSnippets are available:
 #### [Raster and Imagery Options](ProSnippets-Reports#raster-and-imagery-options)
 
 * [Get/Set Report Options](ProSnippets-Reports#getset-report-options)<br>
-
+ 
 <!--
 ### MapAuthoring Snippets
 -->
@@ -1523,6 +1625,12 @@ The following ProSnippets are available:
 * [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
+* [Querying a feature layer with a spatial filter](ProSnippets-MapAuthoring#querying-a-feature-layer-with-a-spatial-filter)<br>
+* [Apply A Definition Query Filter to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer)<br>
+* [Apply A Definition Query Filter With a Filter Geometry to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-with-a-filter-geometry-to-a-feature-layer)<br>
+* [Apply A Definition Query Filter to a Feature Layer2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer2)<br>
+* [Retrieve the Definition Query Filters for a Feature Layer](ProSnippets-MapAuthoring#retrieve-the-definition-query-filters-for-a-feature-layer)<br>
+* [Get Feature Outlines from a Feature Layer](ProSnippets-MapAuthoring#get-feature-outlines-from-a-feature-layer)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
 * [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
 * [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
@@ -1564,9 +1672,6 @@ The following ProSnippets are available:
 * [Get Z values from the default ground surface](ProSnippets-MapAuthoring#get-z-values-from-the-default-ground-surface)<br>
 * [Get Z values from a specific surface](ProSnippets-MapAuthoring#get-z-values-from-a-specific-surface)<br>
 * [Get Z values from a layer](ProSnippets-MapAuthoring#get-z-values-from-a-layer)<br>
-* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
-* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
-* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
 
 #### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
 
@@ -1612,13 +1717,27 @@ The following ProSnippets are available:
 #### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
 
 * [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
-* [Tranlate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#tranlate-from-selectionset-to-dictionary)<br>
+* [Translate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#translate-from-selectionset-to-dictionary)<br>
 * [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
 
 #### [Selection Options](ProSnippets-MapAuthoring#selection-options)
 
 * [Get/Set Selection Options](ProSnippets-MapAuthoring#getset-selection-options)<br>
+
+#### [Elevation Profile](ProSnippets-MapAuthoring#elevation-profile)
+
+* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
+* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
+* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
+* [Show Elevation profile graph with the default ground surface](ProSnippets-MapAuthoring#show-elevation-profile-graph-with-the-default-ground-surface)<br>
+* [Show Elevation profile graph with a specific surface](ProSnippets-MapAuthoring#show-elevation-profile-graph-with-a-specific-surface)<br>
+* [Show Elevation profile graph between two points](ProSnippets-MapAuthoring#show-elevation-profile-graph-between-two-points)<br>
+* [Show Elevation profile graph using an ElevationProfileResult](ProSnippets-MapAuthoring#show-elevation-profile-graph-using-an-elevationprofileresult)<br>
+* [Access the ElevationProfileGraph when added](ProSnippets-MapAuthoring#access-the-elevationprofilegraph-when-added)<br>
+* [Access the ElevationProfileGraph](ProSnippets-MapAuthoring#access-the-elevationprofilegraph)<br>
+* [Export Elevation Profile Graph](ProSnippets-MapAuthoring#export-elevation-profile-graph)<br>
+* [Customize Elevation Profile Graph Display](ProSnippets-MapAuthoring#customize-elevation-profile-graph-display)<br>
 
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
@@ -1650,7 +1769,7 @@ The following ProSnippets are available:
 #### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
 
 * [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
-
+ 
 <!--
 #### MapAuthoring-Annotation Snippets
 -->
@@ -1693,7 +1812,7 @@ The following ProSnippets are available:
 * [Modify label Rotation - Point geometry](ProSnippets-Labeling#modify-label-rotation---point-geometry)<br>
 * [Spread labels across Polygon geometry](ProSnippets-Labeling#spread-labels-across-polygon-geometry)<br>
 * [Modify label's Leader Line Anchor point properties - Polygon geometry](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties---polygon-geometry)<br>
-
+ 
 <!--
 #### MapAuthoring-3DAnalystLayers Snippets
 -->
@@ -1765,7 +1884,7 @@ The following ProSnippets are available:
 * [Interpolate Shape Verticies](ProSnippets-3D-Analyst-Layers#interpolate-shape-verticies)<br>
 * [Interpolate Z at an x,y location](ProSnippets-3D-Analyst-Layers#interpolate-z-at-an-xy-location)<br>
 * [Get 3D length of multipart by interpolating heights](ProSnippets-3D-Analyst-Layers#get-3d-length-of-multipart-by-interpolating-heights)<br>
-
+ 
 <!--
 #### MapAuthoring-VoxelLayers Snippets
 -->
@@ -1853,9 +1972,11 @@ The following ProSnippets are available:
 
 #### [MapView](ProSnippets-MapExploration#mapview)
 
+* [Find a MapView by its Caption](ProSnippets-MapExploration#find-a-mapview-by-its-caption)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Set ViewingMode](ProSnippets-MapExploration#set-viewingmode)<br>
 * [Enable View Linking](ProSnippets-MapExploration#enable-view-linking)<br>
+* [Export the contents of a scene to an exchange format such as STL.](ProSnippets-MapExploration#export-the-contents-of-a-scene-to-an-exchange-format-such-as-stl)<br>
 
 #### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
 
@@ -1866,10 +1987,12 @@ The following ProSnippets are available:
 * [Fixed Zoom Out](ProSnippets-MapExploration#fixed-zoom-out)<br>
 * [Zoom To an Extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
 * [Zoom To a Point](ProSnippets-MapExploration#zoom-to-a-point)<br>
-* [Zoom To Selected Features](ProSnippets-MapExploration#zoom-to-selected-features)<br>
+* [Zoom To Selected Features with a timespan](ProSnippets-MapExploration#zoom-to-selected-features-with-a-timespan)<br>
+* [Zoom To Selected Features asynchronously](ProSnippets-MapExploration#zoom-to-selected-features-asynchronously)<br>
 * [Zoom To Bookmark by name](ProSnippets-MapExploration#zoom-to-bookmark-by-name)<br>
 * [Zoom To Visible Layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
 * [Zoom To Selected Layers](ProSnippets-MapExploration#zoom-to-selected-layers)<br>
+* [Zoom to ObjectIDs](ProSnippets-MapExploration#zoom-to-objectids)<br>
 * [Pan To an Extent](ProSnippets-MapExploration#pan-to-an-extent)<br>
 * [Pan To Selected Features](ProSnippets-MapExploration#pan-to-selected-features)<br>
 * [Pan To Bookmark](ProSnippets-MapExploration#pan-to-bookmark)<br>
@@ -1991,7 +2114,7 @@ The following ProSnippets are available:
 
 * [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
 * [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
-
+ 
 <!--
 ### Sharing Snippets
 -->
@@ -2012,13 +2135,14 @@ The following ProSnippets are available:
 * [EsriHttpClient: Get the Current signed on User](ProSnippets-Sharing#esrihttpclient-get-the-current-signed-on-user)<br>
 * [Get the Groups for the Current Signed on User](ProSnippets-Sharing#get-the-groups-for-the-current-signed-on-user)<br>
 * [EsriHttpClient: Query for esri content on the active Portal](ProSnippets-Sharing#esrihttpclient-query-for-esri-content-on-the-active-portal)<br>
+* [EsriHttpClient: Upload CSV file to ArcGIS Online](ProSnippets-Sharing#esrihttpclient-upload-csv-file-to-arcgis-online)<br>
 * [EsriHttpClient: Get a Web Map for the Current User and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-web-map-for-the-current-user-and-add-it-to-pro)<br>
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
  
 <!--
 ### UtilityNetwork Snippets
 -->
-### ユーティリティ ネットワーク スニペット
+### ユーティリティー ネットワーク スニペット
 
 #### [Obtaining Utility Networks](ProSnippets-UtilityNetwork#obtaining-utility-networks)
 
@@ -2129,7 +2253,7 @@ The following ProSnippets are available:
 #### [Raster and Imagery Options](ProSnippets-Raster#raster-and-imagery-options)
 
 * [Get/Set Raster and Imagery Options](ProSnippets-Raster#getset-raster-and-imagery-options)<br>
-
+ 
 <!--
 ### SceneLayers Snippets
 -->

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/22/2024
-ArcGIS Pro:    3.4
+Date:          4/17/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -50,6 +50,7 @@ Visual Studio: 2022
 <tr><td>cim_map_scene</td><td>Map, CIM, Container</td></tr>
 <tr><td>cim_map_stereo</td><td>Map, CIM, Container</td></tr>
 <tr><td>cim_standalonetable</td><td>Table, CIM</td></tr>
+<tr><td>cim_standalonevideo</td><td>Video, CIM</td></tr>
 <tr><td>cim_wks_egdb</td><td>EGDB, CIM</td></tr>
 <tr><td>cloudStorageConnection_acs</td><td>Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>core_style</td><td>Container</td></tr>
@@ -131,6 +132,7 @@ Visual Studio: 2022
 <tr><td>file_aprx</td><td>File</td></tr>
 <tr><td>file_aptx</td><td>File</td></tr>
 <tr><td>file_asrx</td><td>File</td></tr>
+<tr><td>file_av1</td><td>File, Video</td></tr>
 <tr><td>file_avi</td><td>File, Video</td></tr>
 <tr><td>file_bat</td><td>File</td></tr>
 <tr><td>file_bigdata</td><td>File, Workspace, BDC, DontBrowseFiles, Container</td></tr>
@@ -162,6 +164,7 @@ Visual Studio: 2022
 <tr><td>file_gpx</td><td>File</td></tr>
 <tr><td>file_gsg</td><td>File</td></tr>
 <tr><td>file_h264</td><td>File, Video</td></tr>
+<tr><td>file_h265</td><td>File, Video</td></tr>
 <tr><td>file_html</td><td>File</td></tr>
 <tr><td>file_ipynb</td><td>File</td></tr>
 <tr><td>file_json</td><td>File</td></tr>
@@ -178,6 +181,7 @@ Visual Studio: 2022
 <tr><td>file_lxp</td><td>File</td></tr>
 <tr><td>file_lyrx</td><td>File, Layer, LayerX, AddToMap</td></tr>
 <tr><td>file_m21</td><td>File, Video</td></tr>
+<tr><td>file_m2ts</td><td>File, Video</td></tr>
 <tr><td>file_mfc</td><td>File, Workspace, MFC, DontBrowseFiles, Container</td></tr>
 <tr><td>file_mkv</td><td>File, Video</td></tr>
 <tr><td>file_mov</td><td>File, Video</td></tr>
@@ -198,6 +202,7 @@ Visual Studio: 2022
 <tr><td>file_pcotd</td><td>File</td></tr>
 <tr><td>file_pctd</td><td>File</td></tr>
 <tr><td>file_pdf</td><td>File, AddToMap</td></tr>
+<tr><td>file_popup</td><td>File</td></tr>
 <tr><td>file_ppkx</td><td>File, Package</td></tr>
 <tr><td>file_ps</td><td>File, Video</td></tr>
 <tr><td>file_py</td><td>File</td></tr>
@@ -220,10 +225,12 @@ Visual Studio: 2022
 <tr><td>file_ts</td><td>File, Video</td></tr>
 <tr><td>file_usdc</td><td>File</td></tr>
 <tr><td>file_usdz</td><td>File</td></tr>
+<tr><td>file_vob</td><td>File, Video</td></tr>
 <tr><td>file_vtiles</td><td></td></tr>
 <tr><td>file_vtpk</td><td>File, Package</td></tr>
 <tr><td>file_wld</td><td>File</td></tr>
 <tr><td>file_wld3</td><td>File</td></tr>
+<tr><td>file_wmv</td><td>File, Video</td></tr>
 <tr><td>file_wrl</td><td>File</td></tr>
 <tr><td>file_xslt</td><td>File</td></tr>
 <tr><td>file_zip</td><td>File</td></tr>
@@ -250,6 +257,7 @@ Visual Studio: 2022
 <tr><td>locator_general_composite</td><td>Locator, General</td></tr>
 <tr><td>locator_portal</td><td>Portal, Locator</td></tr>
 <tr><td>locator_portal_item</td><td>Portal, Locator</td></tr>
+<tr><td>locator_public_service</td><td>Portal, Locator</td></tr>
 <tr><td>locator_server</td><td>Locator</td></tr>
 <tr><td>locator_xy</td><td>Locator</td></tr>
 <tr><td>map_3dd</td><td>Map</td></tr>
@@ -294,6 +302,7 @@ Visual Studio: 2022
 <tr><td>oledb_table</td><td>OLEDB, Table, AddToMap</td></tr>
 <tr><td>oledb_table</td><td>OLEDB, Table, AddToMap</td></tr>
 <tr><td>orthomapping_workspace</td><td>Container</td></tr>
+<tr><td>parquet_fc_general</td><td>File, UnspecifiedGeometry, Table, FeatureClass, General, AddToMap</td></tr>
 <tr><td>personal_style</td><td></td></tr>
 <tr><td>portal_3dtilepackage</td><td>Portal, Package</td></tr>
 <tr><td>portal_aptx</td><td>Portal</td></tr>
@@ -336,6 +345,7 @@ Visual Studio: 2022
 <tr><td>portal_pagx</td><td>Portal</td></tr>
 <tr><td>portal_ppkx</td><td>Portal</td></tr>
 <tr><td>portal_pro_project</td><td>Portal</td></tr>
+<tr><td>portal_prsx</td><td>Portal</td></tr>
 <tr><td>portal_reality_mapping_project</td><td>Portal</td></tr>
 <tr><td>portal_rft</td><td>Portal</td></tr>
 <tr><td>portal_rpk</td><td>Portal, Package</td></tr>
@@ -394,6 +404,8 @@ Visual Studio: 2022
 <tr><td>portal_url_elevationservice</td><td>Portal, Service</td></tr>
 <tr><td>portal_url_featurecollection</td><td>Portal, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_featureservice</td><td>Portal, Service, FeatureService, AddToMap, DontBrowsePortal, Container</td></tr>
+<tr><td>portal_url_featureservice_cdw</td><td>Portal, Service, FeatureService, AddToMap, DontBrowsePortal, Container</td></tr>
+<tr><td>portal_url_featureservice_docdb</td><td>Portal, Service, FeatureService, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_featureservice_hosted</td><td>Portal, Service, FeatureService, Hosted, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_featureservice_hosted_spatiotemporal</td><td>Portal, Service, FeatureService, Hosted, AddToMap, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_featureservice_hosted_spatiotemporal_table</td><td>Portal, Service, FeatureService, Table, Hosted, AddToMap, DontBrowsePortal, Container</td></tr>
@@ -540,6 +552,7 @@ Visual Studio: 2022
 <tr><td>raster_nitf_feature_layer</td><td>FeatureClass, NITF</td></tr>
 <tr><td>raster_nitf_general</td><td>Raster, General</td></tr>
 <tr><td>raster_nitf_gnj</td><td>Raster</td></tr>
+<tr><td>raster_nitf_group_layer</td><td>Container, NITF</td></tr>
 <tr><td>raster_nitf_i12</td><td>Raster</td></tr>
 <tr><td>raster_nitf_i21</td><td>Raster</td></tr>
 <tr><td>raster_nitf_image_layer</td><td>Raster, NITF</td></tr>
@@ -582,8 +595,8 @@ Visual Studio: 2022
 <tr><td>rfx_definition</td><td></td></tr>
 <tr><td>rfx_definition_otb</td><td></td></tr>
 <tr><td>rfx_system_subcat</td><td></td></tr>
-<tr><td>sa_compare_model_type</td><td></td></tr>
-<tr><td>sa_compare_models</td><td>DontBrowseFiles, Container</td></tr>
+<tr><td>sa_comparison_model_type</td><td></td></tr>
+<tr><td>sa_comparison_models</td><td>DontBrowseFiles, Container</td></tr>
 <tr><td>sa_model_type</td><td></td></tr>
 <tr><td>samodels</td><td>DontBrowseFiles, Container</td></tr>
 <tr><td>schematic_dataset</td><td></td></tr>

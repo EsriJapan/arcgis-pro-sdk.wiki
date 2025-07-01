@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -1945,10 +1945,17 @@ await QueuedTask.Run(() =>
 
   VersionManager versionManager = geodatabase.GetVersionManager();
   ArcGIS.Core.Data.Version currentVersion = versionManager.GetCurrentVersion();
+  string currentVersionName = currentVersion.GetName();
 
   //Getting all available versions except the current one
-  IEnumerable<ArcGIS.Core.Data.Version> versions = versionManager.GetVersions()
-    .Where(v => !v.GetName().Equals(currentVersion.GetName(), StringComparison.CurrentCultureIgnoreCase));
+  List<ArcGIS.Core.Data.Version> versions = [];
+  foreach (string versionName in versionManager.GetVersionNames())
+  {
+    if (versionName != currentVersionName)
+      break;
+
+    versions.Add(versionManager.GetVersion(versionName));
+  }
 
   //Assuming there is at least one other version we pick the first one from the list
   ArcGIS.Core.Data.Version toVersion = versions.FirstOrDefault();
@@ -1984,6 +1991,155 @@ var count = await QueuedTask.Run(() =>
 MessageBox.Show(String.Format(
    "Total features that matched the search criteria: {0}", count));
 
+```
+  
+### Querying a feature layer with a spatial filter
+```cs
+// Note: Run within QueuedTask.Run
+// Set the spatial filter geometry
+
+//Get the geometry from the selected features in the feature layer
+var spatialClauseGeom = spatialDefnLayer.GetFeatureOutline(MapView.Active, FeatureOutlineType.Selected);
+
+          DefinitionQuery definitionQuery = new DefinitionQuery
+          {
+            WhereClause = whereClause,
+            Name = $"{layerToQuery.Name}"
+          };
+          //Setting the spatial filter to the Definition Query
+          if (definitionQuery.CanSetFilterGeometry(spatialClauseGeom))
+          {
+            definitionQuery.SetFilterGeometry(spatialClauseGeom);
+          }
+
+          layerToQuery.InsertDefinitionQuery(definitionQuery);
+          layerToQuery.SetActiveDefinitionQuery(definitionQuery.Name);
+```
+  
+### Apply A Definition Query Filter to a Feature Layer
+```cs
+var us_parks = map.GetLayersAsFlattenedList()
+.OfType<FeatureLayer>().First(l => l.Name == "USNationalParks");
+
+QueuedTask.Run(() =>
+      {
+        var def_query = new DefinitionQuery("CaliforniaParks",
+                  "STATE_ABBR = 'CA'");
+
+    us_parks.InsertDefinitionQuery(def_query);
+    //Set it active
+    us_parks.SetActiveDefinitionQuery(def_query.Name);
+
+    //or....also - set it active when it is inserted
+    //us_parks.InsertDefinitionQuery(def_query, true);
+});
+```
+  
+### Apply A Definition Query Filter With a Filter Geometry to a Feature Layer
+```cs
+var greatLakes = map.GetLayersAsFlattenedList()
+            .OfType<FeatureLayer>().First(l => l.Name == "Great Lakes");
+var usa_states = map.GetLayersAsFlattenedList()
+.OfType<FeatureLayer>().First(l => l.Name == "US_States");
+
+QueuedTask.Run(() =>
+{
+        //name must be unique
+    var def_query = new DefinitionQuery("GreatLakes",
+                                                "NAME in ('Huron','Michigan','Erie')");
+
+    //create a filter geometry - in this example we will use the outline geometry
+    //of all visible features from a us states layer...the filter geometry will be
+        //intersected with the layer feature geometry when added to the def query
+    var filter_geom = usa_states.GetFeatureOutline(mv, FeatureOutlineType.Visible);
+    //other options...
+    //var filter_geom = usa_states.GetFeatureOutline(mv, FeatureOutlineType.All);
+    //var filter_geom = usa_states.GetFeatureOutline(mv, FeatureOutlineType.Selected);
+
+    //Geometry must have a valid SR and be point, multi-point, line, or poly
+    if (def_query.CanSetFilterGeometry(filter_geom))
+        {
+          def_query.SetFilterGeometry(filter_geom);
+        }
+
+    //Apply the def query
+    greatLakes.InsertDefinitionQuery(def_query);
+    //Set it active
+    greatLakes.SetActiveDefinitionQuery(def_query.Name);
+
+    //or....also - set it active when it is inserted
+    //greatLakes.InsertDefinitionQuery(def_query, true);
+});
+```
+  
+### Apply A Definition Query Filter to a Feature Layer2
+```cs
+var us_parks = map.GetLayersAsFlattenedList()
+            .OfType<FeatureLayer>().First(l => l.Name == "USNationalParks");
+
+QueuedTask.Run(() =>
+{
+    //inserts a new definition query and makes it active
+    //it will be assigned a unique name
+    us_parks.SetDefinitionQuery("STATE_ABBR = 'CA'");
+});
+```
+  
+### Retrieve the Definition Query Filters for a Feature Layer
+```cs
+var us_parks = map.GetLayersAsFlattenedList()
+            .OfType<FeatureLayer>().First(l => l.Name == "USNationalParks");
+
+QueuedTask.Run(() =>
+{
+        //enumerate the layer's definition queries - if any
+        var def_queries = us_parks.DefinitionQueries;
+    foreach (var def_qry in def_queries)
+        {
+        var geom_uri = def_qry.GeometryUri ?? "null";
+        var sr_wkid = def_qry.SpatialReference?.Wkid.ToString() ?? "null";
+        var geom = def_qry.GetFilterGeometry();
+        var geom_type = geom?.GeometryType.ToString() ?? "null";
+
+        System.Diagnostics.Debug.WriteLine($" def_qry.Name: {def_qry.Name}");
+        System.Diagnostics.Debug.WriteLine($" def_qry.WhereClause: {def_qry.WhereClause}");
+        System.Diagnostics.Debug.WriteLine($" def_qry.GeometryUri: {geom_uri}");
+        System.Diagnostics.Debug.WriteLine($" def_qry.SpatialReference: {sr_wkid}");
+        System.Diagnostics.Debug.WriteLine($" def_qry.FilterGeometry: {geom_type}");
+          System.Diagnostics.Debug.WriteLine("");
+    }
+});
+```
+  
+### Get Feature Outlines from a Feature Layer
+```cs
+var greatLakes = map.GetLayersAsFlattenedList()
+            .OfType<FeatureLayer>().First(l => l.Name == "Great Lakes");
+      var michigan = map.GetBookmarks().First(b => b.Name == "Michigan");
+
+QueuedTask.Run(() =>
+{
+
+    //get all features - multiple feature geometries are always returned as a
+        //single multi-part
+    var all_features_outline = greatLakes.GetFeatureOutline(mv, FeatureOutlineType.All);
+
+        //or get just the outline of selected features
+        var qry = new QueryFilter()
+        {
+          SubFields = "*",
+          WhereClause = "NAME in ('Huron','Michigan','Erie')"
+        };
+        greatLakes.Select(qry);
+    var sel_features_outline = greatLakes.GetFeatureOutline(
+mv, FeatureOutlineType.Selected);
+        greatLakes.ClearSelection();
+
+    //or just the visible features
+    mv.ZoomTo(michigan);
+    var visible_features_outline = greatLakes.GetFeatureOutline(
+            mv, FeatureOutlineType.Visible);
+});
 ```
   
 ### Get the attribute rotation field of a layer
@@ -2654,73 +2810,6 @@ await QueuedTask.Run(() =>
 });
 ```
   
-### Get Elevation profile from the default ground surface
-```cs
-// find the elevation profile for a polyline / set of polylines
-var result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync([lineGeom]);
-if (result.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = result.Polyline;
-
-  // process the polylineZ
-}
-
-// find the elevation profile for a set of points
-result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(pts);
-if (result.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = result.Polyline;
-
-  // process the polylineZ
-}
-```
-  
-### Get Elevation profile from a specific surface
-```cs
-// find the elevation profile for a polyline / set of polylines
-var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
-var zResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync([lineGeom], eleLayer);
-if (zResult.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = zResult.Polyline;
-
-  // process the polylineZ
-}
-
-// find the elevation profile for a set of points
-zResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(pts, eleLayer);
-if (zResult.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = zResult.Polyline;
-
-  // process the polylineZ
-}
-```
-  
-### Interpolate a line between two points and calculate the elevation profile
-```cs
-int numPoints = 20;
-
-// use the default ground elevation surface
-var result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, numPoints);
-if (result.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = result.Polyline;
-
-  // process the polylineZ
-}
-
-// use a specific elevation surface
-var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
-result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, numPoints, eleLayer);
-if (result.Status == SurfaceZsResultStatus.Ok)
-{
-  var polylineZ = result.Polyline;
-
-  // process the polylineZ
-}
-```
-  
 
 ## Raster Layers
 
@@ -3261,7 +3350,7 @@ addToSelection.Add(us_zips_layer, new List<long> { 1506, 2696, 2246, 1647, 948 }
 var selSet =  ArcGIS.Desktop.Mapping.SelectionSet.FromDictionary(addToSelection);
 ```
   
-### Tranlate from SelectionSet to Dictionary
+### Translate from SelectionSet to Dictionary
 ```cs
 var selSetDict = selSet.ToDictionary();
 
@@ -3330,6 +3419,248 @@ QueuedTask.Run(() =>
   // note that the following SelectionCombinationMethod is not supported
   //options.SetCombinationMethod(SelectionCombinationMethod.XOR);
 });
+```
+  
+
+## Elevation Profile
+
+### Get Elevation profile from the default ground surface
+```cs
+// get the elevation profile for a polyline / set of polylines
+var result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync([lineGeom]);
+if (result.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = result.Polyline;
+
+  // process the polylineZ
+}
+
+// get the elevation profile for a set of points
+result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(pts);
+if (result.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = result.Polyline;
+
+  // process the polylineZ
+}
+```
+  
+### Get Elevation profile from a specific surface
+```cs
+// find a specific elevation surface layer
+var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+
+// get the elevation profile for a polyline / set of polylines
+// use the specific elevation surface layer
+var zResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync([lineGeom], eleLayer);
+if (zResult.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = zResult.Polyline;
+
+  // process the polylineZ
+}
+
+// get the elevation profile for a set of points
+// use the specific elevation surface layer
+zResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(pts, eleLayer);
+if (zResult.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = zResult.Polyline;
+
+  // process the polylineZ
+}
+```
+  
+### Interpolate a line between two points and calculate the elevation profile
+```cs
+int numPoints = 20;
+
+// use the default ground elevation surface
+var result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, numPoints);
+if (result.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = result.Polyline;
+
+  // process the polylineZ
+}
+
+// use a specific elevation surface
+var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+result = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, numPoints, eleLayer);
+if (result.Status == SurfaceZsResultStatus.Ok)
+{
+  var polylineZ = result.Polyline;
+
+  // process the polylineZ
+}
+```
+  
+### Show Elevation profile graph with the default ground surface
+```cs
+if (!MapView.Active.CanShowElevationProfileGraph())
+  return;
+
+// show the elevation profile for a polyline 
+// use the default ground surface layer
+MapView.Active.ShowElevationProfileGraph([lineGeom]);
+
+// show the elevation profile for a set of points
+// use the default ground surface layer
+MapView.Active.ShowElevationProfileGraph(pts);
+```
+  
+### Show Elevation profile graph with a specific surface
+```cs
+if (!MapView.Active.CanShowElevationProfileGraph())
+  return;
+
+// find a specific elevation surface layer
+var eleLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+
+// set up the parameters
+var profileParams = new ElevationProfileParameters();
+profileParams.SurfaceLayer = eleLayer;
+profileParams.Densify = true;
+
+
+// show the elevation profile for a polyline using the params
+MapView.Active.ShowElevationProfileGraph([lineGeom], profileParams);
+
+// show the elevation profile for a set of points using the params
+MapView.Active.ShowElevationProfileGraph(pts, profileParams);
+
+```
+  
+### Show Elevation profile graph between two points
+```cs
+int numPoints = 20;
+
+if (!MapView.Active.CanShowElevationProfileGraph())
+  return;
+
+// show the elevation profile 
+// use the default ground elevation surface
+MapView.Active.ShowElevationProfileGraph(startPt, endPt, numPoints);
+
+// find a specific elevation surface layer
+var tinLayer = MapView.Active.Map.GetElevationSurfaceLayers().FirstOrDefault(l => l.Name == "TIN");
+
+// set up the params
+var elevProfileParams = new ElevationProfileParameters();
+elevProfileParams.SurfaceLayer = tinLayer;
+elevProfileParams.Densify = false;
+
+// show the elevation profile using the params
+MapView.Active.ShowElevationProfileGraph(startPt, endPt, numPoints, elevProfileParams);
+
+```
+  
+### Show Elevation profile graph using an ElevationProfileResult
+```cs
+var elevProfileResult = await MapView.Active.Map.GetElevationProfileFromSurfaceAsync(startPt, endPt, 10);
+if (elevProfileResult.Status != SurfaceZsResultStatus.Ok)
+  return;
+
+if (!MapView.Active.CanShowElevationProfileGraph())
+  return;
+
+// show the elevation profile using the result
+MapView.Active.ShowElevationProfileGraph(elevProfileResult);
+
+```
+  
+### Access the ElevationProfileGraph when added
+```cs
+public void ElevationProfileGraphAdded()
+{
+
+  var mv = MapView.Active;
+  // subscribe to the Added, Removed events for the elevation profile graph
+  mv.ElevationProfileGraphAdded += Mv_ElevationProfileGraphAdded;
+  mv.ElevationProfileGraphRemoved += Mv_ElevationProfileGraphRemoved;
+
+}
+
+private void Mv_ElevationProfileGraphRemoved(object sender, EventArgs e)
+{
+  ;
+}
+
+private void Mv_ElevationProfileGraphAdded(object sender, EventArgs e)
+{
+  // get the elevation profile graph from the view
+  // this will be non-null since we are in a ElevationProfileGraphAdded handler
+  var mv = MapView.Active;
+  var graph = mv.GetElevationProfileGraph();
+
+  // subscribe to the ContentLoaded event
+  graph.ContentLoaded += Graph_ContentLoaded;
+}
+
+private void Graph_ContentLoaded(object sender, EventArgs e)
+{
+  // get the elevation profile graph
+  var graph = sender as ArcGIS.Desktop.Mapping.ElevationProfileGraph;
+
+  // get the elevation profile geometry
+  var polyline = graph.Geometry;
+  // get the elevation profile statistics
+  var stats = graph.ElevationProfileStatistics;
+}
+```
+  
+### Access the ElevationProfileGraph
+```cs
+var elevProfileGraph = MapView.Active.GetElevationProfileGraph();
+// Elevation profile graph will be null if no profile graph is displayed
+if (elevProfileGraph == null)
+  return;
+
+// get the elevation profile geometry and stats
+var polyline = elevProfileGraph.Geometry;
+var stats = elevProfileGraph.ElevationProfileStatistics;
+
+// reverse the graph
+elevProfileGraph.IsReversed = !elevProfileGraph.IsReversed;
+
+// collapse the graph
+elevProfileGraph.IsExpanded = false;
+```
+  
+### Export Elevation Profile Graph
+```cs
+var elevProfileGraph = MapView.Active.GetElevationProfileGraph();
+// Elevation profile graph will be null if no profile graph is displayed
+if (elevProfileGraph == null)
+  return;
+
+if (elevProfileGraph.CanExport)
+{
+  elevProfileGraph.ExportToImage("c:\\temp\\myprofileImage.png");
+  elevProfileGraph.ExportToCSV("c:\\temp\\myprofile.csv");
+}
+```
+  
+### Customize Elevation Profile Graph Display
+```cs
+// customize the elevation profile graph options
+var options = new ElevationProfileOptions()
+{
+  LineColor = ColorFactory.Instance.CreateRGBColor(0, 0, 100),
+  ShowAverageSlope = false, 
+  ShowMaximumSlope = false
+};
+
+var eaOptions = ApplicationOptions.ExploratoryAnalysisOptions;
+if (eaOptions.CanSetElevationProfileOptions(options))
+  await eaOptions.SetElevationProfileOptionsAsync(options);
+
+
+// or reset to default options
+var defaultOptions = eaOptions.GetDefaultElevationProfileOptions();
+if (eaOptions.CanSetElevationProfileOptions(defaultOptions))
+  await eaOptions.SetElevationProfileOptionsAsync(defaultOptions);
+
 ```
   
 

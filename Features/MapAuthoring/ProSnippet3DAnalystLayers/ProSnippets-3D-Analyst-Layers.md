@@ -4,8 +4,8 @@ Language:              C#
 Subject:               3DAnalystLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -835,6 +835,9 @@ losParams.TargetPoint = targetPoint;
 // add offsets if appropriate
 // losParams.ObserverHeightOffset = observerOffset;
 // losParams.TargetHeightOffset = targerOffset;
+
+// add obstruction feature class if appropriate
+//losParams.ObstructionsMultipatchFeatureClass = obsFeatureClass;   // multipatch
 
 // set output spatial reference
 losParams.OutputSpatialReference = MapView.Active.Map.SpatialReference;

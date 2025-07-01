@@ -151,6 +151,12 @@
 * [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
+* [Querying a feature layer with a spatial filter](ProSnippets-MapAuthoring#querying-a-feature-layer-with-a-spatial-filter)<br>
+* [Apply A Definition Query Filter to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer)<br>
+* [Apply A Definition Query Filter With a Filter Geometry to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-with-a-filter-geometry-to-a-feature-layer)<br>
+* [Apply A Definition Query Filter to a Feature Layer2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer2)<br>
+* [Retrieve the Definition Query Filters for a Feature Layer](ProSnippets-MapAuthoring#retrieve-the-definition-query-filters-for-a-feature-layer)<br>
+* [Get Feature Outlines from a Feature Layer](ProSnippets-MapAuthoring#get-feature-outlines-from-a-feature-layer)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
 * [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
 * [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
@@ -192,9 +198,6 @@
 * [Get Z values from the default ground surface](ProSnippets-MapAuthoring#get-z-values-from-the-default-ground-surface)<br>
 * [Get Z values from a specific surface](ProSnippets-MapAuthoring#get-z-values-from-a-specific-surface)<br>
 * [Get Z values from a layer](ProSnippets-MapAuthoring#get-z-values-from-a-layer)<br>
-* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
-* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
-* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
 
 #### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
 
@@ -240,13 +243,27 @@
 #### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
 
 * [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
-* [Tranlate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#tranlate-from-selectionset-to-dictionary)<br>
+* [Translate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#translate-from-selectionset-to-dictionary)<br>
 * [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
 
 #### [Selection Options](ProSnippets-MapAuthoring#selection-options)
 
 * [Get/Set Selection Options](ProSnippets-MapAuthoring#getset-selection-options)<br>
+
+#### [Elevation Profile](ProSnippets-MapAuthoring#elevation-profile)
+
+* [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
+* [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
+* [Interpolate a line between two points and calculate the elevation profile](ProSnippets-MapAuthoring#interpolate-a-line-between-two-points-and-calculate-the-elevation-profile)<br>
+* [Show Elevation profile graph with the default ground surface](ProSnippets-MapAuthoring#show-elevation-profile-graph-with-the-default-ground-surface)<br>
+* [Show Elevation profile graph with a specific surface](ProSnippets-MapAuthoring#show-elevation-profile-graph-with-a-specific-surface)<br>
+* [Show Elevation profile graph between two points](ProSnippets-MapAuthoring#show-elevation-profile-graph-between-two-points)<br>
+* [Show Elevation profile graph using an ElevationProfileResult](ProSnippets-MapAuthoring#show-elevation-profile-graph-using-an-elevationprofileresult)<br>
+* [Access the ElevationProfileGraph when added](ProSnippets-MapAuthoring#access-the-elevationprofilegraph-when-added)<br>
+* [Access the ElevationProfileGraph](ProSnippets-MapAuthoring#access-the-elevationprofilegraph)<br>
+* [Export Elevation Profile Graph](ProSnippets-MapAuthoring#export-elevation-profile-graph)<br>
+* [Customize Elevation Profile Graph Display](ProSnippets-MapAuthoring#customize-elevation-profile-graph-display)<br>
 
 #### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 

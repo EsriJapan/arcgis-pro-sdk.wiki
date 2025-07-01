@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -94,14 +94,14 @@ In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navi
 3. Build and run the Add-in and the result should look like this:  ![Reusing ArcGIS Pro Commands in your Add-in Ribbon UI by Reference DAML changes](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Reusing_Pro_Commands/ReuseCommand1.png)
 
 ### Reusing ArcGIS Pro Commands in your Add-in Ribbon UI in Code-Behind
-The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element's code-behind in your Add-in tab.  This capability allows you to create your own button images and/or supplement the 'reused' ArcGIS Pro command's code-behind.  You can use the ArcGIS Pro Framework’s **“GetPlugInWrapper”** method which be default returns and object that implements IPlugInWrapper, however, if that element is a command the returned objects will also implement the ICommand interface.  Once you get a hold of the ICommand interface you are then able to utilize the Command’s “Execute” and “CanExecute” functionality.
-Note: if you want to re-use the image of an existing ArcGIS Pro command you can use the guideline shows in this FAQ: [How do I use one of the ArcGIS Pro icons in my custom add-in?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-use-one-of-the-arcgis-pro-icons-in-my-custom-add-in)
+The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element's code-behind in your Add-in tab.  This capability allows you to create your own button images and/or supplement the 'reused' ArcGIS Pro command's code-behind.  You can use the ArcGIS Pro Framework’s **“GetPlugInWrapper”** method which returns an object that implements IPlugInWrapper. If that object is a command the returned object will also implement the ICommand interface.  Once you get a hold of the ICommand interface you are then able to utilize the Command’s “Execute” and “CanExecute” functionality.
+Note: if you want to re-use the image of an existing ArcGIS Pro command you can use the guidelines shown in this FAQ: [How do I use one of the ArcGIS Pro icons in my custom add-in?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-use-one-of-the-arcgis-pro-icons-in-my-custom-add-in)
 
 In order to create a new tab on the Pro ribbon that contains the "Create Bookmark" command's code-behind with some custom functionality added on follow these steps:
 
 1. Create a new ArcGIS Pro Add-in.
 2. Add a new Button to your project and call the button CreateBookmark by using Add | New Item | ArcGIS | ArcGIS Pro | ArcGIS Pro Button item template.
-2. Open config.DAML a verify that you groups and controls tags have been updated to show the new button.
+2. Open config.DAML and verify that your groups and controls tags have been updated to show the new button.
 4. Open CreateBookmark.cs and modify the OnClick method as follows:
 ```cs
 ...

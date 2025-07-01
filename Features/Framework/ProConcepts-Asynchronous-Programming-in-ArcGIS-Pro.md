@@ -9,7 +9,7 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024  
+Date:          04/25/2025  
 ArcGIS Pro:    3.4
 Visual Studio: 2022
  ```
@@ -90,20 +90,23 @@ ArcGIS Pro は非同期アプリケーションです。 ArcGIS Pro は多くの
 
  <!-- * QueuedTask and BackgroundTask make use of [single-threaded apartments](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) which are compatible for use with COM components and components that have thread affinity&#42;.
  * QueuedTask and BackgroundTask execute operations on Pro's managed thread pools, not on the Microsoft _Task_ thread pool.
- * QueuedTask operations are queued and performed in a FIFO sequence to prevent logical conflicts. This ensures the proper ordering of calls, reduces the risk of conflicts, and allows the maintenance of a consistent application state. As separate operations on the QueuedTask do not execute in parallel, it lowers the difficulty of authoring Tasks as compared to using the Microsoft `System.Threading.Tasks.Task` (and, Pro's BackgroundTask). -->
- * QueuedTask と BackgroundTask は、COM コンポーネントおよびスレッド アフィニティを持つコンポーネントとの使用に互換性のある [シングル-スレッド アパートメント](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) を使用しています&#42;。
+ * QueuedTask operations are queued and performed in a FIFO sequence to prevent logical conflicts. This ensures the proper ordering of calls, reduces the risk of conflicts, and allows the maintenance of a consistent application state. As separate operations on the QueuedTask do not execute in parallel, it lowers the difficulty of authoring Tasks as compared to using the Microsoft `System.Threading.Tasks.Task` (and, Pro's BackgroundTask).
+
+
+ >&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) of type `TaskPriority.single`.
+  -->
+ * QueuedTask と BackgroundTask は、COM コンポーネントおよびスレッド アフィニティーを持つコンポーネントとの使用に互換性のある [シングル-スレッド アパートメント](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) を使用しています&#42;。
  * QueuedTask と BackgroundTask は、Microsoft の _Task_ スレッド プールではなく、ArcGIS Pro のマネージド スレッド プール上で操作を実行します。
  * QueuedTask の処理は、論理的な競合を防ぐためにキューに入り FIFO シーケンスで実行されます。これにより、呼び出しの適切な順序が保証され、競合のリスクが軽減し、一貫したアプリケーションの状態を維持できます。QueuedTask 上の別々の処理は並列に実行されないため、Microsoft の "System.Threading.Tasks.Task" (および ArcGIS Pro の BackgroundTask) を使用する場合と比較して、タスク作成の難易度が軽減されます。
 
-<!-- >&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) of type `TaskPriority.single`. -->
->&#42;BackgroundTask は、スレッド アフィニティを持つオブジェクトでの使用を想定していませんが、"TaskPriority.single" 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) を使用してスレッド アフィニティを提供できます。
+>&#42;BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、"TaskPriority.single" 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) を使用してスレッド アフィニティーを提供できます。
 
 
 <!-- ### QueuedTask -->
 ### QueuedTask
 
 <!-- The QueuedTask class is the de-facto *primary* mechanism for add-in developers to use to run their add-in code asynchronously. QueuedTask runs all its operations on the primary worker thread for the Pro application, sometimes referred to as the **M**ain **C**IM **T**hread, or "MCT".  -->
-QueuedTask クラスは、アドイン開発者がアドイン コードを非同期に実行するために使用する事実上の主要なメカニズムです。QueuedTask は、すべての処理を ArcGIS Pro アプリケーションのプライマリ ワーカースレッドで実行します。これは、MCT (**M**ain **C**IM **T**hread) と呼ばれることもあります。
+QueuedTask クラスは、アドイン開発者がアドイン コードを非同期に実行するために使用する事実上の主要なメカニズムです。QueuedTask は、すべての処理を ArcGIS Pro アプリケーションのプライマリー ワーカースレッドで実行します。これは、MCT (**M**ain **C**IM **T**hread) と呼ばれることもあります。
 
 <!-- The majority of the Pro application state is maintained by what is called the CIM or Cartographic Information Model. The CIM consists of numerous models which describe the complete state of the opened project including its content, organization, and representation of maps, layouts, layers, styles, symbols, and so forth. Access to the CIM is controlled by the MCT, which is, in turn, accessed through the QueuedTask. The MCT ensures that changes to CIM application state are synchronized across all the threads in the CIM thread pool and that the Pro UI is updated accordingly. Application enabled/disabled state of the UI is also automatically controlled during MCT Task execution and critical phases in the application such as view creation and application shutdown are coordinated with the MCT as well. -->
 ArcGIS Pro アプリケーションのステートの大部分は、CIM (**C**artographic **I**nformation **M**odel) と呼ばれるモデルによって維持されています。CIM は、マップ、レイアウト、レイヤー、スタイル、シンボルなどのコンテンツ、構成、表現を含む、開かれたプロジェクトの完全な状態を記述する多数のモデルで構成されています。CIM へのアクセスは MCT によって制御され、MCT は QueuedTask を介してアクセスされます。MCT は、CIM アプリケーションの状態の変更が CIM スレッド プールのすべてのスレッド間で同期され、それに応じて ArcGIS Pro の UI が更新されるようにします。UI のアプリケーションの有効/無効状態も MCT タスクの実行中に自動的に制御され、ビューの作成やアプリケーションのシャットダウンなど、アプリケーションの重要なフェーズも MCT で調整されます。
@@ -121,7 +124,7 @@ ArcGIS Pro のほとんどの GIS 操作は QueuedTask 上で実行されます�
 ### System.Threading.Tasks.Task
 
 <!-- Developers are not precluded from using the System.Threading.Tasks.Task within add-ins however developers should be aware that the "System" task is not compatible for use with COM components (which underlay the majority of the Pro APIs). Operations suitable for use with "System" task would be operations that contain only 3rd party code, perhaps to communicate with a proprietary web service or some other 3rd party application end-point that is inherently asynchronous and does not require access to the Pro application state. Operations used with a "System" task should be non-modal in nature and do not require the application busy state disabling the Pro UI (as is the case with QueuedTask). Use of "System" task in add-ins, given the availability of the BackgroundTask, should be rare and their use is outside the scope of this document. -->
-開発者は、アドインの中で System.Threading.Tasks.Task を使用することを妨げられませんが、"System" タスクは (ArcGIS Pro API の大部分を支える) COM コンポーネントとの使用には互換性がないことに注意する必要があります。"System" タスクでの使用に適した操作はサード パーティのコードのみを含む操作であり、おそらく独自の Web サービスや本質的に非同期で ArcGIS Pro アプリケーションの状態にアクセスする必要のない他のサード パーティのアプリケーション エンド ポイントと通信するためのものでしょう。"System" タスクで使用される操作は、本質的に非モーダルである必要があり、アプリケーションのビジー状態で ArcGIS Pro の UI を無効にする必要はありません (QueuedTask の場合と同様)。BackgroundTask が利用可能であることを考えると、アドインでの "System" タスクの使用はまれであり、それらの使用はこのドキュメントの範囲外です。
+開発者は、アドインの中で System.Threading.Tasks.Task を使用することを妨げられませんが、"System" タスクは (ArcGIS Pro API の大部分を支える) COM コンポーネントとの使用には互換性がないことに注意する必要があります。"System" タスクでの使用に適した操作はサード パーティーのコードのみを含む操作であり、おそらく独自の Web サービスや本質的に非同期で ArcGIS Pro アプリケーションの状態にアクセスする必要のない他のサード パーティーのアプリケーション エンド ポイントと通信するためのものでしょう。"System" タスクで使用される操作は、本質的に非モーダルである必要があり、アプリケーションのビジー状態で ArcGIS Pro の UI を無効にする必要はありません (QueuedTask の場合と同様)。BackgroundTask が利用可能であることを考えると、アドインでの "System" タスクの使用はまれであり、それらの使用はこのドキュメントの範囲外です。
 
 <br/>
 <br/>
@@ -129,30 +132,36 @@ ArcGIS Pro のほとんどの GIS 操作は QueuedTask 上で実行されます�
 <!-- ## API Characteristics -->
 ## API の特徴
 
-<!-- Developers who have already tackled some Pro add-in development will probably have realized that the majority of the Pro API is _synchronous_ and not "_**a**_"-synchronous. This may seem counter-intuitive for an asynchronous application to have a predominantly synchronous API, however, application workflows are typically sequential in nature with the component steps executed "in order" (eg a feature selection followed by an attribute change followed by a save). The workflow, itself, is typically what is executed asynchronously - as a single unit of work or "operation". The API is also quite granular and fine grained which is also better suited to a synchronous API as using asynchronous methods can be more challenging. Pro API methods, therefore, predominantly fall into two categories: -->
+<!-- Developers who have already tackled some Pro add-in development will probably have realized that the majority of the Pro API is _synchronous_ and not "_**a**_"-synchronous. This may seem counter-intuitive for an asynchronous application to have a predominantly synchronous API, however, application workflows are typically sequential in nature with the component steps executed "in order" (eg a feature selection followed by an attribute change followed by a save). The workflow, itself, is typically what is executed asynchronously - as a single unit of work or "operation". The API is also quite granular and fine grained which is also better suited to a synchronous API as using asynchronous methods can be more challenging. Pro API methods, therefore, predominantly fall into two categories: 
+
+* A small number of asynchronous methods that can be called on any thread. Methods of this type are named using an Async suffix and usually return Tasks ("usually" because they can also return void). In most cases, a synchronous version of an asynchronous method is also provided. Asynchronous methods tend to be coarse-grained in nature and can often be used "stand-alone".
+
+* A very large number of synchronous methods that should be called on a Pro worker thread only - mostly the MCT via QueuedTask. This is the majority of API methods. Attempting to call synchronous methods from the UI thread that require a QueuedTask will result in a `CalledOnWrongThreadExcetpion`.
+
+There is also a third and fourth category:  
+* A handful of methods (both asynchronous and synchronous) that must be called on the GUI thread (typically they need to create or refresh Pro UI elements) and synchronous methods that have no thread affinity (eg many Geometry methods and other methods that use cached application state or "snapshots" such as `map.GetLayersAsFlattenedList()`). Note: methods with no thread affinity are also suitable for use with the BackgroundTask (in addition to the UI and QueuedTask).
+<br/>
+-->
 すでに ArcGIS Pro のアドイン開発に取り組んだことのある開発者は、ArcGIS Pro の API の大部分が同期型ではなく非同期型であることに気づいたことでしょう。非同期アプリケーションが主に同期 API を持っていることは直感的に理解しにくいかもしれませんが、アプリケーションのワークフローは一般的に "順番に" 実行されるコンポーネントのステップで構成されています (例: 機能選択、属性変更、保存)。ワークフロー自体は、通常、非同期的に実行されるもので、単一の作業単位または "操作" として実行されます。また、API は非常に細かく、非同期メソッドの使用はより困難になる可能性があるため、同期 API にも適しています。したがって、ArcGIS Pro API のメソッドは主に 2 つのカテゴリに分類されます:
 
- <!-- * A small number of asynchronous methods that can be called on any thread. Methods of this type are named using an Async suffix and usually return Tasks ("usually" because they can also return void). In most cases, a synchronous version of an asynchronous method is also provided. Asynchronous methods tend to be coarse-grained in nature and can often be used "stand-alone". -->
  * どのスレッドからでも呼び出すことができる少数の非同期メソッドです。このタイプのメソッドは Async という接尾語を使って命名され、通常はタスクを返します ("通常" というのは void を返すこともあるため)。ほとんどの場合、非同期メソッドの同期バージョンも用意されています。非同期メソッドは粗い粒度のものが多く "単独" で使用できることがよくあります。
 
- <!-- * A very large number of synchronous methods that should be called on a Pro worker thread only - mostly the MCT via QueuedTask. This is the majority of API methods. Attempting to call synchronous methods from the UI thread that require a QueuedTask will result in a `CalledOnWrongThreadExcetpion`. -->
- *  ArcGIS Pro のワーカー スレッドでのみ呼び出されるべき非常に多くの同期メソッド - 主に QueuedTask 経由の MCT。これは API メソッドの大部分です。UI スレッドから QueuedTask を必要とする同期メソッドを呼び出そうとすると `CalledOnWrongThreadExcetpion` が発生します。
+ * ArcGIS Pro のワーカー スレッドでのみ呼び出されるべき非常に多くの同期メソッド - 主に QueuedTask 経由の MCT。これは API メソッドの大部分です。UI スレッドから QueuedTask を必要とする同期メソッドを呼び出そうとすると `CalledOnWrongThreadExcetpion` が発生します。
 
-<!-- There is also a third and fourth category: -->
 また、3 つ目と 4 つ目のカテゴリーがあります:
- <!-- * A handful of methods (both asynchronous and synchronous) that must be called on the GUI thread (typically they need to create or refresh Pro UI elements) and synchronous methods that have no thread affinity (eg many Geometry methods and other methods that use cached application state or "snapshots" such as `map.GetLayersAsFlattenedList()`). Note: methods with no thread affinity are also suitable for use with the BackgroundTask (in addition to the UI and QueuedTask). -->
  * GUI スレッドで呼びだす必要があるメソッド (通常 ArcGIS Pro の UI 要素を作成または更新)、またスレッド アフィニティのない同期メソッド (多くのジオメトリ メソッドや、キャッシュされたアプリケーションの状態や "スナップショット" を使用するメソッド（`map.GetLayersAsFlattenedList(), etc..`）などいくつかのメソッド (非同期と同期の両方) があります。注記：スレッド アフィニティのないメソッドは (UI や QueuedTask に加えて) BackgroundTask での使用に適しています。
 
-<br/>
 <br/>
 
 <!-- ## Using Asynchronous Methods -->
 ## 非同期メソッドの使用
 
-<!-- Asynchronous methods, in the Pro API, are designed to be called safely from the UI thread* (though they can also be called on the QueuedTask or even BackgroundTask). Asynchronous methods can be identified by the "Async" suffix in their method name and have a return type of **Task** (e.g. PanToSelected<i>Async</i>, Redraw<i>Async</i>, SetViewingMode<i>Async</i>) . Asynchronous methods tend to be coarse-grained in nature and typically encapsulate a "canned" workflow or operation. In most cases, an asynchronous method in the API will have a synchronous counterpart though the majority of API methods, as previously mentioned, are synchronous only. -->
+<!-- Asynchronous methods, in the Pro API, are designed to be called safely from the UI thread* (though they can also be called on the QueuedTask or even BackgroundTask). Asynchronous methods can be identified by the "Async" suffix in their method name and have a return type of **Task** (e.g. PanToSelected<i>Async</i>, Redraw<i>Async</i>, SetViewingMode<i>Async</i>) . Asynchronous methods tend to be coarse-grained in nature and typically encapsulate a "canned" workflow or operation. In most cases, an asynchronous method in the API will have a synchronous counterpart though the majority of API methods, as previously mentioned, are synchronous only. 
+
+Let's use an example workflow to illustrate usage of Pro API asynchronous methods. In the code below, we are using the API to run a GP Tool "SelectLayerByAttribute" to select a county named "Kent CC" in the "TerritorialStats_3" layer. Next, we execute a zoom to the extent of the selected feature(s) (with a time delay to provide an animation effect on the zoom in). The asynchronous methods are being invoked directly from the UI:
+-->
 ArcGIS Pro API の非同期メソッドは、UI スレッド* から安全に呼び出されるように設計されています (ただし、QueuedTask や BackgroundTask からも呼び出せます)。非同期メソッドは、メソッド名に "Async" というサフィックスが付いており、戻り値のタイプが **Task** であることで識別できます (例: PanToSelected <i>Async</i>、Redraw<i>Async</i>、SetViewingMode<i>Async</i>)。非同期メソッドは性質上、粗い粒度になる傾向があり、通常 "定型化された" ワークフローや操作をカプセル化します。ほとんどの場合、API の非同期メソッドは同期対応のものを持っていますが、前述のように API メソッドの大半は同期のみです。
 
-<!-- Let's use an example workflow to illustrate usage of Pro API asynchronous methods. In the code below, we are using the API to run a GP Tool "SelectLayerByAttribute" to select a county named "Kent CC" in the "TerritorialStats_3" layer. Next, we execute a zoom to the extent of the selected feature(s) (with a time delay to provide an animation effect on the zoom in). The asynchronous methods are being invoked directly from the UI: -->
 ワークフローの例を使用して、ArcGIS Pro API の非同期メソッドの使い方を説明しましょう。以下のコードでは、API を使用して GP ツール "SelectLayerByAttribute" を実行し、"TerritorialStats_3" レイヤーで "KentCC" という名前の郡を選択しています。次に、選択されたフィーチャの範囲にズームを実行します (ズームインの際にアニメーション効果を出すために時間遅延を設けています)。非同期メソッドは UI から直接呼び出されています:
 ```cs
 internal class SelectCountyAsyncButton : Button {
@@ -169,19 +178,22 @@ internal class SelectCountyAsyncButton : Button {
 }
 ```
 
-<!-- When executing this code, we notice inconsistencies in its behavior. Sometimes, even though county always gets selected, the Pro extent does not change as the add-in does *not* zoom in (feature selection is _supposed to be_ followed by a zoom to the extent of the selected feature). Other times the code works correctly with the feature selected followed by the expected zoom. This inconsistency is especially true the first time the code is executed when the underlying GP environment appears to be initializing. -->
-このコードを実行すると、動作に矛盾が生じます。郡のフィーチャが選択されているにもかかわらずズームインせず、ArcGIS Pro の範囲が変更されない場合があります (フィーチャ選択の後に、選択されたフィーチャの範囲へズームします)。また、選択されたフィーチャーに期待通りに拡大され、コードが正しく動作する場合もあります。コードが最初に実行された際に、基盤となる GP 環境が初期化されているように見えると、この矛盾が特に顕著になります。
+<!-- When executing this code, we notice inconsistencies in its behavior. Sometimes, even though county always gets selected, the Pro extent does not change as the add-in does *not* zoom in (feature selection is _supposed to be_ followed by a zoom to the extent of the selected feature). Other times the code works correctly with the feature selected followed by the expected zoom. This inconsistency is especially true the first time the code is executed when the underlying GP environment appears to be initializing. 
 
-<!-- The issue is that the call to "ExecuteToolAsync" executes asynchronously (as the name suggests) returning control immediately to the caller, sometimes before the selection is initiated. The add-in proceeds with code execution and calls "ZoomToSelectedAsync", the second asynchronous method in the workflow which, depending on the internal execution characteristics of ExecuteToolAsync, may execute its zoom logic _before_ the selection is performed. So even though the _expected_ sequence of the workflow (as written _in the code_) is for the selection first, and the zoom second, because of the asynchronous nature of these methods, the zoom can be performed first and the selection _second_ (in which case there is no "zoom in"). -->
+The issue is that the call to "ExecuteToolAsync" executes asynchronously (as the name suggests) returning control immediately to the caller, sometimes before the selection is initiated. The add-in proceeds with code execution and calls "ZoomToSelectedAsync", the second asynchronous method in the workflow which, depending on the internal execution characteristics of ExecuteToolAsync, may execute its zoom logic _before_ the selection is performed. So even though the _expected_ sequence of the workflow (as written _in the code_) is for the selection first, and the zoom second, because of the asynchronous nature of these methods, the zoom can be performed first and the selection _second_ (in which case there is no "zoom in").
+
+What we need is a consistent way to invoke asynchronous methods such that they execute in a repeatable, and consistent fashion *and* in the intended order. In our case, we want to execute the GP "selection" tool first, have it complete, and _then_ execute the zoom to selection. How to invoke asynchronous methods in a consistent fashion is the topic of the next section.
+
+>&#42;As mentioned in the summary of API characteristics there are a few asynchronous methods that *must* be called on the UI for thread affinity reasons - but they are rare.
+-->
+このコードを実行すると、動作に矛盾が生じます。郡のフィーチャが選択されているにもかかわらずズームインせず、ArcGIS Pro の範囲が変更されない場合があります (フィーチャ選択の後に、選択されたフィーチャの範囲へズームします)。また、選択されたフィーチャに期待通りに拡大され、コードが正しく動作する場合もあります。コードが最初に実行された際に、基盤となる GP 環境が初期化されているように見えると、この矛盾が特に顕著になります。
+
 問題は、"ExecuteToolAsync" の呼び出しが非同期で実行され (名前が示すように) フィーチャが選択される前に、呼び出し元にすぐに制御が返されることです。アドインはコードの実行を続行し、ワークフローの 2 番目の非同期メソッドである "ZoomToSelectedAsync" を呼び出します。このメソッドは、ExecuteToolAsync の内部実行特性に応じて、フィーチャ選択が実行される前にズームロジックを実行する場合があります。そのため、(コードに書かれているように) ワークフローの _期待される_ 処理順序が、最初に選択、次にズームであるにもかかわらず、メソッドが非同期のため、ズームが最初に実行され、選択が 2 番目に実行される可能性があります (この場合 "ズームイン" はされません)。
 
-<!-- What we need is a consistent way to invoke asynchronous methods such that they execute in a repeatable, and consistent fashion *and* in the intended order. In our case, we want to execute the GP "selection" tool first, have it complete, and _then_ execute the zoom to selection. How to invoke asynchronous methods in a consistent fashion is the topic of the next section. -->
 私たちが必要としているのは、非同期メソッドを呼び出す一貫した方法であり、それらが繰り返し、一貫した方法で実行され、意図した順序で実行されることです。今回のケースでは、まず GP の "選択" ツールを実行し、それが完了してから、"選択範囲へのズーム" を実行します。非同期メソッドを一貫性のある方法で呼び出す方法については、次のセクションで説明します。
 
-<!-- >&#42;As mentioned in the summary of API characteristics there are a few asynchronous methods that *must* be called on the UI for thread affinity reasons - but they are rare. -->
->&#42;API の特徴の概要で述べたように、スレッド アフィニティの理由から UI 上で呼び出す必要がある非同期メソッドがいくつかありますが、それはまれです。
+>&#42;API の特徴の概要で述べたように、スレッド アフィニティーの理由から UI 上で呼び出す必要がある非同期メソッドがいくつかありますが、それはまれです。
 
-<!-- ### Async and await -->
 ### Async と await
 
 <!-- To recap: To ensure our GP execute tool and zoom to selection methods execute in the correct sequence, we need a way to wait for the first method (actually the returned **Task**) to complete before proceeding to the second method and so on. Moreover, we would like to wait for the first method to complete without _blocking_ or "freezing" the UI. Luckily .NET provides just such a built-in language feature for this purpose called ["async" and "await"](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/async/). -->
@@ -201,7 +213,7 @@ internal class SelectCountyAsyncButton : Button {
   protected async override void OnClick() {/
     //Create the GP parameters
     var values = new string[] { "TerritorialStats_3", "NEW_SELECTION", "name = 'Kent CC'" };
-    //Execute the GP Tool - we await it's execution.
+    //Execute the GP Tool - we await it's execution. 
     //UI remains responsive
     await Geoprocessing.ExecuteToolAsync("SelectLayerByAttribute_management", values);
     //Zoom to selection only when ExecuteToolAsync has completed
@@ -243,13 +255,13 @@ async と await (つまり "ノンブロッキング" な待機) を追加する
  //Attempt 2 - using Task.Result directly
  var task = GetCountOfFeaturesAsync(parcelLayer);
  var count = task.Result;
- //This approach works - but - should generally be avoided. Accessing
+ //This approach works - but - should generally be avoided. Accessing 
  //Task.Result before the task has finished _blocks_ the UI
 
  //Attempt 3 - using await
  var count = await GetCountOfFeaturesAsync(parcelLayer);
  //This is the preferred method. Await does a non-blocking wait _and_ resolves
- //the Task.Result automatically. 'count' will contain the returned value when the
+ //the Task.Result automatically. 'count' will contain the returned value when the 
  //task completes.
 ```
 
@@ -257,7 +269,7 @@ async と await (つまり "ノンブロッキング" な待機) を追加する
 ### 例外処理
 
 <!-- Part of the problem faced by the .NET Task infrastructure is how to propagate an unhandled exception back to the calling thread (typically the UI). To propagate an exception, the Task infrastructure wraps it in an [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=net-6.0) class. AggregateExceptions can also be nested if an attached child Task throws an exception that is propagated to its parent Task (which wraps _that_ AggregateException in its own AggregateException and so on) but this is a very unlikely scenario for an add-in given that most add-ins will not be using a "System" Task but the Pro "QueuedTask" which runs all its operations on a single thread. -->
-.NET タスク インフラストラクチャ が直面する問題の 1 つは、未処理の例外を呼び出し元のスレッド (通常は UI) に戻す方法です。タスク インフラストラクチャはその例外を [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=net-6.0) クラスでラップすることでスレッドに戻します。アタッチされた子タスクが親タスクに伝播される例外が発生した場合、AggregateExceptions をネストすることもできます (AggregateException を独自のAggregateException などでラップします)。ただし、ほとんどのアドインは "System" タスクではなく、すべての処理を 単一のスレッドで実行する ArcGIS Pro の "QueuedTask" を使用しているため、アドインでこのようなシナリオが発生する可能性は非常に低いと言えます。
+.NET タスク インフラストラクチャーが直面する問題の 1 つは、未処理の例外を呼び出し元のスレッド (通常は UI) に戻す方法です。タスク インフラストラクチャーはその例外を [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=net-6.0) クラスでラップすることでスレッドに戻します。アタッチされた子タスクが親タスクに伝播される例外が発生した場合、AggregateExceptions をネストすることもできます (AggregateException を独自のAggregateException などでラップします)。ただし、ほとんどのアドインは "System" タスクではなく、すべての処理を 単一のスレッドで実行する ArcGIS Pro の "QueuedTask" を使用しているため、アドインでこのようなシナリオが発生する可能性は非常に低いと言えます。
 
 <!-- The unhandled exception(s) wrapped in the AggregateException are contained in its **AggregateException.InnerExceptions** property.  AggregateException.InnerExceptions can be enumerated to access the original exception(s) that were thrown. However, unless the caller is _awaiting_ the task that is running (or using Task.Wait which is a blocking wait), the AggregateException from the Task will **not** be propagated to the caller until the Task is garbage collected. This can lead to some seemingly strange behavior where an operation has since completed (eg from a Button click) and a second or two later, the AggregateException is thrown.  -->
 AggregateException にラップされた未処理の例外は、**AggregateException.InnerExceptions** プロパティに含まれています。AggregateException.InnerExceptions を列挙することで、発生元の例外にアクセスできます。ただし、呼び出し側が実行中のタスクを _待機_ していない限り (あるいは Task.Wait を使ってブロッキング待ちをしていない限り)、タスクからの AggregateException は、タスクがガベージ コレクションされるまで呼び出し側には **伝わりません**。これにより、操作が完了した後 (例: ボタンのクリック) 1～2秒後に AggregateException が発生するという、一見奇妙な動作が発生する可能性があります。
@@ -281,10 +293,10 @@ AggregateException にラップされた未処理の例外は、**AggregateExcep
    //This code will never be hit
    ...
  }
- //Because we are not awaiting the asynchronous method, the add-in code will
+ //Because we are not awaiting the asynchronous method, the add-in code will 
  //exit the scope of the try/catch the moment after DoWorkAsync() is called. Any
- //exception thrown within DoWorkAsync will be propagated _after_ the returned task
- //is garbage collected (which could be at a much later point in time depending on
+ //exception thrown within DoWorkAsync will be propagated _after_ the returned task 
+ //is garbage collected (which could be at a much later point in time depending on 
  //how long DoWorkAsync runs before failing ...)
 
  ...
@@ -312,14 +324,13 @@ AggregateException にラップされた未処理の例外は、**AggregateExcep
    //directly
      ...
  //Because we are awaiting the task, we remain within the scope
- //of the try/catch while DoWorkAsync() is executing and can catch
- //the relevant exception type(s). Notice we do not need to
+ //of the try/catch while DoWorkAsync() is executing and can catch 
+ //the relevant exception type(s). Notice we do not need to 
  //handle 'AggregateException'...
 
 ```
 
-<!-- ### Progress and Cancellation -->
-### Progress and Cancellation
+### Progress と Cancellation
 
 <!-- Use of Progressors and _Cancelable_Progressors are covered in detail within [ProConcepts-Framework, Progress and Cancellation](ProConcepts-Framework#progress-and-cancellation). This section primarily augments that material with a discussion on the use of CancellationTokenSource and CancellationToken. -->
 プログレッサとキャンセラブル プログレッサの使用については、[ProConcepts-Framework, Progress and Cancellation](ProConcepts-Framework#progress-and-cancellation) で詳しく説明しています。このセクションでは、主に CancellationTokenSource と CancellationToken の使用について説明し、その資料を補完します。
@@ -327,7 +338,7 @@ AggregateException にラップされた未処理の例外は、**AggregateExcep
 <!-- Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately. -->
 注記: Progressor パラメーターを必要とする非同期メソッドで進捗状況を表示しない、またはキャンセルしない場合のデフォルトは、組み込みの静的な [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10977.html)(または CancelableProgressor.None) を使用します。また、プログレッサ ダイアログが Visual Studio デバッガーの UI スレッドに干渉するのを防ぐために (その逆も同様に)、デバッガーで実行している際はプログレッサの表示が抑制されます。プログレッサの表示は、ProgressorSource [コンストラクタ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10989.html) をオーバーロードし `delayedShow` パラメーターを扱うことで制御できます。"delayedShow = **true**" を設定すると、タスクが早く完了した場合にダイアログの表示を遅らせることができます。"delayedShow = **false**" (デフォルト) を設定すると、遅延がなく、ダイアログがすぐに表示されます。
 
-<!-- **CancellationTokenSource and CancellationToken** -->
+
 **CancellationTokenSource と CancellationToken**
 
 <!-- The .NET TAP API provides a non-visual, built-in cancellation mechanism that uses a [CancellationTokenSource and a CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads). The CancellationTokenSource provides the cancellation "trigger" or initiator whereas the CancellationToken provides the listener to allow cancellable methods to 'observe' if, or when, they have been cancelled. The CancellationTokenSource contains its associated CancellationToken within a `CancellationTokenSource.Token` property. -->
@@ -368,13 +379,13 @@ CancellationToken のキャンセル ステータスを定期的にチェック�
     catch (OperationCanceledException e) {
       //we were cancelled - take appropriate action
     }
-    finally {
+    finally { 
       _cts = null;//Dispose of any old source
     }
  }
 
  //The Cancellable operation elsewhere in the add-in...
- //Consumes a CancellationToken
+ //Consumes a CancellationToken 
  public Task RunCancelableProgressAsync(CancellationToken token) {
     return QueuedTask.Run(()=> {
       ...
@@ -414,16 +425,15 @@ ArcGIS Pro API のメソッドの大部分は同期型で、同期型メソッ�
 これは、QueuedTask.Run のコンテキスト内でメソッドを (操作の中で) 実行する必要があることを開発者に通知しています。QueuedTask.Run (および BackgroundTask.Run) は、呼び出された際に呼び出し元にタスクを返し、完了するまで待機できます。
 
 <!-- The initial mistake add-in developers can make when first working with the Pro API is to attempt to call synchronous methods directly in their add-in logic without wrapping them in a QueuedTask.Run. This will result in a `ArcGIS.Core.CalledOnWrongThreadException` exception* when the first API method that requires the MCT is called. This error is easily fixed by wrapping the appropriate methods in a QueuedTask.Run which is the subject of the next section. -->
-アドイン開発者が ArcGIS Pro API を初めて使用する際に陥りやすいミスは、同期メソッドを QueuedTask.Run でラップせずに、アドイン ロジック内で直接呼び出すことです。これにより、MCT を必要とする最初の API メソッドが呼び出されたときに、`ArcGIS.Core.CalledOnWrongThreadException` 例外* が発生します。このエラーは、適切なメソッドをQueuedTask.Run でラップすることで簡単に修正できます。次のセクションで説明しています。
+アドイン開発者が ArcGIS Pro API を初めて使用する際に陥りやすいミスは、同期メソッドを QueuedTask.Run でラップせずに、アドイン ロジック内で直接呼び出すことです。これにより、MCT を必要とする最初の API メソッドが呼び出されたときに、`ArcGIS.Core.CalledOnWrongThreadException` 例外* が発生します。このエラーは、適切なメソッドを QueuedTask.Run でラップすることで簡単に修正できます。次のセクションで説明しています。
 
 <!-- >&#42; It is not intended that the CalledOnWrongThreadException occur in production code. The exception is provided as a debugging aid to inform developers that they are using the wrong thread to invoke the method. It is assumed that this condition would be fixed in the normal course of development. -->
 >&#42; CalledOnWrongThreadException が本番環境で発生することは意図していません。この例外は、メソッドの呼び出しに間違ったスレッドを使用していることを開発者に知らせるためのデバッグ補助として提供されています。この状態は、通常の開発過程で修正されることを想定しています。
 
-<!-- ### Using QueuedTask -->
 ### QueuedTask の使用
 
 <!-- The most common syntax for invoking synchronous methods with a QueuedTask.Run is to use what is known as an "anonymous" function or delegate or "[lambda](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)". A lambda that does not return a value is defined as an ['Action'](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-6.0) whereas a lambda that does return a value is defined as a ['Func'](https://docs.microsoft.com/en-us/dotnet/api/system.func-2?view=net-6.0). QueuedTask.Run (and BackgroundTask.Run) accept both types meaning that add-in developers can choose to return a value from their lambdas to the caller, or not, as needed*. Lambdas can also be parameterized to accept arguments though that is not common. -->
-QueuedTask.Runを使用して同期メソッドを呼び出すための最も一般的な構文は、"無名" 関数やデリゲート、または "[ラムダ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)" と呼ばれるものを使用することです。値を返さないラムダは ['Action'](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-6.0) として定義され、値を返すラムダは ['Func'](https://docs.microsoft.com/en-us/dotnet/api/system.func-2?view=net-6.0) として定義されます。QueuedTask.Run (および BackgroundTask.Run) は両方のタイプを受け入れます。つまり、アドイン開発者は、必要に応じて、ラムダから呼び出し元に値を返すかどうかを選択できます*。ラムダは、引数を受け入れるようにパラメーター化できますが、それは一般的ではありません。
+QueuedTask.Run を使用して同期メソッドを呼び出すための最も一般的な構文は、"無名" 関数やデリゲート、または "[ラムダ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)" と呼ばれるものを使用することです。値を返さないラムダは ['Action'](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-6.0) として定義され、値を返すラムダは ['Func'](https://docs.microsoft.com/en-us/dotnet/api/system.func-2?view=net-6.0) として定義されます。QueuedTask.Run (および BackgroundTask.Run) は両方のタイプを受け入れます。つまり、アドイン開発者は、必要に応じて、ラムダから呼び出し元に値を返すかどうかを選択できます*。ラムダは、引数を受け入れるようにパラメーター化できますが、それは一般的ではありません。
 
 <!-- The general syntax for using a lambda with the QueuedTask* is as follows (although not explicitly mentioned, the "general" syntax is pretty much the same for use with a BackgroundTask.Run as well): -->
 QueuedTask* でラムダを使用するための一般的な構文は次のとおりです (明示的には言及されていませんが、"一般的な" 構文は、BackgroundTask.Run で使用する場合もほぼ同じです):
@@ -436,7 +446,7 @@ QueuedTask* でラムダを使用するための一般的な構文は次のと�
  });
 
  //Though this is the more common syntax - rather than assigning the returned
- //task into a local variable we simply await it - same as we did with asynchronous
+ //task into a local variable we simply await it - same as we did with asynchronous 
  //methods in the preceding section
  await QueuedTask.Run(() => {
     //code goes here
@@ -724,7 +734,7 @@ QueuedTask.Run (および BackgroundTask.Run) は、戻り値のあるラムダ�
 ## カスタム メソッドの開発
 
 <!-- Add-in developers often find it useful to create their own libraries of classes and methods - especially utility and helper functions that wrap re-usable workflows. The suggested pattern for add-in developers is to follow the same conventions as the API - namely: write predominantly synchronous methods and provide asynchronous alternatives as needed. -->
-アドイン開発者は、クラスやメソッド、特に再利用可能なワークフローをラップするユーティリティやヘルパー関数の独自のライブラリを作成すると便利です。アドイン開発者に推奨されるパターンは、API と同じ規則に従うことです。つまり、主に同期メソッドを記述し、必要に応じて非同期の代替メソッドを提供します。
+アドイン開発者は、クラスやメソッド、特に再利用可能なワークフローをラップするユーティリティーやヘルパー関数の独自のライブラリを作成すると便利です。アドイン開発者に推奨されるパターンは、API と同じ規則に従うことです。つまり、主に同期メソッドを記述し、必要に応じて非同期の代替メソッドを提供します。
 
 <!-- Assume, for the following discussion, that we have the same selection and zoom workflow from the previous section that we want to 'convert' into a synchronous and asynchronous method. -->
 以下の説明では、前のセクションで説明した、選択とズームのワークフローを、同期と非同期メソッドに "変換" することを想定しています。
@@ -781,7 +791,7 @@ QueuedTask.Run (および BackgroundTask.Run) は、戻り値のあるラムダ�
 
 
 <!-- The QueuedTask provides two static properties add-ins can use to check the thread the code is currently executing on: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) and [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) to determine if we are on the UI or MCT respectively. Either will work for our purposes. If we are not on the MCT we will throw a CalledOnWrongThreadException making the thread affinity requirements of our method clear to other developers. Usually, the thread check goes first: -->
-QueuedTask には、コードが現在実行されているスレッドをチェックするためにアドインが使用できる 2 つの静的プロパティがあります: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) と [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) で、それぞれ UI と MCT のどちらにいるかを判断します。今回の目的ではどちらでも構いません。MCT 上にいない場合は、CalledOnWrongThreadException をスローして、他の開発者にこのメソッドのスレッド アフィニティ要件を明らかにします。通常、スレッド チェックは最初に行います:
+QueuedTask には、コードが現在実行されているスレッドをチェックするためにアドインが使用できる 2 つの静的プロパティがあります: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) と [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) で、それぞれ UI と MCT のどちらにいるかを判断します。今回の目的ではどちらでも構いません。MCT 上にいない場合は、CalledOnWrongThreadException をスローして、他の開発者にこのメソッドのスレッド アフィニティー要件を明らかにします。通常、スレッド チェックは最初に行います:
 
 ```cs
 
@@ -859,7 +869,7 @@ UI の更新を行うアドイン コードが UI または ArcGIS Pro バック
 この例は BeginInvoke (非同期) を使用しており、それを待機していないことに注意してください。BeginInvoke を使用するための構文は、やや複雑になる可能性があります。 主な問題は、通常、匿名デリゲートのみを除くオーバーロードを使用する場合 (つまり、 "() => ..." ラムダ) です。"Action" と入力するには、ラムダの明示的なキャストを提供する必要があります。そうしないと、コードがコンパイルされません。キャストは次のようになります: `(Action)(... lambda going here ...)` これは `(Action)(() => UpdateProgress(...))` の最終的な構文につながります。
 
 <!-- Add-ins can consolidate the UI update logic into a utility method which has the added benefit of simplifying the syntax like so: -->
-アドインは、UI の更新ロジックをユーティリティ メソッドに統合することができ、次のように構文を単純化できるという利点があります:
+アドインは、UI の更新ロジックをユーティリティー メソッドに統合することができ、次のように構文を単純化できるという利点があります:
 
 ```cs
   //Utility method to consolidate UI update logic
@@ -937,7 +947,7 @@ ArcGIS Pro のバックグラウンド スレッド プールは、通常の部�
 BackgroundTask は QueuedTask とは大きく異なります。QueuedTask は操作を 単一のスレッド (MCT) にキューを追加し、送信された操作を FIFO 順に実行しますが、BackgroundTask は、ArcGIS Pro のバックグラウンド スレッド プールで使用可能なスレッドを使用して、送信された操作を **同時に** 実行します。同時に実行されるバックグラウンド タスク間で共有されるアドインの状態は、破損を防ぐために、適切なロック、ミューテックスなどで保護する必要があります。バックグラウンド操作が行われている間、ユーザーは自由に現在のプロジェクトをアンロードしたり、アクティブなビューを変更したり、アプリケーションに変更を加えたりすることができます。バックグラウンド操作は、そのような場合にも対応できるように堅牢である必要があります。ネストされた BackgroundTask は、もしそのようなことがあったとしても、**インライン化されません**。これを、ネストされた QueuedTasks が (単一のスレッドに) インライン化され、同期関数であるかのように実行される QueuedTask と比較してください。
 
 <!-- Although BackgroundTask is not really intended for use with objects that have thread affinity, thread affinity can be provided by using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) of type `TaskPriority.single` when invoking the lambda in BackgroundTask.Run to executes Tasks on a consistent thread: -->
-BackgroundTask は、スレッド アフィニティを持つオブジェクトでの使用を想定していませんが、BackgroundTask.Run でラムダを呼び出す際に `TaskPriority.single` 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) を使用することで、スレッド アフィニティを提供し、一貫したスレッドでタスクを実行できます:
+BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、BackgroundTask.Run でラムダを呼び出す際に `TaskPriority.single` 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) を使用することで、スレッド アフィニティーを提供し、一貫したスレッドでタスクを実行できます:
 
 ```cs
 
@@ -951,7 +961,7 @@ BackgroundTask は、スレッド アフィニティを持つオブジェクト�
 ```
 
 <!-- In the following example, a utility method uses the BackgroundTask to generate a series of Preview Images from a collection of StyleItems. As application state is not being changed there is no need to tie up the QueuedTask with this operation. Additionally, as generation of preview images can be expensive, the BackgroundTask is being run using the default priority of `TaskPriority.normal`: -->
-以下の例では、ユーティリティ メソッドが BackgroundTask を使用して、StyleItems のコレクションから一連のプレビュー画像を生成しています。アプリケーションの状態は変更されていないため、QueuedTask をこの操作と結び付ける必要はありません。 さらに、プレビュー画像の生成にはコストがかかる可能性があるため、BackgroundTask はデフォルトの優先度である `TaskPriority.normal` を使用して実行されています:
+以下の例では、ユーティリティー メソッドが BackgroundTask を使用して、StyleItems のコレクションから一連のプレビュー画像を生成しています。アプリケーションの状態は変更されていないため、QueuedTask をこの操作と結び付ける必要はありません。 さらに、プレビュー画像の生成にはコストがかかる可能性があるため、BackgroundTask はデフォルトの優先度である `TaskPriority.normal` を使用して実行されています:
 
 ```cs
 using System.Windows.Media;
@@ -993,4 +1003,3 @@ var point_symbols = await QueuedTask.Run(() => theStyle.SearchSymbols(StyleItemT
 var preview_images = await GeneratePreviewImagesAsync(point_symbols);
 
 ```
-

@@ -1,4 +1,4 @@
-//Open a layout…
+
 The layout functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Layouts assembly. This assembly provides classes and members that support managing layouts, layout elements and working with layout views. This includes creating new layouts and layout elements, modifying existing elements, managing selections, and layout view control and navigation.
 
 ```
@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -52,7 +52,7 @@ Visual Studio: 2022
 The [Layout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11085.html) class represents a page layout in a project and provides access to basic layout properties, including page information, access to elements, and export methods.  When working with layouts, one of the primary steps is to either reference an existing layout or create a new layout. A project can contain zero to many layouts. Within the application, existing layouts appear in the Catalog pane as individual project items, or as open views. Layout views are associated with a single layout. You can have multiple views for a single layout. For a project, only one view can be active at a time. The active view may, or may not be a layout view. 
 
 ### Create a New Layout
-When you create a new layout using the SDK with the [LayoutFactory.Instance.CreateLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18617.html) method, it creates a layout project item that automatically appears in the Contents pane. There are two overloads:
+When you create a new layout using the SDK with the [LayoutFactory.Instance.CreateLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18617.html) method, it creates a layout project item that automatically appears in the Layouts folder collection in the Catalog pane. There are two overloads:
 
 ```cs
 public class LayoutFactory : ILayoutFactory {
@@ -1223,7 +1223,7 @@ A [LayoutView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1
 * The active view is not necessarily a layout view.  
 
 ### Activate an Existing View
-In the [Reference an existing layout](#reference-an-existing-layout) section there is a sample that shows how to reference a layout associated with the active layout view.  But another scenario involves making an already open layout view active.  This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then active it.
+In the [Retrieving an existing layout](#retrieving-an-existing-layout) section there is a sample that shows how to reference a layout associated with the active layout view.  But another scenario involves making an already open layout view active.  This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.
 
 ```C#
 //Check to see if a layout view exists.  If it does, activate it.

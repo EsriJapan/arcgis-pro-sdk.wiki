@@ -8,8 +8,8 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          10/06/2024 
-    ArcGIS Pro:    3.4
+    Date:          04/25/2025 
+    ArcGIS Pro:    3.5
     Visual Studio: 2022
 ```
 
@@ -147,9 +147,9 @@ Still, when you require new Pro tools which involve interaction with maps, scene
 -->
 移行する際には、労力と複雑さの観点から、ArcGIS Pro のカスタマイズ オプションを検討するのが役に立ちます。ArcGIS Pro のカスタマイズには、3 つの一般的なオプションまたはアプローチがあり、複雑度の低いものから高いものへと記載しています。
 
-* **設定を使用して UI を構成し、タスクを使用してワークフローを構成する。** この複雑度の低いアプローチは、必要な機能が既存の ArcGIS Pro ツールおよび機能によってカバーされており、ArcGIS Pro プロジェクトとワークフローを整理したい場合に最適です。この場合、[Pro リボンのカスタマイズ](https://pro.arcgis.com/ja/pro-app/get-started/customize-the-ribbon.htm) のように、UI を少し変更するだけでよい場合もあります。また、ArcGIS Pro の [タスク](https://pro.arcgis.com/ja/pro-app/help/tasks/whatistask.htm) を使用すると、繰り返し使用できるワークフローを構成し、ArcGIS Pro の標準ツール、ジオプロセッシング ツール、および独自のジオプロセシング モデルを埋め込むことができます。これらのタイプのアップデートは、多くの組織のニーズを満たすことができ、ArcGIS Pro のバージョンをアップグレードする際に簡単に管理することができます。
+* **設定を使用して UI を構成し、タスクを使用してワークフローを構成する。** この複雑度の低いアプローチは、必要な機能が既存の ArcGIS Pro ツールおよび機能によってカバーされており、ArcGIS Pro プロジェクトとワークフローを整理したい場合に最適です。この場合、[Pro リボンのカスタマイズ](https://pro.arcgis.com/ja/pro-app/get-started/customize-the-ribbon.htm) のように、UI を少し変更するだけでよい場合もあります。また、ArcGIS Pro の [タスク](https://pro.arcgis.com/ja/pro-app/help/tasks/whatistask.htm) を使用すると、繰り返し使用できるワークフローを構成し、ArcGIS Pro の標準ツール、ジオプロセシング ツール、および独自のジオプロセシング モデルを埋め込むことができます。これらのタイプのアップデートは、多くの組織のニーズを満たすことができ、ArcGIS Pro のバージョンをアップグレードする際に簡単に管理することができます。
 
-* **ジオプロセシングと Python を使用して自動化する。** 次に、[ModelBuilder](https://pro.arcgis.com/ja/pro-app/help/analysis/geoprocessing/modelbuilder/what-is-modelbuilder-.htm) によるジオプロセシング モデルの作成と、[ArcPy](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm) による Python スクリプトの開発について説明します。このアプローチでは、一般的なタスクや操作を自動化するための強力で反復可能なスクリプトを作成することができます。ArcGIS Pro  でジオプロセシングと Python を使用することは非常に強力であり、プロセスやルーチンで ArcGIS Pro を使用する多くの側面は、このオプションを介してのみ可能であることに注意することが重要です。このように、ジオプロセシングツールや Python スクリプトは、ArcGIS Pro SDK を使用してタスクやより大きなワークフローと統合することもできます。
+* **ジオプロセシングと Python を使用して自動化する。** 次に、[ModelBuilder](https://pro.arcgis.com/ja/pro-app/help/analysis/geoprocessing/modelbuilder/what-is-modelbuilder-.htm) によるジオプロセシング モデルの作成と、[ArcPy](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm) による Python スクリプトの開発について説明します。このアプローチでは、一般的なタスクや操作を自動化するための強力で反復可能なスクリプトを作成することができます。ArcGIS Pro でジオプロセシングと Python を使用することは非常に強力であり、プロセスやルーチンで ArcGIS Pro を使用する多くの側面は、このオプションを介してのみ可能であることに注意することが重要です。このように、ジオプロセシング ツールや Python スクリプトは、ArcGIS Pro SDK を使用してタスクやより大きなワークフローと統合することもできます。
 
 * **ArcGIS Pro SDK を使用して、独自のカスタム ツールとソリューションで拡張する。** 最も高度なアプローチは、[ArcGIS Pro SDK](https://pro.arcgis.com/ja/pro-app/latest/sdk/) を使用した独自のアドイン開発です。Microsoft Visual Studio と .NET を使用して、Pro UI に直接統合された高度な ArcGIS Pro カスタマイズを開発し、効率的なワークフローとユーザー エクスペリエンスを提供することが可能です。ArcGIS Pro SDK の開発者は、SDK プロジェクト テンプレートを基に、アドイン、構成管理、プラグイン データソース、CoreHost アプリケーションのいずれかの ArcGIS Pro 拡張パターンを選択し開発することができます。各パターンについては、次のセクションで説明します。
 
@@ -157,7 +157,7 @@ Still, when you require new Pro tools which involve interaction with maps, scene
 
 ワークフローの使用頻度が高い場合や、複雑なステップが多い場合、ユーザーにとって使い勝手が悪くなる可能性があります。ユーザーは、より速く、より自動化された方法でタスクを完了することができる、よりカスタマイズされたソリューションを好むかもしれません。このような場合には、Python やジオプロセシングを使用してステップを自動化したり、ArcGIS Pro SDK を使用してカスタム アドインを開発することを検討する良い機会です。
 
-しかし、マップやシーンなどとのインタラクションを伴う新しい ArcGIS Pro ツールが必要で、基本的な構成と自動化を超える場合、または ArcGIS Pro UI のカスタマイズが必要な場合は、ArcGIS Pro SDK を使用して ArcGIS Pro を拡張することを検討する必要があります。SDK を使用してアドインを開発することは、精度と生産性の面で優れた選択肢となり得ます。 また、ArcGIS Pro の UI を一貫して改良または合理化し、新しい独自の機能や時間節約につながる機能を提供したい場合、アドインが非常に有益な手段となります。
+しかし、マップやシーンなどとのインタラクションを伴う新しい ArcGIS Pro ツールが必要で、基本的な構成と自動化を超える場合、または ArcGIS Pro UI のカスタマイズが必要な場合は、ArcGIS Pro SDK を使用して ArcGIS Pro を拡張することを検討する必要があります。SDK を使用してアドインを開発することは、精度と生産性の面で優れた選択肢となり得ます。また、ArcGIS Pro の UI を一貫して改良または合理化し、新しい独自の機能や時間節約につながる機能を提供したい場合、アドインが非常に有益な手段となります。
 
 <!--
 ## Extensibility Patterns
@@ -184,11 +184,11 @@ SDK を使用して構築できる ArcGIS Pro の拡張パターンは 4 つあ�
 
 * モジュール アドイン (.esriAddinX ファイル) - 新しいツールや機能を構築するための広範な ArcGIS Pro カスタマイゼーション機能を提供します。これらのカスタマイズは、簡単に共有およびインストールできる単一の圧縮された zip ファイルにパッケージ化されています。
 
-* 構成管理 (.proConfigX ファイル) - 従来のモジュール アドインのすべての機能に加えて、ArcGIS Pro UI とユーザーエクスペリエンスの追加カスタマイズを提供します。
+* 構成管理 (.proConfigX ファイル) - 従来のモジュール アドインのすべての機能に加えて、ArcGIS Pro UI とユーザー エクスペリエンスの追加カスタマイズを提供します。
 
 * プラグイン データソース (.esriPlugin) - 開発者が ArcGIS Pro とカスタム データソースの統合を構築できるようにする特化型パターンです。 
 
-* CoreHost アプリケーション (.exe) - 64 ビットのジオデータベースとジオメトリにアクセスするための ArcGIS Pro アセンブリのサブセットを使用して、スタンドアロンの WPF およびコンソール アプリケーションを構築するための、もう 1 つの特別なパターンです。
+* コアホスト アプリケーション (.exe) - 64 ビットのジオデータベースとジオメトリーにアクセスするための ArcGIS Pro アセンブリのサブセットを使用して、スタンドアロンの WPF およびコンソール アプリケーションを構築するための、もう 1 つの特別なパターンです。
 
 それでは、それぞれのパターンを見ていきましょう。
 
@@ -235,7 +235,7 @@ _[QA Review Tool SDK サンプル](https://github.com/esri/arcgis-pro-sdk-commun
 より専門的な SDK のパターンを使用する場合の考慮事項。
 * ArcGIS Pro のスタートアップ プロセスを完全に制御する必要がある場合 >> 構成管理を検討
 * レイヤーまたはテーブルとして使用したいデータフォーマットがある場合 >> プラグイン データソースを検討
-* スケジュールされたジオデータベース プロセスを実行する必要がある場合 >> CoreHost アプリケーションを検討
+* スケジュールされたジオデータベース プロセスを実行する必要がある場合 >> コアホスト アプリケーションを検討
 
 <!--
 ### Managed Configuration
@@ -282,7 +282,7 @@ _[ConfigWithStartWizard SDK サンプル](https://github.com/esri/arcgis-pro-sdk
 
 既存のアドインの機能を強化するため、または一連のアドインの機能を段階的にリリースするために、複数のアドインを使用してソリューションを実装する方法については、[ProConcepts: Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) ドキュメントで説明されています。このドキュメントでは、構成の起動を制御する方法、およびレジストリ設定やデスクトップ ショートカットなど、設定を処理するためのさまざまなオプションについても説明されています。 
 
-最初の構成を作成する際の手順については、[ProGuide: 構成管理](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Configurations) ドキュメントを参照してください。
+最初の構成管理を作成する際の手順については、[ProGuide: 構成管理](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Configurations) ドキュメントを参照してください。
 
 
 <!--
@@ -319,7 +319,7 @@ _[ProDataReader SDK サンプル](https://github.com/Esri/arcgis-pro-sdk-communi
 <!--
 ### CoreHost Application
 -->
-### CoreHost アプリケーション
+### コアホスト アプリケーション
 <!--
 The last pattern is the CoreHost Application, which allows developers to build standalone console and WPF applications with access to Pro’s Geodatabase and Geometry API functionality. To run these apps, ArcGIS Pro needs to be installed on the machine, but there’s no interaction with the Pro UI required to run and use the .exe application.  
 
@@ -338,7 +338,7 @@ You can find all the [CoreHost App samples here](https://github.com/Esri/arcgis-
 
 
 -->
-最後のパターンは CoreHost アプリケーションで、開発者は ArcGIS Pro の Geodatabase および Geometry API 機能にアクセスするスタンドアロン コンソールおよび WPF アプリケーションを構築することができます。これらのアプリケーションを実行するには、ArcGIS Pro がマシンにインストールされている必要がありますが、.exe アプリケーションを実行して使用するために必要な ArcGIS Pro UI のインタラクションはありません。 
+最後のパターンは コアホスト アプリケーションで、開発者は ArcGIS Pro の Geodatabase および Geometry API 機能にアクセスするスタンドアロン コンソールおよび WPF アプリケーションを構築することができます。これらのアプリケーションを実行するには、ArcGIS Pro がマシンにインストールされている必要がありますが、.exe アプリケーションを実行して使用するために必要な ArcGIS Pro UI のインタラクションはありません。 
 
 ドキュメントに記載されているように、API アクセスは Geodatabase クラスおよび Geometry クラスへの 64 ビット アクセスを持つ ArcGIS.Core に限定されています。CoreHost アプリケーションは、スケジュールされたジオデータベースの更新ルーチンや、スタンドアロン モードでのテーブルの表示や更新に使用することができます。
 
@@ -528,7 +528,7 @@ The following are links to resources in getting started and learning the Pro SDK
 
 * [**チューリアル**](https://developers.arcgis.com/documentation/arcgis-add-ins-and-automation/arcgis-pro/#tutorials) - ArcGIS Pro SDK チュートリアルは、コード サンプルを使用してアドインを構築するための簡単な手順を提供します。
 
-* [**コードサンプル**](https://github.com/esri/arcgis-pro-sdk-community-samples) - すぐにコンパイルできる多くのサンプルを使用して、アドインを実行し、ベストプラクティスを理解することができます。また、サンプルを自分のプロジェクトに統合することもできます。サンプルは、ドキュメントにある SDK のトピックに従って、フレームワーク、コンテンツ、編集、ジオデータベースなど、ArcGIS Pro の機能ごとに分類されています。また、サンプルで使用するための[サンプルデータ](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) をダウンロードしてください。サンプルを使い始めるには、[こちら](https://github.com/EsriJapan/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples) が参考になります。
+* [**コードサンプル**](https://github.com/esri/arcgis-pro-sdk-community-samples) - すぐにコンパイルできる多くのサンプルを使用して、アドインを実行し、ベストプラクティスを理解することができます。また、サンプルを自分のプロジェクトに統合することもできます。サンプルは、ドキュメントにある SDK のトピックに従って、フレームワーク、コンテンツ、編集、ジオデータベースなど、ArcGIS Pro の機能ごとに分類されています。また、サンプルで使用するための [サンプルデータ](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) をダウンロードしてください。サンプルを使い始めるには、[こちら](https://github.com/EsriJapan/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples) が参考になります。
 
 * [**コードスニペット**](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets) - SDK のトピックごとのコードスニペットの完全なリストです。
 

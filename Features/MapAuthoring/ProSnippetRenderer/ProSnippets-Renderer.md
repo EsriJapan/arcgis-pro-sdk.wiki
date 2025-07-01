@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -21,7 +21,7 @@ Visual Studio:         2022
 
  Renders a feature layer using Pie chart symbols to represent data
  
- ![Pie chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ ![Pie chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
  
 ```cs
 internal static Task PieChartRendererAsync()
@@ -76,7 +76,7 @@ internal static Task PieChartRendererAsync()
 
  Renders a feature layer using Bar chart symbols to represent data
  
- ![bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ ![bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
  
 ```cs
 internal static Task BarChartRendererAsync()
@@ -131,7 +131,7 @@ internal static Task BarChartRendererAsync()
 
  Renders a feature layer using stacked bar chart symbols to represent data
  
- ![stacked bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ ![stacked bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
  
 ```cs
 internal static Task StackedBarChartRendererAsync()
@@ -186,7 +186,7 @@ internal static Task StackedBarChartRendererAsync()
 ### Class Breaks renderer with graduated colors.
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 ```cs
 internal static Task CBRendererGraduatedColors()
@@ -217,7 +217,7 @@ internal static Task CBRendererGraduatedColors()
 ### Class Breaks renderer with graduated colors and outline
 
  Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
- ![graduatedColorOutline.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 ```cs
 internal static Task CBRendererGraduatedColorsOutlineAsync()
@@ -281,7 +281,7 @@ internal static Task CBRendererGraduatedColorsOutlineAsync()
 ### Class Breaks renderer with graduated symbols.
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 ```cs
 internal static Task CBRendererGraduatedSymbols()
@@ -315,7 +315,7 @@ internal static Task CBRendererGraduatedSymbols()
 ### UnClassed graduated color renderer.
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 ```cs
 internal static Task UnclassedRenderer()
@@ -352,7 +352,7 @@ internal static Task UnclassedRenderer()
 ### Class Breaks renderer with Manual Intervals
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
-  ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
+  ![cb-colors-manual-breaks.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
  
 ```cs
 internal static Task CBGraduatedColorsManualBreaks()
@@ -417,7 +417,7 @@ internal static Task CBGraduatedColorsManualBreaks()
 ### Dot Density renderer.
 
  Renders a polygon feature layer with Dot Density symbols to represent quantities.
- ![Dot Density renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
+ ![Dot Density renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
  
 ```cs
 internal static Task DotDensityRendererAsync()
@@ -489,7 +489,7 @@ internal static Task DotDensityRendererAsync()
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
  
- ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 ```cs
 internal static Task HeatMapRenderersAsync()
@@ -525,7 +525,7 @@ internal static Task HeatMapRenderersAsync()
 ### Proportional symbols renderer.
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 ```cs
 internal static Task ProportionalRendererAsync()
@@ -564,7 +564,7 @@ internal static Task ProportionalRendererAsync()
 
  Renders a Polygon feature layer using a single symbol.
  
- ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 ```cs
 internal static Task SimpleRendererPolygon()
@@ -600,7 +600,7 @@ internal static Task SimpleRendererPolygon()
 
  Renders a Point feature layer using a single symbol.
  
- ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 ```cs
 internal static Task SimpleRendererPoint()
@@ -634,7 +634,7 @@ internal static Task SimpleRendererPoint()
 
  Renders a Line feature layer using a single symbol.
  
- ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 ```cs
 internal static Task SimpleRendererLine()
@@ -668,7 +668,7 @@ internal static Task SimpleRendererLine()
 
  Renders a Line feature layer using a style from a StyleProjectItem.
  
- ![Simple Renderer Style item](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ ![Simple Renderer Style item](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 ```cs
 internal static Task SimpleRendererLineFromStyeItem()
@@ -706,7 +706,7 @@ internal static Task SimpleRendererLineFromStyeItem()
 
  Renders a feature layer using unique values from one or multiple fields
  
- ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
 internal static Task UniqueValueRendererAsync()

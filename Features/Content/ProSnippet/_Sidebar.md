@@ -14,6 +14,7 @@
 * [Get the Current project](ProSnippets-Content#get-the-current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
 * [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
+* [Change the Project's default gdb path](ProSnippets-Content#change-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
@@ -61,6 +62,16 @@
 * [Select project containers - for use with SelectItemAsync](ProSnippets-Content#select-project-containers---for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+
+#### [Portal Projects](ProSnippets-Content#portal-projects)
+
+* [Workflow to open an ArcGIS Pro project](ProSnippets-Content#workflow-to-open-an-arcgis-pro-project)<br>
+* [Determine if the project is a portal project from a project's path](ProSnippets-Content#determine-if-the-project-is-a-portal-project-from-a-projects-path)<br>
+* [Determine if the project is a portal project from a project object](ProSnippets-Content#determine-if-the-project-is-a-portal-project-from-a-project-object)<br>
+* [Get the portal from a portal project's path](ProSnippets-Content#get-the-portal-from-a-portal-projects-path)<br>
+* [Workflow to open an ArcGIS Pro project using the OpenItemDialog](ProSnippets-Content#workflow-to-open-an-arcgis-pro-project-using-the-openitemdialog)<br>
+* [Retrieve a project item from a portal and open it](ProSnippets-Content#retrieve-a-project-item-from-a-portal-and-open-it)<br>
+* [Retrieve the list of recently opened projects](ProSnippets-Content#retrieve-the-list-of-recently-opened-projects)<br>
 
 #### [Geodatabase Content](ProSnippets-Content#geodatabase-content)
 
@@ -116,5 +127,5 @@
 * [Set DownloadOptions for PPKX](ProSnippets-Content#set-downloadoptions-for-ppkx)<br>
 * [Set DownloadOptions for UnpackOther](ProSnippets-Content#set-downloadoptions-for-unpackother)<br>
 * [Set DownloadOptions for OfflineMaps](ProSnippets-Content#set-downloadoptions-for-offlinemaps)<br>
-* [Portal Project Options](ProSnippets-Content#portal-project-options)<br>
+* [Get/Set Portal Project Options](ProSnippets-Content#getset-portal-project-options)<br>
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               LinearReferencing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -162,7 +162,7 @@ public void LocateLineFeaturesAlongRoutes(Geodatabase geodatabase, string routeF
             // Create RouteEventSource using new event table
             using (RouteEventSource routeEventSource = new RouteEventSource(routeInfo, eventInfo, new LineEventSourceOptions()))
             {
-                // Use the RouteEventSource object 
+                // TODO
             }
         }
     }

@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024 
-ArcGIS Pro:    3.4
+Date:          04/25/2025 
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -2125,6 +2125,8 @@ You **cannot** chain or execute the running operation (accessed from the RowChan
 
 Row events fire from the main CIM thread when the row is modified on the main CIM thread. In the situation where the row is modified by a Geoprocessing tool that is working on a background thread, information about the table which has subscribed to the event is unknown. When the edit happens on the background thread it cannot jump to the main CIM thread to fire the event, resulting in the event not getting fired.  
 
+At ArcGIS Pro 3.4, we included events on relationship classes.  That is if a row participates in a relationship (as either the origin or destination feature), then an OnRowChanged event will fire (for both the origin and destination features) when the relationship detects a change. An example of this is if a new relationship row is added to a dataset, or if a relationship row is removed (by nulling a foreign key).  As a result you may see additional OnRowChanged events fire when datasets participate in relationships when performing editing operations.  This will include scenarios working with feature linked annotation (which are modelled in the geodatabase with a relationship class). 
+
 ## Sketch Events
 
 As of 2.7, the ArcGIS Pro API supports several events for notifications of edit sketch changes, including:
@@ -2492,7 +2494,7 @@ The following are **Important notes** regarding registering guids against a tabl
 * Any number of extension ids can be added to a table or feature class. 
 * Adding an extension id will limit the backward compatibility of the given table/feature class to ArcGIS Pro 3.1.  This means the given table or feature class cannot be used or referenced within ArcGIS Pro 3.0 or earlier.
 * As with all properties that change the minimum client version, removing all activation extension ids will re-compute the minimum required client version. So removing activation extensions potentially allows older clients to open the table (depending on what other Geodatabase functionality is enabled on the table). Refer to [RemoveActivationExtension](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14653.html)
-* Activation extension ids are supported on registered classes in Enterprise, File, Mobile and on ArcObjects Feature Service geodatabases.
+* Activation extension ids are supported on registered classes in Enterprise, File, Mobile and on ArcObjects Feature Service geodatabases. They are currently **not** supported for hosted feature services published to ArcGIS Online and Portal for ArcGIS.
 * Calling AddActivationExtension when the table is being edited will fail.
 * Use the [GetActivationExtensions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14651.html) method to get the readonly list of extension ids (guids) registered with the table or feature class.
 
@@ -2715,7 +2717,7 @@ You can find a sample related to map topology graphs [here](https://github.com/E
 
 The [Geometry control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29140.html) provides a UI for viewing vertices. The `GeometryMode` dependency property provides two options to configure the control - set it to `GeometryMode.Geometry` to view the vertices of a geometry or `GeometryMode.Sketch` to view the vertices of a sketch. 
 
-In `GeometryMode.Geometry` mode, the control acts the same as the Geometry tab on the Attributes pane. Bind the geometry to be shown to the Geometry property of the control. This geometry can be one that is created on-the-fly or a geometry of an existing feature.  If the geometry is Z-aware or M-aware the control will display the Z and/or M values. 
+In `GeometryMode.Geometry` mode, the control acts the same as the Geometry tab on the Attributes pane. Bind the geometry to be loaded into the grid to the Geometry property of the control. This geometry can be one that is created on-the-fly or a geometry of an existing feature.  If the geometry is Z-aware or M-aware the control will display the Z and/or M values. 
 
 ```xml
  <UserControl x:Class="Example.GeometryViewDockpane"
@@ -2723,7 +2725,7 @@ In `GeometryMode.Geometry` mode, the control acts the same as the Geometry tab o
     ...>
 
  <Grid>
-   <editControls:GeometryControl GeometryMode="Geometry" Geometry="{Binding Geometry}" />
+   <editControls:GeometryControl GeometryMode="Geometry" Geometry="{Binding Geometry}"/>
  </Grid>
 ```
 
@@ -2766,6 +2768,42 @@ The SketchLayer property in the associated (dockpane) view model is defined as:
 ```
 
 ![geometryControlSketch](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
+
+Two new properties are available in the ArcGIS Pro 3.5 release.  The [ShowSelectionTab](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31877.html) property indicates whether the Selected Vertices tab is displayed.  The default value of this property is false meaning that the tab is not displayed.  When the `ShowSelectionTab` property is true, the [ViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31878.html) property  allows you to programmatically set the active tab. 
+
+Here is sample xaml and view model code defining these properties.
+
+```xml
+ <UserControl x:Class="Example.GeometryViewDockpane"
+    ... xmlns:editControls="clr-namespace:ArcGIS.Desktop.Editing.Controls;assembly=ArcGIS.Desktop.Editing"
+    ...>
+
+ <Grid>
+   <editControls:GeometryControl GeometryMode="Geometry" Geometry="{Binding Geometry}" ShowSelectionTab="{Binding ShowSelectionTab}" 
+                                 ViewMode="{Binding ViewMode}"/>
+ </Grid>
+```
+
+```cs
+    ArcGIS.Desktop.Editing.Controls.ViewMode _viewMode = ArcGIS.Desktop.Editing.Controls.ViewMode.AllVertices;
+    public ArcGIS.Desktop.Editing.Controls.ViewMode ViewMode
+   {
+     get => _viewMode;
+     set => SetProperty(ref _viewMode, value);
+   }
+
+   private bool _showSelectionTab = true;
+   public bool ShowSelectionTab
+   {
+     get => _showSelectionTab;
+     set => SetProperty(ref _showSelectionTab, value);
+   }
+```
+
+The Geometry control displaying the Selected Vertices tab and the associated selection information will look similar to the following image. 
+
+![Selection Tab](https://github.com/user-attachments/assets/3d5fc7f1-623b-4c54-b772-069131e03862)
+
 
 A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
 

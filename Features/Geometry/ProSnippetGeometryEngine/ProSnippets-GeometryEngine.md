@@ -4,8 +4,8 @@ Language:              C#
 Subject:               GeometryEngine  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -1836,7 +1836,7 @@ distances = GeometryEngine.Instance.GetDistancesAtM(polyline, AsRatioOrLength.As
 
 ```
   
-### Get a polyline and other details corresponding to the subcurve(s) between the specified M-values - GetSubCurveBetweenMsEx
+### Get a polyline and other details corresponding to the subcurves between the specified M-values GetSubCurveBetweenMsEx
 ```cs
 string json = "{\"hasM\":true,\"paths\":[[[-2000,0,1],[-1000,1000,-1],[-1000,0,3],[1000,1000,4],[2000,1000,5],[2000,2000,6],[3000,2000,7],[4000,0,8]]],\"spatialReference\":{\"wkid\":3857}}";
 Polyline polyline = PolylineBuilderEx.FromJson(json);
@@ -3221,6 +3221,25 @@ slices = GeometryEngine.Instance.SlicePolygonIntoEqualParts(p, 2, Math.PI / 4, S
 
 ```
   
+### Smooth a multipart
+```cs
+// smooth with a maxDeviation of 0
+Polyline smoothPolyline = GeometryEngine.Instance.Smooth(polyline, 0) as Polyline;
+
+// smooth with a maxDeviation of 0.5
+smoothPolyline = GeometryEngine.Instance.Smooth(polyline, 0.5) as Polyline;
+
+// smooth a polygon with a maxDeviation of 0
+Polygon smoothPolygon = GeometryEngine.Instance.Smooth(polygon, 0) as Polygon;
+
+// maxDeviation < 0 behaves as if maxDeviation = 0
+smoothPolygon = GeometryEngine.Instance.Smooth(polygon, -1) as Polygon;
+
+// NaN maxDeviation behaves as if maxDeviation = 0
+smoothPolygon = GeometryEngine.Instance.Smooth(polygon, double.NaN) as Polygon;
+
+```
+  
 ### Split multipart at point
 ```cs
 // define a polyline
@@ -3518,6 +3537,18 @@ List<Polygon> manyPolygonsZ = new List<Polygon>
 };
 
 Polygon polygon = GeometryEngine.Instance.Union(manyPolygonsZ) as Polygon;
+```
+  
+### Generalize a multipart - Weed
+```cs
+// generalize with a maxDeviation of 0
+Polyline weedPolyline = GeometryEngine.Instance.Weed(polyline, 0) as Polyline;
+
+// generalize with a maxDeviation < 0
+weedPolyline = GeometryEngine.Instance.Weed(polyline, -1000000) as Polyline;
+
+// generalize with a maxDeviation > 0
+weedPolyline = GeometryEngine.Instance.Weed(polyline, 1000000) as Polyline;
 ```
   
 ### MapPoints, Polylines, Polygons within Polygon

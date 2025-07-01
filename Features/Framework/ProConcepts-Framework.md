@@ -14,8 +14,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025  
+ArcGIS Pro:    3.5
 Visual Studio: 2022
  ```
 
@@ -31,6 +31,7 @@ Visual Studio: 2022
 * [Configurations](#configurations)
 * [Plugin Datasource](#plugin-datasource)
 * [Local vs Shared Addins](#local-vs-shared-addins)
+* [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 * [Introduction to DAML (Desktop Application Markup Language)](#introduction-to-daml-desktop-application-markup-language)
   * [Module Plug-in](#module-plug-in)
@@ -81,6 +82,7 @@ Visual Studio: 2022
   * [Tool bar](#toolbar)
 * [Command search](#command-search)
    * [Suggested commands](#suggested-commands)
+* [Command filters](#command-filters)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
   * [DateTimePicker control](#dateTimePicker-control)
@@ -99,7 +101,7 @@ Visual Studio: 2022
     * [Subscribing](#subscribing)
     * [Subscribing using Strong References](#subscribing-using-strong-references)
   * [RelayCommand](#relaycommand)
-  * [Check-in and Check-out licenses](#check-in-and-check-out-licenses)
+  * [Check-in and Check-out licences](#check-in-and-check-out-licences)
   * [Undo/Redo framework](#undoredo-framework)
   * [Drag and drop](#drag-and-drop)
     * [Drop support](#drop-support)
@@ -130,9 +132,10 @@ Visual Studio: 2022
 -->
 
 - [アドインの拡張性ポイント](#アドインの拡張性ポイント)
-- [構成](#構成)
+- [構成管理](#構成管理)
 - [プラグイン データソース](#プラグイン-データソース)
 - [ローカル アドイン VS 共有 アドイン](#ローカル-アドイン-vs-共有-アドイン)
+- [サードパーティー製アセンブリー リファレンスの読み込み](#サードパーティー製アセンブリー-リファレンスの読み込み)
 - [アドイン インストール時にエンド ユーザー使用許諾契約書（EULA）を表示する](#アドイン-インストール時にエンド-ユーザー使用許諾契約書eulaを表示する)
 - [DAML（Desktop Application Markup Language）の概要](#damldesktop-application-markup-languageの概要)
   - [モジュール プラグイン](#モジュール-プラグイン)
@@ -149,10 +152,10 @@ Visual Studio: 2022
   - [コンポーネント カテゴリ](#コンポーネント-カテゴリ)
     - [categoryRefID](#categoryrefid)
     - [insertComponent](#insertcomponent)
-    - [カスタム カテゴリ](#カスタム-カテゴリ)
+    - [カスタム カテゴリー](#カスタム-カテゴリー)
 - [Daml 要素](#daml-要素)
 - [バックステージ](#バックステージ)
-- [コンテナ コントロール](#コンテナ-コントロール)
+- [コンテナー コントロール](#コンテナー-コントロール)
   - [ギャラリー](#ギャラリー)
   - [メニュー](#メニュー)
     - [コンテキスト メニュー](#コンテキスト-メニュー)
@@ -184,6 +187,7 @@ Visual Studio: 2022
 - [ツールバー](#ツールバー)
 - [コマンドの検索](#コマンドの検索)
   - [コマンドのサジェスト](#コマンドのサジェスト)
+- [コマンド フィルター](#コマンド-フィルター)
 - [UI コントロール](#ui-コントロール)
   - [ハンバーガー ボタン](#ハンバーガー-ボタン)
   - [円形アニメーション](#円形アニメーション)
@@ -243,7 +247,7 @@ The ArcGIS Pro add-in framework supports a host of extensibility points for add-
 -->
 ArcGIS Pro アドイン フレームワークは、アドインの多数の拡張ポイントをサポートしています。次のリストは、最も一般的なカスタマイズを示しています。
 
-* Ribbon
+* Ribbon    
 	 * Tabs/Contextual Tabs
 	* Groups
 	* Controls
@@ -269,7 +273,7 @@ ArcGIS Pro アドイン フレームワークは、アドインの多数の拡�
 <!--
 ## Configurations
 -->
-## 構成
+## 構成管理
 
 <!--
 An ArcGIS Pro configuration is an advanced customization of the application. Configurations are similar to add-ins but offer more ways to extend the application, helping you design a version of ArcGIS Pro that reflects your organization’s brand and workflows. Some of the key things you can do with configurations include the following:
@@ -286,7 +290,7 @@ More information on Configurations can be found in [ProConcepts Configurations](
 
 -->
 
-ArcGIS Pro の構成は、アプリケーションの高度なカスタマイズです。構成はアドインに似ていますが、アプリケーションを拡張するためのより多くの方法を提供し、組織のブランドとワークフローを反映するバージョンの ArcGIS Pro を設計するのに役立ちます。構成で実行できる重要なことには、次のようなものがあります。
+ArcGIS Pro の構成管理は、アプリケーションの高度なカスタマイズです。構成管理はアドインに似ていますが、アプリケーションを拡張するためのより多くの方法を提供し、組織のブランドとワークフローを反映するバージョンの ArcGIS Pro を設計するのに役立ちます。構成管理で実行できる重要なことには、次のようなものがあります。
 
 * カスタム スプラッシュ画面とカスタム スタート ページを作成する
 * アプリケーションのタイトルとアイコンを変更する
@@ -295,7 +299,7 @@ ArcGIS Pro の構成は、アプリケーションの高度なカスタマイズ
 * どのアドインをロードするかを制御する
 * コマンドをフィルタリングする（コマンド通知とそれらを無効にするオプション）
 
-構成では、アドインとまったく同じように、モジュール、ボタン、ドッキング ペインなどのような新しい機能を公開することもできます。
+構成管理では、アドインとまったく同じように、モジュール、ボタン、ドッキング ペインなどのような新しい機能を公開することもできます。
 
 構成の詳細については、[ProConcepts Configurations](ProConcepts-Configurations) と [ProGuide Configurations](ProGuide-Configurations) を参照してください。
 
@@ -311,11 +315,11 @@ Plugin Datasource was a pattern first released in ArcObjects to allow 3rd partie
 The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources). The Pro SDK, since 2.3, provides a project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
 -->
 
-プラグイン データソースは、サード パーティがカスタム（「サポートされていない」）データ ソースを Esri ソフトウェアに統合できるようにするためにArcObjectsで最初にリリースされたパターンでした。2.3 以降、Pro フレームワークが拡張され、カスタム プラグイン データソースが Pro に組み込まれました。ArcObjects では、プラグイン データソース（または「ワークスペース」）の実装は COM dll ですが、Pro では、プラグイン データソースは**アドイン**です。アドインとして、RegisterAddin.exe によるダブル クリック登録、既知のフォルダーへの xcopy スタイルの展開、上位互換性、ArcGIS.Core.Data API を使用した .NET での実装などの多くの同じ利点を享受できます。
+プラグイン データソースは、サード パーティーがカスタム（「サポートされていない」）データ ソースを Esri ソフトウェアに統合できるようにするために ArcObjects で最初にリリースされたパターンでした。2.3 以降、Pro フレームワークが拡張され、カスタム プラグイン データソースが Pro に組み込まれました。ArcObjects では、プラグイン データソース（または「ワークスペース」）の実装は COM dll ですが、Pro では、プラグイン データソースは**アドイン**です。アドインとして、RegisterAddin.exe によるダブル クリック登録、既知のフォルダーへの xcopy スタイルの展開、上位互換性、ArcGIS.Core.Data API を使用した .NET での実装などの多くの同じ利点を享受できます。
 
 プラグインの基礎となるジオデータベース構造は [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) で説明されており、プラグイン データソースの実装方法に関するステップ バイ ステップのガイドは [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources) で説明されています。2.3 以降の Pro SDK は、プラグイン データソース .csproj を最初から生成するためのプロジェクト テンプレートを **C# でのみ**提供します。
 
-![plugin-template-vs2019.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
+![plugin-template-vs2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
 
 
 <!--
@@ -324,35 +328,40 @@ Custom plugin data sources are implemented **entirely in .NET**. They have a .es
 
 カスタム プラグイン データソースは、**完全に .NET に**実装されています。これらは .esriPlugin 拡張子を持ち、1 つの例外を除いて、「通常の」Pro アドインと同じ既知のフォルダーの場所にデプロイされます。Pro アドインはバージョンのない「ArcGISPro」フォルダーにコピーされますが、デフォルトのプラグイン展開フォルダーはバージョン管理されています（ArcGISPro2.4、ArcGISPro2.5、ArcGISPro2.6 など）。ただし、プラグインには通常のアドインと同じ読み込み特性があります。たとえば、以前のバージョンは新しいバージョンの Pro によって読み込まれ、Pro アセンブリ参照は自動的に転送され、最新バージョンのプラグインが優先されます。バージョン管理されたデフォルトのデプロイメント フォルダーは、プラグインが Pro にロードされる方法の特異性です。
 
-![DefaultAddinFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
+![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
 <!--
 Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as was with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 Custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, so they can be used as a data source for layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer but their source (plugin) data cannot be edited.
 
-Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, tools, dockpanes, menus, property sheets, etc) cannot be added to a plugin. They are not supported. Plugins are headless and contain the custom plugin data source implementation only. Attempting to add a button, tool, dockpane, etc or other daml element to a plugin project via the SDK item templates will result in an error "Invalid ArcGIS Pro add-in project". 
+Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, tools, dockpanes, menus, property sheets, etc) cannot be added to a plugin. They are not supported. Plugins are headless and contain the custom plugin data source implementation only. Attempting to add a butはton, tool, dockpane, etc or other daml element to a plugin project via the SDK item templates will result in an error "Invalid ArcGIS Pro add-in project". 
 -->
 
-プラグインは Pro のネイティブ（c++）コードによってロードされ、ネイティブ コードはバージョン管理されたアドイン フォルダー（ArcObjects 10x と同じ）を使用してアドイン（またはこの場合は「プラグイン」）を検出します。プラグインはネイティブ コードによって読み込まれ、マネージ クライアントとネイティブ クライアントの両方と統合できるようになりますが、これは実装の詳細であり、アドイン コードでプラグインを実装または操作するために重要ではありません。管理対象クライアントには、Pro アプリケーション自体とサード パーティのアドインが含まれます。ネイティブ コードの統合は、プラグイン データソースから生成されたフィーチャ クラスまたはテーブルと統合できるように、Pro アプリケーションのc++層に制限されています（注：サード パーティは**常に** .NET を介して Pro プラグインと対話します）。プラグインは Pro のネイティブ層によってロードされるため、[アドイン マネージャー]タブには表示されません。プラグイン固有のユーザーとマシンの設定については、[ArcGIS Pro Plugin Registry Keys](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) を参照してください。
+プラグイン Pro のネイティブ（c++）コードによってロードされ、ネイティブ コードはバージョン管理されたアドイン フォルダー（ArcObjects 10x と同じ）を使用してアドイン（またはこの場合は「プラグイン」）を検出します。プラグインはネイティブ コードによって読み込まれ、マネージ クライアントとネイティブ クライアントの両方と統合できるようになりますが、これは実装の詳細であり、アドイン コードでプラグインを実装または操作するために重要ではありません。管理対象クライアントには、Pro アプリケーション自体とサード パーティのアドインが含まれます。ネイティブ コードの統合は、プラグイン データソースから生成されたフィーチャ クラスまたはテーブルと統合できるように、Pro アプリケーションのc++層に制限されています（注：サード パーティは**常に** .NET を介して Pro プラグインと対話します）。プラグインは Pro のネイティブ層によってロードされるため、[アドイン マネージャー]タブには表示されません。プラグイン固有のユーザーとマシンの設定については、[ArcGIS Pro Plugin Registry Keys](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) を参照してください。
 
 カスタム プラグイン データ ソースは、Pro ではジオデータベース フィーチャ クラスおよびテーブルとして外部に表示されるため、アプリケーションのレイヤーおよびスタンド アロン テーブルのデータ ソースとして使用できます。プラグイン テーブルから供給されたレイヤーまたはスタンド アロン テーブルを含むプロジェクトが保存されている場合、そのプロジェクトを再度開くと、マップまたはシーンは、コア データストアのフィーチャ クラスまたはテーブルの場合と同じように、（カスタム プラグイン データ ソースからの）基になるプラグイン テーブルを自動的にハイドレートします。プラグイン テーブルをソースとするフィーチャ レイヤーは、他の（フィーチャ）レイヤーと同じように描画、識別、クエリ、シンボル化などができますが、それらのソース（プラグイン）データは編集できません。
 
 プラグインには `Config.daml` **ではなく** `Config.xml` が含まれています。Daml要素（ボタン、ツール、ドッキング ペイン、メニュー、プロパティ シートなど）をプラグインに追加することはできません。それらはサポートされていません。プラグインはヘッドレスであり、カスタム プラグイン データソースの実装のみが含まれています。SDK アイテム テンプレートを介してプラグイン プロジェクトにボタン、ツール、ドッキング ペインなど、またはその他の DAML 要素を追加しようとすると、「無効な ArcGIS Pro アドイン プロジェクト」というエラーが発生します。
 
-![PluginErrorMessage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
+![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 <!--
 Within the plugin itself, only the Pro ArcGIS.Core APIs can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension APIs will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension API dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` API. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 -->
 
-プラグイン自体の中では、Pro ArcGIS.Core API のみにアクセスできます（Pro アセンブリに関して）。`ArcGIS.Desktop.xxxxx` エクステンション API からクラスインスタンスにアクセスしようとすると、Pro アプリケーションがクラッシュします。`ArcGIS.Desktop.xxxxx` エクステンション API dll 参照をプラグインに追加して、Pro SDK NuGet を含めることはできません。プラグインにアクセスするには（たとえば、レイヤーを作成するため、プラグインから行を取得するためのクエリなど）、ArcGIS.Core.Data API を介してプラグインをインスタンス化する別の Pro アドインが必要です。このパターンを説明する完全に実装されたプラグインとアドインについては、[Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) サンプルを参照してください。
+プラグイン自体の中では、Pro ArcGIS.Core API のみにアクセスできます（Pro アセンブリーに関して）。`ArcGIS.Desktop.xxxxx` エクステンション API からクラスインスタンスにアクセスしようとすると、Pro アプリケーションがクラッシュします。`ArcGIS.Desktop.xxxxx` エクステンション API dll 参照をプラグインに追加して、Pro SDK NuGet を含めることはできません。プラグインにアクセスするには（たとえば、レイヤーを作成するため、プラグインから行を取得するためのクエリなど）、ArcGIS.Core.Data API を介してプラグインをインスタンス化する別の Pro アドインが必要です。このパターンを説明する完全に実装されたプラグインとアドインについては、[Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) サンプルを参照してください。
 
 <!-- 
 ## Local vs Shared Addins
  -->
 ## ローカル アドイン VS 共有 アドイン
 
+<!--
+Any addin loaded from the user's default addin folder: `C:\Users\<username>\Documents\ArcGIS\AddIns\ArcGISPro` will be considered a "local" addin and will appear in the list of "My Add-ins" on the Add-In Manager backstage tab. Conversely, any add-in loaded from a well-known folder will be considered as a "shared add-in" and will appear in the "Shared Add-ins" list&#42; Shared Add-Ins cannot be deleted using the Add-In Manager page. You can delete these add-ins using File Explorer, if you have write permission to do so. Consult [Manage add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm) in the Pro help for more information.
+
+&#42;Prior to 3.4, addins loaded from well-known folders would be loaded into the "My Add-Ins" list.
+-->
 ユーザーのデフォルト アドイン フォルダー (`C:\Users\<username>\Documents\ArcGIS\AddIns\ArcGISPro`) からロードされたすべてのアドインは「ローカル」アドインとみなされ、アドイン マネージャーのバックステージ タブの「My Add-ins」リストに表示されます。 逆に、よく知られたフォルダーからロードされたアドインは「共有アドイン」とみなされ、「Shared Add-ins」リスト&#42;に表示されます。共有アドインは、アドイン マネージャー ページを使用して削除することはできません。 書き込み権限があれば、ファイル エクスプローラーを使用してこれらのアドインを削除できます。 詳細については、Pro ヘルプの[アドインの管理](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm)を参照してください。
 
 &#42; 3.4 以前では、よく知られたフォルダーからロードされたアドインは 「My Add-Ins」 リストに表示されました。
@@ -367,18 +376,26 @@ Within the plugin itself, only the Pro ArcGIS.Core APIs can be accessed (with re
 <!--
 To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed, add your EULA information to the root of the add-in .csproj or .vbproj as a EULA.rtf file. The file must be an rtf. It must be named "EULA". Set the Build Content property of the Eula.rtf to Content. When the add-in is installed using RegisterAddin.exe (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation
 -->
+アドインまたは構成管理のインストール時にエンド ユーザー使用許諾契約書（EULA）を表示するには、EULA 情報をアドイン .csproj または .vbproj のルートに EULA.rtf ファイルとして追加します。ファイルは rtf である必要があります。「EULA」という名前にする必要があります。Eula.rtf の Build Content プロパティを Content に設定します。アドインが RegisterAddin.exe を使用してインストールされると（単にコピーするのではなく）、EULA ファイルがアドイン メタデータから抽出され、Esri ArcGIS アドイン インストール ユーティリティ ダイアログに表示されます。エンド ユーザーは、[アドインのインストール] ボタンを有効にしてインストールを続行するために、[同意する] チェック ボックスをクリックする必要があります。
 
-アドインまたは構成のインストール時にエンド ユーザー使用許諾契約書（EULA）を表示するには、EULA 情報をアドイン .csproj または .vbproj のルートに EULA.rtf ファイルとして追加します。ファイルは rtf である必要があります。「EULA」という名前にする必要があります。Eula.rtf の Build Content プロパティを Content に設定します。アドインが RegisterAddin.exe を使用してインストールされると（単にコピーするのではなく）、EULA ファイルがアドイン メタデータから抽出され、Esri ArcGIS アドイン インストール ユーティリティ ダイアログに表示されます。エンド ユーザーは、[アドインのインストール] ボタンを有効にしてインストールを続行するために、[同意する] チェック ボックスをクリックする必要があります。
-
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
 <br/>
-<br/>
+<br/> 
 
 <!--
 Consult the [Pro Concepts Advanced Topics](ProConcepts-Advanced-Topics), Display End user license agreement, EULA, with Addin installation section for further information.
 -->
 
 詳細については、[Pro Concepts Advanced Topics](ProConcepts-Advanced-Topics) の「Display End user license Agreement、EULA、withAddin installation」セクションを参照してください。
+<!--
+### Loading 3rd Party Assembly References
+-->
+### サードパーティー製アセンブリー リファレンスの読み込み
+
+<!--
+Please refer to the [ProConcepts Advanced Topics, Loading 3rd Party Assembly References](ProConcepts-Advanced-Topics#loading-3rd-party-assembly-references) for more information.
+-->
+詳細については、[ProConcepts Advanced Topics, Loading 3rd Party Assembly References](ProConcepts-Advanced-Topics#loading-3rd-party-assembly-references) を参照してください。
 
 <!--
 ## Introduction to DAML (Desktop Application Markup Language)  
@@ -391,7 +408,7 @@ Add-ins and configurations have declarative and active aspects. The declarative 
 The following DAML shows the beginnings of a new add-in; in this case, a new tab with a single button is added to the application.  
 -->  
 
-アドインと構成には、宣言的でアクティブな側面があります。アドインと構成の宣言部分は、アプリケーション用語でカスタマイズを記述するフレームワーク要素（主にプラグイン）のコレクションを含む DAML ファイル内で定義されます。たとえば、アドインは、ドッキング ペインと2つのグループとボタンのコレクションを持つ新しいタブで構成されている場合があります。これらの DAML 要素は、キャプション、ツールチップ、画像、レイアウト（位置）の詳細など、コンポーネントの静的な側面も記述します。宣言部分には、必要に応じて関連オブジェクトをアクティブ化（作成）するためにフレームワークが必要とする情報も含まれています。宣言的側面とプログラム的側面へのこの分割により、柔軟性が向上し、カスタマイズの展開と配布が簡素化されます。
+アドインと構成管理には、宣言的でアクティブな側面があります。アドインと構成の宣言部分は、アプリケーション用語でカスタマイズを記述するフレームワーク要素（主にプラグイン）のコレクションを含む DAML ファイル内で定義されます。たとえば、アドインは、ドッキング ペインと2つのグループとボタンのコレクションを持つ新しいタブで構成されている場合があります。これらの DAML 要素は、キャプション、ツールチップ、画像、レイアウト（位置）の詳細など、コンポーネントの静的な側面も記述します。宣言部分には、必要に応じて関連オブジェクトをアクティブ化（作成）するためにフレームワークが必要とする情報も含まれています。宣言的側面とプログラム的側面へのこの分割により、柔軟性が向上し、カスタマイズの展開と配布が簡素化されます。
 
 次の DAML は、新しいアドインの始まりを示しています。この場合、ボタンが 1 つある新しいタブがアプリケーションに追加されます。
 
@@ -773,14 +790,14 @@ Add-ins that implement the configurable extension pattern in Pro are shown on th
 
 Pro で構成可能なエクステンション パターンを実装するアドインは、ArcGIS Pro アプリケーションのバックステージの[ライセンス]タブに外部エクステンションとして表示されます。
 
-![Licensing_1_Backstage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
+![Licensing_1_Backstage.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
 
 <!--
 When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
 -->
 ユーザーがバックステージから構成可能なエクステンションを有効にしようとすると、サードパーティの開発者は IExtensionConfig（10.xと同じ）を介してカスタム ライセンス コードを実行し、有効化アクションが許可されているかどうかを判断できます。
 
-![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
+![Licensing_2_Enabled.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
 
 <!--
 Implementing a configurable extension for you Add-in is a two step process:
@@ -802,7 +819,7 @@ For example, the DAML shown below results in the following External Extension li
 
 たとえば、以下に示す DAML は、次の外部エクステンション リスト エントリになります。
 
-![Licensing_3_Extension.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+![Licensing_3_Extension.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
 
 <!--
 Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
@@ -1319,7 +1336,7 @@ Backstage is a full-screen user interface view that exposes additional functiona
 -->
 バックステージは、アプリケーションと現在のプロジェクトの追加機能を公開するフル スクリーンのユーザー インターフェイス ビューです。バックステージはタブとボタンで構成されています。各タブは特定のタスクにスコープされ、独自のユーザー インターフェイスを表示します。ボタンは、操作を実行する単なるコマンドであり、バックステージに追加のユーザー インターフェイスはありません。
 
-![BackstageNew.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
+![BackstageNew.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
  
 <!-- 
 Backstage tabs are also contextual and will appear disabled if they specify a condition that has not been satisfied.  
@@ -1367,14 +1384,14 @@ The following image shows the Basemap drop-down gallery:
 
 次の画像は、ベースマップのドロップ ダウン ギャラリーを示しています。
 
-![Basemap2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
+![Basemap2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
 
 <!--
 Galleries can present a condensed grid on the ribbon using the in-line gallery representation. The items presented in this fashion are often either the most common or most recently used items depending on the implementation. The following image shows the Layer Templates in-line gallery:  
 -->
 ギャラリーは、インライン ギャラリー表現を使用して、リボン上に凝縮されたグリッドを表示できます。この方法で提示されるアイテムは、実装に応じて、最も一般的なアイテムまたは最近使用されたアイテムのいずれかであることがよくあります。次の画像は、レイヤー テンプレートのインライン ギャラリーを示しています。
 
-![LayerTemplates2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
+![LayerTemplates2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
 
 <!--
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
@@ -1569,7 +1586,7 @@ DataTemplateSelector は、GalleryTemplates.xaml で使用するテンプレー�
 <!--
 Now specify the resource key as the *templateID*: templateID="BaseMapTemplateSelector".
 -->
-次に、リソースキーを *templateID*: templateID="BaseMapTemplateSelector" として指定します。
+次に、リソース キーを *templateID*: templateID="BaseMapTemplateSelector" として指定します。
 
 ```xml
   <!-- DAML -->
@@ -1723,7 +1740,7 @@ A shortcut key can be assigned to an item on context menu through DAML using the
 -->
 ショートカットキーは "keytip" 属性を使って DAML を通してコンテキスト メニューの項目に割り当てることができます。それは通常、メニュー項目のキャプションの文字の1つです。コンテキスト メニューがポップアップすると、キャプションの最初の文字に下線が引かれます。キーが押されると、対応するコマンドが起動されます。同じコンテキスト メニューの項目に対してキー チップを定義する場合は、衝突を避けるべきであることに注意してください。
 
-![KeyTipShortcut.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
+![KeyTipShortcut.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
 
 ```xml
 <menus>
@@ -1747,7 +1764,7 @@ Context menus can access context ("what is selected") from the Catalog Pane, Cat
 -->
 コンテキスト メニューは、カタログ ペイン、カタログ ビュー、およびコンテンツ ペイン（別名「TOC」）からコンテキスト（「選択されたもの」）にアクセスできます。[コンテンツ]ペインには、マップとシーンのコンテキストのみが表示されます。レイアウト コンテキストは現在サポートされていません。
 
-![ContextPanes.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
+![ContextPanes.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
 
 <!--
 To get the catalog context, first retrieve the active window from the framework application. This will be whichever dockpane or view pane currently has focus. Cast the window to `IProjectWindow` (using "as"). If the active window is either the Catalog Pane or a Catalog View, the cast will succeed otherwise the window will be null. 
@@ -1817,7 +1834,7 @@ Once a control is selected from the drop-down list, it becomes the active contro
 
 ドロップダウン リストからコントロールが選択されると、そのコントロールがスプリット ボタンのアクティブ コントロールになります。スプリット ボタンには、シンプルなボタン コントロール、メニュー、ダイナミック メニュー、ギャラリーのいずれかを含めることができます。
 
-![Paste.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
+![Paste.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
 
 ```xml
   <splitButtons>
@@ -1839,7 +1856,7 @@ Instead of a collection of less commonly used buttons, split buttons can instead
 -->
 あまり使用されないボタンのコレクションの代わりに、分割ボタンでギャラリーを表示できます。最初の要素はまだボタンです。後で見るように、ギャラリーはさらに独自のボタンメニューを表示できます。
 
-![gallery1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
+![gallery1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
 
 ```xml 
   <splitButtons>
@@ -1923,7 +1940,7 @@ ToolTips は、ToolTip サブ要素を使用して定義され、必要な数の
 
 次の画像は、サポートされている 3 つのサイズの 3 つのボタン（赤い四角）を示しています。
 
-![Ribbon2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
+![Ribbon2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
 
 ```xml
 
@@ -2012,7 +2029,15 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
       <group refID="esri_layouts_sizeAndPositionGroup"/>
   </tab>
 ```
+
+<!--
+#### Simplified Mode
+-->
 #### 簡略化モード
+
+<!--
+When the application ribbon is in simplified mode, controls draw using the small size. To add a caption, use the 'showCaptionOnToolbar' attribute as shown below. Checkboxes and in-ribbon galleries automatically show a caption. Several controls, like ComboBoxes and EditBoxes, do not support showing captions in simplified mode.
+-->
 アプリケーション リボンが簡略化モードの場合、コントロールは小さいサイズで描画されます。 キャプションを追加するには、以下のように 'showCaptionOnToolbar' 属性を使用します。 チェックボックスとリボン内ギャラリーは自動的にキャプションを表示します。コンボ ボックスやエディット ボックスなどのいくつかのコントロールは、簡略化モードでのキャプションの表示をサポートしていません。
 
 ```xml
@@ -2024,6 +2049,7 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
 ```
 
 ![simplifiedRibbon.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/simplifiedRibbon.png "Simplified Mode")  
+
 
 <!--
 ### Button
@@ -2421,7 +2447,7 @@ If you just want to add a string to the ribbon, you can use LabelControl.
                 caption="the quick brown fox jumps over the lazy dog" 
                 hasTwoLines="true"/>
 ```
-![AddinTab2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
+![AddinTab2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
 
 
 <!--
@@ -2454,7 +2480,7 @@ Spinners do not support delay loading with *loadOnClick*, they are instantiated 
     </tooltip>
   </spinner>
 ```
-![Spinner.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
+![Spinner.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
 
 <!--
 Spinner controls are implemented by deriving from the Spinner base class.
@@ -2556,7 +2582,7 @@ Dock panes are defined in the same fashion as panes. When the framework creates 
 ```
 
 <!--
-Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation. Assign an image to the dockpane with the "smallImage" attribute.
+Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation.  Assign an image to the dockpane with the "smallImage" attribute.
 
 
 All dock panes must derive from the *DockPane* base class which in turn inherits from the *PlugIn* base class. Dock panes are managed by the *DockPaneManager* class available via *FrameworkApplication.Dockpanes*. Dock panes are found rather than created since they are logically singletons. Use *FrameworkApplication.DockPanes*.Find to find and create dock panes.
@@ -2597,7 +2623,7 @@ The framework supports multiple panes, allowing users to display and interact wi
 -->
 フレームワークは複数のペインをサポートしているため、ユーザーは複数のサブジェクトを表示して操作できます。一度にアクティブにできるペインは 1 つだけです。アクティブなペインは、リボンで使用できるものを確立します。異なるペインを切り替えると、使用可能なタブとコントロールが変更される可能性があります。アクティブなペインは、いつでもユーザーが操作しているものを表します。したがって、アプリケーションのプライマリ コンテキストを提供します。同時に多くのペインを開くことができ、それらはグループ化、タイル化（水平または垂直）、またはフロートすることができます(ただし、インタラクティブな操作のみ)。
 
-![DockPane2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
+![DockPane2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
  
 <!--
 Panes are declared within a panes collection element:  
@@ -2680,7 +2706,7 @@ var customPane = FrameworkApplication.Panes.Create(...);
 customPane.GroupID = "My Custom Pane";
 ```
 
-![PaneNumbering.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
+![PaneNumbering.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
 
 
 <!--
@@ -2693,7 +2719,7 @@ Property sheets hold a collection of individual unrelated property pages. Each p
 -->
 プロパティ シートには、関連のない個々のプロパティ ページのコレクションが含まれています。各ページには、関連するプロパティのグループを設定するためのコントロールが含まれています。プロパティ シートは、モーダルまたはモードレスで表示できます。
 
-![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
+![Layerproperties2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
 
 <!--
 By default Property Sheets have their own unique size and position, but by setting the `instanceID` attribute one can group Property Sheets to share the same size and position.
@@ -2762,7 +2788,7 @@ ArcGIS Pro は、新しいバージョンの MicrosoftOffice で普及してい�
 
 各タブは1つ以上のグループで構成され、小さな長方形の領域にはキャプションがあり、1つ以上のコントロールが含まれています。グループ内のコントロールの表現は、コントロールが使用されると予想される頻度によって異なり、DAML で宣言的に構成されます。頻繁に使用するコントロールは大きくてわかりやすいものにする必要がありますが、あまり使用しないツールは小さくする必要があります。さらに、コントロールは通常、機能をより明確にするためにキャプションとペアになっています。
 
-![Tabs2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
+![Tabs2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
  
 <!--
 Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. This is specified using the *launcherButtonID* attribute. Groups are declared as lists of controls within a *groups* container element.  
@@ -2818,8 +2844,32 @@ group 要素には「appearsOnAddInTab」属性があります。この属性が
 ```
 
 <!--
+When adding controls to a group, use the size attribute to define the control's sizing behavior. The application will automatically choose the most appropriate size for the control based on the application's width and the value of the size attribute.
+
+* default: large, middle, or small
+* small: always small
+* middle: middle or small (never large, for backward compatibility)
+* large: always large
+* neverSmall: large or middle
+* neverMiddle: large or small
+* neverLarge: middle or small
+
+When a group is being constructed, each incoming control is added to an internal group as long as its size matches the previous control up to a count of three. An incoming control with a different size starts a new internal group.  For example, three consecutive buttons all with size 'default', may appear large (side-by-side) if the application is wide but will collapse into a single tower as the application width shrinks.
+
 Like controls, existing groups can be modified in DAML. The following example inserts a new button into an existing group and removes a button:  
 -->
+グループにコントロールを追加する場合、size 属性を使用してコントロールのサイズ設定を定義します。アプリケーションは、アプリケーションの幅と size 属性の値に基づいて、コントロールに最も適したサイズを自動的に選択します。
+
+* default：大、中、小
+* small: 常に小
+* middle: 中または小（後方互換性のため、決して大にはなりません。）
+* large: 常に大
+* neverSmall: 大または中
+* neverMiddle: 大または小
+* neverLarge: 中または小
+
+グループが構築されるとき、各入力コントロールは、そのサイズが前のコントロールと一致する限り、3 カウントまで内部グループに追加される。異なるサイズのコントロールが入力されると、新しい内部グループが開始される。 例えば、サイズが「default」である 3 つの連続したボタンは、アプリケーションの幅が広い場合は大きく（横に並んで）表示されますが、アプリケーションの幅が狭くなると 1 つのタワーに折りたたまれます。
+
 コントロールと同様に、既存のグループは DAML で変更できます。次の例では、新しいボタンを既存のグループに挿入し、ボタンを削除します。
 
 ```xml
@@ -2866,7 +2916,7 @@ Collections of related tabs can be grouped together to improve clarity. These co
 
 関連するタブのコレクションは、わかりやすくするために、グループ化できます。これらのコレクションはタブ グループと呼ばれます。以下に表示されるリボンには、3つのタブを含むタブ グループがあります。
 
-![TabGroup.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
+![TabGroup.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
 
 <!--
 Tab groups are declared within a *tabGroups* collection element and consist of an id. Tabs are associated with a tab group using the *tabGroupID* attribute. Previously at 2x the tab groups supported a caption and a background color, now they have a background color of Esri_White.
@@ -2916,8 +2966,12 @@ To support accessibility, an appropriate keytip should be supplied for each Tab.
 ### サブグループ
 <!--
 Subgroups are optionally declared inside groups. Subgroups provide finer control over ribbon scaling and ensure that the user experience is optimal when the application window is resized. Each subgroup can hold up to 3 controls. A subgroup has two attributes: `size` and `verticalAlignment`
+
+If the automatic grouping of controls discussed above is undesirable, use a 'subgroup' to provide finer control. For example, if you have four buttons in your group, you may want two stacks of two instead of three and one. Each subgroup can hold up to 3 controls. A subgroup has two attributes: `size` and `verticalAlignment`
 -->
 サブグループは、オプションでグループ内で宣言されます。サブグループは、リボンのスケーリングをより細かく制御し、アプリケーション ウィンドウのサイズが変更されたときにユーザーエクスペリエンスが最適になるようにします。各サブグループは、最大 3 つのコントロールを保持できます。サブグループには `size` と `verticalAlignment` の 2 つの属性があります。
+
+上述したコントロールの自動グループ化が望ましくない場合は、「サブグループ」を使ってより細かいコントロールを行います。 例えば、グループ内に 4 つのボタンがある場合、3 つと 1 つではなく、2 つのスタックを 2 つにすることができます。各サブグループは、最大 3 つのコントロールを保持できます。サブグループには `size` と `verticalAlignment` の 2 つの属性があります。
 
 ```xml
 <subgroups>
@@ -2968,13 +3022,13 @@ verticalAlignment は、「Center」または「Top」（デフォルト）を�
 | MediumThenSmallWhenSmall            | リボン サイズが *Large* または *Medium* の場合、子コントロールは *Medium* 可変サイズを使用します。リボン サイズが *Small* である場合、*Small* 可変サイズに変更されます。   																																				| 
 
 Large  
-![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+![subGroups2_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
 
 Medium  
-![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+![subGroups3_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
 
 Small   
-![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
+![subGroups4_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 <!--
 Multiple subgroups can be declared within a group. 
@@ -3056,7 +3110,7 @@ In the DAML code snippet below, 3 groups are defined.  The group element with id
         ...
 ```
 
-![sizePriorities](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
+![sizePriorities](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
 
 <!--	
 ## Toolbar
@@ -3106,7 +3160,7 @@ This DAML example shows the definition for the geodatabase "New Feature Class" w
   </wizards>
 ```
 
-![wizard](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
+![wizard](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
 
 Use the static `FrameworkApplication.ShowWizard` method to open a wizard. Pass the id as well as any data you want the pages to work with. If the wizard is cancelled, false is returned; Finish returns true.
 
@@ -3142,7 +3196,7 @@ ArcGIS Pro のリボン内のアプリケーション タイトルの横にあ�
 
 下のスクリーンショットでは、アドインを使用して、Pro のリボンの SDK タブに「Create Multi-Point Graphics」ボタンが追加されています。 ボタン コントロールは、検索文字列（この場合は DAML ボタン ID）がコントロールに提供されると、コマンド検索コントロールの結果にリストされます。 _**注:**_ プラグインの DAML ID、キャプション、またはツール チップは、コマンド検索コントロールの検索文字列として使用できます。
 
-![command-search.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
+![command-search.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
 
 <!--
 To exclude commands from appearing in the Command Search results, use the daml attribute `hidden="true"`. This is an optional attribute, the default value is "false". Button and tools created by an add-in are automatically "discoverable" by the Command Search control.
@@ -3174,7 +3228,7 @@ When focus is initially shifted to within the Command Search control by clicking
 -->
 クリックまたはタブでコマンド検索コントロール内に最初にフォーカスを移動すると、最近使用したコマンドと提案されたコマンドの複合リストが表示されます。リストされているサジェスト項目は、現在アクティブなタブによって異なります。
 
-![suggested-commands2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands2.png)
+![suggested-commands2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands2.png)
 
 <!--
 The list of suggested commands is determined at runtime rather than statically using DAML in order to provide a more appropriately tuned list to the state the application is within. Each ribbon tab is declared within the scope of a module, and it is the parent module that determines the suggested command list. While a particular tab may contain groups associated with a diverse array of functionality (associated with other modules), it remains the responsibility of the module that initially _declared_ the tab to act as a representative of all the groups and provide an appropriate list.
@@ -3203,6 +3257,26 @@ The example below demonstrates a module which provides different lists of sugges
     }
   }
 ```
+
+<!--
+## Command filters
+-->
+## コマンド フィルター
+
+<!--
+"Command filters" is a mechanism that allows developers to intercept (or "filter") DAML commands (such as Buttons or Tools) before they are executed and/or disable the command's button on the UI. This is useful when you want to prevent a command from executing based on certain conditions, such as the current state of the application or the user's permissions.
+
+To implement a "Command Filter" you have to create a class that is derived from the abstract ArcGIS Pro API class `ArcGIS.Desktop.Framework.Contracts.CustomizationFilter` and also implements `IDisposable`.
+This new "Command Filter" class can then override two virtual methods: `OnCanExecuteCommand` and `OnExecuteCommand`. The `OnCanExecuteCommand` method is called to define the Command's UI state: return 'true' to enable the Command's UI, return 'false' to disable the Command's UI. The `OnExecuteCommand` method is called when a command is clicked on the UI. If the method returns true, the command is executed and if the method returns false the command is not executed.
+
+**Note:** For your "Command Filter" class to work, the class must be registered with ArcGIS Pro using the `ArcGIS.Desktop.Framework.FrameworkApplication.RegisterCustomizationFilter` method.
+-->
+「コマンド フィルター」は、開発者が DAML コマンド（ボタンやツールなど）を実行する前にインターセプト（または「フィルター」）したり、UI 上でコマンドのボタンを無効にしたりすることを可能にするメカニズムです。これは、アプリケーションの現在の状態やユーザーの権限など、特定の条件に基づいてコマンドの実行を阻止したい場合に便利です。
+
+「コマンド フィルター」を実装するには、ArcGIS Pro API の抽象クラス `ArcGIS.Desktop.Framework.Contracts.CustomizationFilter` から派生し、`IDisposable` を実装したクラスを作成する必要があります。
+この新しい「Command Filter」クラスは、2 つの仮想メソッド `OnCanExecuteCommand` と `OnExecuteCommand` をオーバーライドできます。 OnCanExecuteCommand` メソッドはコマンドの UI の状態を定義するために呼び出されます。コマンドの UI を有効にするには 'true' を返し、コマンドの UI を無効にするには 'false' を返します。'OnExecuteCommand` メソッドはコマンドが UI 上でクリックされると呼び出されます。このメソッドが true を返せばコマンドは実行され、false を返せばコマンドは実行されません。
+
+**注:** 「Command Filter」クラスを動作させるには、`ArcGIS.Desktop.Framework.FrameworkApplication.RegisterCustomizationFilter` メソッドを使用して ArcGIS Pro にクラスを登録する必要があります。
 
 <!--
 ## UI controls
@@ -3235,7 +3309,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
      </frameworkControls:BurgerButton>
 ```
 
-![burgercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 <!--
 ### Circular animation
@@ -3253,7 +3327,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+![CircularAnimation](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
 <!--
 ### DateTimePicker Control
@@ -3275,7 +3349,7 @@ This control can also be configured to display the date only, date and time only
 -->
 このコントロールは、日付のみ、日付と時刻のみを表示するように構成したり、選択した日付のテキスト ボックスを表示したりすることもできます。[ShowDate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14728.html)、[ShowTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14730.html) および [ShowTextBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14729.html) は、 これらの構成を可能にする DateTimePickerControl のパブリック プロパティです。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DateTimePickerControl.png">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DateTimePickerControl.png">
 
 <!--
 ### Info button
@@ -3316,7 +3390,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 
 ```
 
-![MessageLabel](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
+![MessageLabel](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
 
 
 <!--
@@ -3334,14 +3408,14 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 <controls:SearchTextBox InfoText="Search features" SearchMode="Manual" 
     Search="SearchTextBox_Search" Width="200"/>
 ```
-![SearchTextBox-Manual](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
+![SearchTextBox-Manual](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 <controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
 ```
 
-![SearchTextBox-Auto](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+![SearchTextBox-Auto](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
 
 ### TabIndicator
@@ -3351,14 +3425,14 @@ Pro uses the TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/la
 -->
 Proは、コンテンツ ペインで TabIndicator [topic20582.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20582.html) を使用して、画像のコレクションを表示します。これらの画像は、カスタム インジケーターの装飾が施されたドッキング ペインの上部に水平方向のビューで表示されます。画像をクリックすると、その選択肢のオプションが表示されます。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
 
 <!--
 You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
 -->
 独自のコンテンツ ペイン（ドッキング ペインなど）を作成し、TabIndicator カスタム コントロールを含めて、ArcGIS Pro と同じルック アンド フィールを取得できます。TabIndicator は、アイテムのコレクションを画像とともに表示します。
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
 
 
 ```xml
@@ -3402,7 +3476,7 @@ The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-re
 ```
 
 
-![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
+![WaitingCursor](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
 <!--
 ### WebViewBrowser control
@@ -3692,7 +3766,7 @@ Pro アプリケーションがシャットダウンを開始すると、メッ�
 <!--
 ## Check-in and Check-out licences
 -->
-## ライセンスのチェック インとチェック アウト
+## ライセンスのチェックインとチェックアウト
 
 <!--
 For scenarios where the Pro application is using [concurrent use licensing](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) add-ins can check out and in licenses from and to the shared pool of licenses respectively.
@@ -3701,11 +3775,11 @@ License management within the concurrent use scenario is provided by the [ArcGIS
 
 In the following examples, all the available licenses are checked out via `LicenseInformation.CheckoutLicense` and stored in a list of licenses. A message box is opened showing the list of licenses checked out as well as any whose checkout failed. When the user acknowledges the message box all the checked out licenses are checked back in again via `LicenseInformation.CheckinLicense`.
 -->
-Pro アプリケーションが[同時使用ライセンス](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) を使用しているシナリオの場合、ライセンス アドインは、ライセンスの共有プールとの間でそれぞれライセンスをチェック アウトおよびチェック インできます。
+Pro アプリケーションが[同時使用ライセンス](https://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) を使用しているシナリオの場合、ライセンス アドインは、ライセンスの共有プールとの間でそれぞれライセンスをチェックアウトおよびチェックインできます。
 
-同時使用シナリオでのライセンス管理は、[ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8900.html) 静的クラスによって提供されます。`LicenseInformation` を使用して、ライセンスの可用性と有効期限を確認し、それらをチェック アウトおよびチェック インします。非同時使用環境でライセンスをチェック アウトおよびチェック インするための `LicenseInformation` の呼び出しは無視されます。
+同時使用シナリオでのライセンス管理は、[ArcGIS.Core.Licensing.LicenseInformation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8900.html) 静的クラスによって提供されます。`LicenseInformation` を使用して、ライセンスの可用性と有効期限を確認し、それらをチェックアウトおよびチェックインします。非同時使用環境でライセンスをチェックアウトおよびチェックインするための `LicenseInformation` の呼び出しは無視されます。
 
-次の例では、使用可能なすべてのライセンスが `LicenseInformation.CheckoutLicense` 経由でチェック アウトされ、ライセンスのリストに保存されます。チェック アウトされたライセンスのリストと、チェック アウトに失敗したライセンスのリストを示すメッセージ ボックスが開きます。ユーザーがメッセージ ボックスを確認すると、チェック アウトされたすべてのライセンスが `LicenseInformation.CheckinLicense` を介して再度チェック インされます。
+次の例では、使用可能なすべてのライセンスが `LicenseInformation.CheckoutLicense` 経由でチェックアウトされ、ライセンスのリストに保存されます。チェックアウトされたライセンスのリストと、チェックアウトに失敗したライセンスのリストを示すメッセージ ボックスが開きます。ユーザーがメッセージ ボックスを確認すると、チェックアウトされたすべてのライセンスが `LicenseInformation.CheckinLicense` を介して再度チェックインされます。
 
 ```c#
 
@@ -3752,7 +3826,7 @@ A message box similar to the following would be shown. It's exact content would 
 -->
 次のようなメッセージ ボックスが表示されます。正確な内容は、個々の同時ライセンス設定によって決定されます。
 
-![checkout_msg.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
+![checkout_msg.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
 
 
 <!--
@@ -4169,7 +4243,7 @@ ArcGIS Pro 3.1 では、より複雑なコンテンツをトースト通知エ�
 
 ```
 
-![toast.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
+![toast.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
 
 
 <!--
@@ -4182,14 +4256,14 @@ The Quick Access Toolbar (QAT) is a small, customizable toolbar that exposes a c
 -->
 クイック アクセス ツールバー（QAT）は、アプリケーションによって指定された、またはユーザーによって選択されたコマンドのコレクションを公開する、小さくカスタマイズ可能なツールバーです。ツールバーはデフォルトでアプリケーションの左上隅に表示されますが、ユーザーはリボンの下に移動できます。QAT には、ユーザーがツールバーのコマンドを非表示（または表示）できるプル ダウン メニューもあります。
 
-![QAT1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
+![QAT1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
 
 <!--
 The QAT is modified interactively via the **Customize Quick Access Toolbar** QAT menu. Selecting "More Commands..." opens the Project Options property page from which you can select additional commands to be added to the QAT or remove existing ones.
 -->
 QAT は、**クイック アクセス ツールバーのカスタマイズ** QAT メニューを介してインタラクティブに変更されます。[その他のコマンド...] を選択すると、プロジェクト オプション プロパティ ページが開き、QAT に追加する追加のコマンドを選択したり、既存のコマンドを削除したりできます。
 
-![QAT2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
+![QAT2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
 
 <!--
 The QAT cannot be modified via DAML though it is possible to modify the QAT within a Configuration by overriding its [ConfigurationManager.OnCreateQuickAccessToolbar](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22373.html) callback. Please refer to the [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) for more information.
@@ -4210,9 +4284,9 @@ When a notification is received by the NotificationManfager, the Notifications b
 通知は、アプリケーションとプロジェクトの 2 つのカテゴリに分類されます。通知ドッキング ペインに通知を送信するには、 `ArcGIS.Desktop.Framework.NotificationItem` クラス（[topic18271](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18271.html)）を使用し、`NotificationManager.AddNotification()`（[topic18300.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18300.html)）を介して、NotificationItem を `ArcGIS.Desktop.Framework.NotificationManager` に追加します。NotificationItems は、メッセージ、より詳細なメッセージ、画像、日付、アクション（つまり、コールバック）、さらにはコンテキスト メニュー項目を指定できます。カスタム コールバック（指定されている場合）は、通知がクリックされたときに何が起こるかを制御します。
 NotificationManfager が通知を受信すると、Pro アプリケーションの右上隅にある[通知]ボタンに、通知が利用可能であることを示す青い点が表示されます。通知ドッキング ペインがまだ表示されていない場合は、ボタンをクリックすると通知ドッキング ペインが表示されます。[ArcGIS Pro Notifications](https://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm) を参照してください。
 
-![Notifications2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
+![Notifications2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
 
-![Notifications.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
+![Notifications.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
 
 <!--
 This code example creates a project-level notification item and a custom `delegate` for when the notification item is clicked. When the notification item is clicked, the delegate will be invoked (showing a message box in this particular case).
@@ -4411,7 +4485,7 @@ Esri のエンジニアは、新しいマルチスレッド アーキテクチ�
 
 ほとんどの場合、アドイン開発者は、ユーザー インターフェイス スレッドと、アプリケーションによって提供される単一の専用ワーカー スレッドの 2 つのスレッドとのみ競合する必要があります。内部的には、ArcGIS Pro は、ラスタライズ、グラフィック レンダリング、データの読み込み、並列処理を活用して計算を高速化するジオプロセシング アルゴリズムの選択などの目的で、多数のスレッドを使用します。これらすべてのアクティビティをスムーズに、競合することなく実行し続けるには、かなりの量の調整とそれに関連する複雑さが必要です。このため、これらのスレッドは完全に内部にあり、パブリック SDK の実装内の開発者から分離されています。パブリック API のメソッドが呼び出されると、内部実装は、該当する場合、操作を分割し、フラグメントをこれらの特殊な内部スレッドの1つ以上に委任する場合があります。
 
-![Threadingmodel.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
+![Threadingmodel.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
 
 <!--
 ### Tasks and the task asynchronous pattern
@@ -4435,7 +4509,7 @@ Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programmin
 
 In the following example, the PrintReportAsync method is invoked and immediately returns a Task object to the caller. Meanwhile, the printing function continues to run in the background on another thread.  
 -->
-ArcGIS Pro SDK内のメソッドは、次の3つのカテゴリに分類されます。
+ArcGIS Pro SDK 内のメソッドは、次の 3 つのカテゴリに分類されます。
 
 * 任意のスレッドで呼び出すことができる非同期メソッド。このタイプのメソッドは、**Async** サフィックスを使用して名前が付けられ、通常はタスクを返します。場合によっては、メソッドの同期バージョンと非同期バージョンの両方が提供されることがあります。
 
@@ -4493,7 +4567,7 @@ Note that the author now accomplishes the original goal with very little change,
 <!--
 When an asynchronous function is unavailable, you can easily write your own wrapper functions that internally execute one or more synchronous methods. The following sample uses the static Run method to queue the execution of the function WorkFunc to a random thread in the Task thread pool. Note that the click method immediately returns to the caller, while the WorkFunc continues to execute on the worker thread.  
 -->
-非同期関数が使用できない場合は、1 つ以上の同期メソッドを内部的に実行する独自のラッパー関数を簡単に作成できます。次のサンプルでは、​​静的Runメソッドを使用して、関数WorkFuncの実行をタスク スレッド プール内のランダム スレッドにキューイングします。WorkFunc がワーカー スレッドで実行を継続している間、click メソッドはすぐに呼び出し元に戻ることに注意してください。
+非同期関数が使用できない場合は、1 つ以上の同期メソッドを内部的に実行する独自のラッパー関数を簡単に作成できます。次のサンプルでは、​​静的 Run メソッドを使用して、関数 WorkFunc の実行をタスク スレッド プール内のランダム スレッドにキューイングします。WorkFunc がワーカー スレッドで実行を継続している間、click メソッドはすぐに呼び出し元に戻ることに注意してください。
 
 ```C#
   private void Button_Click(object sender, RoutedEventArgs e)
@@ -4646,7 +4720,7 @@ Care should be taken when writing the code that will be passed to the `QueuedTas
 <!--
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
 -->
-使用中の特定のマネージ コンポーネントにスレッド アフィニティがない限り、完全にマネージ コードで構成される独立したバックグラウンド操作を実行する場合など、Task.Run を使用するのが好ましいケースがあります。開発者は、キャンセルの処理、進行状況の表示、UIの適切な有効化/無効化、操作の調整、および論理的な競合の処理について全責任を負います。
+使用中の特定のマネージ コンポーネントにスレッド アフィニティーがない限り、完全にマネージ コードで構成される独立したバックグラウンド操作を実行する場合など、Task.Run を使用するのが好ましいケースがあります。開発者は、キャンセルの処理、進行状況の表示、UIの適切な有効化/無効化、操作の調整、および論理的な競合の処理について全責任を負います。
 
 <!--
 ### Using BackgroundTask
@@ -5121,7 +5195,7 @@ The broadcast message API, provided by the Pro framework, allows message strings
 
 Messages consist of a channel, a message ID (user defined integer), and a message string. Subscribers will only receive messages associated with the channel (or channels) they have subscribed to. Developers define their own channels. 
 
-![Broadcast2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
+![Broadcast2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
 
 Messages are broadcast asynchronously, and can be both published and subscribed from any thread within the Pro process.  The process that publishes a message will not receive that same message (only other processes that are subscribed to the channel).  You cannot return information from Publish, but a subscriber can reply with its own message to accomplish two way, asynchronous communication.  
 

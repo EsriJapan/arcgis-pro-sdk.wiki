@@ -4,8 +4,8 @@ Language:              C#
 Subject:               3DAnalystData  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/22/2024  
-ArcGIS Pro:            3.4  
+Date:                  4/17/2025  
+ArcGIS Pro:            3.5  
 Visual Studio:         2022  
 .NET Target Framework: .Net 8  
 ```
@@ -129,7 +129,7 @@ using (ArcGIS.Core.Data.Analyst3D.TinTriangle triangle = tinDataset.GetTriangleB
   
 ### Search for TIN Nodes
 ```cs
-// search all nodes
+// search all nodes that intersect the data extent
 using (ArcGIS.Core.Data.Analyst3D.TinNodeCursor nodeCursor = tinDataset.SearchNodes(null))
 {
   while (nodeCursor.MoveNext())
@@ -188,7 +188,7 @@ using (ArcGIS.Core.Data.Analyst3D.TinNodeCursor nodeCursor = tinDataset.SearchNo
   
 ### Search for TIN Edges
 ```cs
-// search all edges
+// search all single edges that intersect the data extent
 using (ArcGIS.Core.Data.Analyst3D.TinEdgeCursor edgeCursor = tinDataset.SearchEdges(null))
 {
   while (edgeCursor.MoveNext())
@@ -246,7 +246,7 @@ using (ArcGIS.Core.Data.Analyst3D.TinEdgeCursor edgeCursor = tinDataset.SearchEd
   
 ### Search for TIN Triangles
 ```cs
-// search all triangles
+// search all triangles that intersect the data extent
 using (ArcGIS.Core.Data.Analyst3D.TinTriangleCursor triangleCursor = tinDataset.SearchTriangles(null))
 {
   while (triangleCursor.MoveNext())
@@ -350,7 +350,7 @@ var nextEdge = edge.GetNextEdgeInTriangle();
 var prevEdge = edge.GetPreviousEdgeInTriangle();
 
 // get opposite edge
-var oppEdge = edge.GeNeighbor();
+var oppEdge = edge.GetNeighbor();
 
 // get left triangle
 var leftTriangle = edge.LeftTriangle;
@@ -390,6 +390,336 @@ var adjTriangles = triangle.GetAdjacentTriangles();
 double minZ = 1.0;
 double maxZ = 3.0;
 IReadOnlyList<Coordinate3D> coords = triangle.GetPointsBetweenZs(minZ, maxZ);
+```
+  
+### Create TinEditor from envelope
+```cs
+tinEditor = new TinEditor(envelope);
+bool isInEditMode = tinEditor.IsInEditMode;  // isInEditMode = true
+
+```
+  
+### Create TinEditor from TinDataset
+```cs
+tinEditor = new TinEditor(tinDataset);
+isInEditMode = tinEditor.IsInEditMode;  // isInEditMode = true
+
+```
+  
+### Create TinEditor from feature class
+```cs
+var fields = featureClass.GetDefinition().GetFields();
+
+// Use the z-values from the geometries as the height field
+Field heightField = fields.First(f => f.FieldType == FieldType.Geometry);
+
+// Set the vertices from the geometries as TIN nodes
+tinEditor = TinEditor.CreateFromFeatureClass(featureClass, null, heightField, null, TinSurfaceType.MassPoint);
+isInEditMode = tinEditor.IsInEditMode;  // isInEditMode = true
+
+// Use the object ids as tag values
+Field tagField = fields.First(f => f.FieldType == FieldType.OID);
+
+// Set the lines from the geometries as TIN edges
+tinEditor = TinEditor.CreateFromFeatureClass(featureClass, null, heightField, tagField, TinSurfaceType.HardLine);
+isInEditMode = tinEditor.IsInEditMode;  // isInEditMode = true
+
+// Only use certain geometries in the TIN
+QueryFilter filter = new QueryFilter()
+{
+  ObjectIDs = new List<long> { 2, 6, 7, 8, 9, 10, 14, 17, 21, 22 }
+};
+tinEditor = TinEditor.CreateFromFeatureClass(featureClass, filter, heightField, tagField, TinSurfaceType.HardLine);
+isInEditMode = tinEditor.IsInEditMode;  // isInEditMode = true
+
+```
+  
+### Add geometries from feature class
+```cs
+var fields = featureClass.GetDefinition().GetFields();
+
+// Use the z-values from the geometries as the height field
+Field heightField = fields.First(f => f.FieldType == FieldType.Geometry);
+
+// Set the vertices from the geometries as TIN nodes
+tinEditor.AddFromFeatureClass(featureClass, null, heightField, null, TinSurfaceType.MassPoint);
+
+// Use the object ids as tag values
+Field tagField = fields.First(f => f.FieldType == FieldType.OID);
+
+// Set the lines from the geometries as TIN edges
+tinEditor.AddFromFeatureClass(featureClass, null, heightField, tagField, TinSurfaceType.HardLine);
+
+// Only use certain geometries in the TIN
+QueryFilter filter = new QueryFilter()
+{
+  ObjectIDs = new List<long> { 2, 6, 7, 8, 9, 10, 14, 17, 21, 22 }
+};
+tinEditor.AddFromFeatureClass(featureClass, filter, heightField, tagField, TinSurfaceType.HardLine);
+
+```
+  
+### Add a geometry
+```cs
+// Add a point as a node with no tag value at height = 10. Points and multipoints can only be added as mass points.
+tinEditor.AddGeometry(point, TinSurfaceType.MassPoint, 0, 10);
+
+// Add a z-aware multipoint as a nodes with tag value = 12 at height equal to the z-values of the points. Points and multipoints can only be added as mass points.
+tinEditor.AddGeometryZ(multipointZ, TinSurfaceType.MassPoint, 12);
+
+// Add a polyline as hard lines with tag value = 42 and height = 17.
+tinEditor.AddGeometry(polyline, TinSurfaceType.HardLine, 42, 17);
+
+// Add a z-aware polygon as an erase polygon with no tag value and height equal to the z-values of the vertices.
+tinEditor.AddGeometryZ(polygonZ, TinSurfaceType.HardErase, 0);
+
+```
+  
+### Add mass points
+```cs
+// Add points with no tag value and height = 17.
+// The points have the same spatial reference as the tin editor, so there is no need to provide it. 
+tinEditor.AddMassPoints(points, 0, 17);
+
+// Add coordinates as nodes with tag value = 42. The height will come from the z-values of the coordinates.
+tinEditor.AddMassPointsZ(coordinate3Ds, 42);
+
+// Add z-aware points with tag value = 21. The height will come from the z-values of the points.
+// The points are in a different spatial reference than the tin editor, so we provide the spatial 
+// reference of the points. The points will be projected to the spatial reference of the tin editor.
+tinEditor.AddMassPointsZ(pointsZ, 21, SpatialReferenceBuilder.CreateSpatialReference(54004));
+
+```
+  
+### Add z-aware point
+```cs
+// Add a z-aware point with tag value = 56
+tinEditor.AddPointZ(pointZ, 56);
+
+```
+  
+### Add polygons
+```cs
+// Add polygons with tagValue = 42 and height = 12. 
+// The polygons are in a different spatial reference than the tin editor, so we provide the spatial 
+// reference of the polygons. The polygons will be projected to the spatial reference of the tin editor.
+tinEditor.AddPolygons(polygons, TinSurfaceType.ZLessSoftLine, 42, 12, SpatialReferenceBuilder.CreateSpatialReference(54004));
+
+// Add z-aware polygons with no tag value. The height comes from the z-values of the vertices. 
+// The polygons are in the same spatial reference as the tin editor, so there is no need to provide it.
+tinEditor.AddPolygonsZ(polygonsZ, TinSurfaceType.HardLine, 0);
+
+```
+  
+### Add polylines
+```cs
+// Add polylines with tagValue = 42 and height = 12. 
+// The polylines are in a different spatial reference than the tin editor, so we provide the spatial 
+// reference of the polylines. The polylines will be projected to the spatial reference of the tin editor.
+tinEditor.AddPolylines(polylines, TinSurfaceType.ZLessSoftLine, 42, 12, SpatialReferenceBuilder.CreateSpatialReference(54004));
+
+// Add z-aware polylines with no tag value. The height comes from the z-values of the vertices. 
+// The polylines are in the same spatial reference as the tin editor, so there is no need to provide it.
+tinEditor.AddPolylinesZ(polylinesZ, TinSurfaceType.HardLine, 0);
+
+```
+  
+### Delete tag values
+```cs
+// Delete all edge tags
+tinEditor.DeleteEdgeTagValues();
+
+// Delete all node tags
+tinEditor.DeleteNodeTagValues();
+
+// Delete all triangle tags
+tinEditor.DeleteTriangleTagValues();
+
+```
+  
+### Set tag values
+```cs
+// Set the tag value for edge #6
+tinEditor.SetEdgeTagValue(6, 42);
+
+// Set the tag value for node #8
+tinEditor.SetNodeTagValue(8, 93);
+
+// Set the tag value for triangle #9
+tinEditor.SetTriangleTagValue(9, 17);
+
+```
+  
+### Delete node
+```cs
+// Delete node by index 
+tinEditor.DeleteNode(7);
+
+// Node indices start at 1.
+try
+{
+  tinEditor.DeleteNode(0);
+}
+catch (ArgumentException)
+{
+  // Handle the exception
+}
+
+// Can't delete a super node (indices 1 - 4)
+try
+{
+  tinEditor.DeleteNode(2);
+}
+catch (TinException)
+{
+  // Handle the exception
+}
+
+```
+  
+### Delete nodes outside of data area
+```cs
+// Delete all data nodes that are outside the data area. Does not delete super nodes.
+tinEditor.DeleteNodesOutsideDataArea();
+
+```
+  
+### Set edge type
+```cs
+// Set the type of edge #8
+tinEditor.SetEdgeType(8, TinEdgeType.SoftEdge);
+
+```
+  
+### Set z-value of a node
+```cs
+// Set the z-value of node #10
+tinEditor.SetNodeZ(10, 12.5);
+
+```
+  
+### Set the spatial reference
+```cs
+// Set the spatial reference
+tinEditor.SetSpatialReference(SpatialReferenceBuilder.CreateSpatialReference(54004));
+
+```
+  
+### Set to constrained Delaunay
+```cs
+// Set the triangulation method to constrained Delaunay from this point forward
+tinEditor.SetToConstrainedDelaunay();
+
+```
+  
+### Set triangle in/out of data area
+```cs
+// Set triangle #7 to be inside the data area
+tinEditor.SetTriangleInsideDataArea(7);
+
+// Set triangle #9 to be outside the data area
+tinEditor.SetTriangleInsideDataArea(9);
+
+```
+  
+### Create a new TIN and save edits
+```cs
+// Create a new TIN 
+tinEditor = new TinEditor(envelope);
+tinEditor.AddMassPoints(points, 42, 13.7);
+
+// Since the TIN doesn't exist on disk, you can't call SaveEdits.
+// You must call SaveAs first.
+try
+{
+  tinEditor.SaveEdits();
+}
+catch (TinException)
+{
+  // Handle the exception
+}
+
+// Since the TIN doesn't exist on disk, you can't call StopEditing(true).
+// You must call SaveAs first.
+try
+{
+  tinEditor.StopEditing(true);
+}
+catch (TinException)
+{
+  // Handle the exception
+}
+
+// Now save the newly created TIN to disk
+tinEditor.SaveAs("C:\\Tin1", false);
+
+// Delete a node
+tinEditor.DeleteNode(7);
+
+// Since the TIN now exists on disk you can call SaveEdits
+tinEditor.SaveEdits();
+
+// Delete another node
+tinEditor.DeleteNode(11);
+
+// Since the TIN now exists on disk, you can call StopEditing(true).
+// The edits will be saved and the tin editor will be taken out of edit mode.
+tinEditor.StopEditing(true);
+bool isInEditMode = tinEditor.IsInEditMode; // isInEditMode = false
+
+// Now if you try to make an edit, an exception is thrown because the editor is not in edit mode.
+try
+{
+  tinEditor.AddPointZ(pointZ, 0);
+}
+catch (TinException)
+{
+  // Handle the exception
+}
+
+// Put the editor into edit mode.
+tinEditor.StartEditing();
+isInEditMode = tinEditor.IsInEditMode; // isInEditMode = true
+
+// Now you can add the point
+tinEditor.AddPointZ(pointZ, 0);
+
+// Oops, you didn't really want to add the point. You want to stop editing and discard the unsaved edits
+// since the last time the editor was put into edit mode. All previous saved edits remain.
+tinEditor.StopEditing(false);
+
+```
+  
+### Edit an existing TIN
+```cs
+// Create an instance of TinEditor from an existing TinDataset
+tinEditor = new TinEditor(tinDataset);
+int numNodes = tinDataset.GetNodeCount();  // numNodes = 10
+tinEditor.AddPointZ(pointZ, 7);
+
+// Calling SaveEdits modifies the existing TIN
+tinEditor.SaveEdits();
+numNodes = tinDataset.GetNodeCount();  // numNodes = 11
+
+// Adding twenty points
+tinEditor.AddMassPoints(points, 10, 112.5);
+
+// Calling SaveAs creates a new TIN on disk, and 
+// the tin editor points to the new TIN.
+string tinPath2 = "C:\\Tin2";
+tinEditor.SaveAs(tinPath2, true);
+
+tinEditor.StopEditing(true);
+TinDataset tinDataset2 = OpenTin(tinPath2); // See https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data#working-with-tin-data
+numNodes = tinDataset2.GetNodeCount(); // numNodes = 31
+
+// The edits still show up in the original TIN while it is in memory, but if you open it
+// again you will see that it only has the edits that were saved before SaveAs was called.
+numNodes = tinDataset.GetNodeCount(); // numNodes = 31
+
+tinDataset = OpenTin(tinPath);
+numNodes = tinDataset.GetNodeCount(); // numNodes = 11
+
 ```
   
 
