@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -22,7 +22,7 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ```
 
-##### In this topic
+**In this topic**
 
 * [Run the named Managed Configuration](#run-the-named-managed-configuration)
 * [Enable dynamic mode event logging](#enable-dynamic-mode-event-logging)
@@ -33,7 +33,7 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ***
 
-### Run the named Managed Configuration
+## Run the named Managed Configuration
 
 ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration' or Configuration for short. Managed configurations are installed to a well known folder (see [Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) or to the default location: `C:\Users\<userName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Only one configuration can be loaded by Pro per session and is specified using the `/config:config_name` command line argument. 
 
@@ -45,7 +45,7 @@ ArcGISPro.exe /config:ProConfiguration1
 
 ... loads the configuration `ProConfiguration1.proConfigX` at Pro startup.
 
-### Enable dynamic mode event logging
+## Enable dynamic mode event logging
 
 ArcGIS Pro supports a diagnostic mode that is enabled either by opening the Diagnostic Monitor with ArcGIS Pro as the active window (using Ctrl + Alt + M), or by launching ArcGIS Pro with the following command line switch:
 
@@ -133,7 +133,7 @@ Example contents of a log:
        "Add-In {0} disabled due to an exception during component initialization.", id));
 ```
 
-#### Diagnostic Counters
+### Diagnostic Counters
 
 The EventLog class also includes diagnostic counter methods which let you associate a count (or numeric value) with a named counter.  When the application running in diagnostic mode terminates, all of the currently registered counters will appear in a report at the end of the log.
 
@@ -141,7 +141,7 @@ The EventLog class also includes diagnostic counter methods which let you associ
 EventLog.IncrementCounter("MyCounterName");
 ```
 
-### View the DAML elements loaded at startup
+## View the DAML elements loaded at startup
 
 ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a single representation of the UI. The consolidated DAML file is written to the user's temp folder and is then launched in Notepad.exe.
 
@@ -149,7 +149,7 @@ ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a sin
 ArcGISPro.exe /dumpcombineddaml
 ```
 
-### Block all add-ins and configurations from loading
+## Block all add-ins and configurations from loading
 
 ArcGIS Pro will block all add-ins and configurations from loading.
 
@@ -157,7 +157,7 @@ ArcGIS Pro will block all add-ins and configurations from loading.
 ArcGISPro.exe /disableaddins
 ```
 
-### Open a project at startup
+## Open a project at startup
 
 ArcGIS Pro project files (.aprx) can be opened via command line.
 
@@ -165,6 +165,6 @@ ArcGIS Pro project files (.aprx) can be opened via command line.
 ArcGISPro.exe "C:\data\Project1.aprx"
 ```
 
-### Custom command line arguments  
+## Custom command line arguments  
 
 Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)

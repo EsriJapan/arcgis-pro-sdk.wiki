@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -20,7 +20,7 @@ Visual Studio: 2022
  * [Layout Element Creation](#layout-element-creation)
    * [ElementInfo](#elementinfo)
    * [Graphic Elements](#graphic-elements)
-     * [Predefined Shapes and ArrowInfo](#predefined-shapes-and-arrowInfo)
+     * [Predefined Shapes and ArrowInfo](#predefined-shapes-and-arrowinfo)
      * [GraphicFactory](#graphicfactory)
    * [Map Frame and Map Surrounds](#map-frame-and-map-surrounds)
    * [Grouping Elements](#grouping-elements)

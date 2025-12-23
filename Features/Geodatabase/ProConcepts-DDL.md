@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!----
@@ -46,7 +46,7 @@ scriban: false
   * [Deleting Annotation Feature Classes](#deleting-annotation-feature-classes)</br>
 * [Dimension](#dimension)</br>
   * [Creating Dimension Feature Classes](#creating-dimension-feature-classes)</br>
-  * [Modifying and Renaming Dimension Annotation Feature Classes](#modifying-and-renaming-dimension-annotation-feature-classes)</br>
+  * [Modifying and Renaming Dimension Annotation Feature Classes](#modifying-and-renaming-dimension-feature-classes)</br>
   * [Deleting Dimension Feature Classes](#deleting-dimension-feature-classes)</br>
 * [Subtypes](#subtypes)</br>
   * [Enabling Subtype Support](#enabling-subtype-support)</br>
@@ -166,6 +166,14 @@ All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` nam
 この API は、最もよく使用される DDL 操作をサポートしています。[Geoprocessing API](ProConcepts-Geoprocessing) を使用して追加の DDL 操作を実行する必要があります。
 
 ここで説明するすべてのクラスは、`ArcGIS.Core.Data.DDL` 名前空間で見つけることができます。
+
+<!--
+> <em><strong>For best results, remove the dataset from the map before making any Data Definition Language (DDL) changes. After you finish the DDL operation, add the dataset back to the map. Do not perform DDL operations on a dataset while it is open in the map.
+</strong></em>
+-->
+
+> <em><strong>最良の結果を得るには、データ定義言語 (DDL) を変更する前に、マップからデータセットを削除します。DDL 操作が完了したら、データセットをマップに戻します。マップ内でデータセットが開いている間は、データセットに対して DDL 操作を実行しないでください。
+</strong></em>
 
 <!--
 ## General Usage
@@ -326,12 +334,12 @@ Creating a feature class follows much of the same principles as creating a table
 
 ![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
-![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
-
 <!--
-`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
+`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class. Set `HasM` and `HasZ` to `true` if you want to use a vertical coordinate system with `Z` values for height or depth, or if you need `M` values (measure) along a line.
 -->
-`ShapeDescription` オブジェクトは、プロパティのセットから作成するか、既存のフィーチャクラスの [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) を使用して作成することができます。
+`ShapeDescription` オブジェクトは、プロパティ セットから作成することも、既存のフィーチャクラスの [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) を使用して作成することもできます。高さまたは深さの `Z` 値を持つ垂直座標系を使用する場合、または線に沿って `M` 値 (測定値) が必要な場合は、`HasM` と `HasZ` を `true` に設定します。
+
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 ```C#
 // Create a ShapeDescription object
@@ -756,9 +764,9 @@ Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://
 
 <!--
 ## Annotation
-
 -->
 ## アノテーション
+
 <!--
 ### Creating Annotation Feature Classes
 -->
@@ -1040,8 +1048,14 @@ schemaBuilder.Delete(annotationFeatureClassDescription);
 schemaBuilder.Build();
 ```
 
+<!--
+## Dimension
+-->
 ## ディメンション
 
+<!--
+### Creating Dimension Feature Classes
+-->
 ### ディメンション フィーチャクラスの作成
 
 <!--
@@ -1061,7 +1075,9 @@ FieldDescription measurementDateFieldDescription = new FieldDescription("Measure
 List<FieldDescription> fieldDescriptions = new List<FieldDescription> { nameFieldDescription, distanceFieldDescription, measurementDateFieldDescription };
 ```
 
-<!--Create polygon shape description.-->
+<!--
+Create polygon shape description.
+-->
 ポリゴンの形状の記述を作成します。
 
 
@@ -1070,7 +1086,9 @@ List<FieldDescription> fieldDescriptions = new List<FieldDescription> { nameFiel
 ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, SpatialReferences.WGS84);
 ```
 
-<!--Next, you need to create a list of `CIMDimensionStyle` objects, which define the appearance of the dimensions.-->
+<!--
+Next, you need to create a list of `CIMDimensionStyle` objects, which define the appearance of the dimensions.
+-->
 次に、ディメンションの表示方法を定義する `CIMDimensionStyle` オブジェクトのリストを作成する必要があります。
 
 ```C#
@@ -1242,7 +1260,9 @@ private CIMTextSymbol GetDefaultTextSymbol(double height)
 }
 ```
 
-<!--Finally, you will create a `DimensionFeatureClassDescription` and use the same DDL create operation pattern described earlier to build the dimension feature class.-->
+<!--
+Finally, you will create a `DimensionFeatureClassDescription` and use the same DDL create operation pattern described earlier to build the dimension feature class.
+-->
 最後に、`DimensionFeatureClassDescription` を作成し、以前に説明した DDL 作成操作パターンを使用してディメンション フィーチャクラスを構築します。
 
 
@@ -1255,9 +1275,14 @@ bool status = schemaBuilder.Build();
 IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
 ```
 
+<!--
+### Modifying and Renaming Dimension Feature Classes
+-->
 ### ディメンション フィーチャクラスの変更と名前変更
 
-<!--The `SchemaBuilder.Modify` method modifies a dimension feature class following a similar pattern as modifying a feature class.-->
+<!--
+The `SchemaBuilder.Modify` method modifies a dimension feature class following a similar pattern as modifying a feature class.
+-->
 `SchemaBuilder.Modify` メソッドは、フィーチャクラスを修正するのと同様のパターンに従って、ディメンション フィーチャクラスを修正します。
 
 ```C#
@@ -1270,12 +1295,19 @@ schemaBuilder.Modify(updateAliasDimensionDescription);
 bool buildStatus = schemaBuilder.Build();
 ```
 
-<!--Similarly, the `SchemaBuilder.Rename` method renames a dimension feature class.-->
+<!--
+Similarly, the `SchemaBuilder.Rename` method renames a dimension feature class.
+-->
 同様に、`SchemaBuilder.Rename` メソッドはディメンション フィーチャクラスをリネームします。
 
+<!--
+### Deleting Dimension Feature Classes
+-->
 ### ディメンション フィーチャクラスの削除
 
-<!--Like tables and feature classes, dimension feature classes can be deleted using the same DDL delete operation pattern. First, create an `DimensionFeatureClassDescription` object and then call `SchemaBuilder.Delete`:-->
+<!--
+Like tables and feature classes, dimension feature classes can be deleted using the same DDL delete operation pattern. First, create an `DimensionFeatureClassDescription` object and then call `SchemaBuilder.Delete`:
+-->
 テーブルやフィーチャクラスと同様に、ディメンション フィーチャクラスは同じ DDL 削除操作パターンを使用して削除できます。まず、`DimensionFeatureClassDescription` オブジェクトを作成し、次に `SchemaBuilder.Delete` を呼び出します:
 
 ```C#
@@ -1291,6 +1323,7 @@ schemaBuilder.Delete(dimensionFeatureClassDescription);
 // Execute the DDL
 schemaBuilder.Build();
 ```
+
 <!--
 ## Subtypes
 -->
@@ -1740,9 +1773,9 @@ If a file geodatabase is in use it cannot be deleted.  All geodatabase objects t
 
 <!--
 ### Mobile Geodatabases
-
 -->
 ### モバイル ジオデータベース
+
 <!--
 Creating and deleting mobile geodatabases follows a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) as an argument.
 

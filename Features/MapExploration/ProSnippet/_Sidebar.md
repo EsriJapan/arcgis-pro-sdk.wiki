@@ -3,32 +3,41 @@
 ### ProSnippets: MapExploration
 
 
-#### [MapView](ProSnippets-MapExploration#mapview)
+#### [Map View](ProSnippets-MapExploration#map-view)
 
+* [Get the Active Map TOC content type](ProSnippets-MapExploration#get-the-active-map-toc-content-type)<br>
+* [Set the Active Map TOC content type](ProSnippets-MapExploration#set-the-active-map-toc-content-type)<br>
 * [Find a MapView by its Caption](ProSnippets-MapExploration#find-a-mapview-by-its-caption)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Set ViewingMode](ProSnippets-MapExploration#set-viewingmode)<br>
 * [Enable View Linking](ProSnippets-MapExploration#enable-view-linking)<br>
-* [Export the contents of a scene to an exchange format such as STL.](ProSnippets-MapExploration#export-the-contents-of-a-scene-to-an-exchange-format-such-as-stl)<br>
+* [Export the contents of a scene to an exchange format such as glTF and STL.](ProSnippets-MapExploration#export-the-contents-of-a-scene-to-an-exchange-format-such-as-gltf-and-stl)<br>
 
 #### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
 
 * [Go To Previous Camera](ProSnippets-MapExploration#go-to-previous-camera)<br>
 * [Go To Next Camera](ProSnippets-MapExploration#go-to-next-camera)<br>
 * [Zoom To Full Extent](ProSnippets-MapExploration#zoom-to-full-extent)<br>
+* [Zoom To Full Extent Async](ProSnippets-MapExploration#zoom-to-full-extent-async)<br>
 * [Fixed Zoom In](ProSnippets-MapExploration#fixed-zoom-in)<br>
+* [Fixed Zoom In Async](ProSnippets-MapExploration#fixed-zoom-in-async)<br>
 * [Fixed Zoom Out](ProSnippets-MapExploration#fixed-zoom-out)<br>
+* [Fixed Zoom Out Async](ProSnippets-MapExploration#fixed-zoom-out-async)<br>
 * [Zoom To an Extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
 * [Zoom To a Point](ProSnippets-MapExploration#zoom-to-a-point)<br>
 * [Zoom To Selected Features with a timespan](ProSnippets-MapExploration#zoom-to-selected-features-with-a-timespan)<br>
-* [Zoom To Selected Features asynchronously](ProSnippets-MapExploration#zoom-to-selected-features-asynchronously)<br>
+* [Zoom Async To Selected Features with a timespan](ProSnippets-MapExploration#zoom-async-to-selected-features-with-a-timespan)<br>
 * [Zoom To Bookmark by name](ProSnippets-MapExploration#zoom-to-bookmark-by-name)<br>
+* [Zoom Async To Bookmark by name](ProSnippets-MapExploration#zoom-async-to-bookmark-by-name)<br>
 * [Zoom To Visible Layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
 * [Zoom To Selected Layers](ProSnippets-MapExploration#zoom-to-selected-layers)<br>
 * [Zoom to ObjectIDs](ProSnippets-MapExploration#zoom-to-objectids)<br>
 * [Pan To an Extent](ProSnippets-MapExploration#pan-to-an-extent)<br>
+* [Pan Async To an Extent](ProSnippets-MapExploration#pan-async-to-an-extent)<br>
 * [Pan To Selected Features](ProSnippets-MapExploration#pan-to-selected-features)<br>
+* [Pan AsyncTo Selected Features](ProSnippets-MapExploration#pan-asyncto-selected-features)<br>
 * [Pan To Bookmark](ProSnippets-MapExploration#pan-to-bookmark)<br>
+* [Pan To Bookmark Async](ProSnippets-MapExploration#pan-to-bookmark-async)<br>
 * [Pan To Visible Layers](ProSnippets-MapExploration#pan-to-visible-layers)<br>
 * [Pan To Selected Layers Asynchronous](ProSnippets-MapExploration#pan-to-selected-layers-asynchronous)<br>
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
@@ -45,7 +54,7 @@
 
 * [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
-* [Check if Layer is visible in the given map view](ProSnippets-MapExploration#check-if-layer-is-visible-in-the-given-map-view)<br>
+* [Check if layer is visible in the current map view](ProSnippets-MapExploration#check-if-layer-is-visible-in-the-current-map-view)<br>
 * [Select a layer and open its layer properties page](ProSnippets-MapExploration#select-a-layer-and-open-its-layer-properties-page)<br>
 * [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
 * [Display Table pane for Map Member](ProSnippets-MapExploration#display-table-pane-for-map-member)<br>
@@ -60,7 +69,7 @@
 * [Change the active row](ProSnippets-MapExploration#change-the-active-row)<br>
 * [Get the active object ID](ProSnippets-MapExploration#get-the-active-object-id)<br>
 * [Translate between rowIndex and objectID](ProSnippets-MapExploration#translate-between-rowindex-and-objectid)<br>
-* [Get selected rows  or row indexes](ProSnippets-MapExploration#get-selected-rows--or-row-indexes)<br>
+* [Get selected rows or row indexes](ProSnippets-MapExploration#get-selected-rows-or-row-indexes)<br>
 * [Change selected rows](ProSnippets-MapExploration#change-selected-rows)<br>
 * [Select all rows](ProSnippets-MapExploration#select-all-rows)<br>
 * [Toggle, Switch, Clear Selection](ProSnippets-MapExploration#toggle-switch-clear-selection)<br>
@@ -79,7 +88,7 @@
 * [Freeze Fields](ProSnippets-MapExploration#freeze-fields)<br>
 * [Sort](ProSnippets-MapExploration#sort)<br>
 * [Find and Replace](ProSnippets-MapExploration#find-and-replace)<br>
-* [GoTo](ProSnippets-MapExploration#goto)<br>
+* [GoTo TableView](ProSnippets-MapExploration#goto-tableview)<br>
 * [Refresh](ProSnippets-MapExploration#refresh)<br>
 * [Change table View caption](ProSnippets-MapExploration#change-table-view-caption)<br>
 * [Get TableView from table pane](ProSnippets-MapExploration#get-tableview-from-table-pane)<br>
@@ -87,15 +96,6 @@
 #### [Features](ProSnippets-MapExploration#features)
 
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
-
-#### [Popups](ProSnippets-MapExploration#popups)
-
-* [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
-* [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
-* [Show a pop-up for a feature using pop-up window properties](ProSnippets-MapExploration#show-a-pop-up-for-a-feature-using-pop-up-window-properties)<br>
-* [Show a custom pop-up using pop-up window properties](ProSnippets-MapExploration#show-a-custom-pop-up-using-pop-up-window-properties)<br>
-* [Show A pop-up With Custom Commands](ProSnippets-MapExploration#show-a-pop-up-with-custom-commands)<br>
-* [Show A Dynamic Pop-up](ProSnippets-MapExploration#show-a-dynamic-pop-up)<br>
 
 #### [Bookmarks](ProSnippets-MapExploration#bookmarks)
 
@@ -132,7 +132,20 @@
 
 * [Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)<br>
 * [Graphic Overlay with CIMPictureGraphic](ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)<br>
-* [Add overlay graphic with text](ProSnippets-MapExploration#add-overlay-graphic-with-text)<br>
+
+#### [Mapping Options](ProSnippets-MapExploration#mapping-options)
+
+* [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
+* [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
+
+#### [Popups](ProSnippets-MapExploration#popups)
+
+* [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
+* [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
+* [Show a pop-up for a feature using pop-up window properties](ProSnippets-MapExploration#show-a-pop-up-for-a-feature-using-pop-up-window-properties)<br>
+* [Show a custom pop-up using pop-up window properties](ProSnippets-MapExploration#show-a-custom-pop-up-using-pop-up-window-properties)<br>
+* [Show A pop-up With Custom Commands](ProSnippets-MapExploration#show-a-pop-up-with-custom-commands)<br>
+* [Show A Dynamic Pop-up](ProSnippets-MapExploration#show-a-dynamic-pop-up)<br>
 
 #### [Tools](ProSnippets-MapExploration#tools)
 
@@ -143,8 +156,4 @@
 * [Tool with an Embeddable Control](ProSnippets-MapExploration#tool-with-an-embeddable-control)<br>
 * [Tool with an Overlay Embeddable Control](ProSnippets-MapExploration#tool-with-an-overlay-embeddable-control)<br>
 
-#### [Mapping Options](ProSnippets-MapExploration#mapping-options)
-
-* [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
-* [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
-
+ 

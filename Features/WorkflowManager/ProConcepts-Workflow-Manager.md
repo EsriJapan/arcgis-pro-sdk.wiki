@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -22,8 +22,10 @@ Visual Studio: 2022
 * [Jobs](#job)
   * [Get Job](#get-job)
   * [Run Job](#run-jobs)
+* [Notification Manager](#notification-manager)
 * [Events](#events)
   * [Workflow Connection Changed](#workflow-connection-changed-event)
+  * [Job Message Event](#job-message-event)
 
 
 ## Workflow connection
@@ -110,7 +112,7 @@ QueuedTask.Run(() =>
 
 For more information on finding and accessing job properties, see [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm) and [Manage job properties](https://pro.arcgis.com/en/pro-app/help/workflow/manage-job-properties.htm).
 
-## Run Jobs
+### Run Jobs
 
 Run, stop and complete steps in a job. A step can be run, stopped or completed if the job is assigned to the current user, the job does not have an active hold and the job is not closed.
 
@@ -132,6 +134,23 @@ await QueuedTask.Run(() =>
 
 For more information on running jobs, refer to [Work on jobs](https://enterprise.arcgis.com/en/workflow/latest/help/work-on-jobs.htm) and [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).
 
+## Notification Manager
+
+Subscribe and unsubscribe to job notifications to get automatic updates from Workflow Manager Server for your jobs and steps.
+
+Use `NotificationManager` to subscribe and unsubscribe from specific jobs, and [JobMessageEvent](#job-message-event) to receive job messages.
+
+```c#
+// Subscribe to certain jobs. This will add these jobIds to the list of already subscribed jobs.
+var notifManager = WorkflowClientModule.NotificationManager;
+notifManager.SubscribeToJobs(jobIds);
+
+// Unsubscribe from jobs using the same instance of Notification Manager used to subscribe to jobs.
+// This will remove the jobs from the subscribed job list if no other clients are subscribed to those jobs.
+notifManager.UnsubscribeFromJobs(jobIds);
+
+```
+
 ## Events
 
 When interacting with Workflow Manager in ArcGIS Pro, certain events are triggered. To listen to an event, subscribe to that event using an event handler. Unsubscribe to an event using the subscription token provided when subscribing to the event.
@@ -147,12 +166,28 @@ var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
   // Get the user's sign in status
   var isUserSignedIn = e.IsSignedIn;
   
-  // Additional processing logic here...
-  
-  // Finish executing the Task for the triggered event
-  return Task.CompletedTask;
+  // Additional processing logic here... 
 });
 
 // When you're done listening for WorkflowConnectionChangedEvents, unsubscribe from the event
 WorkflowConnectionChangedEvent.Unsubscribe(subscriptionToken);
+```
+
+### Job Message Event
+
+The `JobMessageEvent` triggers when there is an update to a job or a step in a job.
+
+```c#
+
+var subscriptionToken = JobMessageEvent.Subscribe(e =>
+{
+  var jobId = msg.Message.JobId;
+  var msgType = msg.MessageType;
+  var message = msg.Message;
+  
+  // Additional processing logic here...
+});
+
+// When you're done listening for JobMessageEvent, unsubscribe from the event
+JobMessageEvent.Unsubscribe(subscriptionToken);
 ```

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -17,13 +17,13 @@ This ProGuide demonstrates how to create each of the three Tray Buttons types.
  
 Note: One consideration when creating map tray buttons at 3.0 is that the visible limit is 7 buttons. So any extra that are registered will not show up. 
 
-The code used to illustrate this add-in can be found at [Tray Buttons](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons).
+The code used to illustrate this add-in can be found at [Tray Buttons](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons).
 
 **Prerequisites**
 
 Create a new add-in, and name the project TrayButtons. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
-### Map Tray Button
+## Map Tray Button
 **Step 1. Create a new map tray button.**  
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tray Button and name the item ZoomToVisibleExtentTrayButton.cs.  Review the code provided by the Visual Studio template. 
  
@@ -101,7 +101,7 @@ Delete the regions containing code for the TrayButtonType.ToggleButton and TrayB
         </controls-->
 ```
  
-### Layout Tray Toggle Button
+## Layout Tray Toggle Button
 **Step 1. Create a new layout tray toggle button.**  
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Layout Tray Button item.  Change the name to LayoutGuideToggle.cs.  This button will toggle the layout guides on and off.  In the `Initialize` method change the button type to 'ToggleButton'. We also want to subscribe to the LayoutEvent to allow the button state to be updated when the guides are turned on or off by the user using either the Layout Contents context menu or the ruler context menu. When this changes, the tray button needs to respond by showing the correct state.
 
@@ -227,7 +227,7 @@ Build the project and open ArcGIS Pro with a project that has a layout, or optio
 
 Close ArcGIS Pro and return to Visual Studio.
 
-### Map Tray Popup Button  
+## Map Tray Popup Button  
 The tray popup is a small popup window that opens when the mouse hovers over the tray button in the status bar. When clicked on, the tray button will still execute the code in `OnButtonChecked()`. The Tray Button SDK template includes a view and view model for developers to follow the recommended pattern for adding user interface controls to the tray popup window.     
 ![EditingToolbarOptions.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/EditingToolbarOptions.PNG "Editing Toolbar Options")   
 

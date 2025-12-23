@@ -23,7 +23,7 @@ This ProGuide explains the step by step process as was described in the DevSummi
    * [Step 6. Add Helper classes](#step-6-add-helper-classes)
      * [Code change for Configurations](#code-change-for-configurations)
    * [Step 7. Add test methods](#step-7-add-test-methods)
- * [Part 2. Update Add-In project](#part-2-update-add-in-project)
+ * [Part 2. Update Add-In project](#part-2-update-addin-project)
    * [Step 1. Allow access to internal members](#step-1-allow-access-to-internal-members)
    * [Step 2. Update view-model constructor access modifier](#step-2-update-view-model-constructor-access-modifier)
    * [Step 3. Refactor CmdRefreshSwatches property](#step-3-refactor-cmdrefreshswatches-property)
@@ -593,8 +593,8 @@ namespace GetSymbolSwatchTests
 }
 ```
 
-## Part 2. Update Add-In project
-In Part 2 we will modify the Add-In project in order to resolve compile errors in "GetSymbolSwatchTests" project.
+## Part 2. Update addIn project
+In Part 2 we will modify the addin project in order to resolve compile errors in "GetSymbolSwatchTests" project.
 
 ### Step 1. Allow access to internal members
 In "Solution Explorer", expand "GetSymbolSwatch" project, and then expand "Properties" node. Double click on "AssemblyInfo.cs" to edit the file.

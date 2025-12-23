@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -19,7 +19,7 @@ Note: Configurations are **not** supported with ArcGIS AllSource.
 * [Create a new ArcGIS AllSource Add-in project](#create-a-new-arcgis-allsource-add-in-project)
 * [Convert an existing ArcGIS Pro Add-in project into an AllSource Add-in project and vice versa](#convert-an-existing-arcgis-pro-add-in-project-into-an-allsource-add-in-project-and-vice-versa)
 
-### Create a new ArcGIS AllSource Add-in project
+## Create a new ArcGIS AllSource Add-in project
 
 **Prerequisite:** 
 
@@ -63,7 +63,7 @@ Compile and build the project. If you have errors in your output window, check t
 
 Next you can start to customize your ArcGIS AllSource Add-in.  There is no difference in the customization of an AllSource or ArcGIS Pro Add-in.  To customize your AllSource Add-in, you can follow the steps in the various Pro Guides available in the Pro SDK wiki TOC. For example: [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in).
 
-### Convert an existing ArcGIS Pro Add-in project into an AllSource Add-in project and vice versa
+## Convert an existing ArcGIS Pro Add-in project into an AllSource Add-in project and vice versa
 
 **Prerequisite:** 
 
@@ -98,7 +98,7 @@ Add the `product="ArcGISAllSource"` attribute to the `<AddInInfo ... />` element
 </AddInInfo>
 ```
 
-After changing the Config.daml, change the project references in Visual Studio to point to the AllSource product (or back to the ArcGIS Pro product depending on whether you are switching _to_ or _from_ AllSource). Simply right-click on the project in the Solution Explorer and select the ArcGIS Pro SDK 'Pro Fix References' tool. It works for both AllSource and Pro projects. This tool reads the "product" attribute. If the product attribute is set to "ArcGISAllSource", it fixes the references to point to AllSource. If the product attribute is missing or is set to "ArcGISPro", it fixes the references to point to Pro. You can install it as part of the [ArcGIS Pro SDK for .NET utilities](wiki#arcgis-pro-sdk-for-net-utilities) .vsix.
+After changing the Config.daml, change the project references in Visual Studio to point to the AllSource product (or back to the ArcGIS Pro product depending on whether you are switching _to_ or _from_ AllSource). Simply right-click on the project in the Solution Explorer and select the ArcGIS Pro SDK 'Pro Fix References' tool. It works for both AllSource and Pro projects. This tool reads the "product" attribute. If the product attribute is set to "ArcGISAllSource", it fixes the references to point to AllSource. If the product attribute is missing or is set to "ArcGISPro", it fixes the references to point to Pro. You can install it as part of the [ArcGIS Pro SDK for .NET utilities](http://github.com/Esri/arcgis-pro-sdk/wiki/arcgis-pro-sdk-for-net-utilities) .vsix.
 
 To check that the conversion was successful, compile and rebuild the project and validate the output.
 

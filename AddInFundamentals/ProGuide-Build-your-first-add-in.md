@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!--
@@ -99,7 +99,7 @@ Compile and build the project. If you have errors in your output window, check t
 <!--
 Open Windows Explorer. Navigate to the `C:\Users\<Your user name>\Documents\ArcGIS\AddIns\ArcGISPro` folder. You should see the add-in folder for your newly compiled add-in. The name of the folder corresponds to the ID (GUID) of your add-in.
 -->
-エクスプローラーを開きます。`C:\Users\<ユーザー名>\Documents\ArcGISAddInsArcGISPro` フォルダに移動します。新しくコンパイルしたアドイン フォルダが表示されているはずです。フォルダ名は、アドインのID (GUID) に対応しています。
+エクスプローラーを開きます。`C:\Users\<ユーザー名>\Documents\ArcGIS\AddIns\ArcGISPro` フォルダに移動します。新しくコンパイルしたアドイン フォルダが表示されているはずです。フォルダ名は、アドインのID (GUID) に対応しています。
 
 ```xml
 <AddInInfo id="{8e95b131-d203-4775-9617-07481fbdfa32}" ...

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022  
 ```  
   
@@ -15,10 +15,10 @@ Visual Studio: 2022
 
 <!-- **TODO**: **_Maintain your TOC_**. Include **all Topic** (Level 2 heading) and **Sub Topic** (Level 3 heading) titles in the TOC. Sub categories at a Level 4 or less need not be included. Examine the markdown of this page to see how to make a TOC. -->
 
-* [Introduction](#introduction)
-  * [Overview](#overview)
-  * [Namespaces](#namespaces)
-  * [License level](#license-level)
+
+* [Overview](#overview)
+* [Namespaces](#namespaces)
+* [License level](#license-level)
 * [Parcel data model](#parcel-data-model)
 * [ParcelFabric class](#parcelfabric-class)
   * [ParcelFabricDefinition class](#parcelfabricdefinition-class)
@@ -40,7 +40,7 @@ Visual Studio: 2022
 
 * [Integration with the Editing API](#integration-with-the-editing-api)
 
-* [Creating new parcels](#parcel-fabric-records)
+* [Creating new parcels](#creating-new-parcels)
   * [Copy standard line features into a parcel type](#copy-standard-line-features-into-a-parcel-type)
   * [Copy parcel lines into a parcel type](#copy-parcel-lines-into-a-parcel-type)
   * [Create Parcel Seeds for closed loop of parcel lines](#create-parcel-seeds-for-closed-loops-of-parcel-lines)  
@@ -62,7 +62,6 @@ Visual Studio: 2022
   * [Get parcel features](#get-parcel-features)
   * [Get clockwise-sequenced parcel edge information](#get-clockwise-sequenced-parcel-edge-information)
 
-# Introduction
 ## Overview
 
 * The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
@@ -91,13 +90,13 @@ if (lic < ArcGIS.Core.Licensing.LicenseLevels.Standard)
 }
 ```
 
-# Parcel data model
+## Parcel data model
 
 The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of attribute rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and evaluating attribute rules may result in the creation of error features that report on rules that are outside their defined limits. To learn more see the help topic [Parcel fabric data model.](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/aboutparcelfabricschema.htm)
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
-# ParcelFabric class
+## ParcelFabric class
 The `ParcelFabric` class provides an abstraction of the controller dataset. Methods on this class provide an entry point to the other areas of the parcel fabric API, including the topology, the system tables, the definition, and the parcel type information.
 
 As with other datasets in the geodatabase, a ParcelFabric object can be obtained by calling `Geodatabase.OpenDataset()`. 
@@ -166,14 +165,14 @@ if (myParcelFabricDataset.IsSystemTableSupported(SystemTableType.AdjustmentPoint
   var adjPointTable = myParcelFabricDataset.GetSystemTable(SystemTableType.AdjustmentPoints);
 ```
 
-## ParcelFabricDefinition class
+### ParcelFabricDefinition class
 The ParcelFabricDefinition class provides metadata information about the parcel fabric. Get the schema version for the fabric as follows:
 ```C#
 var pfDefinition = myParcelFabricDataset.GetDefinition();
 string msg = "Parcel Fabric Schema Version: " + pfDefinition.GetSchemaVersion();
 ```
 
-## Topology
+### Topology
 You can determine if the parcel fabric's topology is enabled, and then get the topology controller dataset used with the parcel fabric as follows:
 ```C#
 Topology topoDS = null;
@@ -182,7 +181,7 @@ if (pfDefinition.GetTopologyEnabled())
   topoDS = myParcelFabricDataset.GetParcelTopology();
 ```
 
-## ParcelTypeInfo
+### ParcelTypeInfo
 The ParcelTypeInfo object returns the data related to the parcel types. The following code retrieves the type name, and the names of the line and polygon feature classes:
 ```C#
 string msg = "Types\n\n";
@@ -191,7 +190,7 @@ foreach (var info in typeInfo)
   msg += "Name:" + info.Name + "\n  L:" + info.LineFeatureTable.GetName() + "\n  P:" + info.PolygonFeatureTable.GetName() + "\n\n";
 ```
 
-# Parcel layer
+## Parcel layer
 Only one parcel layer can be added to a map view. Attempting to add a second parcel layer to a map view through the user interface or through code is prevented by the system, and an error is returned. The following code adds a parcel fabric to the active map view:
 ```C#
 protected async override void OnClick()
@@ -220,7 +219,7 @@ var myParcelFabricLayer =
 
 When the fabric layer is added to the active map view using the code above, the associated parcel layers are, by default, preconfigured with their expected role to be for parcel editing. The layers can also be added to the map with the intent that they are to be published. For publication, the layers have different requirements than for editing. For example, the layers must not have any definition queries and there cannot be repeated feature layers pointing to the same data source.
 
-To programmatically add a parcel layer for publication, the code above would be written to include a line to assign the layer creation role:
+To programmatically add a parcel layer for publication, the code above would be written to include assigning the layer creation role. There is a property on the parcel layer creation parameters for this purpose:
 ```C#
 var lyrCreateParams = new ParcelLayerCreationParams(new Uri(path));
 lyrCreateParams.LayerCreationRole = ParcelLayerCreationRole.ParcelPublicationLayers;
@@ -251,20 +250,20 @@ bool bIsControlledByArcMapFabric =
 
 To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see [Upgrade an ArcMap parcel fabric](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/upgradeparcelfabric.htm).
 
-# COGO-enabled lines
+## COGO-enabled lines
 Coordinate Geometry (COGO) is a feature editing technique used primarily in the land records industry. All the line features found in the parcel fabric are automatically COGO Enabled. This means that the lines have a well known schema using predefined fields for storing dimension information like directions and distances. This is a broad topic that is important for working with the lines in the parcel fabric. For more information about how to use this area of the API see the topic called [ProConcepts COGO.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-COGO#overview)
 
-# Extension methods
+## Extension methods
 The fabric's parcel layer has extension methods to get and set the active record. Note that nearly all the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
 The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
-# Parcel editing concepts
+## Parcel editing concepts
 
 When editing a parcel fabric there are two high-level conceptual workflow modes:
 1.	Record driven workflows
 2.	Quality driven workflows
 
-## Record driven workflows and the Active Record
+### Record driven workflows and the Active Record
 Record driven workflows are those that update the legal parcel information and the parcel lineage; the parent parcel is retired when its child parcel(s) are created. This happens when entering data from a legal land record document such as a Deed, Subdivision Plan, Record of Survey, and so on. For example, when an existing parcel gets subdivided into two portions the legal document that defines this land transaction is called the legal record. The original parent parcel is retired by that record and the two new parcels are created by that record. From the user workflow perspective this requires that the first step is to create the record in the fabric and then to set that new record as active.
 Here is code to do that:
 ```C#
@@ -383,10 +382,10 @@ You can write your code to check if there is an active record and if necessary p
     return;
   }
 ```
-## Quality driven workflows
+### Quality driven workflows
 The quality driven workflows are used for things like attribute edits such as correcting a parcel name, its stated area, or the attributed distance on a parcel’s boundary line. These quality driven workflows can also be geometry based such as re-aligning parcel boundaries. Quality driven workflows do not require an active record to be set and if an active record is set for the map, it will have no impact on the quality driven workflows.
 
-## Parcel types
+### Parcel types
 The fabric has user-defined parcel types. Each parcel type is represented by a polygon feature class and a polyline feature class. A parcel type is created with a given name such as 'Tax' or 'Lot', for example, and the parcel type is represented in the fabric as a polygon feature class and polyline feature class.
 
 If polygons in a parcel type exist without corresponding lines around its perimeter, then you use a _Build_ function to create the lines for the parcels. Similarly, if there are lines in a parcel type that form loops but that do not enclose a parcel, then you can build parcel polygons from the parcel lines. The fabric also has points. The points are shared between parcel types so a parcel’s points do not have a parcel type. Points are also assigned to the active record when they are created.
@@ -415,7 +414,7 @@ var myLotParcelPolygonLyr = polygonLyrEnum.FirstOrDefault();
 
 Note that the code above returns an `IEnumerable` for the polygon layer. The reason for this is to account for the possibility that the map view has multiple instances of feature layers for the same parcel type. However, this is not expected to be a common situation; the polygon and the line feature layers are most typically represented as a single instance for each within their respective type groups.
 
-## What are parcel seeds?
+### What are parcel seeds?
 
 Conceptually, seeds are the preliminary geometries for parcels. The seeds are used to help the user work with the parcel by maintaining the parcel's attributes in a compact geometry that is easy to move and place while in its un-built state. A seed is usually a small circular polygon geometry that is inside a closed loop of lines. 
 
@@ -456,7 +455,7 @@ if (editOperation2.Execute())
 
 Note that the `ParcelEditToken` is used in the code above. More information about the `ParcelEditToken` follows in the section [Using a parcel edit token.](#using-a-parcel-edit-token)
 
-## Order of operations
+### Order of operations
 There is a typical order for parcel data creation when using record driven workflows. It is not a strictly enforced requirement, but in general there should first be a record feature created, and then that record should be set active before creating parcel seeds, or before creating parcel lines or points. Here is an example of a typical workflow:
 1.	Create  Record – this is making a new Record feature in the Records feature class, and setting it as the active record.
 2.	Copy lines from an existing selection of non-fabric features into a parcel type called “Lot” in a parcel fabric. Parcel seeds are created automatically.
@@ -466,7 +465,7 @@ There is a typical order for parcel data creation when using record driven workf
 6.	Build the active record.
 
 
-## Get the Active Record
+### Get the Active Record
 The current active record can be accessed as follows:
 ```C#
 protected async override void OnClick()
@@ -485,7 +484,7 @@ protected async override void OnClick()
 }
 ```
 
-## Set the Active Record
+### Set the Active Record
 A record with a given name can be found and set as the active record as follows:
 
 ```C#
@@ -508,7 +507,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage);
 ```
 
-## Creating a new Record
+### Creating a new Record
 
 A new parcel fabric record can be created and set as the active record as follows:
 
@@ -548,7 +547,7 @@ string errorMessage = await QueuedTask.Run( async () =>
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage);
 ```
-## Using active record events
+### Using active record events
 The editing assembly provides an event that gets fired when the active record is changed. Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.ParcelRecordEventArgs` to be notified when the active record is changed in the heads-up display of the active map. The `ParcelRecordEventArgs` event argument passes the record objects that are involved when switching the active record.
 
 Every add-in creates a module that you can add custom code to, and is useful for setting up event listeners that implement custom behavior. Confirm that `AutoLoad` is set to `true` in the module configuration found in the Config.daml file.
@@ -751,9 +750,9 @@ When the code above is executed on parcel polygon features and the source and ta
 * the existing source parcels have their `RetiredByRecord`field value updated with the active record's guid.
 
 
-# Creating new parcels
+## Creating new parcels
 Parcels can be created in the fabric through code such as the approach in the example above for point creation. The parcel polygon feature and the parcel line features can be created directly in this way. The parcel fabric API also has additional methods for creating parcels. The following sections provide some code examples of these.
-## Copy standard line features into a parcel type
+### Copy standard line features into a parcel type
 In addition to copying the source lines into the parcel type's line, the following code will also create parcel seeds within the detected closed-line loops:
 
 ```C#
@@ -762,7 +761,7 @@ editOper.CopyLineFeaturesToParcelType(srcStandardLineFeatureLayer, StandardLineO
 editOper.Execute();
 ```
 
-## Copy parcel lines into a parcel type
+### Copy parcel lines into a parcel type
 
 In addition to copying the source parcel's lines into the target parcel type's line layer, the following code will also create parcel seeds at the centroid locations of the original source parcel polygons:
 
@@ -779,7 +778,7 @@ editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, SelectionSet.FromDicti
 
 The last two parameters, `useSourceLineAttributes` and `useSourcePolygonAttributes` specify whether or not to copy across the values of extended attributes from the source features to the target features. The field mapping is done automatically based on name matching. The regular parcel fabric schema field values for attributes like direction and distance are always carried across regardless of how these last two parameters are set.
 
-## Create parcel seeds for closed loops of parcel lines
+### Create parcel seeds for closed loops of parcel lines
 
 ```C#
 var myParcelFabricLayer = 
@@ -829,7 +828,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Create Parcel Seeds");
 ```
 
-## Build parcels from parcel seeds
+### Build parcels from parcel seeds
 
 ```C# 
 await QueuedTask.Run( () =>
@@ -861,7 +860,7 @@ await QueuedTask.Run( () =>
 ```
 Also related to this code, note that it is possible to reduce parcels back to seeds. For more on this see topic below, [Shrink parcels to seeds.](#shrink-parcels-to-seeds)
 
-## Duplicate parcels
+### Duplicate parcels
 You can duplicate parcels from multiple source types into a single target parcel type. The following code example uses just a single parcel type as a source in the `List` of `KeyValuePair`. Additional `KeyValuePair` items can be added to the `List` for duplicating from additional source parcel types.
 ```C#
 var myParcelFabricLayer = 
@@ -915,10 +914,10 @@ string errorMessage = await QueuedTask.Run( async () =>
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Duplicate Parcels");
 ```
-# Updating parcels
+## Updating parcels
 Parcels can be directly updated in the fabric through code using the standard editing API. The parcel fabric API also has additional methods for updating parcels. The following sections and code snippets provide some examples of these.
 
-## Assign selected parcel features to the active record
+### Assign selected parcel features to the active record
 ```C#
 var myParcelFabricLayer =
   MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
@@ -966,7 +965,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Assign Features To Record");
 ```
 
-## History- set parcels historic or current
+### History- set parcels historic or current
 ```C#
 var myParcelFabricLayer = 
   MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
@@ -1034,7 +1033,7 @@ if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Set Parcels Historic");
 ```
 
-## Change parcel types
+### Change parcel types
 ```C#
 var myParcelFabricLayer = 
   MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
@@ -1086,7 +1085,7 @@ string errorMessage = await QueuedTask.Run( async () =>
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Change Parcel Type");
 ```
-## Shrink parcels to seeds
+### Shrink parcels to seeds
 As part of a quality driven workflow, it is useful to be able to reduce existing built parcels back down to seeds so that geometry edits can be made on the bounding lines without requiring topology maintenance on the geometry of the polygon as well. The parcel seeds are then re-built after the line geometry edits are done. The Shrink To Seeds command is used to convert existing parcels into seeds. The API for this function is demonstrated here:
 ```C#
 string errorMessage = await QueuedTask.Run( async () =>
@@ -1146,7 +1145,7 @@ string errorMessage = await QueuedTask.Run( async () =>
 if (!string.IsNullOrEmpty(errorMessage))
   MessageBox.Show(errorMessage, "Shrink Parcels To Seeds");
 ```
-## Reconstruct parcels from seeds
+### Reconstruct parcels from seeds
 After shrinking parcels to seeds one or more of the lines bounding a seed may not belong to the same record as that seed. In these circumstances the regular Build functions will not re-build those seeds. The Reconstruct Parcels From Seeds command is used for these cases; the API is shown here:
 ```C#
 protected async override void OnClick()
@@ -1254,7 +1253,7 @@ protected async override void OnClick()
 }
 ```
 
-# Deleting parcels
+## Deleting parcels
 The standard delete method from the editing assembly is one valid approach for removing features from the parcel fabric. The `DeleteParcels` method does additional work that is specific to the parcel information model. Using this method, the parcels’ non-shared lines and points are also deleted.
 
 ```C#
@@ -1292,7 +1291,7 @@ await QueuedTask.Run( () =>
   }
 });
 ```
-# Using a parcel edit token
+## Using a parcel edit token
 When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
 
 Using `BuildParcelsByRecord` as an example, there are two patterns for using these functions: the first without a parcel edit token, and the second with a token.
@@ -1370,10 +1369,10 @@ Note that not all of the Parcel API functions will return both Modified as well 
 | SetParcelHistoryCurrent |  | ☑|
 | ShrinkParcelsToSeeds|  | ☑|
 
-# Querying parcels
+## Querying parcels
 Since parcels have boundary lines around their perimeters and common shared parcel corners, it is useful to be able to use parcels' polygons to find the lines and points that form their geometry. An example of this can be found in the Records ribbon with the button called _Get Parcel Features_. Clicking this button will select parcel boundary lines and points based on the selected parcel polygons. A code equivalent of this button is demonstrated in the first section below. In addition to being able to get lines and points from a parcel polygon, you can also programmatically get the lines returned in a clockwise sequence from a given starting location. This is described in the section below called [Get clockwise-sequenced parcel edge information](#get-clockwise-sequenced-parcel-edge-information). 
 
-## Get parcel features
+### Get parcel features
 The following code snippet is an example showing how to get back the lines and points from the selected polygons that belong to the parcel type called `tax`.
 
 ```C#
@@ -1480,29 +1479,29 @@ protected async override void OnClick()
 }
 ```
 
-## Get clockwise-sequenced parcel edge information
+### Get clockwise-sequenced parcel edge information
 The preceding section shows how to return a parcel's line and point features for use in simple customizations that do not require any specific sequence or order for the returned features. However, custom tools that need functionality like calculating a misclosure, or reporting a parcel's information in a line table or boundary layout need to order the lines into a connected sequence, often starting and ending at a known point of beginning. This section describes the Parcel API and the concepts used for the geometric relationships between a parcel's polygon geometry and its parcel boundary lines. The terms used or defined in this section include: _parcel edges_, _geometry segments_, _parcel line-to-edge relationships_, _clockwise sequence_, _next line connectivity_, _previous line connectivity_, and _closing line_.
  
-### Parcel edges
+#### Parcel edges
 Parcel edges are derived from the geometry of the polygon's segments and are established based on segment tangency. Each sequence of tangent segments defines a single parcel edge.
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments1.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments1.png" height="350">
 
 The illustration above shows a polygon geometry that has four edges. The east side of the polygon has two tangent segments that define one of the parcel edges. If this same polygon geometry were edited with additional vertices on the eastern side to result in multiple tangent segments there, then the parcel still has the same number of parcel edges, depicted as follows:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments2.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments2.png" height="350">
 
-For circular arcs the segments that define a single parcel edge must be tangent and must also have the same radius. In the following illustration the polygon geometry has four circular arc segments, and they are all tangent to one another. However there are two parcel edges here because the northern-most segment has a different radius to the others.
+For circular arcs the segments that define a single parcel edge must be tangent and must also have the same radius and center point. In the following illustration the polygon geometry has four circular arc segments, and they are all tangent to one another. However there are two parcel edges here because the northern-most segment has a different radius and center point compared to the other segments.
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments3.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-from-tangent-segments3.png" height="350">
 
 The parcel edges returned via the function `GetSequencedParcelEdgeInfoAsync` in the snippet below will always follow a clockwise sequence. By using a hint-point to specify the nearest point-of-beginning you can dictate the first parcel edge in the clockwise sequence.
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point2.png" height="320"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point2.png" height="320">
 
 ***
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point1.png" height="320"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edges-clockwise-from-hint-point1.png" height="320">
 
 Note also that the line features returned by the function will always be in the same [parcel type](#parcel-types) as the parcel polygon layer passed in for the first parameter.
 
@@ -1516,13 +1515,13 @@ The hint-point is a point that’s close to your desired point of beginning and 
 
 ### Parcel line-to-edge relationships
 The parcel and boundary lines depicted in the following illustration are used to describe the relationships in this section:
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500">
 
 The `GetSequencedParcelEdgeInfoAsync` function uses the clockwise parcel edges and queries each one to get the relationships between the edge and the set of boundary line features. The line features that are returned are any that have full or partial overlap with the parcel edge.
 
 For example the following image depicts the two lines 'A' and 'B' returned for the western parcel edge:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="450"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="450">
 
 These lines are shown graphically separated for visualization purposes. They are exactly coincident, and otherwise differ only in that their geometry is reversed from one another by 180°.
 
@@ -1551,12 +1550,12 @@ The function also returns _quantitative_ properties based on the geometry of eac
 
 For example the following image depicts the `0` and `1` positions on the north parcel edge:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion1.png" height="200">
 
 Introducing the three lines that are fully or partially coincident with this edge reveals that the line feature called 'A' has its start position at `0`, and its end position at `1`:
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion2.png" height="275">
 
-Since the other two lines in the image above partially overlap the parcel edge and extend beyond the `0` and `1` positions, they will have start and end positions that are greater than 1 or less than 0. A complete explanation of this is presented in the [conceptual example](#Parcel-line-to-edge-relationships-conceptual-example) topic below.
+Since the other two lines in the image above partially overlap the parcel edge and extend beyond the `0` and `1` positions, they will have start and end positions that are greater than 1 or less than 0. A complete explanation of this is presented in the [conceptual example](#parcel-line-to-edge-relationships-conceptual-example) topic below.
 
 The following code generates a report with these line-to-edge relationships:
 
@@ -1598,10 +1597,10 @@ private static string ListToString<T>(IReadOnlyList<T> ids)
 }
 ```
 
-### Natural boundary line edges
+#### Natural boundary line edges
 For natural boundaries and other types of line feature data, there may be multiple edges for a single line boundary as shown in this illustration:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-natural-boundary-line-edges.png" height="300"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-natural-boundary-line-edges.png" height="300">
 
 In this scenario the EdgeID property in `ParcelLineInfo` returns a list of ids, and this list is repeated for each parcel edge that is shared by the same line feature. The following shows a portion of the returned report for two consecutive edges for a line feature that has multiple parcel edges:
 
@@ -1648,14 +1647,39 @@ Geometry:363.19 Length
 From the information shown in this report it can be determined that the line oid:16751 has 11 parcel edges, and the first two edges have lengths of 29.11 and 18.51, respectively.
 
 ### Filtering the results
-The `GetSequencedParcelEdgeInfoAsync` function has an overload that allows you to specify the lines to return based on their properties. For example, if I am interested only in the lines that have both end vertices on a parcel edge, then I can use the following code, passing in the `BothVerticesMatchAnEdgeEnd` value for the fourth parameter:
+The `GetSequencedParcelEdgeInfoAsync` function has an overload that allows you to specify the lines to return based on their qualitative relationships to the parcel edges. To do this create a `SequencedEdgeParcelParams` object, configure its properties, and pass it into the function. For example, if you are interested only in the lines that have both end vertices on a parcel edge, then use the following code, passing in the `BothVerticesMatchAnEdgeEnd` value for the `EdgeRelationshipFilter`:
 
 ```C#
-ParcelEdgeCollection parcelEdgeCollection = await
-  myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(myPolygonLayer, oid, null, ParcelLineToEdgeRelationship.BothVerticesMatchAnEdgeEnd);
+SequencedEdgeParcelParams seqEdgeParcelParams = new()
+{
+  EdgeRelationshipFilter = ParcelLineToEdgeRelationship.BothVerticesMatchAnEdgeEnd
+};
+ParcelEdgeCollection parcelEdgeCollection = await myParcelFabricLayer.GetSequencedParcelEdgeInfoAsync(MyPolygonLyr,
+                myParceloid, pointOfBeginning, seqEdgeParcelParams);
+```
+In addition to filtering the output based on qualitative relationships, you can also configure the filter using two distance tolerances that are designed to:
+1. give some flexibility in defining segment tangency for parcel edges, and 
+2. allow for parcel lines that are not precisely located with respect to the polygon’s edge geometry.
+
+The first of these tolerances is called the `offsetTolerance` and is used to define the allowable offset when detecting edges for parcel polygon segments. An offset is measured where the segments connect and if it is less than the specified value they will be detected as tangent segments and as part of the same [parcel edge](#get-clockwise-sequenced-parcel-edge-information).
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-detection-offset-tolerance.png" height="300">
+
+The second tolerance, called the `lineToEdgeMatchTolerance`, allows some wiggle-room when for example, detecting a closed loop traverse for lines that are topologically connected to form the loop, but the enclosed polygon is not topologically perfect. This occurs when there is some separation between the parcel edges and the line features. A line feature that is separated from the parcel edge by less than the specified edge match tolerance will be detected and included in the results for the parcel.
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-line-to-edge-match-tolerance.png" height="300">
+
+Here is a code snippet showing how to configure these tolerances:
+```C#
+SequencedEdgeParcelParams seqEdgeParcelParams = new()
+{
+  OffsetTolerance = 0.1,
+  LineToEdgeMatchTolerance = 0.1
+};
 ```
 
-### Returning the parcel's points
+
+#### Returning the parcel's points
 The following code snippet shows how to access the geometry coordinates of the points after using the `GetSequencedParcelEdgeInfoAsync` function:
 
 ```C#
@@ -1678,16 +1702,16 @@ ParcelEdgeCollection parcelEdgeCollection =
 
 ```
 
-### Parcel line-to-edge relationships conceptual example
+#### Parcel line-to-edge relationships conceptual example
 
 This section uses the same example as used earlier in this topic, with a detailed break-down of each of the line features' parcel edge relationships. The parcel and its lines are shown again here:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines.png" height="500">
 
 ***
 
-#### Edge 1
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="400"></a>
+##### Edge 1
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge1.png" height="400">
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|
@@ -1702,8 +1726,8 @@ This section uses the same example as used earlier in this topic, with a detaile
 
 ***
 
-#### Edge 2
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge2.png" height="400"></a>
+##### Edge 2
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge2.png" height="400">
 
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
@@ -1719,13 +1743,13 @@ This section uses the same example as used earlier in this topic, with a detaile
 | B | 2.349436 | 0.000000 |
 | C | 1.000000 | -1.349436 |
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion3.png" height="300"></a>
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion4.png" height="300"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion3.png" height="300">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion4.png" height="300">
 
 ***
 
-#### Edge 3
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge3.png" height="400"></a>
+##### Edge 3
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge3.png" height="400">
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|
@@ -1740,12 +1764,12 @@ This section uses the same example as used earlier in this topic, with a detaile
 | B | 0.000000 | 0.499446 |
 | C | 0.500554 | 1.000000|
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion5.png" height="300"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-length-proportion5.png" height="300">
 
 ***
 
-#### Edge 4
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge4.png" height="400"></a>
+##### Edge 4
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-and-boundary-lines-edge4.png" height="400">
 
 |Line Feature | Parcel line-to-edge relationships | IsReversed ? | IsClosing?  | HasNextLineConnectivity? | HasPreviousLineConnectivity? |
 |----|-----------------------|---------------|---------------|---------------|---------------|
@@ -1755,7 +1779,7 @@ This section uses the same example as used earlier in this topic, with a detaile
 |----|---------------|---------------|
 | A | 0.000000 | 1.000000 |
 
-### Using sequenced parcel line information
+#### Using sequenced parcel line information
 When calculating the area and misclosure information for a parcel using the lines that form its boundary, you first need to determine if the lines of the parcel form a closed loop. Along with the line sequence, the direction and distance attributes on the lines are also needed. The following code and functions show how to determine these important characteristics using the concepts from the prior topics.
 
 First get the parcel edge collection:

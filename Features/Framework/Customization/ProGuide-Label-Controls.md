@@ -3,13 +3,13 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 <!--
-Labels are declared in DAML using the _labelControl_ element within the _controls_ container.  
+Labels are declared in DAML using the _labelControl_ element within the _controls_ container. 
 -->
 ラベルは controls コンテナ内の labelControl 要素を使用して DAML で宣言されます。
 
@@ -19,13 +19,13 @@ A label is declared using the **id** and **caption** attributes. You can also sp
 ラベルは **id** と **caption** 属性を使用して宣言されます。また、ラベルに画像を関連付ける場合は、**largeImage** および **smallImage** 属性を指定することができます。
 
 <!-- 
-Labels are declarative only; they do not have a class implementation. 
+Labels are declarative only; they do not have a class implementation.
 -->
 ラベルは宣言のみであり、クラスの実装はありません。
 
 
 <!-- 
-The label is referenced on a group using the _labelControl_ element with the **refID** attribute. 
+The label is referenced on a group using the _labelControl_ element with the **refID** attribute.
 -->
 ラベルは、labelControl 要素の **refID** 属性を使用して、グループで参照されます。
 

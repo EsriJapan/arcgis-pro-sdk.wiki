@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -35,7 +35,8 @@ Visual Studio: 2022
 
 * [After execution of the geoprocessing tools is complete](#after-execution-of-the-geoprocessing-tools-is-complete)
    * [Using result and message objects](#using-result-and-message-objects)
-
+* [Accessing geoprocessing history item](#accessing-geoprocessing-history-item)
+* [Get Geoprocessing Tool's attributes](#get-geoprocessing-tools-attributes)
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)
 
 * [Geoprocessing Options](#geoprocessing-options)
@@ -62,7 +63,7 @@ If you need to run a sequence of tools with inputs from the users between the ca
 
 Follow these preparatory steps before calling ExecuteToolAsync to avoid pitfalls and simple mistakes. 
 
-## Refer to the tool documentation page
+### Refer to the tool documentation page
 Note down the following:
 * Tool name and toolbox alias. Both are case sensitive.
 * Syntax for the correct parameter sequence. Note which parameters are required and which are optional.
@@ -90,7 +91,7 @@ var long_tool_name = System.IO.Path.Combine(path, "Answer");
 
 ```
 
-## Create the array of parameter values 
+### Create the array of parameter values 
 Use the MakeValueArray method to create an array to be passed to the ExecuteToolAsync method. Using MakeValueArray ensures that the parameter values are properly handled by ExecuteToolAsync. 
 
 Many parameters are specified as strings, including the paths to input and output datasets. The catalog path of any dataset or workspace can be specified like the following: C:/data/Redlands.gdb/Streets. Additionally you can use data stored in memory using a path like the following: memory/CensusBlocks. [Learn more about memory data and geoprocessing](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/modelbuilder/the-in-memory-workspace.htm)
@@ -109,7 +110,7 @@ var sr = await QueuedTask.Run(() => {
 var parameters = Geoprocessing.MakeValueArray(outpath, fcname, "POINT", "", "", "", sr);
 ```
 
-### Create the array of parameter values using Geometries
+#### Create the array of parameter values using Geometries
 
 Many tools consume arbitrary geometries as part of their input parameters lists (eg a clip or buffer polygon). All geometries and Envelopes can be passed to `Geoprocessing.MakeValueArray` to create parameter values compatible with `Geoprocessing.ExecuteToolAsync` and `Geoprocessing.OpenToolDialog`.
 
@@ -391,7 +392,7 @@ You can get the geoprocessing messages from the result object as shown below:
 Geoprocessing.ShowMessageBox(gp_result.Messages, "GP Messages", 
                 gp_result.IsFailed ? GPMessageBoxStyle.Error : GPMessageBoxStyle.Default);
 ```
-### Accessing geoprocessing history item
+## Accessing geoprocessing history item
 IGPHistoryItem is used to access Geoprocessing History in a project. There are three properties can be obtained: ToolPath, GPResult, TimeStamp for the Geoprocessing History. 
 ```csharp
 // Open a project with data inside
@@ -509,6 +510,28 @@ Geoprocessing options corresponding to a subset of the options on the Pro option
    public bool AddOutputDatasetsToOpenMap { get; }
    //Gets whether the tools being run are added to the current project's geoprocessing history.
    public bool WriteGPOperationsToHistory { get; }
+   //Gets whether information about the tools being run is written to an external log file.
+   public bool WriteGPOperationsToLog { get; }
+   //Gets whether information about the tools being run is written to the tool's input and output dataset metadata.
+   public bool WriteGPOperationsToDataset { get; }
+   //Gets whether projection transformation messages are displayed.
+   public bool ShowProjectionTransformationMessages {get;}
+   //Gets whether a notification is displayed when a geoprocessing tool completes.
+   public bool ShowNotificationOnToolCompletion {get;}
+   //Gets whether diagnostic messages are displayed.
+   public bool ShowDiagnosticMessages {get;}
+   //Gets whether command syntax messages are displayed.
+   public bool ShowCommandSyntaxMessages {get;}
+   //Gets whether the "Enable Undo" button is on by default for tools that modify the input dataset.   
+   public bool EnableUndoOn {get;}
+   //Gets whether tool parameters that contain a dataset path display shortened names.
+   public bool DisplayShortedDataPaths {get;}
+   //Gets whether disabled tool parameters are displayed or hidden. If displayed, they show as readonly.
+   public bool DisplayDisabledParameters {get;}
+   //Gets whether the messages window will automatically be opened after running a tool in the Geoprocessing pane.
+   public bool AutoOpenMessagesWindow {get;}
+   //Add output layers to the top of map contents.
+   public bool AddToTopOfMapContents {get;} 
 
    //Sets whether geoprocessing tools can overwrite existing data, layers, or files
    //when run. This method must be called on the MCT. Use QueuedTask.Run.
@@ -525,6 +548,51 @@ Geoprocessing options corresponding to a subset of the options on the Pro option
    //Sets whether the tools being run are added to the current project's geoprocessing
    //history. This method must be called on the MCT. Use QueuedTask.Run.
    public void SetWriteGPOperationsToHistory(bool writeGPOperationsToHistory);	
+
+   //Sets whether information about the tools being run is written to an external log file.
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetWriteGPOperationsToLog(bool writeGPOperationsToLog);
+
+   //Sets whether information about the tools being run is written to the tool's input and output dataset metadata.
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetWriteGPOperationsToDataset(bool writeGPOperationsToDataset);
+
+   // Sets whether projection transformation messages are displayed. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetShowProjectionTransformationMessages(bool showProjectionTransformationMessages);
+
+   //Sets whether a notification is displayed when a geoprocessing tool completes. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetShowNotificationOnToolCompletion(bool showNotificationOnToolCompletion);	
+
+   //Sets whether diagnostic messages are displayed.
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetShowDiagnosticMessages(bool showDiagnosticMessages);
+
+   //Sets whether command syntax messages are displayed. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetShowCommandSyntaxMessages(bool showCommandSyntaxMessages);
+
+   //Sets whether the "Enable Undo" button is on by default for tools that modify the input dataset. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetEnableUndoOn(bool enableUndoOn);
+
+   //Sets whether tool parameters that contain a dataset path display shortened names. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetDisplayShortedDataPaths(bool displayShortedDataPaths);
+
+   //Sets whether disabled tool parameters are displayed or hidden. If displayed, they show as readonly. 
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetDisplayDisabledParameters(bool displayDisabledParameters);
+
+   //Sets whether the messages window will automatically be opened after running a tool in the Geoprocessing pane.
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetAutoOpenMessagesWindow(bool autoOpenMessagesWindow);
+
+   //Sets the add output layers to the top of map contents flag.  
+   //This method must be called on the MCT. Use QueuedTask.Run.
+   public void SetAddToTopOfMapContents(bool addToTopOfMapContents);
+
 }
 
 ```

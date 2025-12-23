@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -37,7 +37,7 @@ This ProGuide explains the step by step process on how to provide a context menu
 
 The code examples used within this guide are available from the [context menu](https://github.com/Esri/arcgis-pro-sdk-community-samples) sample.
 
-## Prerequisite
+### Prerequisite
 
 Create an add-in that will be used to contain your map tool(s) and context menu(s). In this ProGuide, the name of the addin project being used is "ContextMenu". In the add-in project, add a folder called "Menus" and a folder called "Ribbon".
 
@@ -251,9 +251,9 @@ Third, add code to show the context menu in a custom method called "ShowContextM
 
 Note: Context menus must be created and shown on the **UI thread** or an exception will be thrown.
 
-### Step 8. Compile and Run the Addin
+### Step 8. Compile and Run the addin
 
-Compile and run your add-in. Open a project with a map. Activate "ContextMenuTool 2" (or whichever tool contains the "manual" popup code). On a right-click the context menu should show. Click on any menu option. 
+Compile and run your addin. Open a project with a map. Activate "ContextMenuTool 2" (or whichever tool contains the "manual" popup code). On a right-click the context menu should show. Click on any menu option. 
 
 If the menu does not show, ensure you are passing the correct menu id to FrameworkApplication.CreateContextMenu. Ensure that you are correctly assigning the mouse location to your map tool's custom ClientPoint property (step 7).
 

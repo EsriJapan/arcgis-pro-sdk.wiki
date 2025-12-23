@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -26,9 +26,9 @@ ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイ
 詳細については、[ProConcepts: Configurations](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Configurations) を参照してください。
 
 <!--
-#### In this ProGuide
+**In this ProGuide**
 -->
-#### このProGuideでは以下を紹介します。
+**このProGuideでは以下を紹介します。**
 
 <!--
  * [Using Configurations for Organizational Branding](#using-configurations-for-organizational-branding)

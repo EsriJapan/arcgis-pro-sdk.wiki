@@ -1,7 +1,6 @@
 ### [Home (_ja)](../../arcgis-pro-sdk/wiki)
 
-* [Samples](../../arcgis-pro-sdk-community-samples)
-* [ProSnippets (_ja)](ProSnippets)  
+* [Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples)
 
 ### Developing with ArcGIS Pro
 
@@ -24,8 +23,6 @@
 
 ### Framework
 
-* [ProSnippets: Framework (_ja)](ProSnippets-Framework)
-* [ProSnippets: DAML (_ja)](ProSnippets-DAML)
 * [ProConcepts: Framework (_ja)](ProConcepts-Framework)
 * [ProConcepts: Asynchronous Programming in ArcGIS Pro (_ja)](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
@@ -37,8 +34,8 @@
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
 * [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
-* [ProSnippets: Framework](ProSnippets-Framework)
-* [ProSnippets: DAML](ProSnippets-DAML)
+* [ProSnippets: Framework (_ja)](ProSnippets-Framework)
+* [ProSnippets: DAML (_ja)](ProSnippets-DAML)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
@@ -56,6 +53,10 @@
 
 * [ProConcepts: Configurations (_ja)](ProConcepts-Configurations)
 * [ProGuide: Configurations (_ja)](ProGuide-Configurations)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Copilot**
+* [ProConcepts: Develop Add-ins with Copilot](ProConcepts-develop-addins-with-copilot)
+* [ProGuide: Writing an Add-in with Copilot](ProGuide-writing-an-addin-with-copilot)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -314,6 +315,7 @@
 * <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
+* <a href="http://github.com/Esri/arcgis-pro-sdk-snippets" target="_blank">arcgis-pro-sdk-snippets</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)

@@ -73,8 +73,7 @@
 * [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
 * [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
 * [Get the Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
-* [Change the Map name](ProSnippets-MapAuthoring#change-the-map-name)<br>
-* [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
+* [Change the Map name and caption of the active pane](ProSnippets-MapAuthoring#change-the-map-name-and-caption-of-the-active-pane)<br>
 * [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
 * [Get Basemaps](ProSnippets-MapAuthoring#get-basemaps)<br>
 * [Save Map as MapX](ProSnippets-MapAuthoring#save-map-as-mapx)<br>
@@ -110,11 +109,15 @@
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
 * [Create multiple layers](ProSnippets-MapAuthoring#create-multiple-layers)<br>
-* [Create mutliple layers with BulkLayerCreationParams](ProSnippets-MapAuthoring#create-mutliple-layers-with-bulklayercreationparams)<br>
+* [Create multiple layers in bulk - simple](ProSnippets-MapAuthoring#create-multiple-layers-in-bulk---simple)<br>
+* [Create multiple layers with BulkLayerCreationParams 1](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-1)<br>
+* [Create multiple layers with BulkLayerCreationParams 2 - invalid](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-2---invalid)<br>
+* [Create multiple layers with BulkLayerCreationParams 2 - Valid](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-2---valid)<br>
+* [Create multiple layers with BulkLayerCreationParams - Using RollbackBehavior](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams---using-rollbackbehavior)<br>
 * [Add a GeoPackage to the Map](ProSnippets-MapAuthoring#add-a-geopackage-to-the-map)<br>
 * [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
 * [Create Topology Layer using Topology dataset](ProSnippets-MapAuthoring#create-topology-layer-using-topology-dataset)<br>
-* [Create Catalog Layer using Uri to a Catalag Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalag-feature-class)<br>
+* [Create Catalog Layer using Uri to a Catalog Feature Class](ProSnippets-MapAuthoring#create-catalog-layer-using-uri-to-a-catalog-feature-class)<br>
 * [Create Catalog Layer using CatalogDataset](ProSnippets-MapAuthoring#create-catalog-layer-using-catalogdataset)<br>
 * [Add MapNotes to the active map](ProSnippets-MapAuthoring#add-mapnotes-to-the-active-map)<br>
 * [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
@@ -123,6 +126,9 @@
 * [Apply Symbology to a layer from a Layer file](ProSnippets-MapAuthoring#apply-symbology-to-a-layer-from-a-layer-file)<br>
 * [Add a WMS service](ProSnippets-MapAuthoring#add-a-wms-service)<br>
 * [Add a WFS Service](ProSnippets-MapAuthoring#add-a-wfs-service)<br>
+* [Add a WMTS service](ProSnippets-MapAuthoring#add-a-wmts-service)<br>
+* [Connect to an AGS Service using a .ags File](ProSnippets-MapAuthoring#connect-to-an-ags-service-using-a-ags-file)<br>
+* [Connect to an AGS Service using ServiceConnectionProperties](ProSnippets-MapAuthoring#connect-to-an-ags-service-using-serviceconnectionproperties)<br>
 * [Adding and changing styles for WMS Service Layer](ProSnippets-MapAuthoring#adding-and-changing-styles-for-wms-service-layer)<br>
 * [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
@@ -154,7 +160,7 @@
 * [Querying a feature layer with a spatial filter](ProSnippets-MapAuthoring#querying-a-feature-layer-with-a-spatial-filter)<br>
 * [Apply A Definition Query Filter to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer)<br>
 * [Apply A Definition Query Filter With a Filter Geometry to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-with-a-filter-geometry-to-a-feature-layer)<br>
-* [Apply A Definition Query Filter to a Feature Layer2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer2)<br>
+* [Apply A Definition Query Filter to a Feature Layer Option 2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer-option-2)<br>
 * [Retrieve the Definition Query Filters for a Feature Layer](ProSnippets-MapAuthoring#retrieve-the-definition-query-filters-for-a-feature-layer)<br>
 * [Get Feature Outlines from a Feature Layer](ProSnippets-MapAuthoring#get-feature-outlines-from-a-feature-layer)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
@@ -164,27 +170,14 @@
 * [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
-* [Create and apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-and-apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+* [Create Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+* [Apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
 
-#### [Attribute Table - ITablePane](ProSnippets-MapAuthoring#attribute-table---itablepane)
+#### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
-* [Set zoom level for Attribute Table](ProSnippets-MapAuthoring#set-zoom-level-for-attribute-table)<br>
-* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
-* [Move to a particular row](ProSnippets-MapAuthoring#move-to-a-particular-row)<br>
-
-#### [Metadata](ProSnippets-MapAuthoring#metadata)
-
-* [Get and Set Map Metadata](ProSnippets-MapAuthoring#get-and-set-map-metadata)<br>
-* [Layer Metadata](ProSnippets-MapAuthoring#layer-metadata)<br>
-
-#### [Renderers](ProSnippets-MapAuthoring#renderers)
-
-* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
-* [Create a UniqueValueRenderer to specify symbols to values](ProSnippets-MapAuthoring#create-a-uniquevaluerenderer-to-specify-symbols-to-values)<br>
-* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
-* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
-* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
-* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
+* [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
+* [Determine if a layer has SLD added](ProSnippets-MapAuthoring#determine-if-a-layer-has-sld-added)<br>
+* [Enable/Disable SLD](ProSnippets-MapAuthoring#enabledisable-sld)<br>
 
 #### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
 
@@ -233,6 +226,22 @@
 * [Update the sort order - mosaic method on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap - mosaic operator on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-an-image-service-layer)<br>
 
+#### [Renderers](ProSnippets-MapAuthoring#renderers)
+
+* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
+* [Create a UniqueValueRenderer to specify symbols to values](ProSnippets-MapAuthoring#create-a-uniquevaluerenderer-to-specify-symbols-to-values)<br>
+* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
+* [Use Arcade expression to create Class Breaks](ProSnippets-MapAuthoring#use-arcade-expression-to-create-class-breaks)<br>
+* [Create an unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
+* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
+* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
+
+#### [Attribute Table - ITablePane](ProSnippets-MapAuthoring#attribute-table---itablepane)
+
+* [Set zoom level for Attribute Table](ProSnippets-MapAuthoring#set-zoom-level-for-attribute-table)<br>
+* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
+* [Move to a particular row](ProSnippets-MapAuthoring#move-to-a-particular-row)<br>
+
 #### [Working with Standalone Tables](ProSnippets-MapAuthoring#working-with-standalone-tables)
 
 * [Create a StandaloneTable](ProSnippets-MapAuthoring#create-a-standalonetable)<br>
@@ -240,12 +249,18 @@
 * [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
 * [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
 
+#### [Metadata](ProSnippets-MapAuthoring#metadata)
+
+* [Get and Set Map Metadata](ProSnippets-MapAuthoring#get-and-set-map-metadata)<br>
+* [Layer Metadata](ProSnippets-MapAuthoring#layer-metadata)<br>
+
 #### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
 
 * [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
 * [Translate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#translate-from-selectionset-to-dictionary)<br>
 * [Get OIDS from a SelectionSet for a given MapMember](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember)<br>
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
+* [Check SelectionSet Equality](ProSnippets-MapAuthoring#check-selectionset-equality)<br>
 
 #### [Selection Options](ProSnippets-MapAuthoring#selection-options)
 
@@ -264,12 +279,6 @@
 * [Access the ElevationProfileGraph](ProSnippets-MapAuthoring#access-the-elevationprofilegraph)<br>
 * [Export Elevation Profile Graph](ProSnippets-MapAuthoring#export-elevation-profile-graph)<br>
 * [Customize Elevation Profile Graph Display](ProSnippets-MapAuthoring#customize-elevation-profile-graph-display)<br>
-
-#### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
-
-* [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
-* [Determine if a layer has SLD added](ProSnippets-MapAuthoring#determine-if-a-layer-has-sld-added)<br>
-* [Enable/Disable SLD](ProSnippets-MapAuthoring#enabledisable-sld)<br>
 
 #### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
 
@@ -296,3 +305,4 @@
 
 * [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
 
+ 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -32,7 +32,6 @@ String (REG_SZ). Set the value data to the path of the network share or local fo
 REG_DWORD. These Blockaddins keys apply to add-ins and configurations.  
 
 Use the following table of values:
-
 
 <table>
 <tr><td><b>Security level</b></td><td><b>Description</b></td></tr>
@@ -87,6 +86,10 @@ Refer to [Get ArcGIS Pro software updates](https://pro.arcgis.com/en/pro-app/lat
 #### CheckForUpdatesAtStartup  
 
 REG_DWORD. Set value to 1 (True) to check for Pro Updates at start up and 0 (False) to prevent the check. True is the default if no registry key is set.
+
+#### UpdateTargetVersion
+
+UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://pro.arcgis.com/en/pro-app/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
 
 #### ConfigurationFolder
 
@@ -144,6 +147,10 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 *If a user sets the BlockAddIns security level to a level less than an Administrator BlockAddIns security level it is ignored.
 
+#### UpdateTargetVersion
+
+UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://pro.arcgis.com/en/pro-app/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
+
 #### UserConfigLocationLocal
 
 REG_STRING
@@ -157,6 +164,16 @@ REG_STRING
 
 ArcGIS Pro user.config setting's file "roaming" path.
 Example: `C:\Users\user-name\AppData\Roaming\Esri\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\3.0.0.0\user.config`
+
+#### ArcMonHTTPResponseSize
+
+REG_DWORD
+
+Increases the size of a decoded HTTP response body captured by the Diagnostic Monitor. Values are single-digit and represent the number of kilobytes to decode. Default value is `2` (2KB) if the value is undefined. 
+
+Example: `5` would be a maximum of 5KB decoded. 
+
+**Please note**, increasing this value can decrease the performance of ArcGIS Pro. Exercise caution when setting this value, and only increase it if it's required. 
 
 ### Settings <u>_Keys_</u>
 
@@ -222,7 +239,6 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 *If a user sets the BlockAddIns security level to a level less than an Administrator BlockAddIns security level it is ignored.
   
-
 #### AddinFolders
 
 Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Plugins. Folders that are logical drive path letters only (e.g. "C:\", "D:\", "E:\", etc.) are **not** allowed.

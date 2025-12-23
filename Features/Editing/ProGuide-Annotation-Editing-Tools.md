@@ -3,14 +3,14 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 This ProGuide demonstrates how to build tools for modifying annotation features. Two tools will be discussed; the first map tool illustrates how to modify the baseline geometry of an annotation feature. (The baseline geometry of an annotation feature is the geometry which the annotation text sits on). The second map tool illustrates how to modify text attributes of an annotation feature. 
 
-The code used in this ProGuide can be found at [Anno Tools Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
+The code used in this ProGuide can be found at [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
 The accompanying [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) demonstrates how to build tools for creating annotation features. 
 
@@ -446,4 +446,4 @@ Run the tool again and when the breakpoint hits, explore other properties you mi
 Stop debugging and return to Visual Studio.
 
 
-The [Anno Tools Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  It also illustrates how to create new annotation templates. 
+The [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  It also illustrates how to create new annotation templates. 

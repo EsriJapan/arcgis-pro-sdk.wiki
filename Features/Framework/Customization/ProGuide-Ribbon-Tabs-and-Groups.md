@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -35,9 +35,9 @@ Visual Studio: 2022
 ***
 
 <!--
-### Overview
+## Overview
 -->
-### 概要
+## 概要
 
 <!--
 ArcGIS Pro uses the ribbon paradigm popularized by newer versions of Microsoft Office. The ribbon consists of a single fixed toolbar containing one or more tabs. The number of available (visible) tabs may vary dynamically depending on the state of the application. Tabs are activated through user interaction (clicks), or when directed by code running within the application.
@@ -54,9 +54,9 @@ ArcGIS Pro は、Microsoft Office の新しいバージョンで普及したリ�
 ![Sample Group](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
 
 <!--
-### Groups
+## Groups
 -->
-### グループ
+## グループ
 <!--
 Groups are declared as lists of controls within a _groups_ container element within the _module_ DAML element :
 -->
@@ -94,9 +94,9 @@ The **condition** attribute is used to control whether or not the group is visib
 **condition** 属性は、グループが表示されて使用可能かどうかを制御するために使用されます。コンディションが指定されていない場合、グループは常に表示されます。
 
 <!--
-### How to add a popup to a group
+## How to add a popup to a group
 -->
-### グループにポップアップを追加する方法
+## グループにポップアップを追加する方法
 
 <!--
 Groups may optionally support a “more” button—a small link widget located next to the group caption—that is used to show a dialog box where more obscure functions may be accessed. Use the **launcherButtonID** attribute on the group element to reference a button function.
@@ -116,9 +116,9 @@ Groups may optionally support a “more” button—a small link widget located 
 ![Group With Popup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
 
 <!--
-### How to modify the contents of a group
+## How to modify the contents of a group
 -->
-### グループの内容を変更する方法
+## グループの内容を変更する方法
 <!--
 Like controls, existing groups can be modified using DAML files. The following example removes a button from an existing group:
 -->
@@ -135,9 +135,9 @@ Like controls, existing groups can be modified using DAML files. The following e
 ```
 
 <!--
-### Subgroups
+## Subgroups
 -->
-### サブグループ
+## サブグループ
 <!--
 Subgroups are optionally declared inside groups. Subgroups provide finer control over ribbon scaling and ensure that the user experience is optimal when the application window is resized. Each subgroup can hold up to 3 controls. 
 -->
@@ -236,9 +236,9 @@ Small
 
 
 <!--
-### Tabs
+## Tabs
 -->
-### タブ
+## タブ
 <!--
 Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, previously declared groups are added to a new tab labeled “Map”.
 -->
@@ -267,9 +267,9 @@ To support accessibility, an appropriate **keytip** should be supplied for each 
 アクセシビリティをサポートするには、適切なキーチップを各タブに提供する必要があります。選択した文字は意味があり、既存のキーチップと異なる必要があります。キーチップは、必要に応じて曖昧さをなくすために複数の文字で構成できます。
 
 <!--
-### Tab groups
+## Tab groups
 -->
-### タブグループ
+## タブグループ
 <!--
 Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs.   Previously at 2x the tab groups supported a caption and a background color.  
 -->
@@ -324,9 +324,9 @@ Tab groups are typically used in situations where the user temporarily enters a 
 通常、タブ グループは、グラフィック エレメントの編集など、ユーザーが一時的なモードに入る状況で使用されます。通常、タブ グループは、常に表示されるタブ（グローバル タブ）では使用されません。
 
 <!--
-### Toolbars
+## Toolbars
 -->
-### ツールバー
+## ツールバー
 <!--
 The ribbon group supports an inner collection and grouping of buttons into a toolbar. Toolbars are purely declarative and support multiple groups. The group definition describes what the toolbar looks like. Use the appropriate control element with a refID to specify the elements you want to appear in the toolbar. The example below shows a toolbar with several comboboxes and buttons.
 -->

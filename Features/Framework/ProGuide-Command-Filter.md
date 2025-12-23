@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -17,11 +17,11 @@ This guide demonstrates how to implement a "Customization Filter", a.k.a. "Comma
  * [Disabling](#step-5) a DAML Command on the UI  
  * [Filtering](#step-6) a DAML Command on Click 
 
-### Command Filter
+## Command Filter
 
 "Command Filters", a.k.a. "Customization Filters", give developers the opportunity to limit ArcGIS Pro DAML command functionality by stopping a command before its execution or by disabling a command in the UI.  This is useful when you want to prevent a command from executing based on certain conditions, such as the current state of the application or the user's permissions or want to create some sort of auditing capability to record which commands have been clicked.
 
-#### Implementation Summary
+### Implementation Summary
 
 To implement a "Command Filter", create a class that is derived from the abstract ArcGIS Pro API class `ArcGIS.Desktop.Framework.Contracts.CustomizationFilter`.
 This new "Command Filter" can override two virtual methods: `OnCanExecuteCommand` and `OnExecuteCommand`. The `OnCanExecuteCommand` method is called to define the Command's UI state: return 'true' to enable the Command's UI, return 'false' to disable the Command's UI. The `OnExecuteCommand` method is called whenever a command is clicked on the UI. If the method returns true, the command is executed and if the method returns false the command is not executed.

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -12,7 +12,6 @@ Often you need to include content and resources within your add-in. For example,
 
 * [Image content](#image-content)
   * [Referencing Images From ArcGIS Pro](#referencing-images-from-arcgis-pro)
-  * [Referencing XAML Images from ArcGIS Pro](#referencing-xaml-images-from-arcgis-pro)
   * [Referencing Custom Images From Your Addin](#referencing-custom-images-from-your-addin)
     * [Using Images From a Custom Resource DLL](#using-images-from-a-custom-resource-dll)
   * [Embedded resources](#embedded-resources)
@@ -23,7 +22,7 @@ Often you need to include content and resources within your add-in. For example,
 * [AddinContent](#addincontent)
 
 
-### Image content
+## Image content
 
 In general, follow these guidelines:
 
@@ -35,7 +34,7 @@ In general, follow these guidelines:
 
 Each of these options is described further.
 
-#### Referencing Images From ArcGIS Pro
+### Referencing Images From ArcGIS Pro
 
 Starting at 3.1, all ArcGIS Pro icons (images) are also available in XAML format. This is to provide support for 4K+ monitors where PNGs on high resolution monitors may appear (slightly) pixelated whereas vector (xaml) images do not. XAML images are provided for both light and dark Pro themes.
 ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at _startup_, by the Pro application. By default, the Pro SDK item templates (e.g. for buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll
@@ -87,7 +86,7 @@ public class Dockpane1ViewModel : Dockpane, ... {
 }    
 ```
 
-#### Referencing Custom Images From Your Addin
+### Referencing Custom Images From Your Addin
 To add your own image content into the addin, there are two approaches:
  * Use a Build Action of **Content** and reference it using a relative path to the image
  
@@ -199,7 +198,7 @@ private void Load()
 
 In both cases, ensure that the resource assembly is copied to the addin assembly cache at runtime. Add the resource assembly as a reference to the addin and set its "CopyLocal" attribute to "Yes".
 
-#### Embedded resources
+### Embedded resources
 
 _Embedded_ resources are really designed to use with Windows and System.Drawing.Bitmap, whereas resources are designed to use with WPF and System.Windows.Media.Imaging.BitmapImage. To use a `System.Drawing.Bitmap` with Pro 3.0 and .NET 6, you will need the [Microsoft Windows Compatibility Pack](ProConcepts-3.0-Migration-Guide#microsoft-windows-compatibility-pack) nuget added to your add-in. Consult the [Pro 3.0 Migration guide](ProConcepts-3.0-Migration-Guide) for more details.
 
@@ -217,7 +216,7 @@ As an example, embedded resources may still be required if you are using them to
   embeddedResource.EndInit();
 ```
 
-### Document content
+## Document content
 
 To deploy file content with your add-in:
 
@@ -233,7 +232,7 @@ To deploy file content with your add-in:
 
 Add-in file contents are copied to a temporary output folder (the "assembly cache") by the ArcGIS Pro framework at runtime when the add-in loads. Any folder hierarchy within your add-in's Visual Studio project containing content is preserved in the output.
 
-#### Accessing document content
+## Accessing document content
 
 To locate the document content, get the path to the add-in assembly location at runtime and append to it the relative path to the document content to be accessed.
 
@@ -263,7 +262,7 @@ Step 2: Append the relative path to the document content. For example, assume yo
 
 ```
 
-### 3rd Party Assemblies
+## 3rd Party Assemblies
 
 There may be instances when you need 3rd party assemblies to be deployed to the addin assembly cache (eg they may be dependencies required by certain of your components). If they are required for _compilation_ then they should be added as references to the project and CopyLocal set to **true**. 
 
@@ -276,7 +275,7 @@ However, there may be cases where you still need to deploy an assembly because i
 
 This will deploy the assembly to the addin assembly cache (same as assembly references using CopyLocal=true) only it will not be used during addin compilation.
 
-### Embedding Toolboxes
+## Embedding Toolboxes
 
 ArcGIS toolboxes (.atbx), Legacy toolboxes (.tbx) and Python toolboxes (.pyt) files to include supporting scripts and/or Python modules and any other associated content (help, messages, metadata, etc) can be included within an add-in for deployment to the ArcGIS system toolboxes.  
 
@@ -288,7 +287,12 @@ Assuming your Add-in project is open within Visual Studio:
  ![Toolboxes folder](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder.png)
 
  3. Add any required subfolders to the Toolboxes folder. For example, subfolders for a toolbox, a Python module used by the toolbox, and/or any other supported files used by the toolbox. 
-Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com/en/pro-app/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.htm) for some examples. Also, this Esri Community post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro).
+Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com/en/pro-app/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.htm) for some examples. Also, this Esri Community post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro).  
+
+     a. To generate the arcpy support files, run arcpy.gp.createtoolboxsupportfiles(toolbox_path) in ArcGIS Pro first.  “pycache”and “esri” folder will be generated in the same location of the toolbox. (Since the toolboxes are already under the Toolboxes folder in the project, so the generated folder should be under the Toolbox folder too.)    
+
+     b. To have folder structure like below, copy the folders (“arcpy” and “help” folder) inside esri folder, paste them under “Toolboxes” folder. And delete the “pycache” and “esri” folder under toolboxes folder.  
+    <img width="386" height="192" alt="image" src="https://github.com/user-attachments/assets/ad9e07ea-fd58-4989-aec0-6afd96c8a055" />  
 
  4. Right-click on the Toolboxes folder, or any of its sub-folders, select Add->Existing Item.
  5. Browse to the toolbox(es) and supporting file content you wish to embed in your add-in within the Toolboxes folder and each respective subfolder if there are any.
@@ -315,7 +319,7 @@ Note: use "Add as Link" to add a _link_ to a file in its original location rathe
 
 Note: whenever Pro starts up, Toolbox folders associated with add-ins that are not loaded (due to security settings, they were uninstalled, etc.) are deleted. Only add-ins loaded for the current session have a Toolboxes folder deployed.
 
-### AddinContent
+## AddinContent
 
 As of Pro **3.0**, the custom build action "AddinContent" is no longer supported. Instead, use the built-in content type "Content" instead. For all intents and purposes, marking an image, document, text file, etc. as build action "Content" does the same thing (as AddinContent did back at 2.x). Refer to [ProConcepts-3.0-Migration-Guide, AddinContent](ProConcepts-3.0-Migration-Guide#addincontent)
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -17,7 +17,7 @@ Visual Studio: 2022
 * [Setting the initial value](#setting-the-initial-value)<br>
 * [Providing validation](#providing-validation)<br>
 
-### How to declare an Edit box
+## How to declare an Edit box
 Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. They are declared in DAML using the _editBox_ element within the _controls_ container.  
 
 An Edit box is declared using the **id**, **className**, and **sizeString** attributes. It can be configured to appear with or without a **caption**. Use the **smallImage** attribute to have an image displayed with the control. The image is positioned to the left of any caption.
@@ -52,7 +52,7 @@ internal class MyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
 }
 ```
 
-### Control the enabled state of an Edit box using a condition
+## Control the enabled state of an Edit box using a condition
 Use the **condition** attribute to assign a predefined condition. For more information about defining states and conditions within DAML, see that section. 
 ```xml
 <editBox id="MyCustomEditBox" caption="Filter Text:" keytip="F" className="MyEditBox" disableIfBusy="false" 
@@ -61,10 +61,10 @@ Use the **condition** attribute to assign a predefined condition. For more infor
 </editBox>
 ```
 
-### Restricting entered text to a particular data type
+## Restricting entered text to a particular data type
 The editBox control provides a **dataType** attribute that allows the control to restrict the text entered by the user. The default value is string.  
 
-#### Allow integers only
+### Allow integers only
 ```xml
 <editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
                  smallImage="Images\GenericButtonBlue16.png" dataType="int64"
@@ -75,7 +75,7 @@ The editBox control provides a **dataType** attribute that allows the control to
 </editBox>
 ```
 
-#### Allow double only
+### Allow double only
 ```xml
 <editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
                  smallImage="Images\GenericButtonBlue16.png" dataType="double"
@@ -86,7 +86,7 @@ The editBox control provides a **dataType** attribute that allows the control to
 </editBox>
 ```
 
-#### Allow all input
+### Allow all input
 ```xml
 <editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
                  smallImage="Images\GenericButtonBlue16.png" dataType="string"
@@ -96,7 +96,7 @@ The editBox control provides a **dataType** attribute that allows the control to
    </tooltip>
 </editBox>
 ```
-### Setting an edit hint
+## Setting an edit hint
 Use the **editHint** attribute to display a descriptive text label within the item when it's empty.
 ```xml
 <editBox id="MyCustomEditBox" caption="Filter Text:" className="MyEditBox" disableIfBusy="false"
@@ -108,7 +108,7 @@ Use the **editHint** attribute to display a descriptive text label within the it
 </editBox>
 ```
 
-### Setting the initial value 
+## Setting the initial value 
 In the constructor of your Edit box class use the **Text** runtime property to set the initial value.
 ```c#
 internal class MyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
@@ -120,7 +120,7 @@ internal class MyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
 }
 ```
 
-### Providing validation
+## Providing validation
 The base **ArcGIS.Desktop.Framework.Contracts.EditBox** class provides **OnEnter** and **OnTextChange** methods that can be overridden by your implemented class to provide validation and/or custom action when the user enters text into the Edit box. See the code snippets below for how this looks.
 
 ```xml

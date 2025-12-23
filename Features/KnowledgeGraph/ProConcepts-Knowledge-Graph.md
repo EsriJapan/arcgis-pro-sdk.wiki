@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
  ```
 
@@ -44,6 +44,17 @@ Visual Studio: 2022
    * [KnowledgeGraphCursor WaitForRowsAsync](#knowledgegraphcursor-waitforrowsasync)
      * [KnowledgeGraphCursor WaitForRowsAsync Cancellation](#knowledgegraphcursor-waitforrowsasync-cancellation)
    * [KnowledgeGraph Graph Query and Text Search Results](#knowledgegraph-graph-query-and-text-search-results)
+ * [KnowledgeGraph Centrality](#knowledgegraph-centrality)
+   * [Centrality Measures](#centrality-measures)
+   * [Computation Options](#computation-options)
+   * [Sub-graph](#sub-graph)
+   * [Centrality Results](#centrality-results)
+ * [KnowledgeGraph Filtered Find Path or "FFP"](#knowledgegraph-filtered-find-path-or-ffp)
+   * [FFP Configuration](#ffp-configuration)
+     * [FFP Configuration Origin and Destination Entity Filters](#ffp-configuration-origin-and-destination-entity-filters)
+     * [FFP Configuration Path Filters](#ffp-configuration-path-filters)
+   * [FFP Results](#ffp-results)
+     * [Adding FFP Results to a Link Chart](#adding-ffp-results-to-a-link-chart)
  * [KnowledgeGraph Editing](#knowledgegraph-editing)
    * [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row)
    * [Create Entity Rows Together With a New Relationship Row](#create-entity-rows-together-with-a-new-relationship-row)
@@ -159,13 +170,13 @@ using(var kg = new KnowledgeGraph(kg_props)) //connect
 
 ## KnowledgeGraphInvestigation class
 
-A [KnowledgeGraphInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31938.html) provides access to the entities, relationships and other items in a knowledge graph. When working with investigations, one of the primary steps is to either reference an existing investigation or create a new investigation. A project can contain zero to many investigations. 
+A [KnowledgeGraphInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31936.html) provides access to the entities, relationships and other items in a knowledge graph. When working with investigations, one of the primary steps is to either reference an existing investigation or create a new investigation. A project can contain zero to many investigations. 
 
 Within the application, existing investigations appear in the Catalog pane as individual project items, or as open views. Investigation views are associated with a single investigation. You can have multiple views for a single investigation. For a project, only one view can be active at a time. The active view may, or may not be an investigation view.
 
 ### Creating and Displaying Investigations
 
-You can create a new knowledge graph investigation using the SDK with the [KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31953.html) method.  There are two overloads allowing you to create an investigation using either a service uri or a CIMWorkspaceConnection.   
+You can create a new knowledge graph investigation using the SDK with the [KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31950.html) method.  There are two overloads allowing you to create an investigation using either a service uri or a CIMWorkspaceConnection.   
 
 ```cs
 public class KnowledgeGraphInvestigationFactory : IKnowledgeGraphInvestigationFactory {
@@ -177,7 +188,7 @@ public class KnowledgeGraphInvestigationFactory : IKnowledgeGraphInvestigationFa
    public KnowledgeGraphInvestigation CreateInvestigation(CIMWorkspaceConnection dataConnection, string name);
 ```
 
-At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation()`, an investigation has been created and added to the Investigations folder collection in the Catalog window, however the investigation has not been opened. To open an investigation, create a [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31966.html) to host the investigation using [FrameworkApplication.Panes.CreateInvestigationPaneAsync(investigation)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31906.html). The investigation view pane will open and display its associated investigation. The TOC will be populated with the investigation content.
+At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation()`, an investigation has been created and added to the Investigations folder collection in the Catalog window, however the investigation has not been opened. To open an investigation, create a [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31964.html) to host the investigation using [FrameworkApplication.Panes.CreateInvestigationPaneAsync(investigation)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31904.html). The investigation view pane will open and display its associated investigation. The TOC will be populated with the investigation content.
 
 ```cs
 
@@ -193,7 +204,7 @@ At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInve
 
 ### Retrieving and Displaying Existing Investigations
 
-To retrieve an investigation stored in a project (and open it) use [Project.Current.GetItems<T>()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [KnowledgeGraphInvestigationProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31958.html). Use LINQ to filter the returned collection to just the investigation item you are looking for. Next, call [investigationProjectItem.GetInvestigation()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31962.html) to retrieve the investigation. The investigation, once retrieved, can be passed to `FrameworkApplication.Panes.CreateInvestigationPaneAsync` to open the investigation.
+To retrieve an investigation stored in a project (and open it) use [Project.Current.GetItems<T>()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [KnowledgeGraphInvestigationProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31956.html). Use LINQ to filter the returned collection to just the investigation item you are looking for. Next, call [investigationProjectItem.GetInvestigation()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31960.html) to retrieve the investigation. The investigation, once retrieved, can be passed to `FrameworkApplication.Panes.CreateInvestigationPaneAsync` to open the investigation.
 
 ```cs
   // open an existing investigation
@@ -206,7 +217,7 @@ To retrieve an investigation stored in a project (and open it) use [Project.Curr
   });
 ```
 
-Once an investigation is open and an investigation view is the active view, addins can use the application context via the [KnowledgeGraphInvestigationView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31982.html) static property to get a handle to the current active investigation view (or null if there is no active investigation view) and `KnowledgeGraphInvestigationView.Active.Investigation` to access the investigation:
+Once an investigation is open and an investigation view is the active view, addins can use the application context via the [KnowledgeGraphInvestigationView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31980.html) static property to get a handle to the current active investigation view (or null if there is no active investigation view) and `KnowledgeGraphInvestigationView.Active.Investigation` to access the investigation:
 
 ```cs
   // access the currently active knowledge graph investigation view
@@ -221,11 +232,11 @@ Once an investigation is open and an investigation view is the active view, addi
 
 ## KnowledgeGraphInvestigationView class
 
-A [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31966.html) is simply a view of a knowledge graph investigation.  Investigation views are the primary interface used to display, navigate and select data in an investigation. The investigation being visualized in the view can be accessed via the Investigation property. 
+A [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31964.html) is simply a view of a knowledge graph investigation.  Investigation views are the primary interface used to display, navigate and select data in an investigation. The investigation being visualized in the view can be accessed via the Investigation property. 
 
 ### Activate an Existing View
 
-In the [Retrieving and Displaying Existing Investigations](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#retrieving-and-displaying-existing-investigations) section there is a sample that shows how to reference an investigation associated with the active investigation view. But another scenario involves making an already open investigation view active. This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.  Note that KnowledgeGraphInvestigationView panes are of type [IKnowledgeGraphInvestigationPane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32009.html).
+In the [Retrieving and Displaying Existing Investigations](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#retrieving-and-displaying-existing-investigations) section there is a sample that shows how to reference an investigation associated with the active investigation view. But another scenario involves making an already open investigation view active. This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.  Note that KnowledgeGraphInvestigationView panes are of type [IKnowledgeGraphInvestigationPane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32009.html).
 
 ```cs
  //Confirm if investigation exists as a project item
@@ -251,7 +262,7 @@ In the [Retrieving and Displaying Existing Investigations](https://github.com/Ar
 
 ### Open a New View
 
-As previously mentioned, when a knowledge graph investigation is created using the SDK, a knowledge graph investigation view is not automatically generated. You must open the investigation in a new view using the [CreateInvestigationPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31906.html) method. Be sure to call this on the main GUI thread and use the await statement.
+As previously mentioned, when a knowledge graph investigation is created using the SDK, a knowledge graph investigation view is not automatically generated. You must open the investigation in a new view using the [CreateInvestigationPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31904.html) method. Be sure to call this on the main GUI thread and use the await statement.
 
 ```cs
   //Must be on the UI thread
@@ -263,7 +274,7 @@ As previously mentioned, when a knowledge graph investigation is created using t
 
 Once the view has been opened, it displays the content of the investigation in the TOC, including the types of entities and relationships defined in the investigation's knowledge graph data model. 
 
-You can view specific entity type or relationship type records by modifying the selection of named object types in the TOC.  Use the [SelectEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31974.html), [SelectRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31976.html), or [SelectNamedObjectTypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31975.html) methods to select a group of named object types. The view will display records of those object types. [ClearTOCSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31969.html) will remove any selection. Obtain the set of selected named object types with the [GetSelectedEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31971.html) and [GetSelectedRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31973.html) methods. 
+You can view specific entity type or relationship type records by modifying the selection of named object types in the TOC.  Use the [SelectEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31972.html), [SelectRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31974.html), or [SelectNamedObjectTypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31973.html) methods to select a group of named object types. The view will display records of those object types. [ClearTOCSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31967.html) will remove any selection. Obtain the set of selected named object types with the [GetSelectedEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31969.html) and [GetSelectedRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31971.html) methods. 
 
 ```cs
   // get the active investigation view
@@ -291,7 +302,7 @@ You can view specific entity type or relationship type records by modifying the 
   iv.SelectNamedObjectTypes(namedObjectTypes);
 ```
 
-You can also customize the set of selected records within the contents list to view specific details and properties of the entity or relationship records. Start by creating an "id set" or a [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html) (explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section) which contains a set of entries, one for each entity and/or relate type along with a list of ids for each type (in the id set) for the collection of records to be selected. Then use the [SetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31978.html) method to make the selection. 
+You can also customize the set of selected records within the contents list to view specific details and properties of the entity or relationship records. Start by creating an "id set" or a [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html) (explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section) which contains a set of entries, one for each entity and/or relate type along with a list of ids for each type (in the id set) for the collection of records to be selected. Then use the [SetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31976.html) method to make the selection. 
 
 ```cs
   // get the active investigation view 
@@ -311,7 +322,7 @@ You can also customize the set of selected records within the contents list to v
 
 ```
 
-Retrieve the currently selected items with [GetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31972.html).  Use the resulting set of records as an input for a new link chart for further investigation. 
+Retrieve the currently selected items with [GetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31970.html).  Use the resulting set of records as an input for a new link chart for further investigation. 
 
 ```cs
   // get the active investigation view
@@ -1131,7 +1142,7 @@ Here are some code examples
 
 **Show Spatial or Non Spatial Data**
 
-Manipulate the link chart view to show or hide non-spatial data by using the [SetShowNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32020.html) method. When non-spatial data is displayed, you may wish to separately select the spatial and non-spatial data for different processing purposes.  Use the [SelectNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32018.html) method to select the non-spatial data and [SelectSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32019.html) to select the spatial data. 
+Manipulate the link chart view to show or hide non-spatial data by using the [SetShowNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32018.html) method. When non-spatial data is displayed, you may wish to separately select the spatial and non-spatial data for different processing purposes.  Use the [SelectNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32016.html) method to select the non-spatial data and [SelectSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32017.html) to select the spatial data. 
 
 ```cs
 
@@ -1202,7 +1213,7 @@ Additional knowledge graph data model descriptions can be found in the [Essentia
 
 ```
 
-At ArcGIS Pro 3.4 and 3.5, you can also access the [KnowledgeGraphPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27063.html) class from the Knowledge Graph data store for information about the Document and Provenance entities. Use the [SupportsDocuments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31797.html) to ensure that the knowledge graph supports documents, the [DocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31796.html) property to obtain the Document entity type name and the [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31795.html) property to retrieve the individual property names used within the Document entity type. 
+Addins can also access the [KnowledgeGraphPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27063.html) class from the Knowledge Graph data store for information about the Document and Provenance entities. Use the [SupportsDocuments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31797.html) to ensure that the knowledge graph supports documents, the [DocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31796.html) property to obtain the Document entity type name, the  [HasDocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33015.html) property to obtain the HasDocument relationship type name and the [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31795.html) property to retrieve the individual property names used within the Document entity type. 
 
 Similarly the `KnowledgeGraphPropertyInfo` class has [SupportsProvenance](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29283.html), [ProvenanceTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29282.html) and [ProvenancePropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29281.html) properties which provides information about the Provenance entity type. 
 
@@ -1215,6 +1226,7 @@ See the snippet below.
   // documents
   var supportsDocs = propInfo.SupportsDocuments;
   var documentType = propInfo.DocumentTypeName;
+  var hasDocumentType = propInfo.HasDocumentTypeName;   // available at Pro 3.6 only
   var documentInfo = propInfo.DocumentPropertyInfo;
 
   // provenance
@@ -2029,6 +2041,673 @@ private void PrintGraphNamedObjectValue(int level,
 
 ```
 
+## KnowledgeGraph Centrality
+
+In ArcGIS Pro KnowledgeGraph, "knowledge graph centrality" refers to the process of using graph analytics on a knowledge graph to identify the most influential or connected entities within the network. The resulting centrality scores provide rankings of the entities depending on their position in the graph and the nature of their relationships with other entities. Centrality scores can be used to identify the most influential person in a social network, the events involved in spreading a disease, the critical infrastructure node in an urban network, and so on. Centrality for a knowledge graph is calculated via the [`knowledgeGraph.ComputeCentrality(...)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33069.html) extension method.
+
+The centrality scores are computed for the content of a specific knowledge graph identified by the input `CIMKnowledgeGraphSubGraph`. The centrality scores that will be calculated are input as an `ArcGIS.Core.CIM.CentralityMeasure` array of "centrality measures" along with a set of computation "options" specified by the `CIMKnowledgeGraphCentralityConfiguration`. The score for each entity depends on its position in the (sub) graph relative to the other entities and whichever relationships are present. Adding or removing entity content or changing the set of relationships in the sub graph via the `CIMKnowledgeGraphSubGraph` settings will change the scores.
+
+### Centrality Measures
+
+There are 9 different centrality measures available. Each one is represented by an [ArcGIS.Core.CIM.CentralityMeasure](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32751.html) enum value. Measures fall in two broad categories:
+
+ * Degree based measures: Degree, InDegree, OutDegree, PageRank, Eigenvector, and Coreness
+ * Shortest Path based* measures: Betweenness, Closeness, and Harmonic
+
+&#42; Relationship cost can also be used by the shortest path based measures via `config.DefaultRelationshipCost` and `config.RelationshipCostProperty`
+
+Degree-based measures are calculated based on the number of relationships in which an entity participates. Whereas, the shortest path based measures are calculated based on the length of the path or cost of the path from an entity to all the other entities in the subgraph. The shortest paths between two entities is the path that contain the fewest edges or "relationships". The least cost path is equivalent to the path whose sum of the costs of the relationships is the least. Cost of a relationship is either equivalent to the `config.DefaultRelationshipCost` (if set) or the value of the `config.RelationshipCostProperty` on a given relate (if a RelationshipCostProperty has been set). When considering edge (or "relationship") weights, the (weighted) shortest paths are those with the lowest total weight sum. More details on the measures follow:
+
+**Degree-based**  
+ * **CentralityMeasure.Degree**: Computes the total number of subgraph relationships in which an entity participates
+ * **CentralityMeasure.InDegree**: Computes the total number of subgraph relationships that are incoming to the entity - i.e. where an entity is at the destination of a relationship*
+ * **CentralityMeasure.OutDegree**: Computes the total number of subgraph relationships that are outgoing from the entity - i.e. where an entity is at the origin of a relationship
+ * **CentralityMeasure.Coreness**: Runs a k-core analysis*. The k-Core algorithm finds the largest connected subgraph where every node has at least degree k. It is commonly employed to identify tightly connected groups in a graph for further analysis.
+ * **CentralityMeasure.Eigenvector**: Eigenvector centrality quantifies an entity's influence within a graph. An entity's importance is determined by its neighbors—it is both influenced by them and exerts influence on them. The Eigenvector centrality score reflects not only how many connections an entity has, but how important those connections are within the subgraph. In other words, the more connected a given entity is to other highly influential entities, the greater its Eigenvector centrality score. Eigenvector centrality scores are normalized to be between 0 to 1 with 1 being the most influential.
+* **CentralityMeasure.PageRank**: The PageRank centrality score is calculated in a similar manner to the Eigenvector score. As with Eigenvector, an entity's score reflects not only how many connections it has, but also how many connections those neighbor entities have within the subgraph. An entity has a higher score when it has many connected entities that in turn have many connections. When relationship direction is accounted for, use the PageRank score instead of the Eigenvector score.
+
+Note: Both Eigenvector and PageRank computations are recursive and, depending on the size and complexity of the subgraph can be quite intensive to compute.  
+
+&#42;The k-Core algorithm treats all relationships as undirected, ignoring their original direction. Coreness, therefore, can only be used with `CentralityRelationshipInterpretation.Undirected` otherwise an exception will be thrown.
+
+**Shortest-path/Least cost**  
+ * **CentralityMeasure.Betweenness**: The Betweenness centrality score is calculated based on the shortest path/least cost between an entity and other entities in the graph. It measures the likelihood of an entity being on the shortest paths between any two other entities. This metric effectively identifies "bridge" entities that facilitate connectivity between different parts of a subgraph. Betweenness centrality values range from 0 to 1, with higher scores indicating entities that exert greater influence over the flow and connectivity of the network. For example, in a graph representing a social network, this score can determine how effective a Person entity can be in passing information to all other Person entities in the graph. 
+ * **CentralityMeasure.Closeness**: The Closeness centrality score is calculated as the average shortest distance/cost from a given entity to all other reachable entities in the subgraph. Closeness centrality values range from 0 to 1.  For example, in a graph representing a social network, a Person entity with a high Closeness score can communicate more directly to other Person entities in the graph.
+* **CentralityMeasure.Harmonic**: Harmonic centrality score is calculated by considering the inverse distance of the shortest path/least cost. Harmonic centrality gives better results when the graph has disjoined subgraphs because there are portions of the graph that cannot be reached. Harmonic centrality values also range from 0 to 1 with higher scores indicating that an entity is closer to other entities in the graph.
+
+### Computation Options
+
+Centrality computation options are specified via the ComputeCentrality [`CIMKnowledgeGraphCentralityConfiguration`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33069.html) parameter. The computation options are as follows:
+
+ * **RelationshipsInterpretation**: Relationships have an inherent direction from the origin entity to the destination entity. Centrality scores can be calculated in a manner that considers the direction of relationships when the direction is relevant to your investigation via this property. RelationshipsInterpretation can be set to one of three [`ArcGIS.Core.CIM.CentralityRelationshipInterpretation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24219.html) enum values: _Directed_ - meaning relationships are considered directed from origin to destination. _Reversed_, which is the exact opposite - relationships are considered from destination to origin and _Undirected_. _Undirected_ is the default and means direction is not considered.  
+ * **DefaultRelationshipCost**: Relationship cost is used to describe the cost of traversing a relationship and is used by Betweenness, Closeness, and Harmonic centrality measures. The default cost is 1.0.
+ * **RelationshipCostProperty**: The name of a relationship property that will be used to define the cost of a relationship. If no property is specified, or a property is specified that doesn't exist or has a null value, then the `DefaultRelationshipCost` is used. Negative property values are ignored and replaced by zero.
+ * **DefaultRelationshipImportance**: Relationship importance is used to describe the relevance of a relationship and is used by Degree, Eigenvector, and PageRank centrality measures. The default importance is 1.0.
+ * **RelationshipImportanceProperty**: The name of a relationship property that will be used to define the importance of a relationship. If no property is specified, or a property is specified that doesn't exist or has a null value, then the `DefaultRelationshipImportance` is used. Negative property values are ignored and replaced by zero.
+ * **MultiedgeFactor**: In centrality computations, parallel relationships in the subgraph are reduced to a single edge. The `MultiedgeFactor`, therefore, determines the importance of a single edge (within a set of parallel edges/relationships). If the `MultiedgeFactor` is 0 (default), the importance of the single edge is the average of the parallel relationships. Conversely, if the `MultiedgeFactor` is 1, the importance of the single edge is the sum of the importances of the parallel relationships. For `MultiedgeFactor` values between 0 and 1, the importance of the single edge is linearly interpolated. This setting has no impact on centrality scores when only one relationship exists between two entities.
+ * **Normalization**: When centrality scores are calculated, they are calculated for the subgraph as a whole and the raw scores are returned by default. Using the `Normalization` setting, centrality scores can be normalized as a ratio of the maximum score. For example, if `CentralityMeasure.Degree` is computed and the maximum score was 6, it would be given a value of 1.0 and all scores less than 6 would have a corresponding score of less than one (e.g. 5/6, 2/6, 1/6, etc for scores of 5, 2, and 1 respectively). `Normalization` can be set to one of three  [`ArcGIS.Core.CIM.CentralityScoresNormalization`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24221.html) enum values: _None_ (default) - meaning no normalization is done. _Global_ - centrality scores are normalized relative to the scores calculated for all entities and relationships in the subgraph. _ByComponent_ - centrality scores are normalized relative to the entities and relationships that participate within each disjoined subgraph.
+
+### Sub-graph
+
+Centrality computations can be run on the entire knowledge graph or just a sub-set of entities and relationships known as a "subgraph". The subgraph is configured via the [`ArcGIS.Core.CIM.CIMKnowledgeGraphSubGraph`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32691.html) parameter. CIMKnowledgeGraphSubGraph contains two sets of filters - [EntityFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32700.html) and [RelationshipFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32701.html), both of which can be configured with zero or more `CIMKnowledgeGraphNamedTypeFilter` entries to define the desired entity and relationship filtering for the subgraph. 
+
+The simplest subgraph configuration is a CIMKnowledgeGraphSubGraph with an empty set of entity and relationship filters - meaning the entire knowledge graph will be included in the subgraph - simply: `var kg_subgraph = new CIMKnowledgeGraphSubGraph();`. The entity and relationship filters, when set, can be used to include or exclude entities and relationships by type, by uid, and by a property filter predicate (essentially, an open cypher query expression). Including or excluding specific entity types and relationship types can be accomplished via the derived classes `CIMKnowledgeGraphNamedTypeFilterByInstances` and `CIMKnowledgeGraphNamedTypeFilterByType`. Use `CIMKnowledgeGraphNamedTypeFilterByInstances` to filter entities and relationships via instance ids. Use `CIMKnowledgeGraphNamedTypeFilterByType` to filter entities and relationships by type name and an optional filter predicate to select via individual property values. Either filter type - select by instance ids or select by types can be used to Include or Exclude entity and relationship types. To "include", set the (base class) `CIMKnowledgeGraphNamedTypeFilter.FilterType` property to `KGFilterType.Include`. To "exclude", set the FilterType to `KGFilterType.Exclude`. The default is always "include" if a FilterType is not specified.
+
+The collection of filters must be set on the respective `CIMKnowledgeGraphSubGraph.EntityFilters` or `CIMKnowledgeGraphSubGraph.RelationshipFilters` collections in order to be applied to the subgraph. The following are some filter examples. Additional examples can be found in the [ProSnippets KnowledgeGraph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph#configure-centrality-entity-subgraph-filters). 
+
+For the following examples, assume that a knowledge graph contains entity types "A" and "B" and relationship types "R1" and "R2", then:
+
+Example 1 - include all entities from A and all relationships from R1 in the subgraph
+```cs
+
+ //With no filters specified, all entities and all relationships are implicitly included
+ //in the subgraph
+ var kg_subgraph = new CIMKnowledgeGraphSubGraph();
+
+ //Include all entitles from A
+ var kg_filter = new CIMKnowledgeGraphNamedTypeFilterByInstances()
+ {
+    FilterType = KGFilterType.Include,
+    NamedType = "A"
+ };
+ //To exclude, use KGFilterType.Exclude
+ //kg_filter.FilterType = KGFilterType.Exclude;
+
+ //Include all relationships from R1
+ var kg_filter_rel = new CIMKnowledgeGraphNamedTypeFilterByInstances()
+ {
+    FilterType = KGFilterType.Include,
+    NamedType = "R1",
+ };
+
+ //Create a collection of entity filters
+ var entity_filters = new List<CIMKnowledgeGraphNamedTypeFilter>();
+ entity_filters.Add(kg_filter);//Add our filter
+
+ //Create a collection of relationship filters
+ var rel_filters = new List<CIMKnowledgeGraphNamedTypeFilter>();
+ rel_filters.Add(kg_filter_rel);//Add our relationship filter
+
+ //Add the entity and relationship filter(s) to the subgraph
+ kg_subgraph.EntityFilters = entity_filters.ToArray();
+ kg_subgraph.RelationshipFilters = rel_filters.ToArray();
+
+ //Invoke centrality with the subgraph
+ var kg_centrality_results = kg.ComputeCentrality(kg_config, kg_subgraph, measures);
+ ...
+```
+
+Example 2 - exclude a set of specific entities from A and all relationships from R1 in the subgraph
+```cs
+
+ var kg_subgraph = new CIMKnowledgeGraphSubGraph();
+
+ //Exclude a set of specific entities from A
+ var kg_filter = new CIMKnowledgeGraphNamedTypeFilterByInstances()
+ {
+    FilterType = KGFilterType.Exclude,
+    NamedType = "A",
+    InstancesIDs = list_of_ids.ToArray() //list_of_ids contains desired uids for "A"
+                                         //to exclude. note: -if list_of_ids is empty then -no-
+                                         //instances of A will be excluded.
+ };
+
+ //Exclude all relationships from R1
+ var kg_filter_rel = new CIMKnowledgeGraphNamedTypeFilterByInstances()
+ {
+    FilterType = KGFilterType.Exclude,
+    NamedType = "R1",
+ };
+
+ //Create a collection of entity filters
+ var entity_filters = new List<CIMKnowledgeGraphNamedTypeFilter>();
+ entity_filters.Add(kg_filter);//Add our filter
+
+ //Create a collection of relationship filters
+ var rel_filters = new List<CIMKnowledgeGraphNamedTypeFilter>();
+ rel_filters.Add(kg_filter_rel);//Add our relationship filter
+
+ //Add the entity and relationship filter(s) to the subgraph
+ kg_subgraph.EntityFilters = entity_filters.ToArray();
+ kg_subgraph.RelationshipFilters = rel_filters.ToArray();
+
+ //Invoke centrality with the subgraph
+ var kg_centrality_results = kg.ComputeCentrality(kg_config, kg_subgraph, measures);
+ ...
+```
+
+Example 3 - include a set of specific entities from A and B using a predicate. Do not specify a relationship filter. By default, therefore, all relationships (from R1 and R2) will be included.
+
+```cs
+
+ var kg_subgraph = new CIMKnowledgeGraphSubGraph();
+
+ //Include a set of specific entities from A using a predicate
+ var kg_filter = new CIMKnowledgeGraphNamedTypeFilter()
+ {
+    FilterType = KGFilterType.Include,
+    NamedType = "A",
+    PropertyFilterPredicate = "a.Name = 'Foo'" //expression must use a prefix
+                                               //can be anything. In this case "a"
+ };
+
+ //Include a set of specific entities from B using a predicate
+ var kg_filter2 = new CIMKnowledgeGraphNamedTypeFilter()
+ {
+    FilterType = KGFilterType.Include,
+    NamedType = "B",
+    PropertyFilterPredicate = "bar.Location = 'Los Angeles'" //expression must use a prefix
+                                               //can be anything. In this case "bar"
+ };
+
+ //We do not specify a relationship filter so all (relationship) types will be implicitly
+ //included...
+
+ //Create a collection of entity filters
+ var entity_filters = new List<CIMKnowledgeGraphNamedTypeFilter>();
+ entity_filters.Add(kg_filter);//Add our filters
+ entity_filters.Add(kg_filter2);
+
+ //Add the entity filter(s) to the subgraph
+ kg_subgraph.EntityFilters = entity_filters.ToArray();
+
+ //Invoke centrality with the subgraph
+ var kg_centrality_results = kg.ComputeCentrality(kg_config, kg_subgraph, measures);
+ ...
+```
+
+### Centrality Results
+
+Centrality results are returned as a [`KnowledgeGraphCentralityResults`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33019.html) containing the centrality scores accessible via its `KnowledgeGraphCentralityResults.Scores` property of type [`KnowledgeGraphCentralityScores`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33027.html).
+
+The results contains a lot of diverse information:
+ * A list of all of the entity named types for which scores were returned via its `NamedTypes` property
+ * An array of all of the entity uids for all of the named types in `NamedTypes` accessible via its `RawUids` property
+ * The centrality measure scores themselves via the `KnowledgeGraphCentralityScores` instance on the `Scores` property
+
+Using the results it is possible to get scores collated/organized in many different ways:
+ * By named type
+ * By entity uid*
+ * By measure
+
+*Centrality results are computed on entities, not relationships.
+ 
+Additional sorting strategies can be applied by addins to do their own analysis such as finding maximum and minimum scores, average scores, and so on. The "raw scores" themselves are returned from centrality as a flat array in `KnowledgeGraphCentralityScores.RawScores`. They are organized sequentially by measure, by entity uid. For example, if centrality computes 3 measures for 1000 entities (spread across however many named types) then the raw scores will contain 1000 uids x 3 measures = 3000 scores. The first 1000 scores will be for the 1st measure, the 2nd 1000 for the 2nd measure, and the 3rd 1000 for the 3rd measure. The measure scores are organized in `RawScores` in the same order as the measures in the input `kg.ComputeCentrality(...)` measure array parameter. The measures are also available, in the same order, in the `KnowledgeGraphCentralityScores.CentralityMeasures` array. 
+
+Addins wanting to do their own indexing into the `RawScores` array can use the following formula: `score = ([measure_index * entity_count] + entity_index)` where:
+ * score = the desired measure score
+ * measure_index = the 0-based index of the measure in the CentralityMeasures array
+ * entity_count = total number of entities for which there are scores
+ * entity_index = the 0-based index of the given entity uid in the `KnowledgeGraphCentralityResults.RawUids` array
+
+So, for example, find the 2nd measure score for the 5th entity returned from the compute centrality:
+
+ * measure_index = 1 (i.e. `KnowledgeGraphCentralityScores.CentralityMeasures[1]` = the 2nd measure, say "CentralityMeasure.Betweenness")
+ * entity_count = 1000 (i.e. `KnowledgeGraphCentralityResults.RawUids.Length` = 1000)
+ * entity_index =  4 (i.e. `KnowledgeGraphCentralityResults.RawUids[4]` = the 5th entity uid)
+
+Gives: `score = results.Scores.RawScores[(1 * 1000) + 4)];` (i.e. index 1004).
+
+For the most part, addins may find using the built in KnowledgeGraphCentralityResults and KnowledgeGraphCentralityScores functionality easier than writing their own indexing logic. KnowledgeGraphCentralityScores provides an indexer (`KnowledgeGraphCentralityScores: double[] this[object uid]`) to retrieve all scores for each entity uid. KnowledgeGraphCentralityResults provides a `GetUidsForNamedType(namedType)` method to retrieve all uids per named type. This allows addins to return scores organized by named type, by entity uid.
+
+For example:
+
+```cs
+ //Return the array of measure scores for a given entity uid
+ var results = kg.ComputeCentrality(kgConfig, kgSubgraph, measures);
+ var uid = KnowledgeGraphCentralityResults.RawUids[4]; //Get the uid of the 5th entity
+ var measure_scores = results.Scores[uid];
+
+ //Return the measure scores organized by named type then by uid
+ var results = kg.ComputeCentrality(kgConfig, kgSubgraph, measures);
+ foreach (var named_type in results.NamedTypes) {
+   foreach (var uid in results.GetUidsForNamedType(named_type)) {
+     var scores = results.Scores[uid];
+     for (int m = 0; m < results.Scores.Measures.Length; m++) {
+       var measure = results.Scores.Measures[m];
+       var score = scores[m];
+       var result_string = $"{named_type} uid:{uid.ToString()} has {measure.ToString()} score = {score}";
+       ...
+```
+
+Consult the KnowledgeGraph ProSnippets for further examples:
+ * [Get Max and Min Centrality Result Scores No Sort or LINQ](ProSnippets-KnowledgeGraph#get-max-and-min-centrality-result-scores-no-sort-or-linq)
+ * [Get Max and Min Centrality Result Scores with Sort and LINQ](ProSnippets-KnowledgeGraph#get-max-and-min-centrality-result-scores-with-sort-and-linq)
+ * [Get Top or Bottom N Centrality Result Scores](ProSnippets-KnowledgeGraph#get-top-or-bottom-n-centrality-result-scores)
+ * [Get The NamedType for a Given UID in Result Scores](ProSnippets-KnowledgeGraph#get-the-namedtype-for-a-given-uid-in-result-scores)
+
+## KnowledgeGraph Filtered Find Path or "FFP"
+
+Filtered Find Path, FFP, analyzes the knowledge graph to retrieve all solutions for paths that connect entities within the graph. To run FFP, use the [`kg.RunFilteredFindPaths(kg_ffpConfig)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33539.html) extension method. FFP can find all paths, just the shortest paths, or just the paths with the lowest cost depending on how the FFP is configured (see below). All paths found (between the respective origin and destination entities) are included in the output [`KnowledgeGraphFilteredFindPathsResults`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33418.html) results. The paths include their cost (whether from shortest path or from lowest cost), origin and destination entities, connecting edges (i.e. relationships), any "intermediate" entities or "waypoints" if such were specified in the input configuration. FFP Results can also be added to a link chart to visualize the computed paths.
+
+### FFP Configuration
+
+There are multiple ways to configure FFP and to apply constraints to the computation via the RunFilteredFindPaths [`CIMFilteredFindPathsConfiguration`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23414.html) input parameter. The FFP `CIMFilteredFindPathsConfiguration` parameter includes the following properties:
+
+* **PathMode**: Controls whether the filtered find paths algorithm searches for shortest paths, for lowest cost paths or for all paths. Use `KGPathMode.Shortest`, `KGPathMode.LowestCost`, or `KGPathMode.All` respectively. Default, if not specified, is `KGPathMode.Shortest`. When computing shortest path, the path length is calculated as the number of relationships in the path. When using lowest cost, the length is calculated as the sum of the costs of the relationships in the path. The default cost of a relationship is 1.0 (same as the count). KGPathMode.All will derive all paths between entities whether shortest, lowest cost, or not (which can be very intensive to compute).
+* **DefaultRelationshipCost**: A default relationship cost to use for PathMode = `KGPathMode.LowestCost` (default is 1.0 if not specified).
+* **RelationshipCostProperty**: A property name to be used to retrieve the relationship cost for PathMode `KGPathMode.LowestCost`. If the property is not found or the value is null, the cost defaults to `DefaultRelationshipCost`. If the value is negative, the value will be converted to a positive value based on the `NegativeCostBehaviour`.
+* **NegativeCostBehaviour**: Configure the negative cost behavior when a cost value is found to be negative. Negative values can be converted to 0, 1, or 2 via the `KGNegativeCostBehaviour` enum. Default is `KGNegativeCostBehaviour.ReplaceByZero`.
+* **MinPathLength**: Sets the minimum length of the paths to be included in the results for `KGPathMode.Shortest`. The default is 1.
+* **MaxPathLength**: Sets the maximum length of the paths to be included in the results for `KGPathMode.Shortest`. The default is 0 meaning that the length can be unlimited*.
+* **MinPathCost**: Sets the minimum cost of the paths to be included in the results for `KGPathMode.LowestCost`. The default is 1.0.
+* **MaxPathCost**: Sets the maximum cost of the paths to be included in the results for `KGPathMode.LowestCost`. The default is -1.0 meaning that the cost can be unlimited. A maximum cost is only considered when the value is positive.
+* **ClosedPathPolicy**: A closed path is a path whose origin and destination entity are the same. Set the ClosedPathPolicy to specify whether the FFP will forbid, allow, or require closed paths via `KGClosedPathPolicy.Forbid` (default), `KGClosedPathPolicy.Allow`, and `KGClosedPathPolicy.Require` respectively.
+* **DefaultTraversalDirectionType**: The traversal direction to consider. Default is `KGTraversalDirectionType.Any`. To consider only relationships from origin to destination use `KGTraversalDirectionType.Forward`. To consider only destination to origin, use `KGTraversalDirectionType.Backward`.
+* **TraversalDirections**: Allows the addin to specify specific constraints/conditions for relationship types, and or specific relationship instances. Multiple TraversalDirections can be specified. Traversal directions can be configured using an array of [`CIMKGTraversalDirection`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23719.html) instances. In each `CIMKGTraversalDirection` specify the name of the relationship type and the traversal direction constraint (default is "any"). Add one `CIMKGTraversalDirection` per relationship named type for which you want to specify a traversal direction constraint. The default value for `TraversalDirections` is _null_ meaning there are no traversal direction constraints (other than what is specified in the `DefaultTraversalDirectionType` property).
+* **EntityUsage**: EntityUsage specifies how origin and destination entities will be used in the FFP algorithm. The default is `FilteredFindPathsEntityUsage.AnyOriginAnyDestination` meaning that FFP finds the paths with the shortest length/lowest cost for origin and destination entities. Other options include `AnyOriginAllDestinations`, `AllOriginsAnyDestination`, `AllOriginsAllDestinations`, and `EachPair`. All are different variations/combinations of the resulting paths for origin and destination entities.
+* **TimeFilter**: If the knowledge graph contains time/event information, FFP results can be constrained via a `CIMKGTimeFilter`. Time filters can ise one of 3 possible constraints: Constraints that are applied to all events of the path via a `CIMKGTimeWindow`; to durative events of the path (i.e. those with a start _and_ a stop time) via a `CIMKGDurativeEventsDurationConstraint`; to all pairs of consecutive events of a given path via a `KGPathTimeFlow` and `CIMKGConsecutiveEventsRestrictions`.
+* **OriginEntities**: Configure origin entity filters (see below).
+* **DestinationEntities**: Configure destination entity filters (see below).
+* **PathFilters**: Configure the FFP to include or exclude specific entities and relationships in the resulting paths (see below).
+
+&#42;The ArcGIS Pro UI sets a default MaxPathLength of 8 to avoid very long searches.
+
+#### FFP Configuration Origin and Destination Entity Filters
+
+FFP filters can be set to constrain the set of origin and destination entities as well as which other entities and relationships can be considered as being part of the computed paths (or not). 
+
+The set of origin and destination entities to be considered in the FFP can be set using the [`CIMFilteredFindPathsEntity`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23459.html) class. The `CIMFilteredFindPathsEntity` filter can specify an entity type via `EntityTypeName`, a specific entity id within the specified type via `ID`, or a predicate expression to identify a set of entities based on one or more (of their) property values via `PropertyFilterPredicate` (similar to the `CIMKnowledgeGraphNamedTypeFilter.PropertyFilterPredicate` used for centrality, discussed above). `CIMFilteredFindPathsEntity` filters are applied to the following CIMFilteredFindPathsConfiguration properties:
+
+* **OriginEntities**: An array of one or more CIMFilteredFindPathsConfiguration to include or exclude a specific set of entity types/and or entities as origin entities for FFP computed paths. The default is null meaning any entities in the graph can be origin entities.
+* **DestinationEntities**: An array of one or more CIMFilteredFindPathsConfiguration to include or exclude a specific set of entity types/and or entities as destination entities for FFP computed paths. The default is null meaning any entities in the graph can be destination entities.
+
+Some examples follow:
+
+```cs
+ //initialize an FFP config
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+
+ //Limit the set of origin entities to all entities of type POI and Supplier
+ var poi_entity = new CIMFilteredFindPathsEntity();
+ poi_entity.EntityTypeName = "POI";
+ var supp_entity = new CIMFilteredFindPathsEntity();
+ supp_entity.EntityTypeName = "Supplier";
+
+ var originEntities = new List<CIMFilteredFindPathsEntity>();
+ originEntities.Add(poi_entity);
+ originEntities.Add(supp_entity);
+
+ //Apply to the configuration origin entities filter
+ ffp_config.OriginEntities = originEntities.ToArray();
+```
+
+Destination entities are configured in exactly the same way:
+
+```cs
+ //initialize an FFP config
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+
+ //Limit the set of destination entities to all entities of type POI and Supplier
+ var poi_entity = new CIMFilteredFindPathsEntity();
+ poi_entity.EntityTypeName = "POI";
+ var supp_entity = new CIMFilteredFindPathsEntity();
+ supp_entity.EntityTypeName = "Supplier";
+
+ var destEntities = new List<CIMFilteredFindPathsEntity>();
+ destEntities.Add(poi_entity);
+ destEntities.Add(supp_entity);
+
+ //Apply to the configuration destination entities filter
+ ffp_config.DestinationEntities = destEntities.ToArray();
+```
+
+To set an entity filter on just a specific entity or entities, use the entity UID and the `ID` property. The UID (that is assigned) must be upper-cased and include opening and closing `{` and `}` brackets.
+
+```cs
+ //initialize an FFP config
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+
+ //Limit the set of origin entities to just two specific POI entities
+ var poi_entity = new CIMFilteredFindPathsEntity();
+ poi_entity.EntityTypeName = "POI";
+ poi_entity.ID = "{EC2A2D91-B09C-4CF6-93A3-51D6527CF51E}";//upper case guid with "{}"s
+
+ var poi_entity2 = new CIMFilteredFindPathsEntity();
+ poi_entity2.EntityTypeName = "POI";
+ poi_entity2.ID = "{EC2A2D91-B09C-4CF6-93A3-51D6527CF51E}";//upper case guid with "{}"s
+ 
+ var originEntities = new List<CIMFilteredFindPathsEntity>();
+ originEntities.Add(poi_entity);
+ originEntities.Add(poi_entity2);
+
+ //Apply to the configuration origin entities filter
+ ffp_config.OriginEntities = originEntities.ToArray();
+
+```
+
+Destination entities would be configured in exactly the same way:
+
+```cs
+ //assuming that the CIMFilteredFindPathsEntity are configured the same as in the
+ //previous example...
+ var poi_entity = ...;
+ var poi_entity2 = ...;
+
+ //apply them to the DestinationEntities filter to configure the destination entities...
+ var destEntities = new List<CIMFilteredFindPathsEntity>();
+ destEntities.Add(poi_entity);
+ destEntities.Add(poi_entity2);
+
+ ffp_config.DestinationEntities = destEntities.ToArray();
+
+```
+
+Origin and Destination entities can also be constrained using a predicate expression. Note: the CIMFilteredFindPathsEntity's `ID` and `PropertyFilterPredicate` properties are _mutually exclusive_. The ID property takes precedence. Therefore, if both are set, then the predicate filter expression will be ignored. Predicate filter expressions must use a prefix for all property names in the open cypher predicate expression. The prefix itself is arbitrary.
+
+```cs
+
+ //initialize an FFP config
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+
+ //Configure entity filters using a predicate...
+ var poi_entity = new CIMFilteredFindPathsEntity();
+ poi_entity.EntityTypeName = "POI";
+ //prefix can be anything - foo, bar, fred, n, x, etc.
+ poi_entity.PropertyFilterPredicate = "n.name = 'Robert Johnston'";
+ //note: ID property must be blank or null otherwise the predicate is ignored
+
+ var energy_entity = new CIMFilteredFindPathsEntity();
+ energy_entity.EntityTypeName = "EnergySource";
+ //prefix can be anything - foo, bar, fred, n, x, s, etc.
+ energy_entity.PropertyFilterPredicate = "s.Source_Name = 'natural gas'";
+
+ var entity_filters = new List<CIMFilteredFindPathsEntity>();
+ entity_filters.Add(poi_entity);
+ entity_filters.Add(energy_entity);
+
+ //Apply filters to the origin entity filters to constrain origin entities and to
+ //the destination filters to constrain destination entities
+ ffp_config.OriginEntities = entity_filters.ToArray();
+ //ffp_config.DestinationEntities = entity_filters.ToArray();
+
+```
+
+Refer to [ProSnippets-KnowledgeGraph KnowledgeGraph FFP](ProSnippets-KnowledgeGraph#knowledgegraph-ffp) for additional examples.
+
+#### FFP Configuration Path Filters
+
+It may be that, when configuring FFP, you need to either traverse or avoid specific entities and/or relationships. This is accomplished via the [`kgConfig.PathFilters`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23440.html) property of type [`CIMFilteredFindPathsPathFilter`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23494.html) class. A specific filter can be configured for an entity or relationship be setting the `path_filter.ItemType` property to either `KGPathFilterItemType.Entity` or `KGPathFilterItemType.Relationship`. The default is `KGPathFilterItemType.Entity` if no ItemType is specified. Which entities to include or exclude can be configured in the same way as with a `CIMFilteredFindPathsEntity` (described above) - namely: by entity or relationship type, by specific entity or relationship uid, or by a range of property values using a predicate expression. The role, or "intent", of the filter is set via the [`path_filter.FilterType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23508.html) property and can be one of four values specified via the [`KGPathFilterType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24229.html) enum:
+
+ * **KGPathFilterType.IncludeOnly**: When computing paths, FFP can _only consider_ paths that contain included types and/or specific instances (depending on the filter configuration). IncludeOnly is the default if no `path_filter.FilterType` is set.
+ * **KGPathFilterType.Exclude**: When computing paths, FFP can _only consider_ paths that do **_not_** contain excluded types and/or specific instances (depending on the filter configuration).
+ * **KGPathFilterType.MandatoryWaypoint**: Use this option to specify individual entities only that must be present on all paths. This option cannot be used with a `path_filter.ItemType = KGPathFilterItemType.Relationship`.
+ * **KGPathFilterType.OptionalWaypoint**: Use this option to specify entities or relationships where at least one of the optional waypoints must be present on the resulting paths.
+
+A `CIMFilteredFindPathsPathFilter` is being set in the following example:
+
+```cs
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+
+ //set origin entities as needed
+ //set destination entities as needed
+
+ //set path filters
+ var pathFilters = new List<CIMFilteredFindPathsPathFilter>();
+
+ var path_filter = new CIMFilteredFindPathsPathFilter();
+ path_filter.ItemTypeName = "POI";
+ path_filter.ItemType = KGPathFilterItemType.Entity;
+ //To select specific entities, set the ID property or provide a filter predicate
+ //path_filter.ID = "{B1C2D3E4-F5A6-7B8C-9D0E-1F2A3B4C5D6E}";//set a specific id
+ //...or...use a predicate
+ //path_filter.PropertyFilterPredicate = "n.name = 'Robert Johnston'";
+
+ //Use IncludeOnly to only consider entities of this type in the path
+ path_filter.FilterType = KGPathFilterType.IncludeOnly;
+ //Use Exclude to ignore paths that contain excluded types
+ path_filter.FilterType = KGPathFilterType.Exclude;
+ //Use MandatoryWaypoint if you have specific entities/entity types through
+ //which all paths must pass through at least one entity of this type
+ path_filter.FilterType = KGPathFilterType.MandatoryWaypoint;
+ //Use OptionalWaypoint if you have specific entities/entity types through
+ //which all paths must pass through at least one entity from any of the
+ //optional waypoints
+ path_filter.FilterType = KGPathFilterType.OptionalWaypoint;
+ //Add the path filter(s) to the collection
+ pathFilters.Add(path_filter);
+ ffp_config.PathFilters = pathFilters.ToArray();
+ ...				
+```
+
+### FFP Results
+
+Resulting paths are returned from FFP as a `KnowledgeGraphFilteredFindPathsResults`. All paths, just specific paths, and/or the entities and relationships comprising the resulting paths can all be extracted from the KnowledgeGraphFilteredFindPathsResults. KnowledgeGraphFilteredFindPathsResults uses a compact representation, [`ResultPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33466.html), for the resulting paths. A result "path" is represented as a sequence of relationship groups. In any given group there may be multiple parallel relationships - i.e. relationships that occur in multiple paths that are between the same two entities. For example, the two paths `(A)-[r1]->(B)-[r2]->(C)` and `(A)-[r1]->(B)-[r3]->(C)` both have the same parallel "component" `(A)-[r1]->(B)`. These two resulting paths would be represented as a single ResultPath containing a collection of two `PathRelationshipGroup` instances. `PathRelationshipGroup[0]` would represent the `(A)-[r1]->(B)` path component while `PathRelationshipGroup[1]` would represent both the `(B)-[r2]->(C)` and the `(B)-[r3]->(C)` components.  
+
+Parallel relationships can always be grouped (within a relationship group) when the parallel relationships can be modelled as a single edge. However, this grouping may not always be possible with more complex constraints, especially time. If a set of relationships were defined as time events, say with a constraint of `timeFilter.KGPathTimeFlow = KGPathTimeFlow.Forward`, then it is possible to have the same set of relationships resulting in a different grouping with and without the time constraint. Without the time constraint all paths might be valid and could be grouped. With the time constraint, some of the same paths could be invalid (because they flow in the wrong direction). The resulting grouping, therefore, would be different (than without the time constraint) resulting in more ResultPaths.
+
+In this following example, consider a set of entities ("nodes") {A,B,C,D,E,F,G}. To simplify the number of possible solutions, let's say that A is defined as the origin and D as the destination within the CIMFilteredFindPathsConfiguration. B and C are defined as mandatory way points while E, F, G are excluded from consideration - all via input CIMFilteredFindPathsPathFilters, also set on the input FFP configuration. FFP discovers the following valid paths between entities A and D:
+ 
+```
+(A) -[r1]-> (B) -[r2]-> (C) -[r3]-> (D)
+(A) -[r1]-> (B) -[r2]-> (C) -[r6]-> (D)
+(A) -[r1]-> (B) -[r5]-> (C) -[r3]-> (D)
+(A) -[r1]-> (B) -[r5]-> (C) -[r6]-> (D)
+ 
+(A) -[r4]-> (B) -[r2]-> (C) -[r3]-> (D)
+(A) -[r4]-> (B) -[r2]-> (C) -[r6]-> (D)
+(A) -[r4]-> (B) -[r5]-> (C) -[r3]-> (D)
+(A) -[r4]-> (B) -[r5]-> (C) -[r6]-> (D)
+```
+
+So, in this scenario, FFP discovered eight paths total between A and D. Because of the parallel nature of the relationships between the resulting paths, the results can be combined into a _single_ result path with 3 relationship groups:
+
+```cs
+
+ var rel_group1 = resultPath.RelationshipGroups[0];
+ rel_group1.FirstEntity - (A) 
+ rel_group1.SecondEntity - (B)
+ rel_group1.Relationships - { r1, r4 } //i.e. (A) -[r1]-> (B), (A) -[r4]-> (B)
+ rel_group1.Relationships[0].SameDirectionAsPath - true //i.e. FirstEntity is origin, SecondEntity is destination
+ rel_group1.Relationships[1].SameDirectionAsPath - true //false is the reverse i.e. (A) <-[r1]- (B)
+                                                        //so FirstEntity wld be destination and SecondEntity wld
+                                                        //be origin
+ 
+ var rel_group2 = resultPath.RelationshipGroups[1];
+ rel_group2.FirstEntity - (B)
+ rel_group2.SecondEntity - (C)
+ rel_group2.Relationships - { r2, r5 } //i.e. (B) -[r2]-> (C), (B) -[r5]-> (C)
+ rel_group2.Relationships[0].SameDirectionAsPath - true
+ rel_group2.Relationships[1].SameDirectionAsPath - true
+
+ var rel_group3 = resultPath.RelationshipGroups[2];
+ rel_group3.FirstEntity - (C)
+ rel_group3.SecondEntity - (D)
+ rel_group3.Relationships - { r3, r6 } //i.e. (C) -[r3]-> (D), (C) -[r6]-> (D)
+ rel_group3.Relationships[0].SameDirectionAsPath - true
+ rel_group3.Relationships[1].SameDirectionAsPath - true
+
+```
+
+Paths can also be extracted using some built-in ordering based on the array of `results.PathMetrics`, namely Length, MinCost, and MaxCost. The metrics are calculated based on the input `KGPathMode` setting (All, LowestCost, or Shortest) set in the input `CIMFilteredFindPathsConfiguration`. Minimum and Maximum cost can be different in those cases where a given relationship group contains more than relationship and (some of) those relationships have different costs. The built-in ordering of paths includes sorting by:
+
+ * Increasing maximum cost meaning that the least "max" cost path is first, the largest "max" cost path is last via `results.PathIndicesOrderedByIncreasingMaxPathCost`
+ * Increasing minimum cost, same as increasing max cost only ordering is via the path minimum cost via `results.PathIndicesOrderedByIncreasingMinPathCost`
+ * Increasing length meaning that the shortest path is first and the longest path is last via `results.PathIndicesOrderedByIncreasingPathLength`
+
+Use the returned array of path indices to "materialize" individual paths using the [`results.MaterializePath(pathIndex)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33421.html) function.
+
+```cs
+
+ //Retrieve the FFP results
+ var results = kg.RunFilteredFindPaths(ffp_config);
+
+ //extract paths by increasing length
+ var path_by_len_indices = results.PathIndicesOrderedByIncreasingPathLength;
+ foreach (var path_idx in path_by_len_indices) {
+   //use the index to materialize each path
+   var result_path = (ResultPath)results.MaterializePath(path_idx.index);
+ 
+   StringBuilder sb = new StringBuilder();
+   sb.AppendLine(
+     $"Path[{path_idx.index}] length: {path.Length}, min: {path.MinCost} max: {path.MaxCost}");
+   System.Diagnostics.Debug.WriteLine(sb.ToString());//print out metrics per path
+   ...
+```
+
+This example shows "re-constructing" the individual paths from the relationship groups in the FFP ResultPaths:
+
+```cs
+ var results = kg.RunFilteredFindPaths(ffp_config);
+ if (results.CountPaths == 0)
+   return;
+
+ //print out paths by increasing length
+ StringBuilder sb = new StringBuilder();
+ var path_by_len_indices = results.PathIndicesOrderedByIncreasingPathLength;
+ sb.AppendLine($"Paths by length: {path_by_len_indices.Length}\r\n");
+
+ foreach (var path_idx in path_by_len_indices)
+ {
+   var path = (ResultPath)results.MaterializePath(path_idx.index);
+   if (path.RelationshipGroups.Count > 2)//Change this as needed - currently restricting output
+   {                                     //to just those paths with more than two relationships
+      //"PrintAsString(...)" is a custom method...
+      var path_by_len_str = path.PrintAsString(path_idx.index);
+      System.Diagnostics.Debug.WriteLine(path_by_len_str);
+   }
+ }
+
+```
+
+The custom extension method `PrintAsString(pathIndex)` (and supporting helper methods) is defined as follows:
+
+```cs
+public static class PrintResultPathHelper
+{
+
+   public static string PrintAsString(this ResultPath resultPath, long index = 0)
+   {
+      var final_paths = new List<BuildPathAsString>();
+      StringBuilder sb = new StringBuilder();
+      sb.AppendLine(
+      $"ResultPath[{index}] len: {resultPath.Length}, min: {resultPath.MinCost} max: {resultPath.MaxCost}");
+
+      foreach (var rel_group in resultPath.RelationshipGroups)
+      {
+         var first_group = final_paths.Count == 0;
+         var paths_temp = new List<BuildPathAsString>();
+
+         foreach (var relation in rel_group.Relationships)
+         {
+            //This is the first group so start the new paths
+            if (first_group)
+            {
+               var new_path = new BuildPathAsString();
+               new_path.Append(rel_group.FirstEntity, rel_group.SecondEntity, relation);
+               paths_temp.Add(new_path);
+            }
+            else //Append the relation to each of the existing paths
+            {
+               foreach (var path in final_paths)
+               {
+                  var new_path = new BuildPathAsString(path);
+                  new_path.Append(rel_group.FirstEntity, rel_group.SecondEntity, relation);
+                  paths_temp.Add(new_path);
+               }
+            }
+         }
+         final_paths.Clear();
+         final_paths.AddRange(paths_temp);//Collect the paths we are building
+      }
+      //Print them out
+      int p = 0;
+      foreach(var path in final_paths)
+         sb.AppendLine($" Path[{p++}]" + path.PathString);
+   
+      return sb.ToString();
+   }
+}
+
+public class BuildPathAsString
+{
+   public string PathString { get; private set; }
+
+   public BuildPathAsString()
+   {
+      PathString = "";
+   }
+
+   public BuildPathAsString(BuildPathAsString copy)
+   {
+      PathString = copy.PathString;
+   }
+
+   public void Append(Entity first, Entity second, PathRelationship path_relation)
+   {
+
+      var A = $"({first.TypeName}:{FFPUtils.FormatID(first.Uid.ToString())})";
+      var B = $"({second.TypeName}:{FFPUtils.FormatID(second.Uid.ToString())})";
+
+      if (string.IsNullOrEmpty(PathString))
+         PathString = A;
+
+      var rel = path_relation.Relationship;
+      var rel_uid = FFPUtils.FormatID(rel.Uid.ToString());
+      var rel_string = $"[{rel.TypeName}:{rel_uid}]";
+
+      if (path_relation.SameDirectionAsPath)
+         rel_string = $"-{rel_string}->{B}";
+      else
+         rel_string = $"<-{rel_string}-{B}";
+
+      PathString += rel_string;
+   }
+}
+
+public static class FFPUtils
+{
+   public static string FormatID(string id)
+   {
+      id = id.ToUpperInvariant();
+      if (!id.StartsWith('{'))
+         id = '{' + id;
+      if (!id.EndsWith('}'))
+         id += '}';
+      return id;
+   }
+}
+
+```
+
+This gives output similar to the following (where `->` and `<-` indicates the direction of the relationships):
+
+```cs
+
+ResultPath[0] len: 3, min: 3 max: 3
+ Path[0](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})-[near_facility:{DF592F5C-4C84-4D98-A88B-89E4E9DA1EBE}]->
+    (Supplier:{F6477421-C6D9-4A6A-B545-3A2D0BD3E3B8})<-[raw_supplies:{4AB26ED0-5CD4-4156-B29B-A8982B5EBEC6}]-(Supplier:{FB77BF38-12C0-472C-B16F-9E110B4DA01C})-[raw_supplies:{3E9F1EAF-FFE7-4865-9F01-5DBB94AE5E1A}]->(Supplier:{8E6C060A-8A94-4EE4-8700-AB43DC2660A4})
+
+ResultPath[1] len: 3, min: 3 max: 3
+ Path[0](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})-[near_facility:{DF592F5C-4C84-4D98-A88B-89E4E9DA1EBE}]->
+    (Supplier:{F6477421-C6D9-4A6A-B545-3A2D0BD3E3B8})<-[raw_supplies:{2E4F8761-176E-456C-986E-9188DC871BF0}]-(Supplier:{CD8D0EF9-F885-43B4-9814-D07696EE76D6})-[raw_supplies:{CCAC6E6A-029F-4E07-8B37-59FB337A6656}]->(Supplier:{C87BC42A-8748-4026-9D2D-403E475BB9F0})
+
+ResultPath[2] len: 3, min: 3 max: 3
+ Path[0](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})-[near_facility:{DF592F5C-4C84-4D98-A88B-89E4E9DA1EBE}]->
+    (Supplier:{F6477421-C6D9-4A6A-B545-3A2D0BD3E3B8})-[supplies:{025D4949-A2D0-4AE2-A03C-213181408326}]->
+      (Supplier:{B9153BFE-3519-4137-AEAB-62356AF4A20E})<-[supplies:{2C439815-7FA0-43AA-9846-30C161A830A7}]-(Supplier:{ADB367BE-0EE2-4B80-8EBF-4804B0CFA35B})
+ Path[1](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})-[near_facility:{DF592F5C-4C84-4D98-A88B-89E4E9DA1EBE}]->
+    (Supplier:{F6477421-C6D9-4A6A-B545-3A2D0BD3E3B8})-[supplies:{25A90345-7582-4E6B-A132-DC66ED8EA3A8}]->
+       (Supplier:{B9153BFE-3519-4137-AEAB-62356AF4A20E})<-[supplies:{2C439815-7FA0-43AA-9846-30C161A830A7}]-(Supplier:{ADB367BE-0EE2-4B80-8EBF-4804B0CFA35B})
+ Path[2](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})-[near_facility:{DF592F5C-4C84-4D98-A88B-89E4E9DA1EBE}]->...
+ ...
+ResultPath[3] len: 3, min: 3 max: 3
+ Path[0](POI:{0570B483-E4D9-437E-BE3E-82D207A768FF})...
+ ...
+ResultPath[4] len: 3, min: 3 max: 3
+ ...
+
+```
+
+#### Adding FFP Results to a Link Chart
+
+Similar to the operation of the [Filtered Find Paths](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-relationships-missing-between-entities-in-the-link-chart.htm) dockpane in the UI, addins may also want to add the FFP results to a link chart. For this purpose, `KnowledgeGraphFilteredFindPathsResults` provides the `results.ExtractPathsEntitiesAndRelationships(filterPathIndices)` method which returns the path results as a [`PathsEntitiesAndRelationships`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33443.html) instance. The returned 
+PathsEntitiesAndRelationship contains information for all of the entity and relationship type names and uids used by the input paths (identified by the input sorted list of path index ids passed to ExtractPathsEntitiesAndRelationships(...). Note: passing in null or an empty list for `filterPathIndices` is equivalent for asking for all PathsEntitiesAndRelationship information for all paths in the FFP results.
+ 
+PathsEntitiesAndRelationship support conversion to a knowledge graph id set, via its [`ToKnowledgeGraphIDSet(resultContent)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33445.html), for all origin and destination entities, including path origin entities (which can be used to configure link chart root nodes when using the hierarchical layout algorithms). Addins can specify the content of the returned id set via the input [`KGResultContentFromFFP`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33462.html) parameter. The returned knowledge graph id sets from PathsEntitiesAndRelationship can be converted to knowledge graph _layer_ id sets via [`KnowledgeGraphLayerIDSet.FromKnowledgeGraphIDSet(kgIdSet)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33815.html). Knowledge graph layer ids sets can then be used with `MapFactory.Instance.CreateLinkChart("KG Link Chart", kg, kgLayerIdSet)` to create a new link chart and with `map.AppendToLinkChart(kgLayerIdSet)` to append the relevant content to an existing one.
+
+Consult the [Create Link Chart from FFP Results](ProSnippets-KnowledgeGraph#create-link-chart-from-ffp-results) and [Append to Link Chart from FFP Results](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph#append-to-link-chart-from-ffp-results) snippets for examples.
+
 ## KnowledgeGraph Editing
 
 To create and update knowledge graph data use the same `EditOperation`&#42; patterns in conjunction with datasets or map members as with any other geodatabase data. The application context can be a map, an investigation, or a link chart. Map members, including feature layers and standalone tables that represent knowledge graph entity and relationship data (added to a map or link chart), as well as datasets including feature classes and tables, that also represent knowledge graph entity and relationship data (retrieved from the knowledge graph datastore), can be used as inputs to edit operations. The named object types (i.e. the data model constructs used by the graph) namely `KnowledgeGraphEntityType` and `KnowledgeGraphRelationshipType` cannot be used with edit operation (or the attribute inspector).
@@ -2170,7 +2849,7 @@ More information about chaining edits and row tokens can be found here [ProConce
 **KnowledgeGraphRelationshipDescription**  
 The edit operation also provides a Create overload that consumes a [KnowledgeGraphRelationshipDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29935.html). A `KnowledgeGraphRelationshipDescription` instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
 
-The addin instantiates an edit operation in the usual way and, as before with the chained edit operation pattern, invokes `.Create` on the edit operation for each of the entities to be created holding on to the returned row tokens. Next, the addin instantiates a KnowledgeGraphRelationshipDescription instance for each relationship row that is also to be created. To use the returned row tokens to specify the relationships (whose global ids are still null), the addin code wraps the tokens in a `RowHandle`. The `RowHandle` acts as a placeholder for the "To Be" created entity rows, using the rowtokens, in much the same way as the rowtoken oid and global id acts as a placeholder for the "To Be" created entity id values. The RowHandles are then used to instantiate a KnowledgeGraphRelationshipDescription which is passed to the relevant edit operation `.Create` overload. When execute is called, the entities are created. The RowHandles are provisioned with the newly created entity and relationship rows, defined by the KnowledgeGraphRelationshipDescription instances. The general pattern looks like this:
+The addin instantiates an edit operation in the usual way and, as before with the chained edit operation pattern, invokes `.Create` on the edit operation for each of the entities to be created holding on to the returned row tokens. Next, the addin instantiates a `KnowledgeGraphRelationshipDescription` objecg for each relationship row that is also to be created. In order to use the entity row tokens to specify the relationships (note the entity row token global ids are still null since an Execute has yet to occur), the addin code wraps the tokens in a `RowHandle`. The `RowHandle` acts as a placeholder for the "To Be" created entity rows, using the rowtokens, in much the same way as the rowtoken oid and global id acts as a placeholder for the "To Be" created entity id values. The RowHandles are used to instantiate a `KnowledgeGraphRelationshipDescription` which is passed to the relevant edit operation `.Create` overload. When execute is called, the entities are created. The RowHandles are provisioned with the newly created entity and relationship rows, defined by the `KnowledgeGraphRelationshipDescription` instances. The general pattern looks like this:
 
 ```cs
   //Same as when we are "chaining", hold on to the rowtokens returned when calling 
@@ -2208,6 +2887,9 @@ The addin instantiates an edit operation in the usual way and, as before with th
 
 ```
 
+In the situations where the rowToken of the relationship record is required (perhaps you need to add provenance records for this relationship row), use one of the [CreateEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33532.html) overloaded method on the `EditOperation` class that consumes a `KnowledgeGraphRelationshipDescription` and returns a RowToken. 
+
+
 ### Create a Document Row
 
 Creating a document follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the document is related) and "Enable documents" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). 
@@ -2227,12 +2909,12 @@ The document entity type uses a set of default fields for the name, title, exten
 
 Documents may also have a Shape field which would store the document location, if there is one. 
 
-To avoid having to hard-code the names of the Document fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.DocumentPropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). This returns a [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31783.html) class (available at ArcGIS Pro 3.5). 
+To avoid having to hard-code the names of the Document fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.DocumentPropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). This returns a [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31783.html) class (available at ArcGIS Pro 3.5+). 
 
 There are two ways to create a Document record. 
 
  * Use the standard EditOperation.Create method with a dictionary of attributes 
- * Use a `ArcGIS.Desktop.Editing.KnowledgeGraphDocumentDescription` class and a new EditOperation.Create overload (available at ArcGIS Pro 3.5). 
+ * Use a `ArcGIS.Desktop.Editing.KnowledgeGraphDocumentDescription` class and a new EditOperation.Create overload (available at ArcGIS Pro 3.5+). 
 
 Creating the HasDocument relationship can be achieved in two ways:
 
@@ -2431,7 +3113,7 @@ An example follows:
 **KnowledgeGraphProvenanceDescription**  
 A [KnowledgeGraphProvenanceDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31860.html) can be used to simplify adding a provenance record.  As with previous discussions on adding relationship and document rows there is an `EditOperation.Create` overload which takes a `KnowledgeGraphProvenanceDescription` object. 
 
-As mentioned above, there are three types of sourceType which can be used for the provenance record.  Within the `KnowledgeGraphProvenanceDescription` these are represented with the [KnowledgeGraphSourceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31876.html) enumeration. 
+As mentioned above, there are three types of sourceType which can be used for the provenance record.  Within the `KnowledgeGraphProvenanceDescription` these are represented with the [KnowledgeGraphSourceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31874.html) enumeration. 
 
 Here are some examples showing how to create provenance records.
 
@@ -2454,6 +3136,9 @@ Here are some examples showing how to create provenance records.
 
   edit_op.Execute();
 ```
+
+In the situations where the rowToken of the provenance record is required, use the [CreateEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33535.html) method on the `EditOperation` class that consumes a `KnowledgeGraphProvenanceDescription` and returns a RowToken. 
+
 
 Here's a complete example showing how to create an entity, a Document, a HasDocument and a provenance record all within the one EditOperation
 
@@ -2484,16 +3169,11 @@ Here's a complete example showing how to create an entity, a Document, a HasDocu
 ```
 
 
-
-
-
-
-
 Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-provenance-to-a-knowledge-graph.htm) in the Pro help.
 
 ### Modify an Entity or Relationship
 
-As with creating entity and relationship rows, either map members or datasets relevant for the entity and relationship types in question can be used with the relevant edit operation. Edit operations contain a number of different operators for modifying features and rows including both geometry and attributes. The editor attribute inspector can also be used (same as with geodatabase features and rows). In this example, the addin code is using the general purpose "Modify" operation but addins can use any of the available edit operation operators as appropriate.
+As with creating entity and relationship rows, either map members or datasets relevant for the entity and relationship types in question can be used with an edit operation to modify entity and relationship data. Edit operations contain a number of different operators for modifying features and rows including both geometry and attributes. The editor attribute inspector can also be used (same as with geodatabase features and rows). In this example, the addin code is using the general purpose "Modify" operation but addins can use any of the available edit operation operators as appropriate.
 
 ```cs
 

@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -41,7 +41,7 @@ Another key concept when interacting with annotation is the annotation feature c
 Due to the complexities of having to cater for possible differences in the annotation schema, the recommended way to access or modify annotation features is to use the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) class which is obtained from an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) object.
 
 
-### Annotation Label and Symbol Classes
+## Annotation Label and Symbol Classes
 
 The final concept specific to annotation feature classes is the label and symbol classes defined at the feature class level. Each annotation feature class has a set of label and symbol classes associated with it.  Label classes are synonymous with annotation classes in ArcGIS 10x.  A label class can contain a query expression and placement properties (to include a labeling expression) to define how a subset of annotation in the feature class display and the default symbology to be applied when creating new annotation. 
 

@@ -3,18 +3,18 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-This guide will discuss configuring your add-in to use Command Search, a new capability added to Pro at 2.8. Command search can be found on the Pro ribbon.
+This guide will discuss configuring your addin to use Command Search, a new capability added to Pro at 2.8. Command search can be found on the Pro ribbon.
 
 ![CommandSearch](https://Esri.github.io/arcgis-pro-sdk/images/Common/CommandSearch1.png "Command Search")
 
 
 **In this Topic**  
- * Using [Command Search](#command-search) in your Add-in
+ * Using [Command Search](#command-search) in your addin
 
 
 ### Command Search
@@ -31,7 +31,7 @@ In cases where the match count is larger than would reasonably fit within the dr
 
 #### Step 1: 
 
-Create an add-in project called "CommandSearch". Add a generic c# class file to your add-in project. Call it "Example_Buttons.cs". Replace the contents of Example_Buttons.cs with the following c# code:
+Create an addin project called "CommandSearch". Add a generic c# class file to your addin project. Call it "Example_Buttons.cs". Replace the contents of Example_Buttons.cs with the following c# code:
 
 ```cs
 
@@ -63,7 +63,7 @@ namespace CommandSearch
 
 ```
 
-It declares five Pro buttons and a common base class "ButtonBase". Ensure that the namespace in this example, `CommandSearch`, matches the default namespace of your add-in. Change the namespace if needed to match _your_ add-in's default.
+It declares five Pro buttons and a common base class "ButtonBase". Ensure that the namespace in this example, `CommandSearch`, matches the default namespace of your add-in. Change the namespace if needed to match _your_ addin's default.
 
 
 ### Step 2
@@ -123,7 +123,7 @@ Modify your Config.daml to add the necessary button declarations, groups, and ta
  </insertModule>
 ```
 
-At this juncture, compile and run your add-in. Check that the two tabs, "Tab 1" and "Tab 2", get added to the Pro ribbon and that all of the buttons on the two tabs work. If any buttons stay disabled it probably means that you have an error in your Config.daml. Check the className attribute property of the buttons. Ensure it matches the class name you used in your button .cs source file.
+At this juncture, compile and run your addin. Check that the two tabs, "Tab 1" and "Tab 2", get added to the Pro ribbon and that all of the buttons on the two tabs work. If any buttons stay disabled it probably means that you have an error in your Config.daml. Check the className attribute property of the buttons. Ensure it matches the class name you used in your button .cs source file.
 
 #### Step 3
 
@@ -192,4 +192,4 @@ Stop the debugger or close Pro. Go into your Config.daml and find the declaratio
   </button>
 ```
 
-Rebuild your add-in to force the add-in to recompile. Start Pro. Go back to Command Search. Repeat the previous search using "Hidden" or "Hidden Button". Your "Hidden Button5" should no longer show in the list. It has been excluded via the `hidden="true"` attribute.
+Rebuild your addin to force the addin to recompile. Start Pro. Go back to Command Search. Repeat the previous search using "Hidden" or "Hidden Button". Your "Hidden Button5" should no longer show in the list. It has been excluded via the `hidden="true"` attribute.

@@ -4,12 +4,12 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-Beginning with ArcGIS Pro 2.5, the .NET SDK added support for multipatch creation.  In this guide we will explore various features of this new API.  The code used to illustrate this guide can be found at the [RubiksCube Sample](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/RubiksCube).
+Beginning with ArcGIS Pro 2.5, the .NET SDK added support for multipatch creation.  In this guide we will explore various features of this new API.  The code used to illustrate this guide can be found at the [RubiksCube Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/RubiksCube).
 
 ## Overview
 A multipatch is a series of 3-dimensional surfaces used to represent a 3D object. Each part in a multipatch is called a patch and has a list of vertices with 3D coordinates to represent it's shape. A patch geometry can be of type Triangles, Triangle strips, Triangle fans, First Ring and Ring.  The type of the patch determines how to interpret the list of vertices. 

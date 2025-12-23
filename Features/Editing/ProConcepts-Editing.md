@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025 
-ArcGIS Pro:    3.5
+Date:          10/30/2025 
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -42,19 +42,21 @@ Visual Studio: 2022
    * [Accessing Templates](#accessing-templates)
    * [Creating and Modifying Templates](#creating-and-modifying-templates)
    * [Removing Templates](#removing-templates)
+   * [Activating a Template](#activating-a-template)
    * [Active Template Changed Event](#active-template-changed-event)
  * [Annotation Feature Editing](#annotation-feature-editing)
  * [Dimension Feature Editing](#dimension-feature-editing)
  * [Knowledge Graph Feature Editing](#knowledge-graph-feature-editing)
  * [Snapping](#snapping)
-    * [Layer Snap Modes](#Layer-Snap-Modes)
-    * [Snapping in Tools](#Snapping-in-Tools)
-    * [Snap Results](#Snap-Results)
+    * [Layer Snap Modes](#layer-snap-modes)
+    * [Snapping in Tools](#snapping-in-tools)
+    * [Snap Results](#snap-results)
  * [Edit Operations and Long and Short Transactions](#edit-operations-and-long-and-short-transactions)
    * [EditOperationType](#editoperationtype)
-   * [Edit Sessions](#edit-sessions)
-     * [Save and Discard Edits](#save-and-discard-edits)
-     * [Checking for Unsaved Edits](#checking-for-unsaved-edits)
+ * [Edit Sessions](#edit-sessions)
+   * [Single Workspace Editing](#single-workspace-editing)
+   * [Checking for Unsaved Edits](#checking-for-unsaved-edits)
+   * [Save and Discard Edits](#save-and-discard-edits)
  * [Edit Events](#edit-events)
    * [EditStartedEvent](#editstartedevent)
    * [EditCompletingEvent](#editcompletingevent)
@@ -73,6 +75,7 @@ Visual Studio: 2022
    * [Inspector Grid](#inspector-grid)
      * [Inspector Provider](#inspector-provider)
  * [Editing Options](#editing-options)
+   * [Fallback Tools](#fallback-tools)
    * [Sketch Symbology Options](#sketch-symbology-options)
    * [Versioning Options](#versioning-options)
   
@@ -84,7 +87,7 @@ The editing assembly is the entry point for performing all edits in ArcGIS Pro. 
 
 The application framework can be customized to add your own commands, tools and modules. The type of customization to use is largely based on how the user will interact with it. An overview of each customization type is discussed below.
 
-### Commands and Tools ###
+### Commands and Tools
 
 Commands are usually buttons or menu items on the UI. They typically work with a set of rows, a whole layer, or by manipulating the editing environment in some way. Commands do not interact with the display, so if you need to draw a sketch, select features, or define an area, you need to write a Tool. The Save, Discard, and Delete buttons on the Edit tab are examples of commands specific to the editing environment.
 
@@ -92,11 +95,11 @@ You can use the ArcGIS Pro Button template in Visual Studio to create a command.
 
 Tools allow you to interact with the display in some manner. They can be used to define areas, create a sketch, or select features for an edit operation. When a tool is active, it is THE tool that the user is interacting with.  Only one tool can be active in the application at a time.
 
-### Sketch Tools ###
+### Sketch Tools
 
-Sketch tools are used to create a sketch in the display. The features intersecting with this sketch can then be used as a basic for an editing operation. 
+Sketch tools are used to create a sketch in the display. The features intersecting with this sketch can then be used as a basis for an editing operation. 
 
-You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool. A MapTool can sketch feedback on the map when its `IsSketchTool` property is set to true. Use the `SketchType` property to specify what type of feedback you require.  Common values are `SketchGeometryType.Point`, `SketchGeometryType.Rectangle`, `SketchGeometryType.Line` or `SketchGeometryType.Polygon`. Other options include  `SketchGeometryType.Circle`, `SketchGeometryType.Ellipse`, or `SketchGeometryType.Lasso` amongst others.  
+Use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool. A MapTool can sketch feedback on the map when its `IsSketchTool` property is set to true. Use the `SketchType` property to specify what type of feedback you require.  Common values are `SketchGeometryType.Point`, `SketchGeometryType.Rectangle`, `SketchGeometryType.Line` or `SketchGeometryType.Polygon`. Other options include  `SketchGeometryType.Circle`, `SketchGeometryType.Ellipse`, or `SketchGeometryType.Lasso` amongst others.  
 
 At 2.7+, a regular N-sided polygon or polyline feedback can be achieved using the `SketchGeometryType.RegularPolygon` or `SketchGeometryType.RegularPolyline`, along with setting the `SketchNumerofSides` property. The higher the number of sides, the more the sketch feedback begins to represent a circle. If no number of sides is specified, the sketch defaults to 6 (hexagon). The maximum number of sides is 100, the minimum that can be specified is 3.
 
@@ -115,7 +118,7 @@ For more information on MapTools, see the [MapTool](https://github.com/Esri/arcg
 
 Sketch tools can also make use of the various [sketch events](#sketch-events) within their workflows.
 
-#### Key Properties ####
+#### Key Properties 
 
 In addition to the `IsSketchTool` and `SketchType` properties, there are a few additional key properties on the MapTool class. 
 
@@ -127,7 +130,7 @@ Customize the sketch symbol using the `SketchSymbol` property. See [Sketch Feedb
 
 Customize the context menus and toolbars displayed when sketching via the `ContextMenuID`, `SegmentContextMenuID` and `ContextToolbarID` properties. These ids reference menus specified in the config.daml file. If these are not specified then the default Editing context menus and toolbars are displayed. 
 
-If you wish your custom sketch tool to fire the sketch events, set the `FireSketchEvents` property to true. Typically this is set for construction tools only, however there may be special cases where this is required for your normal sketch tool. This property is available from 2.7 onwards. See [sketch events](#sketch-events) for more information. 
+If you wish your custom sketch tool to fire the sketch events, set the `FireSketchEvents` property to true. Typically this is set for construction tools only, however there may be special cases where this is required for your custom sketch tool. This property is available from 2.7 onwards. See [sketch events](#sketch-events) for more information. 
 
 To add a custom sketch tip, use the `SketchTip` property. Or if a more complex tip is required, use an embeddable control and reference it's daml ID using the `SketchTipID` property. The embeddable control can be referenced using the `SketchTipEmbeddableControl` property.  These properties are available at 3.0 onwards.
 
@@ -157,11 +160,11 @@ public SketchToolHalo()
 }
 ```
 
-See the [ProGuide Sketch Tip With Halos](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Sketch-Tool-With-Halo) and the associated [Sketch Tool Halo Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos) for an example of using the `SketchTipID`, `SketchTipControlPosition` and `IsSketchTipControlTransparent` properties. 
+See the [ProGuide Sketch Tip With Halos](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Sketch-Tool-With-Halo) and the associated [Sketch Tool Halo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos) for an example of using the `SketchTipID`, `SketchTipControlPosition` and `IsSketchTipControlTransparent` properties. 
 
-#### UseSelection ####
+#### UseSelection 
 
-Sketch Tools can make use of a property in their constructors called [UseSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10039.html). Generally speaking, UseSelection, when set *true*, marks a tool as needing a selection in order to operate. This requirement allows the tool to have two different modes; the normal sketch mode and an additional selection mode. The user is able to toggle the tool between sketch and select modes by holding down the SHIFT key.  When this occurs the sketch is suspended. Releasing the SHIFT key puts the tool back into sketch mode, restores the previous state of the sketch (and the sketch undo / redo stack) and allows you to resume sketching. 
+Sketch Tools can make use of a property in their constructors called [UseSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10039.html). Generally speaking, `UseSelection`, when set *true*, marks a tool as needing a selection in order to operate. This requirement allows the tool to have two different modes; the normal sketch mode and an additional selection mode. The user is able to toggle the tool between sketch and select modes by holding down the SHIFT key.  When this occurs the sketch is suspended. Releasing the SHIFT key puts the tool back into sketch mode, restores the previous state of the sketch (and the sketch undo / redo stack) and allows you to resume sketching. 
 
 Note your SketchType must be SketchGeometryType.Point, SketchGeometryType.Multipoint, SketchGeometryType.Line or SketchGeometryType.Polygon in order to be able to toggle into select mode. No other SketchTypes support this behavior.
 
@@ -346,7 +349,7 @@ internal class Module1 : Module {
 
 ```
 
-### Construction Tools ###
+### Construction Tools 
 
 Construction tools-such as the Point, Line, Polygon, and Circle tools—are sketch tools used to create features. They have additional properties that define the type of edit template geometry they are associated with.
 
@@ -354,7 +357,7 @@ You can use the ArcGIS Pro Construction Tool template in Visual Studio to create
 
 See [Table Construction Tools](#table-construction-tools) for specifics about creating construction tools for tables. 
 
-See [Knowledge Graph Construction Tools](#knowledge-graph=construction-tools) for specifics about creating construction tools for Knowledge Graph entity and relates.  
+See [Knowledge Graph Construction Tools](#knowledge-graph-construction-tools) for specifics about creating construction tools for Knowledge Graph entity and relates.  
 
 Here is the default implementation of a construction tool provided by the Visual Studio template. 
 
@@ -418,13 +421,13 @@ Here is the default implementation of a construction tool provided by the Visual
   }
 ```
 
-#### Knowledge Graph Construction Tools ####
+#### Knowledge Graph Construction Tools 
 
 When the active view is a link chart, construction tools can be used to create Knowledge Graph entities and relates.  On a link chart, entities are displayed as points and relates are displayed as lines.  Use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool for entities or relates. Configure the `SketchType` property in the tool constructor to the correct geometry that you wish to sketch (rectangle, circle, polygon, point, line etc) and set the `categoryRefID` tag in the config.daml file for your tool to esri_editing_construction_knowledge_graph_entity or esri_editing_construction_knowledge_graph_relationship depending upon the type the tool is to be associated with.  
 
 See the [ProGuide Knowledge Graph Construction Tools](ProGuide-Knowledge-Graph-Construction-Tools) for samples of entity and relate tools for use in a link chart. 
 
-### Table Construction Tools ###
+### Table Construction Tools 
 
 Table Construction Tools are a special type of construction tool used to create rows in a standalone table.  By definition, a table does not have a geometry field, so a table construction tool by default does not sketch feedback on the map. It does however follow the tool pattern of being active or inactive and the construction tool pattern of being associated with a template type (specified by the categoryRefID attribute in the config.daml file).
 
@@ -513,11 +516,11 @@ The table construction tool will now operate like a feature construction tool (i
 
 The [TableConstructionTool](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/TableConstructionTool) sample provides examples of table construction tools including two that are sketching construction tools. 
 
-### Modules ###
+### Modules 
 
 Every add-in creates a module that you can add custom code to. In an editing context, this can be used to set up event listeners for editing or application events when the module loads, assuming AutoLoad is true in the module configuration. See the Events section in this topic for more information on working with events.
 
-### Enable and Disable Editing ###
+### Enable and Disable Editing 
 
 
 Editing in the application, starting at 2.6, can be enabled and disabled via the UI. For users this means _first_ checking on the "Enable and disable editing from the Edit tab" in the Session section of the Editing options on the Pro backstage.
@@ -532,11 +535,11 @@ The "Enable and disable editing from the Edit tab" checkbox in the UI correspond
 
 Custom editing tools and buttons that want to be enabled and disabled in concert with the Pro editing tools, in response to the editing status of the application, can use either the pre-existing `esri_editing_EditingPossibleCondition` condition or, for (map) tools, they can use the slightly more robust `esri_editing_EditingMapCondition` condition which additionally checks that a 2D map has been activated. If a user disables editing via the UI, Edit Operations in core tools and add-ins will *not* execute and return *false* (see "EditOperation" sub-section below).
 
-#### Enable and Disable Editing via the API ####
+#### Enable and Disable Editing via the API 
 
 By default, unless the user has explicitly checked the "Enable and disable editing" checkbox (or an add-in has disabled editing), editing in a project will always be enabled. Add-ins can check the editing enabled status within a given project via the [Project.Current.IsEditingEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29086.html) property. To enable or disable editing via the API, add-ins can call [Project.Current.SetIsEditingEnabledAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29085.html) with true or false respectively. 
 
-If Project.Current.SetIsEditingEnabledAsync is called with "true", editing is enabled and the editing UI will likewise be enabled. If Project.Current.SetIsEditingEnabledAsync is called with "false", any on-going editing is stopped and further editing is disabled. The editing UI is also disabled. Before add-ins can disable editing any pending edits must either be discarded or saved or the call to `Project.Current.SetIsEditingEnabledAsync(false)` will fail. Enabling and disabling editing via the API is shown in the following example:
+If `Project.Current.SetIsEditingEnabledAsync` is called with "true", editing is enabled and the editing UI will likewise be enabled. If `Project.Current.SetIsEditingEnabledAsync` is called with "false", any on-going editing is stopped and further editing is disabled. The editing UI is also disabled. Before add-ins can disable editing any pending edits must either be discarded or saved or the call to `Project.Current.SetIsEditingEnabledAsync(false)` will fail. Enabling and disabling editing via the API is shown in the following example:
 
 *Enable*
 ```cs
@@ -600,11 +603,11 @@ Prior to **2.6** developers can continue to use the `esri_editing_EditingPossibl
   }
 ```
 
-## Performing Edits in Pro ##
+## Performing Edits in Pro 
 
 The two preferred mechanisms for performing edits are the [EditOperation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9482.html) and [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) classes. EditOperations provide a coarse-grained API for creating and manipulating shapes and attributes whereas Inspector is a utility class more suited toward editing attributes of selected features.
 
-### Edit Operations ###
+### Edit Operations 
 
 Edit operations perform 3 key functions:
 
@@ -719,7 +722,7 @@ In the third example, a dictionary is being used to set attributes values for a 
 
 Refer to the [ProSnippets Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
-### Chaining Edit Operations ###
+### Chaining Edit Operations 
 
 In certain situations a given edit may be dependent on the results of a previous edit being committed yet you still want all the edits to be grouped as one undo-able entry on the undo/redo stack. For example you may wish to update the attributes of a feature before splitting it (so that both resulting split features have the same attribute value). You cannot queue the Modify and Split methods in the same EditOperation as the execution order of the operation is controlled internally and cannot be relied upon to be sequential. Thus you are restricted to calling these methods in two separate EditOperations. Calling two separate edit operations will add two separate "undo" items to the undo/redo stack (requiring two undo's to undo the feature create and/or two redo's to redo it). This is not your desired solution. Instead, by _chaining_ the second "Split" edit operation to the first, even though the two operations execute independently, only one undo operation is added to the undo/redo stack. Undo-ing or redo-ing the create feature and its attachment is accomplished with a single operation.  
 
@@ -772,7 +775,7 @@ The code snippet below illustrates this example of a chained edit linking the Mo
   });
 ```
 
-### RowTokens ###
+### RowTokens 
 
 In some situations, a placeholder is required to represent a row that will be made in the _future_ (i.e., at some point within the scope of the edit operation execute). This special placeholder is an [ArcGIS.Desktop.Editing.RowToken](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19317.html). The RowToken class encapsulates an ObjectID and a GlobalID property. 
 
@@ -805,7 +808,7 @@ Here's a code snippet showing the creation of a feature and adding an attachment
 
 A [ArcGIS.Desktop.Editing.RowHandle](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19603.html) represents either a real row (i.e. an existing feature) or can also represent a row that will be made in the future (i.e., at some point within the scope of the edit operation execute). To create a RowHandle for features to be created, use a RowToken returned from a Create operation. Utility Network Associations specifically use the RowHandle paradigm. 
 
-### Edit Operations and Utility Network Associations ###
+### Edit Operations and Utility Network Associations 
 
 In the Utility Network topology, features are related to each other through geometric coincidence (features co-located at the same physical x, y, z coordinates) or via association mechanisms. An association is used when features to be "associated" are not necessarily geometrically coincident. One feature can have many associations (e.g., a utility pole and a transformer, a vault and a switch or fuse, and so on). When creating features and associations, it may be desirable to create the features and their associations in a single transaction; the challenge here is the features must be created _before_ they can be associated.
 
@@ -842,7 +845,7 @@ In this example, a utility pole and a transformer are created and associated wit
 Refer to [Utility Network Associations](ProConcepts-Utility-Network#associations) for more detail.
 
 
-### Edit Operation ExecuteMode ###
+### Edit Operation ExecuteMode 
 
 As previously mentioned, the ordering of the EditOperation methods in your add-in code has no bearing on the order in which the edits are executed. Edits within an edit operation are executed in an arbitrary order determined by the ArcGIS Pro internal code. At 3.0, the [ExecuteMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76112.html) property was added to the EditOperation class to give additional flexibility. This property has two possible values; "Default" or "Sequential".  The first allows the execution of the EditOperation methods to occur in the default order (determined by the ArcGIS Pro editing code), the second ensures the methods are executed in sequential order; that is the order they are specified in your code. 
 
@@ -908,7 +911,7 @@ Here is the Modify and Split example (used previously in the Chaining Edit Opera
   });
 ```
 
-### Edit Operation Callback ###
+### Edit Operation Callback 
 
 There are certain instances where you need to perform edits that span both GIS and non-GIS data and the edits (GIS and non-GIS) must be applied (or undone) <u>within a single edit operation</u>. For example, you create a new parcel feature in the Geodatabase and need to insert a row into one or more assessor tables, or you modify an asset in the GIS (facility, customer, utility related) and need to propagate the change to related business tables (non-GIS). In these scenarios, you will need to perform your edits within an `EditOperation.Callback()` method, [topic 9494](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9494.html).
 
@@ -963,7 +966,7 @@ When deleting features within a callback, call invalidate _before_ the feature d
 
 ```
 
-#### Edit Operation Callback Abort ####
+#### Edit Operation Callback Abort 
 
 The `EditOperation.IEditContext` provides an [Abort](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9471.html)
 method that can be called within the edit operation callback to cancel the on-going transaction. After calling `EditOperation.IEditContext.Abort` your callback should exit.
@@ -997,12 +1000,12 @@ Any undo-able edits will be rolled back, and the edit operation result from Exec
   }
 ```
 
-### Layer Editability ###
+### Layer Editability 
 
 Edits can be attempted on all editable layers and standalone tables, i.e. _MapMembers_, determined by the [CanEditData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11385.html) property on [BasicFeatureLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11380.html), [StandAloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12247.html) and [IDisplayTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11268.html). This property is a combination of the editability of the data source (read/write), and the [IsEditable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7077.html) property of those classes which represents the check box state on the List by Editing view of the table of contents.
 
 
-## Feature Inspector and Working with Attributes ##
+## Feature Inspector and Working with Attributes 
 
 For updating attribute values of features, a convenient utility class called [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) class is provided. The basic pattern for using the inspector is: 
 
@@ -1108,50 +1111,7 @@ value = inspector["fieldName"].ToString();
 //}
 
 ```
-#### Editing Subtypes ####
-
-Subtype fields should be updated with the `Inspector.ChangeSubtype(int code, bool propogate)` method. Set the propagation parameter to true to ensure domain values on other fields are given default values to match the new subtype value. The subtype field can be referenced by name, if known, or via the [SubtypeAttribute](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9731.html) property on the inspector.
-
-In this example a _set_ of features for a specified subtype are all loaded into an inspector. Their subtype is changed to a new subtype:
- 
-
-```c#
-
-   var status = await QueuedTask.Run(() => 
-   {
-        var fcdef = roads.GetFeatureClass().GetDefinition();
-        //equivalent to "inspector.SubtypeAttribute.FieldName"
-        var subtypeField = fcdef.GetSubtypeField();
-
-        int code = fcdef.GetSubtypes().First(s => s.GetName().Equals("Backroad")).GetCode();
-        int new_code = fcdef.GetSubtypes().First(s => s.GetName().Equals("Country road")).GetCode();
-
-        //Select features with the current subtype code "code"
-        var qf = new QueryFilter {WhereClause = string.Format("{0} = {1}", subtypeField, code)};
-        var select = roads.Select(qf);
-
-        //Load them
-        var inspector = new Inspector();
-        inspector.Load(roads, select.GetObjectIDs());
-
-        //Change subtype for all features in the set
-        //Note: "propogate" param is set to true.
-        inspector.ChangeSubtype(new_code, true);
-
-        var op = new EditOperation();
-        op.Name = "Change Subtype";
-        op.Modify(inspector);
-        if (!op.IsEmpty)
-        {
-          var result = op.Execute();
-          return new Tuple<bool, string>(result, op.ErrorMessage); //Can also use op.IsSucceeded instead of result
-        }
-        else
-          return new Tuple<bool, string>(false, "Operation makes no changes to the database so if executed it will fail.");
-    });
-```
-
-#### Raster Fields ####
+#### Raster Fields
 
 Here's some examples for reading and writing raster fields using the Inspector. 
 
@@ -1218,7 +1178,7 @@ Use the following example if you wish to write a compressed image to a raster fi
 
 ```
 
-#### Blob Fields ####
+#### Blob Fields 
 
 The following code example illustrates how to read and write blob fields using the Inspector.
 
@@ -1256,8 +1216,50 @@ The following code example illustrates how to read and write blob fields using t
  
 ```
 
+#### Editing Subtypes 
 
-## Row Templates ##
+Subtype fields should be updated with the `Inspector.ChangeSubtype(int code, bool propogate)` method. Set the propagation parameter to true to ensure domain values on other fields are given default values to match the new subtype value. The subtype field can be referenced by name, if known, or via the [SubtypeAttribute](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9731.html) property on the inspector.
+
+In this example a _set_ of features for a specified subtype are all loaded into an inspector. Their subtype is changed to a new subtype:
+ 
+
+```c#
+
+   var status = await QueuedTask.Run(() => 
+   {
+        var fcdef = roads.GetFeatureClass().GetDefinition();
+        //equivalent to "inspector.SubtypeAttribute.FieldName"
+        var subtypeField = fcdef.GetSubtypeField();
+
+        int code = fcdef.GetSubtypes().First(s => s.GetName().Equals("Backroad")).GetCode();
+        int new_code = fcdef.GetSubtypes().First(s => s.GetName().Equals("Country road")).GetCode();
+
+        //Select features with the current subtype code "code"
+        var qf = new QueryFilter {WhereClause = string.Format("{0} = {1}", subtypeField, code)};
+        var select = roads.Select(qf);
+
+        //Load them
+        var inspector = new Inspector();
+        inspector.Load(roads, select.GetObjectIDs());
+
+        //Change subtype for all features in the set
+        //Note: "propogate" param is set to true.
+        inspector.ChangeSubtype(new_code, true);
+
+        var op = new EditOperation();
+        op.Name = "Change Subtype";
+        op.Modify(inspector);
+        if (!op.IsEmpty)
+        {
+          var result = op.Execute();
+          return new Tuple<bool, string>(result, op.ErrorMessage); //Can also use op.IsSucceeded instead of result
+        }
+        else
+          return new Tuple<bool, string>(false, "Operation makes no changes to the database so if executed it will fail.");
+    });
+```
+
+## Row Templates 
 
 Row templates are a central concept in the editing environment in ArcGIS Pro. Creating features and rows using the editor relies on the use of templates.
 
@@ -1265,7 +1267,7 @@ Map authors create and manage templates with the Manage Templates pane, accessed
 
 Every template is associated with a feature layer or a standalone table. Standalone tables are used to create and maintain non-spatial data in a database. Each feature layer or standalone table can have a number of templates that facilitate the creation of records in that layer or table. When that object is persisted, as a layer file or in a project, the templates are stored as part of that object's definition.
 
-### Accessing Templates ###
+### Accessing Templates 
 
 The following example shows how to access templates and set the current template in a feature layer:
 
@@ -1288,6 +1290,7 @@ QueuedTask.Run(() =>
   resTemplate.ActivateDefaultToolAsync();
 });
 ```
+Note: in 3.6 the new [EditingTemplate.ActivateAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33536.html) method will activate the template without changing the current tool. 
 
 The following example shows how to access templates in a standalone table:
 
@@ -1305,7 +1308,7 @@ QueuedTask.Run(() =>
 });
 ```
 
-### Creating and Modifying Templates ###
+### Creating and Modifying Templates 
 
 Row templates are automatically generated for editable layers and tables when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.  The [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73928.html) extension method facilitates template creation with a populated Inspector object. You can also easily assign the template name, description, tags, default tool and tool filter with the same call.
 
@@ -1405,7 +1408,7 @@ This example creates a new feature template using the extension method:
    //var newTableTemplate = table.CreateTemplate("New table template", "description", insp, tags: tags);
 ```
 
-### Removing Templates ###
+### Removing Templates 
 
 Templates can be removed from a layer or table by removing them from the list of templates on the corresponding layer or table definition. The definition is then set back on the layer/table.
 
@@ -1430,7 +1433,14 @@ QueuedTask.Run(() =>
 });
 ```
 
-### Active Template Changed Event ###
+### Activating a Template 
+There are a number of different ways of activating a template once it has been found. You can use
+- [ActivateDefaultToolAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9922.html) - Activates the template and the default construction tool associated with the template.
+- [ActivateLastSelectedToolAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9924.html) - Activates the template and the last selected construction tool. 
+- [ActivateToolAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9925.html) - Activates the template and the specified construction tool 
+- [ActivateAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33536.html) - Activates the template <u>without</u> changing the current tool.   This method is new at the 3.6 release. 
+
+### Active Template Changed Event 
 Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEvent` to be notified when the active template is activated or deactivated.
 
 The `ActiveTemplateChangedEventArgs` event argument contains the incomming template and view (the template being activated and which view it is in), and the outgoing template and view (the template being deactivated and the view it is in). Note that the incoming and outgoing templates may be null when changing views that do not support templates such as the catalog, model builder and layout views.
@@ -1453,18 +1463,18 @@ private async void OnActiveTemplateChanged(ActiveTemplateChangedEventArgs obj)
 }
 ```
 
-## Annotation Feature Editing ##
+## Annotation Feature Editing 
 
 Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.  See the [Annotation Editing Concepts](ProConcepts-Editing-Annotation) document for specifics about editing annotation. 
 
-## Dimension Feature Editing ##
+## Dimension Feature Editing 
 
 Dimension features are also a little different from standard geodatabase features. As with annotation editing it is important to keep these differences in mind when developing custom dimension editing tools. See the [Dimension Editing Concepts](ProConcepts-Editing-Dimensions) document for specifics about editing dimensions.
 
-## Knowledge Graph Feature Editing ##
+## Knowledge Graph Feature Editing 
 See the [Knowledge Graph Concepts](ProConcepts-Knowledge-Graph) document and the section on [Knowledge Graph Editing](ProConcepts-Knowledge-Graph#knowledgegraph-editing) for specifics about Knowledge Graph and editing. 
 
-## Snapping ##
+## Snapping 
 
 Within ArcGIS Pro you can toggle snapping, set the application snap modes (point, edge, vertex, and so on) and other environment options such as snapping tolerance through the snapping drop-down menu and settings dialog from the Snapping group on the Edit tab. Additionally, you can control what layers to snap to through the List by Snapping view in the Contents pane. The snapping API reflects these UI options.
 
@@ -1525,7 +1535,7 @@ The following example shows setting some general snapping options along with set
   }
 ```
 
-### Layer Snap Modes ###
+### Layer Snap Modes 
 
 Finer snapping control can be achieved using layer snap modes. For example, to only snap to the vertices of a layer of interest and not the vertices of others, the application vertex Snap Mode and the layer of interest vertex Snap Mode should be set True while the other layer’s vertex Snap Modes would be set False. Note that toggling an individual layer’s snap mode will only have an effect when sketching in the application if the corresponding application Snap Mode is True.
 
@@ -1626,7 +1636,7 @@ Here is a combined example illustrating how to snap to only the vertices of a pa
 
 ```
 
-### Snapping in Tools ###
+### Snapping in Tools 
 
 As mentioned previously, to use the snapping environment in a custom MapTool, set the tool's [UseSnapping](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10040.html) property to true (usually in the constructor). The snapping environment can be changed at any time during the sketch as required.
 
@@ -1641,7 +1651,7 @@ internal class MyCustomTool1 : MapTool {
 
 ```
 
-### Snap Results ###
+### Snap Results 
 
 You can determine what features the sketch has snapped to in your custom tools through the map tool property `SnappingResults`. This returns a readonly list of `SnapResult` for each vertex in the current sketch. For those vertices that have snapped to a feature or the grid, SnapResult contains the layer, feature OID, SnapType (vertex, edge, end etc) and the snap location. For those vertices that have not snapped in the sketch, SnapResult contains null for the layer, -1 for the feature OID and the SnapType type is None.
 If the sketch has snapped to the editing grid, SnapResult contains null for the layer, the SnapType is Grid, the OID denotes the grid feature: 0 for a grid line, 1 for a grid intersection and 2 for grid inference.
@@ -1674,9 +1684,9 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 }
 ```
 
-## Edit Operations and Long and Short Transactions ##
+## Edit Operations and Long and Short Transactions 
 
-By way of recap, long transactions support an underlying edit session whereas short transactions do not*. An edit session supports save, discard, undo, and redo. Both long and short transactions do support canceling edits in-progress (though to varying degrees depending on the underlying workspace type). By default, any given edit operation allows datasets with short and long transaction semantics to be _mixed_ within the same execute of an edit operation. The transaction semantics of an EditOperation can be inspected at runtime via its `EditOperation.EditOperationType` property, [topic 9568](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9568.html). It has three possible values:
+By way of recap, long transactions support an underlying edit session whereas short transactions do not*. An edit session supports save, discard, undo, and redo. Both long and short transactions do support canceling edits in-progress (though to varying degrees depending on the underlying workspace type). By default, any given edit operation allows datasets with short and long transaction semantics to be _mixed_ within the same execute of an edit operation. The transaction semantics of an EditOperation can be inspected at runtime via its [EditOperation.EditOperationType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9568.html) property. It has three possible values:
 
  * Null. This is the default. Mixing short and long semantics is ok.
  * Long. No mixing. All datasets in the edit operation must support long transaction semantics
@@ -1692,9 +1702,9 @@ If you are mixing versioned and non-versioned data from the **same _datastore_**
 
 Note: In ArcGIS Pro **2.5** non-versioned feature services support an edit session with undo and redo capabilities. However, the `EditOperationType` still requires `Short` (rather than `Long`).
 
-### EditOperationType ###
+### EditOperationType 
 
-Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying `ArcGIS.Core.Data.GeodatabaseType`, [topic 6821](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6821.html), and `ArcGIS.Core.Data.RegistrationType`, [topic 6822](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). Consult the [DatasetCompatibility](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/DatasetCompatibility) sample for an example implementation.
+Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying [ArcGIS.Core.Data.GeodatabaseType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6821.html), and [ArcGIS.Core.Data.RegistrationType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). Consult the [DatasetCompatibility](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/DatasetCompatibility) sample for an example implementation.
 
 Use the following tables to reference the participating EditOperationType for a given dataset and its characteristics with respect to Cancel Edit, Undo/Redo, Save/Discard:
 
@@ -1771,13 +1781,107 @@ For SQLite, if the extension is “.sqlite” or “.gpkg” (geopackage), then 
 
 `PluginDatastore` is a new type introduced at Pro 2.3. Plugin data stores are **read-only**. They do not have a corresponding GeodatabaseType or EditOperationType.
 
-### Edit Sessions ###
+## Edit Sessions 
 
-Unlike in ArcObjects where an edit session is explicitly started on the underlying datastore, in Pro, the Editor manages all active edit sessions for you. Edit sessions are maintained for all datasets with LONG EditOperationType semantics (see above). The first edit performed (on a given dataset) will start an edit session (on _that_ datastore). The edit session will be maintained until the edits are saved or discarded. Once an edit session is closed, the OperationManager's Undo/Redo stack is cleared.
+Unlike in ArcObjects where an edit session is explicitly started on the underlying datastore, in Pro, the default behavior of the Editor is to manage all active edit sessions for you. Edit sessions are maintained for all datasets with LONG EditOperationType semantics (see above). The first edit performed (on a given dataset) will start an edit session (on _that_ datastore). The edit session will be maintained until the edits are saved or discarded. Once an edit session is closed, the OperationManager's Undo/Redo stack is cleared.
 
 For datasets with SHORT EditOperationType semantics, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack and calling Save or Discard is, essentially, a no-op.
 
-#### Save and Discard Edits ####
+### Single Workspace Editing 
+If the application has "Enable and disable editing from the Edit tab" enabled in the backstage Editing options (see [Enable and Disable Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#enable-and-disable-editing)), then users have the additional option of defining the type of edit session that will be used by the application; either multiple workspace editing or single workspace editing.  Single workspace edit sessions are as they sound.  When users enable editing (by clicking the "Toggle editing on/off" button to on), they must specify the single workspace that will be edited.  The application commences an edit session on that workspace and only data within that workspace will be available to edit.  All other data within your project that belongs to different workspaces will be read-only. If a user wishes to edit data from a different workspace, then any edits within the existing single workspace edit session must be saved or discarded, the edit session stopped (by clicking the "Toggle editing on/off" button to off) and a new edit session started on the different workspace. 
+
+Developers can use the `SetSingleEditWorkspaceAsync` extension method to specify a single workspace to edit.  The [EditingOptions.EnableEditingFromEditTab](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73563.html) and 
+[EditingOptions.IsSingleWorkspaceEditSession](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33506.html) must both be true for this API method to succeed. If either of these application options are false, then the `SetSingleEditWorkspaceAsync` method will throw an InvalidOperationException. 
+
+There are a number of different ways to call the `SetSingleEditWorkspaceAsync` method.  The simplest is to start a single workspace edit session using a specific MapMember within a Map.  Here is an example
+
+```c#
+  // ApplicationOptions.EditingOptions.EnableEditingFromEditTab is true
+  // ApplicationOptions.EditingOptions.IsSingleWorkspaceEditSession is true
+
+  // find a layer
+  var mm = MapView.Active.Map.GetLayersAsFlattenedList().FirstOrDefault(l => l.Name == "Roads");
+  if (mm == null)
+    return;
+
+  var project = Project.Current;
+  var success = await project.SetSingleEditWorkspaceAsync(mm);
+
+  // if success = true then an edit session was started
+  // and project.IsEditingEnabled will be true
+```
+
+Before starting an edit session, developers should also check to ensure that a different edit session is not already open, or that edits exist which first must be saved or discarded. If either of these conditions exist when SetSingleEditWorkspaceAsync is called, an InvalidOperationException is thrown.  Here is a more complete example illustrating how to start a single workspace edit session. 
+
+```c#
+  // ApplicationOptions.EditingOptions.EnableEditingFromEditTab is true
+  // ApplicationOptions.EditingOptions.IsSingleWorkspaceEditSession is true
+
+  var project = Project.Current;
+
+  // check if already editing
+  if (project.IsEditingEnabled)
+  {
+     // save or discard any edits
+     if (project.HasEdits) 
+     {
+       var res = MessageBox.Show("Save edits?", "Save Edits?", System.Windows.MessageBoxButton.YesNoCancel);
+       if (res == System.Windows.MessageBoxResult.Cancel)
+         return;
+       else if (res == System.Windows.MessageBoxResult.No)
+         await project.DiscardEditsAsync();
+       else
+         await project.SaveEditsAsync();
+     } 
+     // close the edit session
+     await project.SetIsEditingEnabledAsync(false);
+  }
+
+  // find a layer
+  var mm = MapView.Active.Map.GetLayersAsFlattenedList().FirstOrDefault(l => l.Name == "Roads");
+  if (mm == null)
+    return;
+
+  // start the edit session on the workspace attached to the layer
+  var success = await project.SetSingleEditWorkspaceAsync(mm);
+
+  // if success = true then an edit session was started
+  // and project.IsEditingEnabled will be true
+```
+
+You can also start an edit session on a single workspace by using the [SetSingleEditWorkspaceAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33529.html) that takes an `ArcGIS.Core.Data.Datastore`. It is recommended that you use this method when the workspace to be edited is a file geodatabase, a mobile geodatabase or other non-enterprise geodatabases where there is no ambiguity regarding the versioned or non-versioned state of the datastore.  For enterprise geodatabases and specifically those instances where you need to be explicit regarding the versioned or non-versioned state of the datasets you wish to edit you should use this [SetSingleEditWorkspaceAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33530.html) method. This particular overload uses a [DatastoreConfiguration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33509.html) to provide the [VersionState](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33513.html) information that is required to ensure that an edit session can be determined with no ambiguity. 
+
+Here is an example illustrating how to start an edit session on an enterprise geodatabase that is a mixture of versioned and non-versioned datasets. 
+
+```c#
+
+  // setup the configuration to edit the data registered as versioned in the egdb
+  var datastoreConfig = new DatastoreConfiguration(egdb, VersionState.Versioned);
+
+  var project = Project.Current;
+
+  // start the edit session on the workspace
+  var v_success = await project.SetSingleEditWorkspaceAsync(datastoreConfig);
+
+  // OR 
+
+  // setup the configuration to edit the data that is not registered as versioned
+  var nonVersionedDatastoreConfig = new DatastoreConfiguration(egdb, VersionState.NonVersioned);
+  // start the edit session on the workspace
+  var nv_success = await project.SetSingleEditWorkspaceAsync(nonVersionedDatastoreConfig);
+```
+
+If the enterprise geodatabase has a mixture of versioned and non-versioned datasets, specifying a VersionState of `VersionState.NonApplicable` does not give the system enough information to start the edit session and the SetSingleEditWorkspaceAsync method will return false.
+
+Once the edit session has been started, use the EditOperation and/or Inspector objects to perform the required edits.  Any edits that involve datasets which are not within the single edit workspace will fail.  Once all edits have been executed, save the edits and then close the edit session using the `SetIsEditingEnabledAsync` method passing a value of false.
+
+
+### Checking for Unsaved Edits 
+
+[Project.Current.HasEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, HasEdits will be true if there are edits to data in any of the datasources participating in the edit session.  The datastores that have pending edits can be retrieved from the current project via [Project.Current.EditedDatastores](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20358.html). In Pro 2.x, Project.Current.EditedDatastores will return an array that is a newly constructed copy of the datastores, so any edits to the array doesn't make a change in the actual datastores. In Pro 3.0, it returns an IReadOnlyList of the datastores. Additionally, any datastore can be queried individually to determine if it has pending edits via its [HasEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14518.html) property. Datastores with SHORT semantics will always return **false** (for HasEdits) because their edits are never pending and are saved immediately after each edit has completed. For file geodatabase datastores, within the first edit operation, the HasEdits method will return false until the edit operation is complete.
+
+
+### Save and Discard Edits 
 
 For those datasets participating in an edit session, edits can be saved or discarded using methods available on the Project instance object. These methods are awaitable and do not block the UI:
 
@@ -1801,11 +1905,7 @@ Edits can be undone or redone via the `OperationManager` class. To access the op
 
 MapViews with the same underlying map or scene always share the operation manager. Access `MapView.Active.Map.OperationManager` to get the operation manager instance associated with the currently active view. This is important if your edit code is executing as part of a MapTool or other component that always works on data in whichever map or scene is active.
 
-#### Checking for Unsaved Edits ####
-
-[Project.Current.HasEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, HasEdits will be true if there are edits to data in any of the datasources (participating in an edit session).  The datastores that have pending edits can be retrieved from the current project via [Project.Current.EditedDatastores](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20358.html). In Pro 2.x, Project.Current.EditedDatastores will return an array that is a newly constructed copy of the datastores, so any edits to the array doesn't make a change in the actual datastores. In Pro 3.0, it returns an IReadOnlyList of the datastores. Additionally, any datastore can be queried individually to determine if it has pending edits via its [HasEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14518.html) property. Datastores with SHORT semantics will always return **false** (for HasEdits) because their edits are never pending and are saved immediately after each edit has completed. For file geodatabase datastores, within the first edit operation, the HasEdits method will return false until the edit operation is complete.
-
-## Edit Events ##
+## Edit Events 
 
 The editing assembly provides events to listen for changes to objects at the row level and for the progress and execution of an edit operation. The specific events in the `ArcGIS.Desktop.Editing.Events` namespace are as follows:
 
@@ -1816,19 +1916,19 @@ The editing assembly provides events to listen for changes to objects at the row
 * [RowChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9808.html)—Raised when a row is modified 
 * [RowDeletedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9831.html)—Raised when a row is deleted 
 
-### EditStartedEvent ###
+### EditStartedEvent 
 
 Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.EditStartedEvent` to be notified when any EditOperation is starting to execute. The `EditStartedEventArgs` event argument passes the currently executing `EditOperation`. This event can not be canceled.
 
 Additional EditOperation's should not be created within this event, nor should the EditOperation in the EditStartedEventArgs be executed.
 
-### EditCompletingEvent ###
+### EditCompletingEvent 
 
 Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.EditCompletingEvent` to be notified when any EditOperation is completing execution. The `EditCompletingEventArgs` event argument passes the currently executing `EditOperation` for which additional edits can be queued for execution. This event, and by association the EditOperation, can be canceled via the `EditCompletingEventArgs.CancelEdit` method.
 
 Additional EditOperation's should not be created within this event, nor should the EditOperation in the EditCompletingEventArgs be executed.
 
-### EditCompletedEvent ###
+### EditCompletedEvent 
 
 Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.EditCompletedEvent` to be notified when:
  1. Any create, modify, and delete has completed (e.g. after an `EditOperation.Execute` or `EditOperation.ExecuteAsync`)
@@ -1881,7 +1981,7 @@ In the case where features are created, modified, or deleted (whether directly o
 
 ```
 
-### Row Events ###
+### Row Events 
 
 In ArcGIS Pro, subscription to the row events is on a per-dataset basis. To listen to `RowCreatedEvent`, `RowChangedEvent`, and `RowDeletedEvent`, you subscribe by calling the static Subscribe on the event and passing in the Table or FeatureClass for which you want to receive row level events. Use the row events to:
 
@@ -1917,9 +2017,11 @@ The following snippet subscribes to the RowCreatedEvent, RowChangedEvent for the
   });
 ```
 
-A [RowChangedEventArgs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9815.html) is passed in as an argument to your row event handler. There are two important properties on the RowChangedEventArgs object; the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9823.html) property that is the row being created, modified, or deleted, and the [Operation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18268.html) property which is the EditOperation object that is currently being executed. You can query the Row using `Row.HasValueChanged` to determine which values have changed. 
+A [RowChangedEventArgs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9815.html) is passed in as an argument to your row event handler. There are two important properties on the RowChangedEventArgs object; the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9823.html) property that is the row being created, modified, or deleted, and the [Operation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18268.html) property which is the EditOperation object that is currently being executed*. You can query the Row using `Row.HasValueChanged` to determine which values have changed. 
 
 Because the events are published _during_ the execution of the edit operation, you can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9820.html) method. Canceling within a row event will cancel the entire transaction (and the edit operation Execute will return false) rolling back all undo-able edits to that point. 
+
+&#42;In actual fact, the `rowArgs.Operation` property is a _chained_ operation to the currently executing edit operation but is _not_ the executing operation itself. This protects the addin (and Pro) from any unforseen errors caused by row event handlers continuing to re-execute the current, ongoing, parent operation. Changes made in the row event handlers via the args.Operation, because it is a chained operation, will be "joined" alongside the edits made in the parent operation into a single entry in the Pro UI undo/redo stack. Thus, to the user, edits made in the row event handler will be indistinguishable from those made in the parent operation and will all appear to be part of a single operation. Note: any callbacks set on the args.Operation via `args.Operation.SetOnComplete(callback)` will only be invoked if the args.Operation is executed.
 
 In the following example, any changes to the "POLICE_DISTRICT" field are validated. If the "POLICE_DISTRICT" value fails validation, the edit operation is canceled.
 
@@ -2127,7 +2229,7 @@ Row events fire from the main CIM thread when the row is modified on the main CI
 
 At ArcGIS Pro 3.4, we included events on relationship classes.  That is if a row participates in a relationship (as either the origin or destination feature), then an OnRowChanged event will fire (for both the origin and destination features) when the relationship detects a change. An example of this is if a new relationship row is added to a dataset, or if a relationship row is removed (by nulling a foreign key).  As a result you may see additional OnRowChanged events fire when datasets participate in relationships when performing editing operations.  This will include scenarios working with feature linked annotation (which are modelled in the geodatabase with a relationship class). 
 
-## Sketch Events
+### Sketch Events
 
 As of 2.7, the ArcGIS Pro API supports several events for notifications of edit sketch changes, including:
 
@@ -2217,7 +2319,7 @@ The SketchCompletedEvent fires after the sketch has been completed ("finished") 
  });
 ```
 
-## Sketch Feedback and Sketch Symbology ##
+## Sketch Feedback and Sketch Symbology 
 
 The MapTool sketch feedback consists of vertices and segments. A vertex can be fixed or it can be the active or current vertex.  The default symbology for a fixed vertex is a hollow green square; whereas the default symbology for the current vertex is a hollow red square.  Similarly, segments are either fixed or the active / current segment.  There is no difference in the symbology between fixed or current segments; all sketch segments have the default symbology of a black dash-dot line; commonly referred to as the ant-trail. All vertices and segments whether they are fixed or current comprise the sketch feedback. The following displays the default sketch feedback showing the vertex and segment symbols. 
 
@@ -2281,7 +2383,7 @@ Symbology set via these methods override the default symbology defined in the ap
 
 ![Modified Segment Sketch feedback](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchSymbol_SegmentOptions.png)
 
-A sample tool modifying sketch feedback can be found at [CustomToolSketchSymbology](../../arcgis-pro-sdk-community-samples/tree/master/Editing/CustomToolSketchSymbology).
+A sample tool modifying sketch feedback can be found at [CustomToolSketchSymbology](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/CustomToolSketchSymbology).
 
 Of course, you can customize both the SketchSegment and the sketch feedback options at the same time.  Here's a combined example along with the output. You can see the red SketchSegment overlaid with the blue sketch feedback segment options.  The vertices are the cyan circle from the SketchSegment overlaid with the default red and green hollow squares of the sketch feedback vertex options. 
 
@@ -2769,7 +2871,7 @@ The SketchLayer property in the associated (dockpane) view model is defined as:
 
 ![geometryControlSketch](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
 
-Two new properties are available in the ArcGIS Pro 3.5 release.  The [ShowSelectionTab](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31877.html) property indicates whether the Selected Vertices tab is displayed.  The default value of this property is false meaning that the tab is not displayed.  When the `ShowSelectionTab` property is true, the [ViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31878.html) property  allows you to programmatically set the active tab. 
+Two new properties are available in the ArcGIS Pro 3.5 release.  The [ShowSelectionTab](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31875.html) property indicates whether the Selected Vertices tab is displayed.  The default value of this property is false meaning that the tab is not displayed.  When the `ShowSelectionTab` property is true, the [ViewMode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31876.html) property  allows you to programmatically set the active tab. 
 
 Here is sample xaml and view model code defining these properties.
 
@@ -2805,7 +2907,7 @@ The Geometry control displaying the Selected Vertices tab and the associated sel
 ![Selection Tab](https://github.com/user-attachments/assets/3d5fc7f1-623b-4c54-b772-069131e03862)
 
 
-A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
+A sample using the Geometry control can be found at [GeometryControl](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
 
 
 ### Inspector Grid
@@ -2917,9 +3019,9 @@ Here is some sample code for how to achieve this.
 
 ![InspectorEmbeddableControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/InspectorEmbeddableControl.png "Inspector Grid")
 
-A more complete sample using the Inspector as an embeddable control within a MapTool can be found at [InspectorTool](../../arcgis-pro-sdk-community-samples/tree/master/Editing/InspectorTool).
+A more complete sample using the Inspector as an embeddable control within a MapTool can be found at [InspectorTool](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/InspectorTool).
 
-#### Inspector Provider ####
+#### Inspector Provider 
 
 From ArcGIS Pro 3.1 onwards, you can use the [InspectorProvider](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10294.html) to create a more customized version of the inspector grid. The `InspectorProvider` allows you to decide which fields are displayed, editable and highlighted, what order fields are displayed in, along with providing custom validation and overriding field name display. 
 
@@ -3044,96 +3146,105 @@ Editing options corresponding to the editing options on the Pro options UI are a
 //Gets and sets the application editing options.
 public class EditingOptions
 {
-  // Gets and sets whether the dialog to confirm deletes is displayed.
-  public bool ShowDeleteDialog { get; set; }
-  // Gets and sets the sketch behavior on a touch pad (click + drag vs click-drag-click)
-  public bool DragSketch { get; set; }
-  // Gets and sets whether dynamic constraints are displayed in the map
-  public bool ShowDynamicConstraints { get; set; }
-  // Gets and sets whether Deflection is the default direction constraint. Set to
-  // false for Absolute to be the default direction constraint.
-  public bool IsDeflectionDefaultDirectionConstraint { get; set; }
-  // Gets and sets whether Direction is the default constraint for input mode. Set
-  // to false for Distance to be the default constraint for input mode.
-  public bool IsDirectionDefaultInputConstraint { get; set; }
-  // Gets and sets whether the editing toolbar is visible.
-  public bool ShowEditingToolbar { get; set; }
-  //Gets and sets the editing toolbar position.
-  public ToolbarPosition ToolbarPosition { get; set; }
-  // Gets and sets the editing toolbar size.
-  public ToolbarSize ToolbarSize { get; set; }
-  // Gets and sets whether the Escape key is enabled as a shortcut to cancel the 
-  // active tool in Stereo maps.
-  public bool EnableStereoEscape { get; set; }
-  // Gets and sets whether the editing toolbar is magnified.
-  public bool MagnifyToolbar { get; set; }
-  // Gets and sets whether edits are to be automatically saved.
-  public bool AutomaticallySaveEdits { get; set; }
-  // Gets and sets whether edits are to be saved by time or operation when 
-  // ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true.
-  public bool AutoSaveByTime { get; set; }
-  // Gets and sets the time interval (in minutes) after which edits will be saved
-  // if ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits is true and 
-  // ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is true.
-  public int SaveEditsInterval { get; set; }
-  // Gets and sets the number of operations after which edits will be saved if 
-  // ArcGIS.Desktop.Core.EditingOptions.AutomaticallySaveEdits
-  // is true and ArcGIS.Desktop.Core.EditingOptions.AutoSaveByTime is false.
-  public int SaveEditsOperations { get; set; }
-  // Gets and sets whether edits are saved when saving project.
-  public bool SaveEditsOnProjectSave { get; set; }
-  // Gets and sets whether the dialog to confirm save edits is displayed.
-  public bool ShowSaveEditsDialog { get; set; }
-  // Gets and sets whether the dialog to confirm discard edits is displayed.
-  public bool ShowDiscardEditsDialog { get; set; }
-  // Gets and sets whether editing can be enabled and disabled from the Edit tab.
-  public bool EnableEditingFromEditTab { get; set; }
-  // Gets and sets whether the active editing tool is deactivated when saving or 
-  // discarding edits.
-  public bool DeactivateToolOnSaveOrDiscard { get; set; }
-  // Gets and sets whether newly added layers are editable by default.
-  public bool NewLayersEditable { get; set; }
-  // Gets and sets whether double-click is enabled as a shortcut for Finish when 
-  // sketching.
-  public bool FinishSketchOnDoubleClick { get; set; }
-  // Gets and sets whether vertex editing is allowed while sketching.
-  public bool AllowVertexEditingWhileSketching { get; set; }
-  // Gets and sets whether a warning is displayed when subtypes are changed.
-  public bool WarnOnSubtypeChange { get; set; }
-  // Gets and sets whether default values are initialized on a subtype change.
-  public bool InitializeDefaultValuesOnSubtypeChange { get; set; }
-  // Gets and sets the uncommitted attribute edits setting.
-  public UncommitedEditMode UncommitedAttributeEdits { get; set; }
-  // Gets and sets whether attribute validation is enforced.
-  public bool EnforceAttributeValidation { get; set; }
-  // Gets and sets whether topology is stretched proportionately when moving a 
-  // topology element.
-  public bool StretchTopology { get; set; }
-  // Gets and sets the uncommitted geometry edits setting.
-  public UncommitedEditMode UncommitedGeometryEdits { get; set; }
-  // Gets and sets if Move tool is to be activated after all paste operations.
-  public bool ActivateMoveAfterPaste { get; set; }
-  // Gets and sets whether feature symbology is displayed in the sketch.
-  public bool ShowFeatureSketchSymbology { get; set; }
-  // Gets and sets whether geometry is stretched proportionately when moving a vertex.
-  public bool StretchGeometry { get; set; }
-
+    /// Gets and sets whether attribute validation is enforced.
+    public bool EnforceAttributeValidation { get; set; }
+    /// Gets and sets whether attribute edits are automatically applied.
+    public bool AutoApplyAttributeEdits{ get; set; }
+    /// Gets and sets whether the layer should be highlighted in the attributes window selection view when the selection changes.
+    public bool HighlightLayerOnSelectionChange { get; set; }
+    /// Gets and sets whether a warning is displayed when subtypes are changed.
+    public bool WarnOnSubtypeChange { get; set; }
+    /// Gets and sets whether default values are initialized on a subtype change. 
+    public bool InitializeDefaultValuesOnSubtypeChange { get; set; }
+    /// Gets and sets the uncommitted attribute edits setting. 
+    public UncommitedEditMode UncommitedAttributeEdits { get; set; }
+    /// Gets and sets whether the merge tool merges z-aware polygons
+    /// when they overlap.
+    public bool AllowMergeToCreateNonPlanarPolygons { get; set; }
+    /// Gets and sets whether geometry is stretched proportionately when moving a vertex.
+    public bool StretchGeometry { get; set; }
+    /// Gets and sets whether topology is stretched proportionately when moving a topology element.
+    public bool StretchTopology { get; set; }
+    /// Gets and sets the uncommitted geometry edits setting. 
+    public UncommitedEditMode UncommitedGeometryEdits{ get; set; }
+    /// Gets and sets if Move tool is to be activated after all paste operations.
+    public bool ActivateMoveAfterPaste { get; set; }
+    /// Gets and sets whether feature symbology is displayed in the sketch.
+    public bool ShowFeatureSketchSymbology { get; set; }
+    /// Gets and sets whether double-click is enabled as a shortcut for Finish when sketching.
+    public bool FinishSketchOnDoubleClick { get; set; }
+    /// Gets and sets whether vertex editing is allowed while sketching. 
+    public bool AllowVertexEditingWhileSketching { get; set; }
+    /// Gets and sets whether the dialog to confirm deletes is displayed.
+    public bool ShowDeleteDialog { get; set; }
+    /// Gets and sets whether the Escape key is enabled as a shortcut to cancel the active tool in Stereo maps.
+    public bool EnableStereoEscape { get; set; }
+    /// Gets and sets the sketch behavior on a touch pad (click + drag vs click-drag-click)
+    public bool DragSketch { get; set; }
+    /// Gets the list of tools that are registered as possible fallback tools. 
+    public IReadOnlyList<string> GetFallbackTools() => SettingsHelper.EditingSettings.FallbackTools;
+    /// Gets the default fallback tool.  This is the "esri_mapping_exploreTool".
+    public string DefaultFallbackTool { get; }
+    /// Gets and sets the current fallback tool.  This tool will be activated when an editing tool is deactivated.
+    public string FallbackTool  { get; set; }
+    /// Gets and sets whether dynamic constraints are displayed in the map
+    public bool ShowDynamicConstraints { get; set; }
+    /// Gets and sets whether Deflection is the default direction constraint.  Set to false for Absolute to be the default direction constraint. 
+    public bool IsDeflectionDefaultDirectionConstraint { get; set; }
+    ///  Gets and sets whether Direction is the default constraint for input mode.  
+    /// Set to false for Distance to be the default constraint for input mode.
+    public bool IsDirectionDefaultInputConstraint { get; set; }
+    /// Gets and sets whether geometric constraints are displayed when drawing. 
+    public bool ShowGeometricConstraints { get; set; }
+    /// Gets and sets whether the editing toolbar is visible.
+    public bool ShowEditingToolbar { get; set; }
+    /// Gets and sets the editing toolbar position.
+    public ToolbarPosition ToolbarPosition  { get; set; }
+    /// Gets and sets the editing toolbar size. 
+    public ToolbarSize ToolbarSize { get; set; }
+    /// Gets and sets whether the editing toolbar is magnified.
+    public bool MagnifyToolbar { get; set; }
+    /// Gets and sets whether editing can be enabled and disabled from the Edit tab.
+    public bool EnableEditingFromEditTab { get; set; }
+    /// Gets and sets whether only data from a single workspace can be edited within an edit session.
+    /// Specify the workspace to be edited using the 
+    public bool IsSingleWorkspaceEditSession { get; set; }
+    /// Gets and sets whether edits are to be automatically saved. 
+    public bool AutomaticallySaveEdits { get; set; }
+    /// Gets and sets whether edits are to be saved by time or operation when <see cref="AutomaticallySaveEdits"/> is true.
+    public bool AutoSaveByTime { get; set; }
+    /// Gets and sets the time interval (in minutes) after which edits will be saved if 
+    /// <see cref="AutomaticallySaveEdits"/> is true and <see cref="AutoSaveByTime"/> is true.
+    public int SaveEditsInterval { get; set; }
+    /// Gets and sets the number of operations after which edits will be saved if 
+    /// <see cref="AutomaticallySaveEdits"/> is true and <see cref="AutoSaveByTime"/> is false.
+    public int SaveEditsOperations { get; set; }
+    /// Gets and sets whether edits are saved when saving project.
+    public bool SaveEditsOnProjectSave  { get; set; }
+    /// Gets and sets whether the dialog to confirm save edits is displayed.
+    public bool ShowSaveEditsDialog { get; set; }
+    /// Gets and sets whether the dialog to confirm discard edits is displayed.
+    public bool ShowDiscardEditsDialog { get; set; }
+    /// Gets and sets whether the active editing tool is deactivated when saving or discarding edits.
+    public bool DeactivateToolOnSaveOrDiscard { get; set; }
+    /// Gets and sets whether newly added layers are editable by default.
+    public bool NewLayersEditable { get; set; }
 
   // Gets and sets whether feature linked annotation automatically follows 
   // linked line features.
-  public bool AutomaticallyFollowLinkedLineFeatures
+  public bool AutomaticallyFollowLinkedLineFeatures  { get; set; }
   // Gets and sets whether feature linked annotation automatically follows 
   // linked polygon features.
-  public bool AutomaticallyFollowLinkedPolygonFeatures
+  public bool AutomaticallyFollowLinkedPolygonFeatures  { get; set; }
   // Gets and sets whether feature linked annotation uses placement properties 
   // defined in the annotation class.
-  public bool UseAnnotationPlacementProperties
+  public bool UseAnnotationPlacementProperties  { get; set; }
   // Gets and sets the feature linked annotation follow mode. This describes 
   // how new annotation aligns to the line or boundary feature it is following.
-  public AnnotationFollowMode AnnotationFollowMode
+  public AnnotationFollowMode AnnotationFollowMode  { get; set; }
   // Gets and sets the feature linked annotation placement mode for new annotation 
   // relative to the direction of the line or boundary feature it is following.
-  public AnnotationPlacementMode AnnotationPlacementMode
+  public AnnotationPlacementMode AnnotationPlacementMode  { get; set; }
 
 
   // Determines if the segment sketch symbol can be set.
@@ -3210,6 +3321,49 @@ Example:
   options.DeactivateToolOnSaveOrDiscard = !options.DeactivateToolOnSaveOrDiscard;
   options.NewLayersEditable = !options.NewLayersEditable;
 
+```
+
+### Fallback Tools
+
+The Editing module has a concept of a fallback tool.  This is the tool that will be activated when an editing tool is deactivated; via an Escape key press for example. The internal Editing code provides the Explore tool and the Select tool as the two initial tools available for this behavior.  
+
+You can add additional tools to this list within your add-in's daml. They can be other Esri tools or your own custom tools.  The daml modifications are required to be within an `UpdateModule` section; updating the editing module and specifically the `esri_editing_DefaultTools` menu.  Here is an example of adding a custom tool to the fallback default tool category. As with all daml code, use the refID attribute to reference the damlID of a particular tool; in this case a custom tool.
+
+```xaml
+<updateModule refID="esri_editing_EditingModule">
+  <menus>
+    <updateMenu refID ="esri_editing_DefaultTools">
+      <insertButton refID="MyAddIn_MyCustomTool"/>
+    </updateMenu>
+  </menus>
+</updateModule>
+```
+
+You can also use the `placeWith` and `insert` attributes to control the location of the tool within the list.
+
+```xaml
+<updateModule refID="esri_editing_EditingModule">
+  <menus>
+    <updateMenu refID ="esri_editing_DefaultTools">
+      <insertButton refID="MyAddIn_MyCustomTool" placeWith="esri_editing_LastSelectTool" insert="before" />
+    </updateMenu>
+  </menus>
+</updateModule>
+```
+
+The `EditiongOptions` provides methods to obtain the list of fallback tools that are "registered" with the system; [GetFallbackTools](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33061.html); along with a getter and setter for the current [FallbackTool](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33063.html).  Note that if you attempt to set the `FallbackTool` with a damlID that is not one of the possible fallback tools then it will be ignored and the fallback tool will not change. 
+
+```cs
+var options = ApplicationOptions.EditingOptions;
+
+// get the list of fallback tools
+var fallbackTools = options.GetFallbackTools();
+// get the current fallback tool
+var fallbackTool = options.FallbackTool;
+
+// set the fallback tool
+// (MyAddIn_MyCustomTool must be added to the "esri_editing_DefaultTools" list)
+options.FallbackTool = "MyAddIn_MyCustomTool";
 ```
 
 ### Sketch Symbology Options

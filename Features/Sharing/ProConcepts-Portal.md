@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Sharing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025 
-ArcGIS Pro:    3.5  
+Date:          10/30/2025 
+ArcGIS Pro:    3.6  
 Visual Studio: 2022
  ```
 
@@ -44,13 +44,13 @@ Portal for ArcGIS provides you with the same core capabilities as ArcGIS Online,
 
 ArcGIS Online for organizations, on the other hand, lets your organization be a part of ArcGIS Online through a subscription, without needing to install or manage any server technology. With this subscription, you can set up a configurable secured site that includes administrative controls, flexible data storage capabilities, and other provisions that enable geospatial information to be more pervasive within your organization or general public. Through the subscription, you can also access the Esri cloud to turn your data into web accessible maps.
 
-### ArcGISPortalManager
+## ArcGISPortalManager
 
 The ArcGIS Pro SDK allows developers to access and search content, folders, and groups of a general portal (on-premises instance or ArcGIS Online) or a specific organization's subscription within that portal. The collection of portals currently defined for a given session of Pro is controlled by the `ArcGIS.Desktop.Core.ArcGISPortalManager` class. The ArcGISPortalManager is a singleton and can be accessed via the `ArcGISPortalManager.Current` property.
 
 By default, a portal connection to ArcGIS online is always added to the ArcGISPortalManager (unless network connectivity, firewall configuration, etc. prevents it). Any portal connection that is defined through the API (via the ArcGISPortalManager [AddPortal](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14689.html) method) or via the Pro "Portals" backstage tab are included in the ArcGISPortalManager's collection of portals and are shown in the list of Portals on the Portals backstage tab.
 
-#### Active Portal
+### Active Portal
 
 At any given point in time there is one Active Portal (or none if there are no portals specified). Usually, the active portal is connected but it does not have to be, especially if the logged on user has chosen (through the UI) not to cache his or her credentials between sessions. Refer to [Sign in to your organization](https://pro.arcgis.com/en/pro-app/help/projects/sign-in-to-your-organization.htm) and [Manage portal connections from ArcGIS Pro](https://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm) for more information on how to interact with ArcGIS Online and Portal via the Pro UI.
 
@@ -74,7 +74,7 @@ For example, in this sequence, a new portal connection is added to the session a
 
 ```
 
-#### Accessing Portals and Portal Events
+### Accessing Portals and Portal Events
 
 Portals do not have to be instantiated in the Pro SDK. They are automatically created within the ArcGISPortalManager's portal collection based on the set of portal connections defined in the current or previous sessions (and persisted in the user's application properties). Instead, Portals can be added, edited (to change the connection uri), removed, or retrieved via their portal uri. In each case, provide the particular portal uri you wish to manipulate.
 
@@ -93,7 +93,7 @@ In this example, the uri of the current active portal is cached in a variable wh
 
 The ArcGISPortalManager provides corresponding events for new portals being added, removed, or edited and for the active portal being changed whether through the API or through the Pro UI. Consult the [ProSnippets Sharing](ProSnippets-Sharing) for examples.
 
-### ArcGISPortal
+## ArcGISPortal
 
 Portals (within the ArcGIS platform) are content management systems that allows you to share maps, scenes, apps, and other geographic information with other people in your organization. A "portal" comes in one of three flavors:
 
@@ -105,7 +105,7 @@ ArcGIS Online is a cloud-based version of "portal", ArcGIS Online for Organizati
 
 ArcGISPortal instances are not created via the API. Instead, they are retrieved from the `ArcGISPortalManager` class which stores and manages all ArcGISPortal instances within the Pro session (refer to the previous section). Only one portal can be the active portal at a given point in time but any ArcGISPortal instance retrieved from ArcGISPortalManager, active or not, can be searched for content and services whereas, only the active portal can be searched via the Pro UI.
 
-#### Signing In
+### Signing In
 
 Services provided by portal or by ArcGIS for Server may require a login before they can be accessed. Some portals may provide anonymous access to some resources, but restrict access to others based on organization or group membership. "Sign in" to a portal is provided with the `portal.SignIn` method. If the user has not previously connected during the session, or has not cached his or her credentials, then the user is presented with a popup (typically an OAuth popup) and they must provide their credentials (Integrated Windows Authentication and Public Key Infrastructure, PKI, are also supported).
 
@@ -113,7 +113,7 @@ Once signed in, a token is assigned to the session which is managed by the under
 
 Refer to [Manage portal connections from Pro](https://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm).
 
-#### Portal Info
+### Portal Info
 
 This method will return (via portal self) the view of the portal as seen by the current user, whether anonymous or logged in. It includes information such as the name, logo, featured items, group queries, organization info, etc. for this portal. If the user is **not** logged in, this call will return the _default view_ of the portal. If the user is logged in, the view of the returned portal will be _specific to the organization to which the user belongs_. The default view of the portal is dependent on the culture of the user, which is obtained from the user's profile.
 
@@ -131,7 +131,7 @@ In this example, the code connects to the portal, retrieves the portal info and 
 
 ```
 
-#### Portal Content
+### Portal Content
 
 There are two primary search mechanisms on the `ArcGISPortal`. Use `portal.GetUserContentAsync` to search for content from given user's home folder (a.k.a "My Content" folder) or from subfolder of the home folder with the given folder ID. Multilevel folders are not supported. A `Portal.PortalUserContent` instance is returned. It contains two enumerations:
 
@@ -176,6 +176,6 @@ In this example, the results are added to a collection in a loop until there are
 
 Because results are "PortalItems" and PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Consult [ProConcepts Content and Items, portal content](ProConcepts-Content-and-Items#portal-content).
 
-#### Basemaps 
+### Basemaps 
 
 Administrators of portals or organizations can configure custom basemap galleries. The list of basemaps that comprise the basemap gallery can be retrieved via the `portal.GetBasemapsAsync()` method, [topic 20332](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20332.html). Each basemap is returned as an `ArcIGS.Desktop.Core.PortalItem`. Any of the basemap items can be set as the Pro basemap on the map via `map.SetbasemapLayers(portalItem)`, [topic 20816](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20816.html).

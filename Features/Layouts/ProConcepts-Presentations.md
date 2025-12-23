@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Presentations
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -19,7 +19,7 @@ Visual Studio: 2022
 * [Presentation View class](#presentation-view-class)
     * [Activate a Presentation View](#activate-a-presentation-view)
 * [Presentation page](#presentation-page)
-    * [Presentation page type](#page-type)
+    * [Presentation page type](#presentation-page-type)
        * [Blank page](#blank-page)
        * [Image page](#image-page)
        * [Video page](#video-page)
@@ -31,14 +31,13 @@ Visual Studio: 2022
     * [Element selection and navigation](#element-selection-and-navigation)	
 * [Presentation events](#presentation-events)
 * [Export a presentation](#export-a-presentation)
-* [A complete, working example](#a-complete-working-example)
 
 ## Presentation class
 
 The [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32049.html) class provides access to basic presentation properties, presentation pages, and export methods. Presentations are stored within projects as presentation items (visible in the Catalog pane) and a project can contain many presentations. Existing presentation appear in the Catalog pane as individual project items, or as open (presentation) views. There can be one view open for a single presentation. 
 
-## Reference an existing presentation 
-There are a two ways to reference an existing presentation in a project:  First, reference a presentation associated with an active presentation view, assuming there is one open and active in the application. The presentation is accessible off the PresentationView's [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32234.html) property (eg `PresentationView.Active.Presentation`). If there is no active presentation view then "PresentationView.Active" will be null.
+### Reference an existing presentation 
+There are two ways to reference an existing presentation in a project:  First, reference a presentation associated with an active presentation view, assuming there is one open and active in the application. The presentation is accessible off the PresentationView's [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32234.html) property (eg `PresentationView.Active.Presentation`). If there is no active presentation view then "PresentationView.Active" will be null.
 
 ```C#
 //Reference a presentation associated with an active presentation view
@@ -63,7 +62,7 @@ if (presentationItem!= null){
 }
 ```
 
-## Create a New Presentation
+### Create a New Presentation
 
 Presentations are created programmatically via the various [PresentationFactory.Instance.CreatePresentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32115.html) method overloads. When a presentation is created a presentation project item is added to the Contents pane but it is not automatically opened in a new presentation view. There are two overloads:
 ```C#
@@ -133,10 +132,10 @@ QueuedTask.Run(()=> {
    ...
 });
 ```
-## Presentation Page Type
+### Presentation Page Type
 There are four types of presentation pages in Pro: Map, Blank, Image, or Video. A blank page is represented by PresesntationPage class, and there are three subclasses of PresesntationPage: [ImagePresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32027.html), [VideoPresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32027.html), [MapPresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32033.html). The page type can be retrieved using a page's [PageType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32176.html) property.
 
-### Blank Page
+#### Blank Page
 A blank page has empty background. You can create a blank page with predefined template by using [BlankPageTemplateType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32248.html). 
 ```C#
 var presentation = PresentationView.Active.Presentation;
@@ -147,7 +146,7 @@ QueuedTask.Run(()=> {
 });
 ```
 
-### Image Page
+#### Image Page
 An Image presentation page uses a image as background. A imageURI must be specified when create a new image page. The image source can be updated via a image page's [SetImageSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32028.html) method.
 
 ```C#
@@ -161,7 +160,7 @@ QueuedTask.Run(()=> {
    imagePage.SetImageSource("new image source");
 });
 ```
-### Video Page
+#### Video Page
 Video pages use a video file as the page background. Supported video files supported are AVI, MP4, MPEG, and GIF. Similar to image page, a video source file needs to be specified when you create a new video presentation page and the video source is updated by [SetVideoSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32241.html) method. You can access the full duration of the source video by video page's [FullLength](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32244.html) property. The portion of the video you want to appear can be set by editing the start and end times of the video via [SetStartTime](https://prod.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32240.html) and 
 [SetEndTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32239.html) methods.
 
@@ -182,7 +181,7 @@ videoPage.SetEndTime(10.0);
 });
 ```
 
-### Map Page
+#### Map Page
 Map pages are made from any map or scene in the project. A map page can be created based on a [map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32058.html), a [map view](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32057.html) or a [bookmark](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32059.html). The map source can be accessed via map page's [MapURI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32049.html) property. This source can also be updated using [SetMapSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32046.html) method. 
 
 ```C#
@@ -238,7 +237,7 @@ QueuedTask.Run(() =>
 });
 ```
 
-### Activate a map page
+##### Activate a map page
 A map page being displayed on the current active presentation view can be "activated" to allow users to interact with the map to perform tasks such as manual navigation, selection ,etc. Once a map page is activated, the Presentation UI experience changes. Tools for map navigation and selection become available and users work with the map within the context of the presentation page. The rest of the presentation becomes unavailable (e.g. elements) until the map page is deactivated.
 
 The following constraints apply for map page activation:
@@ -273,7 +272,7 @@ QueuedTask.Run(() => {
 });
         
 ```
-## Presentation page properties
+### Presentation page properties
 Functionality for modifying elements is split between those methods accessed via the element itself versus those methods accessed on the presentation page. Presentation page property values are, for the most part, accessed via "Get" properties and "Set" method on the presentation page class itself.
 
 The "basic" presentation page properties are:
@@ -282,7 +281,7 @@ The "basic" presentation page properties are:
 * HoldTime - `page.HoldTime, page.SetHoldTime(3.0)`
 * IsAutomaticAdvancement - `page.IsAutomaticAdvancement, page.SetAutomaticAdvancement(true)`
 
-### Presentation page design
+#### Presentation page design
 With the Presentations SDK, it is possible to designate the appearance of a page via various settings such as [BackgroundColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32173.html), [Margin](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32178.html) and [Transition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32181.html). 
 
 Example: 

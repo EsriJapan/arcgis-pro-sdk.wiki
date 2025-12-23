@@ -7,12 +7,17 @@ Language:      C#
 Subject:       Data Reviewer
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
+
+## Deprecation notice
+
+Data quality workflows and related tools based on the Reviewer Workspace are deprecated. As a result, the Data Reviewer Assembly and Namespaces will be removed at ArcGIS Pro 4.0, the next major release. It is recommended that users migrate to ArcGIS Data Reviewer attribute rules-based workflows. [Learn more about migrating to attribute rules](https://www.esri.com/arcgis-blog/products/data-reviewer/data-management/migrating-to-attributes-rules-using-arcgis-data-reviewer/)
+
 <!-- This title is REQUIRED - DO NOT CHANGE -->
-#### In this topic 
+## In this topic 
 
  * [Batch job items](#batch-job-items)
  * [Result items](#result-items)

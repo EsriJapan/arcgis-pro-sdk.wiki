@@ -3,54 +3,61 @@
 Language:              C#  
 Subject:               CoreHost  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          esri, http://www.esri.com  
-Date:                  4/17/2025  
-ArcGIS Pro:            3.5  
+Organization:          Esri, http://www.esri.com  
+Date:                  11/7/2025  
+ArcGIS Pro:            3.6  
 Visual Studio:         2022  
-.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ### Initializing Core Host
-```cs
-using ArcGIS.Core.Data;
-//There must be a reference to ArcGIS.CoreHost.dll
-using ArcGIS.Core.Hosting;
 
-class Program {
-    //[STAThread] must be present on the Application entry point
-    [STAThread]
-    static void Main(string[] args) {
 
-        //Call Host.Initialize before constructing any objects from ArcGIS.Core
-        try {
-            Host.Initialize();
-        }
-        catch (Exception e) {
-            // Error (missing installation, no license, 64 bit mismatch, etc.)
-            Console.WriteLine(string.Format("Initialization failed: {0}",e.Message));
-            return;
-        }
+ The main entry point for the application, responsible for initializing the ArcGIS Core Host.
+ 
 
-        //if we are here, ArcGIS.Core is successfully initialized
-        Geodatabase gdb = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\SDK\GDB\MySampleData.gdb")));
-        IReadOnlyList<TableDefinition> definitions = gdb.GetDefinitions<FeatureClassDefinition>();
+```csharp
+//[STAThread] must be present on the Application entry point
+[STAThread]
+static void Main(string[] args)
+{
+  //Call Host.Initialize before constructing any objects from ArcGIS.Core
+  try
+  {
+    Host.Initialize();
+  }
+  catch (Exception e)
+  {
+    // Error (missing installation, no license, 64 bit mismatch, etc.)
+    Console.WriteLine(string.Format("Initialization failed: {0}", e.Message));
+    return;
+  }
 
-        foreach (var fdsDef in definitions) {
-            Console.WriteLine(TableString(fdsDef as TableDefinition));
-        }
-        Console.Read();
-    }
+  //if we are here, ArcGIS.Core is successfully initialized
+  Geodatabase gdb = new(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\SDK\GDB\MySampleData.gdb")));
+  IReadOnlyList<TableDefinition> definitions = gdb.GetDefinitions<FeatureClassDefinition>();
 
-    private static string TableString(TableDefinition table) {
-        string alias = table.GetAliasName();
-        string name = table.GetName();
-        return string.Format("{0} ({1})", alias.Length > 0 ? alias : name, name);
-    }
+  foreach (var fdsDef in definitions)
+  {
+    Console.WriteLine(TableString(fdsDef as TableDefinition));
+  }
+  Console.Read();
 }
+
+private static string TableString(TableDefinition table)
+{
+  string alias = table.GetAliasName();
+  string name = table.GetName();
+  return string.Format("{0} ({1})", alias.Length > 0 ? alias : name, name);
+}
+  }
 ```
-  
+
+
+
 
 
 <!-- Manually modify page only after this tag -->
+
+

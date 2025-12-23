@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -13,7 +13,7 @@ This guide will discuss 2 approaches for implementing a tool to auto-increment t
 **In this Topic**  
  * [Background](#background)
  * [Executable based (C#) Solution](#executable-based-c-solution)
- * [MA Build Script Solution](#msbuild-script-solution)
+ * [MS Build Script Solution](#msbuild-script-solution)
 
 ## Background
 Versioning within an addin is controlled via the `version` attribute of the `<AddInInfo ...>` element within the add-in (or configuration) Config.daml. This guide describes how to "link" either an external, standalone exe or an MSBuild script to the Visual Studio .csproj build to auto-increment the last digit/number component of the add-in version number attribute in the Config.daml. Either of the standalone exe or msbuild script can be executed as post-build events in your .csproj. For more information on the structure of the add-in version attribute and its purpose, consult: [ProConcepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning)

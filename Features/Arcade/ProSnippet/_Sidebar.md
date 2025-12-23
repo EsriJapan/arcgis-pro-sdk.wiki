@@ -14,9 +14,10 @@
 
 #### [Evaluating Expressions](ProSnippets-Arcade#evaluating-expressions)
 
-* [Evaluating an Arcade Labelling Expression](ProSnippets-Arcade#evaluating-an-arcade-labelling-expression)<br>
+* [Evaluating an Arcade Labeling Expression](ProSnippets-Arcade#evaluating-an-arcade-labeling-expression)<br>
 * [Evaluating Arcade Visual Variable Expressions on a Renderer](ProSnippets-Arcade#evaluating-arcade-visual-variable-expressions-on-a-renderer)<br>
 * [Modify renderer using Arcade](ProSnippets-Arcade#modify-renderer-using-arcade)<br>
 * [Modify label expression using Arcade](ProSnippets-Arcade#modify-label-expression-using-arcade)<br>
 * [Evaluate AttributeRule Expression](ProSnippets-Arcade#evaluate-attributerule-expression)<br>
 
+ 

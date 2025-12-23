@@ -4,14 +4,14 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 Templates are a central concept in the editing environment in ArcGIS Pro.  The Editor relies on the use of templates for creating features in feature layers or rows in standalone tables. 
 
-This ProGuide demonstrates how to create, modify and use templates. The code used to illustrate this guide can be found at the [EditingTemplates](../../arcgis-pro-sdk-community-samples/tree/master/Editing/EditingTemplates) Sample.
+This ProGuide demonstrates how to create, modify and use templates. The code used to illustrate this guide can be found at the [EditingTemplates](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/EditingTemplates) Sample.
 
 **Prerequisites**
 

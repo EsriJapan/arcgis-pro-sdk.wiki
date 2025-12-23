@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
+This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
 
 **Prerequisite**
 
@@ -62,11 +62,11 @@ Open the `Config.daml` file and go to the entry for the tool. Add a `categoryRef
 ```
 
 
-![ProGuide: Editing - SketchTool L_group](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.png "L_group attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool L_group](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.PNG "L_group attribute for editing tool for the content node.")
 
 The attributes `gallery2d` and `gallery3d` also live within the content tag and specify whether the tool is shown in the favorites group in the gallery for 2D or 3D editing tools on the Edit ribbon. In this guide, you'll add the tool to the favorites group in the 2D gallery so set the `gallery2d` to true and the `gallery3d` to false. 
 
-![ProGuide: Editing - SketchTool gallery2d](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.png "gallery2d attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool gallery2d](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.PNG "gallery2d attribute for editing tool for the content node.")
 
 The modified xml configuration for the editing tool should look similar to the following definition:
 
@@ -100,7 +100,7 @@ Go back to the `CutTool.cs` file and the `ExecuteCut` method. We'll be using the
     return Task.FromResult(false);
 ```
 
-Since an edit is going to be performed, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
+Since an edit is going to be performed, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](ProConcepts-Editing#edit-operations) in the ProConcept documentation to learn about its functionality.
 
 ```c#
   // create an edit operation

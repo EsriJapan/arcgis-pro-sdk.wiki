@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -26,6 +26,8 @@ Visual Studio: 2022
  * [GeometryEngine.Instance](#geometryengineinstance)
     * [Performing spatial operations](#performing-spatial-operations)
     * [Performing relational operations](#performing-relational-operations)
+      * [Dimensionality] (#dimensionality)
+      * [Interiors, boundaries, and exteriors](#interiors-boundaries-and-exteriors)
       * [Predefined relational operations](#predefined-relational-operations)
       * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
       * [Acceleration to improve performance of relational operations](#acceleration-to-improve-performance-of-relational-operations)

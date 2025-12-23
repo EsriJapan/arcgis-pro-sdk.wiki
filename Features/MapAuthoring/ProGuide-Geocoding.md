@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -13,7 +13,7 @@ This ProGuide demonstrates how to develop an add-in using the geocoding function
 -	Using the new LocatorControl on a dockpane to emulate the Locate dockpane and its geocoding functionality.
 -	Geocoding using API methods with a custom UI.
 
-The code used to illustrate this add-in can be found at [Geocoding Tools Sample](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
+The code used to illustrate this add-in can be found at [Geocoding Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
 
 
 **Prerequisites**

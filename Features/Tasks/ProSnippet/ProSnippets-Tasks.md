@@ -3,27 +3,25 @@
 Language:              C#  
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          esri, http://www.esri.com  
-Date:                  4/17/2025  
-ArcGIS Pro:            3.5  
+Organization:          Esri, http://www.esri.com  
+Date:                  11/7/2025  
+ArcGIS Pro:            3.6  
 Visual Studio:         2022  
-.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ### Retrieve all the Task Items in a Project
-```cs
+```csharp
 IEnumerable<TaskProjectItem> taskItems = Project.Current.GetItems<TaskProjectItem>();
 foreach (var item in taskItems)
 {
   // do something
 }
-
 ```
-  
+
 ### Open a Task File - .esriTasks file
-```cs
+```csharp
 // Open a task file
 try
 {
@@ -42,251 +40,244 @@ catch (OpenTaskException e)
   // exception thrown if task file doesn't exist or has incorrect format
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
 }
-
 ```
-  
+
 ### Open a Project Task Item
-```cs
+```csharp
 // get the first project task item
-var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
-// if there isn't a project task item, return
-if (taskItem == null)
-  return;
+  var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
+  // if there isn't a project task item, return
+  if (taskItem == null)
+    return;
 
-try
-{
-  // Open it
-  //At 2.x -
-  //System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
-  var guid = await TaskAssistantFactory.Instance.OpenTaskItemAsync(taskItem.TaskItemGuid);
+  try
+  {
+    // Open it
+    //At 2.x -
+    //System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
+    var guid = await TaskAssistantFactory.Instance.OpenTaskItemAsync(taskItem.TaskItemGuid);
 
-  // TODO - retain the guid returned for use with CloseTaskItemAsync
-}
-catch (OpenTaskException e)
-{
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
-}
+    // TODO - retain the guid returned for use with CloseTaskItemAsync
+  }
+  catch (OpenTaskException e)
+  {
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+  }
 ```
-  
+
 ### Close a Task Item
-```cs
+```csharp
 // find the first project task item which is open
-var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t.IsOpen == true);
-// if there isn't a project task item, return
-if (taskItem == null)
-  return;
+  var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t.IsOpen == true);
+  // if there isn't a project task item, return
+  if (taskItem == null)
+    return;
 
-if (taskItem.IsOpen)
-{
-  // close it
-  // NOTE : The task item will also be removed from the project
-  //At 2.x -
-  //TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
-  TaskAssistantFactory.Instance.CloseTaskItemAsync(taskItem.TaskItemGuid);
-}
-
+  if (taskItem.IsOpen)
+  {
+    // close it
+    // NOTE : The task item will also be removed from the project
+    //At 2.x -
+    //TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
+    TaskAssistantFactory.Instance?.CloseTaskItemAsync(taskItem.TaskItemGuid);
+  }
 ```
-  
+
 ### Export a Task Item
-```cs
+```csharp
 // get the first project task item
-var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
-// if there isn't a project task item, return
-if (taskItem == null)
-  return;
+  var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
+  // if there isn't a project task item, return
+  if (taskItem == null)
+    return;
 
-try
-{
-  // export the task item to the c:\Temp folder
-  string exportFolder = @"c:\temp";
-  //At 2.x -
-  //string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
-  string fileName = await TaskAssistantFactory.Instance.ExportTaskItemAsync(taskItem.TaskItemGuid, exportFolder);
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
-}
-catch (ExportTaskException e)
-{
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Error saving task " + e.Message);
-}
+  try
+  {
+    // export the task item to the c:\Temp folder
+    string exportFolder = @"c:\temp";
+    //At 2.x -
+    //string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
+    string fileName = await TaskAssistantFactory.Instance.ExportTaskItemAsync(taskItem.TaskItemGuid, exportFolder);
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
+  }
+  catch (ExportTaskException e)
+  {
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Error saving task " + e.Message);
+  }
 ```
-  
+
 ### Get Task Information - from a TaskProjectItem
-```cs
+```csharp
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
-// if there isn't a project task item, return
-if (taskItem == null)
-  return;
+  // if there isn't a project task item, return
+  if (taskItem == null)
+    return;
 
-string message = await QueuedTask.Run(async () =>
-{
-  bool isOpen = taskItem.IsOpen;
-  Guid taskGuid = taskItem.TaskItemGuid;
-
-  string msg = "";
-  try
+  string message = await QueuedTask.Run(async () =>
   {
-    TaskItemInfo taskItemInfo = await taskItem.GetTaskItemInfoAsync();
+    bool isOpen = taskItem.IsOpen;
+    Guid taskGuid = taskItem.TaskItemGuid;
 
-    msg = "Name : " + taskItemInfo.Name;
-    msg += "\r\n" + "Description : " + taskItemInfo.Description;
-    msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
-    msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
-
-    // iterate the tasks in the task item
-    IEnumerable<TaskInfo> taskInfos = taskItemInfo.GetTasks();
-    foreach (TaskInfo taskInfo in taskInfos)
+    string msg = "";
+    try
     {
-      string name = taskInfo.Name;
-      Guid guid = taskInfo.Guid;
+      TaskItemInfo taskItemInfo = await taskItem.GetTaskItemInfoAsync();
 
-      // do something 
+      msg = "Name : " + taskItemInfo.Name;
+      msg += "\r\n" + "Description : " + taskItemInfo.Description;
+      msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
+      msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
+
+      // iterate the tasks in the task item
+      IEnumerable<TaskInfo> taskInfos = taskItemInfo.GetTasks();
+      foreach (TaskInfo taskInfo in taskInfos)
+      {
+        string name = taskInfo.Name;
+        Guid guid = taskInfo.Guid;
+
+        // do something 
+      }
     }
-  }
-  catch (OpenTaskException e)
-  {
-    // exception thrown if task file doesn't exist or has incorrect format
-    msg = e.Message;
-  }
-  catch (TaskFileVersionException e)
-  {
-    // exception thrown if task file does not support returning task information
-    msg = e.Message;
-  }
-  return msg;
-});
-
-ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
+    catch (OpenTaskException e)
+    {
+      // exception thrown if task file doesn't exist or has incorrect format
+      msg = e.Message;
+    }
+    catch (TaskFileVersionException e)
+    {
+      // exception thrown if task file does not support returning task information
+      msg = e.Message;
+    }
+    return msg;
+  });
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 ```
-  
+
 ### Get Task Information - from an .esriTasks file
-```cs
+```csharp
 // TODO - substitute your own .esriTasks file
-string taskFile = @"c:\Tasks\Get Started.esriTasks";
+  string taskFile = @"c:\Tasks\Get Started.esriTasks";
 
-string message = await QueuedTask.Run(async () =>
-{
-  string msg = "";
-  try
+  string message = await QueuedTask.Run(async () =>
   {
-    // retrieve the task item information
-    //At 2.x -
-    //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
-    TaskItemInfo taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
+    string msg = "";
+    try
+    {
+      // retrieve the task item information
+      //At 2.x -
+      //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
+      TaskItemInfo taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
 
-    msg = "Name : " + taskItemInfo.Name;
-    msg += "\r\n" + "Description : " + taskItemInfo.Description;
-    msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
-    msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
+      msg = "Name : " + taskItemInfo.Name;
+      msg += "\r\n" + "Description : " + taskItemInfo.Description;
+      msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
+      msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
 
-  }
-  catch (OpenTaskException e)
-  {
-    // exception thrown if task file doesn't exist or has incorrect format
-    msg = e.Message;
-  }
-  catch (TaskFileVersionException e)
-  {
-    // exception thrown if task file does not support returning task information
-    msg = e.Message;
-  }
-  return msg;
-});
-
-ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
+    }
+    catch (OpenTaskException e)
+    {
+      // exception thrown if task file doesn't exist or has incorrect format
+      msg = e.Message;
+    }
+    catch (TaskFileVersionException e)
+    {
+      // exception thrown if task file does not support returning task information
+      msg = e.Message;
+    }
+    return msg;
+  });
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 ```
-  
+
 ### Open a specific Task in a Task File - .esriTasks file
-```cs
+```csharp
 // TODO - substitute your own .esriTasks file to be opened
-string taskFile = @"c:\Tasks\Get Started.esriTasks";
+  string taskFile = @"c:\Tasks\Get Started.esriTasks";
 
-await QueuedTask.Run(async () =>
-{
-  try
+  await QueuedTask.Run(async () =>
   {
-    // retrieve the task item information
-    //At 2.x -
-    //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
-    var taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
-
-    // find the first task
-    TaskInfo taskInfo = taskItemInfo.GetTasks().FirstOrDefault();
-
-    Guid guid = Guid.Empty;
-    if (taskInfo != null)
+    try
     {
-      // if a task exists, open it
+      // retrieve the task item information
       //At 2.x -
-      //guid = await TaskAssistantModule.OpenTaskAsync(taskFile, taskInfo.Guid);
-      guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile, taskInfo.Guid);
+      //TaskItemInfo taskItemInfo = await TaskAssistantModule.GetTaskItemInfoAsync(taskFile);
+      var taskItemInfo = await TaskAssistantFactory.Instance.GetTaskItemInfoAsync(taskFile);
+
+      // find the first task
+      TaskInfo taskInfo = taskItemInfo.GetTasks().FirstOrDefault();
+
+      Guid guid = Guid.Empty;
+      if (taskInfo != null)
+      {
+        // if a task exists, open it
+        //At 2.x -
+        //guid = await TaskAssistantModule.OpenTaskAsync(taskFile, taskInfo.Guid);
+        guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile, taskInfo.Guid);
+      }
+      else
+      {
+        // else just open the task item
+        //At 2.x -
+        //guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
+        guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
+      }
+
+      // TODO - retain the guid returned for use with CloseTaskItemAsync 
     }
-    else
+    catch (OpenTaskException e)
     {
-      // else just open the task item
-      //At 2.x -
-      //guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
-      guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
+      // exception thrown if task file doesn't exist or has incorrect format
+      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+    }
+    catch (TaskFileVersionException e)
+    {
+      // exception thrown if task file does not support returning task information
+      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
     }
 
-    // TODO - retain the guid returned for use with CloseTaskItemAsync 
-  }
-  catch (OpenTaskException e)
-  {
-    // exception thrown if task file doesn't exist or has incorrect format
-    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
-  }
-  catch (TaskFileVersionException e)
-  {
-    // exception thrown if task file does not support returning task information
-    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
-  }
-
-});
+  });
 ```
-  
+
 ### Subscribe to Task Events
-```cs
-public void TaskEvents()
-{
-  TaskStartedEvent.Subscribe(OnTaskStarted);
-  TaskEndedEvent.Subscribe(OnTaskCompletedOrCancelled);
-}
+```csharp
+TaskStartedEvent.Subscribe(taskStartedEventArgs =>
+    {
+        string userName = taskStartedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+        string projectName = taskStartedEventArgs.ProjectName;
 
-private void OnTaskStarted(TaskStartedEventArgs args)
-{
-  string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-  string projectName = args.ProjectName;
+        Guid taskItemGuid = taskStartedEventArgs.TaskItemGuid;
+        string taskItemName = taskStartedEventArgs.TaskItemName;
+        string taskItemVersion = taskStartedEventArgs.TaskItemVersion;
 
-  Guid taskItemGuid = args.TaskItemGuid;
-  string taskItemName = args.TaskItemName;
-  string taskItemVersion = args.TaskItemVersion;
+        Guid taskGuid = taskStartedEventArgs.TaskGuid;
+        string taskName = taskStartedEventArgs.TaskName;
 
-  Guid taskGuid = args.TaskGuid;
-  string taskName = args.TaskName;
+        DateTime startTime = taskStartedEventArgs.StartTime;
+    });
+    TaskEndedEvent.Subscribe(taskEndedEventArgs =>
+                {
+                    string userName = taskEndedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+                    string projectName = taskEndedEventArgs.ProjectName;
 
-  DateTime startTime = args.StartTime;
-}
+                    Guid taskItemGuid = taskEndedEventArgs.TaskItemGuid;
+                    string taskItemName = taskEndedEventArgs.TaskItemName;
+                    string taskItemVersion = taskEndedEventArgs.TaskItemVersion;
 
-private void OnTaskCompletedOrCancelled(TaskEndedEventArgs args)
-{
-  string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-  string projectName = args.ProjectName;
+                    Guid taskGuid = taskEndedEventArgs.TaskGuid;
+                    string taskName = taskEndedEventArgs.TaskName;
 
-  Guid taskItemGuid = args.TaskItemGuid;
-  string taskItemName = args.TaskItemName;
-  string taskItemVersion = args.TaskItemVersion;
+                    DateTime startTime = taskEndedEventArgs.StartTime;
+                    DateTime endTime = taskEndedEventArgs.EndTime;
+                    double duration = taskEndedEventArgs.Duration;
 
-  Guid taskGuid = args.TaskGuid;
-  string taskName = args.TaskName;
-
-  DateTime startTime = args.StartTime;
-  DateTime endTime = args.EndTime;
-  double duration = args.Duration;
-
-  bool completed = args.Completed;    // completed or cancelled
-}
+                    bool completed = taskEndedEventArgs.Completed;    // completed or cancelled
+                });
 ```
-  
+
+
+
 
 
 <!-- Manually modify page only after this tag -->
+
+

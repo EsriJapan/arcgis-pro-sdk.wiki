@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 #### ArcGIS Pro Extensions30 NuGet
@@ -32,7 +32,7 @@ ArcGIS Pro Extensions30 NuGet ([Esri.ArcGISPro.Extensions30](https://www.nuget.o
 * [Requirements](#requirements)
 * [Install instructions](#install-instructions)
   * [Signing Add-ins on a Build Server](#signing-add-ins-on-a-build-server)
-* [Using the ArcGIS Pro Extensions30 NuGet](#using-the-the-arcgis-pro-extensions30-nuget)
+* [Using the ArcGIS Pro Extensions30 NuGet](#using-the-arcgis-pro-extensions30-nuget)
 * [Benefits of the ArcGIS Pro Extension NuGet](#benefits-of-the-arcgis-pro-extension-nuget)
 
 -->
@@ -46,9 +46,9 @@ ArcGIS Pro Extensions30 NuGet ([Esri.ArcGISPro.Extensions30](https://www.nuget.o
 ***
 
 <!--
-### Introduction  
+## Introduction  
 -->
-### イントロダクション
+## イントロダクション
 
 <!--
 ArcGIS Pro Extensions30 NuGet contains the ArcGIS Pro extension assemblies needed to compile your Add-ins and Configurations for ArcGIS Pro versions 3.0 and higher. The NuGet offers an alternate way to reference the ArcGIS Pro assemblies in your add-in and configuration over traditional file based references. To use the NuGet, simply delete the existing Pro API assembly references and replace them with a reference to the Pro NuGet (per the installation instructions below). The guide will step you through the process of switching out the existing file based references with the NuGet as well as minimum requirements to use the NuGet and some additional benefits of using it as well.
@@ -56,12 +56,12 @@ ArcGIS Pro Extensions30 NuGet contains the ArcGIS Pro extension assemblies neede
 ArcGIS Pro Extensions30 NuGet には、ArcGIS Pro バージョン 3.0 以降でアドインと構成管理をコンパイルするために必要な ArcGIS Pro エクステンション アセンブリが含まれています。NuGet はアドインと構成で ArcGIS Pro アセンブリを参照する従来のファイルベースの参照とは別の方法を提供します。NuGet を使用するには、既存の Pro API アセンブリ参照を削除し、それらをPro NuGet への参照に置き換えるだけです（以下のインストール手順を参照）。このガイドでは、Nuget を使用して既存のファイルベースの参照を切り替えるプロセス、NuGet を使用するための最小要件、および NuGet を使用することのいくつかの利点について説明します。
 
 <!--
-### Requirements  
+## Requirements  
 -->
-### 要件
+## 要件
 
 <!--
-The ArcGIS Pro Extensions30 NuGet will only work with the `PackageReference` NuGet Package Management format setting in Visual Studio.   
+The ArcGIS Pro Extensions30 NuGet will only work with the `PackageReference` NuGet Package Management format setting in Visual Studio.  
 -->
 ArcGIS Pro Extensions30 NuGet は、Visual Studio の `PackageReference` NuGet パッケージ管理形式の設定である場合のみ動作するようになります。
 
@@ -74,13 +74,14 @@ NuGet の ArcGIS Pro アセンブリをアドインまたは構成管理プロ�
 
 <!--
 This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the NuGet assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the NuGet assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default NuGet behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
+
 -->
 これは、以下のインストール手順のステップ4でも説明されています。デフォルトのパッケージ管理形式として `PackageReference` を使用すると、個々のアセンブリに `Copy Local=False` が直接設定されている場合と同じ、NuGet アセンブリのセマンティクスが模倣されます。NuGet アセンブリのコピーをローカル アドインの Visual Studio プロジェクトと Pro アセンブリ キャッシュにコピーすることは**望ましくありません**。つまり、パッケージ管理形式が `Packages.config` に設定されている場合のデフォルトの NuGet 動作である `Copy Local=True` セマンティクスです。Pro API アセンブリ リファレンスと Copy Local の詳細については [ArcGIS Pro Assembly references in your project](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) を参照してください。
 
 <!--
-### Install instructions
+## Install instructions
 -->
-### インストール手順
+## インストール手順
 
 <!--
 The following provides detailed instructions for installing the ArcGIS Pro Extensions30 NuGet with your Add-In or Configuration project.
@@ -156,7 +157,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 -->
 13. Visual Studio のソリューション エクスプローラーで、[依存関係] > [パッケージ] ノードを展開します。Esri.ArcGISPro.Extensions が **NuGet参照** としてリストされていることに注意してください。
     
-    <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
+   <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/ReferenceNuGet.png" width="50%">
 <!--
 1. Compile your Add-in or Configuration project. The compilation will now use the ArcGIS Pro Extensions30 NuGet. 
   **Note:** if, after adding the NuGet, you do **not** see a package reference but instead see a `packages.config` has been added to the project as well as copies of the ArcGIS Pro API assemblies check your NuGet Package Manager default package format (as explained in Step 4 and in the Requirements section above). Make sure the default package format is set to `PackageReference`. 
@@ -167,9 +168,9 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
   デフォルトのパッケージ形式が `PackageReference` に設定されていることを確認してください。
 
 <!--
-#### Signing Add-ins on a Build Server
+### Signing Add-ins on a Build Server
 -->
-#### ビルドサーバーでのアドインの署名
+### ビルドサーバーでのアドインの署名
 
 <!--
 If you sign your add-in or configuration during the compilation process on your build server, you will also need `ArcGISSignAddIn.exe`. This executable is part of the standard ArcGIS Pro installation and is not included with the NuGet. To sign an add-in on a build server configuration, copy ArcGISSignAddIn.exe, ArcGISSignAddIn.dll, ArcGISSignAddIn.runtimeconfig.json and DADFLib.dll to your build server bin folder (the folder location is irrelevant just make sure they are copied together). Note: If you do not want to reference `ArcGISSignAddIn.exe` with a fully qualified path make sure whichever folder you copy it and its dependencies to gets added to the server's `Path` environment variable.  
@@ -181,9 +182,9 @@ Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esr
 または、[ArcGIS Pro SDK リソースのダウンロードページ](https://github.com/Esri/arcgis-pro-sdk/releases) から[ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) ファイルをダウンロードすることもできます。この zip ファイルには、ビルドサーバーでアドイン/構成管理に署名するために必要なファイルが含まれています。選択したフォルダの場所で解凍し、（オプションで）その場所をサーバーの `Path` 環境変数に追加します。
 
 <!--
-### Using the the ArcGIS Pro Extensions30 NuGet
+## Using the ArcGIS Pro Extensions30 NuGet
 -->
-### ArcGIS Pro Extensions30 NuGet の使用 
+## ArcGIS Pro Extensions30 NuGet の使用 
 
 <!--
 The ArcGIS Pro Extensions30 NuGet is intended for use with ArcGIS Pro add-ins and configurations **only**. As the NuGet contains the Pro public extension APIs, it should not be referenced in core host applications and Pro plugins which are intended for use with the ArcGIS.Core geodatabase and geometry APIs and not the Pro extensions.  
@@ -192,13 +193,14 @@ ArcGIS Pro Extensions30 NuGet は、ArcGIS Pro のアドインと構成管理**�
 
 <!--
 _Technically_ speaking, if a core host application or a Pro Plugin does use the NuGet, it _will still compile_. However, if they reference any of the extension APIs (contained in the NuGet) within their code then they will crash at runtime.
+
 -->
 技術的には、コアホスト アプリケーションまたは Pro プラグインが NuGet を使用する場合でも、コンパイルされます。ただし、コード内でエクステンション API（NuGet に含まれている）のいずれかを参照している場合、実行時にクラッシュします。
 
 <!--
-### Benefits of the ArcGIS Pro Extension NuGet:  
+## Benefits of the ArcGIS Pro Extension NuGet:  
 -->
-### ArcGIS Pro Extensions NuGet の利点
+## ArcGIS Pro Extensions NuGet の利点
 
 <!--
 There are a few benefits to using a NuGet package reference over file-based references other than a personal preference of one over the other: 

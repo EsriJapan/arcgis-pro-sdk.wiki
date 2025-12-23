@@ -7,15 +7,15 @@ Language:      C#
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
 
  * [Architecture](#architecture)
- * [Dimension feature class](#dimensions-feature-class)
+ * [Dimension feature class](#dimension-feature-class)
     * [Dimension feature class definition](#dimension-feature-class-definition)
  * [Dimension feature](#dimension-feature)
  * [Additional References](#additional-references)
@@ -176,6 +176,6 @@ static void InsertDimensions(MapPoint beginPoint, MapPoint linePoint, MapPoint e
 }
 ```
 
-### Additional References
+## Additional References
 
 Refer to [ProConcepts Editing Dimensions](ProConcepts-Editing-Dimensions) for additional reference information relevant for dimension editing customizations.

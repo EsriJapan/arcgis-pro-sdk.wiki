@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -17,7 +17,7 @@ This ProGuide explains the step by step process on how to declare a combo box. H
 * [Determine when a selection occurs](#determine-when-a-selection-occurs)
 * [Customizing Content with a Data Template File](#customizing-content-with-a-data-template-file)
 
-### How to declare a Combo box
+## How to declare a Combo box
 Combo box controls are similar to Edit box controls, but also provide a drop-down list. They are declared in DAML using the _comboBox_ element within the _controls_ container. 
 
 A Combo box is declared using the **id**, **className**, and **sizeString** attributes. It can be configured to appear with or without a **caption**. Use the **readOnly** attribute to set the Combo box to read-only. Use the **condition** attribute to assign a predefined condition to control the enabled state.
@@ -59,7 +59,7 @@ internal class LabelClassExpressionComboBox : ArcGIS.Desktop.Framework.Contracts
 }
 ```
 
-### Populating a Combo box
+## Populating a Combo box
 Combo boxes populate dynamically at runtime by their derived class. The Combo box list consists of `ComboBoxItem` objects, each with a caption, optional image, and generic tag.  
 
 ```c#
@@ -76,7 +76,7 @@ internal class MyComboBox : ArcGIS.Desktop.Framework.Contracts.ComboBox
 }
 ```
 
-### Determine when a selection occurs
+## Determine when a selection occurs
 The base **ArcGIS.Desktop.Framework.Contracts.ComboBox** class provides an **OnSelectionChange** method that can be overridden by your implemented class to provide a custom action when the user selects an item from the Combo box. See the code snippet below for how this looks.
 
 ```c#
@@ -98,7 +98,7 @@ internal class MyComboBox : ArcGIS.Desktop.Framework.Contracts.ComboBox
 }
 ```
 
-### Customizing Content with a Data Template File
+## Customizing Content with a Data Template File
 There may be situations where the combobox content needs to be styled beyond what the out-of-the-box `ComboBoxItem` class can provide. In this case you will need to provide a `dataTemplateFile` containing the xaml styling for your combo box items. This is a similar pattern to the use of a data template file for customizing [gallery content items](proguide-galleries#customize-the-gallery-item-ui).
 
 To use a data template file with a combo box, first create a WPF resource dictionary and add it to the add-in Visual Studio project. Within the resource dictionary, create a WPF DataTemplate defining the desired item styling. There are no restrictions to the WPF styling though keep in mind that the items should be styled to fit within the combo box edit box and drop down. In this example, custom styling is being applied to show a custom  "ColorItem" class which will be used to make a color picker combo on the ribbon:

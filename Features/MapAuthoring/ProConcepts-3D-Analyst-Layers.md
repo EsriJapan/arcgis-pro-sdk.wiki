@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -21,11 +21,12 @@ Visual Studio: 2022
   * [Rendering Terrain data](#rendering-terrain-data)
 * [LAS Dataset](#las-dataset)
   * [Rendering LAS data](#rendering-las-data)
-  * [Filters](#filters)
+  * [Display Filters](#display-filters)
   * [Active Surface Constraints](#active-surface-constraints)
   * [Searching LAS data](#searching-las-data)
   * [Eye Dome Lighting](#eye-dome-lighting)
-
+  * [Selecting LAS data](#selecting-las-data)
+ <!--  * [Edit Classification Codes](#edit-classification-codes) -->
 
 ## TIN
 The [TinLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19143.html) is the visual representation of a [TinDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17845.html).  Layer creation for TIN layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `TinLayer`:
@@ -594,7 +595,7 @@ The LasDatasetLayer (same as the TINLayer) can have a maximum of **4** renderers
 
 As with the other surface layer types, use the [LasDatasetLayerCreationParams.RendererDefinitions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20589.html) property to assign initial renderers prior to creating the layer.  
 
-### Filters
+### Display Filters
 As a LAS dataset can reference many LAS files and surface constraints you can manipulate which points and surface constraints are drawn using a display filter. Being able to separate out data based on different values allows you to analyze and visualize the data quickly and efficiently. 
 
 The display filter allows you to define a set of classification code(s) and/or return value(s) and/or classification flags that are stored with the points in the layer to manipulate the display. The various classification codes, return values, and classification flags are detailed below:
@@ -781,3 +782,196 @@ Get and set whether EDL is enabled on the layer with [IsEyeDomeLightingEnabled](
   lasDatasetLayer.SetEyeDomeLightingStrength(72);
   lasDatasetLayer.SetEyeDomeLightingRadius(3);
 ```
+
+### Selecting LAS data
+When a LAS Dataset layer is viewed within a scene, the ArcGIS Pro UI provides selection tools on the Classification tab that allows LAS points to be selected.  These tools are very similar to those used to select geodatabase features on a map view. 
+
+Because of the volume of points that can exist in a LAS datasource, there are also options available that help to limit the number of selectable points.   These options (also available in the UI on the Classification tab) consist of configuring
+- the set of classification codes that are selectable
+- whether visible points are selectable
+
+At the 3.6 release, APIs were added to support this selection workflow on the `LasDatasetLayer` object.
+
+To configure the selection environment to limit the number of selectable points for a LAS dataset layer, use the [SetSelectableClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33820.html) and [SetSelectVisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33821.html) methods. To have all classification codes selectable, pass an empty list as the parameter to the `SetSelectableClassCodes` method. Note that these values are specific to each LAS dataset layer. The values are not preserved within the layer's CIM definition but are stored within the active map session. 
+
+
+```cs
+  // must be on the MCT
+
+  // configure the LAS selection settings
+
+  // set visible points and a specific set of classification codes selectable
+  lasDatasetLayer.SetSelectVisiblePoints(true);
+  lasDatasetLayer.SetSelectableClassCodes(new List<int>() {3, 4, 5});
+
+  // this example sets all classification codes selectable
+  lasDatasetLayer.SetSelectableClassCodes(new List<int>());
+```
+
+There are also "get" methods available to determine the current values - [GetSelectableClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33817.html) and [GetSelectVisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33818.html).  As before, if the return value from `GetSelectableClassCodes` is an empty list, then this signifies that all classification codes are selectable. 
+
+```cs
+  // must be on the MCT 
+
+  // get the current LAS selection settings
+  var canSelectVisible = lasDatasetLayer.GetSelectVisiblePoints();
+  var selectableClassCodes = lasDatasetLayer.GetSelectableClassCodes();
+```
+
+
+The API method for selecting LAS points on a LAS dataset layer follows a similar pattern to selecting features on a FeatureLayer - use a filter and a `SelectionCombinationMethod` to select the points based on attribute and spatial criteria. To avoid potential performance and memory issues the [SelectAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33819.html) method returns only the number of LAS points selected rather than the set of actual points.
+
+There are a number of different selection filters available for selecting LAS points. The simplest is the [LasPointSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33866.html). This allows you to specify a [FilterGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33870.html) to provide the spatial criteria.  
+
+```cs
+  // must be on the MCT 
+
+  // set visible points and a specific set of classification codes selectable
+  lasDatasetLayer.SetSelectVisiblePoints(true);
+  lasDatasetLayer.SetSelectableClassCodes(new List<int>() {3, 4, 5});
+
+  // create the filter
+  var filter = new LasPointSelectionFilter();
+
+  // set the filter geometry
+  // don't set VisiblePoints, ClassCodes - use the existing layer values
+  filter.FilterGeometry = geometry;
+
+  // perform the selection
+  var selCount = await lasDatasetLayer.SelectAsync(filter, SelectionCombinationMethod.New);
+
+```
+
+Additionally the filter allows you to provide temporary overrides to the selection environment for the layer (the selectable classification codes and visible points flag). These overrides are only used for the Select operation using the filter and do not modify the existing selection environment for the layer. Use the [VisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33871.html) and [ClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33869.html) properties on the `LasPointSelectionFilter` for these overrides. 
+
+Here's an example of this
+
+```cs
+  // must be on the MCT 
+
+  // set visible points and a specific set of classification codes selectable
+  lasDatasetLayer.SetSelectVisiblePoints(true);
+  lasDatasetLayer.SetSelectableClassCodes(new List<int>() {3, 4, 5});
+
+  // create the filter
+  var filter = new LasPointSelectionFilter();
+
+  // set the filter geometry
+  filter.FilterGeometry = geometry;
+
+  // perform the selection
+  var selCount = await lasDatasetLayer.SelectAsync(filter, SelectionCombinationMethod.New);
+
+  // set up a second filter and configure the VisiblePoints, ClassCodes
+  // note that the ClassCodes is using only (4,5)
+  // whereas the layers setting is (3,4,5)
+  var filter2 = new LasPointSelectionFilter();
+  filter2.VisiblePoints = true;
+  filter2.ClassCodes = new List<int>() {4, 5};
+  filter2.FilterGeometry = geometry;
+
+  // perform the selection
+  selCount = await lasDatasetLayer.SelectAsync(filter2, SelectionCombinationMethod.New);
+```
+
+Other selection filters available include the [LasPointClusterSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33833.html), the [LasPointPipelineSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33839.html), the 
+[LasPointPlaneSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33848.html) and the [LasPointRailSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33855.html) which include additional configurable parameters to enhance the selection algorithm. 
+
+Here are some examples using the rail selection filter and the pipeline selection filter. 
+
+```cs
+  // must be on MCT 
+
+  var railFilter = new LasPointRailSelectionFilter();
+  railFilter.VisiblePoints = true;
+  railFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+  railFilter.FilterGeometry = geometry;
+
+  // configure a few of the properties and accept defaults for others
+  railFilter.SearchRadius = 0.5; // meters
+  railFilter.RailThickness = 0.2; // meters
+  railFilter.MaximumLength = 225; // meters
+
+  var railSelCount = await lasDatasetLayer.SelectAsync(railFilter, SelectionCombinationMethod.New);
+```
+
+```cs
+  // must be on MCT 
+
+
+  var pipelineFilter = new LasPointPipelineSelectionFilter();
+
+  pipelineFilter.VisiblePoints = true;
+  pipelineFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+  pipelineFilter.FilterGeometry = geometry;
+
+  // configure a few of the properties and accept defaults for others
+  pipelineFilter.ApplyWindCorrection = true;
+  pipelineFilter.MinimumLength = 25;  // meters
+
+  var pipelineSelCount = await lasDatasetLayer.SelectAsync(pipelineFilter, SelectionCombinationMethod.New);
+
+```
+
+You can determine if a LasDataset layer has a selection by using the [HasSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33822.html) or [SelectionCount](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33823.html) properties.  Use the [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33816.html) method to clear a layer's selection. 
+
+```cs
+  // get selection count
+  var count = lasDatasetLayer.SelectionCount;
+  // does the layer have a selection
+  var hasSelection = lasDatasetLayer.HasSelection;
+
+  // clear the layer selection - must be on MCT
+  lasDatasetLayer.ClearSelection();
+
+```
+
+<!-- 
+
+### Edit Classification Codes
+In many cases, LAS files may not be fully or correctly classified. API is provided to enable classification or data cleanup of classification codes and classification flags residing in a LAS dataset layer. When you modify the classification codes, the changes you make are written directly to the LAS files and are permanent. There are no items added to the undo / redo stack for this operation. 
+
+The [LasPointClassificationDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33679.html) represents the edit that will be performed on the set of selected LAS points. Set the [ClassCode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33682.html) to assign a classification code.  Set or clear any of the [KeyPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33683.html), [OverlapPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33684.html), [SyntheticPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33685.html), [WithheldPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33686.html) flags to update the classification flags on the LAS points. 
+
+Use the [CanClassifyLasPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33661.html) function to verify the `LasPointClassificationDescription` prior to calling [ClassifyLasPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33662.html) to perform the edit. 
+
+```cs
+  // must be on the MCT
+
+  // build the LasPointClassificationDescription
+  // assign a new classification code to be assigned to the selected LAS points
+  // don't alter any of the classification flags
+  var edits = new LasPointClassificationDescription();
+  edits.ClassCode = 6;
+
+  if (lasDatasetLayer.CanClassifyLasPoints(edits))
+     lasDatasetLayer.ClassifyLasPoints(edits, true);
+
+
+  // alternatively set up the LasPointClassificationDescription to modify classification flags
+  var edits2 = new LasPointClassificationDescription();
+  edits2.KeyPoints = LasClassFlagEditType.Set;
+  edits2.SyntheticPoints = LasClassFlagEditType.Clear;
+  // don't change the OverlapPoints, WithheldPoints flags
+
+  // apply the edit
+  if (lasDatasetLayer.CanClassifyLasPoints(edits2))
+     lasDatasetLayer.ClassifyLasPoints(edits2, true);
+
+
+  // or perform both a classification code and classification flag edit
+  var edits3 = new LasPointClassificationDescription();
+  edits3.ClassCode = 5;
+  edits3.KeyPoints = LasClassFlagEditType.Set;
+  edits3.SyntheticPoints = LasClassFlagEditType.Clear;
+  // be explicit about not changing the other flags
+  edits3.WithheldPoints = LasClassFlagEditType.NoChange;
+  edits3.OverlapPoints = LasClassFlagEditType.NoChange;
+
+  // apply the edit
+  if (lasDatasetLayer.CanClassifyLasPoints(edits3))
+    lasDatasetLayer.ClassifyLasPoints(edits3, true);
+
+```
+
+-->

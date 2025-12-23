@@ -1,4 +1,4 @@
-### [Home](../wiki)
+### [Home](home)
 
 **[ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)**
 

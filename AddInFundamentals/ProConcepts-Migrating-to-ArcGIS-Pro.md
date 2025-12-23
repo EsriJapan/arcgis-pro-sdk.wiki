@@ -8,24 +8,24 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          04/25/2025 
-    ArcGIS Pro:    3.5
+    Date:          10/30/2025 
+    ArcGIS Pro:    3.6  
     Visual Studio: 2022
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 <!--
-#### In this topic
+#### In this topic 
 -->
 #### トピック
 
 <!-- 
  * [Overview](#overview)
- * [Transitioning to ArcGIS Pro](#Transitioning-to-ArcGIS-Pro)
- * [Customization Options](#Customization-Options)
- * [Extensibility Patterns](#Extensibility-Patterns)
- * [Programming Patterns](#Programming-Patterns)
- * [Learning the Pro SDK](#Learning-the-Pro-SDK)
+ * [Transitioning to ArcGIS Pro](#transitioning-to-arcgis-pro)
+ * [Customization Options](#customization-options)
+ * [Extensibility Patterns](#extensibility-patterns)
+ * [Programming Patterns](#programming-patterns)
+ * [Learning the Pro SDK](#learning-the-pro-sdk)
 
 
 
@@ -195,7 +195,7 @@ SDK を使用して構築できる ArcGIS Pro の拡張パターンは 4 つあ�
 <!--
 ### Module Add-in
 -->
-## モジュール アドイン
+### モジュール アドイン
 <!--
 The module add-in is the most popular extensibility pattern as it provides the developer with flexibility and many capabilities.  Use the add-in pattern to create new tools and commands with custom functionality which access the Pro APIs, geoprocessing tools, modify the Pro Ribbon by creating custom tabs and add/move/remove tools, and make a workflow in Pro more efficient.
 
@@ -495,7 +495,7 @@ ArcGIS Pro アドイン開発者は、.NET で独自のライセンシング メ
 <!--
 ## Learning the Pro SDK
 -->
-### ArcGIS Pro SDK の学習
+## ArcGIS Pro SDK の学習
 
 <!--
 The following are links to resources in getting started and learning the Pro SDK.

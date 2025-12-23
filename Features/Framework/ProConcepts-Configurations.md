@@ -13,13 +13,53 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5  
+Date:          10/30/2025
+ArcGIS Pro:    3.6  
 Visual Studio: 2022
  ```
 
+<!--
+**In this topic**
+-->
 **トピック**
 
+<!--
+* [Overview](#overview)
+* [Structure](#structure)
+* [Compilation](#compilation)
+* [Runtime](#runtime)
+* [Installation](#installation)
+* [DAML Schema](#daml-schema)
+  * [Configuration Element](#configuration-element)
+  * [Configuration Child Elements](#configuration-child-elements)
+    * [ConfigurationManager Element](#configurationmanager-element)
+    * [Addins Element](#addins-element)
+      * [AddIns Child Elements](#addins-child-elements)
+* [Configuration Manager](#configuration-manager)
+  * [Configuration Callbacks](#configuration-callbacks)
+      * [Pre-initializing](#pre-initializing)
+        * [OnShowSplashScreen](#onshowsplashscreen)
+        * [RuntimeDamlFile](#runtimedamlfile)
+      * [Initializing](#initializing)
+        * [OnApplicationInitializing](#onapplicationinitializing)
+        * [OnCreateDaml](#oncreatedaml)
+        * [ApplicationName](#applicationname)
+        * [OnUpdateDatabase](#onupdatedatabase)
+        * [Icon](#icon)
+        * [OnValidateLicense](#onvalidatelicense)
+        * [TitleBarText](#titlebartext)
+        * [OnShowStartPage](#onshowstartpage)
+        * [Options Reset](#options-reset)
+      * [Ready](#ready)
+        * [OnApplicationReady](#onapplicationready)
+        * [OnCreateQuickAccessToolbar](#oncreatequickaccesstoolbar)
+        * [OnShowAboutPage](#onshowaboutpage)
+        * [OnCanExecuteCommand](#oncanexecutecommand)
+        * [OnExecuteCommand](#onexecutecommand)
+  * [Subscribing to Application Events](#subscribing-to-application-events)
+
+
+-->
 * [概要](#概要)
 * [構造](#構造)
 * [コンパイル](#コンパイル)
@@ -180,11 +220,10 @@ Configurations use the same installation pattern as add-ins. Double-click the .p
 
 ![configuration-install.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-install.png "Configuration Installation Utility")
 
-## DAML スキーマ
-
 <!--
 ## DAML Schema
 -->
+## DAML スキーマ
 
 <!--
 Configurations are declared in Config.daml within a `<Configuration ...></Configuration>` section specified as a child of the root `<ArcGIS ...></ArcGIS>` element.
@@ -216,7 +255,6 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
 <!--
 ### Configuration Element
 -->
-
 ### Configuration 要素
 
 <!--
@@ -225,6 +263,7 @@ There can only be one Configuration element per DAML. The Configuration element 
 DAML ごとに存在できる構成管理の要素は1つしかありません。構成管理の要素は _blockAddInTab_,_blockCustomizeDialog_, _blockPerfMeter_, および _checkForUpdatesAtStartup_ の 4 つのオプション属性があります。
 
 **blockAddInTab**
+
 <!--
 Default value: false
 -->
@@ -238,10 +277,10 @@ true に設定すると、`blockAddInTab` 属性はリボンの _Add-In_ タブ�
 
 **blockCustomizeDialog**
 
-デフォルト値：false
 <!--
 Default value: false
 -->
+デフォルト値：false
 
 <!--
 When set to true, the `blockCustomizeDialog` attribute removes the “Customize the Ribbon” option from the ArcGIS Pro options property sheet. This blocks all user level customizations made from the ‘Customize the Ribbon’ page in the ‘Options’ property sheet. 
@@ -258,10 +297,10 @@ When set to true, the `blockCustomizeDialog` attribute removes the “Customize 
 
 **blockPerfMeter**
 
-デフォルト値：false
 <!--
 Default value: false
 -->
+デフォルト値：false
 
 <!--
 When set to true, the `blockPerfMeter` attribute blocks users from being able to start the ArcGIS Monitor.
@@ -270,10 +309,10 @@ When set to true, the `blockPerfMeter` attribute blocks users from being able to
 
 **CheckForUpdatesAtStartup**
 
-デフォルト値：true
 <!--
 Default value: true
 -->
+デフォルト値：true
 
 <!--
 When set to false, the `checkForUpdatesAtStartup` attribute unchecks the "Check for updates at startup" check box in the ArcGIS Pro backstage About tab.
@@ -304,10 +343,10 @@ ConfigurationManger 要素には、1つの必須属性 className があります
 
 **className**
 
-デフォルト値：none
 <!--
 Default value: none
 -->
+デフォルト値：none
 
 <!--
 Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10384.html) contract class.
@@ -332,10 +371,10 @@ Addins 要素を使って、アドインのセキュリティレベルを指定�
 
 **securityLevel**
 
-デフォルト値：0
 <!--
 Default value: 0
 -->
+デフォルト値：0
 
 <!--
 The `securityLevel` attribute can be set with an integer value from 0 to 5 specifying the add-in security level. These levels are identical to the [BlockAddins](ArcGIS-Pro-Registry-Keys#blockaddins) add-in security levels that can be set in the registry. 
@@ -346,6 +385,7 @@ The `securityLevel` attribute can be set with an integer value from 0 to 5 speci
 &#42;BlockAddins security levels (both HKLM and HKCU) can only be raised by a configuration. They cannot be lowered. A `securityLevel` value lower than a BlockAddin security level is ignored.
 -->
 &#42;BlockAddins のセキュリティレベル (HKLM と HKCU の両方)は、設定によってのみ上げることができます。BlockAddin のセキュリティレベルよりも低い `securityLevel` の値は無視されます。
+
 
 ```xml
  <Configuration>
@@ -360,16 +400,16 @@ Sets the add-in security level to 1 (signed add-ins only).
 アドインのセキュリティレベルを 1 に設定します (署名付きアドインのみ)。
 
 <!--
-#### AddIns Child Elements
+##### AddIns Child Elements
 -->
-#### AddIns の子要素
+##### AddIns の子要素
 
-##### AdditionalWellKnownFolder
+###### AdditionalWellKnownFolder
 
-デフォルト値：none
 <!--
 Default value: none
 -->
+デフォルト値：none
 
 <!--
 Provides the full path to a local folder or network share that will be treated as an admin add-in folder. Zero or more `AdditionalWellKnownFolder` child elements may be specified. `AdditionalWellKnownFolders` are probed for add-ins before any other folders (whether specified in the registry or otherwise).
@@ -518,7 +558,6 @@ The configuration callbacks are listed below in the **exact** order in which the
  <!--
  1. Initializing Callbacks
  -->
- 
  2. コールバックの初期化
     *  OnApplicationInitializing
     *  OnCreateDaml
@@ -533,9 +572,9 @@ The configuration callbacks are listed below in the **exact** order in which the
 -->
       --- アプリケーションウィンドウがここに表示されます ---
       
- <!--
- 3. Ready Callbacks
- -->
+<!--
+ 1. Ready Callbacks
+-->
  3. コールバックの準備
     * OnApplicationReady  
 <!--
@@ -558,9 +597,9 @@ The transition between the three application states is demarcated by two callbac
 3 つのアプリケーションの状態の遷移は、`OnApplicationInitializing` と `OnApplicationReady` の 2 つのコールバックによって区別されます。`OnApplicationInitializing` は初期化前から初期化への移行を示します。`OnApplicationReady` は初期化から準備完了への移行を示します。
 
 <!--
-### Pre-initializing
+#### Pre-initializing
 -->
-### 初期化前
+#### 初期化前
 
 <!--
 The only thing you should really do in pre-initializing is provide a splash screen (if you choose to override the default). You are very early in the Pro lifecycle at this stage. The Pro WPF application has not been started yet so making any calls that assume there is a functioning UI thread (eg showing a message box) will crash the application. As none of the Pro extension assemblies have been loaded yet, making any Pro API calls during pre-initialization will crash the application.
@@ -607,7 +646,7 @@ During Pre-initializing, do **not**:
 -->
  * 任意のカスタムUI (メッセージボックスなど) の表示
 
-#### OnShowSplashScreen
+##### OnShowSplashScreen
 
 <!--
 Override this function to display a custom splash screen on startup. The splash screen should be a borderless WPF window. The ArcGIS Pro SDK Configuration template adds a splash screen window to your Configuration that can be customized. If a null Window is returned Pro’s default splash screen is displayed.
@@ -616,17 +655,17 @@ Override this function to display a custom splash screen on startup. The splash 
 
 ![configuration-splash.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-splash.png "Custom splash screen")
 
-#### RuntimeDamlFile 
+##### RuntimeDamlFile 
 <!--
 Override this function if you want your configuration’s DAML to come from a different XML file (than the default Config.daml). DAML returned from `RunTimeDamlFile` superseeds any DAML read from the default Config.daml (it is a replace, not a "combine"). If you want to supply DAML content based on logic that requires the Pro API you should use `OnCreateDAML` instead.
 -->
-構成管理の DAML を (デフォルトの Config.daml とは）異なるXML ファイルから生成したい場合は、この関数をオーバーライドします。`RunTimeDamlFile` から返された DAML は、デフォルトの Config.daml から読み込まれた DAML を上書きします (これは「結合」ではなく「置換」です)。Pro API を必要とするロジックに基づいて DAML コンテンツを提供したい場合は、代わりに `OnCreateDAML` を使用する必要があります。
+構成管理の DAML を (デフォルトの Config.daml とは) 異なるXML ファイルから生成したい場合は、この関数をオーバーライドします。`RunTimeDamlFile` から返された DAML は、デフォルトの Config.daml から読み込まれた DAML を上書きします (これは「結合」ではなく「置換」です)。Pro API を必要とするロジックに基づいて DAML コンテンツを提供したい場合は、代わりに `OnCreateDAML` を使用する必要があります。
 
 <!--
-### Initializing
+#### Initializing
 -->
 
-### 初期化
+#### 初期化
 
 <!--
 Within Initializing, the configuration typically has two tasks:
@@ -769,30 +808,30 @@ Failure to follow these constraints will crash the application.
  &#42;アプリケーションの準備が整う前に構成管理内の Pro イベントを登録する方法については、[アプリケーション イベントの登録](#subscribing-to-application-events) を参照してください。<br/>
 
 <!--
-&#42;The startup page [[is]] safe to show.<br/>
+ &#42;The startup page [[is]] safe to show.<br/>
 -->
  &#42;スタート ページは表示しても問題ありません。
 
 <!--
-&#42;A custom login UI or similar is appropriate as needed. Do not use Pro WPF resources.  
+ &#42;A custom login UI or similar is appropriate as needed. Do not use Pro WPF resources.  
 -->
  &#42;必要に応じて、カスタムログイン UI などが適切です。 Pro WPF リソースを使用しないでください。
 
-#### OnApplicationInitializing
+##### OnApplicationInitializing
 
 <!--
 This function is the first opportunity the ConfigurationManager has to call into a few parts of the application the most important of which is the API for Online and Portal communication. This callback is also passed a `CancelEventArgs` and if its Cancel property is set to true the application will immediately shutdown.
 -->
 この関数は、ConfigurationManager がアプリケーションのいくつかの部分を呼び出す最初の機会であり、その中で最も重要なのは、オンラインおよびポータル通信用の API です。このコールバックにも、`CancelEventArgs` が渡され、その Cancel プロパティが true に設定される場合、アプリケーションは直ちにシャットダウンします。
 
-#### OnCreateDaml
+##### OnCreateDaml
 
 <!--
 Override this function to provide DAML in the form of an XML string at run-time. For example, if you’ve determined previously in `OnApplicationInitializing` that the current user has the role of Editor versus Manager (eg via a query to portal or online), and this role requires different DAML be provided. DAML provided via OnCreateDaml will superseed any DAML previously read from the Configuration (with the exception of the Configuration DAML element itself - that cannot be changed after the fact).
 -->
 実行時に DAML を XML 文字列の形で提供するには、この関数をオーバーライドします。たとえば、`OnApplicationInitializing` で現在のユーザーが編集者と管理者の役割を持っていると判断した場合 (ポータルまたはオンラインへのクエリなど)、この役割には異なる DAML　を提供する必要があります。OnCreateDaml を介して提供された DAML は、以前に構成管理から読み込まれた DAML よりも優先されます (構成管理の DAML 要素自体は例外ですが、これは後から変更することはできません)。
 
-#### ApplicationName
+##### ApplicationName
 <!--
 Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown. 
 -->
@@ -806,7 +845,7 @@ By default, the title will be the current open project name. Refer to [TitleBarT
 -->
 デフォルトでは、現在開いているプロジェクト名がタイトルとして表示されます。3.0 でのタイトルバーにApplicationName を表示する方法は、[TitleBarText](#titlebartext)を参照してください。
 
-#### OnUpdateDatabase
+##### OnUpdateDatabase
 <!--
 During startup, all of the DAML files from Pro (bin\Extensions), detected add-ins, and the configuration, are merged into one DAML database (XML). That XML database is passed as the parameter to this function. You can modify the final merged database in `OnUpdateDatabase` before it is processed to define the Pro UI. As an example, the following implementation of `OnUpdateDatabase` deletes all of the tabs from the Pro Ribbon except those of the configuration.
 -->
@@ -843,19 +882,19 @@ Refer to [ProGuide Configurations](ProGuide-Configurations) for a more in-depth 
 -->
 より詳細な例については、[ProGuide Configurations](ProGuide-Configurations) を参照してください。
 
-#### Icon
+##### Icon
 <!--
 Override this property to customize the application icon in the application title bar. Icon can be called more than once.
 -->
 このプロパティをオーバーライドすると、アプリケーションのタイトルバーに表示されるアプリケーションのアイコンをカスタマイズすることができます。アイコンは複数回呼び出すことができます。
 
-#### OnValidateLicense
+##### OnValidateLicense
 <!--
 This callback gives the configuration a chance to perform its own license checking at start-up. Return false to signal a licensing problem has occurred. Returning false will terminate the application startup and the application will shut down.
 -->
 このコールバックは、構成管理が起動時に独自のライセンスチェックを行う機会を与えます。ライセンスの問題が発生した場合は、false を返します。false を返すと、アプリケーションの起動が終了し、アプリケーションがシャットダウンします。
 
-#### TitleBarText
+##### TitleBarText
 <!--
 Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened. 
 --> 
@@ -900,7 +939,7 @@ To show all three title components together, Name - Title - Subtitle, same as wa
 
 ![configuration-with-title.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-with-title.png "2.x style title")
 
-#### OnShowStartPage
+##### OnShowStartPage
 <!--
 The custom startup page (landing page) to show once the application is ready. If a null FrameworkElement is returned Pro’s default startup page is displayed. The startup page can safely reference ArcGIS Pro resources in its xaml.
 -->
@@ -917,16 +956,16 @@ Note: Your start page is _requested_ during Initializing and _shown_ in _Ready_.
 注：初期化中にスタートページが要求され、Ready に表示されます。
 
 <!--
-#### Options Reset  
+##### Options Reset  
 -->
-#### オプションのリセット  
+##### オプションのリセット  
 
 <!--
 Users can customize the appearance of the application via the (project) Options property page accessible from the Pro Backstage (use `<Configuration blockCustomizeDialog="false" ...>` to prevent ribbon customization). If users change the ribbon or Quick Access Toolbar, QAT, or reset customizations on the ribbon or QAT they have previously made (during the session on the options dialog) then the application re-initializes the ribbon and/or QAT resulting in your `OnApplicationInitializing`, `OnCreateDaml` and `OnUpdateDatabase` callbacks being called as well as the application name and icon. This allows your configuration to respond to customization changes made via the application UI once it is already up and running and re-apply any modifications, etc. 
 -->
 ユーザーは、Pro Backstage からアクセスできる(プロジェクトの) オプション プロパティ ページを使って、アプリケーションの外観をカスタマイズすることができます (リボンをカスタマイズしないようにするには、`<Configuration blockCustomizeDialog="false" ...>` を使用します)。ユーザーがリボンやクイックアクセスツールバー (QAT) を変更したり、以前に行ったリボンや QAT のカスタマイズをリセットしたりすると(セッション中にオプションダイアログで)、アプリケーションはリボンや QAT を再初期化し、`OnApplicationInitializing`、`OnCreateDaml`、`OnUpdateDatabase` のコールバックが呼び出され、アプリケーション名とアイコンが表示されます。これにより、すでに稼働しているアプリケーションの UI を介して行われたカスタマイズの変更に対応し、修正を再適用するなどの構成が可能になります。
 
-### Ready
+#### Ready
 
 <!--
 **Application State**  
@@ -948,18 +987,18 @@ Note: just because it is safe to call a Pro API aspect does not mean, necessaril
 -->
 注：Pro API のアスペクトを呼び出しても安全だからといって、必ずしも多くのプロパティやクラスが NULL にならないとは限りません。例えば、プロジェクトがまだ開かれていない場合、`Project.Current` と `MapView.Active` のプロパティは、安全にアクセスできるようになったとしても、NULL となります。
 
-#### OnApplicationReady
+##### OnApplicationReady
 <!--
 Called after the application has fully initialized. This is called right after the `ArcGIS.Desktop.Framework.Events.ApplicationReadyEvent` and right before the `ArcGIS.Desktop.Framework.Events.ApplicationStartupEvent` are published. Both events represent, for all intents and purposes, the same thing as `OnApplicationReady`.
 -->
 アプリケーションが完全に初期化された後に呼び出されます。これは、`ArcGIS.Desktop.Framework.Events.ApplicationReadyEvent`が発行された直後と、`ArcGIS.Desktop.Framework.Events.ApplicationStartupEvent`が発行される直前に呼び出されます。これらのイベントは、どこから見ても `OnApplicationReady` と同じことを表しています。
 
-#### OnCreateQuickAccessToolbar
+##### OnCreateQuickAccessToolbar
 
 <!--
-Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework/#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run. 
+Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run. 
 -->
-アプリケーションがスタートページを閉じて、セッションの最初のプロジェクトを開いているときに呼び出されます。OnCreateQuickAccessToolbar を使って、アプリケーション [クイックアクセスツールバー](ProConcepts-Framework/#quick-access-toolbar-qat) のデフォルトの設定を上書きします。OnCreateQuickAccessToolbar の目的は、QAT の初期設定を行うことです。Configuration Manager がコールバックを介して提供する QAT の構成管理は、初回の構成管理実行後に、アプリケーションによって `C:Users\\AppDataLocalESRI#{ApplicationName}Settings.xml` ファイルに永続化されます。
+アプリケーションがスタートページを閉じて、セッションの最初のプロジェクトを開いているときに呼び出されます。OnCreateQuickAccessToolbar を使って、アプリケーション [クイックアクセスツールバー](ProConcepts-Framework#quick-access-toolbar-qat) のデフォルトの設定を上書きします。OnCreateQuickAccessToolbar の目的は、QAT の初期設定を行うことです。Configuration Manager がコールバックを介して提供する QAT の構成管理は、初回の構成管理実行後に、アプリケーションによって `C:Users\[ユーザー名]AppData\Local\ESRI{ApplicationName}Settings.xml` ファイルに永続化されます。
 
 <!--
 After the configuration has been run the first time, the Pro application _will use the persisted `{ApplicationName}Settings.xml` file for the QAT configuration for subsequent sessions running under your Configuration Manager (not its OnCreateQuickAccessToolbar callback even though it will still be called). Changes made to the QAT via the options dialog (by users) on the Pro backstage will be saved to _that_ settings file (so they can be re-applied the next time the Pro application is started under your Configuration Manager). 
@@ -1018,7 +1057,7 @@ Resetting the QAT configuration on the (project) Options will reset the QAT to t
 -->
 (プロジェクト) オプションで QAT 構成管理をリセットすると、QAT は指定された構成管理マネージャーの `{ApplicationName}Settings.xml` ファイルに保存されている QAT 構成管理にリセットされます。
 
-#### OnShowAboutPage
+##### OnShowAboutPage
 <!--
 Return a user control that will add "about" information into the application’s About page. This callback is invoked each time the Pro about page tab is accessed. The ArcGIS Pro SDK Managed Configuration template adds a user control to your Configuration that can be customized to provide your about page information.
 -->
@@ -1031,13 +1070,13 @@ Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 -->
 例については [ProGuide Configurations](ProGuide-Configurations) を参照してください。
 
-#### OnCanExecuteCommand
+##### OnCanExecuteCommand
 <!--
 `OnCanExecuteCommand` and `OnExecuteCommand` callbacks act as a command filter. Command filters can be implemented to prevent execution of relevant commands. The `OnCanExecuteCommand` callback is passed the DAML ID of the command and its parent module each time the user "mouses over" an underlying command button on the Ribbon. `OnCanExecuteCommand` can return false to disable the given command. A false value will override the underlying enabled state of the command. Returning true is the default return value which does **not** modify the underlying enable/disable state of the command. Therefore if the command was enabled, it remains enabled. If the command was disabled then it remains disabled.
 -->
 `OnCanExecuteCommand` と `OnExecuteCommand` コールバックは、コマンド フィルターとして動作します。コマンド フィルターを実装することで、関連するコマンドの実行を防ぐことができます。`OnCanExecuteCommand` コールバックは、ユーザーがリボン上の基礎となるコマンドボタンを "マウスオーバー" するたびに、コマンドの DAML ID とその親モジュールが渡されます。OnCanExecuteCommand は、指定されたコマンドを無効にするために false を返すことができます。false を設定すると、コマンドの基本的な有効状態が上書きされます。false を設定すると、コマンドの基本的な有効状態が上書きされます。true を返すことは、コマンドの基本的な有効/無効の状態を変更しないデフォルトの戻り値です。したがって、コマンドが有効である場合は、有効なままです。コマンドが無効の場合は、無効のままです。
 
-#### OnExecuteCommand
+##### OnExecuteCommand
 <!--
 This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed.
 -->

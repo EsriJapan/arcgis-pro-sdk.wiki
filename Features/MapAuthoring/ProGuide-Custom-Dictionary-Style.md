@@ -6,11 +6,11 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          12/21/2020
-ArcGIS Pro:    3.5
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-## In this topic
+**In this topic**
  * [Overview](#overview)
  * [Prerequisites](#prerequisites)
  * [Part 1 - Procedure](#part-1---procedure)
@@ -851,8 +851,3 @@ Open Pro. Your "Redlands_Letters" layer that is using the "LETTERS-PO" dictionar
 ...and with the symbol outline code uncommented:
 
 ![style_with_colors3.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/style_with_colors3.png)
-
-
-
-
-

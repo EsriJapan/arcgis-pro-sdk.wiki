@@ -3,14 +3,14 @@ Language:      C# 7.2
 Subject:       Plugin Datasource
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin datasource to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin Datasource](../../arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
+This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin datasource to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin Datasource](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
 
-Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin datasources.
+Note: Please refer to [Pro Plugin registry key](ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) settings for use with Pro Plugin datasources.
 
 **Prerequisite**
 
@@ -34,7 +34,7 @@ Notice that the SimplePointPlugin project contains 3 source files (4 if you incl
  * ProPluginTableTemplate
  * ProPluginCursorTemplate
 
-`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](#ProConcepts-Plugin-Datasources).
+`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources).
 
 Note: To create a new Plugin Datasource project, run the 'ArcGIS Pro Plugin Datasource" project template installed with the 2.3+ Pro SDK.
 

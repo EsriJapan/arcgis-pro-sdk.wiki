@@ -3,37 +3,36 @@
 Language:              C#  
 Subject:               Raster  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          esri, http://www.esri.com  
-Date:                  4/17/2025  
-ArcGIS Pro:            3.5  
+Organization:          Esri, http://www.esri.com  
+Date:                  11/7/2025  
+ArcGIS Pro:            3.6  
 Visual Studio:         2022  
-.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ### Open raster dataset in a folder
-```cs
+```csharp
 // Create a FileSystemConnectionPath using the folder path.
-FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new System.Uri(@"C:\Temp"), FileSystemDatastoreType.Raster);
+FileSystemConnectionPath connectionPath = new(new System.Uri(@"C:\Temp"), FileSystemDatastoreType.Raster);
 // Create a new FileSystemDatastore using the FileSystemConnectionPath.
-FileSystemDatastore dataStore = new FileSystemDatastore(connectionPath);
+FileSystemDatastore dataStore = new(connectionPath);
 // Open the raster dataset.
 RasterDataset fileRasterDataset = dataStore.OpenDataset<RasterDataset>("Sample.tif");
 ```
-  
+
 ### Open raster dataset in a geodatabase
-```cs
+```csharp
 // Create a FileGeodatabaseConnectionPath using the path to the gdb. Note: This can be a path to a .sde file.
-FileGeodatabaseConnectionPath geodatabaseConnectionPath = new FileGeodatabaseConnectionPath(new Uri(@"C:\Temp\rasters.gdb"));
+FileGeodatabaseConnectionPath geodatabaseConnectionPath = new(new Uri(@"C:\Temp\rasters.gdb"));
 // Create a new Geodatabase object using the FileGeodatabaseConnectionPath.
-Geodatabase geodatabase = new Geodatabase(geodatabaseConnectionPath);
+Geodatabase geodatabase = new(geodatabaseConnectionPath);
 // Open the raster dataset.
 RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample");
 ```
-  
+
 ### Get the raster dataset definition from a raster dataset
-```cs
+```csharp
 await QueuedTask.Run(() =>
 {
   RasterDatasetDefinition rasterDatasetDefinition = rasterDataset.GetDefinition();
@@ -42,41 +41,41 @@ await QueuedTask.Run(() =>
   rasterDatasetDefinition.GetBandCount();
 });
 ```
-  
+
 ### Access the bands in a raster dataset
-```cs
+```csharp
 var count = rasterDataset.GetBandCount();
-RasterBand rasterBandByName = rasterDataset.GetBandByName(sBandName);
-var index = rasterDataset.GetBandIndex(sBandName);
+  RasterBand rasterBandByName = rasterDataset.GetBandByName(sBandName);
+  var index = rasterDataset.GetBandIndex(sBandName);
 
-// Get a RasterBand from the raster dataset
-RasterBand rasterBand = rasterDataset.GetBand(0);
+  // Get a RasterBand from the raster dataset
+  RasterBand rasterBand = rasterDataset.GetBand(0);
 
-// Get the RasterBandDefinition from the raster band.
-RasterBandDefinition rasterBandDefinition = rasterBand.GetDefinition();
-// Get the name of the raster band from the raster band.
-string bandName = rasterBandDefinition.GetName();
+  // Get the RasterBandDefinition from the raster band.
+  RasterBandDefinition rasterBandDefinition = rasterBand.GetDefinition();
+  // Get the name of the raster band from the raster band.
+  string bandName = rasterBandDefinition.GetName();
 ```
-  
+
 ### Access rows in a raster attribute table
-```cs
+```csharp
 var raster = MapView.Active.Map.GetLayersAsFlattenedList().OfType<RasterLayer>().FirstOrDefault();
-if (raster != null)
-{
-  await QueuedTask.Run(() =>
+  if (raster != null)
   {
-    var rasterTbl = raster.GetRaster().GetAttributeTable();
-    var cursor = rasterTbl.Search();
-    while (cursor.MoveNext())
+    await QueuedTask.Run(() =>
     {
-      var row = cursor.Current;
-    }
-  });
-}
+      var rasterTbl = raster.GetRaster().GetAttributeTable();
+      var cursor = rasterTbl.Search();
+      while (cursor.MoveNext())
+      {
+        var row = cursor.Current;
+      }
+    });
+  }
 ```
-  
+
 ### Create a raster cursor to iterate through the raster data
-```cs
+```csharp
 await QueuedTask.Run(() =>
 {
   // Create a full raster from the raster dataset.
@@ -105,9 +104,9 @@ await QueuedTask.Run(() =>
   while (rasterCursor.MoveNext());
 });
 ```
-  
+
 ### Read and Write pixels from and to a raster dataset using pixel blocks
-```cs
+```csharp
 await QueuedTask.Run(() =>
 {
   // Create a full raster from the raster dataset.
@@ -131,9 +130,9 @@ await QueuedTask.Run(() =>
   raster.Write(0, 0, currentPixelBlock);
 });
 ```
-  
+
 ### Process pixels using a pixel block
-```cs
+```csharp
 await QueuedTask.Run(() =>
 {
   // Read pixel values from the raster dataset into the pixel block starting from the given top left corner.
@@ -174,9 +173,9 @@ await QueuedTask.Run(() =>
   raster.Write(0, 0, currentPixelBlock);
 });
 ```
-  
+
 ### Calculate Raster statistics
-```cs
+```csharp
 //If a raster dataset has statistics, you can create a raster layer and get these statistics by accessing the colorizer.
 await QueuedTask.Run(() =>
 {
@@ -190,15 +189,14 @@ await QueuedTask.Run(() =>
   var min = stats.min;
 });
 ```
-  
 
-## Raster and Imagery Options
+# Raster and Imagery Options
 
 ### Get/Set Raster and Imagery Options
-```cs
+```csharp
 var ro = ApplicationOptions.RasterImageryOptions;
 
-QueuedTask.Run(() =>
+await QueuedTask.Run(() =>
 {
   var validCategories = ro.GetValidColorRampCategories();
   var validCategory = validCategories.FirstOrDefault();
@@ -316,7 +314,11 @@ QueuedTask.Run(() =>
   ro.SetUseWavelengthInformation(!useWavelengthInfo);
 });
 ```
-  
+
+
+
 
 
 <!-- Manually modify page only after this tag -->
+
+

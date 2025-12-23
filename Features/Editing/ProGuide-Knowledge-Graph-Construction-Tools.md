@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Editing, Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -13,7 +13,7 @@ This guide demonstrates how to create a construction tool for constructing Knowl
 
 All construction tools, not just knowledge graph link chart construction tools, are associated with a category that determines the type of geometry the tool is associated with. Feature categories include esri_editing_construction_point, esri_editing_construction_polyline, esri_editing_construction_polygon and esri_editing_construction_multipoint.  Knowledge Graph categories include esri_editing_construction_knowledge_graph_entity and esri_editing_construction_knowledge_graph_relationship. 
 
-The code used in this ProGuide can be found at [Knowledge Graph Construction Tools](../../arcgis-pro-sdk-community-samples/tree/master/Editing/KnowledgeGraphConstructionTools).
+The code used in this ProGuide can be found at [Knowledge Graph Construction Tools](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/KnowledgeGraphConstructionTools).
 
 **Prerequisites**
 * For background on construction tools, review the documentation [here](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#construction-tools)

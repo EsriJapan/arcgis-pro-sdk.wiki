@@ -3,19 +3,19 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 This guide will discuss defining custom Project and Application level settings using the Pro SDK.  Project and Application settings can be accessed off the Options property page dialog, via Options on the Pro backstage. 
 
 **In this Topic**  
- * Creating [custom project settings](#Custom-project-settings)
+ * Creating [custom project settings](#custom-project-settings)
  * Creating [application level settings](#custom-application-settings)
 
 
-### Custom project settings
+## Custom project settings
 Custom project settings are saved within a Pro project. The Pro SDK provides two overrides off the `Module` class to allow you to read and write custom settings to/from the project respectively: 
 
  * `OnReadSettingsAsync` to read your settings &#40;[topic10521.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10521.html)&#41;
@@ -51,15 +51,15 @@ These settings will be saved with each project and restored whenever a project t
 
 ![ProjectSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings2.png "Project Settings")
 
-#### Step 1: Creating the Module add-in project:
-Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](../../arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+### Step 1: Creating the Module add-in project:
+Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
-#### Step 2: Creating the project settings "View" and "ViewModel"
+### Step 2: Creating the project settings "View" and "ViewModel"
 * Add an ArcGIS Pro Property sheet item using the Pro SDK item templates to your add-in project.  Name the sheet ProjectSettings.xaml.  Its View Model, ProjectSettingsViewModel.cs, will be automatically created by the template. 
 
 Note that the ProjectSettingsViewModel class derives from [ArcGIS.Desktop.Framework.Contracts.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html) base class. 
 
-#### Step 3: Modify the ProjectSettings Property Sheet  
+### Step 3: Modify the ProjectSettings Property Sheet  
 
 Out of the box, the template defines a button to show the custom dialog. Because we will be using the existing Pro project options property sheet category we can delete the button and related code behind.
 
@@ -99,7 +99,7 @@ internal class ProjectSettings_ShowButton : Button {
 }
 ```
 
-#### Step 4: Modify the ProjectSettings Property Sheet
+### Step 4: Modify the ProjectSettings Property Sheet
 
 Design the new project settings property page View and set up its ViewModel properties.
 
@@ -107,7 +107,7 @@ Within ProjectSettings.xaml:
  * Delete the existing text block
  * Add a check box and text box WPF controls. Bind their IsChecked and Text properties, respectively, to a ModuleSetting1 and ModuleSetting2 property as shown below. 
 
-Note the [Esri styles](../../arcgis-pro-sdk/wiki/proguide-style-guide) used to style the controls.
+Note the [Esri styles](https://github.com/Esri/arcgis-pro-sdk/wiki/proguide-style-guide) used to style the controls.
 
 <table>
 <th> WPF Control </th> <th> Binding</td>
@@ -159,7 +159,7 @@ ProjectSettingsViewModel.cs:
 
 Notice that, if any of our properties are changed, we set our `IsModified` flag to be true. This signals to the containing property page that our content has been changed. Refer to [topic10573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10573.html).
 
-#### Step 5: Add the Property Page to the Project Options in the Config.daml
+### Step 5: Add the Property Page to the Project Options in the Config.daml
 
 The Pro SDK Property Sheet template adds new property pages, by default, to a custom property sheet category in your Config.daml. We need to change the property sheet category for our page from the custom one to the Pro Options category. Additionally, we need to make sure our page will show up in the "Project" section on the Pro Options property sheet dialog.
 
@@ -188,7 +188,7 @@ The caption of our page is "Sample Project Settings". This is the caption that w
 
 Note: Setting the `group` attribute to “Application” would add our property page to the __Application__ section of the Options dialog. We will see that in the second half of the guide.
 
-#### Step 6: Implement the Module class’ Overrides to Read and Write The New Project Settings.  
+### Step 6: Implement the Module class’ Overrides to Read and Write The New Project Settings.  
 
 In the Module1.cs file, create a Dictionary to store your custom project settings. You will use the the properties in ProjectSettingsViewModel to populate this dictionary with the user choices.
 
@@ -240,7 +240,7 @@ Module1.cs
         } 
 ```
 
-#### Step 7: Transfer Stored project Settings To and From the ProjectSettingsViewModel and Module.
+### Step 7: Transfer Stored project Settings To and From the ProjectSettingsViewModel and Module.
 
 In the ProjectSettingsViewModel.cs initialize private properties to store the “original values” of the project settings. Use the `InitializeAsync` override on the Page.
 
@@ -307,7 +307,7 @@ In the ProjectSettingsViewModel.cs initialize private properties to store the �
     }
 ```
 
-#### Step 7: Auto Load The Add-in  
+### Step 7: Auto Load The Add-in  
 
 We want our Add-in to load when ArcGIS Pro initializes. This way, it will be initialized when the first project is opened. In the Config.daml file, set the `autoload` attribute of the `<insertModule ...>` element to true.
 
@@ -318,7 +318,7 @@ We want our Add-in to load when ArcGIS Pro initializes. This way, it will be ini
 …
 ```
 
-#### Step 8: Build The Add-in and Test the Settings  
+### Step 8: Build The Add-in and Test the Settings  
 
 Build the add-in project and launch the debugger. ArcGIS Pro will launch. Open any project and test the new Project settings. Go to the backstage. Click on the Options button. You should see your custom property page in the list of Project pages.
 
@@ -328,7 +328,7 @@ Build the add-in project and launch the debugger. ArcGIS Pro will launch. Open a
 
 If you save the project, check that when you re-open it, your persisted values are shown in the "Sample Project Settings" page.
 
-#### Extra Considerations  
+### Extra Considerations  
 
 To reset your custom settings when a project _without_ custom settings is opened, either set them back (to defaults) on the `ProjectClosedEvent` or when it opens, on the `ProjectOpenedEvent`. `OnReadSettingsAsync` is only called if a project contains custom settings for your Module. It is called __before__ `ProjectOpenedEvent`.
 
@@ -361,17 +361,17 @@ Add the following code to your Module1.cs class:
    
 ```
 
-### Custom application settings  
+## Custom application settings  
 
 ArcGIS Pro Application level custom settings can be added to the existing Pro application settings via a .NET application settings file. Settings are modified via a .NET Properties.Settings class that we will define with our own custom properties and values. Settings are persisted to a user.config file in the logged-on user’s AppData folder and will be read at add-in initialization when the Settings class instance (in your add-in) is instantiated. Settings are saved when you explicitly call “save” on your Settings class instance (e.g. in response to a user changing settings on your custom application property sheet).
 
 Note: The steps below assume you have previously added the custom Project settings page to the Project options as described in the first part of this Guide, or have familiarized yourself with those steps.
 
-#### Step 1: Creating the application settings "View" and "ViewModel"  
+### Step 1: Creating the application settings "View" and "ViewModel"  
 
 Repeat the same procedure as before with custom Project settings. Add a new property page. Call it ApplicationSettings.xaml. Remove the default button and button code behind from the ApplicationSettingsViewModel.cs view model.
 
-#### Step 2: Design the new application settings property page View and set up the ViewModel properties
+### Step 2: Design the new application settings property page View and set up the ViewModel properties
 
  * Add two check boxes to the ApplicationSettings.xaml and bind their IsChecked properties to `GeneralSetting` and `OtherSetting` properties. Note: You are also adding two expanders bound to `IsGeneralExpanded` and `IsOtherExpanded` properties respectively.
 
@@ -433,7 +433,7 @@ ApplicationSettingsViewModel.cs:
     }
 ```
 
-#### Step 3: Define and declare the new property sheet in the add-in’s Config.daml  
+### Step 3: Define and declare the new property sheet in the addin’s Config.daml  
 
 We want the new property page to appear in Pro’s Options dialog under the “Application” section. Repeat the process you followed in **Step 5: Add the Property Page to the Project Options in the Config.daml** above.
 
@@ -455,7 +455,7 @@ Set the `group` attribute of the page element to `group="Application"`
 
 (You may have to scroll the Application options to see your custom entry)
 
-#### Step 4: Add a Settings.settings file (or "Settings1.settings" which is the default) to define the user preferences to ArcGIS Pro's user.config file
+### Step 4: Add a Settings.settings file (or "Settings1.settings" which is the default) to define the user preferences to ArcGIS Pro's user.config file
 
 The settings defined in the the ApplicationSettings and ApplicationSettingsViewModel will be configured in the add-in project's Settings1.settings file. The .NET Framework allows you to store Application settings dynamically via a user.config file in the current user's "AppData" location &#40;[Managing Application Settings (.NET)](https://docs.microsoft.com/en-us/visualstudio/ide/managing-application-settings-dotnet)&#41;
 
@@ -471,7 +471,7 @@ Any Application settings user.config file stored in the AppData location for Arc
 
 Visual studio will automatically generate a `Settings` class for you, with those properties, that derives from `System.Configuration.ApplicationSettingsBase`.
 
-#### Step 5: Implement the application settings property page overrides  
+### Step 5: Implement the application settings property page overrides  
 
 The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html). This class exposes overrides that can be called when the Property Sheet is Initialized, Committed and Cancelled. 
 
@@ -533,13 +533,13 @@ The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](ht
 
 Notice that we __save__ the changes immediately whenever the application settings are changed. Our changes are **not** tied to the Project "save" nor to Project events.
 
-#### Step 6: Build the add-in and test the settings
+### Step 6: Build the add-in and test the settings
 
 Build the add-in project and launch the debugger. ArcGIS Pro will launch. Open any project and test the new Application settings page. Change your custom application settings and click "Ok" on the Pro Options dialog.
 
 When you stop and restart the application, your "Sample App Settings" page should reflect your last saved application values.
 
-#### Step 7: Optional: Persist Application settings across multiple Pro versions
+### Step 7: Optional: Persist Application settings across multiple Pro versions
 Custom application settings can be persisted across multiple versions of Pro. These are the steps to persist the custom application settings:
 
 * In Visual Studio, open the Settings file in Designer mode.
@@ -573,4 +573,4 @@ The completed constructor should look similar to:
 ```
 * Now, when you upgrade to a newer version of ArcGIS Pro, the values of the two application settings - IsOtherExpanded and GeneralSetting will be persisted to the newer version.
 
-To see a sample with a complete workflow download the [BackStage_PropertyPage sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/BackStage_PropertyPage) from the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples).
+To see a sample with a complete workflow download the [BackStage_PropertyPage sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/BackStage_PropertyPage) from the [arcgis-pro-sdk-community-samples repo](https://github.com/Esri/arcgis-pro-sdk-community-samples).

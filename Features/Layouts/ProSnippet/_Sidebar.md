@@ -60,8 +60,8 @@
 #### [Create Predefined Shapes And Arrows](ProSnippets-Layouts#create-predefined-shapes-and-arrows)
 
 * [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
-* [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
-* [Create Predefined Shape Graphic Element](ProSnippets-Layouts#create-predefined-shape-graphic-element)<br>
+* [Create Predefined Shape Graphic Element 2](ProSnippets-Layouts#create-predefined-shape-graphic-element-2)<br>
+* [Create Predefined Shape Graphic Element 3](ProSnippets-Layouts#create-predefined-shape-graphic-element-3)<br>
 * [Create Line Arrow Element](ProSnippets-Layouts#create-line-arrow-element)<br>
 
 #### [Picture Elements](ProSnippets-Layouts#picture-elements)
@@ -80,7 +80,7 @@
 * [Create Map Frame 2](ProSnippets-Layouts#create-map-frame-2)<br>
 * [Create Legend 2](ProSnippets-Layouts#create-legend-2)<br>
 * [Create North Arrow From StyleItem 2](ProSnippets-Layouts#create-north-arrow-from-styleitem-2)<br>
-* [Create Table Frame](ProSnippets-Layouts#create-table-frame)<br>
+* [Create Table Frame 2](ProSnippets-Layouts#create-table-frame-2)<br>
 * [Create Scale Bar](ProSnippets-Layouts#create-scale-bar)<br>
 * [Create Scale Line](ProSnippets-Layouts#create-scale-line)<br>
 
@@ -191,3 +191,4 @@
 * [SetAutoCameraLinkedMapSeriesShape](ProSnippets-Layouts#setautocameralinkedmapseriesshape)<br>
 * [SetAutoCameraLinkedMapSeriesCenter](ProSnippets-Layouts#setautocameralinkedmapseriescenter)<br>
 
+ 

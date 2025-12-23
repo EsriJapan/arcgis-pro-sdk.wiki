@@ -1,225 +1,283 @@
   
 ```
 Language:              C#  
-Subject:               WorkflowManager  
+Subject:               Prosnippets WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          esri, http://www.esri.com  
-Date:                  4/17/2025  
-ArcGIS Pro:            3.5  
+Organization:          Esri, http://www.esri.com  
+Date:                  11/7/2025  
+ArcGIS Pro:            3.6  
 Visual Studio:         2022  
-.NET Target Framework: .Net 8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-### How to determine if there is an active Workflow Manager connection
-```cs
+### Determine if there is an active Workflow Manager connection
+```csharp
 // determine if there is an active Workflow Manager connection
-var isConnected = WorkflowClientModule.IsConnected;
+  var isConnected = WorkflowClientModule.IsConnected;
+
+  // Use the value of isConnected to determine if you can proceed with Workflow Manager operations
 ```
-  
-### How to get the Workflow Manager item Id
-```cs
+
+### Get the Workflow Manager item Id
+```csharp
 // Get the Workflow Manager item Id
-var itemId = WorkflowClientModule.ItemId;
+  var itemId = WorkflowClientModule.ItemId;
+
+  // Use the itemId to identify the Workflow Manager item
 ```
-  
-### How to get the Workflow Manager server url
-```cs
+
+### Get the Workflow Manager server url
+```csharp
 // Get the Workflow Manager server url
-var serverUrl = WorkflowClientModule.ServerUrl;
+  var serverUrl = WorkflowClientModule.ServerUrl;
+
+  // Use the serverUrl to identify the Workflow Manager server
 ```
-  
-### How to get the job Id associated with the active map view
-```cs
+
+### Get the job Id associated with the active map view
+```csharp
 // Get the job Id associated with the active map view
-var jobManager = WorkflowClientModule.JobsManager;
-var jobId = jobManager.GetJobId();
+  var jobManager = WorkflowClientModule.JobsManager;
+  jobId = jobManager.GetJobId();
+
+  // Use the jobId to identify the job associated with the active map view
 ```
-  
-### How to get the job Id associated with a map
-```cs
+
+### Get the job Id associated with a map
+```csharp
 // Get the job Id associated with a map
-mapUri = "myMapUri"; // Get a reference to a map using the ArcGIS.Desktop.Mapping API (active view, project item, etc.)
-var jobManager = WorkflowClientModule.JobsManager;
-var jobId = jobManager.GetJobId(mapUri);
+  var jobManager = WorkflowClientModule.JobsManager;
+  jobId = jobManager.GetJobId(mapUri);
+
+  // Use the jobId to identify the job associated with the map
 ```
-  
-### How to get the job Id associated with a running OpenProProjectItems step
-```cs
+
+### Get the job Id associated with a running OpenProProjectItems step
+```csharp
 // Get the job Id associated with a running OpenProItems step for a Pro Add-In module
 
-// In the Add-In Module class, override the ExecuteCommandArgs(string id) method and return a Func<Object[], Task> object like the sample below
-// Refer to the Workflow Manager ProConcepts Sample Code link for an example
+  // In the Add-In Module class, override the ExecuteCommandArgs(string id) method and return a Func<Object[], Task> object like the sample below
+  // Refer to the Workflow Manager ProConcepts Sample Code link for an example
 
-//protected override Func<Object[], Task> ExecuteCommandArgs(string id)
-//{
-//    return func1;
-//}
-
-Func<Object[], Task> func1 = (object[] args) => QueuedTask.Run(() =>
-{
+  Func<object[], Task> overrideFunction = (args) => QueuedTask.Run(() =>
+  {
     try
     {
-        // Get the jobId property from the OpenProProjectItemsStep arguments and store it.
-        OpenProProjectItemsStepCommandArgs stepArgs = (OpenProProjectItemsStepCommandArgs)args[0];
-        var jobId = stepArgs.JobId;
-        ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"Got job id from ProMappingStep args: {jobId}", "Project Info");
+      // Get the jobId property from the OpenProProjectItemsStep arguments and store it.
+      OpenProProjectItemsStepCommandArgs stepArgs = (OpenProProjectItemsStepCommandArgs)args[0];
+      var jobId = stepArgs.JobId;
+      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"Got job id from ProMappingStep args: {jobId}", "Project Info");
 
-        // Run the command specified by the id passed into ExecuteCommandArgs
-        IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper(id);
-        var command = wrapper as ICommand;
-        if (command != null && command.CanExecute(null))
-            command.Execute(null);
+      // Run the command specified by the id passed into ExecuteCommandArgs
+      IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper(id);
+      if (wrapper is ICommand command && command.CanExecute(null))
+        command.Execute(null);
     }
-    catch (System.Exception e)
+    catch (Exception e)
     {
-        ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"ERROR: {e}", "Error running command");
+      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($"ERROR: {e}", "Error running command");
     }
-});
-```
-  
-### How to get a job
-```cs
-// GetJob returns an existing job
-try
-{
-  var jobManager = WorkflowClientModule.JobsManager;
-  var job = jobManager.GetJob(jobId);
-  // Do something with the job
-}
-catch (NotConnectedException)
-{
-  // Not connected to Workflow Manager server, do some error handling
-}
-```
-  
-### Search for jobs using a detailed query
-```cs
-var search = new SearchQuery()
-{
-  // Search for all open high priority jobs assigned to users
-  Q = "closed=0 AND assignedType='User' AND priority='High'",
-  Fields = new List<string> { "jobId", "jobName", "assignedTo", "dueDate" },
-  // Sort by job assignment in ascending order and due date in descending order
-  SortFields = new List<SortField> 
-  { 
-    new SortField() { FieldName = "assignedTo", SortOrder = ArcGIS.Desktop.Workflow.Client.Models.SortOrder.Asc },
-    new SortField() { FieldName = "dueDate", SortOrder = ArcGIS.Desktop.Workflow.Client.Models.SortOrder.Desc }
-  }
-};
-var jobManager = WorkflowClientModule.JobsManager;
-var searchResults = jobManager.SearchJobs(search);
-var fields = searchResults.Fields;
-var results = searchResults.Results;
-```
-  
-### Search for jobs using a detailed query with an arcade expression
-```cs
-var search = new SearchQuery()
-{
-  // Search for jobs assigned to the current user using the arcade expression '$currentUser'
-  Q = "\"assignedType='User' AND closed=0 AND assignedTo='\" + $currentUser + \"' \"",
-  Fields = new List<string> { "jobId", "jobName", "assignedTo", "dueDate"},
-  // Sort by job name in ascending order
-  SortFields = new List<SortField> { new SortField() { FieldName = "jobName", SortOrder = ArcGIS.Desktop.Workflow.Client.Models.SortOrder.Asc }}
-};
-var jobManager = WorkflowClientModule.JobsManager;
-var searchResults = jobManager.SearchJobs(search);
-var fields = searchResults.Fields;
-var results = searchResults.Results;
-```
-  
-### Search for jobs using a simple string
-```cs
-var search = new SearchQuery() { Search = "My Search String" };
-var jobManager = WorkflowClientModule.JobsManager;
-var searchResults = jobManager.SearchJobs(search);
-var fields = searchResults.Fields;
-var results = searchResults.Results;
-```
-  
-### Get statistics for jobs
-```cs
-var query = new JobStatisticsQuery()
-{
-  // Search for open jobs assigned to users
-  Q = "\"assignedType='User' AND closed=0 \""
-};
-var jobManager = WorkflowClientModule.JobsManager;
-var results = jobManager.CalculateJobStatistics(query);
-var totalJobs = results.Total;
-```
-  
-### How to run steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-jobManager.RunSteps(jobId);
-```
-  
-### How to run specific steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-// Specify specific current steps in a job to run
-stepIds = new List<string> { "step12345", "step67890" };
-jobManager.RunSteps(jobId, stepIds);
-```
-  
-### How to stop running steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-// Get the job Id associated with the active map view
-var jobId = jobManager.GetJobId();
-// Stop the current steps in the job with the given id.
-jobManager.StopSteps(jobId);
-```
-  
-### How to stop specific running steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-// Get the job Id associated with the active map view
-var jobId = jobManager.GetJobId();
-// Specify specific running steps in a job to stop
-stepIds = new List<string> { "step12345", "step67890" };
-jobManager.StopSteps(jobId, stepIds);
-```
-  
-### How to finish steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-// Finish the current steps in the job with the given id.
-jobManager.FinishSteps(jobId);
-```
-  
-### How to finish specific steps on a job
-```cs
-var jobManager = WorkflowClientModule.JobsManager;
-stepIds = new List<string> { "step12345", "step67890" };
-jobManager.FinishSteps(jobId, stepIds);
-```
-  
-### How to subscribe to a workflow connection changed event.
-```cs
-var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
-{
-  // The connection has changed - Get the user's sign in status
-  var isUserSignedIn = e.IsSignedIn;
-  return Task.CompletedTask;
-});
-```
-  
-### How to unsubscribe from a workflow connection changed event.
-```cs
-var subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
-{
-  var isUserSignedIn = e.IsSignedIn;
-  return Task.CompletedTask;
-});
+  });
 
+  // Use overrideFunction to get the jobId from the step args when the command is executed
+```
+
+### Get a job
+```csharp
+// Note: QueuedTask is required to call Workflow Manager API methods
+  // GetJob returns an existing job
+  try
+  {
+    var jobManager = WorkflowClientModule.JobsManager;
+    var job = jobManager.GetJob(jobId);
+    // Do something with the job
+  }
+  catch (NotConnectedException)
+  {
+    // Not connected to Workflow Manager server, do some error handling
+  }
+  catch (Exception)
+  {
+    // Some other exception occurred, do some error handling
+  }
+  // Use the job object
+```
+
+### Search for jobs using a detailed query
+```csharp
+var search = new SearchQuery()
+  {
+    // Search for all open high priority jobs assigned to users
+    Q = "closed=0 AND assignedType='User' AND priority='High'",
+    Fields = ["jobId", "jobName", "assignedTo", "dueDate"],
+    // Sort by job assignment in ascending order and due date in descending order
+    SortFields =
+    [
+      new SortField() { FieldName = "assignedTo", SortOrder = SortOrder.Asc },
+      new SortField() { FieldName = "dueDate", SortOrder = SortOrder.Desc }
+    ]
+  };
+  var jobManager = WorkflowClientModule.JobsManager;
+  var searchResults = jobManager.SearchJobs(search);
+  var fields = searchResults.Fields;
+  var results = searchResults.Results;
+```
+
+### Search for jobs using a detailed query with an arcade expression
+```csharp
+var search = new SearchQuery()
+  {
+    // Search for jobs assigned to the current user using the arcade expression '$currentUser'
+    Q = "\"assignedType='User' AND closed=0 AND assignedTo='\" + $currentUser + \"' \"",
+    Fields = ["jobId", "jobName", "assignedTo", "dueDate"],
+    // Sort by job name in ascending order
+    SortFields = [new SortField() { FieldName = "jobName", SortOrder = SortOrder.Asc }]
+  };
+  var jobManager = WorkflowClientModule.JobsManager;
+  var searchResults = jobManager.SearchJobs(search);
+  var fields = searchResults.Fields;
+  var results = searchResults.Results;
+```
+
+### Search for jobs using a simple string
+```csharp
+var search = new SearchQuery() { Search = "My Search String" };
+  var jobManager = WorkflowClientModule.JobsManager;
+  var searchResults = jobManager.SearchJobs(search);
+  var fields = searchResults.Fields;
+  var results = searchResults.Results;
+
+  // Use the fields and results collections
+```
+
+### Get statistics for jobs
+```csharp
+var query = new JobStatisticsQuery()
+  {
+    // Search for open jobs assigned to users
+    Q = "\"assignedType='User' AND closed=0 \""
+  };
+  var jobManager = WorkflowClientModule.JobsManager;
+  var results = jobManager.CalculateJobStatistics(query);
+  var totalJobs = results.Total;
+```
+
+### Run steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  jobManager.RunSteps(jobId);
+```
+
+### Run specific steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  // Specify specific current steps in a job to run
+  var stepIds = new List<string> { "step12345", "step67890" };
+  jobManager.RunSteps(jobId, stepIds);
+```
+
+### Stop running steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  // Get the job Id associated with the active map view
+  jobId = jobManager.GetJobId();
+  // Stop the current steps in the job with the given id.
+  jobManager.StopSteps(jobId);
+```
+
+### Stop specific running steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  // Get the job Id associated with the active map view
+  jobId = jobManager.GetJobId();
+  // Specify specific running steps in a job to stop
+  List<string> stepIds = ["step12345", "step67890"];
+  jobManager.StopSteps(jobId, stepIds);
+```
+
+### Finish steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  // Finish the current steps in the job with the given id.
+  jobManager.FinishSteps(jobId);
+```
+
+### Finish specific steps on a job
+```csharp
+var jobManager = WorkflowClientModule.JobsManager;
+  List<string> stepIds = ["step12345", "step67890"];
+  jobManager.FinishSteps(jobId, stepIds);
+```
+
+### Subscribe to a workflow connection changed event.
+```csharp
+subscriptionToken = WorkflowConnectionChangedEvent.Subscribe(e =>
+  {
+    // The connection has changed
+    // Do something relevant
+    return Task.CompletedTask;
+  });
+```
+
+### Unsubscribe from a workflow connection changed event.
+```csharp
 WorkflowConnectionChangedEvent.Unsubscribe(subscriptionToken);
 ```
-  
+
+### Subscribe to job notification messages
+```csharp
+// Subscribe to the job message event to start receiving job and step notifications.
+  // Use the subscription token to unsubscribe from the event.
+  subscriptionToken = JobMessageEvent.Subscribe(e =>
+  {
+    var jobId = e.Message.JobId;
+    var msgType = e.MessageType;
+    var message = e.Message;
+    // Include logic to process the job / step messages
+  });
+
+  // Subscribe to certain jobs. This will add these jobIds to the list of already subscribed jobs.
+  var notifManager = WorkflowClientModule.NotificationManager;
+  notifManager.SubscribeToJobs(jobIds);
+```
+
+### Unsubscribe to messages for the given jobs
+```csharp
+// Unsubscribe from the job message event using the subscription token
+  JobMessageEvent.Unsubscribe(subscriptionToken);
+
+  // Unsubscribe from jobs using the same instance of Notification Manager used to subscribe to jobs.
+  // This will remove the jobs from the subscribed job list if no other clients are subscribed to those jobs.
+  var notifManager = WorkflowClientModule.NotificationManager;
+  notifManager.UnsubscribeFromJobs(jobIds);
+```
+
+### Send a response to Workflow Manager Server pertaining to a job's current step
+```csharp
+// Send a step response to Workflow Manager Server with additional information required for the step to continue.
+  // In this example, provide an answer response to a QuestionStepInfoRequiredMessage so that the Question step can complete.
+  // The response must include the jobId, stepId, and other information pertinent to the step.
+  var stepInfoResponseMessage = new QuestionStepInfoResponseMessage()
+  {
+    JobId = jobId,
+    StepId = stepId,
+    QuestionResponse = 1,
+    Comment = "Selected question response option 1"
+  };
+  var stepResponse = new StepResponse()
+  {
+    Message = stepInfoResponseMessage
+  };
+
+  var notifManager = WorkflowClientModule.NotificationManager;
+  notifManager.SendStepResponse(stepResponse);
+```
+
+
+
 
 
 <!-- Manually modify page only after this tag -->
+
 

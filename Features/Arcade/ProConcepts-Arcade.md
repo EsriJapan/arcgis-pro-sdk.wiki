@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Arcade
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -124,6 +124,6 @@ An `EvaluationException` is returned when there is a failure with execution of t
 
 `ArcadeOperationFailedException` is returned when there has been an underlying exception in `ArcadeEvaluationResult.GetResult()`, `ArcadeEvaluationResult.CastTo()` and `ArcadeEvaluationResult.IsEqual()`.
 
-### Additional References
+## Additional References
 
 The [ArcGIS Arcade](https://developers.arcgis.com/arcade/) documentation on the [ArcGIS Developers](https://developers.arcgis.com/) site provides an overview of the Arcade language, function reference documentation, and a playground for quick evaluation of expressions. [ProSnippets-MapAuthoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#arcade) contains numerous examples of `ArcadeScriptEngine` in use.

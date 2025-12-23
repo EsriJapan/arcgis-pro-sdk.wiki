@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          04/25/2025 
-ArcGIS Pro:    3.5  
+Date:          10/30/2025 
+ArcGIS Pro:    3.6  
 Visual Studio: 2022 
 ```
 
@@ -34,18 +34,18 @@ This guide contains advanced concepts regarding ArcGIS Add-ins and Configuration
 
 ********
 
-### Configure build server to build add-ins and configurations
+## Configure build server to build add-ins and configurations
 
 The standard build process of an ArcGIS Pro add-in and configuration will install the add-in or configuration for debugging purposes after the compilation completes. The installation process will fail if ArcGIS Pro is not installed on the build machine resulting in a build failure. Although not an issue for developers actively coding, compiling, debugging, etc. on their own machines, requiring an install of ArcGIS Pro can be a problem for a build server environment.
 
 Therefore, since version 1.4, build servers can be configured to compile add-ins and configurations without installing ArcGIS Pro. It is still necessary to deploy the ArcGIS Pro extension assemblies, etc. to the build server in their correct locations to satisfy compilation requirements. 
 
-#### Method 1: Using ArcGIS Pro Extensions Nuget
+### Method 1: Using ArcGIS Pro Extensions Nuget
 The recommended approach to build add-ins and configurations on a server is to use the [**ArcGIS Pro Extensions NuGet**](ProGuide-ArcGIS-Pro-Extensions-NuGet).
 
 Refer to the [instructions for using the ArcGIS Pro Nuget to build add-ins and configurations on build machines with continuous integration.](ProGuide-ArcGIS-Pro-Extensions-NuGet#install-instructions)
 
-#### Method 2: Manual configuration of build server
+### Method 2: Manual configuration of build server
 
 If for some reason, you do not want to use the NuGet,  follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
 
@@ -63,14 +63,14 @@ Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS 
 
 1. Build your Pro add-in or configuration.  The .esriAddInX, .proConfigX, or .esriPlugin file will be created in your project's output folder. It will not be installed.
 
-### Command line build
+## Command line build
 Use MSBuild.exe to build ArcGIS Pro Add-ins, Configurations, Plugins and Core Host Applications.  Here is the command line syntax to be used to build these Pro SDK projects.
 
 ```cmd
 "<Path-to-MSBuild>\MSBuild.exe" "MyAddIn.csproj" -t:rebuild
 ```
 
-### Add-in Versioning
+## Add-in Versioning
 
 Add-ins and configurations contain two versions:
 
@@ -89,7 +89,9 @@ The versions are stored as attributes on the DAML AddInInfo element:
 These attributes are required.
 
 **desktopVersion**  
-This is the minimum version of **ArcGIS Pro** that is required to load a particular add-in or configuration. It is generated when the add-in or configuration Visual Studio project is created. It should **not** be changed unless you intend to migrate your add-in or configuration to a different version of Pro. 
+This is the minimum version of **ArcGIS Pro** that is required to load a particular add-in or configuration. The value of the `desktopVersion` attribute is derived from the installed version of _ArcGIS Pro_, therefore, and not from the installed version of the Pro SDK. (Ideally, developers should keep the two in-sync, and this is recommended, but it is not required.*) `desktopVersion` is generated when the add-in or configuration Visual Studio project is created and it should **not** be changed unless you intend to migrate your add-in or configuration to a different version of Pro. 
+
+&#42;There are certain incompatibilities between different versions of the Pro SDK and ArcGIS Pro if developers do let them get out of sync. For example Pro and Pro SDK versions 3.2 and earlier use .NET 6 whereas current versions use .NET 8. However, generally speaking, using an older SDK with a newer Pro install should still generate compile-able code from the project and item templates. A newer SDK with an older Pro, however, will not work.
 
 Add-ins and configurations are **forwards** compatible across all _minor_ versions of ArcGIS Pro. Add-ins and configurations are not forward compatible across major versions (eg 2.x, 3.x, etc). Add-ins and configurations are not backwards compatible across **any** versions of ArcGIS Pro.
 
@@ -102,7 +104,7 @@ An add-in was created with a desktopVersion=`2.8.xxxx` (build number is ignored 
 Consult the [ProConcepts 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide) if you need to migrate your 2.x add-in or configuration to 3.0.
 
 **version**  
-`version` is the version of the add-in or configuration and is metadata provided to the add-in or configuration author for their own use. It should be edited by hand as necessary or see the [ProGuide: How to Increment Addin Version Number](ProGuide-‐-How-to-Increment-Addin-Version-Number) on how to automate that change.
+`version` is the version of the add-in or configuration and is metadata provided to the add-in or configuration author for their own use. It should be edited by hand as necessary or see the [ProGuide: How to Increment Addin Version Number](ProGuide-How-to-Increment-Addin-Version-Number) on how to automate that change.
 
 If multiple versions of the **same** Add-in are installed on the **same** machine (eg in different well-known folders) then the latest add-in version is the version that will be loaded _[[regardless]]_ of the order in which the well-known folders and default user folder are processed. Version comparison is evaluated for `Major.Minor.Build.Revision` components. The order or precedence being from left (Major version component - highest precedence) to right (Revision version component - lowest precedence).
 
@@ -112,7 +114,7 @@ Assuming no issues with `desktopVersion`: Two versions of an add-in are installe
 
 Assuming no issues with `desktopVersion`: Two versions of an add-in are installed on a system. One DAML contains `version=1.4`. One DAML contains `version=3.0`. The `version=3.0` of the add-in will be the version that loads.
 
-#### Plugin Versioning
+### Plugin Versioning
 
 Plugin data sources contain a `Config.xml`, not a `Config.daml` as is the case with add-ins and configurations. Plugins' schema follows 10x addins. They have a `<Version.../>` _element_ specifying the version of the plugin and a `<Target .../>` element with a `version` attribute specifying the minimum version of ArcGIS Pro. An example Config.xml is shown below: 
 
@@ -128,7 +130,7 @@ Plugin data sources contain a `Config.xml`, not a `Config.daml` as is the case w
 
 Other than that, the rules for versioning of plugins apply the same as described for add-ins and configurations.
 
-### Add-in Loading Scheme
+## Add-in Loading Scheme
 
 ArcGIS Pro framework will detect and load add-ins from "well-known" folders and the logged on user's default folder at start-up. The order of precedence in processing well-known folders and the default folder for add-ins is as follows:
 
@@ -139,7 +141,7 @@ ArcGIS Pro framework will detect and load add-ins from "well-known" folders and 
 
 Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
 
-#### 1. Configurations defined well-known folders
+### 1. Configurations defined well-known folders
 
 If you are running an [ArcGIS Pro Managed Configuration](ProConcepts-Configurations) you can define well-known folders for add-ins as part of your configuration DAML definition. Configurations are defined in DAML using a `Configuration` top-level element. Within the configuration DAML, add an `AddIns` child element that, in turn, can contain a collection of `AdditionalWellKnownFolder` elements, 1 per well-known folder. Any well-known folder specified as part of a configuration will be processed before any others (admin, user, default). See [ProConcepts Configurations, AdditionalWellKnownFolder](ProConcepts-Configurations#addins-child-elements) for more details.
 
@@ -154,7 +156,7 @@ In the following DAML snippet a managed configuration has been defined that defi
 </Configuration>
 ```
 
-#### 2. Admin well-known folders
+### 2. Admin well-known folders
 
 System administrators can define "Admin" folders by adding the `[Add-In Folders]` registry key to the `HKEY_LOCAL_MACHINE` hive. Add a string value, which is the full path to the well-known folder, for each well-known folder you want to add. ArcGIS Pro will search these folders at runtime for add-ins. See [HKLM Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys)
 
@@ -170,7 +172,7 @@ Windows Registry Editor Version 5.00
 
 The folder `\\NetworkShare\public\add-in-hklm` would be searched before user specified well-known folders but after any well-known folders declared within a (active) configuration.
 
-#### 3. Current User well-known folders
+### 3. Current User well-known folders
 
 At the user level, you can define well-known folders via the Add-In manager on the ArcGIS Pro backstage. In the Add-In Manager, click on Options > Add Folder... The folders defined here will be stored under [HKEY_CURRENT_USER\SOFTWARE\ESRI\ArcGISPro\Settings\Add-In Folders] in the registry. ArcGIS Pro will search any user-specified well-known folders at start up after any well-known folders declared within a configuration and any well-known folders specified in `HKLM\...\Add-In Folders`. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-values-1).
 
@@ -187,19 +189,19 @@ Windows Registry Editor Version 5.00
 
 The folder `D:\add-in-hkcu` would be searched before the default user folder but after any well-known folders declared within a (active) configuration or the `HKEY_LOCAL_MACHINE` hive.
 
-#### 4. Default folder  
+### 4. Default folder  
 
 By default when you install an add-in using the Esri supplied Add-in Installation Utility ("RegisterAddin.exe") or build an add-in within Visual Studio, it gets installed to `C:\Users\<userName>\Documents\ArcGIS\AddIns\ArcGISPro`. At start-up ArcGIS Pro will always load add-ins from this default location. The default location will be scanned last. 
 
-#### 5. Plug-in Default folder  
+### 5. Plug-in Default folder  
 
 By default when you install a plug-in datasource using the Esri supplied Add-in Installation Utility ("RegisterAddin.exe") or build a plugin datasource within Visual Studio, it gets installed to a versioned ArcGISPro folder. The version corresponds to the installed version of Pro, e.g. `C:\Users\<userName>\Documents\ArcGIS\AddIns\ArcGISPro3.3` where "3.3" is the installed version. In addition, because Plugins support forwards compatibility across minor versions (same as addins), previously installed plugins with the **same** major version and **lesser** minor version will also be loaded. So, in this example, assuming the installed version of ArcGIS Pro was 3.3, plugins within an ArcGISPro3.0, ArcGISPro3.1, and/or ArcGISPro 3.2 folder would all be loaded (assuming they were not the same plugin). A plugin datasource installed to an ArcGISPro3.4 folder would not. 
 
-#### Plug-in Loading Scheme  
+### Plug-in Loading Scheme  
 
 Plugins follow the same scheme as add-ins with the exception that additional well-known folders for plugins cannot be specified within the DAML of a Configuration.
 
-#### Control order of add-in loading using DAML  
+### Control order of add-in loading using DAML  
 
 In certain situations, you may need one add-in to be able to update the UI created by another add-in (eg to add or remove a button to/from a group defined in the another add-in's DAML). In this case, you need the add-in you are updating to be loaded **before** your add-in (so your DAML _can_ update it), regardless of which well-known folder it is located in. 
 
@@ -223,7 +225,7 @@ For example:
 
 In this case, the given add-in, "Add-in A", will load after its add-in dependency, "Add-in B", regardless of their location within any well-known folders or default folder.
 
-### Configurations Loading Scheme
+## Configurations Loading Scheme
 
 When a configuration is specified on the [command line](ProGuide-Command-line-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
 
@@ -235,11 +237,11 @@ Only one configuration can be loaded per session.
 
 Note: Refer to [Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Registry-Keys#usepublicconfigurationfolders) for use of <b>UsePublicConfigurationFolders</b> registry key. This alters the probed configuration folder location.
 
-### ArcGIS Pro Assembly references in your project  
+## ArcGIS Pro Assembly references in your project  
 
 When adding additional ArcGIS Pro Assembly references to your project in Visual Studio, ensure the Copy Local property is either empty or set to No. Setting Copy Local to Yes on ArcGIS Pro Assembly references can cause the ArcGIS Pro application to crash if it encounters mis-matched (older versions of) assemblies in the addin Assembly Cache.
 
-### Loading 3rd Party Assembly References
+## Loading 3rd Party Assembly References
 
 In loading your addin assemblies, ArcGIS Pro uses the AssemblyLoadContext: `System.Runtime.Loader.AssemblyLoadContext.Default` for .NET. `AssemblyLoadContext.Default` is documented [here](https://docs.microsoft.com/en-us/dotnet/core/dependency-loading/default-probing).
 
@@ -259,18 +261,26 @@ The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGIS
 
 **.NET does not support the GAC. The GAC is supported for .NET Framework applications only.
 
-#### Side by Side Loading to Resolve Addin Dependencies
+### Side by Side Loading to Resolve Addin Dependencies
 
-Starting at 3.5, addins and configurations will be loaded into their own assembly load context. Each assembly load context can load it's own version of an assembly allowing addins to each load their own version of addin assembly dependencies (to avoid conflicts), something that is not currently possible at 3.4 and earlier. More information on assembly load contexts can be found here: [Microsoft Learn - About System.Runtime.Loader.AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext).
+Starting at 3.5, addins and configurations can be loaded into their own assembly load context. Each assembly load context can load it's own version of an assembly allowing addins to each load their own version of addin assembly dependencies (to avoid conflicts), something that is not currently possible at 3.4 and earlier. More information on assembly load contexts can be found here: [Microsoft Learn - About System.Runtime.Loader.AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext).
 
-At 3.5, addins and configurations **must set a registry key** to be loaded into their own context. The default behavior, at 3.5, without the registry key being set or set to 0, will be to continue to use the `AssemblyLoadContext.Default` for addins and their dependencies. To opt-in for the independent AssemblyLoadContext behavior, set either the:
+This setting makes sure each add-in runs independently so that it doesn't interfere with others. This helps avoid problems caused by different add-ins using different versions of the same components. It also makes the system more stable—if one add-in has an issue, it’s less likely to affect the rest of the application.
+
+**3.5 Procedure**  
+At 3.5, addins and configurations **must set a registry key** to be loaded into their own context. The default behavior, at 3.5, without the registry key being set or set to 0, is to use the `AssemblyLoadContext.Default` for addins and their dependencies. To opt-in for the independent AssemblyLoadContext behavior, set either the:
 
  `HKLM\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD) or 
  `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
 
-At 3.6, the registry key requirement will be removed and addins and configurations will load into an independent assembly load context as the default behavior.
+**3.6+ Procedure**  
+At 3.6, the registry key has been removed and the default behavior of the application now uses an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The default value for `UseSideBySideAddins` is `false` or "off". This retains the default behavior at 3.5 and prior. The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
 
-### Obfuscation
+![AddinMgrSidebySide2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide2.png)
+
+To load addins side by side (into their own context) to prevent version assembly conflicts, users should check the checkbox "on" (and/or set the UseSideBySideAddins administrator setting to `true`).
+
+## Obfuscation
 
 Obfuscation helps to protect the intellectual property contained in .NET applications. Obfuscation tools rearrange code blocks to complicate decompiling. They also might encrypt strings that contain sensitive data. ArcGIS Pro add-ins and configurations can be obfuscated using any 3rd party obfuscating tools. However there are certain guidelines to follow while obfuscating the add-ins and configurations so that you do not encounter run-time issues.
 

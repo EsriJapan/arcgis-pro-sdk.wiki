@@ -8,8 +8,8 @@ Language:      C#
 Subject:       COGO
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -662,7 +662,7 @@ private double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
 
 Note in the code above that even though the circular arc is defined by the user with a chord distance, the arclength is used when writing the COGO attributes. Regardless of the entry parameters used to construct the circular arc, the mathematical equivalent for the arclength, radius and chord direction are always written as COGO attributes using full precision of the double fields. In this manner any other circular arc value can be recovered. For example, if the original circular arc was created by the user with a delta angle, that same delta angle value can be re-computed from the stored COGO attributes.
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png" height="350">
 
 Similarly, when constructing the geometry for the circular arc you can get the different parameter combinations by using first principle circular arc geometry. For example, in the code below we're creating a circular arc using a delta, arclength and the chord direction. The radius and chord length are pre-computed from the arc length and delta (also called the central angle). These are then used in the circular arc constructor.
 ```C#
@@ -682,7 +682,7 @@ MinorOrMajor MinMaj = dDelta > Math.PI ? MinorOrMajor.Major : MinorOrMajor.Minor
 
 The orientation of circular arcs are usually defined using one of three types of directions: tangent direction, chord direction, or radial direction.
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png" height="350">
 
 This code snippet shows how to get the chord direction from the tangent direction, chord length and radius:
 ```C#
@@ -1017,11 +1017,11 @@ For parcel data it is common practice to compute the area of a parcel using the 
 
 For example, here is a parcel and traverse:
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-grid01.png" height="250"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-grid01.png" height="250">
 
 (Note: the directions for the circular arcs are chord directions.)
 
-<a href="url"><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350"></a>
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
 
 The code for doing a compass rule adjustment and for calculating the COGO area of this parcel is as follows:
 ```C#

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/17/2025
-ArcGIS Pro:    3.5
+Date:          11/7/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -144,10 +144,12 @@ Visual Studio: 2022
 <tr><td>file_d2mx</td><td>File</td></tr>
 <tr><td>file_dae</td><td>File</td></tr>
 <tr><td>file_dic</td><td>File</td></tr>
+<tr><td>file_dmdesign</td><td>File</td></tr>
 <tr><td>file_eat</td><td>File</td></tr>
 <tr><td>file_ecd</td><td></td></tr>
 <tr><td>file_ecs</td><td></td></tr>
 <tr><td>file_emf</td><td>File</td></tr>
+<tr><td>file_esl</td><td></td></tr>
 <tr><td>file_eslpk</td><td>File</td></tr>
 <tr><td>file_esriTask</td><td>File</td></tr>
 <tr><td>file_exe</td><td>File</td></tr>
@@ -161,6 +163,7 @@ Visual Studio: 2022
 <tr><td>file_geojson</td><td>File</td></tr>
 <tr><td>file_glb</td><td>File</td></tr>
 <tr><td>file_gltf</td><td>File</td></tr>
+<tr><td>file_gml</td><td>File</td></tr>
 <tr><td>file_gpx</td><td>File</td></tr>
 <tr><td>file_gsg</td><td>File</td></tr>
 <tr><td>file_h264</td><td>File, Video</td></tr>
@@ -180,7 +183,7 @@ Visual Studio: 2022
 <tr><td>file_lpkx_schema</td><td>File, Layer, LayerX, Package</td></tr>
 <tr><td>file_lxp</td><td>File</td></tr>
 <tr><td>file_lyrx</td><td>File, Layer, LayerX, AddToMap</td></tr>
-<tr><td>file_m21</td><td>File, Video</td></tr>
+<tr><td>file_m21</td><td>File</td></tr>
 <tr><td>file_m2ts</td><td>File, Video</td></tr>
 <tr><td>file_mfc</td><td>File, Workspace, MFC, DontBrowseFiles, Container</td></tr>
 <tr><td>file_mkv</td><td>File, Video</td></tr>
@@ -188,13 +191,13 @@ Visual Studio: 2022
 <tr><td>file_mp2</td><td>File, Video</td></tr>
 <tr><td>file_mp4</td><td>File, Video</td></tr>
 <tr><td>file_mpeg</td><td>File, Video</td></tr>
-<tr><td>file_mpeg-4</td><td>File, Video</td></tr>
+<tr><td>file_mpeg-4</td><td>File</td></tr>
 <tr><td>file_mpeg2</td><td>File, Video</td></tr>
 <tr><td>file_mpeg4</td><td>File, Video</td></tr>
 <tr><td>file_mpg</td><td>File, Video</td></tr>
 <tr><td>file_mpg2</td><td>File, Video</td></tr>
 <tr><td>file_mpg4</td><td>File, Video</td></tr>
-<tr><td>file_mt2s</td><td>File, Video</td></tr>
+<tr><td>file_mt2s</td><td>File</td></tr>
 <tr><td>file_netcdf</td><td>File</td></tr>
 <tr><td>file_obj</td><td>File</td></tr>
 <tr><td>file_oic</td><td>File</td></tr>
@@ -213,9 +216,10 @@ Visual Studio: 2022
 <tr><td>file_rpk</td><td>File, Package</td></tr>
 <tr><td>file_rul</td><td>File</td></tr>
 <tr><td>file_skp</td><td>File</td></tr>
+<tr><td>file_sli</td><td></td></tr>
 <tr><td>file_spk</td><td>File, Package</td></tr>
 <tr><td>file_style</td><td>File</td></tr>
-<tr><td>file_stylx</td><td>File</td></tr>
+<tr><td>file_stylx</td><td>File, DontBrowseFiles, Container</td></tr>
 <tr><td>file_sure</td><td>File</td></tr>
 <tr><td>file_svg</td><td>File</td></tr>
 <tr><td>file_swm</td><td>File</td></tr>
@@ -393,6 +397,7 @@ Visual Studio: 2022
 <tr><td>portal_tpk</td><td>Portal, Package</td></tr>
 <tr><td>portal_tpkx</td><td>Portal, Package</td></tr>
 <tr><td>portal_url_3dtilesservice_3dobject</td><td>Portal, Service, Hosted</td></tr>
+<tr><td>portal_url_3dtilesservice_gaussianSplat</td><td>Portal, Service, Hosted</td></tr>
 <tr><td>portal_url_3dtilesservice_integratedmesh</td><td>Portal, Service, Hosted</td></tr>
 <tr><td>portal_url_datastore</td><td>Portal, Datastore, DontBrowsePortal, Container</td></tr>
 <tr><td>portal_url_datastore_dataset</td><td>Portal, Datastore, Dataset, Container</td></tr>
@@ -562,6 +567,7 @@ Visual Studio: 2022
 <tr><td>raster_nitf_nsf</td><td>Raster</td></tr>
 <tr><td>raster_nitf_ntf</td><td>Raster</td></tr>
 <tr><td>raster_nitf_profile</td><td>Raster, NITF</td></tr>
+<tr><td>raster_nitf_screen_overlay_layer</td><td>Raster, NITF</td></tr>
 <tr><td>raster_nitf_table</td><td>Table, NITF</td></tr>
 <tr><td>raster_nitf_tl1</td><td>Raster</td></tr>
 <tr><td>raster_nitf_tl2</td><td>Raster</td></tr>

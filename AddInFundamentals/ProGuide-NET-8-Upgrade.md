@@ -3,15 +3,18 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
+
 <!--
 * [Overview](#overview)
 * [Migrating from .NET 6 to .NET 8](#migrating-from-net-6-to-net-8)
 * [Migrating from .NET Framework to .NET 8](#migrating-from-net-framework-to-net-8)
 * [Developing new Add-ins for 3.3 and newer releases](#developing-new-add-ins-for-33-and-newer-releases)
+
+
 -->
 
 - [概要](#概要)
@@ -31,6 +34,7 @@ At release 3.3, ArcGIS Pro moved to **.NET 8**, Microsoft's latest version of .N
 1. This is **not** a breaking change.
 2. There are no changes to Pro APIs that require re-compilation
 3. Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
+
 -->
 リリース 3.3 で、ArcGIS Pro は Microsoft の .NET の最新バージョン（旧称「.NET Core」）である **.NET 8** に移行し、Long Term Support（LTS）が提供されました。
 
@@ -49,14 +53,14 @@ For your ArcGIS Pro SDK .NET development going forward at 3.3+, to re-compile an
 
 Assuming that Pro 3.3+ has been installed...
 
-1. Upgrade your Visual Studio 2022 to version 17.8 or better &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;. Ensure that you install .NET 8 as part of the Visual Studio update process.
-1. Change the target framework in your existing Visual Studio 2022 project to .NET 8
+1. Upgrade your Visual Studio 2022 to version 17.13 or better &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;. Ensure that you install .NET 8 as part of the Visual Studio update process.
+2. Change the target framework in your existing Visual Studio 2022 project to .NET 8
 -->
 ArcGIS Pro SDK .NET 開発を 3.3+ で進める場合、3.0 から 3.2 でビルドされたアドインを Pro 3.3+ に対して再コンパイルするには、次の移行手順を参照してください。これは、「アドイン」のみが特に言及されていますが、一般的にすべての .NET 6 Pro SDK 3.0 ～ 3.2 開発プロジェクトに適用されます。
 
 Pro 3.3+ がインストールされていると仮定すると...
 
-1. Visual Studio 2022 をバージョン 17.8 以降にアップグレードします ([ArcGIS Pro SDK の要件](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)を参照してください。)。Visual Studio の更新プロセスの一環として、.NET 8 がインストールされていることを確認する。
+1. Visual Studio 2022 をバージョン 17.13 以降にアップグレードします ([ArcGIS Pro SDK の要件](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)を参照してください。)。Visual Studio の更新プロセスの一環として、.NET 8 がインストールされていることを確認する。
 2. 既存の Visual Studio 2022 プロジェクトのターゲット フレームワークを .NET 8 に変更します。
 
 ![ChangingTargetFramework.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
@@ -77,7 +81,7 @@ Pro 3.3+ がインストールされていると仮定すると...
 8. Recompile.
 
 Note: if you see errors similar to the following:
- -->
+-->
 4. プロジェクトで Pro SDK「Esri.ArcGISPro.Extensions」NuGet パッケージを使用している場合は、バージョン 3.3 以降にアップグレードします。`NU1202 Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0` というエラーが表示される場合は、最初にターゲット フレームワークを .NET 8 に変更し忘れていることを意味します。
 5. Microsoft.Windows.Compatibility Nuget を使用している場合は、バージョン 8.0.3 以上に更新してください。
 6. プロジェクトが他の NuGet パッケージを使用している場合、それらが .NET 8 と互換性があることを確認して、必要に応じて更新してください。
@@ -85,6 +89,7 @@ Note: if you see errors similar to the following:
 8. リコンパイルします。
 
 注意: 以下のようなエラーが表示された場合：
+
 ```
 Error	CS1705
 Assembly 'ArcGIS.Desktop.Framework' with identity 'ArcGIS.Desktop.Framework, Version=13.3.0.0, Culture=neutral, 
@@ -136,11 +141,11 @@ If you have an addin created using version 2.x and the .NET Framework, you will 
 ## 3.3 以降の新しいアドインの開発
 
 <!-- 
-1. Upgrade Visual Studio 2022 to 17.8 at a minimum and make sure that .NET 8 is included &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;.
+1. Upgrade Visual Studio 2022 to 17.13 at a minimum and make sure that .NET 8 is included &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;.
 1. Upgrade your Pro and Pro SDK versions to 3.3+
 1. Create a new ArcGIS Pro SDK project in Visual Studio 2022 using the appropriate Pro SDK project template.
 -->
-1. Visual Studio 2022 を最低でも 17.8 にアップグレードし、.NET 8 が含まれていることを確認してください ([ArcGIS Pro SDK の要件](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)を参照してください。)。
+1. Visual Studio 2022 を最低でも 17.13 にアップグレードし、.NET 8 が含まれていることを確認してください ([ArcGIS Pro SDK の要件](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)を参照してください。)。
 2. Pro および Pro SDK のバージョンを 3.3+ にアップグレードしてください。
 3. 適切な Pro SDK プロジェクト テンプレートを使用して、Visual Studio 2022 で新しい ArcGIS Pro SDK プロジェクトを作成します。
 

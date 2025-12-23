@@ -15,8 +15,8 @@ Language:      C#
 Subject:       Network Diagrams
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022  
 ```  
   
@@ -25,7 +25,10 @@ Visual Studio: 2022
 
 <!-- **TODO**: **_Maintain your TOC_**. Include **all Topic** (Level 2 heading) and **Sub Topic** (Level 3 heading) titles in the TOC. Sub categories at a Level 4 or less need not be included. Examine the markdown of this page to see how to make a TOC. -->
 
-* [Introduction](#introduction)
+* [Overview](#overview)
+* [Resource Management](#resource-management)
+* [Namespace](#namespace)
+* [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services))
 * [Diagram manager](#diagram-manager)
 * [Diagram template](#diagram-template)
 * [NetworkDiagram class](#networkdiagram-class)
@@ -40,16 +43,14 @@ Visual Studio: 2022
 	* [Network diagram transaction semantics](#network-diagram-transaction-semantics)
 * [Pro Integration - Diagram layers](#diagram-layers)
 
-## Introduction
-
-### Overview
+## Overview
 
 Almost all of the methods in the utility network API should be called on the Main CIM Thread (MCT).
 The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 >Note: This topic assumes a basic understanding of the utility network information model. See the online help for more information.
 
-### Resource Management
+## Resource Management
 
 Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed network diagram API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since network diagrams are often services-based, many of these resources actually exist on the server.
 
@@ -57,11 +58,11 @@ The preferred pattern to manage these underlying unmanaged resources is by calli
 
 More information on these patterns, along with special cases that you should consider, can be found in the [resource management section of the geodatabase ProConcepts doc](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#resource-management).
 
-### Namespace
+## Namespace
 
 The items described in this document are included in the `ArcGIS.Core.Data.NetworkDiagrams` namespace.
 
-### Synchronous and Asynchronous Services
+## Synchronous and Asynchronous Services
 
 Many of the network diagram-related REST services are synchronous. These use the Network Diagram Server and have low processing overhead. Unfortunately, they can be susceptible to timeout if processing takes too long. To work around this, several of the REST endpoints provide asynchronous versions. Processing is offloaded from the Network diagram Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With these services, ArcGIS Pro will poll the service until the operation completes.
 
@@ -260,7 +261,7 @@ Network diagrams can be updated with the [`Update()`](https://pro.arcgis.com/en/
 
 [`Store()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75610.html) persists a temporary network diagram in the database, and [`Delete()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75587.html) removes it from the database.
 
-None of these editing methods can process utility network subnetwork system diagrams. These can only be updated by [`Subnetwork.Update()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17579.html) or deleted by the [subnetwork](#subnetworks). In addition, not every diagram template permits storage. The [`NetworkDiagramInfo.CanStore`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75622.html) property can be used to check this.
+None of these editing methods can modify utility network subnetwork system diagrams. They can only be updated by [`Subnetwork.Update()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17579.html) or through subnetwork removal. In addition, not every diagram template permits storage. The [`NetworkDiagramInfo.CanStore`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75622.html) property can be used to check this.
 
 ### Diagram flags
 

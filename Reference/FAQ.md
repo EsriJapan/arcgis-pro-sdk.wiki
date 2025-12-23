@@ -42,7 +42,7 @@ Any assembly with publicly scoped code that is not in this list is not supported
 ArcGIS Pro can be extended with:
  * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](https://pro.arcgis.com/en/pro-app/sdk/)
  * [Plugin data sources](ProConcepts-Plugin-Datasources)
- * [CoreHost](proconcepts-CoreHost) for custom apps or console programs
+ * [CoreHost](ProConcepts-CoreHost) for custom apps or console programs
  * [Python scripting](https://pro.arcgis.com/en/pro-app/arcpy/get-started/installing-python-for-arcgis-pro.htm)
  * [ArcGIS Pro Tasks](https://pro.arcgis.com/en/pro-app/help/tasks/whatistask.htm)
 
@@ -83,7 +83,7 @@ No. Only one configuration can be loaded per session. Consult [ProConcepts Confi
 
 #### Does the ArcGIS Pro SDK for .NET support stand-alone applications?
 
-Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer to [ProConcepts CoreHost](../wiki/proconcepts-CoreHost) for more information.
+Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer to [ProConcepts CoreHost](ProConcepts-CoreHost) for more information.
 
 #### Does the ArcGIS Pro SDK for .NET support automation?
 
@@ -97,11 +97,11 @@ Yes, addins can be signed with code signing certificates with private keys store
 
 #### Can I include document content with my add-in
 
-Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-resources). Refer to Document content.
+Yes. Consult [ProGuide Content and Image Resources](ProGuide-Content-and-Image-Resources). Refer to Document content.
 
 #### Can I use my add-in to install Toolboxes?
 
-Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-resources). Refer to Embedding Toolboxes.
+Yes. Consult [ProGuide Content and Image Resources](ProGuide-Content-and-Image-Resources). Refer to Embedding Toolboxes.
 
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
@@ -140,9 +140,9 @@ If you plan to use one of the Pro icons in your add-in, it should be used for a 
 
 #### Where can I find a reference for Pro DAML IDs?
 
-[ArcGIS Pro DAML ID Reference](../wiki/ArcGIS%20Pro%20DAML%20ID%20Reference) is a wiki page listing all the DAML values for controls and conditions. 
+[ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
-Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](../wiki#arcgis-pro-sdk-for-net-utilities) utility. 
+Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
 
 #### Are there samples for the SDK?
 
@@ -191,8 +191,6 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 As of ArcGIS Pro 3.3, ArcGIS Pro SDK requires .NET 8.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 8.0 or higher.
 
-Refer to the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
-
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
 Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a private gallery](ProGuide-Installation-and-Upgrade#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
@@ -209,7 +207,7 @@ This can occur after you applied the security vulnerability patches for both Arc
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.8 or higher. Please refer to the [Requirements](../wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.13 or higher. Please refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section for details.
 
 #### What is the minimum target .NET?
 
@@ -250,7 +248,7 @@ Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGI
 
 #### Why does ArcGIS Pro not load my add-in?
 
-Check your `desktopVersion` attribute in the Config.daml. Make sure your add-in desktopVersion is compatible with the version of Pro you are trying to run it on. Refer to [ProConcepts Advanced Topics, add-in versioning](ProConcepts-Advanced-Topics#add-in-versioning) for information on add-in versioning. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for other issues. 
+Check your `desktopVersion` attribute in the Config.daml. Make sure your add-in desktopVersion is compatible with the version of Pro you are trying to run it on. Refer to [ProConcepts Advanced Topics, add-in versioning](ProConcepts-Advanced-Topics#add-in-versioning) for information on add-in versioning. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#addin-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for other issues. 
 
 #### Why do I get this compiler warning when I build my add-in? 
 
@@ -310,11 +308,11 @@ At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .N
 ### Is ArcGIS Pro 3.3 a breaking change?
 No, ArcGIS Pro 3.3 is not a breaking change. There are no changes to Pro APIs that require re-compilation.  Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
 
-At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.8+ and .NET 6 to .NET 8. Consult the [ProGuide .NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information.
+At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.13+ and .NET 6 to .NET 8. Consult the [ProGuide .NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information.
 
 ### Do I need .NET 8 for 3.3?
 
-At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support. For your ArcGIS Pro SDK .NET development going forward at 3.3+, you will need .NET 8 and Visual Studio 2022 V17.8 or better.  
+At release 3.3, ArcGIS Pro has moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support. For your ArcGIS Pro SDK .NET development going forward at 3.3+, you will need .NET 8 and Visual Studio 2022 V17.13 or better.  
 
 ### Why do I get a "Package Esri.ArcGISPro.Extensions30 is not compatible" Error Message with the ArcGIS Pro Extensions NugGet?
 
@@ -406,7 +404,7 @@ Generally, yes, as long as the different versions of the assemblies you referenc
 
 "There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
 
-Refer to the [ArcGIS Pro SDK Release notes](wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+Refer to the [ArcGIS Pro SDK Release notes](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
 
 #### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
 

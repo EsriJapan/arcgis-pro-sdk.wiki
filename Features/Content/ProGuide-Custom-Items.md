@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -428,4 +428,4 @@ Rebuild the add-in solution. Run the add-in in debug mode. Open your project sam
 
 ![custom-item10.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item10.png "Add Event Data to the Map")
 
-A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/QuakeItem).
+A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/QuakeItem).

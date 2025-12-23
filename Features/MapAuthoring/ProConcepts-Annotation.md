@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -212,6 +212,6 @@ static void InsertAnno(string textString, MapPoint mapPoint, int symbolID, Annot
 }
 ```
 
-### Additional References
+## Additional References
 
 The [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) and [ProGuide Annotation Editing Tools](ProGuide-Annotation-Editing-Tools) give examples of building construction and editing tools for annotation. Refer to [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) for additional reference information relevant for annotation editing customizations.

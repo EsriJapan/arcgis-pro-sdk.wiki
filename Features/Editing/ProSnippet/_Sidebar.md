@@ -43,6 +43,12 @@
 * [Enable Editing](ProSnippets-Editing#enable-editing)<br>
 * [Disable Editing](ProSnippets-Editing#disable-editing)<br>
 
+#### [Single Workspace Editing](ProSnippets-Editing#single-workspace-editing)
+
+* [Start a Single workspace edit session via a MapMember](ProSnippets-Editing#start-a-single-workspace-edit-session-via-a-mapmember)<br>
+* [Start a single workspace edit session - Full example](ProSnippets-Editing#start-a-single-workspace-edit-session---full-example)<br>
+* [Start a Single workspace edit session via a DatastoreConfiguration](ProSnippets-Editing#start-a-single-workspace-edit-session-via-a-datastoreconfiguration)<br>
+
 #### [Row Events](ProSnippets-Editing#row-events)
 
 * [Subscribe to Row Events](ProSnippets-Editing#subscribe-to-row-events)<br>
@@ -66,6 +72,11 @@
 * [Get a layers schema using Inspector](ProSnippets-Editing#get-a-layers-schema-using-inspector)<br>
 * [Inspector.AddValidate](ProSnippets-Editing#inspectoraddvalidate)<br>
 
+#### [Inspector Provider Class](ProSnippets-Editing#inspector-provider-class)
+
+* [Create a custom Feature inspector provider class](ProSnippets-Editing#how-to-create-a-custom-feature-inspector-provider-class)<br>
+* [Using the custom inspector provider class](ProSnippets-Editing#using-the-custom-inspector-provider-class)<br>
+
 #### [Accessing Blob Fields](ProSnippets-Editing#accessing-blob-fields)
 
 * [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
@@ -77,14 +88,12 @@
 * [Write an image to a raster field](ProSnippets-Editing#write-an-image-to-a-raster-field)<br>
 * [Write a compressed image to a raster field](ProSnippets-Editing#write-a-compressed-image-to-a-raster-field)<br>
 
-#### [Inspector Provider Class](ProSnippets-Editing#inspector-provider-class)
-
-* [Create a custom Feature inspector provider class](ProSnippets-Editing#how-to-create-a-custom-feature-inspector-provider-class)<br>
-* [Using the custom inspector provider class](ProSnippets-Editing#using-the-custom-inspector-provider-class)<br>
-
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
+
+#### [Sketch Events](ProSnippets-Editing#sketch-events)
+
 * [Listen to the sketch modified event](ProSnippets-Editing#listen-to-the-sketch-modified-event)<br>
 * [Listen to the before sketch completed event and modify the sketch](ProSnippets-Editing#listen-to-the-before-sketch-completed-event-and-modify-the-sketch)<br>
 * [Listen to the sketch completed event](ProSnippets-Editing#listen-to-the-sketch-completed-event)<br>
@@ -111,7 +120,10 @@
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Find table templates belonging to a standalone table](ProSnippets-Editing#find-table-templates-belonging-to-a-standalone-table)<br>
 * [Current template](ProSnippets-Editing#current-template)<br>
-* [Trigger template editing tool](ProSnippets-Editing#trigger-template-editing-tool)<br>
+* [Activate template and its default editing tool](ProSnippets-Editing#activate-template-and-its-default-editing-tool)<br>
+* [Activate template and a specific editing tool](ProSnippets-Editing#activate-template-and-a-specific-editing-tool)<br>
+* [Activate template and it's last selected tool](ProSnippets-Editing#activate-template-and-its-last-selected-tool)<br>
+* [Activate template without changing current tool](ProSnippets-Editing#activate-template-without-changing-current-tool)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
 * [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
@@ -123,15 +135,16 @@
 
 #### [Annotation](ProSnippets-Editing#annotation)
 
-* [Annotation Construction Tool](ProSnippets-Editing#annotation-construction-tool)<br>
 * [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
 * [Programmatically Create an Annotation Feature](ProSnippets-Editing#programmatically-create-an-annotation-feature)<br>
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
+* [Annotation Construction Tool](ProSnippets-Editing#annotation-construction-tool)<br>
 
 #### [Undo / Redo](ProSnippets-Editing#undo--redo)
 
+* [Undo/Redo Edit Operations](ProSnippets-Editing#undoredo-edit-operations)<br>
 * [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
 
 #### [Topology Properties](ProSnippets-Editing#topology-properties)
@@ -160,6 +173,7 @@
 #### [EditingOptions](ProSnippets-Editing#editingoptions)
 
 * [Get/Set Editing Options](ProSnippets-Editing#getset-editing-options)<br>
+* [Default or Fallback Tools](ProSnippets-Editing#default-or-fallback-tools)<br>
 * [Get/Set Editing Annotation Options](ProSnippets-Editing#getset-editing-annotation-options)<br>
 * [Get Sketch Vertex Symbology Options](ProSnippets-Editing#get-sketch-vertex-symbology-options)<br>
 * [Get Sketch Segment Symbology Options](ProSnippets-Editing#get-sketch-segment-symbology-options)<br>
@@ -171,11 +185,5 @@
 #### [VersioningOptions](ProSnippets-Editing#versioningoptions)
 
 * [Get and Set Versioning Options](ProSnippets-Editing#get-and-set-versioning-options)<br>
-* [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)<br>
-* [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
-* [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
-* [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)<br>
-* [Utility Network](ProSnippets-Editing#utility-network)<br>
-* [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
-* [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
 
+ 

@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -142,7 +142,7 @@ For example, users often have to document various characteristics of roads. With
 
 The result of the dynamic segmentation process is a dynamic feature class between routes and route events,  known as the route event source.
 
-#### Route Event Source
+### Route Event Source
 
 A route event source is a dynamic feature class that stores and manages information about events occurring along routes. Events are typically stored in an event table, which can be operated as a dynamic feature class by computing each row as an individual feature.
 
@@ -212,7 +212,7 @@ public void ViewRoadPavementConditions(Geodatabase geodatabase, string routeFeat
 
 >The `RouteEventSourceDefinition` represents the metadata of `RouteEventSource` which inherits from the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html).
 
-To visualize a route event source in ArcGIS Pro, create a route event source layer (a temporary feature layer using routes and route events) using [`FeatureLayerCreationParams`](#https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26422.html) and add it to the map as illustrated below.
+To visualize a route event source in ArcGIS Pro, create a route event source layer (a temporary feature layer using routes and route events) using [`FeatureLayerCreationParams`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26422.html) and add it to the map as illustrated below.
 
 ```C#
 // Add route event source layer in the ArcGIS Pro

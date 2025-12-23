@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -21,7 +21,7 @@ This ProGuide explains the step by step process on how to declare galleries. How
 
 ***
 
-### How to declare a gallery
+## How to declare a gallery
 The Gallery is a new type of control available for the ribbon that behaves similarly to menus. Galleries typically provide a richer representation of the choices offered; they can be organized to show multiple rows and columns simultaneously, and are excellent choices when you do not want to be constrained by the smaller one dimensional area offered by a menu. 
 
 Galleries are declared in DAML using the _gallery_ element within the _galleries_ container. Static aspects such as the **id**, **caption**, **className**, **itemWidth**, **tooltip**, and so on are specified declaratively. Use the **largeImage** and **smallImage** attributes to specify the drop-down image. 
@@ -57,7 +57,7 @@ internal class TOCFilterGalleryViewModel: ArcGIS.Desktop.Framework.Contracts.Gal
 }
 ```
 
-### Customize the gallery item UI
+## Customize the gallery item UI
 Gallery items are represented in the UI via an ItemTemplate. A basic default template is used internally for all galleries that do not specify one. Use the **templateID** and the **dataTemplateFile** attributes to specify a custom template. 
 
 ```xml
@@ -120,10 +120,10 @@ templateID="BaseMapTemplateSelector"
 
 [Styling gallery items](proguide-style-guide#galleries)
 
-### Gallery feedback during initialization
+## Gallery feedback during initialization
 To better support a responsive UI experience, the framework provides a waiting feedback with a spinner and loading message on the gallery’s drop-down when a gallery is trying to asynchronously load a large number of items. The loading message can be either updated at runtime through code or statically set using the **loadingMessage** attribute. Note that to get this default behavior, no heavy code should be put in the gallery’s constructor since it blocks the UI thread and prevents the spinner from showing.
 
-### Inline galleries
+## Inline galleries
 Galleries can also present a condensed grid within the ribbon using the inline gallery representation. The items presented in this way are often the most common or most recently used items depending on the implementation. Set the **inline** attribute on the gallery control to true to achieve an inline gallery.
 
 ```xml

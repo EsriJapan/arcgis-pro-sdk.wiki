@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Reports
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -24,6 +24,10 @@ Visual Studio: 2022
        * [Report Styling](#report-styling)
        * [Report Page](#report-page)
        * [Summary statistics](#summary-statistics)
+* [Create a report from a custom report template](#create-a-report-from-a-custom-report-template)
+    * [ReportCustomTemplateDefinition](#reportcustomtemplatedefinition)  
+       * [Configuring the datasource](#configuring-the-datasource)
+       * [Configuring other report elements](#configuring-other-report-elements)
 * [Report Sections](#report-sections)
     * [Create elements in a report section](#create-elements-in-a-report-section)
     * [Report element selection and navigation](#report-element-selection-and-navigation)	
@@ -366,7 +370,271 @@ var reportFooter = mainReportSection1?.Elements.OfType<ReportFooter>().FirstOrDe
 var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFooter, 
 					newFieldEnvelope, newReportFieldStatistics, textSymbol);
 ```
+##  Create a report from a custom report template
+A custom report template is a file with an extension of ".rptt" that defines the elements of a report. This file can be used to create a new report based on the pre-defined elements in it. A custom report template can be visualized in ArcGIS Pro as a report document view displaying any elements you added, and a reference to any fields, dynamic elements, or supplemental pages. Seen below is a screenshot of a custom report template that has been created using ArcGIS Pro. This custom report template contains a single datasource, and it has two text fields and one numeric field. 
 
+![ReportTemplateWithTokens](https://Arcgis.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/ReportTemplateWithTokensFull.png "Custom Report Templates")
+
+Starting with ArcGIS Pro 3.6, you can programmatically create a report from a custom report template using the public API. To create a report from a custom template programmatically, use the [CreateReport method overload](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33227.html) that accepts a report name (string) and the [ReportCustomTemplateDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33218.html). 
+
+```cs
+//Note: Call within QueuedTask.Run
+Report report = ReportFactory.Instance.CreateReport("SimpleReport", reportCustomTemplateDef);
+```
+
+The `CreateReport` method overload returns a `Report` object. The report is created with the elements defined in the custom template and added as a [ReportProjectItem]() to the project. The report is not automatically opened in a new report view. Call `FrameworkApplication.Panes.CreateReportPaneAsync(report)` to activate a new report view, as needed. Note: [FrameworkApplication.Panes.CreateReportPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30718.html) must be called on the UI thread.
+
+```cs
+//On the UI thread
+await FrameworkApplication.Panes.CreateReportPaneAsync(report);
+```
+The [ReportCustomTemplateDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33218.html) parameter represents information about the data structure required by the template and the report elements for the data. These template items can be configured before creating a report. This is described in further detail in the [ReportCustomTemplateDefinition](#reportcustomtemplatedefinition) section below.
+
+### ReportCustomTemplateDefinition
+
+The [ReportCustomTemplateDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33218.html) represents information about the report elements such as the number of datasources and the fields, charts, maps, relates, etc. in each datasource that are used to create the report. `ReportCustomTemplateDefinition` exposes properties and methods that allow the modification of all these items. A configured `ReportCustomTemplateDefinition` is then passed to the `CreateReport` method to create a new report.  
+
+The `ReportCustomTemplateDefinition` instance is obtained from the report template file (.rptt) using the static [GetCustomTemplateDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33228.html) method available in the `ReportTemplateManager` static class. Pass in the full path to the .rptt file as the parameter to the `GetCustomTemplateDefinition` method. 
+
+```cs
+
+var templPath = System.IO.Path.Combine($@"{Project.Current.HomeFolderPath}\TemplateSimpleReportWithTokens.rptt");
+ReportCustomTemplateDefinition reportTemplateDefn = ReportTemplateManager.GetCustomTemplateDefinition(templPath);
+//Configure the datasources, fields, etc. in the reportCustomTemplateDefn
+
+```
+A custom report template does not contain an explicit reference to specific data, but it can define how the data in a resultant report will be organized. Similarly, the `ReportCustomTemplateDefinition` instance acquired from an .rptt file does not specify the actual dataset used in the report.  But it allows you to access and set each of the datasources that is required to create a report. 
+
+Here are a few examples of some custom report templates and how you can set their datasources in order to create reports from them:
+- A custom report template that displays a few fields from a single dataset. 
+    * Any dataset can be used by this custom report template, as long as the dataset has some fields that can be displayed in the report.
+- A custom report that groups data by a field in the dataset and displays information from other fields in the dataset. 
+    * Any dataset that has data that can be grouped by a field can be used by this custom report template. For example, US Cities dataset that gives information about each city in the US can be used with this custom report template. The dataset must specify a state field for each cities. This state field can be used as the "Group by" field. The report can display fields such as city name, population, elevation, etc, grouped by the state they are in.
+- A custom report template that displays fields from a dataset and a related dataset. In this example, the custom report template requires two datasources: one for the dataset and another for the related dataset. 
+    * A dataset of US Counties and a related dataset of US Cities can be used with this custom report template. The report can group data by county name, and include city information from the related city dataset.
+
+Let us now see how to set and configure the datasources and the other elements in a `ReportCustomTemplateDefinition`.
+
+#### Configuring the datasource
+
+The datasources required by a custom report template can be obtained from the `ReportCustomTemplateDefinition` instance using its [ReportTemplateDataSourceItems](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33224.html) property. This returns a collection of [ReportCustomTemplateDataSourceInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33200.html) objects, each of which represents a data source in the report template. You can then use the [SetReportDataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33202.html) method available on the `ReportCustomTemplateDataSourceInfo` to set the data source. The `SetReportDataSource` method has two overloads, it can accept a `MapMember` or a `CIMDataConnection` as the parameter.
+
+In this simple example below, the custom report template requires a single data source. The data source is set to a feature layer named "Cities" in the active map using the `SetReportDataSource` method. Note: No customizations of the fields in the report are made in this example below. The default field configurations in the template definition will be used to create a report in this example.
+
+```cs
+  //Get the ReportCustomTemplateDefinition from the template file
+  var reportTemplateDefn = ReportTemplateManager.GetCustomTemplateDefinition(templatePath);
+    
+  //get ReportCustomTemplateDataSourceInfo of first data source and set its data source
+  ReportCustomTemplateDataSourceInfo reportDataSrc = reportTemplateDefn.ReportTemplateDataSourceItems.ElementAt(0);
+    
+  // Get the MapMember whose datasource you want to use for the report
+  // Access a map project item and get the cities layer from it.
+  var cityLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>()
+      .FirstOrDefault(f => f.Name == "Cities");
+
+  //Set the data source for the first ReportCustomTemplateDataSourceInfo to the city layer
+  reportDataSrc.SetReportDataSource(cityLayer);
+
+  //Create the report using the ReportCustomTemplateDefinition
+  Report report = ReportFactory.Instance.CreateReport("SimpleReport", reportTemplateDefn);
+```
+
+In this next example below, the `ReportCustomTemplateDefinition` has multiple datasources. The `ReportCustomTemplateDataSourceInfo` for each of the datasources can be accessed from the `ReportCustomTemplateDefinition` instance just as seen in the above example with a single datasource.  In the code example below, the states dataset has a relate to the cities layer and to the counties layer. The custom report template encapsulates this relationship by grouping the data for every state and listing the county and city information for each state. The `ReportCustomTemplateDataSourceInfo` for each of the datasources can be configured to set the data source and the relate names.
+
+```cs
+         ReportCustomTemplateDataSourceInfo parentDataSourceInfo = 
+                  reportCustomTemplateDefn.ReportTemplateDataSourceItems.ElementAt(0);
+         
+          parentDataSourceInfo.SetReportDataSource(stateParentLayer);
+          //Set the definition query for the parent data source
+          parentDataSourceInfo.DefinitionQuery = "STATE_NAME = 'Massachusetts'";
+
+          // get the second data source (related report) and set data source and other values
+          var relateCitiesInfo = templateDef.ReportTemplateDataSourceItems.ElementAt(1);
+          if (relateCitiesInfo.IsRelateDataSource)
+          {
+            relateCitiesInfo.SetReportDataSource(cityRelateLayer);
+            relateCitiesInfo.RelateName = "States2Cities";
+          }
+          // get template info of 3rd data source (related report) and set data source and other values
+          var relateCountiesInfo = templateDef.ReportTemplateDataSourceItems.ElementAt(2);    
+          if (relateCountiesInfo.IsRelateDataSource)
+          {
+            // This is a relate datasource, set the relate name
+            relateCountiesInfo.SetReportDataSource(countyRelateLayer);
+            relateCountiesInfo.RelateName = "States2Counties";
+          }
+
+          //Create the report using the ReportCustomTemplateDefinition
+          ..
+```
+
+**Note:** You can check if a given datasource is a relate datasource using the `IsRelateDataSource` property on the `ReportCustomTemplateDataSourceInfo` class. If the datasource is a relate datasource, you can set the relate name using the `RelateName` property.
+
+#### Configuring other report elements
+The various report elements such as fields, headers, statistics, charts, maps, etc. can be accessed and configured for each of the datasources in the custom report template. In order to access and configure these elements several public properties are exposed on the `ReportCustomTemplateDataSourceInfo` class.
+
+**1. Fields, field headers and statistics**<br/>
+A custom report template defines the fields in the dataset and field name labels that will be displayed in the report. Fields and field labels can be added as a  "Single Field" or as "Multiple fields" to your report. There are 3 ways to add "Single Fields" as seen in the image below.  The 3 ways are: "Use element draw order for field index", "Specify field index" or "Name". Fields and field name labels defined in the custom report template can be modified programmatically only if they are created using "Specify Field Index" method. 
+
+![InsertFields](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/InsertFields.png "Adding Fields")
+
+When the "Specify Field Index" option is used to add a field and field name labels, you can specify the field and field name labels using the database index. The index is zero based.  The following table describes the filter options:
+
+| Filter type | Description |
+|-------------|-------------|
+| Any         | All fields are included in the field. This is the default. Using this filter type and a field index value of 5 means use the sixth field in the table. |
+| Text        | Only text fields are indexed. Using this filter type and a field index value of 3 means use the fourth text field. |
+| Numeric     | Only numeric fields are indexed. Using this filter type and a field index value of 4 means use the fifth numeric field. |
+| Date        | Only date fields are indexed. Using this filter type and a field index value of 2 means use the third date field. |
+
+ArcGIS Pro creates dynamic text elements for these field and field name labels with tokens as place holders to reference the databases fields requested. The token is a string that defines the field and field name labels in the custom report template. For example, if a field and its title in the custom report template is set to use the "first text field" the token for the field and field title will be `[text-field-value-0]` and `[text-field-name-0]` respectively. Similarly, the first numeric field and field title will be `[numeric-field-value-0]` and `[numeric-field-name-0]` respectively. 
+
+Here is an image of a custom report template that defines two fields and their respective field titles. This template has been created to use the first text field and its title and the first numeric field and its title to generate a report. Notice the tokens used to define the fields and field titles in the custom report template image. These tokens are defined using the "Specify Field Index" option as described above.
+
+![ReportTemplateWithTokens](https://Arcgis.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/ReportTemplateWithTokens.png "Custom Report Templates")
+
+Refer to these tables below for the token naming conventions for fields and field headers:
+
+| Field tokens               | Description                       |
+|---------------------------|-----------------------------------|
+| [field-value]             | Generic field value token          |
+| [field-value-n]           | Field value token with index n     |
+| [numeric-field-value-n]   | Numeric field value token with n   |
+| [text-field-value-n]      | Text field value token with n      |
+| [date-field-value-n]      | Date field value token with n      |
+
+| Field name tokens               | Description                       |
+|---------------------------|-----------------------------------|
+| [field-name-n]            | Generic field name label token     |
+| [numeric-field-name-n]    | Numeric field name label token     |
+| [text-field-name-n]       | Text field name label token        |
+| [date-field-name-n]       | Date field name label token        |
+
+Tokens are also used to set the data fields used for statistics in the report. For example, your custom report template is created to find the first numeric field in your dataset to calculate the statistics.
+
+| Statistic field tokens                   | Description                       |
+|------------------------------|-----------------------------------|
+| [stat-field-value-n]         | Generic statistic field value token with index n |
+| [numeric-stat-field-value-n] | Numeric statistic field value token with index n |
+| [text-stat-field-value-n]    | Text statistic field value token with index n    |
+| [date-stat-field-value-n]    | Date statistic field value token with index n    |
+
+Tokens are also used to set the "Group by" fields. 
+
+| Group field tokens                | Description                                 |
+|------------------------------|---------------------------------------------|
+| [group-field-value]          | Generic group field value token              |
+| [group-field-value-n]        | Group field value token with index n         |
+| [numeric-group-field-value-n]| Numeric group field value token with index n |
+| [text-group-field-value-n]   | Text group field value token with index n    |
+| [date-group-field-value-n]   | Date group field value token with index n    |
+
+
+
+*** where 'n' is field index starting from 0. 
+
+**Note:** The tokens are case-sensitive. The tokens must match the token names defined in the custom report template. If you try to set a token that does not exist in the template, an exception will be thrown.
+
+When you create a report from a custom report template, you can change these tokens to use different fields in your dataset.  This is useful when you want to use a custom template that was created with certain fields but you want to use different fields in your dataset when creating a report from it. For example, a custom report template has defined two fields - the first text field and the first numeric field in the dataset - to be used to create a report. But you actually want to use "State Name" and "Population" fields in your map member dataset and these are not the first text field and the first numeric field in the dataset. Using the Pro SDK you have the ability to modify and configure these fields and field name labels defined in the custom template. 
+
+The `ReportCustomTemplateDataSourceInfo` instance (which represents the datasource in the custom report definition) exposes a public property called [TokenInfoValues](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33216.html) which is of type [TemplateTokenFieldInfoValues](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33238.html). This property stores the collection of the tokens that are used to define the fields and field title name that are created using the "Specify Field Index" option.  You can access the `TokenInfoValues` property and modify the tokens to use different fields in your dataset. Here is a code snippet that shows how to access the field tokens and configure them to use different fields in the dataset.
+
+```cs
+TemplateTokenFieldInfoValues templateTokenFieldInfoValues = parentDataSourceInfo.TokenInfoValues;
+templateTokenFieldInfoValues["[text-field-value-0]"] = "CITY_NAME";
+templateTokenFieldInfoValues["[text-field-name-0]"] = "City";
+templateTokenFieldInfoValues["[numeric-field-value-0]"] = "POP1990";
+templateTokenFieldInfoValues["[numeric-field-name-0]"] = "Population";
+```
+
+Here is a code snippet that allows you to override statistics tokens defined in the report template. The snippets uses the "POP2000" field to calculate statistics for the report. The token for the statistics field is defined as `[numeric-stat-field-value-0]` in the custom report template. 
+
+```cs
+parentDataSourceInfo.TokenInfoValues["[numeric-stat-field-value-0]"] = "POP2000";
+```
+
+Here is a code snippet that sets the "Group by" field to use the "STATE_NAME" field in the dataset. The group by field is defined using the `group-field-value-0` token in the custom report template.
+```cs
+parentDataSourceInfo.TokenInfoValues["[text-group-field-value-0]"] = "STATE_NAME";
+```
+
+**2. Maps and Charts** <br/>
+If a custom report template contains maps, you can access and configure them using the `MapValuesDictionary` available from the `ReportCustomTemplateDataSourceInfo` class. The `MapValuesDictionary` is a dictionary that contains the map element names (which are defined in the custom report template) and their corresponding map CIM path. You can set the map CIM path to a any map in the project. The CIM path is a string that represents the path to the map in the project. 
+
+```cs
+          var firstKey = parentDataSourceInfo.MapValuesDictionary.Keys.FirstOrDefault();
+          parentDataSourceInfo.MapValuesDictionary[firstKey] = "CIMPATH=Map/Map2.json";
+```
+
+Similarly, if the custom report template contains charts, you can access and configure them using the `ChartValuesDictionary` available from the `ReportCustomTemplateDataSourceInfo` class. The `ChartValuesDictionary` is a dictionary that contains the chart element names (which are defined in the custom report template) and their assigned chart name in the layer. 
+```cs
+          var firstKey = parentDataSourceInfo.ChartValuesDictionary.Keys.FirstOrDefault();
+          parentDataSourceInfo.ChartValuesDictionary[firstKey] = "CIMPATH=Chart/Chart2.json";
+```
+
+In summary, the `ReportCustomTemplateDefinition` class provides a way to programmatically set the datasources for a custom report template and also modify the tokens that define the fields and other elements. This allows you to create reports that are tailored to your specific needs and requirements. This modified `ReportCustomTemplateDefinition` can then be passed to the `CreateReport` method to create a new report with the desired fields, maps, charts, and other elements.  Before creating the report, use the [CanCreateReport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33221.html) to check if the `ReportCustomTemplateDefinition` is valid and can be used to create a report. 
+
+```cs
+if (reportCustomTemplateDef.CanCreateReport()){
+            // create the report
+            report = ReportFactory.Instance.CreateReport("USA States", reportCustomTemplateDef);
+       }
+```
+
+Here is a complete code example that shows how to create a report from a custom report template. The datasource is set to a feature layer named "Cities" in the active map. The fields and field titles are configured to use the "City Name" and "Population" fields in the dataset. The report is then created using the `CreateReport` method. The report is also opened in a new report view using the `FrameworkApplication.Panes.CreateReportPaneAsync` method.
+
+```cs
+        await QueuedTask.Run(() =>
+        {
+          // get the first map in the project
+          MapProjectItem item = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(n => n.Name == "Cities");
+          if (item == null)
+            return;
+
+          Map map = item.GetMap();
+          if (map == null)
+            return;
+
+          Layer cityLayer = map.FindLayers("U.S. Cities")[0];
+          if (cityLayer == null)
+            return;
+
+          // load template information
+          var templatePath = System.IO.Path.Combine($@"{Project.Current.HomeFolderPath}\TemplateSimpleReportWithTokens.rptt");
+          ReportCustomTemplateDefinition templateDef = ReportTemplateManager.GetCustomTemplateDefinition(templatePath);
+          if (templateDef == null || templateDef.ReportTemplateDataSourceItems?.Count() < 1)
+            return;
+
+          // get template info of first data source (parent) and set its data source
+          ReportCustomTemplateDataSourceInfo parentDataSourceInfo = templateDef.ReportTemplateDataSourceItems.ElementAt(0);         
+
+          parentDataSourceInfo.SetReportDataSource(cityLayer);
+
+          TemplateTokenFieldInfoValues templateTokenFieldInfoValues = parentDataSourceInfo.TokenInfoValues;
+
+          parentDataSourceInfo.DefinitionQuery = "STATE_NAME = 'Massachusetts'";
+          templateTokenFieldInfoValues["[text-field-value-0]"] = "CITY_NAME";
+          templateTokenFieldInfoValues["[text-field-name-0]"] = "City";
+          templateTokenFieldInfoValues["[numeric-field-value-0]"] = "POP1990";
+          templateTokenFieldInfoValues["[numeric-field-name-0]"] = "Population";
+
+          if (templateDef.CanCreateReport())
+          {
+            // create the report
+            report = ReportFactory.Instance.CreateReport("RelateSiblingsFromCode", templateDef);
+          }
+
+         
+        });
+        //UI thread
+        if (report != null)
+        {
+          //open report
+          await FrameworkApplication.Panes.CreateReportPaneAsync(report);
+        }
+```
 ## Report Sections
 
 Reports are divided into sections and subsections. When created, a report has a single report section containing subsections. Each subsection identifies a particular area of the report section and helps provide structure. Common report subsections include Report Header, Report Footer, Page Header, and Page Footer. 
@@ -683,6 +951,7 @@ Supplemental pages are also by-ref. Any updates made to the underlying layouts w
 
 A complete working example of creating a report from a data source and then modifying it to include new attribute fields is provided in this sample:
 [CreateReport](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)
+
 
 ## Report Options
 

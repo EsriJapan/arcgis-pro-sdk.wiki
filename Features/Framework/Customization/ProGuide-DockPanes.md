@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -23,7 +23,7 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 * [Enable contextual help for a dockpane](#enable-contextual-help-for-a-dockpane)
 * [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
 
-### How to declare a dockpane
+## How to declare a dockpane
 Dockpanes are modeless dialogs that can be docked at the top, right, left, or bottom of the view area within the application. Dockpanes can also be grouped with other dockpanes and docked relative to each other (that is, below, above, and so on), and can also be undocked and floated. Finally, dockpanes can also be pinned or unpinned so that they slide back into the frame to save space.  For each dockpane — each a logical singleton — the framework persists and preserves the docking state so that when shown in subsequent sessions, dockpanes appear in the same positions and in the same state.
 
 The example below shows the declaration of a dockpane. This dockpane specifies a content element that has only a **className** attribute. When the framework creates the dock pane, it also creates its content class and will set the content’s data context to the dockpane. This automatic binding allows you to use the MVVM pattern when developing dockpanes. For example, a well-designed dockpane will have as little logic as possible in its XAML code behind; instead, all of the controls in the XAML should be bound to properties in the dockpane base class. The dockpane bases classes should be regarded as view-models.
@@ -50,24 +50,24 @@ Use the **smallImage** attribute to assign an image to your dockpane tab that wi
 </dockPanes>
 ```
 
-### Conditions
+## Conditions
 Previously, Dockpanes could be established with a **condition** so that their content only appears when the condition is satisfied. This has now been deprecated.  
 
-You can now use WPF Visibility attributes to display or hide controls in the dockpane.  Here are couple of samples in the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples) that implement this.
+You can now use WPF Visibility attributes to display or hide controls in the dockpane.  Here are couple of samples in the [arcgis-pro-sdk-community-samples repo](https://github.com/Esri/arcgis-pro-sdk-community-samples) that implement this.
 
-[Procedural Symbol Layers With Rule Packages](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ProceduralSymbolLayersWithRulePackages)  
-[Construct Marker From Font](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ConstructMarkerFromFont)
+[Procedural Symbol Layers With Rule Packages](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ProceduralSymbolLayersWithRulePackages)  
+[Construct Marker From Font](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ConstructMarkerFromFont)
 
-### Find a dockpane
+## Find a dockpane
 Use the following code to find a dockpane (you need the DAML ID):
 ```c#
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 ```
 
-### Customize initial position
+## Customize initial position
 Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docking state of your dockpane. Dock allows values of left, right, top, bottom, float, or group. If group is chosen, use the **dockWith** attribute to specify a dockpane that yours is to be positioned relative to. 
 
-#### Dock to the left
+### Dock to the left
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -78,7 +78,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-#### Float
+### Float
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -89,7 +89,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-#### Dock with project dockpane
+### Dock with project dockpane
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -100,10 +100,10 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-### Customize loading message
+## Customize loading message
 During initialization, the framework provides a circular progressor that draws on top of the dockpane window. By default, the progressor displays the loading message as Loading _Caption_. The loading message can be optionally set in DAML using the **delayLoadMessage** attribute and updated at runtime.  
 
-### Support Undo/Redo
+## Support Undo/Redo
 
 Pro shows the undo and redo operations associated with the current _OperationManager_ on the Quick Access Toolbar, QAT &#40; refer to [Undo/Redo framework](ProConcepts-Framework#undoredo-framework) in the ProConcepts Framework&#41;. The operations (if any) shown on the Quick Access Toolbar are the operations from the OperationManager associated with the current dockpane or pane that has focus in the application. 
 
@@ -137,10 +137,10 @@ Option 2, by sharing the OperationManager associated with the current map (or la
 
 Option 3, if you are implementing your own operations then your dockpane may need to provide its _own_ OperationManager especially if you want your operations to be kept separate from any other operations being performed on the Pro UI. The [UndoRedo sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/UndoRedo) gives an example of implementing custom operations.
 
-### Support drag and drop
+## Support drag and drop
 Dockpanes have the option of allowing the drop target to be either the entire dockable window or a specific control such as treeview or listview on the dockable window.
 
-#### Allow drop to entire dockable window
+### Allow drop to entire dockable window
 To allow dropping data to the entire dockable window, set the DAML attribute **isDropTarget** to true. 
 ```xml
 <dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" 
@@ -148,7 +148,7 @@ To allow dropping data to the entire dockable window, set the DAML attribute **i
 ```
 The dockpane’s view model also needs to override the **OnDragOver** and **OnDrop** methods of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 
-#### Only allow drop to a specific control on a dockable window
+### Only allow drop to a specific control on a dockable window
 By default, the **isDropTarget** attribute is set to false, meaning the dockpane should specify a UI element in XAML as the drop target. In the example below, the listbox handles drop:    
 
 ```xml          
@@ -207,7 +207,7 @@ public TOCMapViewDropHandler DropHandler
 
 Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.  A sample dock pane implementing both drag and drop is also available: [DragAndDrop sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
-#### Reset Panes
+## Reset Panes
 
 After working in ArcGIS Pro for a long period of time, the application window can become crowded with a wide variety of panes. The Reset Panes command (View > Reset Panes) will reset the application panes to some predefined group. This new command provides a quick and easy way to close all of the open panes resetting the application to just a predefined group of panes. For example, "Reset Panes for Geoprocessing" closes all open panes, reopening only the Contents, Catalog, and Geoprocessing panes, with Geoprocessing brought to the foreground.
 
@@ -226,7 +226,7 @@ In the screenshots below, the image on the left shows the default Reset Pane opt
 
 ![ResetPaneComparisons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
 
-#### Enable contextual help for a dockpane
+## Enable contextual help for a dockpane
 
 ArcGIS Pro provides a standard mechanism to enable contextual help on dockpanes and windows.  In the screenshot below you can see two sample implementations of dockpane and window help.
 
@@ -272,7 +272,7 @@ The help action is triggered when the operator clicks on the dockpane's help ico
 
 ![ProHelpUsage](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")
 
-### Bypassing Pro Shortcut Key Filtering on Dockpanes
+## Bypassing Pro Shortcut Key Filtering on Dockpanes
 
 Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-keyboard-shortcuts.htm) assigned to them. If this is interfering with Winform or other 3rd party controls embedded on your dockpanes (eg Avalon) that may have their own shortcuts or keypress handling, starting at **Pro 3.3**, you can turn Pro's global shortcut key filtering off by adding a new attached property, [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html), to your control.
 

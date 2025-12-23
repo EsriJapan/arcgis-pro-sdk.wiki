@@ -8,8 +8,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -47,9 +47,9 @@ Visual Studio: 2022
     * [Realtime dataset](#realtime-dataset)
   * [Definitions](#definitions)</br>
   * [Fields](#fields)</br>
-    * [64-bit ObjectId and BigInteger](#64-bit-ObjectId-and-bigInteger)</br>
-    * [DateOnly and Timeonly](#dateOnly-and-timeonly)</br>
-    * [TimestampOffset](#timestampOffset)</br>
+    * [64-bit ObjectId and BigInteger](#64-bit-objectid-and-biginteger)</br>
+    * [DateOnly and Timeonly](#dateonly-and-timeonly)</br>
+    * [TimestampOffset](#timestampoffset)</br>
     * [Precision and Scale](#precision-and-scale)</br>
   * [Domains](#domains)</br>
   * [Subtypes](#subtypes)</br>
@@ -59,9 +59,10 @@ Visual Studio: 2022
       * [ObjectID Queries](#objectid-queries)</br>
       * [Selection](#selection)</br>
       * [Search](#search)</br>
+      * [Pagination](#pagination)</br>
       * [Working with rows and features](#working-with-rows-and-features) </br>
       * [Recycling](#recycling) </br>
-      * [Pagination](#pagination)</br>
+      * [FullText Expression](#fulltext-expression)</br>
     * [SQL Syntax](#sql-syntax) </br>
     * [Joins](#joins) </br>
     * [Sorting Tables](#sorting-tables)</br>
@@ -83,7 +84,7 @@ Visual Studio: 2022
   * [Editing in add-in mode](#editing-in-add-in-mode) </br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
 * [Miscellaneous Topics](#miscellaneous-topics)</br>
-  * [Executing SQL](#executing-SQL) </br>
+  * [Executing SQL](#executing-sql) </br>
   * [MCT exclusions](#mct-exclusions) </br>
   * [Unique instancing](#unique-instancing) </br>
   * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing) </br>
@@ -128,6 +129,7 @@ Visual Studio: 2022
       * [ページネーション](#ページネーション)</br>
       * [行とフィーチャの操作](#行とフィーチャの操作)</br>
       * [リサイクル](#リサイクル)</br>
+      * [FullText Expression](#fulltext-expression)</br>
     * [SQL 構文](#sql-構文)</br>
     * [結合](#結合)</br>
     * [テーブルのソート](#テーブルのソート)</br>
@@ -368,7 +370,8 @@ ArcGIS.Core.Data API では、[Geodatabase](https://pro.arcgis.com/en/pro-app/la
 ファイル ジオデータベースを開くには、次のように [FileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14990.html) のインスタンスを [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14999.html) コンストラクターに渡す必要があります。
 
 ```cs
-Geodatabase fileGeodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
+Geodatabase fileGeodatabase = 
+  new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
 ```
 
 <!--
@@ -377,7 +380,8 @@ To open a mobile geodatabase, an instance of [MobileGeodatabaseConnectionPath](h
 モバイル ジオデータベースを開くには、 [MobileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) のインスタンスを次のように [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72300.html) コンストラクターに渡す必要があります。
 
 ```cs
-Geodatabase mobileGeodatabase = new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
+Geodatabase mobileGeodatabase = 
+  new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
 ```
 
 <!--
@@ -386,9 +390,11 @@ There are two ways to open an enterprise geodatabase, via an [SDE connection fil
 [SDE 接続ファイル](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6936.html) または一連の [接続プロパティ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14997.html) を使用してエンタープライズジオデータベースを開くには、次の2つの方法があります。
 
 ```cs
-Geodatabase enterpriseGeodatabaseViaConnectionFile = new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
+Geodatabase enterpriseGeodatabaseViaConnectionFile = 
+   new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
 
-DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+DatabaseConnectionProperties connectionProperties = 
+   new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
 {
   AuthenticationMode = AuthenticationMode.DBMS,
   Instance           = "machineName\\instanceName",
@@ -403,11 +409,86 @@ Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(conne
 
 <!--
 As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19545.html).  This can be useful if you wish to replace the User and Password properties inside a connection file. You cannot open a connection to an enterprise geodatabase with a connection file that is missing user name and password information.
+-->
+余談ですが、接続ファイルがあり、接続プロパティを抽出したい場合は、静的メソッド[DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19545.html) を使用してこれを実行できます。これは、接続ファイル内のユーザープロパティとパスワードプロパティを置き換える場合に役立ちます。ユーザー名とパスワードの情報が欠落している接続ファイルを使用して、エンタープライズ ジオデータベースへの接続を開くことはできません。
 
+<!--
+To connect to a Feature Service use a [`ServiceConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7642.html) along with the feature service url. URLs can include federated and non-federated feature services. Federated services include those published to online as well as to portal. Additionally, federated services can include [hosted](https://enterprise.arcgis.com/en/portal/latest/use/hosted-web-layers.htm) and those that [reference](https://enterprise.arcgis.com/en/portal/11.5/use/publish-to-federated-servers.htm) user-maintained data stores (sometimes called "by ref" services).
+-->
+フィーチャ サービスに接続するには、フィーチャ サービスの URL とともに [`ServiceConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7642.html) を使用します。URL には、フェデレーションされたフィーチャ サービスと非フェデレーションされたフィーチャ サービスを含めることができます。フェデレーションされたサービスには、オンライン サービスとポータル サービスの両方に公開されるサービスが含まれます。さらに、フェデレーション サービスには、[hosted](https://enterprise.arcgis.com/en/portal/latest/use/hosted-web-layers.htm) や、ユーザーが管理するデータ ストアを [reference](https://enterprise.arcgis.com/en/portal/11.5/use/publish-to-federated-servers.htm) するサービス (「by ref」サービスと呼ばれることもあります) が含まれます。
+
+```cs
+await QueuedTask.Run(() =>
+{
+   Uri nonFederatedServerURL = new Uri(
+   "https://arcgis.server.example.com:6443/arcgis/rest/services/FeatureServiceName/FeatureServer");
+
+   // Note that for non-federated ArcGIS Server hosted feature services,
+   // the username and password have to be specified always.
+   ServiceConnectionProperties nonFederatedArcGISServer =
+     new ServiceConnectionProperties(nonFederatedServerURL)
+     {
+      User = "serverUser",
+      Password = "serverPassword"
+     };
+
+   using (Geodatabase nonFederatedServerFeatureService =
+      new Geodatabase(nonFederatedArcGISServer))
+   {
+      // Use the feature service geodatabase.
+   }
+
+   //Hosted (or published "by value")
+   Uri federatedServerURL = new Uri(
+      "http://federated.with.portal.example.com/server/rest/services/Hosted/FeatureServiceName/FeatureServer");
+   //Published "by reference"
+   //Uri federatedServerURL = new Uri(
+   //"http://federated.with.portal.example.com/server/rest/services/FeatureServiceName/FeatureServer");
+
+   // Note that for feature services hosted on ArcGIS Server federated with
+   // ArcGIS Portal, the username and password cannot be specified through the API. 
+   // Even if the username and password were specified, they will be disregarded.
+   // Instead the Portal authorization has to be configured by adding the Portal to
+   // ArcGIS Pro with the user with which the connection should be established.
+   // To connect to a Portal from a CoreHost application, use the
+   // ArcGIS.Core.SystemCore.ArcGISSignOn class to authenticate with the Portal.
+
+   ServiceConnectionProperties federatedArcGISServer =
+      new ServiceConnectionProperties(federatedServerURL);
+
+   using (Geodatabase federatedServerFeatureService =
+      new Geodatabase(federatedArcGISServer))
+   {
+      // Use the feature service geodatabase.
+   }
+
+   Uri arcgisOnlineURL = new Uri(
+      "http://services1.arcgis.com/47GG2ga246DGaLwa/arcgis/rest/services/FeatureServiceName/FeatureServer");
+   //or
+   //https://sampleserver6.arcgisonline.com/arcgis/rest/services/LocalGovernment/Recreation/FeatureServer
+   //etc
+
+   // Similar to Federated Feature Services, note that for feature services
+   // hosted on ArcGIS Online, the username and password cannot be specified through
+   // the API. Even if the username and password were specified, they will be
+   // disregarded. Instead the connection will be established based on the ArcGIS
+   // Online user credentials used to login to ArcGIS Pro at startup.
+
+   ServiceConnectionProperties arcGISOnline =
+      new ServiceConnectionProperties(arcgisOnlineURL);
+
+   using (Geodatabase arcGISOnlineFeatureService =
+      new Geodatabase(arcGISOnline))
+   {
+      // Use the feature service geodatabase.
+   }
+});
+
+```
+
+<!--
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 -->
-余談ですが、接続ファイルがあり、接続プロパティを抽出したい場合は、静的メソッド[DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6963.html) を使用してこれを実行できます。これは、接続ファイル内のユーザープロパティとパスワードプロパティを置き換える場合に役立ちます。ユーザー名とパスワードの情報が欠落している接続ファイルを使用して、エンタープライズ ジオデータベースへの接続を開くことはできません。
-
 ジオデータベース オブジェクトを取得する別の方法は、[ArcGIS.Core.Data.Dataset.GetDatastore()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6963.html) を使用することです。これにより、[ArcGIS.Core.Data.Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) 参照が返されます。 基になるデータストアがジオデータベースである場合は、それをジオデータベースにキャストして、ジオデータベース インターフェイスにアクセスできます。
 
 #### QueryDef
@@ -1161,7 +1242,6 @@ The [ArcGIS.Core.Data.AttributedRelationshipClass](https://pro.arcgis.com/en/pro
 ArcGIS.Core.Data API では、 [AttributedRelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6861.html) クラスはRelationshipClass から継承します。中間テーブルを持つすべての[RelationshipClasses](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7565.html) は、ユーザー定義の属性が存在するかどうかに関係なく、属性付きのリレーションシップクラスとして扱われます。
 
 [ArcGIS.Core.Data.AttributedRelationshipClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6861.html) オブジェクトは、 [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトから取得できます。属性付きのリレーションシップクラスの名前がわかっている場合は、`Geodatabase.OpenDataset <AttributedRelationshipClass>` メソッドを使用して開くことができます。
--->
 
 ```cs
 AttributedRelationshipClass attrRelationshipClass = geodatabase.OpenDataset<AttributedRelationshipClass>("AttrRelClassName");
@@ -1952,6 +2032,64 @@ using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<Feature
 }
 ```
 
+##### FullText Expression
+
+<!--
+`QueryFilter` provides full-text search capabilities through the `FullTextExpression` abstract class, which queries text data in full-text indexes.
+
+`FullTextSearchTermExpression` lets you search for words, phrases, and word variations in fields included in full-text indexes. Use the `SearchFields` property to specify fields and the `SearchTerm` property to set search terms.
+-->
+`QueryFilter` は、フルテキスト インデックス内のテキスト データをクエリする `FullTextExpression` 抽象クラスを通じてフルテキスト検索機能を提供します。
+
+`FullTextSearchTermExpression` を使用すると、フルテキストインデックスに含まれるフィールド内の単語、フレーズ、および単語のバリエーションを検索できます。フィールドを指定するには `SearchFields` プロパティを使用し、検索語句を設定するには `SearchTerm` プロパティを使用します。
+
+``` C#
+// Search `copper` in the `Pipe Material` field which is included in the full-text index
+FullTextSearchTermExpression copperPipeEx = new FullTextSearchTermExpression()
+{
+  SearchFields = "Pipe Material",
+  SearchTerm = "copper",
+  SearchType = FullTextSearchType.Simple
+};
+```
+
+<!--
+The `FullTextSqlExpression` enables searches with SQL statements. Specify the SQL statement using the `WhereClause` property.
+-->
+`FullTextSqlExpression` を使用すると、SQL 文を使った検索が可能になります。SQL 文は `WhereClause` プロパティを使用して指定します。
+
+```C#
+FullTextSqlExpression bigPipeEx = new FullTextSqlExpression()
+{
+  WhereClause = "Dimension > 6"
+};
+```
+
+<!--
+The `FullTextAndExpression` uses `AND` logic to combine full-text search conditions for the left and right expressions. Conversely, `FullTextOrExpression` uses `OR` logic to connect the left and right expressions.
+-->
+`FullTextAndExpression` は、`AND` ロジックを使用して、左側の式と右側の式のフルテキスト検索条件を結合します。一方、`FullTextOrExpression` は、`OR` ロジックを使用して、左側の式と右側の式を結合します。
+
+```C#
+// Search 'steel'  in the `Pipe Material` field
+FullTextSearchTermExpression steelPipeEx = new FullTextSearchTermExpression()
+{
+  SearchFields = "Pipe Material",
+  SearchTerm = "steel",
+  SearchType = FullTextSearchType.Simple
+};
+ 
+ // Copper or steel search expression 
+ FullTextOrExpression copperOrsteelPipeEx = new FullTextOrExpression(copperPipeEx, steelPipeEx);
+
+ // Set full text expression
+ QueryFilter queryfilter = new QueryFilter()
+ {
+   FullTextExpression = copperOrsteelPipeEx
+ };
+```
+
+
 <!--
 #### SQL Syntax
 -->
@@ -2281,13 +2419,12 @@ The [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
 
 <!--
-The `VersionBase` class represents either a [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) or a [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
+The `VersionBase` class represents either a [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) or a  [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
 -->
 
 `VersionBase` クラスは、ジオデータベース内の [`Version`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) または [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7499.html) を表します。[`VersionManager.GetCurrentVersionBaseType()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75126.html) は、現在のジオデータベースが `Version` または `HistoricalVersion` に接続されているかどうかを返します。
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
-
 
 
 <!--
@@ -2300,21 +2437,6 @@ The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/p
 
 To connect to a version represented by a [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) object obtained from [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html), you can call the [Connect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html) method on the [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) object, which returns the corresponding [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object so that datasets in that version of the geodatabase can be obtained.
 
-Another method on the `VersionManager` class, [`GetVersionNames()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) provides a list of version names, rather than the versions themselves.  If the goal is to display a list of applicable versions, this routine is fast and lightweight.  The name can later be used to get the `Version` by calling [`VersionManager.GetVersion(string)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html).
-
-To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
-
-To find differences, one workflow could be as follows:
-
-1. Get the Geodatabase object using one of the methods described in [Geodatabase](#mygeodatabase).
-2. Use [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) to find the other Version object of interest.
-3. Get the Geodatabase object for the other version using [Connect()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html).
-4. Open the corresponding Table/FeatureClasses from both Geodatabase objects.
-5. Get the [DifferenceCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6982.html) using the Differences method.
-
-The type of difference can be specified as a parameter to the [Differences](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7712.html) method using the [ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6818.html) enum.
-
-On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.7 or higher is supported.  The source table must be from a child branch and the target table must be from DEFAULT. The difference type `DeleteNoChange` will return deletions made in the child version, `Insert` will return inserts made in the child version, and `UpdateNoChange` will return all updates in the child version.  No other difference types are supported.
 -->
 返されるバージョンは [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) オブジェクトであり、以下へのアクセスが可能です。
 
@@ -2325,10 +2447,26 @@ On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.
 
 [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) から取得した [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) オブジェクトで表されるバージョンに接続するには、[Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) オブジェクトの [Connect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html) メソッドを呼び出し、対応する [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) オブジェクトを返すことで、Geodatabase のそのバージョンのデータセットを取得することができます。
 
-`VersionManager`クラスの別のメソッドである [`GetVersionNames()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) は、バージョンそのものではなく、バージョン名のリストを提供します。適用可能なバージョンのリストを表示することが目的であれば、このルーチンは高速で軽量です。この名前は、後で [`VersionManager.GetVersion(string)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html) を呼び出して、`Version` を取得するために使用できます。
+<!--
+The [GetVersionDefinitions()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31711.html) method in the `VersionManager` class returns a list of `VersionDefinition` objects, each containing attributes associated with the version. Similarly, the [GetVersionNames()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) method provides a list of version names. If the objective is to display a list of applicable versions, this method is quick and efficient. The name can later be used to get the `Version` by calling [VersionManager.GetVersion(string)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html).
+-->
+`VersionManager` クラスの [GetVersionDefinitions()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31711.html) メソッドは、バージョンに関連付けられた属性をそれぞれ含む `VersionDefinition` オブジェクトのリストを返します。同様に、[GetVersionNames()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) メソッドはバージョン名のリストを提供します。適用可能なバージョンのリストを表示することが目的であれば、この方法は迅速かつ効率的です。この名前は、後で [VersionManager.GetVersion(string)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html) を呼び出して `Version` を取得するために使用できます。
 
+<!--
+To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
+-->
 新しいバージョンを作成するには、適切なプロパティを持つ [VersionDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17110.html) を作成する必要があります。このバージョン説明は、[VersionManager クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) の [CreateVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17120.html) に渡されます。これにより、デフォルトの子となる新しいバージョンが作成されます。トラディショナルな（ブランチではない）バージョニングを使用している場合は、オーバーロードにより、他のバージョンの子であるバージョンを作成することができます。
 
+<!--
+To find differences, one workflow could be as follows:
+
+1. Get the Geodatabase object using one of the methods described in [Geodatabase](#mygeodatabase).
+2. Use [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html) to find the other Version object of interest.
+3. Get the Geodatabase object for the other version using [Connect()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html).
+4. Open the corresponding Table/FeatureClasses from both Geodatabase objects.
+5. Get the [DifferenceCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6982.html) using the Differences method.
+
+-->
 違いを見つけるには、以下のようなワークフローが考えられます。
 
 1. [Geodatabase](#mygeodatabase) で説明されているメソッドのいずれかを使用して、Geodatabase オブジェクトを取得します。
@@ -2337,6 +2475,11 @@ On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.
 4. 両方の Geodatabase オブジェクトから対応する Table/FeatureClasses を開きます。
 5. Differences メソッドを使用して、[DifferenceCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6982.html) を取得します。
 
+<!--
+The type of difference can be specified as a parameter to the [Differences](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7712.html) method using the [ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6818.html) enum.
+
+On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.7 or higher is supported.  The source table must be from a child branch and the target table must be from DEFAULT. The difference type `DeleteNoChange` will return deletions made in the child version, `Insert` will return inserts made in the child version, and `UpdateNoChange` will return all updates in the child version.  No other difference types are supported.
+-->
 差分のタイプは、[ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6818.html) 列挙体を使用して [Differences](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7712.html) メソッドのパラメーターとして指定できます。
 
 フィーチャ サービス ワークスペースでは、ArcGIS Enterprise 10.7 以降のブランチ バージョニングのみがサポートされます。ソース テーブルは子ブランチのもので、ターゲット テーブルは DEFAULT のものでなければなりません。差分タイプの `DeleteNoChange` は子バージョンで行われた削除を、`Insert` は子バージョンで行われた挿入を、`UpdateNoChange` は子バージョンで行われたすべての更新を返します。その他の差分タイプはサポートされていません。
@@ -2620,11 +2763,11 @@ Determining whether a table or feature class has attachments enabled can be done
 <!--
 To add an attachment, a new attachment object can be created using the [Attachment constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6835.html). The Name, ContentType, and Data can be obtained and set using the methods on the new attachment. Once all the information has been set, the [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7595.html) method on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) can be called with the newly created [Attachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6830.html) object to add the attachment. An example of adding attachments can be found at [Adding attachments](ProSnippets-Geodatabase#adding-attachments).
 
-To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data).
+To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#adding-attachments).
 -->
 添付ファイルを追加するには、[Attachment constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6835.html) を使用して新しい添付ファイル オブジェクトを作成します。Name、ContentType、Data は新しい添付ファイルのメソッドを使って取得、設定できます。すべての情報が設定されたら、新しく作成された[Attachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6830.html) オブジェクトを使って、[Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) の [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7595.html) メソッドを呼び出し、添付ファイルを追加します。添付ファイルの追加の例は、[アタッチメントの追加](ProSnippets-Geodatabase#adding-attachments) に記載されています。
 
-添付ファイルにデータを設定するには、ディスク上のファイルからメモリストリームを作成する必要があります。この方法の1つは、[ファイルからの MemoryStream の取得](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data) に記載されています。
+添付ファイルにデータを設定するには、ディスク上のファイルからメモリストリームを作成する必要があります。この方法の1つは、[ファイルからの MemoryStream の取得](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#adding-attachments) に記載されています。
 
 <!--
 #### Accessing attachments
@@ -2654,6 +2797,138 @@ After getting the attachments from the row or feature, the getters and setters o
 <!--
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) or [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments](ProSnippets-Geodatabase#deleting-attachments).
 -->
+
+<!--
+### Attribute Rules
+-->
+### 属性ルール
+
+<!--
+[Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
+
+To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
+-->
+[属性ルール](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) は、ジオデータベースのデータセットの編集作業を改善し、データの整合性を高めるものです。属性ルールは、属性を自動的に入力したり、編集操作中に無効な編集を制限したり、既存のフィーチャの整合チェックを行うために使用できる、ユーザ定義のルールです。ジオデータベースは、属性を自動的に入力する計算ルール、データの品質を保証する制約ルール、既存フィーチャを確認する検証ルールをサポートしています。
+
+ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使用します。
+
+<!--
+#### Attribute Rule Definitions
+-->
+#### 属性ルールの定義
+<!--
+Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
+
+Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
+
+An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
+
+
+The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
+-->
+属性ルールはジオデータベースのフィーチャクラスまたはテーブルのプロパティとして作成されます。そのため、データセットの属性ルールは `TableDefinition` の [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) メソッドを使用して取得できます。これは、[AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) オブジェクトの読み取り専用リストを返します。データセットのすべての属性ルールを取得することもできますし、特定のルール タイプ（計算、制約、整合チェック）の属性ルールを取得することもできます。属性ルールを取得したら、そのプロパティを調べることができます。
+
+属性ルールには、[GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) メソッドと[GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) メソッドを使用して取得した名前と説明があります。[GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) を使用して、[AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) を決定します。ルールの詳細は、[GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) で取得できるスクリプト式で定義され、[GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html) を調べることで、どのイベントがルールをトリガーするかを判断できます。ルールが作成された時期によっては、ルールの実行または評価に必要な Arcade の最小バージョンを確認することが役立ちます。 この情報を取得するには、[GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) を使用します。
+
+属性ルールの作成時に、エラー番号、エラーメッセージ、重大度を定義することができます。[GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html)、[GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html)、[GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) メソッドを使用して、これらを取得することができます。評価に関するステータス プロパティは、[GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html)、[GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html)、[GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html) を使用して取得できます。
+
+Pro SDK は、整合チェック ルールとバッチ計算ルールを実行するルーチンを提供します。これらの属性ルールを実行するためのクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
+
+<!--
+#### The Attribute Rule Manager
+-->
+#### 属性ルールの管理
+
+<!--
+The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
+
+There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
+
+Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
+
+-->
+
+Pro SDK で属性ルールを扱うための中心となるクラスは [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) クラスです。 このオブジェクトは、`Geodatabase` クラスの[`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) メソッドを呼び出すことで取得できます。 ジオデータベースが属性ルールをサポートしているかどうかは、まず上述の`IsAttributeRuleSupported()` メソッドをチェックする必要があります。
+
+属性ルールにはいくつかの種類があります。 即時計算と制約ルールは、複数のジオデータベースタイプでサポートされており、行の作成、更新、削除の際に自動的に発行されます。
+
+一部のジオデータベースでは、バッチ計算および検証ルールがサポートされています。これらのルールは、`AttributeRuleManager` クラスの [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [拡張メソッド](#名前空間と拡張メソッド) を呼び出すことで実行されます。データベースが評価をサポートしているかどうかを判断するためには、事前に [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) メソッドを呼び出す必要があります。
+
+<!--
+#### Attribute Rule Evaluation
+-->
+#### 属性ルールの評価
+
+<!--
+The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
+-->
+属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) メソッドを使用します。`EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
+
+<!--
+| Property  | Description  |
+| ------------- |:-------------|
+| AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
+| Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
+| Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
+| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
+
+-->
+| プロパティ  | 説明  |
+| ------------- |:-------------|
+| AttributeRuleType  | [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) パラメータは、バッチ計算ルール、検証ルール、またはその両方を実行するために使用できます。
+| Extent |   エクステント パラメータは、どのフィーチャを評価するかを制御するために使用されます。見つからない場合は、エクステント全体が評価されます。
+| Selections | 評価する機能を指定する、1 つ以上の選択項目のリストです。既定値は空のリストです。
+| VersionEvaluationScope | [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) パラメーターでは、バージョン内の全ての行を評価するか、あるいはそのバージョン内で変更された行のみを評価するかを指定します。
+
+<!--
+  The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) object, which is used to determine the number of errors found.
+-->
+`EvaluateInEditOperation()` メソッドは、[`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) オブジェクトを返し、検出されたエラーの数を判別するために使用されます。
+
+<!--
+##### Using the Asynchronous Service
+-->
+##### 非同期サービスの使用
+
+<!--
+When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
+
+The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
+
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+-->
+フィーチャ サービスで呼び出されると、`EvaluateInEditOperation()` メソッドは REST エンドポイントへの呼び出しを行い、同期して実行されます。このルーチンは処理のオーバーヘッドが少ないです。残念ながら、処理に時間がかかりすぎるとサーバーのタイムアウトの影響を受けやすくなります。この問題を回避するために、Evaluate REST エンドポイントはこのルーチンの非同期バージョンを提供しています。処理は、検証サーバーからジオプロセシング サーバーにオフロードされます。これによりパフォーマンスが低下しますが、ジオプロセシング サーバーは長時間実行されるジョブを処理するように設計されており、タイムアウトの影響を受けません。このサービスでは、操作が完了するまで ArcGIS Pro がサービスをポーリングします。多くの評価コールは多数のフィーチャに対して実行されるため、非同期バージョンがデフォルトとなっています。
+
+`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメーターは、どのバージョンのサービスを呼び出すかを制御できます。これには 2 つの値を持つ [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメーターに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
+
+> [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `Evaluate()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うため，`Geodatabase.ApplyEdits()` で作成された編集操作の内部では発行できません。
+
+<!--
+#### Attribute Rule Errors
+-->
+#### 属性ルール エラー
+
+<!--
+If attribute rule validation fails, errors are written into a set of error tables.  Likewise, if a problem occurs with running a batch calculation rule, an error is also written to these tables.  There are four error tables that are used, based on the geometry of the source feature class or table.  These error tables are visible in the Pro user interface, and can also be accessed in the Pro SDK with the [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) method on the `AttributeRuleManager`.   Once obtained, these tables can be read and queried like any other geodatabase table.  Each row in these tables represents an error.  
+
+The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) routine takes a row from one of the error tables and uses it to generate an [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) object.  This object provides a more user-friendly view of the table.  One key piece of functionality is that this object can be used to fetch the features that caused the error to be created.  The `OriginClass` property returns the table or feature class name, which can be used to open the table using `Geodatabase.OpenDataset()`.  The `OriginGlobalID` or `OriginObjectID` properties on the `AttributeRuleError` class can be used to fetch the specific row that caused the error.
+
+The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
+
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+
+-->
+属性ルールの検証に失敗すると、エラーが一連のエラーテーブルに書き込まれます。同様に、バッチ計算ルールの実行で問題が発生した場合も、これらのテーブルにエラーが書き込まれます。使用されるエラー テーブルは、ソースのフィーチャクラスまたはテーブルのジオメトリーに応じて4つあります。これらのエラーテーブルは Pro のユーザー インターフェースで見ることができ、Pro SDK でも `AttributeRuleManager` の [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) メソッドでアクセスすることができます。これらのテーブルは取得後、他のジオデータベースのテーブルと同様に読み込んだりクエリーすることができます。これらのテーブルの各行はエラーを表しています。 
+
+[`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) ルーチンは、エラーテーブルの1つから行を取り、それを使って [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) オブジェクトを生成します。このオブジェクトはテーブルをよりユーザーフレンドリーに表示します。機能的に重要なのは、このオブジェクトを使って、エラーの原因となったフィーチャを取り出すことができることです。`OriginClass` プロパティはテーブルまたはフィーチャのクラス名を返します。これは `Geodatabase.OpenDataset()` を使ってテーブルを開くのに使用できます。 `AttributeRuleError` クラスの `OriginGlobalID` または `OriginObjectID` プロパティを使用すると、エラーの原因となった特定の行を取得することができます。
+
+属性ルールのエラーテーブルは、ほとんどの場合、読み取り専用です。 検証に失敗したフィーチャに対して `EvaluateInEditOperation()` を実行することによってのみ、新しい行を作成することができます。行を削除するには、エラーの原因となった根本的な問題を解決し、`EvaluateInEditOperation()` を再度実行する必要があります。これらのテーブルにできる唯一の更新は、エラーを *例外* としてマークすることです。これは、そのエラーが例外的なケースであり、エラーとして扱うべきではないことをシステムに示すために使用されます。エラーを例外としてマークするには、`AttributeRuleError` クラスの `IsException` プロパティを設定して、そのリストを `AttributeRuleManager` の `UpdateErrorsInEditOperation()` エクステンションメソッドに渡します。
+
+> [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `UpdateErrors()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うので、`Geodatabase.ApplyEdits()` で作成された編集操作の中では発行できません。
+
+
 添付ファイルを削除するには、まず行から添付ファイルを取得し、[Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) または [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) に対して、削除したい添付ファイルの ID のリストを渡して [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) を使用する必要があります。戻り値は、対応する添付ファイルの削除に失敗したときにスローされる例外に対する添付ファイルの ID のディクショナリです。ディクショナリが空の場合、要求された添付ファイルは正常に削除されたことになります。[DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) に引数が渡されない場合、その行のすべての添付ファイルが削除されます。添付ファイルの削除の例については、[添付ファイルの削除](ProSnippets-Geodatabase#deleting-attachments)を参照してください。
 
 <!--
@@ -2806,136 +3081,6 @@ using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
 -->
 
 > `Contingency` は廃止することができます。廃止されると、既存のデータには残りますが、編集には利用できなくなります。
-
-<!--
-### Attribute Rules
--->
-### 属性ルール
-
-<!--
-[Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
-
-To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
--->
-[属性ルール](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) は、ジオデータベースのデータセットの編集作業を改善し、データの整合性を高めるものです。属性ルールは、属性を自動的に入力したり、編集操作中に無効な編集を制限したり、既存のフィーチャの整合チェックを行うために使用できる、ユーザ定義のルールです。ジオデータベースは、属性を自動的に入力する計算ルール、データの品質を保証する制約ルール、既存フィーチャを確認する検証ルールをサポートしています。
-
-ジオデータベースが属性ルールをサポートしているかどうかを調べるには、`Geodatabase` クラスの [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) メソッドを使用します。
-
-<!--
-#### Attribute Rule Definitions
--->
-#### 属性ルールの定義
-<!--
-Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
-
-Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
-
-An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
-
-
-The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
--->
-属性ルールはジオデータベースのフィーチャクラスまたはテーブルのプロパティとして作成されます。そのため、データセットの属性ルールは `TableDefinition` の [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) メソッドを使用して取得できます。これは、[AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) オブジェクトの読み取り専用リストを返します。データセットのすべての属性ルールを取得することもできますし、特定のルール タイプ（計算、制約、整合チェック）の属性ルールを取得することもできます。属性ルールを取得したら、そのプロパティを調べることができます。
-
-属性ルールには、[GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) メソッドと[GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) メソッドを使用して取得した名前と説明があります。[GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) を使用して、[AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) を決定します。ルールの詳細は、[GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) で取得できるスクリプト式で定義され、[GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html) を調べることで、どのイベントがルールをトリガーするかを判断できます。ルールが作成された時期によっては、ルールの実行または評価に必要な Arcade の最小バージョンを確認することが役立ちます。 この情報を取得するには、[GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) を使用します。
-
-属性ルールの作成時に、エラー番号、エラーメッセージ、重大度を定義することができます。[GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html)、[GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html)、[GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) メソッドを使用して、これらを取得することができます。評価に関するステータス プロパティは、[GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html)、[GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html)、[GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html) を使用して取得できます。
-
-Pro SDK は、整合チェック ルールとバッチ計算ルールを実行するルーチンを提供します。これらの属性ルールを実行するためのクラスを以下の図に示します。詳細については、この後のドキュメントのセクションで説明します。
-
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
-
-<!--
-#### The Attribute Rule Manager
--->
-#### 属性ルールの管理
-
-<!--
-The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
-
-There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
-
-Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
-
--->
-
-Pro SDK で属性ルールを扱うための中心となるクラスは [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) クラスです。 このオブジェクトは、`Geodatabase` クラスの[`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) メソッドを呼び出すことで取得できます。 ジオデータベースが属性ルールをサポートしているかどうかは、まず上述の`IsAttributeRuleSupported()` メソッドをチェックする必要があります。
-
-属性ルールにはいくつかの種類があります。 即時計算と制約ルールは、複数のジオデータベースタイプでサポートされており、行の作成、更新、削除の際に自動的に発行されます。
-
-一部のジオデータベースでは、バッチ計算および検証ルールがサポートされています。これらのルールは、`AttributeRuleManager` クラスの [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [拡張メソッド](#名前空間と拡張メソッド) を呼び出すことで実行されます。データベースが評価をサポートしているかどうかを判断するためには、事前に [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) メソッドを呼び出す必要があります。
-
-<!--
-#### Attribute Rule Evaluation
--->
-#### 属性ルールの評価
-
-<!--
-The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
--->
-属性ルールを実行するには、[`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) メソッドを使用します。`EvaluateInEditOperation()` の呼び出しに渡されるパラメータは、[`AttributeRuleEvaluationDescription` クラス](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html) によって指定されます。 サポートされている組み合わせは、限られた数のコンストラクタを使用して適用されます。
-
-<!--
-| Property  | Description  |
-| ------------- |:-------------|
-| AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
-| Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
-| Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
-| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
-
--->
-| プロパティ  | 説明  |
-| ------------- |:-------------|
-| AttributeRuleType  | [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) パラメータは、バッチ計算ルール、検証ルール、またはその両方を実行するために使用できます。
-| Extent |   エクステント パラメータは、どのフィーチャを評価するかを制御するために使用されます。見つからない場合は、エクステント全体が評価されます。
-| Selections | 評価する機能を指定する、1 つ以上の選択項目のリストです。既定値は空のリストです。
-| VersionEvaluationScope | [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) パラメーターでは、バージョン内の全ての行を評価するか、あるいはそのバージョン内で変更された行のみを評価するかを指定します。
-
-<!--
-  The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) object, which is used to determine the number of errors found.
--->
-`EvaluateInEditOperation()` メソッドは、[`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) オブジェクトを返し、検出されたエラーの数を判別するために使用されます。
-
-<!--
-##### Using the Asynchronous Service
--->
-##### 非同期サービスの使用
-
-<!--
-When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
-
-The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
-
-> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
--->
-フィーチャ サービスで呼び出されると、`EvaluateInEditOperation()` メソッドは REST エンドポイントへの呼び出しを行い、同期して実行されます。このルーチンは処理のオーバーヘッドが少ないです。残念ながら、処理に時間がかかりすぎるとサーバーのタイムアウトの影響を受けやすくなります。この問題を回避するために、Evaluate REST エンドポイントはこのルーチンの非同期バージョンを提供しています。処理は、検証サーバーからジオプロセシング サーバーにオフロードされます。これによりパフォーマンスが低下しますが、ジオプロセシング サーバーは長時間実行されるジョブを処理するように設計されており、タイムアウトの影響を受けません。このサービスでは、操作が完了するまで ArcGIS Pro がサービスをポーリングします。多くの評価コールは多数のフィーチャに対して実行されるため、非同期バージョンがデフォルトとなっています。
-
-`AttributeRuleEvaluationDescription` の [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) パラメーターは、どのバージョンのサービスを呼び出すかを制御できます。これには 2 つの値を持つ [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) 列挙型を使用します。`Synchronous` と `Asynchronous` です。ここで重要なのは、C# 開発者の視点から見ると、このパラメーターに関わらず、このルーチンは *同期* C# メソッドであるということです。API の他のメソッドと同様に、操作が完了するまで現在のスレッドをブロックします。
-
-> [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `Evaluate()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うため，`Geodatabase.ApplyEdits()` で作成された編集操作の内部では発行できません。
-
-<!--
-#### Attribute Rule Errors
--->
-#### 属性ルール エラー
-
-<!--
-If attribute rule validation fails, errors are written into a set of error tables.  Likewise, if a problem occurs with running a batch calculation rule, an error is also written to these tables.  There are four error tables that are used, based on the geometry of the source feature class or table.  These error tables are visible in the Pro user interface, and can also be accessed in the Pro SDK with the [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) method on the `AttributeRuleManager`.   Once obtained, these tables can be read and queried like any other geodatabase table.  Each row in these tables represents an error.  
-
-The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) routine takes a row from one of the error tables and uses it to generate an [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) object.  This object provides a more user-friendly view of the table.  One key piece of functionality is that this object can be used to fetch the features that caused the error to be created.  The `OriginClass` property returns the table or feature class name, which can be used to open the table using `Geodatabase.OpenDataset()`.  The `OriginGlobalID` or `OriginObjectID` properties on the `AttributeRuleError` class can be used to fetch the specific row that caused the error.
-
-The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
-
-> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
-
--->
-属性ルールの検証に失敗すると、エラーが一連のエラーテーブルに書き込まれます。同様に、バッチ計算ルールの実行で問題が発生した場合も、これらのテーブルにエラーが書き込まれます。使用されるエラー テーブルは、ソースのフィーチャクラスまたはテーブルのジオメトリーに応じて4つあります。これらのエラーテーブルは Pro のユーザー インターフェースで見ることができ、Pro SDK でも `AttributeRuleManager` の [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) メソッドでアクセスすることができます。これらのテーブルは取得後、他のジオデータベースのテーブルと同様に読み込んだりクエリーすることができます。これらのテーブルの各行はエラーを表しています。 
-
-[`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) ルーチンは、エラーテーブルの1つから行を取り、それを使って [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) オブジェクトを生成します。このオブジェクトはテーブルをよりユーザーフレンドリーに表示します。機能的に重要なのは、このオブジェクトを使って、エラーの原因となったフィーチャを取り出すことができることです。`OriginClass` プロパティはテーブルまたはフィーチャのクラス名を返します。これは `Geodatabase.OpenDataset()` を使ってテーブルを開くのに使用できます。 `AttributeRuleError` クラスの `OriginGlobalID` または `OriginObjectID` プロパティを使用すると、エラーの原因となった特定の行を取得することができます。
-
-属性ルールのエラーテーブルは、ほとんどの場合、読み取り専用です。 検証に失敗したフィーチャに対して `EvaluateInEditOperation()` を実行することによってのみ、新しい行を作成することができます。行を削除するには、エラーの原因となった根本的な問題を解決し、`EvaluateInEditOperation()` を再度実行する必要があります。これらのテーブルにできる唯一の更新は、エラーを *例外* としてマークすることです。これは、そのエラーが例外的なケースであり、エラーとして扱うべきではないことをシステムに示すために使用されます。エラーを例外としてマークするには、`AttributeRuleError` クラスの `IsException` プロパティを設定して、そのリストを `AttributeRuleManager` の `UpdateErrorsInEditOperation()` エクステンションメソッドに渡します。
-
-> [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) アプリケーションを書く場合は、`AttributeRuleManager` クラスの `UpdateErrors()` ベースメソッドを使用してください。このルーチンは独自のトランザクション管理を行うので、`Geodatabase.ApplyEdits()` で作成された編集操作の中では発行できません。
 
 <!--
 ## Editing datastores

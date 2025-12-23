@@ -3,14 +3,14 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
 This ProGuide demonstrates how to create a construction tool with options which allows users to input parameter values to the tool at run-time.  The abstract class `ToolOptionsEmbeddableControl` provides all that is needed to implement this feature.  Use this in conjunction with the daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 
 
-The code used to illustrate this add-in can be found at  [Construction Tool with Options Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
+The code used to illustrate this add-in can be found at  [Construction Tool with Options Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
 
 **Prerequisites**
 
@@ -244,6 +244,6 @@ Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcG
 ![ProGuide: Editing - Custom Construction tool with Option](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
 
 
-Additional examples of this pattern have been included in the sample  [Construction Tool with Options](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
+Additional examples of this pattern have been included in the sample  [Construction Tool with Options](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
 
 
