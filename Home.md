@@ -31,6 +31,7 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
        * [ArcGIS Pro SDK for .NET Migration](#arcgis-pro-sdk-for-net-migration)
    * [Previous versions](#previous-versions)
 * [Resources](#resources) 
+
 -->
 
 - [ArcGIS Pro 3.5 SDK for .NET](#arcgis-pro-35-sdk-for-net)
@@ -404,6 +405,7 @@ For users installing both the ArcGIS Pro and AllSource patches (whether 3.3.3 an
 
 **ArcGIS Pro Extensions NuGet Users**:
 If you are using ArcGIS Pro Extensions NuGet with ArcGIS Pro 3.3 or 3.4, and you install the ArcGIS Pro 3.3.3 or 3.4.1 patch you may encounter an issue where the addin or configuration is no longer registered to the default well-known folder during compilation. This will affect your ability to debug your addins and configurations. To fix this issue, please upgrade your Esri.ArcGISPro.Extensions30 NuGet to either of Esri.ArcGISPro.Extensions30 3.3.3 or 3.4.1 depending on your ArcGIS Pro release.
+
 -->
 **AllSource 1.2 および 1.3 ユーザー**：
 ArcGIS Pro と AllSource の両方のパッチ（3.3.3 と 1.2.1、または 3.4.1 と 1.3.1）をインストールする場合、RegisterAddin.exe の `.esriAddinX` ファイルと `.proConfigX` ファイルの関連付けが壊れるという問題が発生する可能性があります。詳細については、この KB 記事を参照してください： [ArcGS Pro SDK Addins and Configurations の RegisterAddin.exe ファイルの関連付けを復元する](https://support.esri.com/en-us/knowledge-base/restore-registeraddin-file-association-for-arcgs-pro-sd-000034714)
@@ -461,6 +463,8 @@ The following table summarizes the functionality of each .vsix file included in 
 | ArcGIS Pro SDK for .NET | proapp-sdk-templates.vsix | A collection of project and item templates to create ArcGIS Pro add-ins|
 | ArcGIS Pro SDK for .NET (Utilities)  | proapp-sdk-utilities.vsix  | A collection of utilities to help create ArcGIS Pro add-ins|
 | ArcGIS Pro SDK for .NET (Migration)  | proapp-sdk-migration.vsix  | Migrates ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.x for .NET|
+
+
 -->
 | 名称|ファイル|機能|
 | ------------- | ------------- |------------- |
@@ -613,6 +617,7 @@ ArcGIS Pro SDK for .NET (Migration) は、ArcGIS Pro SDK 2.x エクステンシ�
 ### Previous versions
 -->
 ### 過去バージョン
+* [ArcGIS Pro 3.5 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.5.0.57366)
 * [ArcGIS Pro 3.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.4.0.55405)
 * [ArcGIS Pro 3.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.3.0.52636)
 * [ArcGIS Pro 3.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.2.0.49743)
@@ -641,22 +646,22 @@ ArcGIS Pro SDK for .NET (Migration) は、ArcGIS Pro SDK 2.x エクステンシ�
 
 <!--
 * [API Reference online](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
-* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets).
+* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](http://github.com/Esri/arcgis-pro-sdk-snippets).
 * <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 -->
 * [オンライン API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
-* [ProSnippets: ArcGIS Pro アドイン用のコード スニペット](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets)
+* [ProSnippets: ArcGIS Pro アドイン用のコード スニペット](http://github.com/Esri/arcgis-pro-sdk-snippets)
 * [ArcGIS Pro SDK for .NET (pro.arcgis.com)](https://pro.arcgis.com/en/pro-app/sdk/)
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 <!--
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.5.0.57366)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
 -->
 * [ArcGIS Pro DAML ID Reference](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK アイコン](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.5.0.57366)
+* [ArcGIS Pro SDK アイコン](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>
@@ -687,4 +692,4 @@ You can also access these resources as an [ImageSource](https://learn.microsoft.
     get {
        return Application.Current.Resources["BexDog32"] as ImageSource;
     ...
-``` 
+```
