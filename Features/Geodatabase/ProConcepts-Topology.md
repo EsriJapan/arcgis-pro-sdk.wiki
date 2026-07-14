@@ -1,13 +1,13 @@
 The Topology API details the workflow for obtaining topologies and their metadata from a geodatabase.
 
-```
+```text
 Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 <!-- Do not remove this sub-title -->
@@ -30,7 +30,7 @@ Visual Studio: 2022
 The `ArcGIS.Core.Data.Topology` namespace provides functionality to work with geodatabase and feature service topologies, including mechanisms to access topology metadata such as rules and errors, validate a topology and perform analytic operations via a topology graph.
 
 Almost all of the methods in the Topology API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 **_NOTE:_** _This API doesn’t support topology-related DDL operations (such as adding a new feature class to participate in the topology or adding/removing a topology rule)._
 
@@ -42,13 +42,13 @@ In addition, topologies can be used to model spatial relationships between featu
 
 Topologies are implemented as controller datasets in the geodatabase. A feature dataset is used to create a controller dataset, and the feature classes that are to be included in a controller dataset are contained within the feature dataset. Topologies can have multiple feature classes in the same topological role. A feature dataset can have numerous topologies, but a feature class can only belong to one topology. The utility network, network dataset, or parcel fabric are a few examples of other controller datasets.
 
-[Map Topology](https://pro.arcgis.com/en/pro-app/latest/help/data/topologies/introduction-to-editing-topology.htm) and geodatabase topology differ in the fact that map topology operates on all features in the layers in a map, whereas choosing a geodatabase topology rule limits topological editing to features participating in the selected rule. You can find a sample related to map topology graphs [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/MapTopologyGraph).
+[Map Topology](https://doc.esri.com/en/arcgis-pro/latest/help/data/topologies/introduction-to-editing-topology.html) and geodatabase topology differ in the fact that map topology operates on all features in the layers in a map, whereas choosing a geodatabase topology rule limits topological editing to features participating in the selected rule. You can find a sample related to map topology graphs [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/MapTopologyAddIn).
 
 Once the topology has been created with all the feature classes and rules, the topology can be validated. This is not required, but until doing so, the entire topology will be covered by a dirty area and the topological relationships of the features cannot be guaranteed. The areas where the spatial integrity of the topology have not been validated are known as dirty areas.
 
 ## Topology
 
-The [`Topology`](https://pro.arcgis.com/en/pro-app/2.8/sdk/api-reference/topic30029.html) class provides an abstraction of the controller dataset, and the methods in this class provide an entry point to the other areas of the topology API.
+The [`Topology`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30029.html) class provides an abstraction of the controller dataset, and the methods in this class provide an entry point to the other areas of the topology API.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-class-diagram.png "Topology Class")
 
@@ -97,7 +97,7 @@ The `TopologyDefinition` class provides metadata information about the topology 
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-definition-class-diagram.png "Topology Definition")
 
-Similar to other [definition classes](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#definitions) in the geodatabase API, the `TopologyDefinition` class can be accessed via the topology dataset itself or from the geodatabase.
+Similar to other [definition classes](ProConcepts-Geodatabase#definitions) in the geodatabase API, the `TopologyDefinition` class can be accessed via the topology dataset itself or from the geodatabase.
 
 * Get the `TopologyDefinition` from the topology dataset – Usually this is used when the dataset is already open, and the reference is accessible
 
@@ -158,9 +158,9 @@ The members of `TopologyRule` class are explained as:
 
 Topology validation is the process of checking the features to identify any violations of the rules that have been defined for the topology. Dirty areas represent the areas where the spatial integrity of the topology has not been validated. The entire dataset is considered dirty when the topology is first created. Then, dirty areas are created whenever a feature’s geometry or subtype is modified or topology rules are added or removed. A topology validation operation also cleans up the dirty areas.
 
-During the validation process, a series of spatial tasks identify shared features and maintain coincidence between adjacent features. The procedure involves snapping features together within a cluster tolerance and testing for rule violations. Any feature that violates one or more [topology rules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30126.html) will result in a [topology error](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30087.html), which can be [marked as an exception](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30040.html). For example, if a rule is defined on a parcel feature class so that it `Must Not Have Gaps`, and there is a gap between two parcels, the width of the gap and the size of the cluster tolerance determine if the error should be fixed automatically during validation, or if an error is created that must be marked as an exception or addressed differently.
+During the validation process, a series of spatial tasks identify shared features and maintain coincidence between adjacent features. The procedure involves snapping features together within a cluster tolerance and testing for rule violations. Any feature that violates one or more [topology rules](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30126.html) will result in a [topology error](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30087.html), which can be [marked as an exception](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30040.html). For example, if a rule is defined on a parcel feature class so that it `Must Not Have Gaps`, and there is a gap between two parcels, the width of the gap and the size of the cluster tolerance determine if the error should be fixed automatically during validation, or if an error is created that must be marked as an exception or addressed differently.
 
-The [`ValidateInEditOperation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74495.html) method on the `Topology` class ensures data integrity by validating the features in a topology against a set of topology rules for the area specified in ValidationDescription.  The `ValidationDescription` class is used to describe the details of a `ValidateInEditOperation` operation, and it accepts an `Envelope` as a parameter.
+The [`ValidateInEditOperation`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76338.html) method on the `Topology` class ensures data integrity by validating the features in a topology against a set of topology rules for the area specified in ValidationDescription.  The `ValidationDescription` class is used to describe the details of a `ValidateInEditOperation` operation, and it accepts an `Envelope` as a parameter.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-validation-description-class-diagram.png "Topology Validation Description")
 
@@ -170,11 +170,11 @@ The [`ValidateInEditOperation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api
 
 When called on a feature service, the `ValidateInEditOperation` method makes a call to a REST endpoint, which runs synchronously. This routine has low processing overhead. Unfortunately, it is also susceptible to server timeouts if processing takes too long. To work around this, the Validate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
 
-The  [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) parameter on `TopologyValidationDescription` allows control over which type of the service is called. This uses the `ServiceSynchronizationType` enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a synchronous C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
+The  [`ServiceSynchronizationType`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75127.html) parameter on `TopologyValidationDescription` allows control over which type of the service is called. This uses the `ServiceSynchronizationType` enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a synchronous C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
 
 ### Validation Results
 
-A `ValidationResult` describes the result from the validate operation. Areas that violate the topology rules result in [topology errors](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30087.html), and these errors need to be fixed.
+A `ValidationResult` describes the result from the validate operation. Areas that violate the topology rules result in [topology errors](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30087.html), and these errors need to be fixed.
 
 If a  topology does not have dirty areas, calling the validate method returns an empty envelope
 
@@ -249,7 +249,7 @@ ErrorDescription errorDescription = new ErrorDescription(topology.GetExtent())
 IReadOnlyList<TopologyError> errorsDueToViolatingPointProperlyInsideAreaRule = topology.GetErrors(errorDescription);
 ```
 
-Mark all errors from features violating the `PointProperlyInsideArea` topology rule as exceptions using [`MarkAsExceptionInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74493.html) method (Use the base `Topology.MarkAsException()` routine only in CoreHost applications)
+Mark all errors from features violating the `PointProperlyInsideArea` topology rule as exceptions using [`MarkAsExceptionInEditOperation()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76335.html) method (Use the base `Topology.MarkAsException()` routine only in CoreHost applications)
 
 ```C#
 foreach (TopologyError error in errorsDueToViolatingPointProperlyInsideAreaRule)
@@ -273,7 +273,7 @@ ErrorDescription errorDescription = new ErrorDescription(topology.GetExtent())
 IReadOnlyList<TopologyError> errorsAfterMarkedAsExceptions = topology.GetErrors(errorDescription);
 ```
 
-Reset all the exceptions as errors by un-marking them as exceptions using [`UnmarkAsExceptionInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74494.html) method (again, in CoreHost use the core `Topology.UnmarkAsException` routine).
+Reset all the exceptions as errors by un-marking them as exceptions using [`UnmarkAsExceptionInEditOperation()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76336.html) method (again, in CoreHost use the core `Topology.UnmarkAsException` routine).
 
 
 ```C#
@@ -288,9 +288,9 @@ foreach (TopologyError error in errorsDueToViolatingPointProperlyInsideAreaRule)
 
 ## Graph and Elements
 
-Each geodatabase topology has one associated topology graph. The topology graph is an in-memory planar representation of the geometries in the feature classes participating in the topology. When a [TopologyGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30100.html) is built via `Topology.BuildGraph()`, spatial relationships between features are discovered, analyzed, and established to form an in-memory graph of [topological elements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30071.html).  
+Each geodatabase topology has one associated topology graph. The topology graph is an in-memory planar representation of the geometries in the feature classes participating in the topology. When a [TopologyGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30100.html) is built via `Topology.BuildGraph()`, spatial relationships between features are discovered, analyzed, and established to form an in-memory graph of [topological elements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30071.html).  
 
-The lifetime of the `TopologyGraph` as input for callBack is scoped to that of the client callback itself. Once the execution flow has returned from the callback, the `TopologyGraph` object will be disposed, and attempting to use the `TopologyGraph` object outside of the callback scope will raise an [ArcGIS.Core.ObjectDisconnectedException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic36.html).
+The lifetime of the `TopologyGraph` as input for callBack is scoped to that of the client callback itself. Once the execution flow has returned from the callback, the `TopologyGraph` object will be disposed, and attempting to use the `TopologyGraph` object outside of the callback scope will raise an [ArcGIS.Core.ObjectDisconnectedException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36.html).
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-graph-class-diagram.png "Topology Graph")
 
@@ -322,7 +322,7 @@ topology.BuildGraph(topology.GetExtent(), (topologyGraph) =>
 });
 ```
 
-Iterates through the [topology edges](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30055.html) to access [topology nodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30113.html) and [parent features](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30021.html)
+Iterates through the [topology edges](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30055.html) to access [topology nodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30113.html) and [parent features](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30021.html)
 
 ```C#
 foreach (TopologyEdge edgeConnectedToNodeViaFeature in allEdgesConnectedToNodeViaFeature)
@@ -341,7 +341,7 @@ foreach (TopologyEdge edgeConnectedToNodeViaFeature in allEdgesConnectedToNodeVi
 }
 ```
 
-The `FindClosestElement<T>` method discovers a topological element in the topology graph closest to the location specified by [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8402.html) and within the search radius.
+The `FindClosestElement<T>` method discovers a topological element in the topology graph closest to the location specified by [MapPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8402.html) and within the search radius.
 
 ```C#
 // Topology node nearest to the query point within specified search radius of 1 unit

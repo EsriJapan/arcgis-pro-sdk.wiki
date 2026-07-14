@@ -1,13 +1,13 @@
 Voxel layers represent multidimensional spatial and temporal information as a 3D volumetric visualization. Their purpose, and usage relevant to the API are discussed.
 
-```
+```text
 Language:      C#
 Subject:       Voxel Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -34,9 +34,9 @@ Visual Studio: 2022
 <br/><br/>  
 ## Background
 
-Voxel layers were added to ArcGIS Pro at version 2.6 and were added to the public API at version 2.7. Voxel layers can be created from any volumetric data stored in a <a href="https://pro.arcgis.com/en/pro-app/latest/help/data/multidimensional/what-is-netcdf-data.htm">netCDF</a> formatted data file. To be compliant as a data source for a voxel layer, the netCDF data must be regularly gridded and follow the Climate and Forecast (CF) convention. These regularly gridded cubes, are "voxels". Each voxel cube represents a location in x,y,z where the z dimension can be either elevation/depth in real-world units, or level which is a derived elevation/depth value like isobaric pressure, or time.  
+Voxel layers were added to ArcGIS Pro at version 2.6 and were added to the public API at version 2.7. Voxel layers can be created from any volumetric data stored in a <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/multidimensional/what-is-netcdf-data.htm">netCDF</a> formatted data file. To be compliant as a data source for a voxel layer, the netCDF data must be regularly gridded and follow the Climate and Forecast (CF) convention. These regularly gridded cubes, are "voxels". Each voxel cube represents a location in x,y,z where the z dimension can be either elevation/depth in real-world units, or level which is a derived elevation/depth value like isobaric pressure, or time.  
 
-The spacing between voxel cubes (also referred to as "voxels), in a voxel layer is identical but can vary between the different axes. In other words, the length of each voxel in the X dimension will always be the same and the width of each voxel in the Y dimension will always be the same but the lengths and widths can be different. The values associated with each voxel are stored as variables, each with a name, description, and data type. Variable data can be continuous (i.e. "quantitative") or discrete (i.e. "qualitative"). Continuous data is floating point and can represent analog values such as temperatures, gas concentrations, or isobaric pressure readings. Discrete data is categorical, and is any value type other than floating point, such as an integer classification scheme for soil or rock types. There can be many variables stored per voxel of both types, continuous and discrete. Refer to <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/what-is-a-voxel-layer-.htm">What is a voxel layer?</a> for more information.
+The spacing between voxel cubes (also referred to as "voxels), in a voxel layer is identical but can vary between the different axes. In other words, the length of each voxel in the X dimension will always be the same and the width of each voxel in the Y dimension will always be the same but the lengths and widths can be different. The values associated with each voxel are stored as variables, each with a name, description, and data type. Variable data can be continuous (i.e. "quantitative") or discrete (i.e. "qualitative"). Continuous data is floating point and can represent analog values such as temperatures, gas concentrations, or isobaric pressure readings. Discrete data is categorical, and is any value type other than floating point, such as an integer classification scheme for soil or rock types. There can be many variables stored per voxel of both types, continuous and discrete. Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/what-is-a-voxel-layer-.htm">What is a voxel layer?</a> for more information.
 
 ### Requirements
 
@@ -61,7 +61,7 @@ Layer creation for voxel layers follows the same general pattern(s) used for oth
 
 Even though voxels within the voxel layer can contain more than one variable profile, only one variable profile can be rendered at any given time. The initial variable used for rendering, or "visualization", is called the _default_ or the _default (variable) profile_. When creating the voxel layer, the default variable profile can be specified up-front via the `VoxelLayerCreationParams.SetDefault(variable)` method. The default variable will automatically be set as the [selected variable profile](#selected-variable-profile) when the layer is created.
 
-The VoxelLayerCreationParams provides a `IReadOnlyList<VoxelVariableCreationParams> Variables` property that returns the list of all variable profiles available within the netCDF data source being used to create the voxel layer &#40;the list of variables corresponds to the same list of variables populated on the <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/add-a-voxel-layer-to-a-local-scene.htm"> Add Multidimensional Voxel Layer</a> dialog box in the Pro UI&#41;. Unless otherwise specified, the first variable in the list of variables will be used as the default variable profile when the voxel layer is created.
+The VoxelLayerCreationParams provides a `IReadOnlyList<VoxelVariableCreationParams> Variables` property that returns the list of all variable profiles available within the netCDF data source being used to create the voxel layer &#40;the list of variables corresponds to the same list of variables populated on the <a href="https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/add-a-voxel-layer-to-a-local-scene.htm"> Add Multidimensional Voxel Layer</a> dialog box in the Pro UI&#41;. Unless otherwise specified, the first variable in the list of variables will be used as the default variable profile when the voxel layer is created.
 
 ```cs
  //Must be on the QueuedTask.Run()
@@ -106,7 +106,7 @@ On the Pro UI, when a voxel layer is selected in the TOC, the "Voxel Layer" tab 
 
 ![voxel1.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/voxel1.png)
 
-&#40;Refer to <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/change-the-appearance-of-a-voxel-layer.htm">Change the appearance of a voxel layer</a> for use of these settings from the Pro UI.&#41;
+&#40;Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/change-the-appearance-of-a-voxel-layer.htm">Change the appearance of a voxel layer</a> for use of these settings from the Pro UI.&#41;
 
 **Elevation**
 
@@ -174,7 +174,7 @@ Voxels, beyond their dimensions and location, can have both quantitative and/or 
 
 The voxel volume is determined by the extent of its x, y and z dimensions. The voxel volume represents the extent of the voxel layer in "voxel space". Voxel space ranges from (0, 0, 0) to (max X, max Y, max Z) dimension values respectively - as specified by `volume.GetVolumeSize()`. The x and y dimensions always represent **coordinate** values (in voxel space) however, the Z dimension can be an elevation or time value associated with the voxel. 
 
-Voxel volumes are associated with variable profiles. Each variable profile in the voxel layer has an associated volume. The voxel volume is retrieved via the `voxelVariableProfile.Volume` [property](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76987.html). The volume size is a `tuple<double X, double Y, double Z>` representing the max x, y, and z dimension value respectively. Access the voxel volume size via `volume.GetVolumeSize()`, [topic 77012](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77012.html). Voxels are _always_ spaced at regular intervals along their x and y dimensions (albeit the x and y dimensions may differ). The z dimension can often be irregular. When rendering the voxel layer, the z dimension is "regularized" by dividing the total height of the volume by the number of voxels. The number of voxels is determined from the number of z intervals in the data. The minimum voxel location is always at (0, 0, 0):
+Voxel volumes are associated with variable profiles. Each variable profile in the voxel layer has an associated volume. The voxel volume is retrieved via the `voxelVariableProfile.Volume` [property](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76987.html). The volume size is a `tuple<double X, double Y, double Z>` representing the max x, y, and z dimension value respectively. Access the voxel volume size via `volume.GetVolumeSize()`, [topic 77012](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77012.html). Voxels are _always_ spaced at regular intervals along their x and y dimensions (albeit the x and y dimensions may differ). The z dimension can often be irregular. When rendering the voxel layer, the z dimension is "regularized" by dividing the total height of the volume by the number of voxels. The number of voxels is determined from the number of z intervals in the data. The minimum voxel location is always at (0, 0, 0):
 
 ```cs
 
@@ -427,7 +427,7 @@ Note: the corresponding color assigned to a given value by the stretch renderer 
 
 ## Isosurfaces
 
-[Isosurfaces](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/voxel-layer-isosurface.htm) allow for the preservation of a single data value within the voxel layer which can be visualized, and compared against, the currently selected variable profile. An isosurface can be created for any specific value within a **_continuous_** variable data type. All voxels represented in an isosurface have the same value (i.e. the surface is homogenous). Up to `variable.MaxNumberOfIsosurfaces` isosurfaces can be created per variable profile (currently, MaxNumberOfIsosurfaces is set at 4). Isosurfaces **cannot** be created for discrete variable data types though isosurfaces for discrete data are not necessary. Each discrete value can be visualized independently (just like isosurfaces) by manipulating the visibility of the discrete values within the renderer.
+[Isosurfaces](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/voxel-layer-isosurface.html) allow for the preservation of a single data value within the voxel layer which can be visualized, and compared against, the currently selected variable profile. An isosurface can be created for any specific value within a **_continuous_** variable data type. All voxels represented in an isosurface have the same value (i.e. the surface is homogenous). Up to `variable.MaxNumberOfIsosurfaces` isosurfaces can be created per variable profile (currently, MaxNumberOfIsosurfaces is set at 4). Isosurfaces **cannot** be created for discrete variable data types though isosurfaces for discrete data are not necessary. Each discrete value can be visualized independently (just like isosurfaces) by manipulating the visibility of the discrete values within the renderer.
 
 To create an isosurface, add-ins call `variable.CreateIsosurface(...)` with an IsosurfaceDefinition that has been assigned the specific data value to be visualized. The layer visualization mode must be set to `VoxelVisualization.Surface`. By default, a color is assigned to the surface based on the current color theme. Add-ins can also assign their own color to the isosurface as needed (e.g. to differentiate the isosurface from (locked) sections defined on the variable). The isosurface color can be color-locked to prevent it from being changed if the color scheme of the stretch renderer (of the parent variable) is changed. 
 
@@ -513,7 +513,7 @@ An isosurface can be deleted via `variable.DeleteIsoSurface(...)`.
 
 ## Sections
 
-A [section](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/voxel-layer-sections.htm) creates a two-sided vertical or horizontal plane cutting through the voxel layer. A permanent snapshot of the section can be created by locking a section. [Locked](#locked-sections) sections save the variable that was defined at the time the section was created and allows you to compare sections from different variables. Sections can reveal valuable information, such as aquifers across a subsurface profile or methane distribution within a riverine water column. Sections can only be visualized and created when the visualization mode is set to `VoxelVisualization.Surface`. 
+A [section](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/voxel-layer-sections.html) creates a two-sided vertical or horizontal plane cutting through the voxel layer. A permanent snapshot of the section can be created by locking a section. [Locked](#locked-sections) sections save the variable that was defined at the time the section was created and allows you to compare sections from different variables. Sections can reveal valuable information, such as aquifers across a subsurface profile or methane distribution within a riverine water column. Sections can only be visualized and created when the visualization mode is set to `VoxelVisualization.Surface`. 
 
 The creation process for a section is identical to the creation process of a [slice](#slices) except that the add-in creates a `SectionDefinition` rather than a `SliceDefinition` and calls `volume.CreateSection(...)` on the relevant volume. Same as for slices, the position of a section is specified in voxel-space coordinates and its orientation and tilt are specified as a unit vector normal. As mentioned, developers can use `voxelLayer.GetNormal(orientation, tilt)` and `voxelLayer.GetOrientationAndTilt(unit_vector)` to convert back and forth between orientation and tilt and a unit normal vector. 
 

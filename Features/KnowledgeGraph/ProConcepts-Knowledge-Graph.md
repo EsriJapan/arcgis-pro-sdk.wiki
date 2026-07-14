@@ -1,13 +1,13 @@
 This ProConcepts covers the KnowledgeGraph API. Knowledge graphs, also known as graph networks, consist of nodes (or "entities") linked by relationships. Knowledge graphs support both relational GDB (sql) queries and openCypher graph network queries.  The classes and methods discussed here are delivered through the ArcGIS.Core, ArcGIS.Desktop.Mapping and ArcGIS.Desktop.KnowledgeGraph assemblies. 
 
-```
+```text
 Language:      C#
 Subject:       Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
  ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -19,6 +19,7 @@ Visual Studio: 2022
  * [KnowledgeGraphInvestigation class](#knowledgegraphinvestigation-class)
    * [Creating and Displaying Investigations](#creating-and-displaying-investigations)
    * [Retrieving and Displaying Existing Investigations](#retrieving-and-displaying-existing-investigations)
+   * [Investigation Items](#investigation-items)
  * [KnowledgeGraphInvestigationView class](#knowledgegraphinvestigationview-class)
    * [Activate an Existing View](#activate-an-existing-view)
    * [Open a New View](#open-a-new-view)
@@ -33,6 +34,7 @@ Visual Studio: 2022
    * [Link Chart Layers](#link-chart-layers)
    * [KnowledgeGraphLayer in Link Chart](#knowledgegraphlayer-in-link-chart)
    * [Appending data to a Link Chart](#appending-data-to-a-link-chart)
+   * [Setting data content in a Link Chart](#setting-data-in-a-link-chart)
    * [Link Chart Layout Algorithm](#link-chart-layout-algorithm)
    * [Other Link Chart Functions](#other-link-chart-functions)
  * [KnowledgeGraph Graph Data Model](#knowledgegraph-graph-data-model)
@@ -53,6 +55,10 @@ Visual Studio: 2022
    * [FFP Configuration](#ffp-configuration)
      * [FFP Configuration Origin and Destination Entity Filters](#ffp-configuration-origin-and-destination-entity-filters)
      * [FFP Configuration Path Filters](#ffp-configuration-path-filters)
+   * [FFP Analysis Operations](#ffp-analysis-operations)
+     * [Expand and Filtered Expand](#expand-and-filtered-expand)
+     * [Connect](#connect)
+     * [Find Between](#find-between)
    * [FFP Results](#ffp-results)
      * [Adding FFP Results to a Link Chart](#adding-ffp-results-to-a-link-chart)
  * [KnowledgeGraph Editing](#knowledgegraph-editing)
@@ -76,7 +82,7 @@ A knowledge graph, also known as a semantic network or graph network, is a repre
 
 Knowledge graphs are stored in graph databases &#40;[like Neo4j](https://neo4j.com/)&#41; and visualized as a graph structure, prompting the term knowledge “graph.” They can be made up of datasets from many different sources and each can differ in structure. The knowledge graph data model defines the types of entities and relationships that can exist in the knowledge graph along with their properties. Entities in the model represent real-world objects, concepts, or events such as a harbor, a test plan, and/or a scheduled maintenance activity or repair. Relationships in the model express how entities are associated with each other as well as the correct context. Having the correct context, for example, allows the knowledge graph to determine the difference between, say, "Apple", the brand, and "apple", the fruit. A knowledge graph allows you to discover how parts of the system are connected, which factors in the system have the biggest impact, and which hidden connections have more influence than expected. Entities with a spatial location can be connected with other entities that do not. Additionally, a special type of entity, called "Document", can be added to an ArcGIS knowledge graph. "Documents" can provide additional context for an entity (or a relationship in which it participates) as well as provide authoritative sources for the facts stored in the properties of entities and relationships. Documents can be pictures, presentations, text or Adobe Acrobat PDF files, websites, and so on.
 
-In the ArcGIS Platform, knowledge graphs are stored in a "Graph Store". A graph store is the database that the portal's ArcGIS Knowledge Server uses to store the entities and relationships that compose the knowledge graph. Knowledge graphs can be stored as [hosted knowledge graphs](https://enterprise.arcgis.com/en/portal/11.1/administer/windows/create-data-store.htm) that are entirely managed by ArcGIS Knowledge in an Enterprise portal. Alternatively, knowledge graphs can be stored in a [NoSQL user-managed data store](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.htm) in [Neo4j](https://neo4j.com/). A user-managed data store must be registered with a portal's ArcGIS Knowledge Server site. There will be one registered NoSQL data store for each knowledge graph (requires ArcGIS Pro 3.0 or later). As content is added to the knowledge graph, users can explore the relationships between entities in the investigation, document their findings, create maps and link charts, and use different forms of analysis to improve their understanding of the system. Consult [Get started with ArcGIS Knowledge](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/get-started-with-arcgis-knowledge.htm) in the ArcGIS Pro documentation for more information.
+In the ArcGIS Platform, knowledge graphs are stored in a "Graph Store". A graph store is the database that the portal's ArcGIS Knowledge Server uses to store the entities and relationships that compose the knowledge graph. Knowledge graphs can be stored as [hosted knowledge graphs](https://enterprise.arcgis.com/en/portal/11.1/administer/windows/create-data-store.html) that are entirely managed by ArcGIS Knowledge in an Enterprise portal. Alternatively, knowledge graphs can be stored in a [NoSQL user-managed data store](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.html) in [Neo4j](https://neo4j.com/). A user-managed data store must be registered with a portal's ArcGIS Knowledge Server site. There will be one registered NoSQL data store for each knowledge graph (requires ArcGIS Pro 3.0 or later). As content is added to the knowledge graph, users can explore the relationships between entities in the investigation, document their findings, create maps and link charts, and use different forms of analysis to improve their understanding of the system. Consult [Get started with ArcGIS Knowledge](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/get-started-with-arcgis-knowledge.html) in the ArcGIS Pro documentation for more information.
 
 An ArcGIS knowledge graph also supports both a (traditional) relational (gdb) model _and_ a graph model for its entities, relationships, and documents. Within the relational gdb model, entities and relationships with a spatial location are represented as features in feature classes (and feature layers) and entities and relationships with no spatial location are represented as rows in tables. Knowledge graph feature classes and tables support all the standard geodatabase functionality, such as search, select, and edit sessions.
 
@@ -100,15 +106,15 @@ At Pro 3.3, the second release of the Knowledge Graph API, the following capabil
 
 ## KnowledgeGraph Datastore
 
-The [KnowledgeGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20190.html) datastore and associated core data model objects can be found in the `ArcGIS.Core.Data.Knowledge` namespace within the ArcGIS.Core assembly. Accessing a `KnowledgeGraph` datastore follows the same pattern as other supported relational data stores, namely:
+The [KnowledgeGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20190.html) datastore and associated core data model objects can be found in the `ArcGIS.Core.Data.Knowledge` namespace within the ArcGIS.Core assembly. Accessing a `KnowledgeGraph` datastore follows the same pattern as other supported relational data stores, namely:
 
- * Creation of a `KnowledgeGraph` datastore connection using a connection property object - [KnowledgeGraphConnectionProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20210.html). The `KnowledgeGraphConnectionProperties` should point to the URI of the KnowledgeGraph service being connected to or "opened".
+ * Creation of a `KnowledgeGraph` datastore connection using a connection property object - [KnowledgeGraphConnectionProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20210.html). The `KnowledgeGraphConnectionProperties` should point to the URI of the KnowledgeGraph service being connected to or "opened".
  * Access and retrieval of all contained datasets (there is one dataset per spatial and non-spatial entity and relationship type). Use the standard `T OpenDataset<T>(string name)` method on the (knowledge graph) data store where "T" is either a `FeatureClass` or `Table`.
  * Access and retrieval of dataset _definitions_ via the standard `IReadOnlyList<T> GetDefinition<T>()` and `IReadOnlyList<T> GetDefinitions<T>()` data store methods where "T" can be either `FeatureClassDefinition` or `TableDefinition`. 
 
 ** Only feature classes, feature class definitions, tables, and table definitions are supported in a knowledge graph
 
-KnowledgeGraph datastores also have a `SpatialReference` accessed via a [GetSpatialReference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20198.html) method. All feature classes within a knowledge graph must share a common coordinate system.
+KnowledgeGraph datastores also have a `SpatialReference` accessed via a [GetSpatialReference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20198.html) method. All feature classes within a knowledge graph must share a common coordinate system.
 
 The following snippet shows creating a connection to a KnowledgeGraph datastore and retrieving all of its datasets and dataset definitions:
 
@@ -170,13 +176,13 @@ using(var kg = new KnowledgeGraph(kg_props)) //connect
 
 ## KnowledgeGraphInvestigation class
 
-A [KnowledgeGraphInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31936.html) provides access to the entities, relationships and other items in a knowledge graph. When working with investigations, one of the primary steps is to either reference an existing investigation or create a new investigation. A project can contain zero to many investigations. 
+A [KnowledgeGraphInvestigation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31936.html) provides access to the entities, relationships and other items in a knowledge graph. When working with investigations, one of the primary steps is to either reference an existing investigation or create a new investigation. A project can contain zero to many investigations. 
 
 Within the application, existing investigations appear in the Catalog pane as individual project items, or as open views. Investigation views are associated with a single investigation. You can have multiple views for a single investigation. For a project, only one view can be active at a time. The active view may, or may not be an investigation view.
 
 ### Creating and Displaying Investigations
 
-You can create a new knowledge graph investigation using the SDK with the [KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31950.html) method.  There are two overloads allowing you to create an investigation using either a service uri or a CIMWorkspaceConnection.   
+You can create a new knowledge graph investigation using the SDK with the [KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31950.html) method.  There are two overloads allowing you to create an investigation using either a service uri or a CIMWorkspaceConnection.   
 
 ```cs
 public class KnowledgeGraphInvestigationFactory : IKnowledgeGraphInvestigationFactory {
@@ -188,7 +194,7 @@ public class KnowledgeGraphInvestigationFactory : IKnowledgeGraphInvestigationFa
    public KnowledgeGraphInvestigation CreateInvestigation(CIMWorkspaceConnection dataConnection, string name);
 ```
 
-At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation()`, an investigation has been created and added to the Investigations folder collection in the Catalog window, however the investigation has not been opened. To open an investigation, create a [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31964.html) to host the investigation using [FrameworkApplication.Panes.CreateInvestigationPaneAsync(investigation)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31904.html). The investigation view pane will open and display its associated investigation. The TOC will be populated with the investigation content.
+At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation()`, an investigation has been created and added to the Investigations folder collection in the Catalog window, however the investigation has not been opened. To open an investigation, create a [KnowledgeGraphInvestigationView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31964.html) to host the investigation using [FrameworkApplication.Panes.CreateInvestigationPaneAsync(investigation)](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31904.html). The investigation view pane will open and display its associated investigation. The TOC will be populated with the investigation content.
 
 ```cs
 
@@ -204,7 +210,7 @@ At the conclusion of the `KnowledgeGraphInvestigationFactory.Instance.CreateInve
 
 ### Retrieving and Displaying Existing Investigations
 
-To retrieve an investigation stored in a project (and open it) use [Project.Current.GetItems<T>()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [KnowledgeGraphInvestigationProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31956.html). Use LINQ to filter the returned collection to just the investigation item you are looking for. Next, call [investigationProjectItem.GetInvestigation()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31960.html) to retrieve the investigation. The investigation, once retrieved, can be passed to `FrameworkApplication.Panes.CreateInvestigationPaneAsync` to open the investigation.
+To retrieve an investigation stored in a project (and open it) use [Project.Current.GetItems<T>()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9198.html), where "T" is of type [KnowledgeGraphInvestigationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31956.html). Use LINQ to filter the returned collection to just the investigation item you are looking for. Next, call [investigationProjectItem.GetInvestigation()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31960.html) to retrieve the investigation. The investigation, once retrieved, can be passed to `FrameworkApplication.Panes.CreateInvestigationPaneAsync` to open the investigation.
 
 ```cs
   // open an existing investigation
@@ -217,7 +223,7 @@ To retrieve an investigation stored in a project (and open it) use [Project.Curr
   });
 ```
 
-Once an investigation is open and an investigation view is the active view, addins can use the application context via the [KnowledgeGraphInvestigationView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31980.html) static property to get a handle to the current active investigation view (or null if there is no active investigation view) and `KnowledgeGraphInvestigationView.Active.Investigation` to access the investigation:
+Once an investigation is open and an investigation view is the active view, addins can use the application context via the [KnowledgeGraphInvestigationView.Active](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31980.html) static property to get a handle to the current active investigation view (it will return null if there is no active investigation view) and `KnowledgeGraphInvestigationView.Active.Investigation` to access the investigation:
 
 ```cs
   // access the currently active knowledge graph investigation view
@@ -230,13 +236,201 @@ Once an investigation is open and an investigation view is the active view, addi
 
 ```
 
+### Investigation Items
+
+The `KnowledgeGraphInvestigation` can contain a focused set of query definitions to query and identify the knowledge graph's entities and relationships. These query definitions are represented by a [CIMKnowledgeGraphQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24071.html) and contain a [Name](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24089.html), an [OpenCypherQuery](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24091.html) and a flag indicating [ProvenanceBehavior](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24092.html).  When a query definition is saved to an investigation it is stored in the Investigations <b>Queries Collection</b> folder.  
+
+At 3.7, the API supports retrieving, adding, renaming, updating and deleting query definitions from the investigation.   Use [GetAllQueryDefinitions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36327.html) to retrieve all the `CIMKnowledgeGraphQueryDefinition` objects stored with the investigation. Or retrieve a specific `CIMKnowledgeGraphQueryDefinition` by name using the [GetQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36329.html) method. 
+
+```cs
+await QueuedTask.Run(() =>
+{
+  // get all the query defintiions
+  var queries = investigation.GetAllQueryDefinitions();
+
+  // get a specific query definition
+  var myQuery = investigation.GetQueryDefinition("Query1");
+});
+```
+
+Add a new query definition using [AddQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36322.html).  Note that query definition names must be unique within an investigation. If the name of the query definition to be added already exists in the investigation, then a numerical suffix is applied to the query definition name to ensure it is unique. This check is case sensitive.
+
+```cs
+var newQueryDefinition = new CIMKnowledgeGraphQueryDefinition();
+newQueryDefinition.Name = "Query1";
+newQueryDefinition.ProvenanceBehavior = ProvenanceBehavior.Include;
+newQueryDefinition.OpenCypherQuery = "MATCH (n) RETURN n LIMIT 10\"";     // return the first 10 entities
+
+await QueuedTask.Run(() =>
+{
+  // add the new query defintiion
+  investigation.AddQueryDefinition(newQueryDefinition);
+});
+
+```
+
+There are two overloads available for updating an existing query definition.  If you are just need to update the open cypher query use this [UpdateQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36335.html) method with the query definition name and the new open cypher query.  Otherwise to update the other query definition properties (with the exception of the query definition name) use the second [UpdateQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36336.html) method. 
+
+```cs
+await QueuedTask.Run(() =>
+{
+  // return the first 20 entities
+  var newOpenCypherQuery = "MATCH (n) RETURN n LIMIT 20\"";
+
+  // update the open cypher query for a query definition
+  investigation.UpdateQueryDefinition("Query1", newOpenCypherQuery);
+
+
+  // or update other properties
+  var myQuery = investigation.GetQueryDefinition("Query1");
+  if (myQuery != null)
+  {
+    myQuery.ProvenanceBehavior = ProvenanceBehavior.Exclude;
+    myQuery.OpenCypherQuery = "MATCH (n) RETURN n LIMIT 30\"";
+
+    investigation.UpdateQueryDefinition(myQuery);
+  }
+});
+```
+
+To change the query definition name use the [RenameQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36332.html) method. Note that an `InvalidOperationException` will be thrown if the original query definition name does not exist in the investigation or if the new query definition name already exists in the investigation. 
+
+```cs
+await QueuedTask.Run(() =>
+{
+  // rename the query definition
+  investigation.RenameQueryDefinition("Query1", "EntityQuery");
+});
+```
+
+To delete a query definition, use the [DeleteQueryDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36324.html) method. 
+
+```cs
+await QueuedTask.Run(() =>
+{
+  // delete the query definition
+  investigation.DeleteQueryDefinition("Query1");
+});
+```
+
+
+An investigation can also contain a set of [CIMFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23413.html) which allow users to store and retrieve frequently used filtered find paths configuration settings.  See [KnowledgeGraph Filtered Find Path or "FFP"](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#knowledgegraph-filtered-find-path-or-ffp) for additional information on Filtered Find Paths.  When these are saved to an investigation, they are stored in the Investigations <b>Filtered Find Paths Configurations</b> folder.  
+
+You can retrieve the filtered find paths configurations in the investigation using [GetAllFilteredFindPathsConfigurations](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36326.html) or retrieve a specific one by name using the [GetFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36328.html) method. 
+
+```cs
+await QueuedTask.Run(() =>
+{
+  // get all the configurations
+  var configurations = investigation.GetAllFilteredFindPathsConfigurations();
+
+  // get a specific FFP configuration
+  var myConfiguration = investigation.GetFilteredFindPathsConfiguration("FFPConfig1");
+});
+```
+
+Other methods exist to add, rename, update and delete filtered find paths configurations.  As with query definitions, the name of the filtered find paths configuration must be unique within an investigation.  Here are the methods available - [AddFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36321.html), [RenameFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36331.html), [UpdateFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36333.html) and [DeleteFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36323.html). 
+
+Here are some code snippets
+
+```cs
+
+// to add
+var newFFPConfig = new CIMFilteredFindPathsConfiguration();
+newFFPConfig.Name = "FFPConfig1";
+//Limit the set of origin entities to all entities of type POI and Supplier
+var poi_entity = new CIMFilteredFindPathsEntity();
+poi_entity.EntityTypeName = "POI";
+var supp_entity = new CIMFilteredFindPathsEntity();
+supp_entity.EntityTypeName = "Supplier";
+
+var originEntities = new List<CIMFilteredFindPathsEntity>();
+originEntities.Add(poi_entity);
+originEntities.Add(supp_entity);
+
+//Apply to the configuration origin entities filter
+newFFPConfig.OriginEntities = originEntities.ToArray();
+
+// access the currently active knowledge graph investigation view
+await QueuedTask.Run(() =>
+{
+  // add the new FFPConfig
+  investigation.AddFilteredFindPathsConfiguration(newFFPConfig);
+});
+
+
+// to update
+await QueuedTask.Run(() =>
+{
+  // update FFPConfig properties
+  var myFFPConig = investigation.GetFilteredFindPathsConfiguration("FFPConfig1");
+  if (myFFPConig != null)
+  {
+    //Limit the set of origin entities to just a specific POI entity
+    var poi_entity = new CIMFilteredFindPathsEntity();
+    poi_entity.EntityTypeName = "POI";
+    poi_entity.ID = "{EC2A2D91-B09C-4CF6-93A3-51D6527CF51E}";//upper case guid with "{}"s
+
+    var originEntities = new List<CIMFilteredFindPathsEntity>();
+    originEntities.Add(poi_entity);
+
+    //Apply to the configuration origin entities filter
+    myFFPConig.OriginEntities = originEntities.ToArray();
+
+    investigation.UpdateFilteredFindPathsConfiguration(myFFPConig);
+  }
+});
+
+
+// to rename
+await QueuedTask.Run(() =>
+{
+  // rename the FFPConfig
+  investigation.RenameFilteredFindPathsConfiguration("FFPConfig1", "FFPConfig_POI");
+});
+
+
+// to delete
+await QueuedTask.Run(() =>
+{
+  // delete the FFPConfig
+  investigation.DeleteFilteredFindPathsConfiguration("FFPConfig1");
+});
+
+```
+
+Additionally you can import and export filtered find paths configurations to a file with extension .ffpcfg. [ExportFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36325.html) and [ImportFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36330.html). 
+
+```cs
+
+if (investigation != null)
+{
+  string pathName = @"d:\data\EntityFFPConfig.ffpcfg";
+  // import from ffpcfg
+  var ffpConfig = await investigation.ImportFilteredFindPathsConfiguration(pathName);
+}
+
+// or export
+await QueuedTask.Run(() =>
+{
+  // update FFPConfig properties
+  var myFFPConig = investigation.GetFilteredFindPathsConfiguration("FFPConfig1");
+  if (myFFPConig != null)
+  {
+    string pathName = @"d:\data\EntityFFPConfig.ffpcfg";
+    // export to ffpcfg
+    investigation.ExportFilteredFindPathsConfiguration(myFFPConig, pathName, true);
+  }
+});
+```
+
 ## KnowledgeGraphInvestigationView class
 
-A [KnowledgeGraphInvestigationView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31964.html) is simply a view of a knowledge graph investigation.  Investigation views are the primary interface used to display, navigate and select data in an investigation. The investigation being visualized in the view can be accessed via the Investigation property. 
+A [KnowledgeGraphInvestigationView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31964.html) is simply a view of a knowledge graph investigation.  Investigation views are the primary interface used to display, navigate and select data in an investigation. The investigation being visualized in the view can be accessed via the Investigation property. 
 
 ### Activate an Existing View
 
-In the [Retrieving and Displaying Existing Investigations](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#retrieving-and-displaying-existing-investigations) section there is a sample that shows how to reference an investigation associated with the active investigation view. But another scenario involves making an already open investigation view active. This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.  Note that KnowledgeGraphInvestigationView panes are of type [IKnowledgeGraphInvestigationPane](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32009.html).
+In the [Retrieving and Displaying Existing Investigations](#retrieving-and-displaying-existing-investigations) section there is a sample that shows how to reference an investigation associated with the active investigation view. But another scenario involves making an already open investigation view active. This requires that you iterate through the pane collection available to the [FrameWorkApplication](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10134.html) class, isolate the pane of interest, and then activate it.  Note that KnowledgeGraphInvestigationView panes are of type [IKnowledgeGraphInvestigationPane](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32009.html).
 
 ```cs
  //Confirm if investigation exists as a project item
@@ -262,7 +456,7 @@ In the [Retrieving and Displaying Existing Investigations](https://github.com/Es
 
 ### Open a New View
 
-As previously mentioned, when a knowledge graph investigation is created using the SDK, a knowledge graph investigation view is not automatically generated. You must open the investigation in a new view using the [CreateInvestigationPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31904.html) method. Be sure to call this on the main GUI thread and use the await statement.
+As previously mentioned, when a knowledge graph investigation is created using the SDK, a knowledge graph investigation view is not automatically generated. You must open the investigation in a new view using the [CreateInvestigationPaneAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31904.html) method. Be sure to call this on the main GUI thread and use the await statement.
 
 ```cs
   //Must be on the UI thread
@@ -274,7 +468,7 @@ As previously mentioned, when a knowledge graph investigation is created using t
 
 Once the view has been opened, it displays the content of the investigation in the TOC, including the types of entities and relationships defined in the investigation's knowledge graph data model. 
 
-You can view specific entity type or relationship type records by modifying the selection of named object types in the TOC.  Use the [SelectEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31972.html), [SelectRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31974.html), or [SelectNamedObjectTypes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31973.html) methods to select a group of named object types. The view will display records of those object types. [ClearTOCSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31967.html) will remove any selection. Obtain the set of selected named object types with the [GetSelectedEntities](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31969.html) and [GetSelectedRelationships](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31971.html) methods. 
+You can view specific entity type or relationship type records by modifying the selection of named object types in the TOC.  Use the [SelectEntities](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31972.html), [SelectRelationships](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31974.html), or [SelectNamedObjectTypes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31973.html) methods to select a group of named object types. The view will display records of those object types. [ClearTOCSelection](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31967.html) will remove any selection. Obtain the set of selected named object types with the [GetSelectedEntities](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31969.html) and [GetSelectedRelationships](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31971.html) methods. 
 
 ```cs
   // get the active investigation view
@@ -302,7 +496,7 @@ You can view specific entity type or relationship type records by modifying the 
   iv.SelectNamedObjectTypes(namedObjectTypes);
 ```
 
-You can also customize the set of selected records within the contents list to view specific details and properties of the entity or relationship records. Start by creating an "id set" or a [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html) (explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section) which contains a set of entries, one for each entity and/or relate type along with a list of ids for each type (in the id set) for the collection of records to be selected. Then use the [SetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31976.html) method to make the selection. 
+You can also customize the set of selected records within the contents list to view specific details and properties of the entity or relationship records. Start by creating an "id set" or a [KnowledgeGraphLayerIDSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24482.html) (explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section) which contains a set of entries, one for each entity and/or relate type along with a list of ids for each type (in the id set) for the collection of records to be selected. Then use the [SetSelectedRecords](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31976.html) method to make the selection. 
 
 ```cs
   // get the active investigation view 
@@ -322,7 +516,7 @@ You can also customize the set of selected records within the contents list to v
 
 ```
 
-Retrieve the currently selected items with [GetSelectedRecords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31970.html).  Use the resulting set of records as an input for a new link chart for further investigation. 
+Retrieve the currently selected items with [GetSelectedRecords](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31970.html).  Use the resulting set of records as an input for a new link chart for further investigation. 
 
 ```cs
   // get the active investigation view
@@ -346,7 +540,7 @@ Additional functionality will be added to the `KnowledgeGraphInvestigationView` 
 
 ## KnowledgeGraph Layer
 
-A [KnowledgeGraphLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20552.html), KG layer, is a composite layer with a knowledge graph as its data source. Knowledge graphs can be added to either a map, scene, or [link chart](#knowledgegraph-link-charts).  In a map, the KG layer will contain one child feature layer per entity and relationship type with a spatial column ("shape") and one child standalone table for each entity and relationship type that does not. In a link chart, the KG layer will contain one child aggregation layer (a "LinkChartFeatureLayer") per relate and entity type. Regardless of the type of child layers, all child feature layers of the KG layer share the same spatial reference and can be manipulated via the UI and API with certain restrictions (see next paragraph). Their behavior and appearance can be controlled by modifying their [properties](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/set-layer-properties.htm) and [symbology](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/symbolization.htm) respectively.
+A [KnowledgeGraphLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20552.html), KG layer, is a composite layer with a knowledge graph as its data source. Knowledge graphs can be added to either a map, scene, or [link chart](#knowledgegraph-link-charts).  In a map, the KG layer will contain one child feature layer per entity and relationship type with a spatial column ("shape") and one child standalone table for each entity and relationship type that does not. In a link chart, the KG layer will contain one child aggregation layer (a "LinkChartFeatureLayer") per relate and entity type. Regardless of the type of child layers, all child feature layers of the KG layer share the same spatial reference and can be manipulated via the UI and API with certain restrictions (see next paragraph). Their behavior and appearance can be controlled by modifying their [properties](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/set-layer-properties.html) and [symbology](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/symbolization.html) respectively.
 
 With regards to restrictions, KG layer child layers (whether feature layers and standalone tables in a map or aggregation sub-layers within a link chart) can only be added as children of their parent KG layer during KG layer creation. You cannot "re-parent" a KG child layers or standalone tables (for example, by attempting to move them into a different group layer or add them as child content of the map container directly). In addition, other layers can not be "moved" into a KG layer - either via code or interactively on the UI (eg via drag/drop).  Essentially the KG layer is a fixed container. Sub-layers within link charts are explained in more detail here: [KnowledgeGraphLayer in Link Chart](#knowledgegraphlayer-in-link-chart).
 
@@ -358,7 +552,7 @@ The specifics of creating KG layers and id sets for KG Layers are explained furt
 
 ### Creating a KnowledgeGraph Layer for a Map
 
-As with all other layer types, there is a [KnowledgeGraphLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20732.html) class to use with the [LayerFactory.Instance.CreateLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76685.html) method to add a KnowledgeGraph layer to a map. The `KnowledgeGraphLayerCreationParams` has constructors for specifying the KnowledgeGraph with either its server URI or knowledge graph datastore. Set the templated type on the `LayerFactory.Instance.CreateLayer<T>` call to be `KnowledgeGraphLayer`.  By default, the layer will contain all the data in the KnowledgeGraph.
+As with all other layer types, there is a [KnowledgeGraphLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20732.html) class to use with the [LayerFactory.Instance.CreateLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76685.html) method to add a KnowledgeGraph layer to a map. The `KnowledgeGraphLayerCreationParams` has constructors for specifying the KnowledgeGraph with either its server URI or knowledge graph datastore. Set the templated type on the `LayerFactory.Instance.CreateLayer<T>` call to be `KnowledgeGraphLayer`.  By default, the layer will contain all the data in the KnowledgeGraph.
 
 Note that using the `LayerFactory.Instance.CreateLayer` method to add a KnowledgeGraph layer when the hosting map is a link chart will throw an exception. Instead use a `MapFactory.Instance.CreateLinkChart` method to add a KnowledgeGraph layer to a new link chart. Refer to [Creating a Link Chart](#creating-a-link-chart).
 
@@ -384,7 +578,7 @@ QueuedTask.Run(() => {
 
 ```
 
-To create a KG layer containing just a subset of the entity and relate types, first create an "id set" or [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html) - explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section. KG layer id sets are similar to "Selection Sets" - they contain a list of the entity and relate types to be added to the KG layer along with a list of ids for each type (in the id set). The KnowledgeGraphLayer's component child layer and table content in the map will be limited to just those types and records specified in the id set. For example:
+To create a KG layer containing just a subset of the entity and relate types, first create an "id set" or [KnowledgeGraphLayerIDSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24482.html) - explained in detail in the [KnowledgeGraph Layer ID Sets](#knowledgegraph-layer-id-sets) section. KG layer id sets are similar to "Selection Sets" - they contain a list of the entity and relate types to be added to the KG layer along with a list of ids for each type (in the id set). The KnowledgeGraphLayer's component child layer and table content in the map will be limited to just those types and records specified in the id set. For example:
 
 ```cs
 QueuedTask.Run(() => {
@@ -474,7 +668,7 @@ Attempting to create a feature layer (or standalone table) sourced with a child 
       ...
 ```
 
-To retrieve the currently connected KnowledgeGraph datastore from the knowledge graph (composite) layer use the [GetDataStore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22903.html) method:
+To retrieve the currently connected KnowledgeGraph datastore from the knowledge graph (composite) layer use the [GetDataStore](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22903.html) method:
 
 ```cs
 
@@ -493,11 +687,11 @@ Refer to [Creating a Link Chart](#creating-a-link-chart) for how to create a KG 
 
 ### KnowledgeGraph Layer ID Sets
 
-All KG layers (regardless of whether they are a contained in a map or a link chart) include an id set. The id set, or [KnowledgeGraphLayerIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24482.html), acts as a filter and contains a set of entries, one for each entity and/or relate type that contains the records to be included in the KG layer. The id set is not unlike a selection set in this regard. 
+All KG layers (regardless of whether they are a contained in a map or a link chart) include an id set. The id set, or [KnowledgeGraphLayerIDSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24482.html), acts as a filter and contains a set of entries, one for each entity and/or relate type that contains the records to be included in the KG layer. The id set is not unlike a selection set in this regard. 
 
-ID sets contain both a list of object ids and a list of the underlying entity and relate uuids (ie "guids"). In the special case of NoSQL user-managed knowledge graphs in Neo4j, where there may be no persisted object ids, the object ids will be created synthetically by the underlying Geodatabase workspace/datastore. As a result, object ids retrieved from id sets of layers in NoSQL user-managed graphs, which do not store an object id internally, _**can**_ change from session to session. Uuids, for all graph types, are _always_ permanent and never change. Object ids can be extracted from an id set via a [KnowledgeGraphLayerIDSet.ToOIDDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24505.html) call and uuids ("guid" strings) can be extracted via a [KnowledgeGraphLayerIDSet.ToUIDDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24507.html) call.
+ID sets contain both a list of object ids and a list of the underlying entity and relate uuids (ie "guids"). In the special case of NoSQL user-managed knowledge graphs in Neo4j, where there may be no persisted object ids, the object ids will be created synthetically by the underlying Geodatabase workspace/datastore. As a result, object ids retrieved from id sets of layers in NoSQL user-managed graphs, which do not store an object id internally, _**can**_ change from session to session. Uuids, for all graph types, are _always_ permanent and never change. Object ids can be extracted from an id set via a [KnowledgeGraphLayerIDSet.ToOIDDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24505.html) call and uuids ("guid" strings) can be extracted via a [KnowledgeGraphLayerIDSet.ToUIDDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24507.html) call.
 
-You can retrieve the id set for a KG layer using the [GetIDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24478.html) method: 
+You can retrieve the id set for a KG layer using the [GetIDSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24478.html) method: 
 
 ```cs
   QueuedTask.Run(() =>
@@ -526,9 +720,9 @@ You can retrieve the id set for a KG layer using the [GetIDSet](https://pro.arcg
 
 Id sets can created in one of three ways:
 
- 1. Using pre-sets from the [KnowledgeGraphFilterType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24541.html) enum with [KnowledgeGraphLayerIDSet.FromKnowledgeGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24497.html)
- 1. Using a dictionary containing the list of the type names and their corresponding id values (of the records to be included) that is converted to an id set via one of the [KnowledgeGraphLayerIDSet.FromDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24485.html) methods.
- 1. From a [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) directly using the static [KnowledgeGraphLayerIDSet.FromSelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24501.html) method.
+ 1. Using pre-sets from the [KnowledgeGraphFilterType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24541.html) enum with [KnowledgeGraphLayerIDSet.FromKnowledgeGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24497.html)
+ 1. Using a dictionary containing the list of the type names and their corresponding id values (of the records to be included) that is converted to an id set via one of the [KnowledgeGraphLayerIDSet.FromDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24485.html) methods.
+ 1. From a [SelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) directly using the static [KnowledgeGraphLayerIDSet.FromSelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24501.html) method.
 
 Three examples follow. First, using the presets. In the following code an id set that contains all the entity data in the knowledge graph is being created with `KnowledgeGraphFilterType.AllEntities` and `KnowledgeGraphLayerIDSet.FromKnowledgeGraph`:
 
@@ -569,7 +763,7 @@ Second, an id set is being constructed using a dictionary. The dictionary contai
   var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
 ```
 
-Third, the final way of constructing an id set is from a [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) using the static [KnowledgeGraphLayerIDSet.FromSelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24501.html) method. If the selection set does not contain any selections for KG entity and/or relate types then `KnowledgeGraphLayerIDSet.FromSelectionSet` will return null.
+Third, the final way of constructing an id set is from a [SelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) using the static [KnowledgeGraphLayerIDSet.FromSelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24501.html) method. If the selection set does not contain any selections for KG entity and/or relate types then `KnowledgeGraphLayerIDSet.FromSelectionSet` will return null.
 
 ```cs
 QueuedTask.Run(() =>
@@ -594,10 +788,10 @@ QueuedTask.Run(() =>
 Id sets are used to define a KG's layer content in three distinct scenarios:
 1. Creating a KG layer on a map
 2. Creating a KG layer on a new link chart
-3. Appending data to an existing KG layer in a link chart 
+3. Modify the data content of an existing KG layer in a link chart 
 
 
-Firstly, when creating a KG layer on a map, use the [IDSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24480.html) property on the `KnowledgeGraphLayerCreationParams` object. See [Creating a KnowledgeGraph Layer for a Map](#creating-a-knowledgegraph-layer-for-a-map) for discussion and snippets.  By default the `IDSet` property is set to retrieve all data from the knowledge graph.  Modify this property to populate the KG layer with a subset of the knowledge graph data. 
+Firstly, when creating a KG layer on a map, use the [IDSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24480.html) property on the `KnowledgeGraphLayerCreationParams` object. See [Creating a KnowledgeGraph Layer for a Map](#creating-a-knowledgegraph-layer-for-a-map) for discussion and snippets.  By default the `IDSet` property is set to retrieve all data from the knowledge graph.  Modify this property to populate the KG layer with a subset of the knowledge graph data. 
 
 Note: You **cannot** assign a null or empty id set to the `KnowledgeGraphLayerCreationParams.IDSet` parameter: Attempting to use a KnowledgeGraphLayerCreationParams where the IDSet parameter has been nulled out or assigned an empty id set will cause an exception to be thrown when it is used to create a new KG layer with `LayerFactory.Instance.CreateLayer<T>(...)` and `LayerFactory.Instance.CanCreateLayer` will return false. Empty KG layers cannot be added to a map.
 
@@ -605,12 +799,12 @@ Secondly, to create a KG layer on a new link chart; specify the id set as a para
 
 Specifying a null or empty id set to the `MapFactory.CreateLinkChart` method is valid.  It will create a KG layer containing child layers for each of the entity and relate types in the knowledge graph. But these child layers will be empty "placeholder" layers - they will not contain any content. 
 
-Finally, to append data to an existing KG layer in a link chart; specify the id set as a parameter to the [AppendToLinkChart](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24431.html) method. Refer to [Appending data to a Link Chart](#appending-data-to-a-link-chart).  
+Finally, to modify the data content of an existing KG layer in a link chart; specify the id set as a parameter to the [AppendToLinkChart](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24431.html) method or the [SetLinkChartContent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36341.html).  Refer to [Appending data to a Link Chart](#appending-data-to-a-link-chart) or [Setting data in a Link Chart](#setting-data-in-a-link-chart) for more information.
 
-As with creating a KG layer on a map, you **cannot** pass a null or empty id set to the `AppendToLinkChart` method.  Attempting to do so will cause an exception to be thrown.  Use the `CanAppendToLinkChart` method prior to calling AppendToLinkChart. 
+As with creating a KG layer on a map, you **cannot** pass a null or empty id set to the `AppendToLinkChart` method.  Attempting to do so will cause an exception to be thrown.  Use the `CanAppendToLinkChart` method prior to calling AppendToLinkChart and the `CanSetLinkChartContent` method prior to calling SetLinkChartContent.
 
  
-In all of the above situations, the named types in an id set entry are case-sensitive. A [KnowledgeGraphLayerException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24407.html) exception will be thrown when the id set is used if there are named types specified in the id set that do not match the named types in the knowledge graph. A KnowledgeGraphLayerException exception, if thrown, will contain a list of any named object type names that were invalid.
+In all of the above situations, the named types in an id set entry are case-sensitive. A [KnowledgeGraphLayerException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24407.html) exception will be thrown when the id set is used if there are named types specified in the id set that do not match the named types in the knowledge graph. A KnowledgeGraphLayerException exception, if thrown, will contain a list of any named object type names that were invalid.
 
 ```
 // running on QueuedTask
@@ -711,7 +905,7 @@ Note: Because an empty or null list means "add all records" for "that" type when
 
 ## KnowledgeGraph Link Charts
 
-A link chart can be created to visualize, analyze, and explore a knowledge graph's content. Link charts are explained in great detail in the ArcGIS Pro online help: [ArcGIS Pro Help, Link Charts](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/what-is-a-link-chart.htm).
+A link chart can be created to visualize, analyze, and explore a knowledge graph's content. Link charts are explained in great detail in the ArcGIS Pro online help: [ArcGIS Pro Help, Link Charts](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/what-is-a-link-chart.html).
 
 Within the ArcGIS Pro SDK, the link chart is modelled as a special type of `Map` and has a `MapType` equal to `MapType.LinkChart`. Just like a standard map and map view, the link chart view appears in the Maps folder collection in the Catalog pane and Catalog view. Use the standard `Map`, `MapView` and `MapProjectItem` model classes to access link charts, making use of the MapType property as appropriate. 
 
@@ -752,7 +946,7 @@ Here's an example of determining if the active map view contains a link chart:
   // var isLinkChart = map.IsLinkChart;
 ```
 
-Here's another example of finding a link chart map from the set of open panes in the application; this time using the [MapView.IsLinkChartView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22925.html) function:
+Here's another example of finding a link chart map from the set of open panes in the application; this time using the [MapView.IsLinkChartView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22925.html) function:
 
 ```cs
   var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>().ToList();
@@ -771,7 +965,7 @@ The following sections discuss link charts in more detail including how to creat
 
 ### Creating a Link Chart
 
-Use one of the [MapFactory.Instance.CreateLinkChart](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22924.html) methods to create a new link chart.  These methods will create a new link chart map and add it to the Maps folder collection in the Catalog window in the project.  It will **also** automatically add a KG layer into the link chart map.  Note that an empty link chart map can NOT exist; it must contain a KG layer.  Create and populate a `KnowledgeGraphLayerIDSet` to control the content of the Knowledge Graph layer and pass this as a parameter to the CreateLinkChart method.  As with map creation, open a newly created link chart map via the `FrameworkApplication.Panes.CreateMapPaneAsync(map)` method. 
+Use one of the [MapFactory.Instance.CreateLinkChart](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22924.html) methods to create a new link chart.  These methods will create a new link chart map and add it to the Maps folder collection in the Catalog window in the project.  It will **also** automatically add a KG layer into the link chart map.  Note that an empty link chart map can NOT exist; it must contain a KG layer.  Create and populate a `KnowledgeGraphLayerIDSet` to control the content of the Knowledge Graph layer and pass this as a parameter to the CreateLinkChart method.  As with map creation, open a newly created link chart map via the `FrameworkApplication.Panes.CreateMapPaneAsync(map)` method. 
 
 Note: You cannot use `MapFactory.Instance.CreateMap` (with `MapType.LinkChart`) to create a link chart. MapFactory.Instance.CreateMap will throw an `ArgumentException` when used with `MapType.LinkChart` - you must use `MapFactory.Instance.CreateLinkChart(...)` instead. 
 
@@ -968,9 +1162,9 @@ The sublayers of a KG layer are defined differently between a map and link chart
 
 ### KnowledgeGraphLayer in Link Chart
 
-Within a link chart, the KG layer is comprised of one sub-layer/aggregation layer for each entity type and relationship type in the KG regardless of whether the sub layer contains content or not. Entities are represented as point features and the relationships as lines. KG layers and child sub-layer or aggregation layers are detailed in the ArcGIS Pro help documentation: [Knowledge graph layer and link chart layer](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/what-is-a-link-chart.htm).
+Within a link chart, the KG layer is comprised of one sub-layer/aggregation layer for each entity type and relationship type in the KG regardless of whether the sub layer contains content or not. Entities are represented as point features and the relationships as lines. KG layers and child sub-layer or aggregation layers are detailed in the ArcGIS Pro help documentation: [Knowledge graph layer and link chart layer](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/what-is-a-link-chart.html).
 
-On the link chart, each sub-layer is a composite layer of type [LinkChartFeatureLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22913.html). LinkChartFeatureLayers are used to control the grouping and symbolizing of the entities and relates between them. This is different from a KG layer that is in a map, where each of the sublayers is a `FeatureLayer` (or `StandaloneTable`). LinkChartFeatureLayers are not specified as part of the KG layer's id set. A LinkChartFeatureLayer/aggregation layer is always added to the KG layer in the link chart for each entity and relate type. Sub-layers for entity and relate types not specified in the id set will be empty.
+On the link chart, each sub-layer is a composite layer of type [LinkChartFeatureLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22913.html). LinkChartFeatureLayers are used to control the grouping and symbolizing of the entities and relates between them. This is different from a KG layer that is in a map, where each of the sublayers is a `FeatureLayer` (or `StandaloneTable`). LinkChartFeatureLayers are not specified as part of the KG layer's id set. A LinkChartFeatureLayer/aggregation layer is always added to the KG layer in the link chart for each entity and relate type. Sub-layers for entity and relate types not specified in the id set will be empty.
 
 Here is a snippet showing how to access the sub-layers of a KG layer:
 
@@ -1019,9 +1213,9 @@ Here is a snippet showing how to access the sub-layers of a KG layer:
 
 Once a link chart has been created and populated, to visualize and investigate different information you must either create a new link chart or append data to the existing KG layer.  You cannot create another KG layer in the same link chart (recall: a link chart can only contain one KG layer). Calling `LayerFactory.Instance.CreateLayer` in an attempt to create a KG layer on a map of map type "link chart"  will throw an exception. 
 
-Append data to a link chart using an id set, same as with create. To append data, create an id set (`KnowledgeGraphLayerIDSet`) that contains the additional information to be appended. Add an entry to the id set for each Named Object type to be appended along with a list of its/their relevant records.  Specify a null or empty list for a given entry to include all the records for that particular type same as with create. With the id set populated, call [CanAppendToLinkChart](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24433.html) followed by the [AppendToLinkChart](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24431.html) methods on the link chart map. 
+Append data to a link chart using an id set, same as with create. To append data, create an id set (`KnowledgeGraphLayerIDSet`) that contains the additional information to be appended. Add an entry to the id set for each Named Object type to be appended along with a list of its/their relevant records.  Specify a null or empty list for a given entry to include all the records for that particular type same as with create. With the id set populated, call [CanAppendToLinkChart](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24433.html) followed by the [AppendToLinkChart](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24431.html) methods on the link chart map. 
 
-`CanAppendToLinkChart` will check that the map is of type MapType.LinkChart; that the id set is neither null or empty; and that the id set does not contain any invalid named object type names that.  Named object type names in an id set entry are case-sensitive. `AppendToLinkChart` method will throw a [KnowledgeGraphLayerException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24407.html) if there are named object type names specified in the id set that do not match the named object type names in the knowledge graph. A KnowledgeGraphLayerException exception, if thrown, will contain a list of any named object type names that were invalid.
+`CanAppendToLinkChart` will check that the map is of type MapType.LinkChart; that the id set is neither null or empty; and that the id set does not contain any invalid named object type names.  Named object type names in an id set entry are case-sensitive. `AppendToLinkChart` method will throw a [KnowledgeGraphLayerException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24407.html) if there are named object type names specified in the id set that do not match the named object type names in the knowledge graph. A KnowledgeGraphLayerException exception, if thrown, will contain a list of any named object type names that were invalid.
 
 ```cs
 
@@ -1073,9 +1267,118 @@ Append data to a link chart using an id set, same as with create. To append data
   });
 ```
 
+### Setting data in a Link Chart
+
+At 3.7, there are additional ways to modify the content of a link chart in addition to appending as discussed in the previous section. The [SetLinkChartContent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36341.html) method provides numerous options for changing the content of the KG layer.  The [IDSetCombinationMethod](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36342.html) parameter allows you to specify whether you wish to Add, Subtract or create New content for the layer.  As with appending data, you need to define a `KnowledgeGraphLayerIDSet` that contains the information to be used. Add an entry to the id set for each Named Object type to be set along with a list of its/their relevant records. Specify a null or empty list for a given entry to include (or exclude in the case of Subtract) all the records for that particular type. Once the id set has been populated, call [CanSetLinkChartContent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36339.html) followed by the `SetLinkChartContent` method on the link chart map. 
+
+The `CanSetLinkChartContent` will check that the map is of type MapType.LinkChart; that the id set is neither null or empty; and that the id set does not contain any invalid named object type names.  Named object type names in an id set entry are case-sensitive. `SetLinkChartContent` method will throw a [KnowledgeGraphLayerException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24407.html) if there are named object type names specified in the id set that do not match the named object type names in the knowledge graph. A KnowledgeGraphLayerException exception, if thrown, will contain a list of any named object type names that were invalid.
+
+Here's an example showing how to set only the selected features to be the content of the link chart. 
+
+```cs
+  if (!MapView.Active?.Map?.IsLinkChart == true)
+    return;
+
+  await QueuedTask.Run(() =>
+  {
+    var map = MapView.Active.Map;
+    var sel_set = map.GetSelection();
+    if (sel_set.Count > 0)
+    {
+      var kg_layer_id_set = KnowledgeGraphLayerIDSet.FromSelectionSet(sel_set);
+      if (map.CanSetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.New))				
+        map.SetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.New);
+    }
+  });
+```
+
+Or how to remove a set of features from a link chart
+
+```cs
+  if (!MapView.Active?.Map?.IsLinkChart == true)
+    return;
+
+  await QueuedTask.Run(() =>
+  {
+    var map = MapView.Active.Map;
+    var sel_set = map.GetSelection();
+    if (sel_set.Count > 0)
+    {
+      var kg_layer_id_set = KnowledgeGraphLayerIDSet.FromSelectionSet(sel_set);
+      
+      if (map.CanSetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.Subtract))
+        map.SetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.Subtract);
+    }
+  });
+```
+
+Here's a more involved example showing how to append data using the `SetLinkChartContent` method with a `IDSetCombinationMethod.Add`.
+
+```cs
+if (!MapView.Active?.Map?.IsLinkChart == true)
+  return;
+
+// Assume we have a set of features in an entity type 'Species' and an entity
+// type 'Observation' that we want to append to an existing link chart...
+// Create a dictionary containing the entity uids to be added...
+var dict = new Dictionary<string, List<object>>();
+dict["Species"] = new List<object>();
+dict["Observation"] = new List<object>();
+
+dict["Species"].Add("{4478D960-A4D6-4930-A151-51A2C6140509}");
+dict["Species"].Add("{97E011A0-C140-4EA9-84E6-19413F6FCEE3}");
+dict["Observation"].Add("{18E1DB21-9F61-4CBE-A488-71AC8B24B605}");
+dict["Observation"].Add("{E378F1B1-FF5E-4EDD-808A-1C395A4857AD}");
+
+await QueuedTask.Run(() =>
+{
+  var map = MapView.Active.Map;
+
+  //Get the knowledge graph layer from the link chart
+  var kg_layer = MapView.Active?.Map?.GetLayersAsFlattenedList()?
+                            .OfType<ArcGIS.Desktop.Mapping.KnowledgeGraphLayer>()?
+                            .First();
+
+  //arbitrarily get the first feature layer that is a child of the kg layer
+  var fl = kg_layer?.GetLayersAsFlattenedList()?
+              .OfType<FeatureLayer>()?.First();
+
+  //Get the kg from the kg layer
+  using (var kg = kg_layer.GetDatastore())
+  {
+
+    //Create a kg layer id set
+    var id_set = KnowledgeGraphIDSet.FromDictionary(kg, dict);
+    var kg_layer_id_set = KnowledgeGraphLayerIDSet.FromKnowledgeGraphIDSet(id_set);
+
+    //set the content of the link chart using the id set and the Add combination method
+    if (map.CanSetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.Add))
+    {
+      map.SetLinkChartContent(kg_layer_id_set, IDSetCombinationMethod.Add);
+      //Set the newly added records selected...
+      map.SetSelection(SelectionSet.FromKnowledgeGraphLayerIDSet(map, kg_layer_id_set));
+    }
+  }
+});
+```
+
+
+Finally, you can also clear the link chart content.  Use the [CanClearLinkChartContent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36338.html) and [ClearLinkChartContent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36340.html) methods to clear content from the Knowledge Graph layer. 
+
+```cs
+  await QueuedTask.Run(() =>
+  {
+    //Clear all content from the link chart
+    if (linkChartMap.CanClearLinkChartContent())
+      linkChartMap.ClearLinkChartContent();
+  });
+```
+
+
+
 ### Link Chart Layout Algorithm
 
-When a new link chart is created the content is arranged using the layout algorithm `KnowledgeLinkChartLayoutAlgorithm.Organic_Standard` by default: [KnowledgeLinkChartLayoutAlgorithm.Organic_Standard](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24237.html).  You can obtain the link chart's current layout algorithm from the MapView displaying it via the map view [GetLinkChartLayout](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24435.html) extension method. Alter the layout pattern on the MapView via [SetLinkChartLayoutAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24878.html) along with the [desired layout algorithm enum](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24237.html) as the input param.  Use the [SetLinkChartLayoutAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24879.html) overload with a value of `forceLayoutUpdate=true` to force an update. 
+When a new link chart is created the content is arranged using the layout algorithm `KnowledgeLinkChartLayoutAlgorithm.Organic_Standard` by default: [KnowledgeLinkChartLayoutAlgorithm.Organic_Standard](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24237.html).  You can obtain the link chart's current layout algorithm from the MapView displaying it via the map view [GetLinkChartLayout](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24435.html) extension method. Alter the layout pattern on the MapView via [SetLinkChartLayoutAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24878.html) along with the [desired layout algorithm enum](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24237.html) as the input param.  Use the [SetLinkChartLayoutAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24879.html) overload with a value of `forceLayoutUpdate=true` to force an update. 
  
 ```cs
   var mv = MapView.Active;
@@ -1110,7 +1413,7 @@ Other functions available on the link chart allow you to manipulate the root nod
 
 When you use a tree, radial, or hierarchical layout in a link chart, you can optionally specify a specific entity and use it as the root of the tree. You can specify more than one root entity, but this is only meaningful when there are disjoined sets of content on the link chart that form more than one tree. Use the following API methods to manipulate the root nodes in the view.  
 
-To set or determine whether root nodes are displayed for the link chart view use the [SetShowRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28354.html) and [GetShowRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28308.html) methods.  You can assign a set of records to be the root nodes in the view by using the [SetRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28351.html) method. If you wish to select the current set of root nodes use [SelectAllRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28335.html). Alternatively you can set **and** select root nodes in a single operation by using the [SelectRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28338.html) method. Finally clear the root nodes by using [ClearRootNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28301.html). 
+To set or determine whether root nodes are displayed for the link chart view use the [SetShowRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28354.html) and [GetShowRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28308.html) methods.  You can assign a set of records to be the root nodes in the view by using the [SetRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28351.html) method. If you wish to select the current set of root nodes use [SelectAllRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28335.html). Alternatively you can set **and** select root nodes in a single operation by using the [SelectRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28338.html) method. Finally clear the root nodes by using [ClearRootNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28301.html). 
 
 Here are some code examples
 
@@ -1142,7 +1445,7 @@ Here are some code examples
 
 **Show Spatial or Non Spatial Data**
 
-Manipulate the link chart view to show or hide non-spatial data by using the [SetShowNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32018.html) method. When non-spatial data is displayed, you may wish to separately select the spatial and non-spatial data for different processing purposes.  Use the [SelectNonSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32016.html) method to select the non-spatial data and [SelectSpatialData](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32017.html) to select the spatial data. 
+Manipulate the link chart view to show or hide non-spatial data by using the [SetShowNonSpatialData](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32018.html) method. When non-spatial data is displayed, you may wish to separately select the spatial and non-spatial data for different processing purposes.  Use the [SelectNonSpatialData](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32016.html) method to select the non-spatial data and [SelectSpatialData](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32017.html) to select the spatial data. 
 
 ```cs
 
@@ -1186,10 +1489,10 @@ The `KnowledgeGraphDataModel` and primary associated classes (and enums) are dia
  * **KnowledgeGraphEndPoint** is associated with `KnowledgeGraphRelationshipType`. KnowledgeGraphRelationshipTypes have a collection of end points from which the entity type names for the origin and destination entity types participating in a given relationship can be retrieved.
 
 &#42;Knowledge graphs can contain two special "entity" types:
- * An entity type with the role `KnowledgeGraphNamedObjectTypeRole.Document`. There can only be **one** document entity type per knowledge graph - meaning all documents stored in a knowledge graph will be entities of _that_ same entity type. The **name** of the document entity type is the name of "the" `KnowledgeGraphEntityType` with the document role. There is always a Document entity type defined in a knowledge graph unless it uses a [NoSQL data store with user-managed data](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.htm) in [Neo4j](https://neo4j.com/).
+ * An entity type with the role `KnowledgeGraphNamedObjectTypeRole.Document`. There can only be **one** document entity type per knowledge graph - meaning all documents stored in a knowledge graph will be entities of _that_ same entity type. The **name** of the document entity type is the name of "the" `KnowledgeGraphEntityType` with the document role. There is always a Document entity type defined in a knowledge graph unless it uses a [NoSQL data store with user-managed data](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.html) in [Neo4j](https://neo4j.com/).
  * An entity type with the role `KnowledgeGraphNamedObjectTypeRole.Provenance`. The provenance type is stored in the knowledge graph **meta** entity type collection which is accessed via `kg_dm.GetMetaEntityTypes()` (note the "meta" in the method name) and **not** via `kg_dm.GetEntityTypes()`. Provenance is the only entity type that is currently stored in the knowledge graph meta entity type collection. Provenance represents origin and/or chain of custody information related to graph entities and relationships. Unlike Documents, the ability to capture provenance within a knowledge graph is **not** enabled by default.
 
-Additional knowledge graph data model descriptions can be found in the [Essential ArcGIS Knowledge vocabulary](https://enterprise.arcgis.com/en/knowledge/latest/introduction/essential-arcgis-knowledge-vocabulary.htm). The following examples show how to get the names of the Document and Provenance entity types, if present:
+Additional knowledge graph data model descriptions can be found in the [Essential ArcGIS Knowledge vocabulary](https://enterprise.arcgis.com/en/knowledge/latest/introduction/essential-arcgis-knowledge-vocabulary.html). The following examples show how to get the names of the Document and Provenance entity types, if present:
 
 ```cs
 
@@ -1213,9 +1516,9 @@ Additional knowledge graph data model descriptions can be found in the [Essentia
 
 ```
 
-Addins can also access the [KnowledgeGraphPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27063.html) class from the Knowledge Graph data store for information about the Document and Provenance entities. Use the [SupportsDocuments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31797.html) to ensure that the knowledge graph supports documents, the [DocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31796.html) property to obtain the Document entity type name, the  [HasDocumentTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33015.html) property to obtain the HasDocument relationship type name and the [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31795.html) property to retrieve the individual property names used within the Document entity type. 
+Addins can also access the [KnowledgeGraphPropertyInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27063.html) class from the Knowledge Graph data store for information about the Document and Provenance entities. Use the [SupportsDocuments](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31797.html) to ensure that the knowledge graph supports documents, the [DocumentTypeName](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31796.html) property to obtain the Document entity type name, the  [HasDocumentTypeName](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33015.html) property to obtain the HasDocument relationship type name and the [DocumentPropertyInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31795.html) property to retrieve the individual property names used within the Document entity type. 
 
-Similarly the `KnowledgeGraphPropertyInfo` class has [SupportsProvenance](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29283.html), [ProvenanceTypeName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29282.html) and [ProvenancePropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29281.html) properties which provides information about the Provenance entity type. 
+Similarly the `KnowledgeGraphPropertyInfo` class has [SupportsProvenance](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29283.html), [ProvenanceTypeName](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29282.html) and [ProvenancePropertyInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29281.html) properties which provides information about the Provenance entity type. 
 
 See the snippet below. 
 
@@ -1371,7 +1674,7 @@ using(var kg = new KnowledgeGraph(
 
 ##  KnowledgeGraph Graph Queries and Text Search
 
-The KnowledgeGraph API supports both graph query and text searches. Graph queries via the API are based on the [openCypher](https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf) declarative query language. Text searches via the API use the [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax. Graph queries and text searches are asynchronous and both use a similar pattern derived from the [RealtimeCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25744.html), via [KnowledgeGraphCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20216.html) to retrieve query or text search results. Similar to real-time/stream layer queries, when a graph query or text search has been specified, callers wait or "a-wait" for rows to be returned (asynchronously) from the server. Returned rows can contain either primitives (such as ints, strings, doubles, etc.) or knowledge graph values of type [KnowledgeGraphValue](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20542.html). 
+The KnowledgeGraph API supports both graph query and text searches. Graph queries via the API are based on the [openCypher](https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf) declarative query language. Text searches via the API use the [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax. Graph queries and text searches are asynchronous and both use a similar pattern derived from the [RealtimeCursor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25744.html), via [KnowledgeGraphCursor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20216.html) to retrieve query or text search results. Similar to real-time/stream layer queries, when a graph query or text search has been specified, callers wait or "a-wait" for rows to be returned (asynchronously) from the server. Returned rows can contain either primitives (such as ints, strings, doubles, etc.) or knowledge graph values of type [KnowledgeGraphValue](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20542.html). 
 
 The general pattern for processing queries and searches is as follows:
 
@@ -1455,7 +1758,7 @@ ArcGIS has extended the cypher language with its own spatial operators that can 
  * ST_Intersects—Returns entities with intersecting geometries. The syntax is `esri.graph.ST_Intersects(geometry1, geometry2)`.
  * ST_Contains—Returns entities whose geometries are contained by the specified geometry. The syntax is `esri.graph.ST_Contains(geometry1, geometry2)`.
 
-ArcGIS Knowledge also provides a `datetime(DATE-TIME-VALUE-HERE)` method that can be combined into a knowledge graph graph query to convert dates and times to coordinated universal time (UTC). Within an ArcGIS knowledge graph date-time values must **_always_** be expressed in coordinated universal time (UTC). As the knowledge graph does not convert dates and times within queries to UTC automatically, the datetime() utility should be used to do the conversion. More information on the `datetime()` utility and spatial operators can be found in [ArcGIS Enterprise Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.htm). More general information on cypher support for date and time types can be found on the [Cypher Property Graph Query Language](https://github.com/opencypher/openCypher/tree/master#the-cypher-property-graph-query-language) github [here](https://github.com/opencypher/openCypher/blob/master/cip/2.testable/CIP2015-08-06-date-time.adoc#accessing-components-of-temporal-values)
+ArcGIS Knowledge also provides a `datetime(DATE-TIME-VALUE-HERE)` method that can be combined into a knowledge graph graph query to convert dates and times to coordinated universal time (UTC). Within an ArcGIS knowledge graph date-time values must **_always_** be expressed in coordinated universal time (UTC). As the knowledge graph does not convert dates and times within queries to UTC automatically, the datetime() utility should be used to do the conversion. More information on the `datetime()` utility and spatial operators can be found in [ArcGIS Enterprise Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.html). More general information on cypher support for date and time types can be found on the [Cypher Property Graph Query Language](https://github.com/opencypher/openCypher/tree/master#the-cypher-property-graph-query-language) github [here](https://github.com/opencypher/openCypher/blob/master/cip/2.testable/CIP2015-08-06-date-time.adoc#accessing-components-of-temporal-values)
 
 Addins can also specify a `kg_query_filter.ProvenanceBehavior` to determine whether or not provenance entities should be included in the query results **_if_** the knowledge graph contains provenance information. To include provenance in the results, specify `kg_query_filter.ProvenanceBehavior = KnowledgeGraphProvenanceBehavior.Include`. The default is "Exclude". Specifying `KnowledgeGraphProvenanceBehavior.Include` for a query against a knowledge graph that has **no** provenance will result in an empty result set (i.e. `graph_row_cursor.MoveNext()` will return **false**). To check for provenance, use the following routine:
 
@@ -1655,7 +1958,7 @@ Looking back at the general pattern for processing row results for both searches
 
 #### KnowledgeGraphCursor WaitForRowsAsync Cancellation
 
-Even though the default timeout duration is not configurable, clients can build-in their _own_ timeout using the overload of [WaitForRowsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18375.html) that takes a [CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/how-to-cancel-a-task-and-its-children) constructed with a user defined timeout. When the timeout specified for the CancellationToken has been reached, the current WaitForRowsAsync Task is cancelled and completes immediately and a [TaskCanceledException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcanceledexception?view=netframework-4.8) is thrown from WaitForRowsAsync to indicate that the awaited WaitForRowsAsync Task was cancelled (due to the timeout). Note: The cancelled Task will complete _regardless_ of whether the underlying streaming connection is still retrieving rows. A user defined timeout defined within a CancellationToken can not be reset. The only way to reset the timeout is to construct a new CancellationToken. 
+Even though the default timeout duration is not configurable, clients can build-in their _own_ timeout using the overload of [WaitForRowsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18375.html) that takes a [CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/how-to-cancel-a-task-and-its-children) constructed with a user defined timeout. When the timeout specified for the CancellationToken has been reached, the current WaitForRowsAsync Task is cancelled and completes immediately and a [TaskCanceledException](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcanceledexception?view=netframework-4.8) is thrown from WaitForRowsAsync to indicate that the awaited WaitForRowsAsync Task was cancelled (due to the timeout). Note: The cancelled Task will complete _regardless_ of whether the underlying streaming connection is still retrieving rows. A user defined timeout defined within a CancellationToken can not be reset. The only way to reset the timeout is to construct a new CancellationToken. 
 
 In the following example, an addin is specifying a user defined timeout of 20 seconds. If the _total_ row retrieval and processing time exceeds 20 seconds, the CancellationToken will timeout and throw a TaskCanceledException halting the row retrieval regardless of whether the client is still processing rows or not.
 
@@ -1694,7 +1997,7 @@ In the following example, an addin is specifying a user defined timeout of 20 se
 
 ```
 
-Additional information on [WaitForRowsAsync](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Stream-Layers#waitforrowsasync) and [cancellation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Stream-Layers#cancellation) can be found in the ProConcepts StreamLayers document.
+Additional information on [WaitForRowsAsync](ProConcepts-Stream-Layers#waitforrowsasync) and [cancellation](ProConcepts-Stream-Layers#cancellation) can be found in the ProConcepts StreamLayers document.
 
 ### KnowledgeGraph Graph Query and Text Search Results
 
@@ -2043,13 +2346,13 @@ private void PrintGraphNamedObjectValue(int level,
 
 ## KnowledgeGraph Centrality
 
-In ArcGIS Pro KnowledgeGraph, "knowledge graph centrality" refers to the process of using graph analytics on a knowledge graph to identify the most influential or connected entities within the network. The resulting centrality scores provide rankings of the entities depending on their position in the graph and the nature of their relationships with other entities. Centrality scores can be used to identify the most influential person in a social network, the events involved in spreading a disease, the critical infrastructure node in an urban network, and so on. Centrality for a knowledge graph is calculated via the [`knowledgeGraph.ComputeCentrality(...)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33069.html) extension method.
+In ArcGIS Pro KnowledgeGraph, "knowledge graph centrality" refers to the process of using graph analytics on a knowledge graph to identify the most influential or connected entities within the network. The resulting centrality scores provide rankings of the entities depending on their position in the graph and the nature of their relationships with other entities. Centrality scores can be used to identify the most influential person in a social network, the events involved in spreading a disease, the critical infrastructure node in an urban network, and so on. Centrality for a knowledge graph is calculated via the [`knowledgeGraph.ComputeCentrality(...)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33069.html) extension method.
 
 The centrality scores are computed for the content of a specific knowledge graph identified by the input `CIMKnowledgeGraphSubGraph`. The centrality scores that will be calculated are input as an `ArcGIS.Core.CIM.CentralityMeasure` array of "centrality measures" along with a set of computation "options" specified by the `CIMKnowledgeGraphCentralityConfiguration`. The score for each entity depends on its position in the (sub) graph relative to the other entities and whichever relationships are present. Adding or removing entity content or changing the set of relationships in the sub graph via the `CIMKnowledgeGraphSubGraph` settings will change the scores.
 
 ### Centrality Measures
 
-There are 9 different centrality measures available. Each one is represented by an [ArcGIS.Core.CIM.CentralityMeasure](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32751.html) enum value. Measures fall in two broad categories:
+There are 9 different centrality measures available. Each one is represented by an [ArcGIS.Core.CIM.CentralityMeasure](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32751.html) enum value. Measures fall in two broad categories:
 
  * Degree based measures: Degree, InDegree, OutDegree, PageRank, Eigenvector, and Coreness
  * Shortest Path based* measures: Betweenness, Closeness, and Harmonic
@@ -2077,23 +2380,23 @@ Note: Both Eigenvector and PageRank computations are recursive and, depending on
 
 ### Computation Options
 
-Centrality computation options are specified via the ComputeCentrality [`CIMKnowledgeGraphCentralityConfiguration`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33069.html) parameter. The computation options are as follows:
+Centrality computation options are specified via the ComputeCentrality [`CIMKnowledgeGraphCentralityConfiguration`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33069.html) parameter. The computation options are as follows:
 
- * **RelationshipsInterpretation**: Relationships have an inherent direction from the origin entity to the destination entity. Centrality scores can be calculated in a manner that considers the direction of relationships when the direction is relevant to your investigation via this property. RelationshipsInterpretation can be set to one of three [`ArcGIS.Core.CIM.CentralityRelationshipInterpretation`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24219.html) enum values: _Directed_ - meaning relationships are considered directed from origin to destination. _Reversed_, which is the exact opposite - relationships are considered from destination to origin and _Undirected_. _Undirected_ is the default and means direction is not considered.  
+ * **RelationshipsInterpretation**: Relationships have an inherent direction from the origin entity to the destination entity. Centrality scores can be calculated in a manner that considers the direction of relationships when the direction is relevant to your investigation via this property. RelationshipsInterpretation can be set to one of three [`ArcGIS.Core.CIM.CentralityRelationshipInterpretation`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24219.html) enum values: _Directed_ - meaning relationships are considered directed from origin to destination. _Reversed_, which is the exact opposite - relationships are considered from destination to origin and _Undirected_. _Undirected_ is the default and means direction is not considered.  
  * **DefaultRelationshipCost**: Relationship cost is used to describe the cost of traversing a relationship and is used by Betweenness, Closeness, and Harmonic centrality measures. The default cost is 1.0.
  * **RelationshipCostProperty**: The name of a relationship property that will be used to define the cost of a relationship. If no property is specified, or a property is specified that doesn't exist or has a null value, then the `DefaultRelationshipCost` is used. Negative property values are ignored and replaced by zero.
  * **DefaultRelationshipImportance**: Relationship importance is used to describe the relevance of a relationship and is used by Degree, Eigenvector, and PageRank centrality measures. The default importance is 1.0.
  * **RelationshipImportanceProperty**: The name of a relationship property that will be used to define the importance of a relationship. If no property is specified, or a property is specified that doesn't exist or has a null value, then the `DefaultRelationshipImportance` is used. Negative property values are ignored and replaced by zero.
  * **MultiedgeFactor**: In centrality computations, parallel relationships in the subgraph are reduced to a single edge. The `MultiedgeFactor`, therefore, determines the importance of a single edge (within a set of parallel edges/relationships). If the `MultiedgeFactor` is 0 (default), the importance of the single edge is the average of the parallel relationships. Conversely, if the `MultiedgeFactor` is 1, the importance of the single edge is the sum of the importances of the parallel relationships. For `MultiedgeFactor` values between 0 and 1, the importance of the single edge is linearly interpolated. This setting has no impact on centrality scores when only one relationship exists between two entities.
- * **Normalization**: When centrality scores are calculated, they are calculated for the subgraph as a whole and the raw scores are returned by default. Using the `Normalization` setting, centrality scores can be normalized as a ratio of the maximum score. For example, if `CentralityMeasure.Degree` is computed and the maximum score was 6, it would be given a value of 1.0 and all scores less than 6 would have a corresponding score of less than one (e.g. 5/6, 2/6, 1/6, etc for scores of 5, 2, and 1 respectively). `Normalization` can be set to one of three  [`ArcGIS.Core.CIM.CentralityScoresNormalization`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24221.html) enum values: _None_ (default) - meaning no normalization is done. _Global_ - centrality scores are normalized relative to the scores calculated for all entities and relationships in the subgraph. _ByComponent_ - centrality scores are normalized relative to the entities and relationships that participate within each disjoined subgraph.
+ * **Normalization**: When centrality scores are calculated, they are calculated for the subgraph as a whole and the raw scores are returned by default. Using the `Normalization` setting, centrality scores can be normalized as a ratio of the maximum score. For example, if `CentralityMeasure.Degree` is computed and the maximum score was 6, it would be given a value of 1.0 and all scores less than 6 would have a corresponding score of less than one (e.g. 5/6, 2/6, 1/6, etc for scores of 5, 2, and 1 respectively). `Normalization` can be set to one of three  [`ArcGIS.Core.CIM.CentralityScoresNormalization`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24221.html) enum values: _None_ (default) - meaning no normalization is done. _Global_ - centrality scores are normalized relative to the scores calculated for all entities and relationships in the subgraph. _ByComponent_ - centrality scores are normalized relative to the entities and relationships that participate within each disjoined subgraph.
 
 ### Sub-graph
 
-Centrality computations can be run on the entire knowledge graph or just a sub-set of entities and relationships known as a "subgraph". The subgraph is configured via the [`ArcGIS.Core.CIM.CIMKnowledgeGraphSubGraph`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32691.html) parameter. CIMKnowledgeGraphSubGraph contains two sets of filters - [EntityFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32700.html) and [RelationshipFilters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32701.html), both of which can be configured with zero or more `CIMKnowledgeGraphNamedTypeFilter` entries to define the desired entity and relationship filtering for the subgraph. 
+Centrality computations can be run on the entire knowledge graph or just a sub-set of entities and relationships known as a "subgraph". The subgraph is configured via the [`ArcGIS.Core.CIM.CIMKnowledgeGraphSubGraph`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32691.html) parameter. CIMKnowledgeGraphSubGraph contains two sets of filters - [EntityFilters](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32700.html) and [RelationshipFilters](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32701.html), both of which can be configured with zero or more `CIMKnowledgeGraphNamedTypeFilter` entries to define the desired entity and relationship filtering for the subgraph. 
 
 The simplest subgraph configuration is a CIMKnowledgeGraphSubGraph with an empty set of entity and relationship filters - meaning the entire knowledge graph will be included in the subgraph - simply: `var kg_subgraph = new CIMKnowledgeGraphSubGraph();`. The entity and relationship filters, when set, can be used to include or exclude entities and relationships by type, by uid, and by a property filter predicate (essentially, an open cypher query expression). Including or excluding specific entity types and relationship types can be accomplished via the derived classes `CIMKnowledgeGraphNamedTypeFilterByInstances` and `CIMKnowledgeGraphNamedTypeFilterByType`. Use `CIMKnowledgeGraphNamedTypeFilterByInstances` to filter entities and relationships via instance ids. Use `CIMKnowledgeGraphNamedTypeFilterByType` to filter entities and relationships by type name and an optional filter predicate to select via individual property values. Either filter type - select by instance ids or select by types can be used to Include or Exclude entity and relationship types. To "include", set the (base class) `CIMKnowledgeGraphNamedTypeFilter.FilterType` property to `KGFilterType.Include`. To "exclude", set the FilterType to `KGFilterType.Exclude`. The default is always "include" if a FilterType is not specified.
 
-The collection of filters must be set on the respective `CIMKnowledgeGraphSubGraph.EntityFilters` or `CIMKnowledgeGraphSubGraph.RelationshipFilters` collections in order to be applied to the subgraph. The following are some filter examples. Additional examples can be found in the [ProSnippets KnowledgeGraph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph#configure-centrality-entity-subgraph-filters). 
+The collection of filters must be set on the respective `CIMKnowledgeGraphSubGraph.EntityFilters` or `CIMKnowledgeGraphSubGraph.RelationshipFilters` collections in order to be applied to the subgraph. The following are some filter examples. Additional examples can be found in the [ProSnippets KnowledgeGraph](ProSnippets-KnowledgeGraph#configure-centrality-entity-subgraph-filters). 
 
 For the following examples, assume that a knowledge graph contains entity types "A" and "B" and relationship types "R1" and "R2", then:
 
@@ -2218,7 +2521,7 @@ Example 3 - include a set of specific entities from A and B using a predicate. D
 
 ### Centrality Results
 
-Centrality results are returned as a [`KnowledgeGraphCentralityResults`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33019.html) containing the centrality scores accessible via its `KnowledgeGraphCentralityResults.Scores` property of type [`KnowledgeGraphCentralityScores`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33027.html).
+Centrality results are returned as a [`KnowledgeGraphCentralityResults`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33019.html) containing the centrality scores accessible via its `KnowledgeGraphCentralityResults.Scores` property of type [`KnowledgeGraphCentralityScores`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33027.html).
 
 The results contains a lot of diverse information:
  * A list of all of the entity named types for which scores were returned via its `NamedTypes` property
@@ -2278,11 +2581,11 @@ Consult the KnowledgeGraph ProSnippets for further examples:
 
 ## KnowledgeGraph Filtered Find Path or "FFP"
 
-Filtered Find Path, FFP, analyzes the knowledge graph to retrieve all solutions for paths that connect entities within the graph. To run FFP, use the [`kg.RunFilteredFindPaths(kg_ffpConfig)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33539.html) extension method. FFP can find all paths, just the shortest paths, or just the paths with the lowest cost depending on how the FFP is configured (see below). All paths found (between the respective origin and destination entities) are included in the output [`KnowledgeGraphFilteredFindPathsResults`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33418.html) results. The paths include their cost (whether from shortest path or from lowest cost), origin and destination entities, connecting edges (i.e. relationships), any "intermediate" entities or "waypoints" if such were specified in the input configuration. FFP Results can also be added to a link chart to visualize the computed paths.
+Filtered Find Path, FFP, analyzes the knowledge graph to retrieve all solutions for paths that connect entities within the graph. To run FFP, use the [`kg.RunFilteredFindPaths(kg_ffpConfig)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33539.html) extension method. FFP can find all paths, just the shortest paths, or just the paths with the lowest cost depending on how the FFP is configured (see below). All paths found (between the respective origin and destination entities) are included in the output [`KnowledgeGraphFilteredFindPathsResults`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33418.html) results. The paths include their cost (whether from shortest path or from lowest cost), origin and destination entities, connecting edges (i.e. relationships), any "intermediate" entities or "waypoints" if such were specified in the input configuration. FFP Results can also be added to a link chart to visualize the computed paths.
 
 ### FFP Configuration
 
-There are multiple ways to configure FFP and to apply constraints to the computation via the RunFilteredFindPaths [`CIMFilteredFindPathsConfiguration`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23414.html) input parameter. The FFP `CIMFilteredFindPathsConfiguration` parameter includes the following properties:
+There are multiple ways to configure FFP and to apply constraints to the computation via the RunFilteredFindPaths [`CIMFilteredFindPathsConfiguration`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23414.html) input parameter. The FFP `CIMFilteredFindPathsConfiguration` parameter includes the following properties:
 
 * **PathMode**: Controls whether the filtered find paths algorithm searches for shortest paths, for lowest cost paths or for all paths. Use `KGPathMode.Shortest`, `KGPathMode.LowestCost`, or `KGPathMode.All` respectively. Default, if not specified, is `KGPathMode.Shortest`. When computing shortest path, the path length is calculated as the number of relationships in the path. When using lowest cost, the length is calculated as the sum of the costs of the relationships in the path. The default cost of a relationship is 1.0 (same as the count). KGPathMode.All will derive all paths between entities whether shortest, lowest cost, or not (which can be very intensive to compute).
 * **DefaultRelationshipCost**: A default relationship cost to use for PathMode = `KGPathMode.LowestCost` (default is 1.0 if not specified).
@@ -2294,7 +2597,7 @@ There are multiple ways to configure FFP and to apply constraints to the computa
 * **MaxPathCost**: Sets the maximum cost of the paths to be included in the results for `KGPathMode.LowestCost`. The default is -1.0 meaning that the cost can be unlimited. A maximum cost is only considered when the value is positive.
 * **ClosedPathPolicy**: A closed path is a path whose origin and destination entity are the same. Set the ClosedPathPolicy to specify whether the FFP will forbid, allow, or require closed paths via `KGClosedPathPolicy.Forbid` (default), `KGClosedPathPolicy.Allow`, and `KGClosedPathPolicy.Require` respectively.
 * **DefaultTraversalDirectionType**: The traversal direction to consider. Default is `KGTraversalDirectionType.Any`. To consider only relationships from origin to destination use `KGTraversalDirectionType.Forward`. To consider only destination to origin, use `KGTraversalDirectionType.Backward`.
-* **TraversalDirections**: Allows the addin to specify specific constraints/conditions for relationship types, and or specific relationship instances. Multiple TraversalDirections can be specified. Traversal directions can be configured using an array of [`CIMKGTraversalDirection`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23719.html) instances. In each `CIMKGTraversalDirection` specify the name of the relationship type and the traversal direction constraint (default is "any"). Add one `CIMKGTraversalDirection` per relationship named type for which you want to specify a traversal direction constraint. The default value for `TraversalDirections` is _null_ meaning there are no traversal direction constraints (other than what is specified in the `DefaultTraversalDirectionType` property).
+* **TraversalDirections**: Allows the addin to specify specific constraints/conditions for relationship types, and or specific relationship instances. Multiple TraversalDirections can be specified. Traversal directions can be configured using an array of [`CIMKGTraversalDirection`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23719.html) instances. In each `CIMKGTraversalDirection` specify the name of the relationship type and the traversal direction constraint (default is "any"). Add one `CIMKGTraversalDirection` per relationship named type for which you want to specify a traversal direction constraint. The default value for `TraversalDirections` is _null_ meaning there are no traversal direction constraints (other than what is specified in the `DefaultTraversalDirectionType` property).
 * **EntityUsage**: EntityUsage specifies how origin and destination entities will be used in the FFP algorithm. The default is `FilteredFindPathsEntityUsage.AnyOriginAnyDestination` meaning that FFP finds the paths with the shortest length/lowest cost for origin and destination entities. Other options include `AnyOriginAllDestinations`, `AllOriginsAnyDestination`, `AllOriginsAllDestinations`, and `EachPair`. All are different variations/combinations of the resulting paths for origin and destination entities.
 * **TimeFilter**: If the knowledge graph contains time/event information, FFP results can be constrained via a `CIMKGTimeFilter`. Time filters can ise one of 3 possible constraints: Constraints that are applied to all events of the path via a `CIMKGTimeWindow`; to durative events of the path (i.e. those with a start _and_ a stop time) via a `CIMKGDurativeEventsDurationConstraint`; to all pairs of consecutive events of a given path via a `KGPathTimeFlow` and `CIMKGConsecutiveEventsRestrictions`.
 * **OriginEntities**: Configure origin entity filters (see below).
@@ -2307,7 +2610,7 @@ There are multiple ways to configure FFP and to apply constraints to the computa
 
 FFP filters can be set to constrain the set of origin and destination entities as well as which other entities and relationships can be considered as being part of the computed paths (or not). 
 
-The set of origin and destination entities to be considered in the FFP can be set using the [`CIMFilteredFindPathsEntity`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23459.html) class. The `CIMFilteredFindPathsEntity` filter can specify an entity type via `EntityTypeName`, a specific entity id within the specified type via `ID`, or a predicate expression to identify a set of entities based on one or more (of their) property values via `PropertyFilterPredicate` (similar to the `CIMKnowledgeGraphNamedTypeFilter.PropertyFilterPredicate` used for centrality, discussed above). `CIMFilteredFindPathsEntity` filters are applied to the following CIMFilteredFindPathsConfiguration properties:
+The set of origin and destination entities to be considered in the FFP can be set using the [`CIMFilteredFindPathsEntity`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23459.html) class. The `CIMFilteredFindPathsEntity` filter can specify an entity type via `EntityTypeName`, a specific entity id within the specified type via `ID`, or a predicate expression to identify a set of entities based on one or more (of their) property values via `PropertyFilterPredicate` (similar to the `CIMKnowledgeGraphNamedTypeFilter.PropertyFilterPredicate` used for centrality, discussed above). `CIMFilteredFindPathsEntity` filters are applied to the following CIMFilteredFindPathsConfiguration properties:
 
 * **OriginEntities**: An array of one or more CIMFilteredFindPathsConfiguration to include or exclude a specific set of entity types/and or entities as origin entities for FFP computed paths. The default is null meaning any entities in the graph can be origin entities.
 * **DestinationEntities**: An array of one or more CIMFilteredFindPathsConfiguration to include or exclude a specific set of entity types/and or entities as destination entities for FFP computed paths. The default is null meaning any entities in the graph can be destination entities.
@@ -2427,7 +2730,7 @@ Refer to [ProSnippets-KnowledgeGraph KnowledgeGraph FFP](ProSnippets-KnowledgeGr
 
 #### FFP Configuration Path Filters
 
-It may be that, when configuring FFP, you need to either traverse or avoid specific entities and/or relationships. This is accomplished via the [`kgConfig.PathFilters`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23440.html) property of type [`CIMFilteredFindPathsPathFilter`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23494.html) class. A specific filter can be configured for an entity or relationship be setting the `path_filter.ItemType` property to either `KGPathFilterItemType.Entity` or `KGPathFilterItemType.Relationship`. The default is `KGPathFilterItemType.Entity` if no ItemType is specified. Which entities to include or exclude can be configured in the same way as with a `CIMFilteredFindPathsEntity` (described above) - namely: by entity or relationship type, by specific entity or relationship uid, or by a range of property values using a predicate expression. The role, or "intent", of the filter is set via the [`path_filter.FilterType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23508.html) property and can be one of four values specified via the [`KGPathFilterType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24229.html) enum:
+It may be that, when configuring FFP, you need to either traverse or avoid specific entities and/or relationships. This is accomplished via the [`kgConfig.PathFilters`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23440.html) property of type [`CIMFilteredFindPathsPathFilter`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23494.html) class. A specific filter can be configured for an entity or relationship be setting the `path_filter.ItemType` property to either `KGPathFilterItemType.Entity` or `KGPathFilterItemType.Relationship`. The default is `KGPathFilterItemType.Entity` if no ItemType is specified. Which entities to include or exclude can be configured in the same way as with a `CIMFilteredFindPathsEntity` (described above) - namely: by entity or relationship type, by specific entity or relationship uid, or by a range of property values using a predicate expression. The role, or "intent", of the filter is set via the [`path_filter.FilterType`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23508.html) property and can be one of four values specified via the [`KGPathFilterType`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24229.html) enum:
 
  * **KGPathFilterType.IncludeOnly**: When computing paths, FFP can _only consider_ paths that contain included types and/or specific instances (depending on the filter configuration). IncludeOnly is the default if no `path_filter.FilterType` is set.
  * **KGPathFilterType.Exclude**: When computing paths, FFP can _only consider_ paths that do **_not_** contain excluded types and/or specific instances (depending on the filter configuration).
@@ -2470,9 +2773,289 @@ A `CIMFilteredFindPathsPathFilter` is being set in the following example:
  ...				
 ```
 
+### FFP Analysis Operations
+
+Within the Pro Linkchart UI, on the Link Chart tab, are a number of pre-configured FFP analysis operations (within the "Scope" group), each designed to explore different relationships and patterns between entities on the link chart. Each of these pre-canned analysis operations can be configured using the `CIMFilteredFindPathsConfiguration` and are provided below.
+
+![kg_linkchart_ffp_operations](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_linkchart_ffp_operations.png "Knowledge graph link chart analysis operations")
+
+
+* Expand and Filtered Expand: Discovers related entities (whether on the link chart or not) to whichever entities are currently selected. Filtered Expand gives you the option of selecting the specific type of relationships you want to use to discover entities [Pro Help - Expand link chart content](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/expand-link-chart-content.html)
+* Connect: Discover relationships that _directly_  connect (any) two entities together [Pro Help - Add entities and relationships missing from the link chart - Connect associated entities](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/add-relationships-missing-between-entities-in-the-link-chart.html)
+* Find Between: Discover entities that are _directly_ connected to two or more selected entities in the link chart. At least two, and no more than ten, entities must be selected. [Pro Help - Add entities and relationships missing from the link chart - Find entities between entities](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/add-relationships-missing-between-entities-in-the-link-chart.html)
+
+#### Expand and Filtered Expand
+
+First, at least one entity must be selected to expand _from_. Second, to mimic the built-in Expand (or Filtered Expand) operation limit the maximum length of all discovered paths to be **_1_**. Direction is not important so that can stay as `KGTraversalDirectionType.Any`. Entities can be either origin or destination on discovered shortest paths so we leave the entity usage as `FilteredFindPathsEntityUsage.AnyOriginAnyDestination`. As we want to consider all entity types as possible destinations we configure the `ffp_config.DestinationEntities` using all the entity types pulled from the data model rather than from the link chart as the link chart content may currently only be including a subset of the available entity types.
+
+```cs
+ internal List<string> GetEntityTypeNames(KnowledgeGraph kg) {
+    using (var kg_dm = kg.GetDataModel())
+      return kg_dm.GetEntityTypes().Keys.ToList();
+ }
+
+internal string FormatID(string id)
+{
+  id = id.ToUpperInvariant();
+  if (!id.StartsWith('{'))
+    id = '{' + id;
+  if (!id.EndsWith('}'))
+    id += '}';
+  return id;
+}
+
+ var ffp_config = new CIMFilteredFindPathsConfiguration();
+ ffp_config.Name = "Expand";
+
+ //Get the ids of the selected features
+ var map_sel = linkChart.GetSelection();
+ var kg_id_set = map_sel.ToKnowledgeGraphIDSet();
+
+ var dict_uids_by_type = kg_id_set.ToUIDDictionary();
+ var all_type_names = kg_id_set.GetEntityRelationshipTypeNames();
+
+ //Configure Origin and Destination Entities
+ var originEntities = new List<CIMFilteredFindPathsEntity>();
+ var destEntities = new List<CIMFilteredFindPathsEntity>();
+
+ //Add in origins and destinations
+ foreach (var entity_type_name in all_type_names.entityTypeNames)
+ {
+  var uids = dict_uids_by_type[entity_type_name];
+  foreach (var uid in uids)//Something has to be selected
+  {
+    //Add in the selected entities as the origins
+    var sel_entity = new CIMFilteredFindPathsEntity();
+    sel_entity.EntityTypeName = entity_type_name;
+    sel_entity.ID = FormatID(uid.ToString());
+
+    originEntities.Add(sel_entity);
+  }
+ }
+
+ var kg_layer = linkChart.GetLayersAsFlattenedList()
+  .OfType<KnowledgeGraphLayer>().First();
+
+ //Add all entity types in as destination types
+ var dest_entities = GetEntityTypeNames(kg_layer.GetDatastore());
+ foreach(var dest_entity in dest_entities)
+ {
+  //Add all entity types in as destination types
+  var dest_entity_ffp = new CIMFilteredFindPathsEntity();
+  dest_entity_ffp.EntityTypeName = dest_entity;
+  destEntities.Add(dest_entity_ffp);
+ }
+
+ ffp_config.OriginEntities = originEntities.ToArray();
+ ffp_config.DestinationEntities = destEntities.ToArray();
+
+ //Path filters
+ ffp_config.PathFilters = [];
+ //Traversal
+ ffp_config.TraversalDirections = [];
+
+ ffp_config.RelationshipCostProperty = "";
+ ffp_config.DefaultRelationshipCost = 1.0;
+ ffp_config.DefaultTraversalDirectionType = KGTraversalDirectionType.Any;
+ ffp_config.EntityUsage = FilteredFindPathsEntityUsage.AnyOriginAnyDestination;
+ ffp_config.PathMode = KGPathMode.Shortest;
+ ffp_config.MinPathLength = (int)1;
+ ffp_config.MaxPathLength = (int)1;//Max length is also only 1 for expand
+ ffp_config.MaxCountPaths = (int)100000;
+ ffp_config.ClosedPathPolicy = KGClosedPathPolicy.Forbid;
+ ffp_config.TimeFilter = null;
+
+ //TODO- use the config
+```
+
+For Filtered Expand, the only difference is that we configure the FFP configuration `ffp_config.PathFilters` property with a path filter added for each relationship type to be included in the search. The selected entities, therefore will only _expanded_ using relationships identified in the `ffp_config.PathFilters`
+
+```cs
+ 
+ var ffp_config = GetTheExpandConfig(linkChart);
+ ffp_config.Name = "Filtered Expand";
+
+ var pathFilters = new List<CIMFilteredFindPathsPathFilter>();
+ //For filtered expand, identify the relationships to be considered in
+ //the FFP analysis.
+ var path_filter = new CIMFilteredFindPathsPathFilter();
+ path_filter.ItemTypeName = "ObservedIn"; //We are going to consider connections using the "ObservedIn"
+                                          //relationship type only.
+ path_filter.ItemType = KGPathFilterItemType.Relationship;
+ path_filter.FilterType = KGPathFilterType.IncludeOnly;
+ pathFilters.Add(path_filter);
+ ffp_config.PathFilters = pathFilters.ToArray();
+
+ //TODO use the config
+```
+
+#### Connect
+
+Connect is very similar to Expand. We are only interested in _direct_ connections between entities so, same as with Expand, we limit the maximum length of all discovered paths to be **_1_**. Direction is `KGTraversalDirectionType.Any` and entity usage is `FilteredFindPathsEntityUsage.AnyOriginAnyDestination`. However, we do allow entities to be conencted to themselves so the `ffp_config.ClosedPathPolicy` is set to `KGClosedPathPolicy.Allow` to allow cycles. If any entities are selected, we use them to configure the `ffp_config.OriginEntities`, otherwise all entity types are in play. We extract the list of possible entity types from the data model, same as with Expand.
+
+```cs
+ internal List<string> GetEntityTypeNames(KnowledgeGraph kg) {
+    using (var kg_dm = kg.GetDataModel())
+      return kg_dm.GetEntityTypes().Keys.ToList();
+ }
+
+internal string FormatID(string id)
+{
+  id = id.ToUpperInvariant();
+  if (!id.StartsWith('{'))
+    id = '{' + id;
+  if (!id.EndsWith('}'))
+    id += '}';
+  return id;
+}
+
+var ffp_config = new CIMFilteredFindPathsConfiguration();
+ffp_config.Name = "Connect";
+
+//Configure Origin and Destination Entities
+var originEntities = new List<CIMFilteredFindPathsEntity>();
+var destEntities = new List<CIMFilteredFindPathsEntity>();
+
+//Get the ids of the selected features
+var map_sel = linkChart.GetSelection();
+//Get the KG layer in the link chart
+var kg_layer = linkChart.GetLayersAsFlattenedList()
+		.OfType<KnowledgeGraphLayer>().First();
+
+Dictionary<string, List<object>> dict_uids = null;
+IReadOnlyList<string> entityTypeNames = null;
+
+if (map_sel.Count > 0)
+{
+  //Get what is selected in the link chart
+  var kg_id_set = map_sel.ToKnowledgeGraphIDSet();
+  dict_uids = kg_id_set.ToUIDDictionary();
+  entityTypeNames = kg_id_set.GetEntityRelationshipTypeNames().entityTypeNames;
+  foreach (var entity_type_name in entityTypeNames)
+  {
+    //Add the selected entities to the list
+    var uids = dict_uids[entity_type_name];
+    foreach (var uid in uids)
+    {
+      var sel_entity = new CIMFilteredFindPathsEntity();
+      sel_entity.EntityTypeName = entity_type_name;
+      sel_entity.ID = FormatID(uid.ToString());
+      originEntities.Add(sel_entity);
+    }
+  }
+}
+
+//Get everything currently in the data model for the destinations
+var dest_entities = GetEntityTypeNames(kg_layer.GetDatastore());
+foreach (var dest_entity in dest_entities)
+{
+  //Add all entity types in as destination types
+  var dest_entity_ffp = new CIMFilteredFindPathsEntity();
+  dest_entity_ffp.EntityTypeName = dest_entity;
+  destEntities.Add(dest_entity_ffp);
+}
+
+//Was anything selected? If not, set origins = destinations
+if (map_sel.Count == 0)
+  originEntities = destEntities.ToList();
+
+ffp_config.OriginEntities = originEntities.ToArray();
+ffp_config.DestinationEntities = destEntities.ToArray();
+
+//Path filters
+ffp_config.PathFilters = [];
+//Traversal
+ffp_config.TraversalDirections = [];
+
+ffp_config.RelationshipCostProperty = "";
+ffp_config.DefaultRelationshipCost = 1.0;
+ffp_config.DefaultTraversalDirectionType = KGTraversalDirectionType.Any;
+ffp_config.EntityUsage = FilteredFindPathsEntityUsage.AnyOriginAnyDestination;
+ffp_config.PathMode = KGPathMode.Shortest;
+ffp_config.MinPathLength = (int)1;
+ffp_config.MaxPathLength = (int)1;//Max length is also only 1 for connect
+ffp_config.MaxCountPaths = (int)100000;
+ffp_config.ClosedPathPolicy = KGClosedPathPolicy.Allow;//Cycles are allowed
+ffp_config.TimeFilter = null;
+
+//TODO - use the config
+```
+
+#### Find Between
+
+Find Between is a slightly different analysis pattern in that we are not interested in direct connections. Instead we want to identify any entities that are connected to two or more of the (selected) entities already in the link chart. At least two, and no more than ten, entities must be selected. As we are interested in discovering entities _between_ the selected entities, we limit the `ffp_config.MinPathLength` to **_2_**. `ffp_config.MaxPathLength` remains at the default setting which is _8_. Same as with Connect, we do allow cycles so the `ffp_config.ClosedPathPolicy` is set to `KGClosedPathPolicy.Allow`.
+
+```cs
+ internal List<string> GetEntityTypeNames(KnowledgeGraph kg) {
+    using (var kg_dm = kg.GetDataModel())
+      return kg_dm.GetEntityTypes().Keys.ToList();
+ }
+
+internal string FormatID(string id)
+{
+  id = id.ToUpperInvariant();
+  if (!id.StartsWith('{'))
+    id = '{' + id;
+  if (!id.EndsWith('}'))
+    id += '}';
+  return id;
+}
+
+var ffp_config = new CIMFilteredFindPathsConfiguration();
+ffp_config.Name = "Find Between";
+
+//Get the ids of the selected features
+var map_sel = linkChart.GetSelection();
+var kg_id_set = map_sel.ToKnowledgeGraphIDSet();
+
+var dict_uids_by_type = kg_id_set.ToUIDDictionary();
+var all_type_names = kg_id_set.GetEntityRelationshipTypeNames();
+
+//Configure Origin and Destination Entities
+var originEntities = new List<CIMFilteredFindPathsEntity>();
+var destEntities = new List<CIMFilteredFindPathsEntity>();
+
+//Add in origins and destinations
+foreach (var entity_type_name in all_type_names.entityTypeNames)
+{
+   var uids = dict_uids_by_type[entity_type_name];
+   foreach (var uid in uids)//Something has to be selected
+   {
+     //Add in the selected entities as the origins and destinations
+     var sel_entity = new CIMFilteredFindPathsEntity();
+     sel_entity.EntityTypeName = entity_type_name;
+     sel_entity.ID = FormatID(uid.ToString());
+
+     originEntities.Add(sel_entity);
+     destEntities.Add(sel_entity);
+   }
+}
+
+ffp_config.OriginEntities = originEntities.ToArray();
+ffp_config.DestinationEntities = destEntities.ToArray();
+
+//Path filters
+ffp_config.PathFilters = [];
+//Traversal
+ffp_config.TraversalDirections = [];
+
+ffp_config.RelationshipCostProperty = "";
+ffp_config.DefaultRelationshipCost = 1.0;
+ffp_config.DefaultTraversalDirectionType = KGTraversalDirectionType.Any;
+ffp_config.EntityUsage = FilteredFindPathsEntityUsage.AnyOriginAnyDestination;
+ffp_config.PathMode = KGPathMode.Shortest;
+ffp_config.MinPathLength = (int)2;//At least 2 for between
+ffp_config.MaxPathLength = (int)8;
+ffp_config.MaxCountPaths = (int)100000;
+ffp_config.ClosedPathPolicy = KGClosedPathPolicy.Allow;//Cycles allowed
+ffp_config.TimeFilter = null;
+
+ //TODO use the config
+```
+
 ### FFP Results
 
-Resulting paths are returned from FFP as a `KnowledgeGraphFilteredFindPathsResults`. All paths, just specific paths, and/or the entities and relationships comprising the resulting paths can all be extracted from the KnowledgeGraphFilteredFindPathsResults. KnowledgeGraphFilteredFindPathsResults uses a compact representation, [`ResultPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33466.html), for the resulting paths. A result "path" is represented as a sequence of relationship groups. In any given group there may be multiple parallel relationships - i.e. relationships that occur in multiple paths that are between the same two entities. For example, the two paths `(A)-[r1]->(B)-[r2]->(C)` and `(A)-[r1]->(B)-[r3]->(C)` both have the same parallel "component" `(A)-[r1]->(B)`. These two resulting paths would be represented as a single ResultPath containing a collection of two `PathRelationshipGroup` instances. `PathRelationshipGroup[0]` would represent the `(A)-[r1]->(B)` path component while `PathRelationshipGroup[1]` would represent both the `(B)-[r2]->(C)` and the `(B)-[r3]->(C)` components.  
+Resulting paths are returned from FFP as a `KnowledgeGraphFilteredFindPathsResults`. All paths, just specific paths, and/or the entities and relationships comprising the resulting paths can all be extracted from the KnowledgeGraphFilteredFindPathsResults. KnowledgeGraphFilteredFindPathsResults uses a compact representation, [`ResultPath`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33466.html), for the resulting paths. A result "path" is represented as a sequence of relationship groups. In any given group there may be multiple parallel relationships - i.e. relationships that occur in multiple paths that are between the same two entities. For example, the two paths `(A)-[r1]->(B)-[r2]->(C)` and `(A)-[r1]->(B)-[r3]->(C)` both have the same parallel "component" `(A)-[r1]->(B)`. These two resulting paths would be represented as a single ResultPath containing a collection of two `PathRelationshipGroup` instances. `PathRelationshipGroup[0]` would represent the `(A)-[r1]->(B)` path component while `PathRelationshipGroup[1]` would represent both the `(B)-[r2]->(C)` and the `(B)-[r3]->(C)` components.  
 
 Parallel relationships can always be grouped (within a relationship group) when the parallel relationships can be modelled as a single edge. However, this grouping may not always be possible with more complex constraints, especially time. If a set of relationships were defined as time events, say with a constraint of `timeFilter.KGPathTimeFlow = KGPathTimeFlow.Forward`, then it is possible to have the same set of relationships resulting in a different grouping with and without the time constraint. Without the time constraint all paths might be valid and could be grouped. With the time constraint, some of the same paths could be invalid (because they flow in the wrong direction). The resulting grouping, therefore, would be different (than without the time constraint) resulting in more ResultPaths.
 
@@ -2525,7 +3108,7 @@ Paths can also be extracted using some built-in ordering based on the array of `
  * Increasing minimum cost, same as increasing max cost only ordering is via the path minimum cost via `results.PathIndicesOrderedByIncreasingMinPathCost`
  * Increasing length meaning that the shortest path is first and the longest path is last via `results.PathIndicesOrderedByIncreasingPathLength`
 
-Use the returned array of path indices to "materialize" individual paths using the [`results.MaterializePath(pathIndex)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33421.html) function.
+Use the returned array of path indices to "materialize" individual paths using the [`results.MaterializePath(pathIndex)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33421.html) function.
 
 ```cs
 
@@ -2701,12 +3284,12 @@ ResultPath[4] len: 3, min: 3 max: 3
 
 #### Adding FFP Results to a Link Chart
 
-Similar to the operation of the [Filtered Find Paths](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-relationships-missing-between-entities-in-the-link-chart.htm) dockpane in the UI, addins may also want to add the FFP results to a link chart. For this purpose, `KnowledgeGraphFilteredFindPathsResults` provides the `results.ExtractPathsEntitiesAndRelationships(filterPathIndices)` method which returns the path results as a [`PathsEntitiesAndRelationships`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33443.html) instance. The returned 
+Similar to the operation of the [Filtered Find Paths](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/add-relationships-missing-between-entities-in-the-link-chart.html) dockpane in the UI, addins may also want to add the FFP results to a link chart. For this purpose, `KnowledgeGraphFilteredFindPathsResults` provides the `results.ExtractPathsEntitiesAndRelationships(filterPathIndices)` method which returns the path results as a [`PathsEntitiesAndRelationships`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33443.html) instance. The returned 
 PathsEntitiesAndRelationship contains information for all of the entity and relationship type names and uids used by the input paths (identified by the input sorted list of path index ids passed to ExtractPathsEntitiesAndRelationships(...). Note: passing in null or an empty list for `filterPathIndices` is equivalent for asking for all PathsEntitiesAndRelationship information for all paths in the FFP results.
  
-PathsEntitiesAndRelationship support conversion to a knowledge graph id set, via its [`ToKnowledgeGraphIDSet(resultContent)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33445.html), for all origin and destination entities, including path origin entities (which can be used to configure link chart root nodes when using the hierarchical layout algorithms). Addins can specify the content of the returned id set via the input [`KGResultContentFromFFP`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33462.html) parameter. The returned knowledge graph id sets from PathsEntitiesAndRelationship can be converted to knowledge graph _layer_ id sets via [`KnowledgeGraphLayerIDSet.FromKnowledgeGraphIDSet(kgIdSet)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33815.html). Knowledge graph layer ids sets can then be used with `MapFactory.Instance.CreateLinkChart("KG Link Chart", kg, kgLayerIdSet)` to create a new link chart and with `map.AppendToLinkChart(kgLayerIdSet)` to append the relevant content to an existing one.
+PathsEntitiesAndRelationship support conversion to a knowledge graph id set, via its [`ToKnowledgeGraphIDSet(resultContent)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33445.html), for all origin and destination entities, including path origin entities (which can be used to configure link chart root nodes when using the hierarchical layout algorithms). Addins can specify the content of the returned id set via the input [`KGResultContentFromFFP`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33462.html) parameter. The returned knowledge graph id sets from PathsEntitiesAndRelationship can be converted to knowledge graph _layer_ id sets via [`KnowledgeGraphLayerIDSet.FromKnowledgeGraphIDSet(kgIdSet)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33815.html). Knowledge graph layer ids sets can then be used with `MapFactory.Instance.CreateLinkChart("KG Link Chart", kg, kgLayerIdSet)` to create a new link chart and with `map.AppendToLinkChart(kgLayerIdSet)` to append the relevant content to an existing one.
 
-Consult the [Create Link Chart from FFP Results](ProSnippets-KnowledgeGraph#create-link-chart-from-ffp-results) and [Append to Link Chart from FFP Results](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph#append-to-link-chart-from-ffp-results) snippets for examples.
+Consult the [Create Link Chart from FFP Results](ProSnippets-KnowledgeGraph#create-link-chart-from-ffp-results) and [Append to Link Chart from FFP Results](ProSnippets-KnowledgeGraph#append-to-link-chart-from-ffp-results) snippets for examples.
 
 ## KnowledgeGraph Editing
 
@@ -2847,7 +3430,7 @@ When `editOperation.Execute()` is called on the first edit operation, the rowtok
 More information about chaining edits and row tokens can be found here [ProConcepts-Editing Chaining Edit Operations](ProConcepts-Editing#chaining-edit-operations) and [ProConcepts-Editing RowTokens](ProConcepts-Editing#rowtokens).
 
 **KnowledgeGraphRelationshipDescription**  
-The edit operation also provides a Create overload that consumes a [KnowledgeGraphRelationshipDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29935.html). A `KnowledgeGraphRelationshipDescription` instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
+The edit operation also provides a Create overload that consumes a [KnowledgeGraphRelationshipDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29935.html). A `KnowledgeGraphRelationshipDescription` instance can be used in lieu of using a second "chained" edit operation. Instead of chaining, the KnowledgeGraphRelationshipDescription instance acts as the placeholder for the "To Be" relate allowing relationship rows to be defined _before_ the entities that are being related have been created. The entities and relationships, therefore, all get created together as part of a single edit operation `.Execute` call.
 
 The addin instantiates an edit operation in the usual way and, as before with the chained edit operation pattern, invokes `.Create` on the edit operation for each of the entities to be created holding on to the returned row tokens. Next, the addin instantiates a `KnowledgeGraphRelationshipDescription` objecg for each relationship row that is also to be created. In order to use the entity row tokens to specify the relationships (note the entity row token global ids are still null since an Execute has yet to occur), the addin code wraps the tokens in a `RowHandle`. The `RowHandle` acts as a placeholder for the "To Be" created entity rows, using the rowtokens, in much the same way as the rowtoken oid and global id acts as a placeholder for the "To Be" created entity id values. The RowHandles are used to instantiate a `KnowledgeGraphRelationshipDescription` which is passed to the relevant edit operation `.Create` overload. When execute is called, the entities are created. The RowHandles are provisioned with the newly created entity and relationship rows, defined by the `KnowledgeGraphRelationshipDescription` instances. The general pattern looks like this:
 
@@ -2887,16 +3470,16 @@ The addin instantiates an edit operation in the usual way and, as before with th
 
 ```
 
-In the situations where the rowToken of the relationship record is required (perhaps you need to add provenance records for this relationship row), use one of the [CreateEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33532.html) overloaded method on the `EditOperation` class that consumes a `KnowledgeGraphRelationshipDescription` and returns a RowToken. 
+In the situations where the rowToken of the relationship record is required (perhaps you need to add provenance records for this relationship row), use one of the [CreateEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33532.html) overloaded method on the `EditOperation` class that consumes a `KnowledgeGraphRelationshipDescription` and returns a RowToken. 
 
 
 ### Create a Document Row
 
-Creating a document follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the document is related) and "Enable documents" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). 
+Creating a document follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the document is related) and "Enable documents" must be [configured on the knowledge graph](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/configure-a-knowledge-graph.html). 
 
 Documents are stored in a special entity, typically called "Documents", and are related to the "owning" entity via a "HasDocument" relationship. The origin id for the relationship will be the global id of the entity and the destination id will be the global id of the document (being related to the entity). Same as with adding other entities or relationship rows, either the datasets or relevant map members can be used with the edit operation. 
 
-The document entity type uses a set of default fields for the name, title, extension, type of document, and so forth but the names (of the default fields) can be customized by the user. When creating a document row, addins should provide, as a minimum, values for the `name`, `url`, and `contentType` fields. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the document entity type fields:
+The document entity type uses a set of default fields for the name, title, extension, type of document, and so forth but the names (of the default fields) can be customized by the user. When creating a document row, addins should provide, as a minimum, values for the `name`, `url`, and `contentType` fields. The [Pro help documentation](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/configure-a-knowledge-graph.html) provides the following descriptions for the document entity type fields:
 
  * **name**: The file name of the document.
  * **text**: Any text in a document is extracted and stored in this property.
@@ -2909,7 +3492,7 @@ The document entity type uses a set of default fields for the name, title, exten
 
 Documents may also have a Shape field which would store the document location, if there is one. 
 
-To avoid having to hard-code the names of the Document fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.DocumentPropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). This returns a [DocumentPropertyInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31783.html) class (available at ArcGIS Pro 3.5+). 
+To avoid having to hard-code the names of the Document fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.DocumentPropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). This returns a [DocumentPropertyInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31783.html) class (available at ArcGIS Pro 3.5+). 
 
 There are two ways to create a Document record. 
 
@@ -2988,7 +3571,7 @@ The first example shows how to create the Document and HasDocument rows using a 
 ```
 
 **KnowledgeGraphDocumentDescription**  
-A [KnowledgeGraphDocumentDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31847.html) can be used to simplify adding a document entity. In the most simple scenario, specify the path of the document to the `KnowledgeGraphDocumentDescription` constructor and use with an `EditOperation.Create` overload that consumes it. 
+A [KnowledgeGraphDocumentDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31847.html) can be used to simplify adding a document entity. In the most simple scenario, specify the path of the document to the `KnowledgeGraphDocumentDescription` constructor and use with an `EditOperation.Create` overload that consumes it. 
 
 ```cs
   var url = @"E:\Data\Temp\HelloWorld.txt";
@@ -3050,13 +3633,13 @@ As with all the `EditOperation.Create` methods, the one using a `KnowledgeGraphD
   edit_op.Execute();
 ```
 
-Some background information on adding documents within the Pro application can be found in [Add documents to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.htm) in the Pro help.
+Some background information on adding documents within the Pro application can be found in [Add documents to a knowledge graph](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/add-documents-to-a-knowledge-graph.html) in the Pro help.
 
 ### Create a Provenance Row
 
-Creating a provenance record follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the provenance is related) and "Enable provenance" must be [configured on the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm). Provenance is never added to a map by default so access for editing purposes is usually via the provenance dataset, a special entity type called "Provenance".
+Creating a provenance record follows the same process as [Create an Entity or Relationship Row](#create-an-entity-or-relationship-row). An entity must exist (to which the provenance is related) and "Enable provenance" must be [configured on the knowledge graph](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/configure-a-knowledge-graph.html). Provenance is never added to a map by default so access for editing purposes is usually via the provenance dataset, a special entity type called "Provenance".
 
-The provenance entity type uses a set of default fields created by default when provenance is enabled on the knowledge graph. However, the default names can be customized by the user. To avoid having to hard-code the names of the Provenance fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.ProvenancePropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). The provenance `instanceID` field must store the global id of the entity or relationship row to which the provenance is related and the `propertyName` field must store the name of the field/property on the entity or relationship which is associated with the provenance. The [Pro help documentation](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/configure-a-knowledge-graph.htm) provides the following descriptions for the provenance entity type fields:
+The provenance entity type uses a set of default fields created by default when provenance is enabled on the knowledge graph. However, the default names can be customized by the user. To avoid having to hard-code the names of the Provenance fields, addins can use the knowledge graph `KnowledgeGraphPropertyInfo.ProvenancePropertyInfo` (retrieved via a `KnowledgeGraph.GetPropertyNameInfo()` call). The provenance `instanceID` field must store the global id of the entity or relationship row to which the provenance is related and the `propertyName` field must store the name of the field/property on the entity or relationship which is associated with the provenance. The [Pro help documentation](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/configure-a-knowledge-graph.html) provides the following descriptions for the provenance entity type fields:
 
 * **instanceID**: The global ID value of the entity or relationship associated with the provenance record.
 * **propertyName**: This property identifies the property of the entity or relationship associated with the provenance record. For example, if the provenance record establishes the birth date of a person, the property name birthDate would be stored. The default property name is propertyName.
@@ -3111,9 +3694,9 @@ An example follows:
 ```
 
 **KnowledgeGraphProvenanceDescription**  
-A [KnowledgeGraphProvenanceDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31860.html) can be used to simplify adding a provenance record.  As with previous discussions on adding relationship and document rows there is an `EditOperation.Create` overload which takes a `KnowledgeGraphProvenanceDescription` object. 
+A [KnowledgeGraphProvenanceDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31860.html) can be used to simplify adding a provenance record.  As with previous discussions on adding relationship and document rows there is an `EditOperation.Create` overload which takes a `KnowledgeGraphProvenanceDescription` object. 
 
-As mentioned above, there are three types of sourceType which can be used for the provenance record.  Within the `KnowledgeGraphProvenanceDescription` these are represented with the [KnowledgeGraphSourceType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31874.html) enumeration. 
+As mentioned above, there are three types of sourceType which can be used for the provenance record.  Within the `KnowledgeGraphProvenanceDescription` these are represented with the [KnowledgeGraphSourceType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31874.html) enumeration. 
 
 Here are some examples showing how to create provenance records.
 
@@ -3137,7 +3720,7 @@ Here are some examples showing how to create provenance records.
   edit_op.Execute();
 ```
 
-In the situations where the rowToken of the provenance record is required, use the [CreateEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33535.html) method on the `EditOperation` class that consumes a `KnowledgeGraphProvenanceDescription` and returns a RowToken. 
+In the situations where the rowToken of the provenance record is required, use the [CreateEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33535.html) method on the `EditOperation` class that consumes a `KnowledgeGraphProvenanceDescription` and returns a RowToken. 
 
 
 Here's a complete example showing how to create an entity, a Document, a HasDocument and a provenance record all within the one EditOperation
@@ -3169,7 +3752,7 @@ Here's a complete example showing how to create an entity, a Document, a HasDocu
 ```
 
 
-Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/add-provenance-to-a-knowledge-graph.htm) in the Pro help.
+Some background information on adding documents within the Pro application can be found in [Add provenance to a knowledge graph](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/add-provenance-to-a-knowledge-graph.html) in the Pro help.
 
 ### Modify an Entity or Relationship
 
@@ -3352,7 +3935,7 @@ Instead, if the intent of the addin is to receive just the events for edits to t
 
 ```
 
-Additional information on link charts and link chart editing within Pro can be found here: [https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.htm](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.htm) and here: [What is a link chart?](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/what-is-a-link-chart.htm)
+Additional information on link charts and link chart editing within Pro can be found here: [https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.htm](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/edit-a-knowledge-graph-in-a-link-chart.html) and here: [What is a link chart?](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/what-is-a-link-chart.html)
 
 ## KnowledgeGraph Construction Tools
 
@@ -3360,16 +3943,16 @@ When the active view is a link chart, a schematic representation of the entities
 
 Custom construction tools for link charts can be created.  Use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool for entities or relates. Configure the SketchType property in the tool constructor to the correct geometry that you wish to sketch (rectangle, circle, polygon, point, line etc) and set the categoryRefID tag in the config.daml file for your tool to esri_editing_construction_knowledge_graph_entity or esri_editing_construction_knowledge_graph_relationship depending upon the type the tool is to be associated with.
 
-General information about developing custom construction tools can be found here [Construction Tools](ProConcepts-Editing#construction-tools).  See the [ProGuide Knowledge Graph Construction Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Knowledge-Graph-Construction-Tools) for samples of entity and relate tools for use in a link chart.
+General information about developing custom construction tools can be found here [Construction Tools](ProConcepts-Editing#construction-tools).  See the [ProGuide Knowledge Graph Construction Tools](ProGuide-Knowledge-Graph-Construction-Tools) for samples of entity and relate tools for use in a link chart.
 
 ## KnowledgeGraph Schema Editing
 
-Changes to knowledge graph entity and relationship types' schemas can be made using the "standard" [SchemaBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) class and relevant schema [description](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25506.html) objects. A general overview of DDL and SchemaBuilder can be found in [ProConcepts DDL](ProConcepts-DDL). Modifying knowledge graph datastore schemas are supported with SchemaBuilder using the same patterns as with a geodatabase. With SchemaBuilder, addins can:
+Changes to knowledge graph entity and relationship types' schemas can be made using the "standard" [SchemaBuilder](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40912.html) class and relevant schema [description](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25506.html) objects. A general overview of DDL and SchemaBuilder can be found in [ProConcepts DDL](ProConcepts-DDL). Modifying knowledge graph datastore schemas are supported with SchemaBuilder using the same patterns as with a geodatabase. With SchemaBuilder, addins can:
 
- * Create, Modify, and Delete Entity and Relationship types via [KnowledgeGraphEntityTypeDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25432.html) and [KnowledgeGraphRelationshipTypeDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25478.html) classes.
- * Add and Modify kg type properties via the [KnowledgeGraphPropertyDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25460.html)&#42;
- * Add and Delete attribute indexes using the [AttributeIndexDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15844.html) and [TableDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) (and/or  * FeatureClassDescription) classes (same as would be used against a geodatabase).
- * Create and Delete domains using [CodedValueDomainDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40797.html) and [RangeDomainDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40891.html) with TableDescription or FeatureClassDescription (same as would be used against a geodatabase).
+ * Create, Modify, and Delete Entity and Relationship types via [KnowledgeGraphEntityTypeDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25432.html) and [KnowledgeGraphRelationshipTypeDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25478.html) classes.
+ * Add and Modify kg type properties via the [KnowledgeGraphPropertyDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25460.html)&#42;
+ * Add and Delete attribute indexes using the [AttributeIndexDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15844.html) and [TableDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40950.html) (and/or  * FeatureClassDescription) classes (same as would be used against a geodatabase).
+ * Create and Delete domains using [CodedValueDomainDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40797.html) and [RangeDomainDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40891.html) with TableDescription or FeatureClassDescription (same as would be used against a geodatabase).
 
 The general pattern for using SchemaBuilder with knowledge graph datastores, same as with geodatabase datastores, is as follows:
 
@@ -3406,7 +3989,7 @@ The general pattern for using SchemaBuilder with knowledge graph datastores, sam
 
 Note: Entity and relationship types contain a number of predefined fields such as object id and global id, and for relationships only, an origin and destination id. These fields do not have to be included in the input type description passed to the "Create". They will always be automatically be added to the new object schema. Shape, however, does have to be explicitly defined as including a shape column (or not) is optional at the discretion of the user/addin.
 
-&#42; Depending on the current application context, addins may want the knowledge graph UI to refresh to show schema updates. To refresh the UI, use the [ApplySchemaEdits](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26096.html) extension method to apply schema changes rather than the "standard" `sb.Build()`. If using `sb.Build()`, the knowledge graph UI, if active, may show messages similar to this:
+&#42; Depending on the current application context, addins may want the knowledge graph UI to refresh to show schema updates. To refresh the UI, use the [ApplySchemaEdits](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26096.html) extension method to apply schema changes rather than the "standard" `sb.Build()`. If using `sb.Build()`, the knowledge graph UI, if active, may show messages similar to this:
 
 ![kg_data_model_out_of_sync](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_out_of_sync_msg.png "Knowledge graph data model out of sync")
 
@@ -3433,7 +4016,7 @@ There are caveats. Certain fields/properties are protected in a knowledge graph.
 
 ### Additional Considerations For Adding Indexes to Fields and Properties
 
-Attribute indexes can be added to knowledge graph types using the [AttributeIndexDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15844.html) via a modify operation (in-conjunction with the underlying kg type's `TableDefinition`. When defining a new attribute index, the index must be **_Ascending_**. The index may also be, optionally, unique. Attempting to define a descending attribute index on a knowledge graph dataset will fail.
+Attribute indexes can be added to knowledge graph types using the [AttributeIndexDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15844.html) via a modify operation (in-conjunction with the underlying kg type's `TableDefinition`. When defining a new attribute index, the index must be **_Ascending_**. The index may also be, optionally, unique. Attempting to define a descending attribute index on a knowledge graph dataset will fail.
 
 ```cs
  var attr_index_desc = new AttributeIndexDescription(
@@ -3449,14 +4032,14 @@ Refer to the snippet [Create Attribute Indexes on KG Schemas with SchemaBuilder]
 ## Additional Reading
 
  * [ArcGIS Knowledge](https://enterprise.arcgis.com/en/knowledge/) home page.
- * [ArcGIS Pro Knowledge - getting started](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/get-started-with-arcgis-knowledge.htm)
- * [Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.htm) - includes use of date-time values and spatial operators. Pro specific [query help](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/query-the-contents-of-a-knowledge-graph.htm)
- * [Search the knowledge graph](https://pro.arcgis.com/en/pro-app/latest/help/data/knowledge/search-the-knowledge-graph.htm)
- * [NoSQL user-managed data stores](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.htm)
+ * [ArcGIS Pro Knowledge - getting started](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/get-started-with-arcgis-knowledge.html)
+ * [Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.html) - includes use of date-time values and spatial operators. Pro specific [query help](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/query-the-contents-of-a-knowledge-graph.html)
+ * [Search the knowledge graph](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/search-the-knowledge-graph.html)
+ * [NoSQL user-managed data stores](https://enterprise.arcgis.com/en/portal/11.1/use/data-store-items.html)
  * [Neo4j](https://neo4j.com/) home page.
  * [Cypher Property Graph Query Language](https://github.com/opencypher/openCypher/tree/master#the-cypher-property-graph-query-language) github
  * [openCypher query language](https://s3.amazonaws.com/artifacts.opencypher.org/openCypher9.pdf) - downloadable pdf.
  * [Apache Lucene - Query Parser](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html) syntax.
  * Neo4j [Cypher](https://neo4j.com/developer/cypher/intro-cypher/) query language.
- * [ArcGIS Enterprise Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.htm)
+ * [ArcGIS Enterprise Query a knowledge graph](https://enterprise.arcgis.com/en/knowledge/latest/introduction/query-a-knowledge-graph.html)
 

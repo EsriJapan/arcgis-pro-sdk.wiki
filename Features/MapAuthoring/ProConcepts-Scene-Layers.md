@@ -1,13 +1,13 @@
 Scene layers are a special type of service layer that are primarily designed for use with 3D content. The various different types of scene layers, their purpose, and usage relevant to the API are discussed.
 
-```
+```text
 Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -56,22 +56,22 @@ Currently, within the public API, there are **six** available scene layer model 
 
 <table>
 <tr><th>Scene layer model</th><th>I3S layer type</th><th>Source content</th></tr>
-<tr><td align="middle">BuildingSceneLayer</td><td>Building Scene Layer</td><td>Building information - Autodesk <a href="https://pro.arcgis.com/en/pro-app/help/data/revit/what-is-revit-data-.htm">revit data</a></td></tr>
-<tr><td align="middle">BuildingDisciplineSceneLayer</td><td>Building Scene Layer</td><td>BIM - <a href="https://pro.arcgis.com/en/pro-app/help/data/revit/how-is-revit-data-organized-.htm" >Individual Revit construction disciplines</a></td></tr>
+<tr><td align="middle">BuildingSceneLayer</td><td>Building Scene Layer</td><td>Building information - Autodesk <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/what-is-revit-data-.htm">revit data</a></td></tr>
+<tr><td align="middle">BuildingDisciplineSceneLayer</td><td>Building Scene Layer</td><td>BIM - <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/how-is-revit-data-organized-.htm" >Individual Revit construction disciplines</a></td></tr>
 <tr><td align="middle">FeatureSceneLayer</td><td>Point</td><td>Point geometries w/ attributes</td></tr>
 <tr><td align="middle">---</td><td>3D Object</td><td>Multipatch geometries w/ attributes</td></tr>
 <tr><td align="middle">IntegratedMeshSceneLayer</td><td>Integrated Mesh</td><td>Integrated mesh is often derived from imagery using photogrammetric software</td</tr>
-<tr><td align="middle">PointCloudSceneLayer</td><td>Point cloud</td><td><a href="https://pro.arcgis.com/en/pro-app/help/data/las-dataset/what-is-lidar-.htm" >Lidar</a> or <a href="https://pro.arcgis.com/en/pro-app/help/data/las-dataset/what-is-a-las-dataset-.htm">LAS</a> datasets</td></tr>
+<tr><td align="middle">PointCloudSceneLayer</td><td>Point cloud</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-lidar-.htm" >Lidar</a> or <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-a-las-dataset-.htm">LAS</a> datasets</td></tr>
 </table>
 
 Pro scene layer model objects derive either directly from `Layer` (PointCloudSceneLayer) or, more commonly, from CompositeLayer. Their individual characteristics and capabilities can vary greatly depending on the underlying I3S layer type upon which they are based. 
 
-Given the heterogeneous nature of scene layers and the single inheritance hierarchy model of .NET, the Pro API uses an _interface_ `ISceneLayerInfo` &#40;[ISceneLayerInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26343.html)&#41; rather than a common base class to identify the methods and properties common across all scene layer model types.
+Given the heterogeneous nature of scene layers and the single inheritance hierarchy model of .NET, the Pro API uses an _interface_ `ISceneLayerInfo` &#40;[ISceneLayerInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26343.html)&#41; rather than a common base class to identify the methods and properties common across all scene layer model types.
 
 ![scene-layer1.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/scene-layer1.png)
 
 ### Publishing Workflows  
-I3S scene services can be created by [publishing](http://enterprise.arcgis.com/en/portal/latest/use/publish-scenes.htm)* a layer containing the relevant 3D data. Depending on the scene layer type and the capabilities the layer needs to provide you have the following publishing option:  
+I3S scene services can be created by [publishing](http://enterprise.arcgis.com/en/portal/latest/use/publish-scenes.html)* a layer containing the relevant 3D data. Depending on the scene layer type and the capabilities the layer needs to provide you have the following publishing option:  
 
 <table>
 <tr><th>Scene Layer Type</th><th>Share as</th><th>Capabilities</th></tr>
@@ -82,7 +82,7 @@ I3S scene services can be created by [publishing](http://enterprise.arcgis.com/e
 
 Scene layers support both geographic and projected coordinate systems. Scene layers include multiple levels of detail &#40;[LoD](https://github.com/Esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md#level-of-detail)&#41; that apply to the whole layer for fast visualization and scalability.
 
-*The minimum platform requirements for publishing web scene layers can be found at [introduction-to-sharing-web-layers](https://pro.arcgis.com/en/pro-app/help/sharing/overview/introduction-to-sharing-web-layers.htm). The minimum platform requirements for publishing .slpks can be found at [scene-layer-package](https://pro.arcgis.com/en/pro-app/help/sharing/overview/scene-layer-package.htm)
+*The minimum platform requirements for publishing web scene layers can be found at [introduction-to-sharing-web-layers](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/introduction-to-sharing-web-layers.html). The minimum platform requirements for publishing .slpks can be found at [scene-layer-package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/scene-layer-package.html)
 
 ### Layer Creation via the API
 Layer creation for scene layers follows the same pattern(s) used for other service layers. Namely, specify the Uri to the scene service or local .slpk file as the Uri parameter to LayerFactory. If, in your code, you have reference to an item in Catalog that likewise points to a scene service or .slpk then use the item in place of the Uri. In the following example, a Uri to a point cloud is passed to LayerFactory `CreateLayer<T>`. The layer will be created with its visibility set to **false**.
@@ -144,7 +144,7 @@ In this example, a Uri to a Building scene service is passed to LayerFactory:
 
 ### BuildingSceneLayer and BuildingDisciplineSceneLayer
 
-`BuildingSceneLayers` represent the 3D model aspect of Building Information Model (BIM) and are derived from BIM data extracted from Autodesk [revit data files](https://pro.arcgis.com/en/pro-app/help/data/revit/what-is-revit-data-.htm) or IFC. BIM processes typically produce 3D virtual representations of real-world assets that are commonly used in building design, construction, documentation, and evaluation. Autodesk Revit software is commonly used for BIM modelling and provides different _disciplines_ for architectural design, MEP (mechanical, electrical, plumbing), structural engineering, and construction processes.
+`BuildingSceneLayers` represent the 3D model aspect of Building Information Model (BIM) and are derived from BIM data extracted from Autodesk [revit data files](https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/what-is-revit-data-.html) or IFC. BIM processes typically produce 3D virtual representations of real-world assets that are commonly used in building design, construction, documentation, and evaluation. Autodesk Revit software is commonly used for BIM modelling and provides different _disciplines_ for architectural design, MEP (mechanical, electrical, plumbing), structural engineering, and construction processes.
 
 The BuildingSceneLayer can be considered as the _entire_ building whereas the `BuildingDisciplineSceneLayer` are sublayers (of the BuildingScenelayer) representing each of the individual disciplines (architectural, structural, MEP, etc) that are contained within the building. The layer-sublayer hierarchy of a typical BuildingSceneLayer is shown below:
 
@@ -287,7 +287,7 @@ The given collection of filters for a `BuildingSceneLayer` can be accessed and m
 
 ### FeatureSceneLayer
 
-FeatureSceneLayers currently support the I3S Point and 3D Object layer types. Point scene layers must be based off point data whereas 3D Object scene layers must be based off multipatch or 3D object feature layer geometries. Point and 3D Object scene layers can only be added to to the 3D category of a scene. The derived property [FeatureScenelayer.ShapeType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12188.html) can be tested to determine whether a FeatureSceneLayer type contains 3D points - `esriGeometryType.esriGeometryPoint` or 3D objects (multipatch) `esriGeometryType.esriGeometryMultiPatch`.
+FeatureSceneLayers currently support the I3S Point and 3D Object layer types. Point scene layers must be based off point data whereas 3D Object scene layers must be based off multipatch or 3D object feature layer geometries. Point and 3D Object scene layers can only be added to to the 3D category of a scene. The derived property [FeatureScenelayer.ShapeType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12188.html) can be tested to determine whether a FeatureSceneLayer type contains 3D points - `esriGeometryType.esriGeometryPoint` or 3D objects (multipatch) `esriGeometryType.esriGeometryMultiPatch`.
 
 Like other scene layer types feature scene layers are optimized for high performance and scalability in 3D. By defining levels of detail (LODs) features are only drawn if they are visible from the current camera view. For example, if the distance between the camera and a feature is large and the feature would be too small to be visible the feature will not be visible at this level of detail. All the features are drawn at the highest level of detail and the least number of features are drawn at the smallest level of detail. 
 
@@ -308,7 +308,7 @@ A 3D object scene layer is typically used to represent assets including building
 #### FeatureSceneLayer with associated feature layer
 To combine the fast performance of scene layer with the capabilities of feature layers you can publish a scene layer with associated feature layer. For example a FeatureSceneLayer with associated feature layer can be edited to maintain the 3D content.
 
-Consult [Publish from an ArcGIS Pro scene](http://enterprise.arcgis.com/en/portal/latest/use/publish-scenes.htm#ESRI_SECTION1_CFBCE06ADF19474F8132339DD277E5B7) for more details. Consult [registering data with arcgis server](http://enterprise.arcgis.com/en/server/latest/manage-data/windows/overview-register-data-with-arcgis-server.htm) for more information on registering data.
+Consult [Publish from an ArcGIS Pro scene](http://enterprise.arcgis.com/en/portal/latest/use/publish-scenes.htm#ESRI_SECTION1_CFBCE06ADF19474F8132339DD277E5B7) for more details. Consult [registering data with arcgis server](http://enterprise.arcgis.com/en/server/latest/manage-data/windows/overview-register-data-with-arcgis-server.html) for more information on registering data.
 
 #### Cached Attributes
 
@@ -331,7 +331,7 @@ Access to the feature dataset attributes in the geodatabase is enabled via an un
 
 GIS data are maintained over a long period of time and therefore it is important to be able to update the data frequently. In the case of feature scene layers often individual features or attributes of features have to be updated. You can use editing workflows similar to editing of feature layers to maintain feature scene layers.
 
-More information on scene layer editing workflows can be found in [edit a scene layer with an associated feature layer](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/edit-a-scene-layer-with-associated-feature-layer.htm) including rebuilding the web scene layer cache. If edits are made to attributes used in a query definition applied on the layer then the cache must be partially or fully rebuilt for the attribute edits to be reflected in the query definition. [Updating Scene Layers in ArcGIS Online](https://www.esri.com/arcgis-blog/products/3d-gis/3d-gis/updating-scene-layers-in-arcgis-online/) provides more information on how to rebuild scene layers to pick up data changes.
+More information on scene layer editing workflows can be found in [edit a scene layer with an associated feature layer](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/edit-a-scene-layer-with-associated-feature-layer.html) including rebuilding the web scene layer cache. If edits are made to attributes used in a query definition applied on the layer then the cache must be partially or fully rebuilt for the attribute edits to be reflected in the query definition. [Updating Scene Layers in ArcGIS Online](https://www.esri.com/arcgis-blog/products/3d-gis/3d-gis/updating-scene-layers-in-arcgis-online/) provides more information on how to rebuild scene layers to pick up data changes.
 
 #### HasAssociatedFeatureService
 
@@ -339,15 +339,15 @@ The presence of an associated feature service can be checked using the `featureS
 
 <table>
 <tr><th>Capability</th><th>With feature service</th><th>Without feature service</th></tr>
-<tr><td>Definition queries</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
-<tr><td>Field definitions</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
-<tr><td>Renderer</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
-<tr><td>Select*</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
-<tr><td>Search</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
-<tr><td>Editing**</td><td align="middle"><img alt="supported" src="https://pro.arcgis.com/en/pro-app/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
+<tr><td>Definition queries</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
+<tr><td>Field definitions</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
+<tr><td>Renderer</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td></tr>
+<tr><td>Select*</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
+<tr><td>Search</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
+<tr><td>Editing**</td><td align="middle"><img alt="supported" src="https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/GUID-8B15277A-0866-4808-A592-00584C332A7D-web.png"/></td><td></td></tr>
 </table>
 
-*Selection via `mapView.SelectFeaturesEx` and `mapView.GetFeaturesEx` (which uses a geometry) is always possible whether there is an associated feature service or not. The list of object ids within the [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) are returned from the scene layer cache.  
+*Selection via `mapView.SelectFeaturesEx` and `mapView.GetFeaturesEx` (which uses a geometry) is always possible whether there is an associated feature service or not. The list of object ids within the [SelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) are returned from the scene layer cache.  
 **Assumes editing is enabled on the associated feature service.
 
 Note: Attempting to execute `Search` or `Select` on a scene layer when HasAssociatedFeatureService=**false** will throw a `System.InvalidOperationException` exception. In the following examples, a selection is illustrated first using the Mapview and `SelectFeaturesEx()` and/or `GetFeaturesEx()`. HasAssociatedFeatureService is irrelevant in this case. Second, the same selection is executed but this time using `Select()` and/or `Search()`. In this case `HasAssociatedFeatureService==true` is **required** otherwise a `System.InvalidOperation` exception will ensue. Notice that after the selection, fully populated features can be retrieved from the row cursor same as from any feature class or feature layer.
@@ -450,7 +450,7 @@ Integrated mesh scene layers are typically focused on specific areas such as a b
 
 ### PointCloudSceneLayer
  
-Point cloud scene layers allow for fast display and consumption of large volumes of point cloud data. The primary source of point cloud data is usually [lidar](https://pro.arcgis.com/en/pro-app/help/data/las-dataset/what-is-lidar-.htm) data often stored in formats like [LAS](https://pro.arcgis.com/en/pro-app/help/data/las-dataset/what-is-a-las-dataset-.htm), LAZ, and ZLAS. Lidar surveys for terrain, buildings, forest canopy, roads, bridges, overpasses, and more can make up the point cloud data used for a point cloud scene layer. Point cloud scene layers are scalable and can be rendered at an optimized point resolution for a given area. Point cloud color intensity, point density, and point size can also be varied. Refer to [Extended Properties](#extended-properties) for more information.
+Point cloud scene layers allow for fast display and consumption of large volumes of point cloud data. The primary source of point cloud data is usually [lidar](https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-lidar-.html) data often stored in formats like [LAS](https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-a-las-dataset-.html), LAZ, and ZLAS. Lidar surveys for terrain, buildings, forest canopy, roads, bridges, overpasses, and more can make up the point cloud data used for a point cloud scene layer. Point cloud scene layers are scalable and can be rendered at an optimized point resolution for a given area. Point cloud color intensity, point density, and point size can also be varied. Refer to [Extended Properties](#extended-properties) for more information.
 
 #### Filters
 
@@ -465,7 +465,7 @@ Classification codes, return values, and classification flags are detailed below
 **Classification codes:**  
 Classification codes are used to define the type of surface, or surfaces, that reflected the lidar pulse. Classification codes follow the American Society for Photogrammetry and Remote Sensing (ASPRS)* for LAS formats 1.1, 1.2, 1.3, and 1.4 and include codes for building, ground, water, vegetation, and so on. The classification codes present on a given point cloud layer can be retrieved via `Dictionary<int, string> pointCloudSceneLayer.QueryAvailableClassCodesAndLabels()`. Classification codes set in the list of classification codes on the filter are always **included**. A classification code that is not present in the list is assumed to be _excluded_ by the filter. Classification codes are stored within the point cloud in its `CLASS_CODE` field. Internally, the list of classification codes is converted to a `CIMPointCloudValueFilter`.
 
-*The [complete set of available classification codes](https://pro.arcgis.com/en/pro-app/help/data/las-dataset/storing-lidar-data.htm) from ASPRS.
+*The [complete set of available classification codes](https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.html) from ASPRS.
 
 **Return Values**  
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered 
@@ -492,7 +492,7 @@ In this example, a filter definition is created excluding unclassified and low n
  var dict = pcsl.QueryAvailableClassCodesAndLabels();
  
  //Filter out low noise and unclassified (7 and 1 respectively)
- //consult https://pro.arcgis.com/en/pro-app/help/data/las-dataset/storing-lidar-data.htm
+ //consult https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.htm
  var filterDef = new PointCloudFilterDefinition() {
    ClassCodes = dict.Keys.Where(c => c != 7 && c != 1),
    ReturnValues = new List<PointCloudReturnType> { PointCloudReturnType.FirstOfMany }
@@ -557,7 +557,7 @@ In this example, an existing filter is modified to exclude any readings with the
 
 ### Point Cloud Renderers  
 
-There are four different types of renderer that can be applied to a PointCloudSceneLayer: [RGB, Stretch, Classify, and Unique Values](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/change-symbology-of-point-cloud-scene-layer.htm). Each particular renderer type requires the presence of one or more particular fields be present on the underlying point cloud. The available fields for each renderer type can be queried using 
+There are four different types of renderer that can be applied to a PointCloudSceneLayer: [RGB, Stretch, Classify, and Unique Values](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/change-symbology-of-point-cloud-scene-layer.html). Each particular renderer type requires the presence of one or more particular fields be present on the underlying point cloud. The available fields for each renderer type can be queried using 
 `pcsl.QueryAvailablePointCloudRendererFields(pointCloudRendererType)`. If no fields are returned (i.e. an empty list) then there are no fields available on the point cloud scene layer to support that renderer type. Setting an invalid renderer on the point cloud will disable rendering on the layer (until the invalid renderer is replaced).
 
 The list of renderer types and associated fields are given in the table below. 

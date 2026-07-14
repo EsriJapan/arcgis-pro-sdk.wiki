@@ -5,6 +5,7 @@
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
 * [Upgrading to .NET 8](#upgrading-to-net-8)
+* [Upgrading to .NET 10](#upgrading-to-net-10)
 * [Migrating to 3.0](#migrating-to-30)
 * [Diagnosing Issues in ArcGIS Pro 2.8 and 2.9](#diagnosing-issues-in-arcgis-pro-28-and-29)
 * [Migration from 10x](#migration-from-10x)
@@ -13,7 +14,7 @@
 
 #### Is a development license required to build add-ins with the ArcGIS Pro SDK?
 
-No development license is required for the Pro SDK itself, although a licensed installation of ArcGIS Pro is required for development and use of add-ins.  The SDK can be used with any [ArcGIS Desktop license level](https://pro.arcgis.com/en/pro-app/get-started/license-levels.htm) (Basic, Standard and Advanced) which Pro will use.  Developers are able to create add-ins with functionality for a Desktop license level, and users of the add-in will need to have the appropriate level of license. 
+No development license is required for the Pro SDK itself, although a licensed installation of ArcGIS Pro is required for development and use of add-ins.  The SDK can be used with any [ArcGIS Desktop license level](https://doc.esri.com/en/arcgis-pro/latest/get-started/license-levels.html) (Basic, Standard and Advanced) which Pro will use.  Developers are able to create add-ins with functionality for a Desktop license level, and users of the add-in will need to have the appropriate level of license. 
 
 #### How do I provide feedback for the ArcGIS Pro SDK?
 
@@ -25,26 +26,26 @@ No. Anything with an Internal name component in a namespace (that is, a subpath 
 
 #### Where can I find the ArcGIS Pro API Reference?
 
-It is found at [https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/).
+It is found at [https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/).
 
 #### Where can I find a complete list of the latest API changes?
 
-Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) page, API Changes section for the current release.
+Please consult the [What's New for Developers](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html) page, API Changes section for the current release.
 
 #### Which Pro assemblies are supported for the Pro SDK?
 
-Consult [https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/) for the complete list.
+Consult [https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/) for the complete list.
 
 Any assembly with publicly scoped code that is not in this list is not supported.
 
 #### What are the ways that ArcGIS Pro can be extended?
 
 ArcGIS Pro can be extended with:
- * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](https://pro.arcgis.com/en/pro-app/sdk/)
+ * Add-ins and Configurations developed with the [ArcGIS Pro SDK for .NET](https://doc.esri.com/en/arcgis-pro/latest/sdk/)
  * [Plugin data sources](ProConcepts-Plugin-Datasources)
  * [CoreHost](ProConcepts-CoreHost) for custom apps or console programs
- * [Python scripting](https://pro.arcgis.com/en/pro-app/arcpy/get-started/installing-python-for-arcgis-pro.htm)
- * [ArcGIS Pro Tasks](https://pro.arcgis.com/en/pro-app/help/tasks/whatistask.htm)
+ * [Python scripting](https://doc.esri.com/en/arcgis-pro/latest/arcpy/get-started/installing-python-for-arcgis-pro.html)
+ * [ArcGIS Pro Tasks](https://doc.esri.com/en/arcgis-pro/latest/help/tasks/whatistask.html)
 
 #### What is an add-in?
 
@@ -56,7 +57,7 @@ Consult [ProConcepts Framework](ProConcepts-Framework) for more information.
 
 #### Where do I manage my installed add-ins?
 
-Go to the [Add-in Manager](https://pro.arcgis.com/en/pro-app/get-started/manage-add-ins.htm) page on the backstage of Pro.
+Go to the [Add-in Manager](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.html) page on the backstage of Pro.
 
 #### What is a configuration?
 
@@ -93,7 +94,7 @@ No. Automation is supported via Python and the arcpy.mp module.
 Addins can be digitally signed using ArcGISSignAddIn.exe available in the bin folder of the ArcGIS Pro installation location.  Refer to [ProGuide: Digital Signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 
 #### Can addins be signed using private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent?
-Yes, addins can be signed with code signing certificates with private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. In order to sign an addin using certificates stored on an HSM refer to: [Code signing using certificates stored in a windows certificate store](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Digitally-signed-add-ins-and-configurations#code-signing-using-certificates-stored-in-a-windows-certificate-store)
+Yes, addins can be signed with code signing certificates with private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. In order to sign an addin using certificates stored on an HSM refer to: [Code signing using certificates stored in a windows certificate store](https://github.com/Esri/arcgis-pro-sdk/ProGuide-Digitally-signed-add-ins-and-configurations#code-signing-using-certificates-stored-in-a-windows-certificate-store)
 
 #### Can I include document content with my add-in
 
@@ -105,7 +106,7 @@ Yes. Consult [ProGuide Content and Image Resources](ProGuide-Content-and-Image-R
 
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
-No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons)
+No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/Esri/arcgis-pro-sdk/DAML-ID-Reference-Icons)
 
 #### How do I use one of the ArcGIS Pro icons in my custom add-in? 
 
@@ -142,7 +143,7 @@ If you plan to use one of the Pro icons in your add-in, it should be used for a 
 
 [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
-Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
+Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
 
 #### Are there samples for the SDK?
 
@@ -207,7 +208,7 @@ This can occur after you applied the security vulnerability patches for both Arc
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.13 or higher. Please refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2026 v18.4.1 or higher. Please refer to the [Requirements](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section for details.
 
 #### What is the minimum target .NET?
 
@@ -328,6 +329,28 @@ Error	NU1202	Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible w
 (.NETCoreApp,Version=v8.0) AddinMadeWith32 C:\Users\tester\source\repos\AddinMadeWith32\AddinMadeWith32.csproj
 ```
 
+### Upgrading to .NET 10
+
+#### My addin no longer compiles with ArcGIS Pro 3.7. I get an error "Error CS1705". Why?
+
+You get a CS1705 error when any of your referenced assemblies in your add-in project uses a newer version of .NET assemblies [newer as compared to your target .NET].
+
+At release 3.7, ArcGIS Pro has moved to .NET 10, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. For your ArcGIS Pro SDK .NET development going forward at 3.7+, to re-compile an addin that was built on 3.0 through 3.6 against Pro 3.7+, you must migrate your add-in project to target .NET 10. Please consult the  migration procedure outlined in this guide: [ProGuide: .NET 10 Upgrade](ProGuide-NET-10-Upgrade)
+
+### Is ArcGIS Pro 3.7 a breaking change?
+No, ArcGIS Pro 3.7 is not a breaking change. There are no changes to Pro APIs that require re-compilation.  Addins deployed on ArcGIS Pro 3.0 - 3.6 will run on 3.7 and newer 3.x releases without re-compilation.
+
+At release 3.7, ArcGIS Pro has moved to .NET 10, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio to version 18.4.1+ and .NET 10. Consult the [ProGuide .NET 10 Upgrade](ProGuide-NET-10-Upgrade) for more information.
+
+### Do I need .NET 10 for 3.7?
+
+At release 3.7, ArcGIS Pro has moved to .NET 10, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support. For your ArcGIS Pro SDK .NET development going forward at 3.7+, you will need .NET 10 and Visual Studio 2026 V18.4.1 or better.  
+
+### Why do I get a "Package Esri.ArcGISPro.Extensions30 is not compatible" Error Message with the ArcGIS Pro Extensions NugGet?
+
+Usually you get this error if you have upgraded your NuGet and have forgotten to upgrade the corresponding .NET target framework it requires. At Pro 3.7, the "Esri.ArcGISPro.Extensions" NuGet package requires .NET 10.
+
+
 ### Migrating to 3.0
 
 _Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
@@ -364,7 +387,7 @@ ArcGIS Pro 3.0 was a breaking change release. As it was a breaking change releas
 
 #### Are there breaking changes in the Pro API at 3.0?
 
-Yes. The ArcGIS Pro 3.0 API changed or deleted types and members previously available at 2.x. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) and [What's New for Developers at 3.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) section in the API Reference for the breaking changes.
+Yes. The ArcGIS Pro 3.0 API changed or deleted types and members previously available at 2.x. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) and [What's New for Developers at 3.0](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html) section in the API Reference for the breaking changes.
 
 #### Will my 2.x add-ins and configurations work with ArcGIS Pro 3.0?
 
@@ -404,7 +427,7 @@ Generally, yes, as long as the different versions of the assemblies you referenc
 
 "There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
 
-Refer to the [ArcGIS Pro SDK Release notes](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+Refer to the [ArcGIS Pro SDK Release notes](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
 
 #### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
 
@@ -452,7 +475,7 @@ No. You must use Python or ModelBuilder.
 
 #### Are geodatabase class extensions (class and workspace) supported in Pro?
 
-No.  ArcGIS Pro provides [attribute rules](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) for editing and data integrity workflows.
+No.  ArcGIS Pro provides [attribute rules](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/an-overview-of-attribute-rules.html) for editing and data integrity workflows.
 
 #### Are plug-in data sources supported in Pro?
 
@@ -464,4 +487,4 @@ No.
 
 #### Are custom ArcObjects raster functions supported in Pro?
 
-No. The pattern in Pro is to use python to develop your custom functions. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
+No. The pattern in Pro is to use python to develop your custom functions. Refer to [Python Raster Function](https://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.html).

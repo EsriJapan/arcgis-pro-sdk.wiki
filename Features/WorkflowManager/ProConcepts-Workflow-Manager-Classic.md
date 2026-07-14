@@ -9,14 +9,14 @@ The ArcGIS.Desktop.Workflow namespace provides access to classes and members tha
 
 ArcGIS.Desktop.Workflow.dll
 
-```
+```text
 Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -33,7 +33,7 @@ Visual Studio: 2022
 A workflow connection provides access to the jobs and configuration elements within a Workflow Manager enterprise geodatabase. 
 
 A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow connection must be set up in the project in advance. For more information on how to configure a workflow connection, see
-[Workflow connection](https://pro.arcgis.com/en/pro-app/help/workflow-manager/workflow-connection.htm).
+[Workflow connection](https://doc.esri.com/en/arcgis-pro/latest/help/workflow-manager/workflow-connection.html).
 
 An ArcGIS Pro project only supports one workflow connection at a time, so the active workflow connection can be accessed directly using the ```ConnectAsync``` method from the WorkflowModule class.
 
@@ -113,7 +113,7 @@ Other methods contained in this class include ```GetAllUsers```, ```GetAllGroups
 ## Job
 The ```Job``` class provides access to a Workflow Manager job. A ```Job```  may have one or many people working on it. It can be associated with a single dataset, multiple datasets, or no data at all. It is created from a job type, and many of its properties (e.g., assignment) and components (e.g., attachments) can be obtained and set in the ```Job``` class. Once a value has been changed for a job, it must be saved using the ```Save``` method for the change to be committed to the Workflow Manager database.
 
-For more information on what a job is, see [Workflow jobs.](https://pro.arcgis.com/en/pro-app/help/workflow-manager/job-view.htm).
+For more information on what a job is, see [Workflow jobs.](https://doc.esri.com/en/arcgis-pro/latest/help/workflow-manager/job-view.html).
 
 ```c#
 // Get a job and change its description 

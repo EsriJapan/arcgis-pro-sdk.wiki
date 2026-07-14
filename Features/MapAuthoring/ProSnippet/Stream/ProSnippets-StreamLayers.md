@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               StreamLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Create Stream Layer
+## Create Stream Layer
 
 ### Create Stream Layer with URI
 ```csharp
@@ -128,7 +128,7 @@ Visual Studio:         2022
   }
 ```
 
-# Stream Layer settings and properties
+## Stream Layer settings and properties
 
 ### Find all Stream Layers that are Track Aware
 ```csharp
@@ -256,7 +256,7 @@ var trackType = streamLayer.TrackType;
   }
 ```
 
-# Rendering
+## Rendering
 
 ### Defining a unique value renderer definition
 ```csharp
@@ -474,7 +474,7 @@ var trackType = streamLayer.TrackType;
   }
 ```
 
-# Subscribe and SearchAndSubscribe
+## Subscribe and SearchAndSubscribe
 
 ### Search And Subscribe for Streaming Data
 ```csharp
@@ -593,7 +593,7 @@ RealtimeCursor rc = null;
   cancel.Dispose();
 ```
 
-# Realtime FeatureClass
+## Realtime FeatureClass
 
 ### Connect to a real-time feature class from a real-time datastore
 ```csharp

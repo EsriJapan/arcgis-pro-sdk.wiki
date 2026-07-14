@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               GeoDatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Geodatabases and Datastores
+## Geodatabases and Datastores
 
 ### Opening a File Geodatabase given the path
 ```csharp
@@ -247,7 +247,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# Definitions
+## Definitions
 
 ### Obtaining Definition from Geodatabase
 ```csharp
@@ -373,7 +373,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# Datasets
+## Datasets
 
 ### Opening datasets from Geodatabase
 ```csharp
@@ -566,7 +566,7 @@ await QueuedTask.Run(() =>
   });
 ```
 
-# Queries
+## Queries
 
 ### Searching a Table using QueryFilter
 ```csharp
@@ -1574,10 +1574,13 @@ await QueuedTask.Run(() =>
               row.Store();
             }
           }
-
         });
+
         // Delete the feature from the default version
-        defaultFeatureClass.DeleteRows(queryFilter);
+        defaultGeodatabase.ApplyEdits(() =>
+        {
+          defaultFeatureClass.DeleteRows(queryFilter);
+        });
 
         // Reconcile options
         ReconcileOptions reconcileOptions = new ReconcileOptions(defaultVersion)
@@ -1749,7 +1752,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# Editing
+## Editing
 
 ### Creating a Row
 ```csharp
@@ -2452,7 +2455,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# Versioning
+## Versioning
 
 ### Connecting to a Version
 ```csharp
@@ -2500,7 +2503,11 @@ await QueuedTask.Run(() =>
           PostOptions postOptions = new PostOptions(parentVersion);
           //var postOptions = new PostOptions(); for default version
           postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous; //Default
-          currentVersion.Post(postOptions);
+
+          // Post - Deprecated since Pro SDK 3.6 / Enterprise 12.0 . Use Reconcile(reconcileOptions, postOptions) instead.
+          // currentVersion.Post(postOptions);
+
+          currentVersion.Reconcile(reconcileOptions, postOptions);
         }
       }
     }
@@ -2715,19 +2722,30 @@ await QueuedTask.Run(() =>
         deletedSupportStructures.Add(deletedSupportStructureObjectIDs); //deletedSupportStructureObjectIDs is defined as List<long>
 
         // Perform the reconcile with partial post
-        ReconcileOptions reconcileOptions = new ReconcileOptions(); //reconcile against Default
+        ReconcileOptions reconcileOptions = new ReconcileOptions(); // Reconcile against Default
         reconcileOptions.ConflictDetectionType = ConflictDetectionType.ByColumn;
         reconcileOptions.ConflictResolutionMethod = ConflictResolutionMethod.Continue;
         reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
 
-        PostOptions postOptions = new PostOptions(); //post against Default
+        /*
+        PostOptions postOptions = new PostOptions(); 
+        
+        // PartialPostSelections - Deprecated since Pro SDK 3.7. Use PartialPostOptions instead. 
         postOptions.PartialPostSelections = new List<Selection>()
           {
             constructedSupportStructures, deletedSupportStructures
           };
         postOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;
+        */
 
-        ReconcileResult reconcileResult = designVersion.Reconcile(reconcileOptions, postOptions);
+        PartialPostOptions partialPostOptions = new PartialPostOptions(); // Partial post against the Default
+        partialPostOptions.Selections = new List<Selection>()
+        {
+          constructedSupportStructures, deletedSupportStructures
+        };
+        partialPostOptions.ServiceSynchronizationType = ServiceSynchronizationType.Synchronous;
+
+        ReconcileResult reconcileResult = designVersion.Reconcile(reconcileOptions, partialPostOptions);
 
         // Use the reconcileResult ...
       }
@@ -2810,7 +2828,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# Extension Ids
+## Extension Ids
 
 ### Table Extension Ids
 ```csharp
@@ -2849,7 +2867,7 @@ await QueuedTask.Run(() =>
   }
 ```
 
-# DDL
+## DDL
 
 ### 64-bit Integer field
 ```csharp
@@ -2987,7 +3005,7 @@ FieldDescription bigIntegerFieldDescription =
 
     // Create a ShapeDescription object
     ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spatialReference);
-    
+
     // Alternatively, ShapeDescriptions can be created from another feature class.  In this case, the new feature class will inherit the same shape properties of the existing class
     ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
 
@@ -2997,7 +3015,7 @@ FieldDescription bigIntegerFieldDescription =
     // Enable support for the vertical coordinate system (Z), if needed
     // shapeDescription.HasZ = true;
 
-      // Create a FeatureClassDescription object to describe the feature class to create
+    // Create a FeatureClassDescription object to describe the feature class to create
     FeatureClassDescription featureClassDescription =
       new FeatureClassDescription("Cities", fieldDescriptions, shapeDescription);
 

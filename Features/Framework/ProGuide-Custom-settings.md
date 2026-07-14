@@ -2,10 +2,10 @@
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide will discuss defining custom Project and Application level settings using the Pro SDK.  Project and Application settings can be accessed off the Options property page dialog, via Options on the Pro backstage. 
@@ -18,8 +18,8 @@ This guide will discuss defining custom Project and Application level settings u
 ## Custom project settings
 Custom project settings are saved within a Pro project. The Pro SDK provides two overrides off the `Module` class to allow you to read and write custom settings to/from the project respectively: 
 
- * `OnReadSettingsAsync` to read your settings &#40;[topic10521.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10521.html)&#41;
- * `OnWriteSettingsAsync` to write your settings &#40;[topic10522.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10522.html)&#41;
+ * `OnReadSettingsAsync` to read your settings &#40;[topic10521.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10521.html)&#41;
+ * `OnWriteSettingsAsync` to write your settings &#40;[topic10522.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10522.html)&#41;
 
 `OnReadSettingsAsync` is called on your Module by the Framework whenever a project is opened. Use the passed in `ModuleSettingsReader` to access your settings, stored as key/value pairs. `OnWriteSettingsAsync` is called each time the project is saved. Use the passed in `ModuleSettingsWriter` to persist your values as strings.
 
@@ -52,12 +52,12 @@ These settings will be saved with each project and restored whenever a project t
 ![ProjectSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings2.png "Project Settings")
 
 ### Step 1: Creating the Module add-in project:
-Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 ### Step 2: Creating the project settings "View" and "ViewModel"
 * Add an ArcGIS Pro Property sheet item using the Pro SDK item templates to your add-in project.  Name the sheet ProjectSettings.xaml.  Its View Model, ProjectSettingsViewModel.cs, will be automatically created by the template. 
 
-Note that the ProjectSettingsViewModel class derives from [ArcGIS.Desktop.Framework.Contracts.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html) base class. 
+Note that the ProjectSettingsViewModel class derives from [ArcGIS.Desktop.Framework.Contracts.Page](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10557.html) base class. 
 
 ### Step 3: Modify the ProjectSettings Property Sheet  
 
@@ -107,7 +107,7 @@ Within ProjectSettings.xaml:
  * Delete the existing text block
  * Add a check box and text box WPF controls. Bind their IsChecked and Text properties, respectively, to a ModuleSetting1 and ModuleSetting2 property as shown below. 
 
-Note the [Esri styles](https://github.com/Esri/arcgis-pro-sdk/wiki/proguide-style-guide) used to style the controls.
+Note the [Esri styles](proguide-style-guide) used to style the controls.
 
 <table>
 <th> WPF Control </th> <th> Binding</td>
@@ -157,7 +157,7 @@ ProjectSettingsViewModel.cs:
     }
 ``` 
 
-Notice that, if any of our properties are changed, we set our `IsModified` flag to be true. This signals to the containing property page that our content has been changed. Refer to [topic10573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10573.html).
+Notice that, if any of our properties are changed, we set our `IsModified` flag to be true. This signals to the containing property page that our content has been changed. Refer to [topic10573.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10573.html).
 
 ### Step 5: Add the Property Page to the Project Options in the Config.daml
 
@@ -202,7 +202,7 @@ Module1.cs
         }
 ```
 
-* Override the [OnReadSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10521.html) method. Framework will invoke this method on our Module when the project is opened or at any time when Pro reads the project settings.   
+* Override the [OnReadSettingsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10521.html) method. Framework will invoke this method on our Module when the project is opened or at any time when Pro reads the project settings.   
 
 ```cs
         private bool hasSettings = false;
@@ -229,7 +229,7 @@ Module1.cs
         }
 ```
 
-* Override the [OnWriteSettingsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10522.html) method. Framework calls this method on our Module any time project settings are to be saved.
+* Override the [OnWriteSettingsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10522.html) method. Framework calls this method on our Module any time project settings are to be saved.
 
 ```cs
         protected override Task OnWriteSettingsAsync(ModuleSettingsWriter settings){
@@ -332,7 +332,7 @@ If you save the project, check that when you re-open it, your persisted values a
 
 To reset your custom settings when a project _without_ custom settings is opened, either set them back (to defaults) on the `ProjectClosedEvent` or when it opens, on the `ProjectOpenedEvent`. `OnReadSettingsAsync` is only called if a project contains custom settings for your Module. It is called __before__ `ProjectOpenedEvent`.
 
-We will use `ProjectClosedEvent` &#40;[topic9265.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9265.html)&#41; to reset our `hasSettings` flag and `ProjectOpenedEvent` &#40;[topic9319.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9319.html)&#41; to set the defaults if `OnReadSettingsAsync` was not called. 
+We will use `ProjectClosedEvent` &#40;[topic9265.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9265.html)&#41; to reset our `hasSettings` flag and `ProjectOpenedEvent` &#40;[topic9319.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9319.html)&#41; to set the defaults if `OnReadSettingsAsync` was not called. 
 
 Add the following code to your Module1.cs class:
 
@@ -473,7 +473,7 @@ Visual studio will automatically generate a `Settings` class for you, with those
 
 ### Step 5: Implement the application settings property page overrides  
 
-The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10557.html). This class exposes overrides that can be called when the Property Sheet is Initialized, Committed and Cancelled. 
+The ApplicationSettingsViewModel derives from [ArcGIS.Desktop.Framework.Page](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10557.html). This class exposes overrides that can be called when the Property Sheet is Initialized, Committed and Cancelled. 
 
 * In the ApplicationSettingsViewModel .cs access the `Settings` class instance and populate the application settings using the Initialize override.
 

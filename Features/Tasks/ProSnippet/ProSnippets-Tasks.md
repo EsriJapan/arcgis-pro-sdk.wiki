@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -241,37 +241,37 @@ var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
 ### Subscribe to Task Events
 ```csharp
 TaskStartedEvent.Subscribe(taskStartedEventArgs =>
-    {
-        string userName = taskStartedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-        string projectName = taskStartedEventArgs.ProjectName;
+  {
+    string userName = taskStartedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+    string projectName = taskStartedEventArgs.ProjectName;
 
-        Guid taskItemGuid = taskStartedEventArgs.TaskItemGuid;
-        string taskItemName = taskStartedEventArgs.TaskItemName;
-        string taskItemVersion = taskStartedEventArgs.TaskItemVersion;
+    Guid taskItemGuid = taskStartedEventArgs.TaskItemGuid;
+    string taskItemName = taskStartedEventArgs.TaskItemName;
+    string taskItemVersion = taskStartedEventArgs.TaskItemVersion;
 
-        Guid taskGuid = taskStartedEventArgs.TaskGuid;
-        string taskName = taskStartedEventArgs.TaskName;
+    Guid taskGuid = taskStartedEventArgs.TaskGuid;
+    string taskName = taskStartedEventArgs.TaskName;
 
-        DateTime startTime = taskStartedEventArgs.StartTime;
-    });
-    TaskEndedEvent.Subscribe(taskEndedEventArgs =>
-                {
-                    string userName = taskEndedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-                    string projectName = taskEndedEventArgs.ProjectName;
+    DateTime startTime = taskStartedEventArgs.StartTime;
+  });
+  TaskEndedEvent.Subscribe(taskEndedEventArgs =>
+        {
+          string userName = taskEndedEventArgs.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+          string projectName = taskEndedEventArgs.ProjectName;
 
-                    Guid taskItemGuid = taskEndedEventArgs.TaskItemGuid;
-                    string taskItemName = taskEndedEventArgs.TaskItemName;
-                    string taskItemVersion = taskEndedEventArgs.TaskItemVersion;
+          Guid taskItemGuid = taskEndedEventArgs.TaskItemGuid;
+          string taskItemName = taskEndedEventArgs.TaskItemName;
+          string taskItemVersion = taskEndedEventArgs.TaskItemVersion;
 
-                    Guid taskGuid = taskEndedEventArgs.TaskGuid;
-                    string taskName = taskEndedEventArgs.TaskName;
+          Guid taskGuid = taskEndedEventArgs.TaskGuid;
+          string taskName = taskEndedEventArgs.TaskName;
 
-                    DateTime startTime = taskEndedEventArgs.StartTime;
-                    DateTime endTime = taskEndedEventArgs.EndTime;
-                    double duration = taskEndedEventArgs.Duration;
+          DateTime startTime = taskEndedEventArgs.StartTime;
+          DateTime endTime = taskEndedEventArgs.EndTime;
+          double duration = taskEndedEventArgs.Duration;
 
-                    bool completed = taskEndedEventArgs.Completed;    // completed or cancelled
-                });
+          bool completed = taskEndedEventArgs.Completed;    // completed or cancelled
+        });
 ```
 
 

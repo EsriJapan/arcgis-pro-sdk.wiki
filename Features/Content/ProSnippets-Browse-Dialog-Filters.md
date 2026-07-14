@@ -1,10 +1,10 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          11/7/2025
-ArcGIS Pro:    3.6
+Organization:  Esri, https://www.esri.com
+Date:          4/30/2026
+ArcGIS Pro:    3.7
 Visual Studio: 2022
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -18,7 +18,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 ```
 
 
-<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 
 <table class="tg table table-bordered table-striped">
 
@@ -78,6 +78,8 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>ID: esri_browseDialogFilters_composite_elevationSource</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_geodatabases_add</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_huffmodel</td></tr>
+<tr><td>ID: esri_browseDialogFilters_composite_indexableContainer</td></tr>
+<tr><td>ID: esri_browseDialogFilters_composite_IndexableContainer</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_layouts_import</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_maps_import</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_rasters</td></tr>
@@ -147,6 +149,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Feed Files (FEED)<br/>ID: esri_browseDialogFilters_feed_localAndOnline</td></tr>
 <tr><td>Name: Fieldmap Files<br/>ID: esri_browseDialogFilters_fieldmapFiles</td></tr>
 <tr><td>Name: File or Enterprise Geodatabases<br/>ID: esri_browseDialogFilters_file_or_enterprise_geodatabases</td></tr>
+<tr><td>Name: File Knowledge Graph<br/>ID: esri_browseDialogFilters_fileKnowledgeGraph</td></tr>
 <tr><td>Name: Open Flight File (FLT)<br/>ID: esri_browseDialogFilters_fltFiles</td></tr>
 <tr><td>Name: FME Workbench Files (FMW)<br/>ID: esri_browseDialogFilters_fmw_files</td></tr>
 <tr><td>Name: Folders<br/>ID: esri_browseDialogFilters_folders</td></tr>
@@ -212,7 +215,8 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Huff Model Calibration<br/>ID: esri_browseDialogFilters_huffmodelFiles</td></tr>
 <tr><td>Name: Industry Foundation Classes File (IFC)<br/>ID: esri_browseDialogFilters_ifc_file</td></tr>
 <tr><td>Name: Esri Classification Schema (ECS)<br/>ID: esri_browseDialogFilters_ImageClassificationSchema</td></tr>
-<tr><td>Name: Image Services<br/>ID: esri_browseDialogFilters_imageServices_portalonly</td></tr>
+<tr><td>Name: Web Imagery Layers<br/>ID: esri_browseDialogFilters_imageServices_portalonly</td></tr>
+<tr><td>ID: esri_browseDialogFilters_indexableContainer</td></tr>
 <tr><td>Name: Inspection Schema (Feature Classes, JSON)<br/>ID: esri_browseDialogFilters_inspectionSchema</td></tr>
 <tr><td>Name: Notebook (IPYNB)<br/>ID: esri_browseDialogFilters_ipynb_file</td></tr>
 <tr><td>Name: Notebook (IPYNB)<br/>ID: esri_browseDialogFilters_ipynb_localAndOnline</td></tr>
@@ -224,6 +228,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Data model design<br/>ID: esri_browseDialogFilters_knowledgeGraphDmDesign</td></tr>
 <tr><td>Name: Filtered find paths configuration<br/>ID: esri_browseDialogFilters_knowledgeGraphFfpcfg</td></tr>
 <tr><td>Name: Saved Query<br/>ID: esri_browseDialogFilters_knowledgeGraphInvestigation</td></tr>
+<tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphItem</td></tr>
 <tr><td>Name: Data Loading Configuration<br/>ID: esri_browseDialogFilters_knowledgeGraphLdcfg</td></tr>
 <tr><td>Name: Investigation<br/>ID: esri_browseDialogFilters_knowledgeGraphSelectInvestigation</td></tr>
 <tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphServiceItem</td></tr>
@@ -337,6 +342,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Raster Functions<br/>ID: esri_browseDialogFilters_RFT</td></tr>
 <tr><td>Name: ASCII Remap Files (RMP)<br/>ID: esri_browseDialogFilters_rmp_file</td></tr>
 <tr><td>Name: Topology Rule Sets (RUL)<br/>ID: esri_browseDialogFilters_rul_file</td></tr>
+<tr><td>Name: S-101 Cells (000)<br/>ID: esri_browseDialogFilters_S101_files</td></tr>
 <tr><td>Name: Spatial Analyst Comparison Models<br/>ID: esri_browseDialogFilters_saCompareModels</td></tr>
 <tr><td>Name: Spatial Analyst Model Containers<br/>ID: esri_browseDialogFilters_saModelContainers</td></tr>
 <tr><td>Name: Spatial Analyst Models<br/>ID: esri_browseDialogFilters_saModels</td></tr>
@@ -379,6 +385,9 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Imagery Layers and Services<br/>ID: esri_browseDialogFilters_services_image</td></tr>
 <tr><td>Name: Indoor Positioning Data Service<br/>ID: esri_browseDialogFilters_services_indoor_positioning</td></tr>
 <tr><td>Name: Map Dynamic Layers and Services<br/>ID: esri_browseDialogFilters_services_map</td></tr>
+<tr><td>ID: esri_browseDialogFilters_services_map_image_imagery</td></tr>
+<tr><td>ID: esri_browseDialogFilters_services_map_image_imagery_admin</td></tr>
+<tr><td>Name: Map Image Layers / Web Imagery Layers<br/>ID: esri_browseDialogFilters_services_map_image_imagery_all</td></tr>
 <tr><td>Name: Map Image Layers<br/>ID: esri_browseDialogFilters_services_mapimage</td></tr>
 <tr><td>Name: Map Image Layers<br/>ID: esri_browseDialogFilters_services_mapimage_nosublayer</td></tr>
 <tr><td>Name: Network Services<br/>ID: esri_browseDialogFilters_services_network</td></tr>

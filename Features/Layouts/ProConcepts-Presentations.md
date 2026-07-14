@@ -1,14 +1,14 @@
 The Presentations functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Presentations namespace in the ArcGIS.Desktop.Layouts assembly. This assembly provides classes and members that support managing presentations, presentation pages and working with the presentation views. This includes creating new presentations and pages, modifying existing presentations, and presentation view control and navigation.
 
  * ArcGIS.Desktop.Presentations namespace in the ArcGIS.Desktop.Layouts.dll
-```
+```text
 Language:      C#
 Subject:       Presentations
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -34,10 +34,10 @@ Visual Studio: 2022
 
 ## Presentation class
 
-The [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32049.html) class provides access to basic presentation properties, presentation pages, and export methods. Presentations are stored within projects as presentation items (visible in the Catalog pane) and a project can contain many presentations. Existing presentation appear in the Catalog pane as individual project items, or as open (presentation) views. There can be one view open for a single presentation. 
+The [Presentation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32049.html) class provides access to basic presentation properties, presentation pages, and export methods. Presentations are stored within projects as presentation items (visible in the Catalog pane) and a project can contain many presentations. Existing presentation appear in the Catalog pane as individual project items, or as open (presentation) views. There can be one view open for a single presentation. 
 
 ### Reference an existing presentation 
-There are two ways to reference an existing presentation in a project:  First, reference a presentation associated with an active presentation view, assuming there is one open and active in the application. The presentation is accessible off the PresentationView's [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32234.html) property (eg `PresentationView.Active.Presentation`). If there is no active presentation view then "PresentationView.Active" will be null.
+There are two ways to reference an existing presentation in a project:  First, reference a presentation associated with an active presentation view, assuming there is one open and active in the application. The presentation is accessible off the PresentationView's [Presentation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32234.html) property (eg `PresentationView.Active.Presentation`). If there is no active presentation view then "PresentationView.Active" will be null.
 
 ```C#
 //Reference a presentation associated with an active presentation view
@@ -48,7 +48,7 @@ if (activePresentationView != null)
 }
 ```
 
-Second, presentation can be accessed via their associated [PresentationProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32193.html), located in the Catalog pane. Use [PresentationProjectItem.GetPresentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32195.html) to return the underlying Presentation. To activate the presentation (i.e. open a presentation view), call `ProApp.Panes.CreatePresentation PaneAsync(presentation);`. This is also covered in the [Activate a Presentation  View](#activate-a-presentation-view) sub-section.
+Second, presentation can be accessed via their associated [PresentationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32193.html), located in the Catalog pane. Use [PresentationProjectItem.GetPresentation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32195.html) to return the underlying Presentation. To activate the presentation (i.e. open a presentation view), call `ProApp.Panes.CreatePresentation PaneAsync(presentation);`. This is also covered in the [Activate a Presentation  View](#activate-a-presentation-view) sub-section.
 
 ```C#
 //Reference a presentation associated with a presentation project item
@@ -64,7 +64,7 @@ if (presentationItem!= null){
 
 ### Create a New Presentation
 
-Presentations are created programmatically via the various [PresentationFactory.Instance.CreatePresentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32115.html) method overloads. When a presentation is created a presentation project item is added to the Contents pane but it is not automatically opened in a new presentation view. There are two overloads:
+Presentations are created programmatically via the various [PresentationFactory.Instance.CreatePresentation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32115.html) method overloads. When a presentation is created a presentation project item is added to the Contents pane but it is not automatically opened in a new presentation view. There are two overloads:
 ```C#
 QueuedTask.Run(() =>
 {
@@ -78,13 +78,13 @@ QueuedTask.Run(() =>
 ```
 
 ## Presentation View class
-[Presentation views](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32228.html) are the primary interface used to display, navigate, select, and edit presentation pages. The presentation being visualized in the view is accessed via the view's [Presentation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32261.html) property (e.g. PresentationView.Active.Presentation). The page that is being displayed in a presentation view is accessed through [ActivePage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32257.html) property. Note that:
+[Presentation views](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32228.html) are the primary interface used to display, navigate, select, and edit presentation pages. The presentation being visualized in the view is accessed via the view's [Presentation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32261.html) property (e.g. PresentationView.Active.Presentation). The page that is being displayed in a presentation view is accessed through [ActivePage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32257.html) property. Note that:
 * A presentation can only have one view in ArcGIS Pro.
 * A presentation view may be open but may not be active.
 * The active view is not necessarily a presentation view.
 
 ### Activate a Presentation View
-Assuming a presentation view is open, but not active, iterate through the pane collection on the [FrameWorkApplication](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10134.html) class, isolate the presentation pane of interest, and then active it. To open a new view (either for an existing presentation or a newly created presentation ) call [FrameWorkApplication.Panes.CreatePresentationPaneAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32046.html) method. Pane activation must be called on the UI thread:
+Assuming a presentation view is open, but not active, iterate through the pane collection on the [FrameWorkApplication](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10134.html) class, isolate the presentation pane of interest, and then active it. To open a new view (either for an existing presentation or a newly created presentation ) call [FrameWorkApplication.Panes.CreatePresentationPaneAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32046.html) method. Pane activation must be called on the UI thread:
 
 ```C#
 //Assume we want to open a view for a particular presentation or activate a view if one is already open
@@ -121,7 +121,7 @@ if (presentationItem != null)
 
 
 ## Presentation Page
-When you add a new presentation to a project, the presentation view opens empty and the Contents pane does not contain any pages. To create a presentation page, either use [PresentationPageFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32180.html) or various [add page](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32050.html) methods from an existing presentation. A presentation page cannot exist without an associated presentation in Pro. The page collection can be accessed via presentation's [GetAllPages](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32068.html), and a single page can be retrieved via [GetPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32073.html) method using the page index. 
+When you add a new presentation to a project, the presentation view opens empty and the Contents pane does not contain any pages. To create a presentation page, either use [PresentationPageFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32180.html) or various [add page](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32050.html) methods from an existing presentation. A presentation page cannot exist without an associated presentation in Pro. The page collection can be accessed via presentation's [GetAllPages](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32068.html), and a single page can be retrieved via [GetPage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32073.html) method using the page index. 
 Examples below:
 ```C#
 var presentation = PresentationView.Active.Presentation;
@@ -133,10 +133,10 @@ QueuedTask.Run(()=> {
 });
 ```
 ### Presentation Page Type
-There are four types of presentation pages in Pro: Map, Blank, Image, or Video. A blank page is represented by PresesntationPage class, and there are three subclasses of PresesntationPage: [ImagePresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32027.html), [VideoPresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32027.html), [MapPresentationPage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32033.html). The page type can be retrieved using a page's [PageType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32176.html) property.
+There are four types of presentation pages in Pro: Map, Blank, Image, or Video. A blank page is represented by PresesntationPage class, and there are three subclasses of PresesntationPage: [ImagePresentationPage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32027.html), [VideoPresentationPage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32027.html), [MapPresentationPage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32033.html). The page type can be retrieved using a page's [PageType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32176.html) property.
 
 #### Blank Page
-A blank page has empty background. You can create a blank page with predefined template by using [BlankPageTemplateType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32248.html). 
+A blank page has empty background. You can create a blank page with predefined template by using [BlankPageTemplateType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32248.html). 
 ```C#
 var presentation = PresentationView.Active.Presentation;
 //Must be on QueuedTask
@@ -147,7 +147,7 @@ QueuedTask.Run(()=> {
 ```
 
 #### Image Page
-An Image presentation page uses a image as background. A imageURI must be specified when create a new image page. The image source can be updated via a image page's [SetImageSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32028.html) method.
+An Image presentation page uses a image as background. A imageURI must be specified when create a new image page. The image source can be updated via a image page's [SetImageSource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32028.html) method.
 
 ```C#
 var presentation = PresentationView.Active.Presentation;
@@ -161,8 +161,8 @@ QueuedTask.Run(()=> {
 });
 ```
 #### Video Page
-Video pages use a video file as the page background. Supported video files supported are AVI, MP4, MPEG, and GIF. Similar to image page, a video source file needs to be specified when you create a new video presentation page and the video source is updated by [SetVideoSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32241.html) method. You can access the full duration of the source video by video page's [FullLength](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32244.html) property. The portion of the video you want to appear can be set by editing the start and end times of the video via [SetStartTime](https://prod.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32240.html) and 
-[SetEndTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32239.html) methods.
+Video pages use a video file as the page background. Supported video files supported are AVI, MP4, MPEG, and GIF. Similar to image page, a video source file needs to be specified when you create a new video presentation page and the video source is updated by [SetVideoSource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32241.html) method. You can access the full duration of the source video by video page's [FullLength](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32244.html) property. The portion of the video you want to appear can be set by editing the start and end times of the video via [SetStartTime](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32240.html) and 
+[SetEndTime](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32239.html) methods.
 
 ```C#
 var presentation = PresentationView.Active.Presentation;
@@ -182,7 +182,7 @@ videoPage.SetEndTime(10.0);
 ```
 
 #### Map Page
-Map pages are made from any map or scene in the project. A map page can be created based on a [map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32058.html), a [map view](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32057.html) or a [bookmark](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32059.html). The map source can be accessed via map page's [MapURI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32049.html) property. This source can also be updated using [SetMapSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32046.html) method. 
+Map pages are made from any map or scene in the project. A map page can be created based on a [map](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32058.html), a [map view](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32057.html) or a [bookmark](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32059.html). The map source can be accessed via map page's [MapURI](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32049.html) property. This source can also be updated using [SetMapSource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32046.html) method. 
 
 ```C#
 var presentation = PresentationView.Active.Presentation;
@@ -202,7 +202,7 @@ QueuedTask.Run(()=> {
    
 });
 ```
-The map extent shown on a map page can be changed via [SetCamera](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32038.html) method. 
+The map extent shown on a map page can be changed via [SetCamera](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32038.html) method. 
 
 Example: Change map page camera settings
 ```C#
@@ -282,7 +282,7 @@ The "basic" presentation page properties are:
 * IsAutomaticAdvancement - `page.IsAutomaticAdvancement, page.SetAutomaticAdvancement(true)`
 
 #### Presentation page design
-With the Presentations SDK, it is possible to designate the appearance of a page via various settings such as [BackgroundColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32173.html), [Margin](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32178.html) and [Transition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32181.html). 
+With the Presentations SDK, it is possible to designate the appearance of a page via various settings such as [BackgroundColor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32173.html), [Margin](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32178.html) and [Transition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32181.html). 
 
 Example: 
 ```C#
@@ -311,14 +311,14 @@ QueuedTask.Run(() =>
 
 ## Elements in presentations
 ### Create elements on a presentation page
-To create presentation page content, the [PresentationElementFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32094.html) is used. It provides a series of different macros for creating graphic element content (including point, line, and polygon, pictures, arrows and text elements) in a presentation. The elementContainer parameter on the various PresentationElementFactory methods identifies the presentation page or a group element associated with a presentation page within which a particular element will be created. The PresentationElementFactory.Instance provides the following methods for element creation:
-* [CreateArrowGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32096.html): Creates an arrow graphic based on the provided geometry and arrow info.
-* [CreatePictureGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32103.html): Creates a picture graphic element based on the input geometry and symbol. 
-* [CreatePredefinedShapeGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32104.html): create predefined shapes using the [PredefinedShape](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76528.html) enum. 
-* [CreateTextGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32107.html): Creates a text graphic based on the input geometry, symbol, text, etc.
+To create presentation page content, the [PresentationElementFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32094.html) is used. It provides a series of different macros for creating graphic element content (including point, line, and polygon, pictures, arrows and text elements) in a presentation. The elementContainer parameter on the various PresentationElementFactory methods identifies the presentation page or a group element associated with a presentation page within which a particular element will be created. The PresentationElementFactory.Instance provides the following methods for element creation:
+* [CreateArrowGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32096.html): Creates an arrow graphic based on the provided geometry and arrow info.
+* [CreatePictureGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32103.html): Creates a picture graphic element based on the input geometry and symbol. 
+* [CreatePredefinedShapeGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32104.html): create predefined shapes using the [PredefinedShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76528.html) enum. 
+* [CreateTextGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32107.html): Creates a text graphic based on the input geometry, symbol, text, etc.
 
 
-Elements can also be created directly within an existing group element. You also have the ability to create new group elements as well via [CreateGroupElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32102.html), either at the root level of the presentation page or within another group element. Passing a reference to the presentation page as the container will create the group at the root level of the page, whereas passing in a group element will create the group element at the root level of the referenced group element.
+Elements can also be created directly within an existing group element. You also have the ability to create new group elements as well via [CreateGroupElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32102.html), either at the root level of the presentation page or within another group element. Passing a reference to the presentation page as the container will create the group at the root level of the page, whereas passing in a group element will create the group element at the root level of the referenced group element.
 
 Example:
 ```c#
@@ -361,9 +361,9 @@ QueuedTask.Run(() =>
 
 ### Element selection and navigation
 
-To find element content from a presentation, use either the [FindElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32147.html) or [FindElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32148.html) with the element names. Element names are unique within a presentation, so only the element, or element(s) in the case of FindElement_s_, with the matching name will be returned. The entire element hierarchy of the presentation is traversed to find the relevant element (or elements). 
+To find element content from a presentation, use either the [FindElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32147.html) or [FindElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32148.html) with the element names. Element names are unique within a presentation, so only the element, or element(s) in the case of FindElement_s_, with the matching name will be returned. The entire element hierarchy of the presentation is traversed to find the relevant element (or elements). 
 
-To retrieve elements, use either [GetElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32150.html) or [GetFlattenedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32151.html). GetElements() returns only the elements that are the immediate children of the container and element hierarchy is preserved. GetElementsAsFlattenedList(), on the other hand, recurses all nested groups to "flatten" the element hierarchy. It returns all elements from all nested groups as a single, flattened list. Hierarchy is not preserved. Note: just because an add-in uses GetElements or GetElementsAsFlattenedList over FindElement(s) doesnt mean that the retrieved list cannot be further refined. Addins can use LINQ on any of the returned element collections to further filter their content.
+To retrieve elements, use either [GetElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32150.html) or [GetFlattenedElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32151.html). GetElements() returns only the elements that are the immediate children of the container and element hierarchy is preserved. GetElementsAsFlattenedList(), on the other hand, recurses all nested groups to "flatten" the element hierarchy. It returns all elements from all nested groups as a single, flattened list. Hierarchy is not preserved. Note: just because an add-in uses GetElements or GetElementsAsFlattenedList over FindElement(s) doesnt mean that the retrieved list cannot be further refined. Addins can use LINQ on any of the returned element collections to further filter their content.
 
 ```c#
 // reference current active page
@@ -388,11 +388,11 @@ QueuedTask.Run(() => {
 ```
 
 Element selection is accomplished by calling either SelectElement or SelectElement_s_ with the element or collection of elements to be selected. Elements will be selected regardless of their level within the given presentation page. SelectElement(s) can be called either on the presentation page or the presentation view. The PresentationPage and PresentationView class have several methods for managing presentation element selection: 
-* [GetSelectedElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32152.html)
-* [SelectElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32154.html)
-* [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32155.html)
-* [UnSelectElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32172.html)
-* [UnSelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32173.html)
+* [GetSelectedElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32152.html)
+* [SelectElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32154.html)
+* [SelectElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32155.html)
+* [UnSelectElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32172.html)
+* [UnSelectElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32173.html)
 
 ```c#
 // reference current active presentation view
@@ -428,7 +428,7 @@ QueuedTask.Run(() => {
 
 
 ## Presentation events
-The ArcGIS.Desktop.Presentations.Events namespace offers various selection and update events for presentation, presentation view and presentation pages. The namespaces provides events detection associated with context changes (add pages, remove pages, activation, deactivation, etc). For presentation changes (e.g. add/remove/move pages), refer to [PresentationEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32317.html) and [PresentationEventHint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32355.html) specifies the type of presentation event hits. For UI context changes associated with presentations use [PresentationViewEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32342.html) and [PresentationViewEventHint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32357.html). For presentation page state changes (e.g. property or source changed), use [PresentationPageEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32330.html) and [PresentationPageEventHint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32356.html). 
+The ArcGIS.Desktop.Presentations.Events namespace offers various selection and update events for presentation, presentation view and presentation pages. The namespaces provides events detection associated with context changes (add pages, remove pages, activation, deactivation, etc). For presentation changes (e.g. add/remove/move pages), refer to [PresentationEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32317.html) and [PresentationEventHint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32355.html) specifies the type of presentation event hits. For UI context changes associated with presentations use [PresentationViewEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32342.html) and [PresentationViewEventHint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32357.html). For presentation page state changes (e.g. property or source changed), use [PresentationPageEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32330.html) and [PresentationPageEventHint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32356.html). 
 
 Example
 ```C#
@@ -490,9 +490,9 @@ Example
 ```
 
 ## Export a presentation
-A presentation can be exported to PDF, video and image series using [Presentation.Export](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32094.html) function. The function requires two arguments:
-* [ExportFormat](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11573.html) to specify an export format.
-* [PresentationExportOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32133.html) to define export options such as page numbering.
+A presentation can be exported to PDF, video and image series using [Presentation.Export](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32094.html) function. The function requires two arguments:
+* [ExportFormat](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11573.html) to specify an export format.
+* [PresentationExportOptions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32133.html) to define export options such as page numbering.
 
 Example 
 ```C#

@@ -8,14 +8,14 @@ This concept document is **not**, however, a multi-threaded or asynchronous prog
 -->
 ただし、このコンセプト ドキュメントは、マルチスレッドまたは非同期プログラミングのイントロダクションやチュートリアルではありません。これは、ArcGIS Pro API とアドインでの使用に焦点を当てています。  [非同期プログラミング](https://docs.microsoft.com/en-us/dotnet/standard/async) および関連トピックに関する一般的な情報については、オンラインで入手可能なチュートリアルと入門書を読むことをお勧めします。
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025  
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026  
+ArcGIS Pro:    3.7
+Visual Studio: 2026
  ```
 
 ********
@@ -90,10 +90,10 @@ ArcGIS Pro is an asynchronous application. ArcGIS Pro leverages asynchronicity f
 ArcGIS Pro は非同期アプリケーションです。 ArcGIS Pro は多くの理由で非同期性を利用しますが、アドイン開発者にとって非同期 API の主な目的は、ArcGIS Pro の UI の応答性を維持しながらアドインが "作業" を行えるようにすることです。ここでの "応答性" とは、バックグラウンドで処理が行われている間に UI がコンテンツを描画したり更新したりできることを意味します。一方 ArcMap では、長時間の処理中に UI が "フリーズ" し、応答性が低下することがあります。非同期 API の主な目的は、アドイン開発者に並列性や並行性&#42; を提供することではありません。後述するように、API を介した ArcGIS Pro のプライマリ ワーカー スレッドを使用すると、(アドインまたは Pro コードからの) すべての送信されたバックグラウンド操作をキューに入れて、それらが順次実行されるようにすることで、同時実行を防げます。これについては、以下のセクションで詳しく説明します。
 
 <!--
->&#42;Support for concurrent background operations was introduced at **2.6** with [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html)
+>&#42;Support for concurrent background operations was introduced at **2.6** with [BackgroundTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29050.html)
 <br/>
 -->
->&#42;バージョン **2.6** で [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html) を使用したバックグラウンドでの同時処理をサポートしました。
+>&#42;バージョン **2.6** で [BackgroundTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29050.html) を使用したバックグラウンドでの同時処理をサポートしました。
 
 <!--
 ## Threads in ArcGIS Pro
@@ -101,9 +101,9 @@ ArcGIS Pro は非同期アプリケーションです。 ArcGIS Pro は多くの
 ## ArcGIS Pro のスレッド
 
 <!--
-Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) was introduced for use by add-in developers called [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-6.0) class, they have some important differences described below:
+Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) was introduced for use by add-in developers called [BackgroundTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29050.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-6.0) class, they have some important differences described below:
 -->
-通常、ArcGIS Pro のアドイン開発者は、2 つのスレッドにのみ対応する必要があります。UI スレッドと、"[QueuedTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10992.html)" を介してアクセスされる、アプリケーションが提供する特殊なワーカー スレッドの 2 つです。ただし、バージョン 2.6 では、[BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html) と呼ばれる、アドイン開発者が使用するための 3 つ目のバックグラウンド スレッド (実際にはバックグラウンド スレッド _プール_) へのアクセスが導入されました。QueuedTask とBackgroundTask はどちらも Microsoft の .NET タスク並列ライブラリ **_TPL_** と、タスク非同期パターン **_TAP_** と呼ばれるプログラミング パターンを使用します。QueuedTask と BackgroundTask は [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-6.0) クラスをモデルにしていますが、以下のようないくつかの重要な違いがあります:
+通常、ArcGIS Pro のアドイン開発者は、2 つのスレッドにのみ対応する必要があります。UI スレッドと、"[QueuedTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10992.html)" を介してアクセスされる、アプリケーションが提供する特殊なワーカー スレッドの 2 つです。ただし、バージョン 2.6 では、[BackgroundTask](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29050.html) と呼ばれる、アドイン開発者が使用するための 3 つ目のバックグラウンド スレッド (実際にはバックグラウンド スレッド _プール_) へのアクセスが導入されました。QueuedTask とBackgroundTask はどちらも Microsoft の .NET タスク並列ライブラリ **_TPL_** と、タスク非同期パターン **_TAP_** と呼ばれるプログラミング パターンを使用します。QueuedTask と BackgroundTask は [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-6.0) クラスをモデルにしていますが、以下のようないくつかの重要な違いがあります:
 
 <!--
  * QueuedTask and BackgroundTask make use of [single-threaded apartments](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) which are compatible for use with COM components and components that have thread affinity&#42;.
@@ -111,13 +111,13 @@ Generally speaking, add-in developers in Pro only need to contend with two threa
  * QueuedTask operations are queued and performed in a FIFO sequence to prevent logical conflicts. This ensures the proper ordering of calls, reduces the risk of conflicts, and allows the maintenance of a consistent application state. As separate operations on the QueuedTask do not execute in parallel, it lowers the difficulty of authoring Tasks as compared to using the Microsoft `System.Threading.Tasks.Task` (and, Pro's BackgroundTask).
 
 
->&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) of type `TaskPriority.single`.
+>&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29020.html) of type `TaskPriority.single`.
 -->
  * QueuedTask と BackgroundTask は、COM コンポーネントおよびスレッド アフィニティーを持つコンポーネントとの使用に互換性のある [シングル-スレッド アパートメント](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) を使用しています&#42;。
  * QueuedTask と BackgroundTask は、Microsoft の _Task_ スレッド プールではなく、ArcGIS Pro のマネージド スレッド プール上で操作を実行します。
  * QueuedTask の処理は、論理的な競合を防ぐためにキューに入り FIFO シーケンスで実行されます。これにより、呼び出しの適切な順序が保証され、競合のリスクが軽減し、一貫したアプリケーションの状態を維持できます。QueuedTask 上の別々の処理は並列に実行されないため、Microsoft の "System.Threading.Tasks.Task" (および ArcGIS Pro の BackgroundTask) を使用する場合と比較して、タスク作成の難易度が軽減されます。
 
->&#42;BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、"TaskPriority.single" 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) を使用してスレッド アフィニティーを提供できます。
+>&#42;BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、"TaskPriority.single" 型の [TaskPriority](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29020.html) を使用してスレッド アフィニティーを提供できます。
 
 
 ### QueuedTask
@@ -403,9 +403,9 @@ Use of Progressors and _Cancelable_Progressors are covered in detail within [Pro
 プログレッサとキャンセラブル プログレッサの使用については、[ProConcepts-Framework, Progress and Cancellation](ProConcepts-Framework#progress-and-cancellation) で詳しく説明しています。このセクションでは、主に CancellationTokenSource と CancellationToken の使用について説明し、その資料を補完します。
 
 <!--
-Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately.
+Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately.
 -->
-注記: Progressor パラメーターを必要とする非同期メソッドで進捗状況を表示しない、またはキャンセルしない場合のデフォルトは、組み込みの静的な [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10977.html)(または CancelableProgressor.None) を使用します。また、プログレッサ ダイアログが Visual Studio デバッガーの UI スレッドに干渉するのを防ぐために (その逆も同様に)、デバッガーで実行している際はプログレッサの表示が抑制されます。プログレッサの表示は、ProgressorSource [コンストラクタ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10989.html) をオーバーロードし `delayedShow` パラメーターを扱うことで制御できます。"delayedShow = **true**" を設定すると、タスクが早く完了した場合にダイアログの表示を遅らせることができます。"delayedShow = **false**" (デフォルト) を設定すると、遅延がなく、ダイアログがすぐに表示されます。
+注記: Progressor パラメーターを必要とする非同期メソッドで進捗状況を表示しない、またはキャンセルしない場合のデフォルトは、組み込みの静的な [Progressor.None](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10977.html)(または CancelableProgressor.None) を使用します。また、プログレッサ ダイアログが Visual Studio デバッガーの UI スレッドに干渉するのを防ぐために (その逆も同様に)、デバッガーで実行している際はプログレッサの表示が抑制されます。プログレッサの表示は、ProgressorSource [コンストラクタ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10989.html) をオーバーロードし `delayedShow` パラメーターを扱うことで制御できます。"delayedShow = **true**" を設定すると、タスクが早く完了した場合にダイアログの表示を遅らせることができます。"delayedShow = **false**" (デフォルト) を設定すると、遅延がなく、ダイアログがすぐに表示されます。
 
 <!--
 **CancellationTokenSource and CancellationToken**  
@@ -948,9 +948,9 @@ We may want to add a thread check to our synchronous function, as it is scoped p
 
 
 <!--
-The QueuedTask provides two static properties add-ins can use to check the thread the code is currently executing on: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) and [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) to determine if we are on the UI or MCT respectively. Either will work for our purposes. If we are not on the MCT we will throw a CalledOnWrongThreadException making the thread affinity requirements of our method clear to other developers. Usually, the thread check goes first:
+The QueuedTask provides two static properties add-ins can use to check the thread the code is currently executing on: [QueuedTask.OnGUI](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14880.html) and [QueuedTask.OnWorker](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11011.html) to determine if we are on the UI or MCT respectively. Either will work for our purposes. If we are not on the MCT we will throw a CalledOnWrongThreadException making the thread affinity requirements of our method clear to other developers. Usually, the thread check goes first:
 -->
-QueuedTask には、コードが現在実行されているスレッドをチェックするためにアドインが使用できる 2 つの静的プロパティがあります: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) と [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) で、それぞれ UI と MCT のどちらにいるかを判断します。今回の目的ではどちらでも構いません。MCT 上にいない場合は、CalledOnWrongThreadException をスローして、他の開発者にこのメソッドのスレッド アフィニティー要件を明らかにします。通常、スレッド チェックは最初に行います:
+QueuedTask には、コードが現在実行されているスレッドをチェックするためにアドインが使用できる 2 つの静的プロパティがあります: [QueuedTask.OnGUI](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14880.html) と [QueuedTask.OnWorker](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11011.html) で、それぞれ UI と MCT のどちらにいるかを判断します。今回の目的ではどちらでも構いません。MCT 上にいない場合は、CalledOnWrongThreadException をスローして、他の開発者にこのメソッドのスレッド アフィニティー要件を明らかにします。通常、スレッド チェックは最初に行います:
 
 ```cs
 
@@ -1036,9 +1036,9 @@ The completed logic looks like this*:
 ```
 
 <!--
->&#42;For simply communicating "progress" to the user, the [progressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10970.html) classes provide a pure callback mechanism to update progress at nominal frequencies.
+>&#42;For simply communicating "progress" to the user, the [progressor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10970.html) classes provide a pure callback mechanism to update progress at nominal frequencies.
 -->
->&#42;"進行状況" をユーザーにシンプルに伝達するために、[progressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10970.html) クラスは、公称周波数で進行状況を更新するための純粋なコールバック メカニズムを提供します。
+>&#42;"進行状況" をユーザーにシンプルに伝達するために、[progressor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10970.html) クラスは、公称周波数で進行状況を更新するための純粋なコールバック メカニズムを提供します。
 
 <!--
 Notice this example is using BeginInvoke (asynchronous) and is *not* awaiting it. The syntax for using BeginInvoke can be somewhat intimidating. The main issue is that, typically, if we want to use the overload that excepts just the anonymous delegate (i.e. our "() => ... " lambda) we have to provide an explicit cast of the lambda to type "Action" otherwise the code will not compile. The cast looks like this: `(Action)(...lambda goes here...)` which leads to the final syntax of `(Action)(() => UpdateProgress(...))`. 
@@ -1145,9 +1145,9 @@ A BackgroundTask is significantly different from a QueuedTask. Whereas QueuedTas
 BackgroundTask は QueuedTask とは大きく異なります。QueuedTask は操作を 単一のスレッド (MCT) にキューを追加し、送信された操作を FIFO 順に実行しますが、BackgroundTask は、ArcGIS Pro のバックグラウンド スレッド プールで使用可能なスレッドを使用して、送信された操作を **同時に** 実行します。同時に実行されるバックグラウンド タスク間で共有されるアドインの状態は、破損を防ぐために、適切なロック、ミューテックスなどで保護する必要があります。バックグラウンド操作が行われている間、ユーザーは自由に現在のプロジェクトをアンロードしたり、アクティブなビューを変更したり、アプリケーションに変更を加えたりすることができます。バックグラウンド操作は、そのような場合にも対応できるように堅牢である必要があります。ネストされた BackgroundTask は、もしそのようなことがあったとしても、**インライン化されません**。これを、ネストされた QueuedTasks が (単一のスレッドに) インライン化され、同期関数であるかのように実行される QueuedTask と比較してください。
 
 <!--
-Although BackgroundTask is not really intended for use with objects that have thread affinity, thread affinity can be provided by using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) of type `TaskPriority.single` when invoking the lambda in BackgroundTask.Run to executes Tasks on a consistent thread:
+Although BackgroundTask is not really intended for use with objects that have thread affinity, thread affinity can be provided by using a [TaskPriority](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28935.html) of type `TaskPriority.single` when invoking the lambda in BackgroundTask.Run to executes Tasks on a consistent thread:
 -->
-BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、BackgroundTask.Run でラムダを呼び出す際に `TaskPriority.single` 型の [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) を使用することで、スレッド アフィニティーを提供し、一貫したスレッドでタスクを実行できます:
+BackgroundTask は、スレッド アフィニティーを持つオブジェクトでの使用を想定していませんが、BackgroundTask.Run でラムダを呼び出す際に `TaskPriority.single` 型の [TaskPriority](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28935.html) を使用することで、スレッド アフィニティーを提供し、一貫したスレッドでタスクを実行できます:
 
 ```cs
 

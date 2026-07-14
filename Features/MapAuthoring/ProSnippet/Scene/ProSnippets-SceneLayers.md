@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               SceneLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -32,7 +32,7 @@ Visual Studio:         2022
   }
 ```
 
-# Building Discipline Scene Layer
+## Building Discipline Scene Layer
 
 ### Get BuildingDisciplineSceneLayer Discipline
 ```csharp
@@ -72,7 +72,7 @@ var bldgLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<BuildingSce
   }
 ```
 
-# Building Scene Layer
+## Building Scene Layer
 
 ### Name of BuildingSceneLayer
 ```csharp
@@ -234,7 +234,7 @@ var filterDefinition = bsl.GetFilter(filterID);
   }
 ```
 
-# FeatureSceneLayer Editing
+## FeatureSceneLayer Editing
 
 ### Determine if a FeatureSceneLayer supports editing
 ```csharp
@@ -313,7 +313,7 @@ if (!featSceneLayer.HasAssociatedFeatureService ||
   }
 ```
 
-# FeatureSceneLayer
+## FeatureSceneLayer
 
 ### Name of FeatureSceneLayer
 ```csharp
@@ -550,7 +550,7 @@ var sname = featSceneLayer.Name;
 }
 ```
 
-# PointCloudSceneLayer
+## PointCloudSceneLayer
 
 ### Name of PointCloudSceneLayer
 ```csharp
@@ -587,7 +587,7 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     var dict = pointCloudSceneLayer.GetAvailableClassCodesAndLabels();
 
     //Filter out low noise and unclassified (7 and 1 respectively)
-    //consult https://pro.arcgis.com/en/pro-app/help/data/las-dataset/storing-lidar-data.htm
+    //consult https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.htm
     var filterDef = new PointCloudFilterDefinition()
     {
       ClassCodes = dict.Keys.Where(c => c != 7 && c != 1).ToList(),
@@ -763,7 +763,7 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
   }
 ```
 
-# PointCloudSceneLayer Extended Properties
+## PointCloudSceneLayer Extended Properties
 
 ### Edit Color Modulation
 ```csharp

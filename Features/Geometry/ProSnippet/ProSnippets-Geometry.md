@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# SpatialReference
+## SpatialReference
 
 ### Construct a SpatialReference - from a well-known ID
 ```csharp
@@ -388,7 +388,7 @@ var cimMapDefinition = MapView.Active.Map.GetDefinition();
   // datum.SpheroidSemiMinorAxis = 6352697.16
 ```
 
-# Coordinate3D
+## Coordinate3D
 
 ### Vector Polar Coordinates
 ```csharp
@@ -543,7 +543,7 @@ Coordinate2D v = new Coordinate2D(0, 1);
   w.SetComponents(3, 4);
 ```
 
-# Builder Properties
+## Builder Properties
 
 ### Builder Properties
 ```csharp
@@ -620,7 +620,7 @@ Coordinate2D v = new Coordinate2D(0, 1);
   hasID = polygonB.HasID;                     // hasID = true
 ```
 
-# MapPoint
+## MapPoint
 
 ### Construct a MapPoint
 ```csharp
@@ -915,7 +915,7 @@ double x = -122.45;
   });
 ```
 
-# Polyline
+## Polyline
 
 ### Construct a Polyline - from an enumeration of MapPoints
 ```csharp
@@ -1287,7 +1287,7 @@ PolylineBuilderEx polylineBuilder = new PolylineBuilderEx(polyline);
   polyline3D = polylineBuilder.ToGeometry();
 ```
 
-# Polygon
+## Polygon
 
 ### Construct a Polygon - from an enumeration of MapPoints
 ```csharp
@@ -1469,7 +1469,7 @@ static void GetExteriorRings(Polygon inputPolygon)
   }
 ```
 
-# Envelope
+## Envelope
 
 ### Construct an Envelope
 ```csharp
@@ -1627,7 +1627,7 @@ Coordinate2D minCoord = new Coordinate2D(1, 3);
   var geomEx = builderEx.ToGeometry();
 ```
 
-# Multipoint
+## Multipoint
 
 ### Construct a Multipoint - from an enumeration of MapPoints
 ```csharp
@@ -1776,7 +1776,7 @@ ReadOnlyPointCollection pointsReadOnly = multipoint.Points;
   IReadOnlyList<Coordinate3D> coords3d = multipoint.Copy3DCoordinatesToList();
 ```
 
-# Line Segment
+## Line Segment
 
 ### Construct a LineSegment using two MapPoints
 ```csharp
@@ -1844,7 +1844,7 @@ MapPoint startPt = MapPointBuilderEx.CreateMapPoint(1.0, 1.0);
   LineSegment segment2 = lbuilderEx.ToSegment() as LineSegment;
 ```
 
-# Cubic Bezier
+## Cubic Bezier
 
 ### Construct a Cubic Bezier - from Coordinates
 ```csharp
@@ -1946,7 +1946,7 @@ MapPoint startPt = MapPointBuilderEx.CreateMapPoint(1.0, 1.0);
 polyline = PolylineBuilderEx.CreatePolyline(bezierSegment);
 ```
 
-# Arc
+## Arc
 
 ### Construct a Circular Arc - using an interior point
 ```csharp
@@ -2170,7 +2170,7 @@ polyline = PolylineBuilderEx.CreatePolyline(bezierSegment);
   //startAngle = arc.StartAngle;
 ```
 
-# GeometryBag
+## GeometryBag
 
 ### Construct GeometryBag
 ```csharp
@@ -2282,7 +2282,7 @@ MapPoint point = MapPointBuilderEx.CreateMapPoint(10, 20);
   // geomBag.PartCount == 6    (point, point, polyline, multipoint, polyline, polygon)
 ```
 
-# Multipatch
+## Multipatch
 
 ### Construct Multipatch via Extrusion of Polygon or Polyline
 ```csharp
@@ -2800,116 +2800,116 @@ if (multipatch.HasMaterials)
   }
 ```
 
-# Multiparts
+## Multiparts
 
 ### Get the individual parts of a multipart feature
 ```csharp
 IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
 {
-    // list holding the part(s) of the input geometry
-    List<Geometry> singleParts = new List<Geometry>();
+  // list holding the part(s) of the input geometry
+  List<Geometry> singleParts = new List<Geometry>();
 
-    // check if the input is a null pointer or if the geometry is empty
-    if (inputGeometry == null || inputGeometry.IsEmpty)
-      return singleParts;
-
-    // based on the type of geometry, take the parts/points and add them individually into a list
-    switch (inputGeometry.GeometryType)
-    {
-      case GeometryType.Envelope:
-        singleParts.Add(inputGeometry.Clone() as Envelope);
-        break;
-      case GeometryType.Multipatch:
-        singleParts.Add(inputGeometry.Clone() as Multipatch);
-        break;
-      case GeometryType.Multipoint:
-        var multiPoint = inputGeometry as Multipoint;
-
-        foreach (var point in multiPoint.Points)
-        {
-          // add each point of collection as a standalone point into the list
-          singleParts.Add(point);
-        }
-        break;
-      case GeometryType.Point:
-        singleParts.Add(inputGeometry.Clone() as MapPoint);
-        break;
-      case GeometryType.Polygon:
-        var polygonNew = inputGeometry as Polygon;
-
-        foreach (var polygonPart in polygonNew.Parts)
-        {
-          // use the PolygonBuilderEx turning the segments into a standalone 
-          // polygon instance
-          singleParts.Add(PolygonBuilderEx.CreatePolygon(polygonPart));
-        }
-        break;
-      case GeometryType.Polyline:
-        var polylineNew = inputGeometry as Polyline;
-
-        foreach (var polylinePart in polyline.Parts)
-        {
-          // use the PolylineBuilderEx turning the segments into a standalone
-          // polyline instance
-          singleParts.Add(PolylineBuilderEx.CreatePolyline(polylinePart));
-        }
-        break;
-      case GeometryType.Unknown:
-        break;
-      default:
-        break;
-    }
+  // check if the input is a null pointer or if the geometry is empty
+  if (inputGeometry == null || inputGeometry.IsEmpty)
     return singleParts;
+
+  // based on the type of geometry, take the parts/points and add them individually into a list
+  switch (inputGeometry.GeometryType)
+  {
+    case GeometryType.Envelope:
+      singleParts.Add(inputGeometry.Clone() as Envelope);
+      break;
+    case GeometryType.Multipatch:
+      singleParts.Add(inputGeometry.Clone() as Multipatch);
+      break;
+    case GeometryType.Multipoint:
+      var multiPoint = inputGeometry as Multipoint;
+
+      foreach (var point in multiPoint.Points)
+      {
+        // add each point of collection as a standalone point into the list
+        singleParts.Add(point);
+      }
+      break;
+    case GeometryType.Point:
+      singleParts.Add(inputGeometry.Clone() as MapPoint);
+      break;
+    case GeometryType.Polygon:
+      var polygonNew = inputGeometry as Polygon;
+
+      foreach (var polygonPart in polygonNew.Parts)
+      {
+        // use the PolygonBuilderEx turning the segments into a standalone 
+        // polygon instance
+        singleParts.Add(PolygonBuilderEx.CreatePolygon(polygonPart));
+      }
+      break;
+    case GeometryType.Polyline:
+      var polylineNew = inputGeometry as Polyline;
+
+      foreach (var polylinePart in polyline.Parts)
+      {
+        // use the PolylineBuilderEx turning the segments into a standalone
+        // polyline instance
+        singleParts.Add(PolylineBuilderEx.CreatePolyline(polylinePart));
+      }
+      break;
+    case GeometryType.Unknown:
+      break;
+    default:
+      break;
   }
+  return singleParts;
+}
 ```
 
 ### Get the outermost rings of a polygon
 ```csharp
 List<Polygon> internalRings = new List<Polygon>();
 
-    // explode the parts of the polygon into a list of individual geometries
-    // see the "Get the individual parts of a multipart feature"
-    // snippet for MultipartToSinglePart
-    var parts = MultipartToSinglePart(polygon); //any polygon
+  // explode the parts of the polygon into a list of individual geometries
+  // see the "Get the individual parts of a multipart feature"
+  // snippet for MultipartToSinglePart
+  var parts = MultipartToSinglePart(polygon); //any polygon
 
-    // get an enumeration of clockwise geometries (area > 0) ordered by the area
-    var clockwiseParts = parts.Where(geom => ((Polygon)geom).Area > 0)
-                          .OrderByDescending(geom => ((Polygon)geom).Area);
+  // get an enumeration of clockwise geometries (area > 0) ordered by the area
+  var clockwiseParts = parts.Where(geom => ((Polygon)geom).Area > 0)
+                        .OrderByDescending(geom => ((Polygon)geom).Area);
 
-    // for each of the exterior rings
-    foreach (var part in clockwiseParts)
+  // for each of the exterior rings
+  foreach (var part in clockwiseParts)
+  {
+    // add the first (the largest) ring into the internal collection
+    if (internalRings.Count == 0)
+      internalRings.Add(part as Polygon);
+
+    // use flag to indicate if current part is within the already selection polygons
+    bool isWithin = false;
+
+    foreach (var item in internalRings)
     {
-      // add the first (the largest) ring into the internal collection
-      if (internalRings.Count == 0)
-        internalRings.Add(part as Polygon);
-
-      // use flag to indicate if current part is within the already selection polygons
-      bool isWithin = false;
-
-      foreach (var item in internalRings)
-      {
-        if (GeometryEngine.Instance.Within(part, item))
-          isWithin = true;
-      }
-
-      // if the current polygon is not within any polygon of the internal collection
-      // then it is disjoint and needs to be added to 
-      if (isWithin == false)
-        internalRings.Add(part as Polygon);
+      if (GeometryEngine.Instance.Within(part, item))
+        isWithin = true;
     }
 
-    PolygonBuilderEx outerRings = new PolygonBuilderEx();
-    // now assemble a new polygon geometry based on the internal polygon collection
-    foreach (var ring in internalRings)
-    {
-      outerRings.AddParts(ring.Parts);
-    }
+    // if the current polygon is not within any polygon of the internal collection
+    // then it is disjoint and needs to be added to 
+    if (isWithin == false)
+      internalRings.Add(part as Polygon);
+  }
 
-    // the final geometry of the outer rings
-    var outerRingsResult =  outerRings.ToGeometry();
+  PolygonBuilderEx outerRings = new PolygonBuilderEx();
+  // now assemble a new polygon geometry based on the internal polygon collection
+  foreach (var ring in internalRings)
+  {
+    outerRings.AddParts(ring.Parts);
+  }
+
+  // the final geometry of the outer rings
+  var outerRingsResult = outerRings.ToGeometry();
 ```
 
-# Retrieve Geometry from Geodatabase
+## Retrieve Geometry from Geodatabase
 
 ### Retrieve Geometry from Geodatabase
 ```csharp
@@ -2962,7 +2962,7 @@ List<Polygon> internalRings = new List<Polygon>();
   });
 ```
 
-# Import, Export Geometries
+## Import, Export Geometries
 
 ### Import and Export Geometries to well-known Text
 ```csharp
@@ -3305,7 +3305,7 @@ MapPoint minPoint = MapPointBuilderEx.CreateMapPoint(1, 1, 1, 1, 3);
   // multipointImport.HasZ= true
 ```
 
-# Transformations
+## Transformations
 
 ### Create Geographic Transformation
 ```csharp
@@ -3581,7 +3581,7 @@ HVDatumTransformation hv1 = HVDatumTransformation.Create(108034);
   });
 ```
 
-# MapPoint GeoCoordinateString
+## MapPoint GeoCoordinateString
 
 ### MapPoint - GeoCoordinateString Conversion
 ```csharp
@@ -3663,7 +3663,7 @@ SpatialReference sr = SpatialReferences.WGS84;
   geoCoordString = point1.ToGeoCoordinateString(ddParam);
 ```
 
-# AngularUnit
+## AngularUnit
 
 ### AngularUnit - Convert between degrees and radians
 ```csharp
@@ -3729,7 +3729,7 @@ try
   // anotherAngularUnit.RadiansPerUnit = 3
 ```
 
-# LinearUnit
+## LinearUnit
 
 ### LinearUnit - Convert between feet and meters
 ```csharp
@@ -3803,7 +3803,7 @@ try
   // anotherLinearUnit.MetersPerUnit = 0.33
 ```
 
-# AreaUnit
+## AreaUnit
 
 ### AreaUnit - Convert between square feet and square meters
 ```csharp

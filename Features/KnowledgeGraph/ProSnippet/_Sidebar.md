@@ -3,9 +3,10 @@
 ### ProSnippets: KnowledgeGraph
 
 
-#### [KnowledgeGraph Datastore](ProSnippets-KnowledgeGraph#knowledgegraph-datastore)
+### [KnowledgeGraph Datastore](ProSnippets-KnowledgeGraph#knowledgegraph-datastore)
 
 * [Opening a Connection to a KnowledgeGraph](ProSnippets-KnowledgeGraph#opening-a-connection-to-a-knowledgegraph)<br>
+* [Opening a Connection to a File KnowledgeGraph](ProSnippets-KnowledgeGraph#opening-a-connection-to-a-file-knowledgegraph)<br>
 * [Getting a Connection from a KnowledgeGraphLayer](ProSnippets-KnowledgeGraph#getting-a-connection-from-a-knowledgegraphlayer)<br>
 * [Retrieving GDB FeatureClasses and Definitions](ProSnippets-KnowledgeGraph#retrieving-gdb-featureclasses-and-definitions)<br>
 * [Retrieving GDB Tables and Definitions](ProSnippets-KnowledgeGraph#retrieving-gdb-tables-and-definitions)<br>
@@ -13,7 +14,7 @@
 * [Transform a set of objectIDs to IDs for an entity](ProSnippets-KnowledgeGraph#transform-a-set-of-objectids-to-ids-for-an-entity)<br>
 * [Transform a set of IDs to objectIDs for an entity](ProSnippets-KnowledgeGraph#transform-a-set-of-ids-to-objectids-for-an-entity)<br>
 
-#### [KnowledgeGraph Graph Data Model](ProSnippets-KnowledgeGraph#knowledgegraph-graph-data-model)
+### [KnowledgeGraph Graph Data Model](ProSnippets-KnowledgeGraph#knowledgegraph-graph-data-model)
 
 * [Retrieving the Data Model](ProSnippets-KnowledgeGraph#retrieving-the-data-model)<br>
 * [Get Data Model Properties](ProSnippets-KnowledgeGraph#get-data-model-properties)<br>
@@ -29,30 +30,43 @@
 * [Get KnowledgeGraph Relationship Types](ProSnippets-KnowledgeGraph#get-knowledgegraph-relationship-types)<br>
 * [Get All KnowledgeGraph Graph Types](ProSnippets-KnowledgeGraph#get-all-knowledgegraph-graph-types)<br>
 
-#### [KnowledgeGraph Investigations](ProSnippets-KnowledgeGraph#knowledgegraph-investigations)
+### [KnowledgeGraph Investigations](ProSnippets-KnowledgeGraph#knowledgegraph-investigations)
 
 * [Create an Investigation](ProSnippets-KnowledgeGraph#create-an-investigation)<br>
 * [Create and open an investigation pane](ProSnippets-KnowledgeGraph#create-and-open-an-investigation-pane)<br>
 * [Open an existing investigation](ProSnippets-KnowledgeGraph#open-an-existing-investigation)<br>
 * [Get the Knowlege Graph Investigation container](ProSnippets-KnowledgeGraph#get-the-knowlege-graph-investigation-container)<br>
 * [Select an investigation in the catalog pane](ProSnippets-KnowledgeGraph#select-an-investigation-in-the-catalog-pane)<br>
+* [Get the panes for an investigation](ProSnippets-KnowledgeGraph#get-the-panes-for-an-investigation)<br>
+* [Get the KnowledgeGraph from a KnowledgeGraphInvestigationProjectItem](ProSnippets-KnowledgeGraph#get-the-knowledgegraph-from-a-knowledgegraphinvestigationprojectitem)<br>
+* [Retrieve Investigation Query Definitions](ProSnippets-KnowledgeGraph#retrieve-investigation-query-definitions)<br>
+* [Add Query Definition](ProSnippets-KnowledgeGraph#add-query-definition)<br>
+* [Update Query Definition](ProSnippets-KnowledgeGraph#update-query-definition)<br>
+* [Rename a Query Definition](ProSnippets-KnowledgeGraph#rename-a-query-definition)<br>
+* [Delete a Query Definition](ProSnippets-KnowledgeGraph#delete-a-query-definition)<br>
+* [Retrieve Investigation Filtered Find Paths Configurations](ProSnippets-KnowledgeGraph#retrieve-investigation-filtered-find-paths-configurations)<br>
+* [Add Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#add-filtered-find-paths-configuration)<br>
+* [Update Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#update-filtered-find-paths-configuration)<br>
+* [Rename a Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#rename-a-filtered-find-paths-configuration)<br>
+* [Delete a Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#delete-a-filtered-find-paths-configuration)<br>
+* [Import a Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#import-a-filtered-find-paths-configuration)<br>
+* [Export a Filtered Find Paths Configuration](ProSnippets-KnowledgeGraph#export-a-filtered-find-paths-configuration)<br>
 
-#### [KnowledgeGraphInvestigationView](ProSnippets-KnowledgeGraph#knowledgegraphinvestigationview)
+### [KnowledgeGraphInvestigationView](ProSnippets-KnowledgeGraph#knowledgegraphinvestigationview)
 
 * [Get the active KnowledgeGraphInvestigationView, KnowledgeGraphInvestigation](ProSnippets-KnowledgeGraph#get-the-active-knowledgegraphinvestigationview-knowledgegraphinvestigation)<br>
 * [Activate an existing investigation view](ProSnippets-KnowledgeGraph#activate-an-existing-investigation-view)<br>
 * [Select entity, relationship types in an investigation view](ProSnippets-KnowledgeGraph#select-entity-relationship-types-in-an-investigation-view)<br>
 * [Select records in an investigation view](ProSnippets-KnowledgeGraph#select-records-in-an-investigation-view)<br>
+* [Clear selected records in an investigation view](ProSnippets-KnowledgeGraph#clear-selected-records-in-an-investigation-view)<br>
 * [Get Selected records and open in a new link chart](ProSnippets-KnowledgeGraph#get-selected-records-and-open-in-a-new-link-chart)<br>
 
-#### [KnowledgeGraphLayer Creation with Maps](ProSnippets-KnowledgeGraph#knowledgegraphlayer-creation-with-maps)
+### [KnowledgeGraphLayer Creation with Maps](ProSnippets-KnowledgeGraph#knowledgegraphlayer-creation-with-maps)
 
 * [Create a KG Layer containing all Entity and Relate types](ProSnippets-KnowledgeGraph#create-a-kg-layer-containing-all-entity-and-relate-types)<br>
 * [Create a KG Layer containing a subset of Entity and Relate types](ProSnippets-KnowledgeGraph#create-a-kg-layer-containing-a-subset-of-entity-and-relate-types)<br>
 * [Using LayerFactory.Instance.CanCreateLayer with KG Create Layer Params](ProSnippets-KnowledgeGraph#using-layerfactoryinstancecancreatelayer-with-kg-create-layer-params)<br>
-
-### [KnowledgeGraph Layer](ProSnippets-KnowledgeGraph#knowledgegraph-layer)
-
+* [ProSnippet Group: KnowledgeGraph Layer](ProSnippets-KnowledgeGraph#prosnippet-group-knowledgegraph-layer)<br>
 * [Get and Set a KG Layer IDSet](ProSnippets-KnowledgeGraph#get-and-set-a-kg-layer-idset)<br>
 * [Is a dataset part of a Knowledge Graph](ProSnippets-KnowledgeGraph#is-a-dataset-part-of-a-knowledge-graph)<br>
 * [Get KG Datastore](ProSnippets-KnowledgeGraph#get-kg-datastore)<br>
@@ -60,7 +74,7 @@
 * [SubLayers of a KnowledgeGraph Layer](ProSnippets-KnowledgeGraph#sublayers-of-a-knowledgegraph-layer)<br>
 * [Create a LinkChart from a subset of an existing LinkChart IDSet](ProSnippets-KnowledgeGraph#create-a-linkchart-from-a-subset-of-an-existing-linkchart-idset)<br>
 
-#### [Graph Query and Text Search](ProSnippets-KnowledgeGraph#graph-query-and-text-search)
+### [Graph Query and Text Search](ProSnippets-KnowledgeGraph#graph-query-and-text-search)
 
 * [Submit a Graph Query](ProSnippets-KnowledgeGraph#submit-a-graph-query)<br>
 * [Submit a Text Search](ProSnippets-KnowledgeGraph#submit-a-text-search)<br>
@@ -70,7 +84,7 @@
 * [Call WaitForRowsAsync With Cancellation](ProSnippets-KnowledgeGraph#call-waitforrowsasync-with-cancellation)<br>
 * [Process a KnowledgeGraphRow Value](ProSnippets-KnowledgeGraph#process-a-knowledgegraphrow-value)<br>
 
-#### [Link Charts](ProSnippets-KnowledgeGraph#link-charts)
+### [Link Charts](ProSnippets-KnowledgeGraph#link-charts)
 
 * [Find link chart project items](ProSnippets-KnowledgeGraph#find-link-chart-project-items)<br>
 * [Find link chart map by name](ProSnippets-KnowledgeGraph#find-link-chart-map-by-name)<br>
@@ -78,7 +92,7 @@
 * [Find Link Chart from Map panes](ProSnippets-KnowledgeGraph#find-link-chart-from-map-panes)<br>
 * [Get and set the link chart layout](ProSnippets-KnowledgeGraph#get-and-set-the-link-chart-layout)<br>
 
-#### [Create and Append to Link Charts](ProSnippets-KnowledgeGraph#create-and-append-to-link-charts)
+### [Create and Append to Link Charts](ProSnippets-KnowledgeGraph#create-and-append-to-link-charts)
 
 * [Create a Link Chart Containing All Records for a KG](ProSnippets-KnowledgeGraph#create-a-link-chart-containing-all-records-for-a-kg)<br>
 * [Create a Link Chart With an Empty KG Layer](ProSnippets-KnowledgeGraph#create-a-link-chart-with-an-empty-kg-layer)<br>
@@ -87,13 +101,17 @@
 * [Create a link chart based on a template link chart](ProSnippets-KnowledgeGraph#create-a-link-chart-based-on-a-template-link-chart)<br>
 * [Checking KnowledgeGraphLayerException](ProSnippets-KnowledgeGraph#checking-knowledgegraphlayerexception)<br>
 * [Append to Link Chart](ProSnippets-KnowledgeGraph#append-to-link-chart)<br>
+* [Clear all content from a link chart](ProSnippets-KnowledgeGraph#clear-all-content-from-a-link-chart)<br>
+* [Set only the Selected Features as the Link Chart content](ProSnippets-KnowledgeGraph#set-only-the-selected-features-as-the-link-chart-content)<br>
+* [Append a set of records to a link chart](ProSnippets-KnowledgeGraph#append-a-set-of-records-to-a-link-chart)<br>
+* [Remove the selected features from the link chart's content](ProSnippets-KnowledgeGraph#remove-the-selected-features-from-the-link-charts-content)<br>
 
-#### [ID Sets](ProSnippets-KnowledgeGraph#id-sets)
+### [ID Sets](ProSnippets-KnowledgeGraph#id-sets)
 
 * [Get the ID Set of a KG layer](ProSnippets-KnowledgeGraph#get-the-id-set-of-a-kg-layer)<br>
 * [Create an ID set from a SelectionSet](ProSnippets-KnowledgeGraph#create-an-id-set-from-a-selectionset)<br>
 
-#### [Root Nodes](ProSnippets-KnowledgeGraph#root-nodes)
+### [Root Nodes](ProSnippets-KnowledgeGraph#root-nodes)
 
 * [Toggle Root Node Display](ProSnippets-KnowledgeGraph#toggle-root-node-display)<br>
 * [Get records that are set as Root Nodes](ProSnippets-KnowledgeGraph#get-records-that-are-set-as-root-nodes)<br>
@@ -105,7 +123,7 @@
 * [PrSnippet Group: Non Spatial Data](ProSnippets-KnowledgeGraph#prsnippet-group-non-spatial-data)<br>
 * [Non spatial data](ProSnippets-KnowledgeGraph#non-spatial-data)<br>
 
-#### [Editing](ProSnippets-KnowledgeGraph#editing)
+### [Editing](ProSnippets-KnowledgeGraph#editing)
 
 * [Create a new Entity](ProSnippets-KnowledgeGraph#create-a-new-entity)<br>
 * [Create a new Relationship from Existing Entities 1](ProSnippets-KnowledgeGraph#create-a-new-relationship-from-existing-entities-1)<br>
@@ -122,8 +140,9 @@
 * [Delete a Relationship record 1](ProSnippets-KnowledgeGraph#delete-a-relationship-record-1)<br>
 * [Delete a Relationship record 2](ProSnippets-KnowledgeGraph#delete-a-relationship-record-2)<br>
 
-#### [Schema Edits](ProSnippets-KnowledgeGraph#schema-edits)
+### [Schema Edits](ProSnippets-KnowledgeGraph#schema-edits)
 
+* [Create a File Knowledge Graph with SchemaBuilder](ProSnippets-KnowledgeGraph#create-a-file-knowledge-graph-with-schemabuilder)<br>
 * [Create Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#create-entity-and-relationship-types-with-schemabuilder)<br>
 * [Delete Entity and Relationship Types with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-entity-and-relationship-types-with-schemabuilder)<br>
 * [Modify Entity and Relationship Type Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#modify-entity-and-relationship-type-schemas-with-schemabuilder)<br>
@@ -132,7 +151,7 @@
 * [Create Domain and Field Definition on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#create-domain-and-field-definition-on-kg-schemas-with-schemabuilder)<br>
 * [Delete Domain on KG Schemas with SchemaBuilder](ProSnippets-KnowledgeGraph#delete-domain-on-kg-schemas-with-schemabuilder)<br>
 
-#### [KnowledgeGraph Centrality](ProSnippets-KnowledgeGraph#knowledgegraph-centrality)
+### [KnowledgeGraph Centrality](ProSnippets-KnowledgeGraph#knowledgegraph-centrality)
 
 * [Compute Centrality Using Defaults](ProSnippets-KnowledgeGraph#compute-centrality-using-defaults)<br>
 * [Process Centrality Results](ProSnippets-KnowledgeGraph#process-centrality-results)<br>
@@ -146,7 +165,7 @@
 * [Get Top or Bottom N Centrality Result Scores](ProSnippets-KnowledgeGraph#get-top-or-bottom-n-centrality-result-scores)<br>
 * [Get The NamedType for a Given UID in Result Scores](ProSnippets-KnowledgeGraph#get-the-namedtype-for-a-given-uid-in-result-scores)<br>
 
-#### [KnowledgeGraph FFP](ProSnippets-KnowledgeGraph#knowledgegraph-ffp)
+### [KnowledgeGraph FFP](ProSnippets-KnowledgeGraph#knowledgegraph-ffp)
 
 * [Run FFP Using Defaults](ProSnippets-KnowledgeGraph#run-ffp-using-defaults)<br>
 * [Run FFP Using Multiple Entities and Destinations](ProSnippets-KnowledgeGraph#run-ffp-using-multiple-entities-and-destinations)<br>

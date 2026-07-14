@@ -1,16 +1,16 @@
-```
+```text
 Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
-The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
+The following registry keys can be set to configure ArcGIS Pro, ArcGIS Pro add-ins, and configurations.
 
-Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources. Please refer to [Manage Add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm) in the Pro application help for more information on the add-in manager.
+Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources. Please refer to [Manage Add-ins](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.html) in the Pro application help for more information on the add-in manager.
 
 ## HKey Local Machine
 
@@ -25,7 +25,7 @@ REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **Blo
 #### AdminSettingsPath
 String (REG_SZ). Set the value data to the path of the network share or local folder that contains the deployed Pro.settingsConfig file. For example above,  \\\dataserver1\ProSettings.
 
-[Configure user machines to use Pro.settingsConfig](https://pro.arcgis.com/en/pro-app/latest/get-started/application-setting-management.htm#GUID-55E1EC8E-354A-46C7-98A3-B6DAF848AA78)
+[Configure user machines to use Pro.settingsConfig](https://doc.esri.com/en/arcgis-pro/latest/get-started/application-setting-management.htm#GUID-55E1EC8E-354A-46C7-98A3-B6DAF848AA78)
 
 #### BlockAddIns
 
@@ -73,7 +73,7 @@ blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is remo
 
 REG_DWORD. Set value to 1 (True) to block Pro major version software updates only (ex: Setting to 1 would prevent a Major version update such as ArcGIS Pro 2.8.0 to 3.0.0; but would not prevent a minor or patch update, such as ArcGIS Pro 2.8.0 to 2.8.1 or 2.9.0)
 
-Refer to [Get ArcGIS Pro software updates](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
+Refer to [Get ArcGIS Pro software updates](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
 
 #### BlockMajorAndMinorUpdateNotifications 
 
@@ -81,7 +81,13 @@ REG_DWORD. Set value to 1 (True) to block Pro major version and minor version so
 
 Note: New in ArcGIS Pro 3.2; not available in earlier versions. 
 
-Refer to [Get ArcGIS Pro software updates](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
+Refer to [Get ArcGIS Pro software updates](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
+
+#### BlockPerfMeter
+
+Setting BlockPerfMeter=true will block (i.e. prevent) the ArcGIS Pro performance meter from running (i.e. ArcGIS Monitor)
+
+Note: Any BlockPerfMeter value set in a ArcGISPro.Config.xml (within the Pro bin folder) trumps any BlockPerfMeter registry key setting.
 
 #### CheckForUpdatesAtStartup  
 
@@ -89,7 +95,7 @@ REG_DWORD. Set value to 1 (True) to check for Pro Updates at start up and 0 (Fal
 
 #### UpdateTargetVersion
 
-UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://pro.arcgis.com/en/pro-app/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
+UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://doc.esri.com/en/arcgis-pro/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
 
 #### ConfigurationFolder
 
@@ -100,6 +106,10 @@ A string value (REG_SZ) whose value is the path to a local directory or share to
 #### ConfigurationName
 
 A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified.
+
+#### DisableDMShortcut
+
+DWORD. Setting this value to 0x01 (true) will disable the `Ctrl + Alt + M` keyboard shortcut that launches the Diagnostic Monitor. This is only useful in situations where, in hardened environments with significant security policies in place, launching the Diagnostic Monitor might trigger a Malware warning because of the keyboard hook listener used. When disabled, the Diagnostic Monitor can still be opened from the Help ribbon tab, or via the `/enablediagnostics` command line argument when launching Pro. 
 
 ### Settings <u>_Keys_</u>
 
@@ -149,7 +159,7 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 #### UpdateTargetVersion
 
-UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://pro.arcgis.com/en/pro-app/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
+UpdateTargetVersion is a string value (REG_SZ) that can restrict updates to the not exceed the specified version. For example, if UpdateTargetVersion is set to "3.5", then Pro can receive all patch updates for 3.5 and lower but will not be updated to any version greater than 3.5. Consult [Update ArcGIS Pro - Target a specific version for updates](https://doc.esri.com/en/arcgis-pro/latest/get-started/update-arcgis-pro.htm#ESRI_SECTION1_1502232C3E1B4C32A980B0B89ADCA1FB) in the Pro help for more information.
 
 #### UserConfigLocationLocal
 

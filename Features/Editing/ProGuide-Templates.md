@@ -1,12 +1,12 @@
  
-```
+```text
 Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 Templates are a central concept in the editing environment in ArcGIS Pro.  The Editor relies on the use of templates for creating features in feature layers or rows in standalone tables. 
@@ -53,7 +53,7 @@ Close ArcGIS Pro and return to Visual Studio.
 
 **Step 2**
 
-The Pro API provides access to many of the common objects and methods used within the ArcGIS Pro application. However there are many more objects and properties available via the Cartographic Information Model (CIM); a specification used to persist and transfer cartographic descriptions of GIS datasets such as maps, layers, layouts, symbols and layout elements. The CIM model is represented in XML or JSON and exposed via the ArcGIS.Core.CIM namespace. Here is a list of all the [CIM classes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic44.html). You can use any of these CIM classes to expand upon the managed API.   
+The Pro API provides access to many of the common objects and methods used within the ArcGIS Pro application. However there are many more objects and properties available via the Cartographic Information Model (CIM); a specification used to persist and transfer cartographic descriptions of GIS datasets such as maps, layers, layouts, symbols and layout elements. The CIM model is represented in XML or JSON and exposed via the ArcGIS.Core.CIM namespace. Here is a list of all the [CIM classes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic44.html). You can use any of these CIM classes to expand upon the managed API.   
 
 The pattern for accessing a CIM object is to use the managed_object.**GetDefinition** method.  If you wish to modify a CIM object, use both the managed_object.**GetDefinition** and managed_object.**SetDefinition** methods as a pair. These methods need to run on the main CIM thread so are wrapped in a QueenedTask.Run. The following is a typical coding pattern for updating the CIM definition of a managed object: 
 
@@ -70,7 +70,7 @@ await QueuedTask.Run(() =>
 
 In many cases it is often useful to know the json format of a CIM object to ensure you populate the object correctly.  You can use the [CIM Viewer](https://github.com/Esri/arcgis-pro-sdk-cim-viewer) utility to inspect many CIM models within Pro. You can also access the json yourself by using the **CIMObject.ToJson()** method in test code within your add-in. 
 
-Two of the CIM objects we will use in this guide are the [CIMFeatureLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1298.html) and [CIMRowTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74946.html) objects.  Here is a sample of the structure of a CIMRowTemplate object. 
+Two of the CIM objects we will use in this guide are the [CIMFeatureLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1298.html) and [CIMRowTemplate](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74946.html) objects.  Here is a sample of the structure of a CIMRowTemplate object. 
 
 ```json
 {
@@ -173,7 +173,7 @@ Close ArcGIS Pro and return to Visual Studio.
 
 **Step 3**
 
-Open the CreateTemplateWithExt.cs file.  We will create a similar template on the same layer using the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73928.html) extension method.  Replace the existing empty OnClick method with the following. 
+Open the CreateTemplateWithExt.cs file.  We will create a similar template on the same layer using the [CreateTemplate](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73928.html) extension method.  Replace the existing empty OnClick method with the following. 
 
 ```cs
   protected override async void OnClick()
@@ -218,7 +218,7 @@ Open the CreateTemplateWithExt.cs file.  We will create a similar template on th
   }
 ```
 
-In this example, use the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) object to set default attributes. The default construction tool and tool filters can be specified using daml-ids. Call the CreateTemplate extension method which interacts with the CIM internally and sets the AutoGenerateFeatureTemplates flag appropriately.  As you would expect, the extension method hides a lot of the detail required when using the CIM.
+In this example, use the [Inspector](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9684.html) object to set default attributes. The default construction tool and tool filters can be specified using daml-ids. Call the CreateTemplate extension method which interacts with the CIM internally and sets the AutoGenerateFeatureTemplates flag appropriately.  As you would expect, the extension method hides a lot of the detail required when using the CIM.
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the 'Interacting with Maps' project.  Ensure the Fire Stations layer is visible and open the Create Features window.  Navigate to the Add-In tab and click the Create Template with Extension button.  A new template is created in the Create Features window.  Verify the properties of the template. 
 
@@ -366,7 +366,7 @@ Open the CreateFeatures.cs file and paste the following into the OnClick method.
     }
 ```
 
-Retrieve a template by name from a layer using the [GetTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9975.html) method. Activate it by using the **ActivateDefaultToolAsync** or **ActivateToolAsync** methods. Then use the template's Inspector to set field values.  A template's Inspector object is only available and non-null after the template has been activated.  In this example we create 3 features with 3 different City values by overriding the template default attributes, wrapping the feature creation in an EditOperation. 
+Retrieve a template by name from a layer using the [GetTemplate](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9975.html) method. Activate it by using the **ActivateDefaultToolAsync** or **ActivateToolAsync** methods. Then use the template's Inspector to set field values.  A template's Inspector object is only available and non-null after the template has been activated.  In this example we create 3 features with 3 different City values by overriding the template default attributes, wrapping the feature creation in an EditOperation. 
 
 Debug and start ArcGIS Pro, opening the previous project.  Click the Create Features with Template button. Three features will be created.  Open the Attributes pane and verify the City attribute for each of the new features.  
 
@@ -415,7 +415,7 @@ Here is the json of the group template we will create in this guide.
 }
 ```
 
-The [CIMGroupEditingTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1954.html) object is very similar to a CIMRowTemplate in that it has a name, description, tags, default tool and an excluded toolset. It also has properties which define the primary template and the component templates. The primary template is defined using the BaseName and BasePart properties using a [CIMGroupEditingTemplatePart](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1967.html) object. The component templates are part of the Parts array, each defined using a CIMGroupEditingTemplatePart. In this example, the base template is the 'North Precinct' template followed by 2 parts; a Fire Station template which will create a feature at the centroid of the precinct polygon and a Police Station template which will create a feature at the start point of the precinct polygon. 
+The [CIMGroupEditingTemplate](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1954.html) object is very similar to a CIMRowTemplate in that it has a name, description, tags, default tool and an excluded toolset. It also has properties which define the primary template and the component templates. The primary template is defined using the BaseName and BasePart properties using a [CIMGroupEditingTemplatePart](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1967.html) object. The component templates are part of the Parts array, each defined using a CIMGroupEditingTemplatePart. In this example, the base template is the 'North Precinct' template followed by 2 parts; a Fire Station template which will create a feature at the centroid of the precinct polygon and a Police Station template which will create a feature at the start point of the precinct polygon. 
 
 As you've already seen, a CIM object is typically made up of integers, doubles and strings.  This means that items such as tool identifiers, and in this case transformation IDs, are not easily discoverable when looking at the objects documentation. This is why we recommend using the CIM viewer or viewing the json of an existing object to obtain specific information.  For this particular object, you can determine all the available transformation ID strings provided by the Editing module by opening the Editing.daml file and searching for the `esri_editing_TemplateGroup_BuilderMethods` category. 
 

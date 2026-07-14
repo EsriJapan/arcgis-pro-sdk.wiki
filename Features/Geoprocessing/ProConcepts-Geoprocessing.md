@@ -2,14 +2,14 @@ The geoprocessing public APIs are exposed through the <b>ArcGIS.Desktop.Core.Geo
 
 ArcGIS.Desktop.Core.Geoprocessing.dll
 
-```
+```text
 Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 
@@ -94,7 +94,7 @@ var long_tool_name = System.IO.Path.Combine(path, "Answer");
 ### Create the array of parameter values 
 Use the MakeValueArray method to create an array to be passed to the ExecuteToolAsync method. Using MakeValueArray ensures that the parameter values are properly handled by ExecuteToolAsync. 
 
-Many parameters are specified as strings, including the paths to input and output datasets. The catalog path of any dataset or workspace can be specified like the following: C:/data/Redlands.gdb/Streets. Additionally you can use data stored in memory using a path like the following: memory/CensusBlocks. [Learn more about memory data and geoprocessing](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/modelbuilder/the-in-memory-workspace.htm)
+Many parameters are specified as strings, including the paths to input and output datasets. The catalog path of any dataset or workspace can be specified like the following: C:/data/Redlands.gdb/Streets. Additionally you can use data stored in memory using a path like the following: memory/CensusBlocks. [Learn more about memory data and geoprocessing](https://doc.esri.com/en/arcgis-pro/latest/help/analysis/geoprocessing/modelbuilder/the-in-memory-workspace.html)
 
 The following is a code example of creating an array of parameter values:
 
@@ -597,7 +597,7 @@ Geoprocessing options corresponding to a subset of the options on the Pro option
 
 ```
 
-Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9375.html) parameter.
+Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9375.html) parameter.
 
 ```cs
  //Get the current option values

@@ -3,23 +3,23 @@
 ### ProSnippets: Symbology
 
 
-#### [Line Symbology](ProSnippets-Symbology#line-symbology)
+### [Line Symbology](ProSnippets-Symbology#line-symbology)
 
 * [Markers placed at a 45 degree angle](ProSnippets-Symbology#markers-placed-at-a-45-degree-angle)<br>
 * [Dash line with two markers - Method I](ProSnippets-Symbology#dash-line-with-two-markers---method-i)<br>
 * [Dash line with two markers - Method II](ProSnippets-Symbology#dash-line-with-two-markers---method-ii)<br>
 
-#### [Mesh Symbology](ProSnippets-Symbology#mesh-symbology)
+### [Mesh Symbology](ProSnippets-Symbology#mesh-symbology)
 
 * [Mesh material fill symbol](ProSnippets-Symbology#mesh-material-fill-symbol)<br>
 * [Mesh procedural texture symbol](ProSnippets-Symbology#mesh-procedural-texture-symbol)<br>
 
-#### [Point Symbology](ProSnippets-Symbology#point-symbology)
+### [Point Symbology](ProSnippets-Symbology#point-symbology)
 
 * [Custom fill and outline](ProSnippets-Symbology#custom-fill-and-outline)<br>
 * [Point Symbol from a font](ProSnippets-Symbology#point-symbol-from-a-font)<br>
 
-#### [Polygon Symbology](ProSnippets-Symbology#polygon-symbology)
+### [Polygon Symbology](ProSnippets-Symbology#polygon-symbology)
 
 * [Diagonal cross hatch fill](ProSnippets-Symbology#diagonal-cross-hatch-fill)<br>
 * [Cross hatch](ProSnippets-Symbology#cross-hatch)<br>

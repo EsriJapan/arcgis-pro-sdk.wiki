@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               VoxelLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Create Voxel Layer
+## Create Voxel Layer
 
 ### Check if a Voxel Layer can be created
 ```csharp
@@ -58,7 +58,7 @@ Visual Studio:         2022
   }
 ```
 
-# Voxel Layer settings and properties
+## Voxel Layer settings and properties
 
 ### Get a Voxel Layer from the TOC
 ```csharp
@@ -170,7 +170,7 @@ var x_max = voxelLayer.GetVolumes().Max(v => v.GetVolumeSize().X);
   var dimensions2 = voxelLayer.SelectedVariableProfile.Volume.GetVolumeSize();
 ```
 
-# Events
+## Events
 
 ### Subscribe for Changes to a Voxel Layer
 ```csharp
@@ -224,7 +224,7 @@ MapMemberPropertiesChangedEvent.Subscribe((args) =>
   });
 ```
 
-# Variable Profiles + Renderer
+## Variable Profiles + Renderer
 
 ### Get the Selected Variable Profile
 ```csharp
@@ -364,7 +364,7 @@ var variable = voxelLayer.GetVariableProfiles().First();
   }
 ```
 
-# IsoSurfaces
+## IsoSurfaces
 
 ### Check the MaxNumberofIsoSurfaces for a Variable
 ```csharp
@@ -536,7 +536,7 @@ var variable = voxelLayer.SelectedVariableProfile;
   }
 ```
 
-# Slices
+## Slices
 
 ### Get the Collection of Slices
 ```csharp
@@ -683,7 +683,7 @@ var variable = voxelLayer.SelectedVariableProfile;
   }
 ```
 
-# Sections
+## Sections
 
 ### Get a Section
 ```csharp
@@ -986,7 +986,7 @@ voxelLayer = null;
   }
 ```
 
-# Locked Sections
+## Locked Sections
 
 ### Get the Current Collection of Locked Sections
 ```csharp

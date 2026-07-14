@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -262,7 +262,7 @@ internal class DockpaneWithHelpViewModel : DockPane
   /// </summary>
   protected override void OnHelpRequested()
   {
-      var startInfo = new System.Diagnostics.ProcessStartInfo(@"https://pro.arcgis.com/en/pro-app/help/main");
+      var startInfo = new System.Diagnostics.ProcessStartInfo(@"https://doc.esri.com/en/arcgis-pro/latest/help/main");
       startInfo.UseShellExecute = true;
       System.Diagnostics.Process.Start(startInfo);
   }
@@ -274,9 +274,9 @@ The help action is triggered when the operator clicks on the dockpane's help ico
 
 ## Bypassing Pro Shortcut Key Filtering on Dockpanes
 
-Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-keyboard-shortcuts.htm) assigned to them. If this is interfering with Winform or other 3rd party controls embedded on your dockpanes (eg Avalon) that may have their own shortcuts or keypress handling, starting at **Pro 3.3**, you can turn Pro's global shortcut key filtering off by adding a new attached property, [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html), to your control.
+Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-keyboard-shortcuts.html) assigned to them. If this is interfering with Winform or other 3rd party controls embedded on your dockpanes (eg Avalon) that may have their own shortcuts or keypress handling, starting at **Pro 3.3**, you can turn Pro's global shortcut key filtering off by adding a new attached property, [BlockShortcuts](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24391.html), to your control.
 
-To turn Pro's global shortcut filtering off when your dockpane, or a control on it, has focus, simply add the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property to the xaml definition of the relevant control with a value of "true". A reference to the `ArcGIS.Desktop.Framework.Controls` namespace within the `ArcGIS.Desktop.Framework.dll` assembly will also be needed in your dockpane declaration. For example, Pro shortcut filtering is being bypassed/blocked on this instance of the 3rd party Avalon text edit control within the "AcmeDockpane" view:
+To turn Pro's global shortcut filtering off when your dockpane, or a control on it, has focus, simply add the [BlockShortcuts](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24391.html) attached property to the xaml definition of the relevant control with a value of "true". A reference to the `ArcGIS.Desktop.Framework.Controls` namespace within the `ArcGIS.Desktop.Framework.dll` assembly will also be needed in your dockpane declaration. For example, Pro shortcut filtering is being bypassed/blocked on this instance of the 3rd party Avalon text edit control within the "AcmeDockpane" view:
 
 ```xml
 <UserControl x:Class="Acme.UI.AcmeDockpaneView"

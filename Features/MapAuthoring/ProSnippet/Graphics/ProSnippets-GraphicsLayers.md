@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               GraphicsLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -73,7 +73,7 @@ if (map.MapType != MapType.Map)
   }
 ```
 
-# Create Graphic Elements
+## Create Graphic Elements
 
 ### Point Graphic Element using CIMGraphic
 ```csharp
@@ -245,7 +245,7 @@ if (map.MapType != MapType.Map)
   }
 ```
 
-# Graphic Elements Selection
+## Graphic Elements Selection
 
 ### Select Graphic Elements
 ```csharp
@@ -330,7 +330,7 @@ var all_text = graphicsLayer.GetElementsAsFlattenedList()
   }
 ```
 
-# Graphic Element Events
+## Graphic Element Events
 
 ### Subscribe to ElementSelectionChangedEvent
 ```csharp
@@ -357,7 +357,7 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
   });
 ```
 
-# Grouping and Ordering Graphic Elements
+## Grouping and Ordering Graphic Elements
 
 ### Group Graphic Elements
 ```csharp
@@ -374,7 +374,7 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
 // Note: must be called on the QueuedTask
   {
     var selectedElements = graphicsLayer.GetSelectedElements().ToList(); ;
-    if (selectedElements?.Any() == false)//must be at least 1.
+    if (selectedElements?.Count == 0)//must be at least 1.
       return;
     var elementsToUnGroup = new List<GroupElement>();
     //All selected elements should be grouped.
@@ -433,7 +433,7 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
   }
 ```
 
-# Modifying Graphic Elements
+## Modifying Graphic Elements
 
 ### Move Graphic Elements
 ```csharp

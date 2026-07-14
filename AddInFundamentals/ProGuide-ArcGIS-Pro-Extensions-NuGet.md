@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 #### ArcGIS Pro Extensions30 NuGet
 
@@ -73,7 +73,7 @@ NuGet の ArcGIS Pro アセンブリをアドインまたは構成管理プロ�
 ![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 
 <!--
-This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the NuGet assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the NuGet assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default NuGet behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
+This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the NuGet assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the NuGet assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default NuGet behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
 
 -->
 これは、以下のインストール手順のステップ4でも説明されています。デフォルトのパッケージ管理形式として `PackageReference` を使用すると、個々のアセンブリに `Copy Local=False` が直接設定されている場合と同じ、NuGet アセンブリのセマンティクスが模倣されます。NuGet アセンブリのコピーをローカル アドインの Visual Studio プロジェクトと Pro アセンブリ キャッシュにコピーすることは**望ましくありません**。つまり、パッケージ管理形式が `Packages.config` に設定されている場合のデフォルトの NuGet 動作である `Copy Local=True` セマンティクスです。Pro API アセンブリ リファレンスと Copy Local の詳細については [ArcGIS Pro Assembly references in your project](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) を参照してください。
@@ -198,7 +198,7 @@ _Technically_ speaking, if a core host application or a Pro Plugin does use the 
 技術的には、コアホスト アプリケーションまたは Pro プラグインが NuGet を使用する場合でも、コンパイルされます。ただし、コード内でエクステンション API（NuGet に含まれている）のいずれかを参照している場合、実行時にクラッシュします。
 
 <!--
-## Benefits of the ArcGIS Pro Extension NuGet:  
+## Benefits of the ArcGIS Pro Extension NuGet 
 -->
 ## ArcGIS Pro Extensions NuGet の利点
 

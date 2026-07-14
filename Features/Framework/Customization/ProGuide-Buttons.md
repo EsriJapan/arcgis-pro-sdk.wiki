@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 <!-- 
@@ -213,7 +213,7 @@ The **menuKeytip** attribute may be used to assign underline access keys to allo
 -->
 **menuKeytip** 属性は、コンテキストメニューやリボンメニューに表示されるボタンをシングルキーで実行できるようにするために、下線付きのアクセスキーを割り当てるために使われます。
 
-![image](https://user-images.githubusercontent.com/126819295/232160359-38692020-d29c-4eef-8dbd-400c64ec7cd2.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/MenuKeytips.png)
 
 
 <!--

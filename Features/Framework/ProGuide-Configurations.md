@@ -1,12 +1,12 @@
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 <!--
@@ -15,7 +15,7 @@ An ArcGIS Pro Managed Configuration is an advanced customization pattern for the
  1. Using Managed Configurations for Organizational Branding
  1. Using Configurations to Customize the User Interface and Functionality  
 
-Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) for more detailed information.
+Please refer to the [ProConcepts: Configurations](ProConcepts-Configurations) for more detailed information.
 
 -->
 ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイズパターンです。構成は、アプリケーションを構成および拡張するためのいくつかの追加の機会があることを除いて、アドインに似ています。このProGuideは、次の2つの部分に分かれています。
@@ -23,7 +23,7 @@ ArcGIS Pro 構成管理は、アプリケーションの高度なカスタマイ
 1. 組織のブランディングのための管理された構成の使用
 1. 構成を使用してユーザーインターフェイスと機能をカスタマイズする
 
-詳細については、[ProConcepts: Configurations](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Configurations) を参照してください。
+詳細については、[ProConcepts: Configurations](ProConcepts-Configurations) を参照してください。
 
 <!--
 **In this ProGuide**
@@ -140,18 +140,18 @@ ArcGIS Pro プロジェクトファイルを開くと、スタートアップペ
 <!--
 To see a variety of startup page implementations please refer to following community sample:  
 
-[ConfigWithStartWizard community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
+[ConfigWithStartWizard community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithStartWizard) 
 
-A number of UI controls are provided in the API to help you create a custom start page providing a similar look and feel to the standard Pro start page.  See [SignOn control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#sign-on), [Recent Projects control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-projects) and [Recent Templates control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-templates) for more information. 
+A number of UI controls are provided in the API to help you create a custom start page providing a similar look and feel to the standard Pro start page.  See [SignOn control](ProConcepts-Content-and-Items#sign-on), [Recent Projects control](ProConcepts-Content-and-Items#recent-projects) and [Recent Templates control](ProConcepts-Content-and-Items#recent-templates) for more information. 
 
 *The Open project and New project backstage tabs should also be replaced to ensure a consistent user experience. These are separate views from the start up page. Delete the existing backstage tabs via standard DAML (i.e. `<deleteTab .... />`) and add _custom_ Open and New Project tabs to your Configuration using the "ArcGIS Pro Backstage Tab" template.
 
 -->
 さまざまなスタートアップページの実装を確認するには、次のコミュニティサンプルを参照してください。
 
-[ConfigWithStartWizard コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
+[ConfigWithStartWizard コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithStartWizard) 
 
-標準の Pro スタートページと同様のルック＆フィールを提供するカスタム スタートページを作成するのに役立つ多くのUIコントロールがAPIで提供されています。詳しくは、[SignOn コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#sign-on)、[Recent Projects コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-projects)、[Recent Templates コントロール](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-templates)を参照してください。
+標準の Pro スタートページと同様のルック＆フィールを提供するカスタム スタートページを作成するのに役立つ多くのUIコントロールがAPIで提供されています。詳しくは、[SignOn コントロール](ProConcepts-Content-and-Items#sign-on)、[Recent Projects コントロール](ProConcepts-Content-and-Items#recent-projects)、[Recent Templates コントロール](ProConcepts-Content-and-Items#recent-templates)を参照してください。
 
 *一貫したユーザーエクスペリエンスを確保するために、プロジェクトを開くと新しいプロジェクトのバックステージタブも置き換える必要があります。これらは、スタートアップページとは別のビューです。標準のDAML（つまり`<deleteTab .... />`）を使用して既存のバックステージタブを削除し、「ArcGIS Pro のバックステージタブ」テンプレートを使用して、 _カスタム_ の開くと新しいプロジェクトタブを構成に追加します。
 
@@ -217,11 +217,11 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override metho
 <!--
 We will use the MyConfiguration solution we created in the previous steps for Organizational Branding. A reference implementation is also provided with the following community sample:
  
- [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
+ [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithMap)
 -->
 組織のブランディングのために前のステップで作成したMyConfigurationソリューションを使用します。リファレンス実装は、次のコミュニティサンプルでも提供されています。
 
- [ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
+ [ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithMap)
 
 <!--
 ### Step 1: Customizing the UI of MyConfiguration
@@ -377,8 +377,8 @@ Save your changes and Build the project. Run the application from Visual Studio.
 ![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration9.png "Configuration Manager - Customized Pro UI and functionality")  
 
 <!--
-We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
+We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithMap)
 -->
-構成管理を使用して、ArcGIS Proのユーザーインターフェイスと機能を変更しました。[ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)から完全なサンプルをダウンロードできます。
+構成管理を使用して、ArcGIS Proのユーザーインターフェイスと機能を変更しました。[ConfigWithMap コミュニティ サンプル コード](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ConfigWithMap)から完全なサンプルをダウンロードできます。
  
 

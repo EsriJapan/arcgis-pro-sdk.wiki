@@ -1,6 +1,6 @@
-## ArcGIS Pro 3.6 SDK for .NET
+## ArcGIS Pro 3.7 SDK for .NET
 ```
-ArcGIS Pro Version: 3.6.0.59527
+ArcGIS Pro Version: 3.7.0.1901
 ```
 <!--
 Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SDK provides four main extensibility patterns:  add-ins, managed configurations, plugin datasources and CoreHost applications.  You can leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to build integrated 2D and 3D add-ins with the ArcGIS Pro APIs.
@@ -17,11 +17,12 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
 * [Overview of the ArcGIS Pro SDK](#overview-of-the-arcgis-pro-sdk)
    * [Requirements](#requirements)
    * [ArcGIS Pro API](#arcgis-pro-api)
-       * [Core](#core)
-       * [Extensions](#extensions)
-       * [Extensions with no public API](#extensions-with-no-public-api)
+       * [Core Assemblies](#core-assemblies)
+       * [Extension Assemblies](#extensions-assemblies)
+       * [Extension Assemblies with no public API](#extension-assemblies-with-no-public-api)
        * [ArcGIS Pro Extensions NuGet](#arcgis-pro-extensions-nuget)
-* [What's New for Developers at 3.6](#whats-new-for-developers-at-36)
+       * [ArcGIS Pro Gdal NuGet](#arcgis-pro-gdal-nuget)
+* [What's New for Developers at 3.7](#whats-new-for-developers-at-37)
   * [ArcGIS Pro 3.3.3 and 3.4.1 Patches](#arcgis-pro-333-and-341-patches)
 * [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net)
 * [Release notes](#release-notes)
@@ -43,11 +44,12 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
     - [サポートする統合開発環境](#サポートする統合開発環境)
     - [サードパーティー アセンブリー](#サードパーティー-アセンブリー)
   - [ArcGIS Pro API](#arcgis-pro-api)
-    - [Core](#core)
-    - [エクステンション](#エクステンション)
-    - [パブリック API を持たないエクステンション](#パブリック-api-を持たないエクステンション)
+    - [コア アセンブリー](#コア-アセンブリー)
+    - [エクステンション アセンブリー](#エクステンション-アセンブリー)
+    - [パブリック API を持たないエクステンション アセンブリー](#パブリック-api-を持たないエクステンション-アセンブリー)
     - [ArcGIS Pro Extensions NuGet](#arcgis-pro-extensions-nuget)
-- [3.6 での開発者向けの新機能](#36-での開発者向けの新機能)
+    - [ArcGIS Pro Gdal NuGet](#arcgis-pro-gdal-nuget)
+- [3.7 での開発者向けの新機能](#37-での開発者向けの新機能)
     - [1. API の機能拡張:](#1-api-の機能拡張)
     - [2. SDK リソース](#2-sdk-リソース)
     - [ArcGIS Pro 3.3.3 および 3.4.1 のパッチ](#arcgis-pro-333-および-341-のパッチ)
@@ -73,7 +75,7 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
 
 #### ArcGIS Pro
 
-* ArcGIS Pro 3.6
+* ArcGIS Pro 3.7
 
 <!--
 #### Supported platforms
@@ -88,9 +90,9 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
 #### サポートする .NET
 
 <!--
-* Microsoft .NET Runtime 8.0.0 or better. [Download .NET 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+* Microsoft .NET Runtime 10.0.0 or better. [Download .NET 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 -->
-Microsoft .NET Runtime 8.0.0 または それ以上が必要です。[.NET 8.0 のダウンロード](https://dotnet.microsoft.com/ja-jp/download/dotnet/8.0)
+Microsoft .NET Runtime 10.0.0 または それ以上が必要です。[.NET 10.0 のダウンロード](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0)
 
 <!--
 #### Supported IDEs
@@ -98,12 +100,12 @@ Microsoft .NET Runtime 8.0.0 または それ以上が必要です。[.NET 8.0 �
 #### サポートする統合開発環境
 
 <!--
-* Visual Studio 2022 (v17.13 or higher)  
+* Visual Studio 2026 (v18.4.1 or higher)  
    * Community Edition  
    * Professional Edition  
    * Enterprise Edition  
 -->
-* Visual Studio 2022 (バージョン 17.13 以降)
+* Visual Studio 2026 (バージョン 18.4.1 以降)
    * Community Edition  
    * Professional Edition  
    * Enterprise Edition  
@@ -114,9 +116,9 @@ Microsoft .NET Runtime 8.0.0 または それ以上が必要です。[.NET 8.0 �
 #### サードパーティー アセンブリー
 _**Newtonsoft Json**_  
 <!--
-* At 3.6, ArcGIS Pro is using version 13.0.3.27908 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
+* At 3.7, ArcGIS Pro is using version 13.0.3.27908 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 -->
-* ArcGIS Pro 3.6 では、Newtonsoft Json NuGet のバージョン 13.0.3.27908 を使用しています。アドイン で Newtonsoft NuGet が必要な場合は、同じバージョンの Newtonsoft Json を使うことを推奨します。
+* ArcGIS Pro 3.7 では、Newtonsoft Json NuGet のバージョン 13.0.3.27908 を使用しています。アドイン で Newtonsoft NuGet が必要な場合は、同じバージョンの Newtonsoft Json を使うことを推奨します。
 
 _**WebView2**_  
 <!--
@@ -125,9 +127,9 @@ _**WebView2**_
 * アドイン開発者は、Microsoft Edge WebView2 ベースの新しい WebViewBrowser コントロールを使用できます。 Microsoft Edge WebView2 Runtime バージョン 132 以降が必要です。
 
 <!--
-[ArcGIS Pro system requirements](https://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-system-requirements.htm) 
+[ArcGIS Pro system requirements](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-system-requirements.html) 
 -->
-[ArcGIS Pro システム要件](https://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-system-requirements.htm)
+[ArcGIS Pro システム要件](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-system-requirements.html)
 
 ### ArcGIS Pro API
 
@@ -141,11 +143,14 @@ ArcGIS Pro API は、ArcGIS Pro のインストールごとにインストール
 
 API を構成する ArcGIS Pro マネージド アセンブリーを、Visual Studio アドイン プロジェクトで直接参照として追加します。
 <!--
-A complete list of the ArcGIS Pro assemblies in the public API is provided below. Consult the online [API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference) for specific details of each assembly:
+A complete list of the ArcGIS Pro assemblies in the public API is provided below. Consult the online [API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference) for specific details of each assembly:
 -->
-パブリックAPI に含まれる ArcGIS Pro アセンブリ の完全なリストを以下に示します。各アセンブリーの具体的な詳細については、オンラインの [API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference) を参照してください。
+パブリックAPI に含まれる ArcGIS Pro アセンブリ の完全なリストを以下に示します。各アセンブリーの具体的な詳細については、オンラインの [API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference) を参照してください。
 
-#### Core
+<!--
+#### Core Assemblies
+-->
+#### コア アセンブリー
 
 <!--
 Core assemblies are located in the {ArcGIS Pro Installation folder}\bin.
@@ -171,9 +176,9 @@ ESRI.ArcGIS.ItemIndex.dll       | カスタム アイテムを作成および操
 
 
 <!--
-#### Extensions
+#### Extensions Assemblies
 -->
-### エクステンション
+### エクステンション アセンブリー
 
 <!--
 Major subsystems within ArcGIS Pro are organized into units called extensions. Extension assemblies are located in the {ArcGIS Pro Installation folder}\bin\Extensions folder in their own individual subfolder. 
@@ -214,15 +219,16 @@ ArcGIS.Desktop.TaskAssistant.dll        | タスク フレームワークを提�
 ArcGIS.Desktop.Workflow.Client.dll       | Workflow Manager のジョブ ID と接続情報を取得する機能を提供します。
 
 <!--
-#### Extensions with no public API
+#### Extension Assemblies with no public API
 -->
-### パブリック API を持たないエクステンション
+### パブリック API を持たないエクステンション アセンブリー
 
 <!--
 There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extensions subfolders) that do not have a public API. They are currently for Esri internal use only.
 -->
 {ArcGIS Pro インストール フォルダ}\bin\Extensions サブフォルダには、パブリック API を持たない Extension アセンブリがあります。これらは現在 Esri 内部でのみ使用されています。
 
+* ArcGIS.Desktop.Analysis.dll
 * ArcGIS.Desktop.Analyst3D.dll
 * ArcGIS.Desktop.Assistant.dll
 * ArcGIS.Desktop.Aviation.dll
@@ -243,10 +249,12 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.Indoors.dll
 * ArcGIS.Desktop.Intelligence.dll
 * ArcGIS.Desktop.Intelligence.Common.dll
+* ArcGIS.Desktop.Intelligence.Resources.dll
 * ArcGIS.Desktop.LocationReferencing.dll
 * ArcGIS.Desktop.Maritime.dll
 * ArcGIS.Desktop.Metadata.dll
 * ArcGIS.Desktop.MotionImagery.dll
+* ArcGIS.Desktop.NationalImagery.dll
 * ArcGIS.Desktop.NeighborhoodExplorer.dll
 * ArcGIS.Desktop.NetworkAnalysis.Facility.dll
 * ArcGIS.Desktop.NetworkAnalysis.NetworkDiagrams.dll
@@ -270,6 +278,7 @@ ArcGIS Pro Extensions NuGet には、アドイン や 構成 のコンパイル�
 
 <!--
 To use the ArcGIS Pro Extensions NuGet, set the NuGet Package Management format setting in Visual Studio to be PackageReference.
+
 -->
 ArcGIS Pro Extensions の NuGet を使用するには、Visual Studio の NuGet パッケージ管理形式の設定を PackageReference にします。
 
@@ -279,10 +288,26 @@ ArcGIS Pro Extensions の NuGet を使用するには、Visual Studio の NuGet 
 -->
 [ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
+#### ArcGIS Pro Gdal NuGet
+
+<!-- GDAL is a translator library for raster geospatial data formats that is released under an X/MIT style Open Source license by the Open Source Geospatial Foundation.  This Nuget is specifically created for interfacing with GDAL within ArcGIS Pro.
+
+Starting at **3.6**, developers wanting to use GDAL in their addins can use the Esri.ArcGISPro.Gdal Nuget. Binding against the appropriate Esri.ArcGISPro.Gdal Nuget ensures your addin will be compatible with the underlying Gdal version in use by ArcGIS Pro.
+
+ * Esri.ArcGISPro.Gdal.3.6.0.nupkg: Gdal version for 3.6: 3.11.3, .NET 8
+ * Esri.ArcGISPro.Gdal.3.7.0.nupkg: Gdal version for 3.7: 3.12.2, .NET 10 -->
+
+GDAL は、ラスター地理空間データ形式用の変換ライブラリーであり、オープン ソース地理空間財団 (Open Source Geospatial Foundation) によって X/MIT スタイルのオープン ソース ライセンスの下で公開されています。この NuGet パッケージは、ArcGIS Pro 内で GDAL と連携するために特別に作成されたものです。
+
+**3.6** 以降、アドインで GDAL を使用したい開発者は、Esri.ArcGISPro.Gdal NuGet パッケージを利用できます。適切なEsri.ArcGISPro.Gdal NuGet パッケージをバインドすることで、アドインが ArcGIS Pro で使用されている基盤となる GDAL のバージョンと互換性を持つようになります。
+
+ * Esri.ArcGISPro.Gdal.3.6.0.nupkg: Gdal version for 3.6: 3.11.3, .NET 8
+ * Esri.ArcGISPro.Gdal.3.7.0.nupkg: Gdal version for 3.7: 3.12.2, .NET 10
+
 <!--
-## What's New for Developers at 3.6
+## What's New for Developers at 3.7
 -->
-## 3.6 での開発者向けの新機能
+## 3.7 での開発者向けの新機能
 
 
 <!--
@@ -290,80 +315,86 @@ ArcGIS Pro Extensions の NuGet を使用するには、Visual Studio の NuGet 
 -->
 #### 1. API の機能拡張:
 <!--
-At 3.6 you can take advantage of API enhancements for: <br/>
+At 3.7 you can take advantage of API enhancements for: <br/>
 -->
-3.6 では、以下のような API の機能拡張を利用することができます: <br/>
+3.7 では、以下のような API の機能拡張を利用することができます: <br/>
 
 **Knowledge Graph:**
 <!--
-* Knowledge Graph analytical functions to include Centrality and Filtered Find Paths, FFP, computations.
-* Editing enhancements for adding relationships and provenance.
+* Enhancements for Adding, Updating, and Removing Link Chart content.
+* Investigation enhancements for accessing, adding, updating, and removing stored query definitions and stored FFP configurations.
+* Investigation enhancements for import and export of FFP configurations.
+* Creating and connecting to File-based Knowledge graphs.
 -->
-* ナレッジ グラフ解析機能に中心性分析およびフィルタリングされたパス探索 (FFP) 計算を追加
-* リレーションシップと来歴の追加に関する編集機能の強化
+* リンクチャートのコンテンツの追加、更新、削除に関する機能強化
+* 保存済みクエリ定義および保存済み FFP 構成へのアクセス、追加、更新、削除に関する調査機能の強化
+* FFP 構成のインポートおよびエクスポートに関する調査機能の強化
+* ファイルベースのナレッジグラフの作成および接続
 
 **3D Analyst:**
 <!--
-* Selection of LAS points via a spatial filter.
+* LAS Class Code Editing.
+* Shape interpolation using Terrain Layers.
+* Polygon to Multipatch conversion using TIN and Terrain Layers.
 -->
-* 空間フィルターを用いた LAS ポイントの選択
+* LAS クラス コードの編集
+* Terrain レイヤーを用いた形状補間
+* TIN および Terrain レイヤーを用いたポリゴンからマルチパッチへの変換
 
 **Editing:**
 <!--
-* Activation of default template without changing the current active tool.
-* Add Z vertex changes to sketch update/modified events.
-* Activate single workspace editing mode.
+* Support for building traverses in-memory from COGO measurements to calculate closure, perform adjustments and create features.  
+* Ability to load traverse courses into the traverse tool user interface
 -->
-* 現在アクティブなツールを変更せずにデフォルト テンプレートを有効化
-* Z 頂点の変更をスケッチの更新/変更イベントに追加
-* 単一ワークスペース編集モードを有効
+* COGO 測定データからメモリー内で測線を作成し、閉合度を計算、調整を行い、フィーチャを作成する機能をサポート
+* トラバース ツール UI にトラバース コースを読み込む機能を追加
 
-**Framework:**
-<!--
-* Support Side-by-Side loading of addins to support isolation.
-* Support addin sign-in using an Azure key vault.
+**Parcels:**
+<!-- 
+* Addition of a geometry simplification function to remove vertices between tangent segments.
+* Addition of calculation functions for circular arc parameters.
 -->
-* 隔離をサポートするため、アドインの並列読み込みをサポート
-* Azure Key Vault を使用したアドインのサインインをサポート
-
-**Geometry:**
-<!--
-* ProjectEx performance improvements.
-* Use of .gsb's (grid based files) for specifying geographic transformations.
--->
-* ProjectEx のパフォーマンス向上
-* 地理変換を指定するための .gsb (グリッドベースファイル) の使用
+* 接線セグメント間の頂点を削除するジオメトリー簡略化機能を追加
+* 円弧パラメーターの計算機能を追加
 
 **Map Authoring:**
 <!--
-* Add finer-grained control of layer properties with Bulk Layer Create via use of LayerCreationParams derived classes to set additional properties.
-* Addition of Feature drawing order functionality to the api.
-* Use of arcade expressions with class break renderers.
-* Use of non-recycling cursors for search.
-* Export map scene contents to glTF.
+* Programmatic update of per Map grid settings and visibility.
+* Layer editability check without starting an edit session.
+* Updates to Coordinate System control for Vertical Coordinate Systems.
 -->
-* レイヤー プロパティのより細かい制御を追加するため、LayerCreationParams 派生クラスを使用した一括レイヤー作成により追加プロパティを設定
-* API にフィーチャ描画順序機能を追加
-* クラス別レンダラーでの Arcade 式の使用
-* 検索用非リサイクル カーソルの使用
-* マップ シーンを glTF 形式でエクスポート
+* マップごとのグリッド設定および表示設定のプログラムによる更新
+* 編集セッションを開始せずにレイヤーの編集可否を確認する機能
+* 鉛直座標系に関する座標系コントロールの更新
 
-**Layout and Reports:**
+**Geodatabase:**
 <!--
-* Configure custom report templates.
+* Extension methods for Post and Reconcile operations. These methods support Pro’s Undo/Redo operation stack.
+* Access to conflict information for traditional versioning.
 -->
-*  カスタム レポート テンプレートの設定
+*  ポストおよびリコンサイル操作用の拡張メソッド。これらのメソッドは、Pro 版の「元に戻す/やり直し」操作スタックに対応しています
+* 従来のバージョン管理における競合情報へのアクセス
 
-**Data Reviewer:**
+**Utility Network:**
 <!--
-* Data quality workflows and related tools based on the Reviewer Workspace are deprecated. As a result, the Data Reviewer Assembly and Namespaces will be removed at an ArcGIS Pro 4.0, the next major release. Starting at 3.6, it is recommended that users migrate to ArcGIS Data Reviewer attribute rules-based workflows. [Learn more about migrating to attribute rules](https://www.esri.com/arcgis-blog/products/data-reviewer/data-management/migrating-to-attributes-rules-using-arcgis-data-reviewer/)
+* Support for a telecommunications domain network to model and manage telco assets and infrastructures.
 -->
-* Reviewer Workspace に基づくデータ品質ワークフローおよび関連ツールは非推奨となります。その結果、Data Reviewer アセンブリーおよびネームスペースは、次期メジャー リリースである ArcGIS Pro 4.0 で削除されます。3.6 以降、ユーザーは ArcGIS Data Reviewer の属性ルールベースのワークフローへの移行を推奨します。[属性ルールへの移行について詳しくはこちら](https://www.esri.com/arcgis-blog/products/data-reviewer/data-management/migrating-to-attributes-rules-using-arcgis-data-reviewer/)
+* 通信ドメイン ネットワークのサポートにより、通信事業者の資産およびインフラをモデル化し、管理
+
+**Framework/Application:**
+<!-- 
+* Custom toolbars for view panes.
+* Addin Side by Side Loading into a Named Custom Load Context.
+* Addin digital signing with Azure.
+-->
+* ビュー ペイン用のカスタムツールバー
+* 名前付きカスタム ロード コンテキストへのアドインの並列読み込み
+*  Azure を使用したアドインのデジタル署名
 
 <!--
-A complete list of the API enhancements is provided in the [API Changes section of the API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html).
+A complete list of the API enhancements is provided in the [API Changes section of the API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html).
 -->
-API の機能強化の完全なリストは、[API リファレンスの API Changes セクション](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html)で確認できます。
+API の機能強化の完全なリストは、[API リファレンスの API Changes セクション](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html)で確認できます。
 
 <!--
 #### 2. SDK Resources
@@ -371,9 +402,11 @@ API の機能強化の完全なリストは、[API リファレンスの API Cha
 #### 2. SDK リソース
 <!--
 There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get up and running with the new SDK features. Updates to the SDK Resources include, but are not limited to: 
+
 -->
 Pro のコンセプト、ガイド、スニペット、サンプルが多数用意されており、SDK の新機能を使いこなすのに役立ちます。SDK リソースの更新内容は以下の通りですが、これらに限定されるものではありません。
 <!--
+* [ProGuide: Custom toolbars for view panes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Custom-toolbars-for-view-panes.html)
 * [ProConcepts: Develop Add-ins with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-develop-addins-with-copilot)
 * [ProGuide: Writing an Add-in with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-writing-an-addin-with-copilot)
 * [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
@@ -384,15 +417,16 @@ Pro のコンセプト、ガイド、スニペット、サンプルが多数用�
 * [ProSnippets: Knowledge Graph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph)
 * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk-snippets)
 -->
-* [ProConcepts: Develop Add-ins with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-develop-addins-with-copilot)
-* [ProGuide: Writing an Add-in with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-writing-an-addin-with-copilot)
-* [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
-* [ProConcepts Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase)
-* [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
-* [ProConcepts: 3D-Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers)
-* [ProConcepts: Knowledge Graph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph)
-* [ProSnippets: Knowledge Graph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph)
-* The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk-snippets)
+* [ProGuide: Custom toolbars for view panes](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Custom-toolbars-for-view-panes)
+* [ProConcepts: Develop Add-ins with Copilot](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-develop-addins-with-copilot)
+* [ProGuide: Writing an Add-in with Copilot](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-writing-an-addin-with-copilot)
+* [ProConcepts: Editing](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Editing)
+* [ProConcepts Geodatabase](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase)
+* [ProConcepts: Map Authoring](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
+* [ProConcepts: 3D-Analyst Layers](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers)
+* [ProConcepts: Knowledge Graph](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph)
+* [ProSnippets: Knowledge Graph](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph)
+* The [Pro Community Samples](https://github.com/EsriJapan/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk-snippets)
 
 <!--
 #### ArcGIS Pro 3.3.3 and 3.4.1 Patches
@@ -424,11 +458,11 @@ ArcGIS Pro SDK for .NET can be downloaded and installed from within Visual Studi
 * ArcGIS Pro SDK for .NET (Utilities) 
 
 **Notes:**
-Moving to ArcGIS Pro 3.6 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install,
-1. Consult [Migrating from 2.x](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#migrating-from-2x) if you want to install ArcGIS Pro 3.6 SDK and you are on 2.x, **_not_** 3.x.
-2. If you are migrating a 2.x add-in to 3.6 you can install the migration tool to help automate the conversion process. Moving from 2.x to 3.x is a **_breaking change_**. Refer to the migration guide [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) and  [ProGuide:.NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) for more details.
+Moving to ArcGIS Pro 3.7 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install,
+1. Consult [Migrating from 2.x](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Installation-and-Upgrade.html#migrating-from-2x) if you want to install ArcGIS Pro 3.7 SDK and you are on 2.x, **_not_** 3.x.
+2. If you are migrating a 2.x add-in to 3.7 you can install the migration tool to help automate the conversion process. Moving from 2.x to 3.x is a **_breaking change_**. Refer to the migration guide [ProConcepts: 3.0 Migration Guide](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-3.0-Migration-Guide.html) and  [ProGuide:.NET 10 Upgrade](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-NET-10-Upgrade.html) for more details.
 
-Read the [ProGuide: Installation and Upgrade](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.
+Read the [ProGuide: Installation and Upgrade](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Installation-and-Upgrade.html) for detailed installation instructions.
 
 -->
 ArcGIS Pro SDK for .NET は Visual Studio からダウンロードし、インストールすることができます。インストールできるエクステンションは 2 つに分かれます。
@@ -436,9 +470,9 @@ ArcGIS Pro SDK for .NET は Visual Studio からダウンロードし、イン�
 * ArcGIS Pro SDK for .NET (Utilities)
 
 ** 注: **
-2.x から ArcGIS Pro 3.6 SDK (または 3.0 SDK) への移行は、アップグレードではありません。インストールするには、
-1. ArcGIS Pro 3.6 SDK をインストールする場合、2.x を使用していて 3.x を使用していない場合は、[2.x からの移行](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#2x-からの移行) を参照してください。
-2. 2.x のアドインを 3.6 に移行する場合、移行ツールをインストールすることで、変換処理を自動化することができます。詳細は移行ガイド [ProConcepts: 3.0 移行ガイド](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) および [ProGuide:.NET 8 Upgrade](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) を参照してください。
+2.x から ArcGIS Pro 3.7 SDK (または 3.0 SDK) への移行は、アップグレードではありません。インストールするには、
+1. ArcGIS Pro 3.7 SDK をインストールする場合、2.x を使用していて 3.x を使用していない場合は、[2.x からの移行](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#2x-からの移行) を参照してください。
+2. 2.x のアドインを 3.7 に移行する場合、移行ツールをインストールすることで、変換処理を自動化することができます。詳細は移行ガイド [ProConcepts: 3.0 移行ガイド](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) および [ProGuide:.NET 8 Upgrade](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) を参照してください。
 
 詳しいインストール方法は、[ProGuide: インストール](http://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) を参照してください。
 
@@ -617,6 +651,7 @@ ArcGIS Pro SDK for .NET (Migration) は、ArcGIS Pro SDK 2.x エクステンシ�
 ### Previous versions
 -->
 ### 過去バージョン
+* [ArcGIS Pro 3.6 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
 * [ArcGIS Pro 3.5 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.5.0.57366)
 * [ArcGIS Pro 3.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.4.0.55405)
 * [ArcGIS Pro 3.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.3.0.52636)
@@ -645,23 +680,21 @@ ArcGIS Pro SDK for .NET (Migration) は、ArcGIS Pro SDK 2.x エクステンシ�
 ## 開発リソース
 
 <!--
-* [API Reference online](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
-* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](http://github.com/Esri/arcgis-pro-sdk-snippets).
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>
-* [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
+* [API Reference online](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference)
+* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](https://github.com/Esri/arcgis-pro-sdk-snippets).
+* <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/" target="_blank">ArcGIS Pro SDK for .NET (doc.esri.com)</a>
+* [arcgis-pro-sdk-community-samples](https://github.com/Esri/arcgis-pro-sdk-community-samples)
+* [ArcGIS Pro DAML ID Reference](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
+* [FAQ](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.7.0.1901)
 -->
-* [オンライン API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
+* [オンライン API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference)
 * [ProSnippets: ArcGIS Pro アドイン用のコード スニペット](http://github.com/Esri/arcgis-pro-sdk-snippets)
-* [ArcGIS Pro SDK for .NET (pro.arcgis.com)](https://pro.arcgis.com/en/pro-app/sdk/)
-* [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
-<!--
-* [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
-* [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
--->
+* <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/" target="_blank">ArcGIS Pro SDK for .NET (doc.esri.com)</a>
+* [arcgis-pro-sdk-community-samples](https://github.com/Esri/arcgis-pro-sdk-community-samples)
 * [ArcGIS Pro DAML ID Reference](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK アイコン](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
+* [ArcGIS Pro SDK アイコン](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.7.0.1901)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>

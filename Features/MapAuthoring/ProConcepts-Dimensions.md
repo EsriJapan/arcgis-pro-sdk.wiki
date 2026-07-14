@@ -2,14 +2,14 @@ Functionality that uses the fine-grained Dimension API. Dimension API functional
 
 ArcGIS.Core.dll
 
-```
+```text
 Language:      C#
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -21,16 +21,16 @@ Visual Studio: 2022
  * [Additional References](#additional-references)
 
 ## Architecture
-* The [ArcGIS.Core.Data.Mapping API](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17397.html) for dimensions builds upon the [ArcGIS.Core.Data API](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6813.html) and a solid understanding of ArcGIS.Core.Data API concepts is recommended.
+* The [ArcGIS.Core.Data.Mapping API](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17397.html) for dimensions builds upon the [ArcGIS.Core.Data API](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6813.html) and a solid understanding of ArcGIS.Core.Data API concepts is recommended.
 * Schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on are not currently supported in the ArcGIS.Core.Data.DLL API for dimensions. This means that all these operations need to be performed using the [Geoprocessing API](ProConcepts-Geoprocessing) or the user interface of ArcGIS Pro.
-* Almost all of the methods in the [ArcGIS.Core.Data.Mapping API](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17397.html) should be called on the MCT. The triple-slash documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown.
+* Almost all of the methods in the [ArcGIS.Core.Data.Mapping API](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17397.html) should be called on the MCT. The triple-slash documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12.html) being thrown.
 
 ## Dimension feature class
 Dimension feature classes are collections of text features with a common set of attribute columns and class level properties. The class level properties store draw related information like the reference scale and assist in minimizing data size by offering a shared collection of dimension styles that features may reference. In ArcGIS Pro, the dimension API is designed for use with dimension feature classes that have been upgraded to the new dimension model introduced for ArcGIS Pro.
 
-In the ArcGIS.Core.Data.Mapping API, the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21942.html) class inherits from the [FeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7008.html) class. Obtaining DimensionFeatureClass objects is similar to obtaining FeatureClass objects as shown in the following examples:
+In the ArcGIS.Core.Data.Mapping API, the [DimensionFeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21942.html) class inherits from the [FeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7008.html) class. Obtaining DimensionFeatureClass objects is similar to obtaining FeatureClass objects as shown in the following examples:
 
-* From the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object:
+* From the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) object:
 
 ```C#
 using (DimensionFeatureClass dimFeatureClass = 
@@ -46,7 +46,7 @@ using (DimensionFeatureClass dimFeatureClass =
 {
 }
 ```
-* From the [DimensionLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11548.html) object:
+* From the [DimensionLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11548.html) object:
 
 ```C#
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers().FirstOrDefault();
@@ -61,7 +61,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.DimensionLayer)
   }
 }
 ```
-* From the [DimensionFeature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21920.html) object:
+* From the [DimensionFeature](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21920.html) object:
 
 ```C#
 ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
@@ -101,7 +101,7 @@ The featureClass is an ArcGIS.Core.Data.FeatureClass reference, but in reality, 
 
 ### Dimension feature class definition
 
-Dimension feature classes have their own Definition object, [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21950.html), which provides access to properties unique to the DimensionFeatureClass. DimensionFeatureClassDefinition inherits from [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) to provide access to general properties of the feature class but adds the dimension specific properties. The additional dimension specific properties include reference scale, reference scale unit, and the dimension styles.
+Dimension feature classes have their own Definition object, [DimensionFeatureClassDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21950.html), which provides access to properties unique to the DimensionFeatureClass. DimensionFeatureClassDefinition inherits from [FeatureClassDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7018.html) to provide access to general properties of the feature class but adds the dimension specific properties. The additional dimension specific properties include reference scale, reference scale unit, and the dimension styles.
 
 * Opening an DimensionFeatureClassDefinition from a Geodatabase. A definition object contains metadata information about the dataset and is typically used when it is not anticipated that the dataset will be opened.
 
@@ -123,7 +123,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.DimensionLayer)
 ```
 
 ## Dimension feature
-When working with an dimension feature class, the features returned via queries are of type [DimensionFeature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21920.html). DimensionFeature extends the capabilities of [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) with dimension-specific functionality. Primarily, it provides access to the [CIMDimensionShape](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21501.html) and additional display related options in the dimension feature. Unlike a regular Feature, the Shape of an DimensionFeature is not routinely updated via GetShape and SetShape. Instead, the DimensionFeature manages the shape when the CIMDimensionShape and other display properties of the dimension feature are updated. The Shape is set to be a polygon derived from the drawn Dimension. The CIMDimensionShape defines the location of the dimension feature via the BeginDimensionPoint, EndDimensionPoint, the DimensionLinePoint, and optionally the TextPoint. Any changes to the position of the dimension feature are done by modifying the CIMDimensionShape.
+When working with an dimension feature class, the features returned via queries are of type [DimensionFeature](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21920.html). DimensionFeature extends the capabilities of [Feature](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6998.html) with dimension-specific functionality. Primarily, it provides access to the [CIMDimensionShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21501.html) and additional display related options in the dimension feature. Unlike a regular Feature, the Shape of an DimensionFeature is not routinely updated via GetShape and SetShape. Instead, the DimensionFeature manages the shape when the CIMDimensionShape and other display properties of the dimension feature are updated. The Shape is set to be a polygon derived from the drawn Dimension. The CIMDimensionShape defines the location of the dimension feature via the BeginDimensionPoint, EndDimensionPoint, the DimensionLinePoint, and optionally the TextPoint. Any changes to the position of the dimension feature are done by modifying the CIMDimensionShape.
 
 Additionally the DimensionFeature provides Set and Get methods for the DimensionExtensionOption, DimensionLineOption, DimensionsMarkerOption, DimensionType, StyleID, CustomLength, and UseCustomLength. These properties, along with the values in the DimensionShape are stored in field values in the DimensionFeature. It is important to keep the field schema in mind when dealing with dimensions. Dimension feature classes are created with a series of fields that are used to persist the feature information. These field are created for new dimension feature classes and are required. These fields are **DIMLENGTH**, **BEGINX**, **BEGINY**, **ENDX**, **ENDY**, **DIMX**, **DIMY**, **TEXTX**, **TEXTY**, **EXTANGLE**, **STYLEID**, **USECUSTOMLENGTH**, **CUSTOMLENGTH**, **DIMDISPLAY**, **EXTDISPLAY**, **MARKERDISPLAY**, **TEXTANGLE** along with the system **ObjectID** and **Shape** fields. Updating the DimensionFeature via CIMDimensionShape or other dimension specific properties will update a field in the row corresponding to the property. Likewise, updating the field value will update the DimensionFeature, but the API provides an easier type safe approach for updating the values. Note that coordinate positions stored in these fields are all in the native coordinate system of the feature class.
 

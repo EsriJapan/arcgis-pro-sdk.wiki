@@ -5,12 +5,12 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.5 (_ja)](../../arcgis-pro-sdk/wiki#35-での開発者向けの新機能)
+* [What's New for Developers at 3.7 (_ja)](../../arcgis-pro-sdk/wiki#37-での開発者向けの新機能)
 * [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](../../arcgis-pro-sdk/wiki#リリースノート)
 * [Resources (_ja)](../../arcgis-pro-sdk/wiki#開発リソース)
 * [Pro SDK Videos](https://mediaspace.esri.com/channel/ArcGIS+Pro+SDK+for+.NET/256320933)
-* [ProSnippets (_ja)](ProSnippets)  
+* [ProSnippets](https://github.com/Esri/arcgis-pro-sdk-snippets/)
 * [ArcGIS Pro API (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet (_ja)](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
@@ -18,6 +18,7 @@
 
 * [ProConcepts: 3.0 Migration Guide (_ja)](ProConcepts-3.0-Migration-Guide)
 * [ProGuide: .NET 8 Upgrade (_ja)](ProGuide-NET-8-Upgrade)
+* [ProGuide: .NET 10 Upgrade (_ja)](ProGuide-NET-10-Upgrade)
 
 --------------------------
 
@@ -72,6 +73,7 @@
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
 * [ProGuide: Command Filter](ProGuide-Command-Filter)
+* [ProGuide: Custom toolbars for view panes](ProGuide-Custom-toolbars-for-view-panes)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
@@ -116,7 +118,6 @@
 ### Editing
 
 * [ProConcepts: Editing](ProConcepts-Editing)
-* [ProConcepts: COGO](ProConcepts-COGO)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
@@ -127,6 +128,10 @@
 * [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 * [ProGuide: Templates](ProGuide-Templates)
 * [ProSnippets: Editing](ProSnippets-Editing)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**COGO**
+* [ProConcepts: COGO](ProConcepts-COGO)
+* [ProSnippets: COGO](ProSnippets-COGO)
 
 --------------------------
 
@@ -154,7 +159,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Linear Referencing**
 
 * [ProConcepts: Linear Referencing](ProConcepts-Linear-Referencing)
-* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
+* [ProSnippets: Linear Referencing](ProSnippets-LinearReferencing)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
@@ -273,6 +278,10 @@
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**Telecom Domain Network**
+* [ProConcepts: Telecom Domain Network](ProConcepts-Telecom-Domain-Network)
+* [ProSnippets: Telecom Domain Network](ProSnippets-Telecom-Domain-Network)
+
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
@@ -312,16 +321,15 @@
 
 ### Reference
 
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
-* <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
-* <a href="http://github.com/Esri/arcgis-pro-sdk-snippets" target="_blank">arcgis-pro-sdk-snippets</a>
+* <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/" target="_blank">ArcGIS Pro SDK (doc.esri.com)</a>
+* <a href="https://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
+* <a href="https://github.com/Esri/arcgis-pro-sdk-snippets" target="_blank">arcgis-pro-sdk-snippets</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
-* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [FAQ](FAQ)
 * [Archived ArcGIS Pro API Reference Guides](Archived-ArcGIS-Pro-API-Reference-Guides)
 * [Dev Summit Tech Sessions (_ja)](tech-sessions)

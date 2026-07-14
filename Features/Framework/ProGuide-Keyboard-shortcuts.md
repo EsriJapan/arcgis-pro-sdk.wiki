@@ -2,10 +2,10 @@
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide introduces keyboard shortcuts and demonstrates how to enhance your add-in or configuration with an efficient keyboard interface.
@@ -25,11 +25,11 @@ This guide introduces keyboard shortcuts and demonstrates how to enhance your ad
 
 Keyboard shortcuts and accelerators are keys or combinations of keys that provide an alternative way to do something that a user would typically do with a mouse. Shortcuts greatly improve the usability, productivity, and accessibility of your customization.
 
-[Accelerators](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#application-accelerators-shortcut-keys) are available in all versions of ArcGIS Pro and are global in context. ArcGIS Pro 3.2 extended the keyboard framework with Shortcuts, which allow context-sensitive key definitions to prevent key conflicts and improve the user experience.
+[Accelerators](ProSnippets-Framework#application-accelerators-shortcut-keys) are available in all versions of ArcGIS Pro and are global in context. ArcGIS Pro 3.2 extended the keyboard framework with Shortcuts, which allow context-sensitive key definitions to prevent key conflicts and improve the user experience.
 
 ## User Customization
 
-Shortcuts and Accelerators are end-user customizable. Users can add or edit them through the [Customize the Ribbon](https://pro.arcgis.com/en/pro-app/latest/get-started/customize-the-ribbon.htm#ESRI_SECTION1_0B9AD3403DB8463B94897E264759A611) page in the Options dialog or the [Keyboard Shortcuts dialog](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-keyboard-shortcuts.htm) that was added at ArcGIS Pro 3.2.
+Shortcuts and Accelerators are end-user customizable. Users can add or edit them through the [Customize the Ribbon](https://doc.esri.com/en/arcgis-pro/latest/get-started/customize-the-ribbon.htm#ESRI_SECTION1_0B9AD3403DB8463B94897E264759A611) page in the Options dialog or the [Keyboard Shortcuts dialog](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-keyboard-shortcuts.html) that was added at ArcGIS Pro 3.2.
 
 The Keyboard Shortcuts dialog:
 
@@ -62,7 +62,7 @@ Combinations of Control, Alt, and Shift along with a key are also acceptable. Bu
 
 ## Defining Shortcuts in DAML
 
-Shortcuts are available in ArcGIS Pro 3.2 and later. They are defined in DAML. Each `shortcutTable` has an `id` and a `targetID` attribute. The `targetID` is the Pane, Dockpane, or Tool that the shortcut targets. A `condition` attribute may also be specified to further focus the shortcut through the use of [Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions). Define the `category`, `caption`, and `description` attributes to control how and where your table displays in the Keyboard Shortcuts dialog. For example, the `shortcutTable` defined below appears as the "Sketch regular polygon" subgroup within the "Editing" Category group. For visual consistency, Captions should use title case.
+Shortcuts are available in ArcGIS Pro 3.2 and later. They are defined in DAML. Each `shortcutTable` has an `id` and a `targetID` attribute. The `targetID` is the Pane, Dockpane, or Tool that the shortcut targets. A `condition` attribute may also be specified to further focus the shortcut through the use of [Conditions](ProGuide-Code-Your-Own-States-and-Conditions). Define the `category`, `caption`, and `description` attributes to control how and where your table displays in the Keyboard Shortcuts dialog. For example, the `shortcutTable` defined below appears as the "Sketch regular polygon" subgroup within the "Editing" Category group. For visual consistency, Captions should use title case.
 
 `shortcut` elements contain a `refId` attribute that references the command, menu, pane, or dockpane they should launch. The `key` attribute maps to a single key on the keyboard. The `flags` attribute allows you to define one or more modifier keys for the shortcut key combination, such as "Ctrl" or "Alt+Shift". Use a value of "None" if you wish to define a single key shortcut with no modifiers.
 
@@ -82,7 +82,7 @@ Example of a shortcutTable and individual shortcut elements, defined in DAML:
 </shortcutTables>
 ```
 
-Global Accelerators, available in all versions of ArcGIS Pro, are defined and listed in the `<accelerators>` section of DAML. See ProGuide Steps - [Create a Global Accelerator](#create-a-global-accelerator) and the [Accelerators](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#application-accelerators-shortcut-keys) snippets for Global Accelerator examples.
+Global Accelerators, available in all versions of ArcGIS Pro, are defined and listed in the `<accelerators>` section of DAML. See ProGuide Steps - [Create a Global Accelerator](#create-a-global-accelerator) and the [Accelerators](ProSnippets-Framework#application-accelerators-shortcut-keys) snippets for Global Accelerator examples.
 
 ## ProGuide Steps
 
@@ -131,7 +131,7 @@ Press F12 to open the Keyboard Shortcuts dialog. You should see your new custom 
 **Step 4 (Optional)** 
 
 Sometimes keyboard shortcuts need to be allowed only if a condition is met. The `condition` attribute can be a great help in this scenario.
-For more info regarding conditions, please refer to the [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions) 
+For more info regarding conditions, please refer to the [ProGuide Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions) 
 
 Modify the shortcut table by adding a `condition` attribute. Setting the value to "esri_mapping_onlyFeatureLayersSelectedCondition" will enable the shortcut only when a feature layer is selected in a map view.
 
@@ -192,4 +192,4 @@ Rebuild the add-in, start ArcGIS Pro, and press F12 to check if the Global Accel
 
 ## Bypassing Pro Shortcut Key Filtering on Dockpanes
 
-Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. This may be useful if Pro's global shortcut filtering is intefering with the keypress handling of an embedded control, when it gets focus, on your custom dockpane. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.
+Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. This may be useful if Pro's global shortcut filtering is intefering with the keypress handling of an embedded control, when it gets focus, on your custom dockpane. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.

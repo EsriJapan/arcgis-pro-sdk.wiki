@@ -1,12 +1,12 @@
  
-```
+```text
 Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 Beginning with ArcGIS Pro 2.5, the .NET SDK added support for multipatch creation.  In this guide we will explore various features of this new API.  The code used to illustrate this guide can be found at the [RubiksCube Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/RubiksCube).
@@ -49,9 +49,9 @@ private Multipatch CreateCubeMultipatch()
 }
 ```
 
-We will use the new [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27372.html) class to create the multipatch cube.  The MultipatchBuilderEx class stores a list of patches for the multipatch under construction.  In addition, it also controls attribute awareness of the output multipatch ([HasM](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27397.html), [HasZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27400.html), [HasId](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27396.html), [HasNormals](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27398.html)).  The methods on this class do not need to be called on the Main CIM Thread. 
+We will use the new [MultipatchBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27372.html) class to create the multipatch cube.  The MultipatchBuilderEx class stores a list of patches for the multipatch under construction.  In addition, it also controls attribute awareness of the output multipatch ([HasM](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27397.html), [HasZ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27400.html), [HasId](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27396.html), [HasNormals](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27398.html)).  The methods on this class do not need to be called on the Main CIM Thread. 
 
-We need 3 patches to build a cube : a top face patch, a bottom face patch and the sides face patch.  The MultipatchBuilderEx class has a helper method [MakePatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27388.html) which ensures the patch inherits the attribute awareness of the parent builder class.  We will use this method to build the individual patches for our cube multipatch.
+We need 3 patches to build a cube : a top face patch, a bottom face patch and the sides face patch.  The MultipatchBuilderEx class has a helper method [MakePatch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27388.html) which ensures the patch inherits the attribute awareness of the parent builder class.  We will use this method to build the individual patches for our cube multipatch.
 
 Initialize the side length of the cube to 5 units.  
 
@@ -71,7 +71,7 @@ Use the `MakePatch` method to create the top face patch. It will be of type `esr
   Patch topFacePatch = cubeMultipatchBuilderEx.MakePatch(PatchType.FirstRing);
 ```
 
-To add points to the patch create a new `List<Coordinate3D>` and assign it to [Patch.Coords](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27422.html)
+To add points to the patch create a new `List<Coordinate3D>` and assign it to [Patch.Coords](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27422.html)
 
 ```cs
   topFacePatch.Coords = new List<Coordinate3D>
@@ -113,7 +113,7 @@ We will create the bottom face patch and the side face patches in a similar mann
   };
 ```
 
-Now add all three patches to the multipatch builder. [MultipatchBuilderEx.Patches](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27402.html) returns a reference to the internal list of patches which can be modified directly.
+Now add all three patches to the multipatch builder. [MultipatchBuilderEx.Patches](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27402.html) returns a reference to the internal list of patches which can be modified directly.
 
 ```cs
   // add to the Patches collection on the builder
@@ -122,7 +122,7 @@ Now add all three patches to the multipatch builder. [MultipatchBuilderEx.Patche
   cubeMultipatchBuilderEx.Patches.Add(sidesFacePatch);
 ```
 
-Finally call [MultipatchBuilderEx.ToGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27395.html) to create the immutable multipatch geometry. This is the return value of the function. 
+Finally call [MultipatchBuilderEx.ToGeometry](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27395.html) to create the immutable multipatch geometry. This is the return value of the function. 
 
 ```cs
   // create the geometry
@@ -188,7 +188,7 @@ The entire `CreateCubeMultipatch` function looks like this
 
 ```
 
-Move back to your button's `OnClick` method.  In this method, we are going to search for a multipatch layer in the map, create our cube geometry and then use the [EditOperation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9482.html) class to create a new feature in the multipatch layer. Any errors will be displayed to the user. 
+Move back to your button's `OnClick` method.  In this method, we are going to search for a multipatch layer in the map, create our cube geometry and then use the [EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) class to create a new feature in the multipatch layer. Any errors will be displayed to the user. 
 
 First, search for the multipatch layer in the map.
 ```cs
@@ -305,7 +305,7 @@ Stop debugging and return to Visual Studio when you are ready to continue. Don't
 
 **Step 2**
 
-In this step, we will see how to create and apply materials to a multipatch which will enhance the visual appearance of the 3D geometry.  The [BasicMaterial](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27293.html) class has a number of properties to support this.
+In this step, we will see how to create and apply materials to a multipatch which will enhance the visual appearance of the 3D geometry.  The [BasicMaterial](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27293.html) class has a number of properties to support this.
 * Color.  Color of the material specified using RGB values.
 * Transparency Percent.  Transparency of the material. It is useful for creating materials such as glass.
 * Shininess.  Controls how the light is reflected from the surface.
@@ -361,7 +361,7 @@ Now that the materials are defined, we will assign them to the patches.  Use the
   var cubeMultipatchBuilderEx = new MultipatchBuilderEx(source);
 ```
 
-Access specific patches using the [Patches](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27402.html) collection and the appropriate index.  The patches are indexed the same as any list; that is in the order they were added to the multipatch builder.
+Access specific patches using the [Patches](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27402.html) collection and the appropriate index.  The patches are indexed the same as any list; that is in the order they were added to the multipatch builder.
 
 ```cs
   // set material to the top face patch
@@ -431,7 +431,7 @@ private Multipatch ApplyMaterialsToMultipatch(Multipatch source)
 ```
 
 
-Return to the `OnClick` method.  As with the CreateCube button, we will retrieve a multipatch layer from the map.  Using the saved objectID value and the layer, the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9684.html) class will allow us to retrieve the multipatch feature created in the first step.  Use the `ApplyMaterialsToMultipatch` method to apply the materials to the feature's geometry, then the `EditOperation` class to update the existing multipatch feature with the new multipatch geometry. Any errors are displayed to the user via a `MessageBox`.
+Return to the `OnClick` method.  As with the CreateCube button, we will retrieve a multipatch layer from the map.  Using the saved objectID value and the layer, the [Inspector](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9684.html) class will allow us to retrieve the multipatch feature created in the first step.  Use the `ApplyMaterialsToMultipatch` method to apply the materials to the feature's geometry, then the `EditOperation` class to update the existing multipatch feature with the new multipatch geometry. Any errors are displayed to the user via a `MessageBox`.
 
 First, search for the multipatch layer in the map.
 ```cs
@@ -552,10 +552,10 @@ Stop debugging and return to Visual Studio when you are ready to continue.
 So far, we have used solid colors and other properties such as transparency for our materials.  In order to make our 3D geometries look more realistic we can define textures in our material and map these textures to the surface of the geometry.  
 
 Textures are bitmap images stored in some file formats.  Two types of textures are currently supported
-* JPEG textures.  See https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27324.html
-* Uncompressed textures.  See https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27456.html
+* JPEG textures.  See https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27324.html
+* Uncompressed textures.  See https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27456.html
 
-The BasicMaterial class contains a reference to a texture resource via the [TextureResource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27307.html) property.  The [TextureResource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27446.html) class wraps an instance of the [Texture](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27431.html) class.  Multiple materials can point to the same texture resource, allowing the sharing of textures between materials. This extra level of indirection allows us to replace or update textures for all the materials that point to the same texture resource.
+The BasicMaterial class contains a reference to a texture resource via the [TextureResource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27307.html) property.  The [TextureResource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27446.html) class wraps an instance of the [Texture](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27431.html) class.  Multiple materials can point to the same texture resource, allowing the sharing of textures between materials. This extra level of indirection allows us to replace or update textures for all the materials that point to the same texture resource.
 
 Let's see how this works.  In this ProGuide, we will be using the jpg image of a rubiks cube found in the Community Samples Data.  If you followed the instructions in downloading this data, the Rubik_cube.jpg file should be found in the "C:\Data\MultipatchBuilderEx\Textures" folder. 
 
@@ -574,7 +574,7 @@ private Multipatch ApplyTexturesToMultipatch(Multipatch source)
 }
 ```
 
-Read a JPEG texture image into a buffer and create an instance of [JPEGTexture](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27324.html). Use the utility function `GetBufferFromImageFile` which is supplied further below. 
+Read a JPEG texture image into a buffer and create an instance of [JPEGTexture](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27324.html). Use the utility function `GetBufferFromImageFile` which is supplied further below. 
 
 ```cs
   // read jpeg file into a buffer.  Create a JPEGTexture

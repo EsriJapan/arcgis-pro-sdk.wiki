@@ -1,15 +1,15 @@
-Functionality that uses the ArcadeScriptEngine API. Arcade API functionality is found in ArcGIS.Core.dll in the namespace [ArcGIS.Core.Arcade](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15898.html). The Arcade API is commonly used in conjunction with geodatabase and mapping components.
+Functionality that uses the ArcadeScriptEngine API. Arcade API functionality is found in ArcGIS.Core.dll in the namespace [ArcGIS.Core.Arcade](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15898.html). The Arcade API is commonly used in conjunction with geodatabase and mapping components.
 
 ArcGIS.Core.dll
 
-```
+```text
 Language:      C#
 Subject:       Arcade
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -28,11 +28,11 @@ Visual Studio: 2022
 
 Arcade is a portable, lightweight, and secure expression language used to create custom content in ArcGIS applications. Like other expression languages, it can perform mathematical calculations, format text, and evaluate logical statements. It also supports multi-statement expressions, variables, and flow control statements. Arcade is unique when compared to other expression and scripting languages because of its inclusion of GIS data types such as features and geometry.
 
-Arcade is used in many places in ArcGIS Pro such as label expressions, symbology expressions, calculate field expressions, and attribute rules. Custom logic can be set for these cases using the ArcGIS Pro application or via their respective APIs in the ArcGIS Pro SDK. See the [map authoring snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#arcade) for examples of configuring mapping components to use Arcade. Outside of these built-in uses of Arcade, the [ArcadeScriptEngine](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15927.html) allows for use of Arcade in ArcGIS Pro add-ins or standalone CoreHost applications. This allows for applications to use Arcade expressions for custom workflows in new areas and expose expressions to users of the customization.
+Arcade is used in many places in ArcGIS Pro such as label expressions, symbology expressions, calculate field expressions, and attribute rules. Custom logic can be set for these cases using the ArcGIS Pro application or via their respective APIs in the ArcGIS Pro SDK. See the [map authoring snippets](ProSnippets-MapAuthoring) for examples of configuring mapping components to use Arcade. Outside of these built-in uses of Arcade, the [ArcadeScriptEngine](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15927.html) allows for use of Arcade in ArcGIS Pro add-ins or standalone CoreHost applications. This allows for applications to use Arcade expressions for custom workflows in new areas and expose expressions to users of the customization.
 
 ## The Arcade Script Engine
 
-The [ArcadeScriptEngine](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15927.html) is the entry point for integrating Arcade into your ArcGIS Pro customizations or standalone CoreHost applications. You'll primarily use this object to [create the Arcade evaluator](#creating-the-arcade-evaluator) or [find the required version for an expression](#find-the-required-version-for-an-expression). It is a singleton object and the engine instance can be accessed via its static `ArcadeScriptEngine.Instance` property. The engine instance has two additional methods: `ArcadeScriptEngine.Instance.GetRequiredVersion(expression, profile)` which returns the minimum required version of Arcade for the given expression and
+The [ArcadeScriptEngine](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15927.html) is the entry point for integrating Arcade into your ArcGIS Pro customizations or standalone CoreHost applications. You'll primarily use this object to [create the Arcade evaluator](#creating-the-arcade-evaluator) or [find the required version for an expression](#find-the-required-version-for-an-expression). It is a singleton object and the engine instance can be accessed via its static `ArcadeScriptEngine.Instance` property. The engine instance has two additional methods: `ArcadeScriptEngine.Instance.GetRequiredVersion(expression, profile)` which returns the minimum required version of Arcade for the given expression and
 `ArcadeScriptEngine.Instance.GetVersion()` which returns the current (installed) version of the Arcade engine. This represents the highest version of Arcade functionality supported by the object. Consult the [Arcade version matrix](https://developers.arcgis.com/arcade/guide/version-matrix/) for the list of versions and functionality for each version.
 
 ### Arcade Profiles
@@ -62,7 +62,7 @@ var requiredVer = ArcadeScriptEngine.Instance.GetRequiredVersion(expressionInfo,
 
 ## Creating the Arcade evaluator
 
-The [ArcadeEvaluator](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15915.html) is created via the ArcadeScriptEngine. Two inputs are required for creation, the expression itself in a [CIMExpressionInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14258.html) object and the selected [ArcadeProfile](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15980.html).
+The [ArcadeEvaluator](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15915.html) is created via the ArcadeScriptEngine. Two inputs are required for creation, the expression itself in a [CIMExpressionInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14258.html) object and the selected [ArcadeProfile](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15980.html).
 
 ```cs
 var expressionInfo = new CIMExpressionInfo()
@@ -108,7 +108,7 @@ catch (Exception ex)
 }
 ```
 
-Expression evaluation returns an [ArcadeEvaluationResult](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15906.html). Use the `.GetResults()` method to obtain the result as returned or use the `.CastTo()` method to cast to a type specified by the [ExpressionReturnType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17243.html) using Arcade's casting rules.
+Expression evaluation returns an [ArcadeEvaluationResult](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15906.html). Use the `.GetResults()` method to obtain the result as returned or use the `.CastTo()` method to cast to a type specified by the [ExpressionReturnType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17243.html) using Arcade's casting rules.
 
 ## Exception handling
 
@@ -126,4 +126,4 @@ An `EvaluationException` is returned when there is a failure with execution of t
 
 ## Additional References
 
-The [ArcGIS Arcade](https://developers.arcgis.com/arcade/) documentation on the [ArcGIS Developers](https://developers.arcgis.com/) site provides an overview of the Arcade language, function reference documentation, and a playground for quick evaluation of expressions. [ProSnippets-MapAuthoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#arcade) contains numerous examples of `ArcadeScriptEngine` in use.
+The [ArcGIS Arcade](https://developers.arcgis.com/arcade/) documentation on the [ArcGIS Developers](https://developers.arcgis.com/) site provides an overview of the Arcade language, function reference documentation, and a playground for quick evaluation of expressions. [ProSnippets-MapAuthoring](ProSnippets-MapAuthoring) contains numerous examples of `ArcadeScriptEngine` in use.

@@ -1,14 +1,14 @@
-```
+```text
 Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
-This guide demonstrates how to create a sketch tool with halos centered around the cursor.  The halos are implemented using an embeddable control assigned to the SketchTipID of the tool.  See [ProConcepts Map Exploration, MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.  The code used in this ProGuide can be found at [Sketch Tool Halo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos).
+This guide demonstrates how to create a sketch tool with halos centered around the cursor.  The halos are implemented using an embeddable control assigned to the SketchTipID of the tool.  See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.  The code used in this ProGuide can be found at [Sketch Tool Halo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos).
 
 **Prerequisite**
 
@@ -43,7 +43,7 @@ Modify the SketchToolHalo.cs file as follows:
 
 In the constructor, change the `SketchType` of the map tool to a line geometry type. This is the geometry of the map tool feedback used to symbolize the user interaction. For this example, you're using a single solid line that adds a linear segment on each mouse click.  Set the `SketchTipID` variable to the ID of the embeddable control added.  If you followed the naming conventions in the Prerequisite section then the ID should be "SketchToolWithHalos_HaloEmbeddableControl".  
 
-The default properties of a sketch tip on a MapTool are to be located to the lower right of the cursor and to have a grey background.  Two properties were added to the MapTool class at the 3.4 release to allow you to customize the sketch tip location and transparency. The properties are [SketchTipControlPosition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28264.html) and [IsSketchTipControlTransparent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28263.html). 
+The default properties of a sketch tip on a MapTool are to be located to the lower right of the cursor and to have a grey background.  Two properties were added to the MapTool class at the 3.4 release to allow you to customize the sketch tip location and transparency. The properties are [SketchTipControlPosition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28264.html) and [IsSketchTipControlTransparent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28263.html). 
 
 The halos will be centered around the cursor so set the `SketchTipControlPosition` to SketchTipControlPosition.Center.  We also want the embeddable control to be transparent so set `IsSketchTipControlTransparent` to true. 
 

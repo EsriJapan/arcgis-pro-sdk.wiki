@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:  Esri, http://www.esri.com  
-Date:          10/30/2025 
-ArcGIS Pro:    3.6  
-Visual Studio: 2022 
+Organization:  Esri, https://www.esri.com  
+Date:          04/20/2026 
+ArcGIS Pro:    3.7  
+Visual Studio: 2026 
 ```
 
 This guide contains advanced concepts regarding ArcGIS Add-ins and Configurations.
@@ -28,6 +28,7 @@ This guide contains advanced concepts regarding ArcGIS Add-ins and Configuration
 * [ArcGIS Pro Assembly references in your project](#arcgis-pro-assembly-references-in-your-project)
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
   * [Side by Side Loading to Resolve Addin Dependencies](#side-by-side-loading-to-resolve-addin-dependencies)
+  * [AssemblyLoadContextID](#assemblyloadcontextid)
 * [Obfuscation](#obfuscation)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 * [Bypassing Pro Shortcut Key Filtering on Dockpanes](#bypassing-pro-shortcut-key-filtering-on-dockpanes)
@@ -139,7 +140,7 @@ ArcGIS Pro framework will detect and load add-ins from "well-known" folders and 
  1. Current user well-known folders. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys-1)
  1. Default folder
 
-Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
+Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.htm#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
 
 ### 1. Configurations defined well-known folders
 
@@ -274,17 +275,48 @@ At 3.5, addins and configurations **must set a registry key** to be loaded into 
  `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
 
 **3.6+ Procedure**  
-At 3.6, the registry key has been removed and the default behavior of the application now uses an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The default value for `UseSideBySideAddins` is `false` or "off". This retains the default behavior at 3.5 and prior. The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
+At 3.6, the registry key has been removed and the default behavior of the application now uses an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://doc.esri.com/en/arcgis-pro/latest/get-started/administrator-settings-list.html). The default value for `UseSideBySideAddins` is `false` or "off". This retains the default behavior at 3.5 and prior. The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
 
 ![AddinMgrSidebySide2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide2.png)
 
 To load addins side by side (into their own context) to prevent version assembly conflicts, users should check the checkbox "on" (and/or set the UseSideBySideAddins administrator setting to `true`).
 
+### AssemblyLoadContextID
+
+Starting at 3.7, addins can override the `UseSideBySideAddins` by setting an AssemblyLoadContextID within the Config.daml. AssemblyLoadContextID, if present, should be added to the `<AddInInfo ...>` element. Addins with an AssemblyLoadContextID will be loaded into the an assembly load context identified by/named with whatever is the value in `<AssemblyLoadContextID>Can_be_any_arbitrary_string</AssemblyLoadContextID>`. If two or more addins share the same AssemblyLoadContextID then they will be loaded into the same context - i.e. they will _share_ the assembly load context. AssemblyLoadContextID's _are_ case-sensitive - meaning case matters.
+
+If there is no AssemblyLoadContextID specified in the Config.daml then the addin load behavior defaults back to whatever is the current UseSideBySideAddins administrative setting (the default is _false_). 
+
+```xml
+<ArcGIS defaultAssembly="AcmeAddin.dll" defaultNamespace="..." ...>
+  <AddInInfo id="{9e25ed1d-9f47-4680-95e8-7b2b0d0e7245}" version="1.0" desktopVersion="3.7">
+    <Name>TestSxS</Name>
+    <Description>Test the ArcGIS Pro SxS loading procedure</Description>
+    <Image>Images\AddinDesktop32.png</Image>
+    <Author>ArcGIS Pro SDK Team, arcgisprosdk@esri.com</Author>
+    <Company>esri, http://www.esri.com</Company>
+    <Date>6/18/2019 6:00:12 AM, 2019</Date>
+    <Subject>Framework</Subject>
+    <!-- AssemblyLoadContextID can be any alpha-numeric string - case matters! Note: the id string 
+         'default' is reserved - see below for more information-->
+    <AssemblyLoadContextID>6E997BC0-7074-4AB9-89A6-2E361925DC05</AssemblyLoadContextID>
+    <!-- AssemblyLoadContextID>fred</AssemblyLoadContextID -->
+    <!-- AssemblyLoadContextID>foo1</AssemblyLoadContextID -->
+    <!-- AssemblyLoadContextID>bar2</AssemblyLoadContextID -->
+    <!-- AssemblyLoadContextID>123456789</AssemblyLoadContextID -->
+    <!-- AssemblyLoadContextID>etc_etc_etc</AssemblyLoadContextID -->
+  </AddInInfo>
+```
+
+**AssemblyLoadContextID "default"**  
+
+Addins can also use the reserved context name "default" (all lower-case) as the AssemblyLoadContextID value to override whatever is the current UseSideBySideAddins value to _ensure_ that the addin will always be loaded into the default load context of the Pro application: `<AssemblyLoadContextID>default</AssemblyLoadContextID>`. This is equivalent to the default behavior when there is no AssemblyLoadContextID and UseSideBySideAddins=false.
+
 ## Obfuscation
 
 Obfuscation helps to protect the intellectual property contained in .NET applications. Obfuscation tools rearrange code blocks to complicate decompiling. They also might encrypt strings that contain sensitive data. ArcGIS Pro add-ins and configurations can be obfuscated using any 3rd party obfuscating tools. However there are certain guidelines to follow while obfuscating the add-ins and configurations so that you do not encounter run-time issues.
 
-All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes as well as all Plugin template classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
+All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes as well as all Plugin template classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
 
 ## Display End user license agreement, EULA, with Addin installation  
 
@@ -320,4 +352,4 @@ In order to display a localized EULA, the localized EULA files must follow the s
 
 ## Bypassing Pro Shortcut Key Filtering on Dockpanes
 
-Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-keyboard-shortcuts.htm) assigned to them. Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.
+Pro framework filters for particular keypress combinations that are made within the application that can have [global shortcuts](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-keyboard-shortcuts.html) assigned to them. Starting at **Pro 3.3**, you can turn off/block Pro's global shortcut filtering using the [BlockShortcuts](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24391.html) attached property within your dockpane .xaml declaration. Consult the ProGuide Dockpanes [Bypassing Pro Shortcut Key Filtering on Dockpanes](ProGuide-DockPanes#bypassing-pro-shortcut-key-filtering-on-dockpanes) topic for more information.

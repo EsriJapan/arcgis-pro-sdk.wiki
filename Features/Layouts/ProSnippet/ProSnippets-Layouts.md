@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Layout Project Items
+## Layout Project Items
 
 ### Create an IProjectItem from a layout template pagx file and add it to the project
 ```csharp
@@ -214,10 +214,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   }
 ```
 
-### ProSnippet Group CIM Graphics and GraphicFactory
-```csharp
-
-```
+## CIM Graphics and GraphicFactory
 
 ### Create Circle Graphic
 ```csharp
@@ -399,7 +396,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //... etc.
 ```
 
-# Create Layout Graphic Elements
+## Create Layout Graphic Elements
 
 ### Create Ellipse Graphic Element
 ```csharp
@@ -828,7 +825,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                             "New Rectangle2");
 ```
 
-# Create Text Graphic Elements
+## Create Text Graphic Elements
 
 ### Create Point Text Element 1
 ```csharp
@@ -1053,7 +1050,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     layout, TextType.PolygonParagraph, poly, sym, text, "New Ellipse Text", false);
 ```
 
-# Create Predefined Shapes And Arrows
+## Create Predefined Shapes And Arrows
 
 ### Create Predefined Shape Graphic Element
 ```csharp
@@ -1147,7 +1144,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   //lineElm.SetName("New Line");
 ```
 
-# Picture Elements
+## Picture Elements
 
 ### Create Picture Graphic Element using CIMSymbol
 ```csharp
@@ -1199,7 +1196,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   picElm.SetGraphic(picGra);
 ```
 
-# Create MapFrame and Surrounds
+## Create MapFrame and Surrounds
 
 ### Create Map Frame and Set Camera
 ```csharp
@@ -1501,7 +1498,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
                     layout, sbEnv, sbInfo, "ScaleBar Line") as ScaleBar;
 ```
 
-# Group Elements
+## Group Elements
 
 ### Creating empty group elements
 ```csharp
@@ -1560,7 +1557,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
              layout, elemToGroup, "Group with list of element names at root");
 ```
 
-# Layout Elements and Selection
+## Layout Elements and Selection
 
 ### Find an element on a layout
 ```csharp
@@ -1679,10 +1676,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 ```csharp
 //If the a layout view is active, clear its selection
   LayoutView activeLayoutView = LayoutView.Active;
-  if (activeLayoutView != null)
-  {
-    activeLayoutView.ClearElementSelection();
-  }
+  activeLayoutView?.ClearElementSelection();
 ```
 
 ### Clear the selection in a layout
@@ -1759,7 +1753,7 @@ LayoutView lytView = LayoutView.Active;
   northArrow.SetDefinition(cim);
 ```
 
-# Grouping and Ordering Graphic Elements
+## Grouping and Ordering Graphic Elements
 
 ### Group Graphic Elements
 ```csharp
@@ -1774,7 +1768,7 @@ LayoutView lytView = LayoutView.Active;
 ```csharp
 //Note: Must be on QueuedTask.Run
   var selectedElements = layout.GetSelectedElements().ToList();
-  if (selectedElements?.Any() == false)//must be at least 1.
+  if (selectedElements?.Count == 0)//must be at least 1.
     return;
   var elementsToUnGroup = new List<GroupElement>();
   //All selected elements should be grouped elements.
@@ -1836,7 +1830,7 @@ var selElementsZOrder = layout.GetSelectedElements();
     System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
 ```
 
-# Update Layout Elements
+## Update Layout Elements
 
 ### Update text element properties
 ```csharp
@@ -1871,8 +1865,7 @@ var selElementsZOrder = layout.GetSelectedElements();
   // Reference a picture element by name
   PictureElement picElm = layout.FindElement("MyPicture") as PictureElement;
   // Change the path to a new source
-  if (picElm != null)
-    picElm.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
+  picElm?.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
 ```
 
 ### Apply a Background Color to a MapFrame
@@ -1965,7 +1958,7 @@ var selElementsZOrder = layout.GetSelectedElements();
   }
 ```
 
-# Style Layout Elements
+## Style Layout Elements
 
 ### Apply a style to a North Arrow
 ```csharp
@@ -2068,7 +2061,7 @@ var selElementsZOrder = layout.GetSelectedElements();
   }
 ```
 
-# Layout Snapping
+## Layout Snapping
 
 ### Configure Snapping - Turn Snapping on or off
 ```csharp
@@ -2101,7 +2094,7 @@ var selElementsZOrder = layout.GetSelectedElements();
   bool isOn = ArcGIS.Desktop.Layouts.LayoutSnapping.GetSnapMode(LayoutSnapMode.Guide);
 ```
 
-# Layout Metadata
+## Layout Metadata
 
 ### Layout Metadata
 ```csharp
@@ -2115,7 +2108,7 @@ var selElementsZOrder = layout.GetSelectedElements();
     layout.SetMetadata(layout_xml);
 ```
 
-# Layout MapFrame
+## Layout MapFrame
 
 ### Change the map associated with a map frame
 ```csharp
@@ -2307,7 +2300,7 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement2);
 ```
 
-# Layout MapSeries
+## Layout MapSeries
 
 ### Modify an existing map series
 ```csharp
@@ -2342,7 +2335,7 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   layout.SetMapSeries(SMS);  //Overwrite existing map series.
 ```
 
-# Layout Export
+## Layout Export
 
 ### Export a layout to PDF
 ```csharp
@@ -2497,7 +2490,7 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   }
 ```
 
-# LayoutOptions
+## LayoutOptions
 
 ### Get LayoutOptions
 ```csharp
@@ -2525,7 +2518,7 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
   ApplicationOptions.LayoutOptions.SetGuideColor(ColorFactory.Instance.RedRGB);
 ```
 
-# TextAndGraphicsElementsOptions
+## TextAndGraphicsElementsOptions
 
 ### Get All Available Fonts
 ```csharp
@@ -2585,7 +2578,7 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
   ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
 ```
 
-# MapFrame_Display_Constraints
+## MapFrame Display Constraints
 
 ### SetAutoCameraNone
 ```csharp
@@ -2793,6 +2786,88 @@ var autoCamera = mapFrame.GetAutoCamera();
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
     mapFrame.SetAutoCamera(autoCamera);
+```
+
+### ProSnippets Group: Layer visibility overrides in MapFrames
+```csharp
+
+```
+
+### Set Layer Visibility Overrides in MapFrames
+```csharp
+//Note: Run this code within a QueuedTask
+  //Get the USA States map from the project
+  //This map has both States and Cities layers
+  var usaMap = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "USA States")?.GetMap();
+
+  //The layout has two map frames - one for States and one for Cities
+  //We will set layer visibility overrides on each map frame, so that only the relevant layer is visible in each map frame
+  // Get the States map frame in the layout
+  var statesMapFrame = layout.Elements.OfType<MapFrame>().FirstOrDefault(n => n.Name == "States");
+  //Get the map frame definition
+  var mapFrameDefinition = statesMapFrame.GetDefinition() as CIMMapFrame;
+  //Enable layer visibility overrides for the states map frame
+  mapFrameDefinition.OverrideLayerVisibility = true;
+  //Create layer override sets
+  //Set States layer to visible and Cities layer to not visible
+  var layerOverrideSets = new List<CIMLayerOverrideSet>
+          {
+              new CIMLayerOverrideSet
+              {
+                  LayerURI = usaMap.Layers.FirstOrDefault(l => l.Name == "States")?.URI,
+                  Value = true
+              },
+              new CIMLayerOverrideSet {
+                  LayerURI = usaMap.Layers.FirstOrDefault(l => l.Name == "Cities")?.URI,
+                  Value = false
+              }
+          };
+  //Assign the layer override sets to the map frame definition
+  mapFrameDefinition.LayerVisibilityOverrides = layerOverrideSets.ToArray();
+  //Set the modified definition back to the map frame
+  statesMapFrame.SetDefinition(mapFrameDefinition);
+
+  //Next, get the cities map frame in the layout
+  var citiesMapFrame = layout.Elements.OfType<MapFrame>().FirstOrDefault(n => n.Name == "Cities");
+  //Get the map frame definition for the cities map frame
+  var mapFrameDefinitionCities = citiesMapFrame.GetDefinition() as CIMMapFrame;
+  //Enable layer visibility overrides for the cities map frame
+  mapFrameDefinitionCities.OverrideLayerVisibility = true;
+  //Create layer override sets for the cities map frame
+  //Set Cities layer to visible and States layer to not visible
+  var layerOverrideSetsCities = new List<CIMLayerOverrideSet>
+          {
+              new CIMLayerOverrideSet
+              {
+                  LayerURI = usaMap.Layers.FirstOrDefault(l => l.Name == "States")?.URI,
+                  Value = false
+              },
+              new CIMLayerOverrideSet {
+                  LayerURI = usaMap.Layers.FirstOrDefault(l => l.Name == "Cities")?.URI,
+                  Value = true
+              }
+          };
+  //Assign the layer override sets to the cities map frame definition
+  mapFrameDefinitionCities.LayerVisibilityOverrides = layerOverrideSetsCities.ToArray();
+  //Set the modified definition back to the cities map frame
+  citiesMapFrame.SetDefinition(mapFrameDefinitionCities);
+```
+
+### Remove Layer Visibility Overrides in MapFrames
+```csharp
+//Note: Run this code within a QueuedTask
+  //Get all map frames in the layout
+  var mapFrames = layout.Elements.OfType<MapFrame>();
+  //Iterate through each map frame in the layout
+  foreach (var mapFrameInLayout in mapFrames)
+  {
+    //Get the map frame definition
+    var mapFrameDefinition = mapFrame.GetDefinition() as CIMMapFrame;
+    //Remove all layer visibility overrides
+    mapFrameDefinition.OverrideLayerVisibility = false;
+    mapFrameDefinition.LayerVisibilityOverrides = null;
+    mapFrame.SetDefinition(mapFrameDefinition);
+  }
 ```
 
 

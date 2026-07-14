@@ -3,7 +3,7 @@
 ### ProSnippets: Geoprocessing
 
 
-#### [General](ProSnippets-Geoprocessing#general)
+### [General](ProSnippets-Geoprocessing#general)
 
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
@@ -19,11 +19,11 @@
 * [Access Geoprocessing History](ProSnippets-Geoprocessing#how-to-access-geoprocessing-history)<br>
 * [Use Geoprocessing public event](ProSnippets-Geoprocessing#how-to-use-geoprocessing-public-event)<br>
 
-#### [Parameter Value Array](ProSnippets-Geoprocessing#parameter-value-array)
+### [Parameter Value Array](ProSnippets-Geoprocessing#parameter-value-array)
 
 * [Add Geometry via MakeValueArray to GP Tool parameter lists](ProSnippets-Geoprocessing#add-geometry-via-makevaluearray-to-gp-tool-parameter-lists)<br>
 
-#### [Geoprocessing Options](ProSnippets-Geoprocessing#geoprocessing-options)
+### [Geoprocessing Options](ProSnippets-Geoprocessing#geoprocessing-options)
 
 * [Get GeoprocessingOptions](ProSnippets-Geoprocessing#get-geoprocessingoptions)<br>
 * [Set GeoprocessingOptions](ProSnippets-Geoprocessing#set-geoprocessingoptions)<br>

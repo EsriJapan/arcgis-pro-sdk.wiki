@@ -1,14 +1,14 @@
 
-This concepts document covers the map authoring considerations for the three types of 3D Analyst data - TIN, Terrain and LAS. It augments the data concepts covered in [ProConcepts 3D Analyst data](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data). Refer to this document for information regarding these data types. 
+This concepts document covers the map authoring and analysis considerations for the three types of 3D Analyst data - TIN, Terrain and LAS. It augments the data concepts covered in [ProConcepts 3D Analyst data](ProConcepts-3D-Analyst-Data). Refer to this document for information regarding these data types. 
 
-```
+```text
 Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 ##### In this topic
@@ -17,8 +17,10 @@ Visual Studio: 2022
   * [Rendering TIN data](#rendering-tin-data)
   * [Searching TIN data](#searching-tin-data)
   * [Line of Sight](#line-of-sight)
+  * [Interpolation of TIN Data](#interpolation-of-tin-data)
 * [Terrain](#terrain)
   * [Rendering Terrain data](#rendering-terrain-data)
+  * [Interpolation of Terrain data](#interpolation-of-terrain-data)
 * [LAS Dataset](#las-dataset)
   * [Rendering LAS data](#rendering-las-data)
   * [Display Filters](#display-filters)
@@ -26,10 +28,10 @@ Visual Studio: 2022
   * [Searching LAS data](#searching-las-data)
   * [Eye Dome Lighting](#eye-dome-lighting)
   * [Selecting LAS data](#selecting-las-data)
- <!--  * [Edit Classification Codes](#edit-classification-codes) -->
+  * [Edit Classification Codes](#edit-classification-codes)
 
 ## TIN
-The [TinLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19143.html) is the visual representation of a [TinDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17845.html).  Layer creation for TIN layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `TinLayer`:
+The [TinLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19143.html) is the visual representation of a [TinDataset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17845.html).  Layer creation for TIN layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `TinLayer`:
 
 
 ```cs
@@ -42,7 +44,7 @@ The [TinLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1
  var tinLayer = LayerFactory.Instance.CreateLayer(uri, map) as TinLayer;
 ```
 
-TIN layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload with a [TinLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20612.html) instance as the LayerCreationParams argument. This pattern allows layer configuration options such as visibility, name, and renderers to be specified upfront prior to the layer being added to the map.  
+TIN layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload with a [TinLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20612.html) instance as the LayerCreationParams argument. This pattern allows layer configuration options such as visibility, name, and renderers to be specified upfront prior to the layer being added to the map.  
 
 In this example, a TIN layer is created with a user-specified name and visibility of false:
 
@@ -74,9 +76,9 @@ The `TinLayerCreationParams` object has numerous construction overloads includin
 ```
 
 ### Rendering TIN data
-Renderers are objects that store symbolization for layers and draw the data based on the stored symbolization rules. A `FeatureLayer` for example has a single renderer which is defined according to the geometry type (point, line, polygon etc) of the data. A `TinLayer`, however, can have many possible visualizations due to the nature of it's data; i.e. it consists of nodes, edges and triangles (for the TIN). As a consequence, the `TinLayer` can have _multiple_ renderers assigned to the layer; with each renderer targeting a different feature surface type. The enumeration  [SurfaceRendererTarget](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19273.html) reflects these different surface targets. You can choose to display just one of the TIN feature types, for example just the edges (using a single renderer); or, you can symbolize each feature type with separate symbology for each (i.e. using one renderer _per_ TIN feature type). 
+Renderers are objects that store symbolization for layers and draw the data based on the stored symbolization rules. A `FeatureLayer` for example has a single renderer which is defined according to the geometry type (point, line, polygon etc) of the data. A `TinLayer`, however, can have many possible visualizations due to the nature of it's data; i.e. it consists of nodes, edges and triangles (for the TIN). As a consequence, the `TinLayer` can have _multiple_ renderers assigned to the layer; with each renderer targeting a different feature surface type. The enumeration  [SurfaceRendererTarget](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19273.html) reflects these different surface targets. You can choose to display just one of the TIN feature types, for example just the edges (using a single renderer); or, you can symbolize each feature type with separate symbology for each (i.e. using one renderer _per_ TIN feature type). 
 
-Creating a renderer for the TIN, however, follows the same pattern as with feature layers, namely:  create a renderer definition, call the `CanCreateRenderer` and `CreateRenderer` methods - which returns a CIM renderer object - in this case a [CIMTinRenderer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6021.html) object; use the TIN layer `CanSetRenderer` and `SetRenderer` methods to assign the renderer to the correct SurfaceRendererTarget. Renderer definitions for the three types of surface layers (TIN, Terrain and LasDataset) derive from the base class [TinRendererDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19230.html). There are many types of renderer options available - single symbol renderers, class breaks renderers, or unique value renderers.  
+Creating a renderer for the TIN, however, follows the same pattern as with feature layers, namely:  create a renderer definition, call the `CanCreateRenderer` and `CreateRenderer` methods - which returns a CIM renderer object - in this case a [CIMTinRenderer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6021.html) object; use the TIN layer `CanSetRenderer` and `SetRenderer` methods to assign the renderer to the correct SurfaceRendererTarget. Renderer definitions for the three types of surface layers (TIN, Terrain and LasDataset) derive from the base class [TinRendererDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19230.html). There are many types of renderer options available - single symbol renderers, class breaks renderers, or unique value renderers.  
 
 Here is a table showing the different types of symbology renderers available and valid for TIN layers along with the appropriate `SurfaceRendererTarget` and `TinRendererDefinition`. 
 
@@ -85,31 +87,31 @@ Here is a table showing the different types of symbology renderers available and
 		<th width ="24%">Surface Target</th><th width="38%">Renderer Type</th><th width="38%">TinRendererDefinition class</th>
 	</tr>
          <tr>
-		<td>Points</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19208.html">TinNodeRendererDefinition </a></td>
+		<td>Points</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19208.html">TinNodeRendererDefinition </a></td>
 	</tr>
          <tr>
-		<td>Points</td><td>Elevation</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19168.html">TinNodeClassBreaksRendererDefinition</a></td>
+		<td>Points</td><td>Elevation</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19168.html">TinNodeClassBreaksRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Edges</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19065.html">TinEdgeRendererDefinition</a></td>
+		<td>Edges</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19065.html">TinEdgeRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Edges</td><td>Edge Type</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a></td>
+		<td>Edges</td><td>Edge Type</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Contours</td><td>Contours</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
+		<td>Contours</td><td>Contours</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
+		<td>Surface</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  *** <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
+		<td>Surface <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  *** <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
 	</tr>
          <tr>
-		<td>Surface <BR><BR><BR><BR></td><td>Slope <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
+		<td>Surface <BR><BR><BR><BR></td><td>Slope <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Aspect</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
+		<td>Surface</td><td>Aspect</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
 	</tr>
 </table>
 
@@ -155,9 +157,9 @@ At this point the layer has 2 renderers attached:
 
 ```
 
-Examples of the different types of TIN renderers can be found in the [3D Analyst Layer](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-3DAnalyst-Layers) snippets.
+Examples of the different types of TIN renderers can be found in the [3D Analyst Layer](ProSnippets-3D-Analyst-Layers) snippets. 
 
-Obtain the renderers of the TinLayer using the [GetRenderers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18915.html) method. This returns a readonly list of `CIMTinRenderer`. Alternatively use the [GetRenderersAsDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20741.html) method to obtain the renderers in a dictionary structure according to [SurfaceRendererTarget](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19273.html):
+Obtain the renderers of the TinLayer using the [GetRenderers](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18915.html) method. This returns a readonly list of `CIMTinRenderer`. Alternatively use the [GetRenderersAsDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20741.html) method to obtain the renderers in a dictionary structure according to [SurfaceRendererTarget](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19273.html):
 
 ```cs
   //Must be on the QueuedTask.Run()
@@ -181,7 +183,7 @@ You can also remove a renderer from a specific surface target from the `TinLayer
 
 ```
 
-When creating the `TinLayer` with the `TinLayerCreationParams`, the default behavior is to display the surface elevation with an equal interval class breaks renderer (a `TinFaceClassBreaksRendererDefinition`).  Alternatively you can create the initial set of renderers using the [TinLayerCreationParams.RendererDefinitions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20619.html) property.  Here is an example showing a layer being created with a simple node renderer and a natural breaks renderer for the surface: 
+When creating the `TinLayer` with the `TinLayerCreationParams`, the default behavior is to display the surface elevation with an equal interval class breaks renderer (a `TinFaceClassBreaksRendererDefinition`).  Alternatively you can create the initial set of renderers using the [TinLayerCreationParams.RendererDefinitions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20619.html) property.  Here is an example showing a layer being created with a simple node renderer and a natural breaks renderer for the surface: 
  
 ```cs
 
@@ -212,9 +214,9 @@ When creating the `TinLayer` with the `TinLayerCreationParams`, the default beha
 
 ### Searching TIN data
 Just as you can search for nodes, edges and triangles on the TinDataset (see [here](ProConcepts-3D-Analyst-Data#accessing-tin-elements)), you can also search for these same elements on the `TinLayer`.  Use 
-[SearchNodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19159.html), 
-[SearchEdges](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19158.html), and
-[SearchTriangles](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19163.html) to retrieve the individual elements. 
+[SearchNodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19159.html), 
+[SearchEdges](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19158.html), and
+[SearchTriangles](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19163.html) to retrieve the individual elements. 
 As there is no display filter or definition query that applies to TIN layers, searching via the layer will produce the same results as searching the TinDataset directly.  Detailed information on the methods, parameters and return cursors is provided in the TIN dataset section [here](ProConcepts-3D-Analyst-Data#accessing-tin-elements). 
 
 Here are some examples of node searching via the layer:
@@ -285,32 +287,32 @@ Here are some examples of node searching via the layer:
 Code examples for edge and triangle searching can be found in the 3D Analyst Data concepts [here](ProConcepts-3D-Analyst-Data#accessing-tin-elements).
 
 ### Line of Sight
-Line of sight is used to determine if a target is visible from a given observer's viewpoint on or above a surface. And to determine which sections of the surface's profile between the observer and target are visible and not visible from the observer.  Use the [GetLineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18914.html) method on the `TinLayer` to perform this type of 3D analysis.  
+Line of sight is used to determine if a target is visible from a given observer's viewpoint on or above a surface. And to determine which sections of the surface's profile between the observer and target are visible and not visible from the observer.  Use the [GetLineOfSight](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18914.html) method on the `TinLayer` to perform this type of 3D analysis.  
 
-Note, that this method is not supported with `TerrainLayer` or `LasDatasetLayer` and will throw an `InvalidOperationException` if called with these layer types.  **The method also requires the use of a 3D Analyst license and a [LicenseException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75951.html) exception will be thrown if one is not available.**
+Note, that this method is not supported with `TerrainLayer` or `LasDatasetLayer` and will throw an `InvalidOperationException` if called with these layer types.  **The method also requires the use of a 3D Analyst license and a [LicenseException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75951.html) exception will be thrown if one is not available.**
 
-Create a [LineOfSightParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18770.html) instance to specify the [ObserverPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18821.html) and [TargetPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18825.html). If you use a MapTool to generate the observer and target points via a mouse click, be aware that you can, and should, control which surface is used for determining the XYZ location where you clicked. At the bottom of the Contents pane, there is a category named Elevation Surfaces, within which there is a category named Ground. The first (uppermost) item in the Ground category is the surface that will be used to determine the Z value on mouse click. There are different ways of adding a surface to this category; refer to https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/elevation-surfaces.htm for details.
+Create a [LineOfSightParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18770.html) instance to specify the [ObserverPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18821.html) and [TargetPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18825.html). If you use a MapTool to generate the observer and target points via a mouse click, be aware that you can, and should, control which surface is used for determining the XYZ location where you clicked. At the bottom of the Contents pane, there is a category named Elevation Surfaces, within which there is a category named Ground. The first (uppermost) item in the Ground category is the surface that will be used to determine the Z value on mouse click. There are different ways of adding a surface to this category; refer to https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/elevation-surfaces.htm for details.
 
-During the calculation the elevation of the observer point (let's call it "observerZ") is derived as follows: if you provide a Z-aware (3D) observer point, observerZ will be set to its Z value; if you provide a 2D observer point, then observerZ will be set to the Z value of the surface at the XY of the observer point. The target point's Z value is calculated in the same manner. If you wish to specify height offsets for the points, use the [ObserverHeightOffset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18820.html) or [TargetHeightOffset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18824.html) properties. These values are added to the Z values of the observer and target points respectively. It is recommended that you provide a positive `ObserverHeightOffset` so that the observerZ is above the surface rather than being embedded on it. 
+During the calculation the elevation of the observer point (let's call it "observerZ") is derived as follows: if you provide a Z-aware (3D) observer point, observerZ will be set to its Z value; if you provide a 2D observer point, then observerZ will be set to the Z value of the surface at the XY of the observer point. The target point's Z value is calculated in the same manner. If you wish to specify height offsets for the points, use the [ObserverHeightOffset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18820.html) or [TargetHeightOffset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18824.html) properties. These values are added to the Z values of the observer and target points respectively. It is recommended that you provide a positive `ObserverHeightOffset` so that the observerZ is above the surface rather than being embedded on it. 
 
-You can also choose to have the calculation make adjustments for curvature and refraction with the [ApplyCurvature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18812.html) or [ApplyRefraction](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18819.html) properties. Note that for the two flags to be valid, the spatial reference of the surface must be in a projected coordinate system and have Z coordinate units defined. Use [RefractionFactor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18823.html) to set a custom refraction factor if you wish to use something other than the default refraction factor of 0.13.
+You can also choose to have the calculation make adjustments for curvature and refraction with the [ApplyCurvature](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18812.html) or [ApplyRefraction](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18819.html) properties. Note that for the two flags to be valid, the spatial reference of the surface must be in a projected coordinate system and have Z coordinate units defined. Use [RefractionFactor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18823.html) to set a custom refraction factor if you wish to use something other than the default refraction factor of 0.13.
 
-It is important to call [CanGetLineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20745.html) prior to `GetLineOfSight` to perform some checking on the parameters to ensure a possible result can be found _and_ that your chosen parameters are compatible with the underlying surface. Note a return of "true" from `CanGetLineOfSight` does not preclude `GetLineOfSight` from still throwing an exception due to other possible calculation errors. Callers should always use appropriate exception handling techniques to avoid failures. 
+It is important to call [CanGetLineOfSight](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20745.html) prior to `GetLineOfSight` to perform some checking on the parameters to ensure a possible result can be found _and_ that your chosen parameters are compatible with the underlying surface. Note a return of "true" from `CanGetLineOfSight` does not preclude `GetLineOfSight` from still throwing an exception due to other possible calculation errors. Callers should always use appropriate exception handling techniques to avoid failures. 
 
 Internally, `GetLineOfSight` generates an imaginary straight 3D line (called "the sight line") from the observer point (at observerZ) to the target point (at targetZ). It then interpolates (drapes) this line onto the surface, creating an imaginary profile line. The typical results consist of a "visible" line (possibly a multipart) representing the portion of the profile line which is visible from the 
 observer point (at observerZ), and an "invisible" line (also, possibly a multipart) representing the portion of the profile line which is not visible from the observer point (at observerZ). If the sight line intersects the surface at least once, then an obstruction point is created at the **first** intersection point which is closest to the observer point. The obstruction point, if created, will always lie along the profile line, but will typically not occur at the end of the first visible line part.
 
-Results from the analysis are returned in a [LineOfSightResult](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18827.html) object. The key properties of this class are
-- [IsTargetVisibleFromObserverPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20758.html) - true if the target point is visible from the observer point, otherwise false.
-- [Visible Line](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18834.html) - The visible parts of the profile line. If the profile line is totally obstructed this will be **null**. 
-- [Invisible Line](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18829.html) - The invisible parts of the profile line. If there is no obstruction, this will be **null**. 
-- [Obstruction Point](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18831.html) - The location of the first obstruction on the sight line. If there is no obstruction, this will be **null**. 
+Results from the analysis are returned in a [LineOfSightResult](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18827.html) object. The key properties of this class are
+- [IsTargetVisibleFromObserverPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20758.html) - true if the target point is visible from the observer point, otherwise false.
+- [Visible Line](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18834.html) - The visible parts of the profile line. If the profile line is totally obstructed this will be **null**. 
+- [Invisible Line](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18829.html) - The invisible parts of the profile line. If there is no obstruction, this will be **null**. 
+- [Obstruction Point](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18831.html) - The location of the first obstruction on the sight line. If there is no obstruction, this will be **null**. 
 
 You can visualize the geometry results in your map by adding them to the overlay or saving them into feature classes depending on your use case. 
 
-![LineOfSight.png](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/3DAnalyst/GetLineOfSight/Screenshots/LineOfSightAndObstructionPoint.png)
+![LineOfSight.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_3d_layers/LineOfSightAndObstructionPoint.png)
 
-At ArcGISPro 3.5, an additional property was added to the `LineOfSightParams` object; the [ObstructionsMultipatchFeatureClass](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32402.html) property.  This property allows you to specify a multipatch feature class that defines additional obstructing features to be incorporated into the Line of Sight analysis. 
+At ArcGISPro 3.5, an additional property was added to the `LineOfSightParams` object; the [ObstructionsMultipatchFeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32402.html) property.  This property allows you to specify a multipatch feature class that defines additional obstructing features to be incorporated into the Line of Sight analysis. 
 
 A complete sample that illustrates the line of sight functionality is available in the arcgis-pro-sdk-community-samples repository. [Get Line Of Sight Sample.](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/3DAnalyst/GetLineOfSight)  Here is a snippet showing how to execute a line of sight analysis for an observer and target point: 
 
@@ -355,8 +357,90 @@ A complete sample that illustrates the line of sight functionality is available 
   }  
 ```
  
+### Interpolation of TIN data
+
+Interpolation using a TIN model can be used to estimate surface values for a point, polyline or polygon.  A number of different interpolation methods are available - see [SurfaceInterpolationMethod](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30403.html).
+
+For a point use the [InterpolateZ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30402.html) method specifying the points (x,y) location and the interpolation method. 
+
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate values at the specified x,y location
+  double z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
+
+  // or use a different interpolation method
+  z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
+});
+```
+
+For polyline or polygon shapes to interpolate Z values for the vertices only; use the [InterpolateShapeVertices](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30400.html) method.   This can return null if any portion of the input geometry falls outside the surface. 
+
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate z values at the geometry vertices only
+  Geometry output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+  if (output != null)
+  {
+    // process the output
+  }
+
+  // or use a different interpolation method
+  output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear);
+});
+```
+
+If you require additional interpolation data use one of the InterpolateShape methods.  [InterpolateShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30395.html) specifies just the geometry and the interpolation method whereas [InterpoalteShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30396.html) allows you to additionally specify a densification parameter along with a weed tolerance to prevent oversampling. Densification is more relevant when the interpolation method chosen is something other than linear.
+
+Note it is important you call [CanInterpolateShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30389.html) prior to either of the InterpolateShape methods to ensure that a possible results can be found for the geometry. 
+
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  Geometry output = null;
+  // interpolate z values for a geometry
+  if (tinLayer.CanInterpolateShape(polyline))
+    output = tinLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+
+  if (output != null)
+  {
+    // process the output
+  }
+
+  // densify the shape before interpolating
+  if (tinLayer.CanInterpolateShape(polygon))
+    output = tinLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.NaturalNeighbor, 0.01, 0);
+
+  if (output != null)
+  {
+    // process the output
+  }
+});
+
+```
+
+In the case of polygons, z values will only be stored on its perimeter; the interior of the polygon will be randomly defined when it is rendered.  To generate a true representation of the surface you should use the [InterpolatePolygonToMultipatch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36422.html) method. With this method, z values are obtained using linear interpolation by sampling at each input vertex and wherever the boundary lines intersects surface triangle edges and nodes. This natural densification captures the full definition of the linear surface using a minimal number of samples. Then, all nodes that fall within the polygon are extracted. The nodes are re-triangulated in a new memory-based TIN, and the 3D polygon boundary is enforced as a clip polygon. The triangles of this new TIN are then extracted in a series of strips that are used to define a multipatch-based feature. The resulting multipatch will capture the 3D surface representation in its geometry.
+
+```cs
+var tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  var multipatch = tinLayer.InterpolatePolygonToMultipatch(polygon, 1024);
+
+  if (multipatch != null)
+  {
+    // process the output
+  }
+});
+```
+
+
 ## Terrain
-The [TerrainLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18993.html) is the visual representation of a [Terrain](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17783.html).  Layer creation for Terrain layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `TerrainLayer`:
+The [TerrainLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18993.html) is the visual representation of a [Terrain](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17783.html).  Layer creation for Terrain layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `TerrainLayer`:
 
 
 ```cs
@@ -369,7 +453,7 @@ The [TerrainLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/to
  var terrainLayer = LayerFactory.Instance.CreateLayer(uri, map) as TerrainLayer;
 ```
 
-Terrain layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload and a [TerrainLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20602.html) instance as the LayerCreationParams argument. This pattern allows additional layer configuration options to be specified upfront.  In this example, a Terrain layer is created with a default name and visibility:
+Terrain layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload and a [TerrainLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20602.html) instance as the LayerCreationParams argument. This pattern allows additional layer configuration options to be specified upfront.  In this example, a Terrain layer is created with a default name and visibility:
 
 ```cs
  //Must be on the QueuedTask.Run()
@@ -408,28 +492,28 @@ Here is a table showing the different types of symbology renderers available and
 		<th width ="24%">Surface Target</th><th width="38%">Renderer Type</th><th width="38%">TinRendererDefinition class</th>
 	</tr>
          <tr>
-		<td>Points</td><td>Elevation</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18997.html">TerrainPointClassBreaksRendererDefinition</a></td>
+		<td>Points</td><td>Elevation</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18997.html">TerrainPointClassBreaksRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Edges</td><td>Edge Type</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a>  *** </td>
+		<td>Edges</td><td>Edge Type</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a>  *** </td>
 	</tr>
          <tr>
-		<td>Contours</td><td>Contours</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
+		<td>Contours</td><td>Contours</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
+		<td>Surface</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  *** <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
+		<td>Surface <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  *** <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
 	</tr>
          <tr>
-		<td>Surface  <BR><BR><BR><BR></td><td>Slope  <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
+		<td>Surface  <BR><BR><BR><BR></td><td>Slope  <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Aspect</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
+		<td>Surface</td><td>Aspect</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Dirty Area</td><td></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18973.html">TerrainDirtyAreaRendererDefinition</a></td>
+		<td>Dirty Area</td><td></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18973.html">TerrainDirtyAreaRendererDefinition</a></td>
 	</tr>
 </table>
 
@@ -453,7 +537,7 @@ Here is an example showing how to create and assign a dirty area renderer:
 
 You must call `CanCreateRenderer` and `CanSetRenderer` in your code prior to creating and setting the renderers to ensure you are assigning valid renderers to the appropriate surface targets for the TerrainLayer.  The `CreateRenderer` and `SetRenderer` methods of the TerrainLayer will throw exceptions if invalid combinations are used. 
 
-As with the TinLayer, the `TerrainLayerCreationParams` object allows you to define the initial set of renderers using the [TerrainLayerCreationParams.RendererDefinitions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20609.html) property when creating a TerrainLayer. If no renderers are specified, the default is to display the edges according to edge type (a `TinBreaklineRendererDefinition`) along with surface elevation with an equal interval class breaks renderer (a `TinFaceClassBreaksRendererDefinition`).  
+As with the TinLayer, the `TerrainLayerCreationParams` object allows you to define the initial set of renderers using the [TerrainLayerCreationParams.RendererDefinitions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20609.html) property when creating a TerrainLayer. If no renderers are specified, the default is to display the edges according to edge type (a `TinBreaklineRendererDefinition`) along with surface elevation with an equal interval class breaks renderer (a `TinFaceClassBreaksRendererDefinition`).  
 
 Here is an example showing a layer being created with an edge type renderer, a natural breaks renderer and a dirty area renderer for the surface: 
  
@@ -489,8 +573,90 @@ Here is an example showing a layer being created with an edge type renderer, a n
 ```
 
 
+### Interpolation of Terrain data
+
+Interpolation using a Terrain layer can be used to estimate surface values for a point, polyline or polygon.  A number of different interpolation methods are available - see [SurfaceInterpolationMethod](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30403.html).
+
+For a point use the [InterpolateZ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36415.html) method specifying the points (x,y) location and the interpolation method. 
+
+```cs
+var terrainLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate values at the specified x,y location
+  double z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
+
+  // or use a different interpolation method
+  z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
+});
+```
+
+For polyline or polygon shapes to interpolate Z values for the vertices only; use the [InterpolateShapeVertices](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36414.html) method.   This can return null if any portion of the input geometry falls outside the surface. 
+
+```cs
+var terrainLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  // interpolate z values at the geometry vertices only
+  Geometry output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor, 0);
+  if (output != null)
+  {
+    // process the output
+  }
+
+  // or use a different interpolation method
+  output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear, 0);
+});
+```
+
+If you require additional interpolation data use one of the InterpolateShape methods.  [InterpolateShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36412.html) specifies just the geometry and the interpolation method whereas [InterpoalteShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36413.html) allows you to additionally specify a densification parameter along with a z-tolerance or window-size resolution of the terrain pyramid level that will be used. Densification is more relevant when the interpolation method chosen is something other than linear.
+
+Note it is important you call [CanInterpolateShape](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36409.html) prior to either of the InterpolateShape methods to ensure that a possible results can be found for the geometry. 
+
+```cs
+var terrainLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  Geometry output = null;
+  // interpolate z values for a geometry
+  if (terrainLayer.CanInterpolateShape(polyline))
+    output = terrainLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+
+  if (output != null)
+  {
+    // process the output
+  }
+
+  // densify the shape before interpolating
+  if (terrainLayer.CanInterpolateShape(polygon))
+    output = terrainLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.NaturalNeighbor, 0.01, 0);
+
+  if (output != null)
+  {
+    // process the output
+  }
+});
+
+```
+
+In the case of polygons, z values will only be stored on its perimeter; the interior of the polygon will be randomly defined when it is rendered.  To generate a true representation of the surface you should use the [InterpolatePolygonToMultipatch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36410.html) method. With this method, z values are obtained using linear interpolation by sampling at each input vertex and wherever the boundary lines intersects surface triangle edges and nodes. This natural densification captures the full definition of the linear surface using a minimal number of samples. Then, all nodes that fall within the polygon are extracted. The nodes are re-triangulated in a new memory-based TIN, and the 3D polygon boundary is enforced as a clip polygon. The triangles of this new TIN are then extracted in a series of strips that are used to define a multipatch-based feature. The resulting multipatch will capture the 3D surface representation in its geometry.
+
+```cs
+var terrainLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
+await QueuedTask.Run(() =>
+{
+  var multipatch = terrainLayer.InterpolatePolygonToMultipatch(polygon, 1024, 0);
+
+  if (multipatch != null)
+  {
+    // process the output
+  }
+});
+```
+
+
 ## LAS Dataset
-The [LasDatasetLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18593.html) is the visual representation of a [LasDataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17638.html).  Layer creation for LAS dataset layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `LasDatasetLayer`:
+The [LasDatasetLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18593.html) is the visual representation of a [LasDataset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17638.html).  Layer creation for LAS dataset layers follows the same general pattern(s) used for other ArcGIS Pro layers. Namely, a local Uri to the layer data source is specified as the argument to `LayerFactory.Instance.Createlayer(Uri dataUri,....)` casting the result to a `LasDatasetLayer`:
 
 ```cs
  //Must be on the QueuedTask.Run()
@@ -502,7 +668,7 @@ The [LasDatasetLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference
  var lasDatasetLayer = LayerFactory.Instance.CreateLayer(uri, map) as LasDatasetLayer;
 ```
 
-LAS dataset layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload with a [LasDatasetLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20554.html) instance as the LayerCreationParams argument. This pattern allows additional layer configuration options to be specified upfront.  
+LAS dataset layers can also be created using the `T CreateLayer<T>(LayerCreationParams layerDef, ...)` overload with a [LasDatasetLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20554.html) instance as the LayerCreationParams argument. This pattern allows additional layer configuration options to be specified upfront.  
 
 In this example, a LAS dataset layer is created with a user-specified name and visibility of false:
 
@@ -543,49 +709,49 @@ Here is a table showing the different types of symbology renderers available and
 		<th width ="24%">Surface Target</th><th width="38%">Renderer Type</th><th width="38%">TinRendererDefinition class</th>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  ***  <BR><BR> (StretchAttribute = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.Elevation</a>)</td>
+		<td>Points <BR><BR><BR><BR></td><td>Elevation <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  ***  <BR><BR> (StretchAttribute = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.Elevation</a>)</td>
 	</tr>
          <tr>
-		<td>Points</td><td>Elevation Classified</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18623.html">LasPointClassBreaksRendererDefinition</a></td>
+		<td>Points</td><td>Elevation Classified</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18623.html">LasPointClassBreaksRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR><BR></td><td>Intensity <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  <BR><BR> (StretchAttribute = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.Intensity</a>)</td>
+		<td>Points <BR><BR><BR><BR></td><td>Intensity <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  <BR><BR> (StretchAttribute = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.Intensity</a>)</td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR><BR></td><td>Scan Angle <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  <BR><BR> (StretchAttribute = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.ScanAngle</a>)</td>
+		<td>Points <BR><BR><BR><BR></td><td>Scan Angle <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18715.html">LasStretchRendererDefinition</a>  <BR><BR> (StretchAttribute = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic152.html">ArcGIS.Core.CIM.LASStretchAttribute.ScanAngle</a>)</td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR></td><td>Classification <BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19270.html">LasAttributeType.Classification</a>)</td>
+		<td>Points <BR><BR><BR></td><td>Classification <BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19270.html">LasAttributeType.Classification</a>)</td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR></td><td>Return Number <BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19270.html">LasAttributeType.ReturnNumber</a>)</td>
+		<td>Points <BR><BR><BR></td><td>Return Number <BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19270.html">LasAttributeType.ReturnNumber</a>)</td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR></td><td>Number of Returns <BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19270.html">LasAttributeType.NumberOfReturns</a>)</td>
+		<td>Points <BR><BR><BR></td><td>Number of Returns <BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19270.html">LasAttributeType.NumberOfReturns</a>)</td>
 	</tr>
          <tr>
-		<td>Points <BR><BR><BR> </td><td>Point Source ID <BR><BR><BR> </td><td> <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19270.html">LasAttributeType.PointSourceID</a>)</td>
+		<td>Points <BR><BR><BR> </td><td>Point Source ID <BR><BR><BR> </td><td> <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18746.html">LasUniqueValueRendererDefinition</a>  <BR><BR> (AttributeType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19270.html">LasAttributeType.PointSourceID</a>)</td>
 	</tr>
          <tr>
-		<td>Edges</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19065.html">TinEdgeRendererDefinition</a></td>
+		<td>Edges</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19065.html">TinEdgeRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Edges</td><td>Edge Type</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a></td>
+		<td>Edges</td><td>Edge Type</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19029.html">TinBreaklineRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Contours</td><td>Contours</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
+		<td>Contours</td><td>Contours</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19050.html">TinContourRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Simple</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
+		<td>Surface</td><td>Simple</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19124.html">TinFaceRendererDefinition</a></td>
 	</tr>
          <tr>
-		<td>Surface<BR><BR><BR><BR></td><td>Elevation<BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
+		<td>Surface<BR><BR><BR><BR></td><td>Elevation<BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceElevation</a>)</td>
 	</tr>
          <tr>
-		<td>Surface <BR><BR><BR><BR></td><td>Slope <BR><BR><BR><BR></td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
+		<td>Surface <BR><BR><BR><BR></td><td>Slope <BR><BR><BR><BR></td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19106.html">TinFaceClassBreaksRendererDefinition</a>  <BR><BR> (CursorType = <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic254.html">ArcGIS.Core.CIM.TerrainDrawCursorType.FaceSlope</a>)</td>
 	</tr>
          <tr>
-		<td>Surface</td><td>Aspect</td><td><a href="https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
+		<td>Surface</td><td>Aspect</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19077.html">TinFaceClassBreaksAspectRendererDefinition</a></td>
 	</tr>
 </table>
 
@@ -593,7 +759,7 @@ Here is a table showing the different types of symbology renderers available and
 
 The LasDatasetLayer (same as the TINLayer) can have a maximum of **4** renderers - one for each of the point, edge, contour and surface targets. You must call `CanCreateRenderer` and `CanSetRenderer` in your code prior to creating and setting the renderers to ensure you are assigning valid renderers to the appropriate surface targets for the LasDatasetLayer. 
 
-As with the other surface layer types, use the [LasDatasetLayerCreationParams.RendererDefinitions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20589.html) property to assign initial renderers prior to creating the layer.  
+As with the other surface layer types, use the [LasDatasetLayerCreationParams.RendererDefinitions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20589.html) property to assign initial renderers prior to creating the layer.  
 
 ### Display Filters
 As a LAS dataset can reference many LAS files and surface constraints you can manipulate which points and surface constraints are drawn using a display filter. Being able to separate out data based on different values allows you to analyze and visualize the data quickly and efficiently. 
@@ -601,18 +767,18 @@ As a LAS dataset can reference many LAS files and surface constraints you can ma
 The display filter allows you to define a set of classification code(s) and/or return value(s) and/or classification flags that are stored with the points in the layer to manipulate the display. The various classification codes, return values, and classification flags are detailed below:
 
 **Classification codes:**  
-Classification codes are used to define the type of surface, or surfaces, that reflected the lidar pulse. Classification codes follow the American Society for Photogrammetry and Remote Sensing (ASPRS)* for LAS formats 1.1, 1.2, 1.3, and 1.4 and include codes for building, ground, water, vegetation, and so on. The classification codes present on a given `LasDatasetLayer` can be retrieved via the [Lasdataset.GetUniqueClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17699.html) method. 
+Classification codes are used to define the type of surface, or surfaces, that reflected the lidar pulse. Classification codes follow the American Society for Photogrammetry and Remote Sensing (ASPRS)* for LAS formats 1.1, 1.2, 1.3, and 1.4 and include codes for building, ground, water, vegetation, and so on. The classification codes present on a given `LasDatasetLayer` can be retrieved via the [Lasdataset.GetUniqueClassCodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17699.html) method. 
 
 Classification codes set in the list of classification codes on the filter are always **included**. A classification code that is not present in the list is assumed to be _excluded_ by the filter.
 
-*The [complete set of available classification codes](https://pro.arcgis.com/en/pro-app/help/data/las-dataset/storing-lidar-data.htm) from ASPRS.
+*The [complete set of available classification codes](https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.html) from ASPRS.
 
 **Return Values**  
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered (e.g. tops of trees or buildings) and the last returns with the lowest objects encountered (e.g. the ground). 
  
  ![pcl-return-filter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
 
-The return values that can be specified are represented as [LasReturnType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18351.html) enums. The return values present on a given `LasDatasetLayer` can be retrieved via the [LasDataset.GetUniqueReturns](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17701.html) method. 
+The return values that can be specified are represented as [LasReturnType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18351.html) enums. The return values present on a given `LasDatasetLayer` can be retrieved via the [LasDataset.GetUniqueReturns](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17701.html) method. 
 
 **Classification flags**   
 In many cases, when a classification is carried out on lidar data, points can fall into more than one classification category. In these cases, classification flags are specified in the lidar data to provide a secondary description or classification for the points. Classification flag values include synthetic, key-point, withheld, and overlap (see below). 
@@ -631,7 +797,7 @@ specification) but allows Classification of overlap points to be preserved.</td>
 </table>
 
 
-There are a few different ways of setting a display filter. You can use a coarse grained filter with the [LasPointDisplayFilterType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19271.html) enum and the [LasDatasetLayer.SetDisplayFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18601.html) method.   A few of the most common filter options are included in this enumeration - all points, ground points, non ground points, first return points: 
+There are a few different ways of setting a display filter. You can use a coarse grained filter with the [LasPointDisplayFilterType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19271.html) enum and the [LasDatasetLayer.SetDisplayFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18601.html) method.   A few of the most common filter options are included in this enumeration - all points, ground points, non ground points, first return points: 
 
 ```cs
 
@@ -643,7 +809,7 @@ There are a few different ways of setting a display filter. You can use a coarse
 
 ```
 
-Alternatively you can specify a list of classification codes with a different overload of [SetDisplayFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18602.html).  Or a list of return types with this overload of [SetDisplayFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18603.html):
+Alternatively you can specify a list of classification codes with a different overload of [SetDisplayFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18602.html).  Or a list of return types with this overload of [SetDisplayFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18603.html):
 
 ```cs
       // set display filter to a set of classification codes
@@ -656,7 +822,7 @@ Alternatively you can specify a list of classification codes with a different ov
       lasLayer.SetDisplayFilter(returns);
 ```
 
-If you need even more control you can use a [LasPointDisplayFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18657.html) to define the filter.  This object allows you to set a combination of returns, classification codes and point flags.   You can also modify the set of active surface constraints using this method.  Use this overload of [SetDisplayFIlter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18604.html) in this situation:
+If you need even more control you can use a [LasPointDisplayFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18657.html) to define the filter.  This object allows you to set a combination of returns, classification codes and point flags.   You can also modify the set of active surface constraints using this method.  Use this overload of [SetDisplayFIlter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18604.html) in this situation:
 
 ```cs
       // set up a display filter
@@ -672,12 +838,12 @@ If you need even more control you can use a [LasPointDisplayFilter](https://pro.
       lasLayer.SetDisplayFilter(returns);
 ```
 
-Retrieve the current display filter using the [GetDisplayFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18596.html) method. 
+Retrieve the current display filter using the [GetDisplayFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18596.html) method. 
 
 ### Active Surface Constraints
-Surface constraints are surface features stored in either geodatabase feature classes or shapefiles, and are usually derived from some sort of remote-sensing technique, such as photogrammetry, that the LAS dataset references. You can retrieve the set of constraints using a [LasDataset.GetSurfaceConstraints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17695.html) call. When filtering the LAS data on the layer you have the ability to turn the surface constraints on or off individually via the [SetActiveSurfaceConstraints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18599.html) method - independent of any other filter components.  Alternatively you can use the LasPointDisplayFilter to set the active surface constraints in conjunction with other filter options in one call. 
+Surface constraints are surface features stored in either geodatabase feature classes or shapefiles, and are usually derived from some sort of remote-sensing technique, such as photogrammetry, that the LAS dataset references. You can retrieve the set of constraints using a [LasDataset.GetSurfaceConstraints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17695.html) call. When filtering the LAS data on the layer you have the ability to turn the surface constraints on or off individually via the [SetActiveSurfaceConstraints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18599.html) method - independent of any other filter components.  Alternatively you can use the LasPointDisplayFilter to set the active surface constraints in conjunction with other filter options in one call. 
 
-Use [GetActiveSurfaceConstraints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18595.html) to obtain the set of surface constraints that are currently active. 
+Use [GetActiveSurfaceConstraints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18595.html) to obtain the set of surface constraints that are currently active. 
 
 ```cs
   // get the set of surface constraints from the dataset
@@ -696,9 +862,9 @@ Use [GetActiveSurfaceConstraints](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 ```
 
 ### Searching LAS data
-You can search for points from the layer using [SearchPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18598.html).  If a display filter has been set on the layer, then the filter is respected and only points that match the search filter AND display filter will be returned.   
+You can search for points from the layer using [SearchPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18598.html).  If a display filter has been set on the layer, then the filter is respected and only points that match the search filter AND display filter will be returned.   
 
-Iterate through the `LasPointCursor` and retrieve the individual `LasPoint` objects with the [MoveNext](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17759.html).  Alternatively if you are processing large numbers of results and interested in only the coordinates or file index and point ID identifiers, use the [MoveNextArray](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27829.html) method with pre-initialized arrays to gain faster performance.   You cannot mix using MoveNext and MoveNextArray within the same search result. 
+Iterate through the `LasPointCursor` and retrieve the individual `LasPoint` objects with the [MoveNext](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17759.html).  Alternatively if you are processing large numbers of results and interested in only the coordinates or file index and point ID identifiers, use the [MoveNextArray](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27829.html) method with pre-initialized arrays to gain faster performance.   You cannot mix using MoveNext and MoveNextArray within the same search result. 
 
 ```cs
   // search all points
@@ -767,11 +933,11 @@ Iterate through the `LasPointCursor` and retrieve the individual `LasPoint` obje
 ### Eye Dome Lighting
 Eye-dome lighting (EDL) is a shading technique that improves the perception of depth and contour when viewing LAS datasets.  An overview of this concept can be found here: [Eye Dome Lighting](https://www.esri.com/arcgis-blog/products/arcgis-pro/3d-gis/eye-dome-lighting/).   
 
-Get and set whether EDL is enabled on the layer with [IsEyeDomeLightingEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18611.html) and [SetEyeDomeLightingEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18605.html), 
+Get and set whether EDL is enabled on the layer with [IsEyeDomeLightingEnabled](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18611.html) and [SetEyeDomeLightingEnabled](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18605.html), 
 
-**EDL strength** adjusts the intensity of the resulting effects. You can adjust its value to any value between 0% and 100%. EDL is disabled when the value is set to 0%. The default is 50%. The larger the value, the stronger is the perception of depth.  Use [EyeDomeLightingStrength](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18610.html) and [SetEyeDomeLightingStrength](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18607.html) to get or set the EDL strength. 
+**EDL strength** adjusts the intensity of the resulting effects. You can adjust its value to any value between 0% and 100%. EDL is disabled when the value is set to 0%. The default is 50%. The larger the value, the stronger is the perception of depth.  Use [EyeDomeLightingStrength](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18610.html) and [SetEyeDomeLightingStrength](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18607.html) to get or set the EDL strength. 
 
-**EDL radius** controls the width of effects. Its values range between 1 and 5. The default value is 2 pixels wide. However, a larger radius will slow down the performance. Use [EyeDomeLightingRadius](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18609.html) and [SetEyeDomeLightingRadius](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18606.html) to get and set the EDL radius respectively. 
+**EDL radius** controls the width of effects. Its values range between 1 and 5. The default value is 2 pixels wide. However, a larger radius will slow down the performance. Use [EyeDomeLightingRadius](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18609.html) and [SetEyeDomeLightingRadius](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18606.html) to get and set the EDL radius respectively. 
 
 ```cs  
   var isEnabled = lasDatasetLayer.IsEyeDomeLightingEnabled;
@@ -792,7 +958,7 @@ Because of the volume of points that can exist in a LAS datasource, there are al
 
 At the 3.6 release, APIs were added to support this selection workflow on the `LasDatasetLayer` object.
 
-To configure the selection environment to limit the number of selectable points for a LAS dataset layer, use the [SetSelectableClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33820.html) and [SetSelectVisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33821.html) methods. To have all classification codes selectable, pass an empty list as the parameter to the `SetSelectableClassCodes` method. Note that these values are specific to each LAS dataset layer. The values are not preserved within the layer's CIM definition but are stored within the active map session. 
+To configure the selection environment to limit the number of selectable points for a LAS dataset layer, use the [SetSelectableClassCodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33820.html) and [SetSelectVisiblePoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33821.html) methods. To have all classification codes selectable, pass an empty list as the parameter to the `SetSelectableClassCodes` method. Note that these values are specific to each LAS dataset layer. The values are not preserved within the layer's CIM definition but are stored within the active map session. 
 
 
 ```cs
@@ -808,7 +974,7 @@ To configure the selection environment to limit the number of selectable points 
   lasDatasetLayer.SetSelectableClassCodes(new List<int>());
 ```
 
-There are also "get" methods available to determine the current values - [GetSelectableClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33817.html) and [GetSelectVisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33818.html).  As before, if the return value from `GetSelectableClassCodes` is an empty list, then this signifies that all classification codes are selectable. 
+There are also "get" methods available to determine the current values - [GetSelectableClassCodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33817.html) and [GetSelectVisiblePoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33818.html).  As before, if the return value from `GetSelectableClassCodes` is an empty list, then this signifies that all classification codes are selectable. 
 
 ```cs
   // must be on the MCT 
@@ -819,9 +985,9 @@ There are also "get" methods available to determine the current values - [GetSel
 ```
 
 
-The API method for selecting LAS points on a LAS dataset layer follows a similar pattern to selecting features on a FeatureLayer - use a filter and a `SelectionCombinationMethod` to select the points based on attribute and spatial criteria. To avoid potential performance and memory issues the [SelectAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33819.html) method returns only the number of LAS points selected rather than the set of actual points.
+The API method for selecting LAS points on a LAS dataset layer follows a similar pattern to selecting features on a FeatureLayer - use a filter and a `SelectionCombinationMethod` to select the points based on attribute and spatial criteria. To avoid potential performance and memory issues the [SelectAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33819.html) method returns only the number of LAS points selected rather than the set of actual points.
 
-There are a number of different selection filters available for selecting LAS points. The simplest is the [LasPointSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33866.html). This allows you to specify a [FilterGeometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33870.html) to provide the spatial criteria.  
+There are a number of different selection filters available for selecting LAS points. The simplest is the [LasPointSelectionFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33866.html). This allows you to specify a [FilterGeometry](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33870.html) to provide the spatial criteria.  
 
 ```cs
   // must be on the MCT 
@@ -842,7 +1008,7 @@ There are a number of different selection filters available for selecting LAS po
 
 ```
 
-Additionally the filter allows you to provide temporary overrides to the selection environment for the layer (the selectable classification codes and visible points flag). These overrides are only used for the Select operation using the filter and do not modify the existing selection environment for the layer. Use the [VisiblePoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33871.html) and [ClassCodes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33869.html) properties on the `LasPointSelectionFilter` for these overrides. 
+Additionally the filter allows you to provide temporary overrides to the selection environment for the layer (the selectable classification codes and visible points flag). These overrides are only used for the Select operation using the filter and do not modify the existing selection environment for the layer. Use the [VisiblePoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33871.html) and [ClassCodes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33869.html) properties on the `LasPointSelectionFilter` for these overrides. 
 
 Here's an example of this
 
@@ -874,8 +1040,8 @@ Here's an example of this
   selCount = await lasDatasetLayer.SelectAsync(filter2, SelectionCombinationMethod.New);
 ```
 
-Other selection filters available include the [LasPointClusterSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33833.html), the [LasPointPipelineSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33839.html), the 
-[LasPointPlaneSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33848.html) and the [LasPointRailSelectionFilter](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33855.html) which include additional configurable parameters to enhance the selection algorithm. 
+Other selection filters available include the [LasPointClusterSelectionFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33833.html), the [LasPointPipelineSelectionFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33839.html), the 
+[LasPointPlaneSelectionFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33848.html) and the [LasPointRailSelectionFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33855.html) which include additional configurable parameters to enhance the selection algorithm. 
 
 Here are some examples using the rail selection filter and the pipeline selection filter. 
 
@@ -913,7 +1079,7 @@ Here are some examples using the rail selection filter and the pipeline selectio
 
 ```
 
-You can determine if a LasDataset layer has a selection by using the [HasSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33822.html) or [SelectionCount](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33823.html) properties.  Use the [ClearSelection](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33816.html) method to clear a layer's selection. 
+You can determine if a LasDataset layer has a selection by using the [HasSelection](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33822.html) or [SelectionCount](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33823.html) properties.  Use the [ClearSelection](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33816.html) method to clear a layer's selection. 
 
 ```cs
   // get selection count
@@ -926,14 +1092,12 @@ You can determine if a LasDataset layer has a selection by using the [HasSelecti
 
 ```
 
-<!-- 
-
 ### Edit Classification Codes
 In many cases, LAS files may not be fully or correctly classified. API is provided to enable classification or data cleanup of classification codes and classification flags residing in a LAS dataset layer. When you modify the classification codes, the changes you make are written directly to the LAS files and are permanent. There are no items added to the undo / redo stack for this operation. 
 
-The [LasPointClassificationDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33679.html) represents the edit that will be performed on the set of selected LAS points. Set the [ClassCode](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33682.html) to assign a classification code.  Set or clear any of the [KeyPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33683.html), [OverlapPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33684.html), [SyntheticPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33685.html), [WithheldPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33686.html) flags to update the classification flags on the LAS points. 
+The [LasPointClassificationDescription](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33824.html) represents the edit that will be performed on the set of selected LAS points. Set the [ClassCode](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33827.html) to assign a classification code.  Set or clear any of the [KeyPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33828.html), [OverlapPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33829.html), [SyntheticPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33830.html), [WithheldPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33831.html) flags to update the classification flags on the LAS points. 
 
-Use the [CanClassifyLasPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33661.html) function to verify the `LasPointClassificationDescription` prior to calling [ClassifyLasPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33662.html) to perform the edit. 
+Use the [CanClassifyLasPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic34832.html) function to verify the `LasPointClassificationDescription` prior to calling [ClassifyLasPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic34833.html) to perform the edit. 
 
 ```cs
   // must be on the MCT
@@ -974,4 +1138,3 @@ Use the [CanClassifyLasPoints](https://pro.arcgis.com/en/pro-app/latest/sdk/api-
 
 ```
 
--->

@@ -1,10 +1,10 @@
 ArcGISPro 2.0 was a breaking change release. The 2.0 API changes and the procedure for migrating your 1.x add-ins and configurations are discussed within this document. 
 
- ```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
+Organization:  Esri, https://www.esri.com
 Date:          9/28/2021  
 ArcGIS Pro:    2.9 
 Visual Studio: 2017, 2019
@@ -131,7 +131,7 @@ Deprecated types and members were deleted at 2.0. Use of a deprecated type or me
 
 ### Other API Changes
 
-At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html).
+At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html).
 
 ## Changes
 
@@ -163,7 +163,7 @@ Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0 or la
 
 At ArcGIS Pro 2.0, the document version of ArcGIS Pro Projects and project templates (.aprx, .ppkx, and .aptx) was likewise changed to 2.0. Any project created or saved using ArcGIS Pro 2.0 will be saved with a document version of 2.0. Projects and project templates with a document version of 2.0 can only be opened by ArcGIS Pro 2.0 or later. Conversely, Projects created with a document version of 1.x can be opened both by ArcGIS Pro 1.x and 2.0. 
 
-Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.0. If the project was originally created with ArcGIS Pro 1.x, a warning will appear before changes are saved. If you proceed, the document version of the project will be changed to 2.0, and ArcGIS Pro 1.x will not be able to open it. If the project is shared with others, consider saving a copy of the project that is specific to ArcGIS Pro 2.0 using Save As. Consult [https://pro.arcgis.com/en/pro-app/help/projects/save-a-project.htm](https://pro.arcgis.com/en/pro-app/help/projects/save-a-project.htm) for more information.
+Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.0. If the project was originally created with ArcGIS Pro 1.x, a warning will appear before changes are saved. If you proceed, the document version of the project will be changed to 2.0, and ArcGIS Pro 1.x will not be able to open it. If the project is shared with others, consider saving a copy of the project that is specific to ArcGIS Pro 2.0 using Save As. Consult [https://doc.esri.com/en/arcgis-pro/latest/help/projects/save-a-project.htm](https://doc.esri.com/en/arcgis-pro/latest/help/projects/save-a-project.html) for more information.
 
 ## Pre-Migration
 
@@ -342,7 +342,7 @@ Please consult {[ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0) for
 
 * Code that used a type or member marked as deprecated must now switch to the replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
 
-* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html) for a complete list of the API changes.
+* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html) for a complete list of the API changes.
 
 <br/>
 <br/>

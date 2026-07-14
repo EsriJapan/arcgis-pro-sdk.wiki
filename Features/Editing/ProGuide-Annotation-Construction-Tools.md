@@ -2,10 +2,10 @@
 Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
@@ -171,7 +171,7 @@ Build the sample. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.apr
 
 **Step 7**
 
-The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76072.html) method which uses an Inspector object.  In this example we will change 4 text attribute values; TextString, Color, VerticalAlignment and Underline in addition to setting the AnnotationClassID, SymbolID and Shape. 
+The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOperation.Create](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76072.html) method which uses an Inspector object.  In this example we will change 4 text attribute values; TextString, Color, VerticalAlignment and Underline in addition to setting the AnnotationClassID, SymbolID and Shape. 
 
 In order to supply AnnotationClassID and SymbolID values, the valid labels and symbols for the annotation feature class need to be determined.  The label and symbol collections can be retrieved by accessing the CIM definition of the annotation feature class. These routines need to run on the MCT, so wrap in a QueuedTask.Run. The following code illustrates this
 
@@ -270,7 +270,7 @@ Using the inspector object obtained from the **CurrentTemplate**, assign the Ann
 
 In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID** or **FeatureGlobalID** (if using a GlobalID relationship), **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. _All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are **optional**_. They are **not** guaranteed to exist (in the physical schema).  
 
-For this reason, the [AnnotationProperties class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20389.html) was introduced at ArcGIS Pro 2.2 which provides access to the text attributes of an annotation feature.  Obtain the AnnotationProperties class using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20519.html) method.  Set the individual text attributes and CIMTextGraphic shape as appropriate and then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20520.html) method to assign the values back on to the Inspector object. 
+For this reason, the [AnnotationProperties class](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20389.html) was introduced at ArcGIS Pro 2.2 which provides access to the text attributes of an annotation feature.  Obtain the AnnotationProperties class using the [Inspector.GetAnnotationProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20519.html) method.  Set the individual text attributes and CIMTextGraphic shape as appropriate and then use the [Inspector.SetAnnotationProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20520.html) method to assign the values back on to the Inspector object. 
 
 ```cs    
    // get the annotation properties

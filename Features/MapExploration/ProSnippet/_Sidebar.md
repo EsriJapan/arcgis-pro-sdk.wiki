@@ -3,7 +3,7 @@
 ### ProSnippets: MapExploration
 
 
-#### [Map View](ProSnippets-MapExploration#map-view)
+### [Map View](ProSnippets-MapExploration#map-view)
 
 * [Get the Active Map TOC content type](ProSnippets-MapExploration#get-the-active-map-toc-content-type)<br>
 * [Set the Active Map TOC content type](ProSnippets-MapExploration#set-the-active-map-toc-content-type)<br>
@@ -13,7 +13,7 @@
 * [Enable View Linking](ProSnippets-MapExploration#enable-view-linking)<br>
 * [Export the contents of a scene to an exchange format such as glTF and STL.](ProSnippets-MapExploration#export-the-contents-of-a-scene-to-an-exchange-format-such-as-gltf-and-stl)<br>
 
-#### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
+### [Update MapView Extent (Zoom, Pan etc)](ProSnippets-MapExploration#update-mapview-extent-zoom-pan-etc)
 
 * [Go To Previous Camera](ProSnippets-MapExploration#go-to-previous-camera)<br>
 * [Go To Next Camera](ProSnippets-MapExploration#go-to-next-camera)<br>
@@ -43,14 +43,14 @@
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
 * [Expand Extent](ProSnippets-MapExploration#expand-extent)<br>
 
-#### [Maps](ProSnippets-MapExploration#maps)
+### [Maps](ProSnippets-MapExploration#maps)
 
 * [Get the active map's name](ProSnippets-MapExploration#get-the-active-maps-name)<br>
 * [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
 * [Calculate Selection tolerance in map units](ProSnippets-MapExploration#calculate-selection-tolerance-in-map-units)<br>
 * [MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)<br>
 
-#### [Layers](ProSnippets-MapExploration#layers)
+### [Layers](ProSnippets-MapExploration#layers)
 
 * [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
@@ -59,7 +59,7 @@
 * [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
 * [Display Table pane for Map Member](ProSnippets-MapExploration#display-table-pane-for-map-member)<br>
 
-#### [TableView](ProSnippets-MapExploration#tableview)
+### [TableView](ProSnippets-MapExploration#tableview)
 
 * [Set Table ViewingMode](ProSnippets-MapExploration#set-table-viewingmode)<br>
 * [Set ZoomLevel](ProSnippets-MapExploration#set-zoomlevel)<br>
@@ -93,11 +93,11 @@
 * [Change table View caption](ProSnippets-MapExploration#change-table-view-caption)<br>
 * [Get TableView from table pane](ProSnippets-MapExploration#get-tableview-from-table-pane)<br>
 
-#### [Features](ProSnippets-MapExploration#features)
+### [Features](ProSnippets-MapExploration#features)
 
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
 
-#### [Bookmarks](ProSnippets-MapExploration#bookmarks)
+### [Bookmarks](ProSnippets-MapExploration#bookmarks)
 
 * [Create a new bookmark using the active map view](ProSnippets-MapExploration#create-a-new-bookmark-using-the-active-map-view)<br>
 * [Add New Bookmark from CIMBookmark](ProSnippets-MapExploration#add-new-bookmark-from-cimbookmark)<br>
@@ -110,12 +110,12 @@
 * [Update Bookmark](ProSnippets-MapExploration#update-bookmark)<br>
 * [Update Extent for a Bookmark](ProSnippets-MapExploration#update-extent-for-a-bookmark)<br>
 
-#### [Time](ProSnippets-MapExploration#time)
+### [Time](ProSnippets-MapExploration#time)
 
 * [Step forward in time by 1 month](ProSnippets-MapExploration#step-forward-in-time-by-1-month)<br>
 * [Disable time in the map.](ProSnippets-MapExploration#disable-time-in-the-map)<br>
 
-#### [Animations](ProSnippets-MapExploration#animations)
+### [Animations](ProSnippets-MapExploration#animations)
 
 * [Set Animation Length](ProSnippets-MapExploration#set-animation-length)<br>
 * [Scale Animation](ProSnippets-MapExploration#scale-animation)<br>
@@ -128,17 +128,18 @@
 * [Create Range Keyframe](ProSnippets-MapExploration#create-range-keyframe)<br>
 * [Create Layer Keyframe](ProSnippets-MapExploration#create-layer-keyframe)<br>
 
-#### [Graphic overlay](ProSnippets-MapExploration#graphic-overlay)
+### [Graphic overlay](ProSnippets-MapExploration#graphic-overlay)
 
 * [Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)<br>
 * [Graphic Overlay with CIMPictureGraphic](ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)<br>
+* [Add overlay graphic with text](ProSnippets-MapExploration#add-overlay-graphic-with-text)<br>
 
-#### [Mapping Options](ProSnippets-MapExploration#mapping-options)
+### [Mapping Options](ProSnippets-MapExploration#mapping-options)
 
 * [Get/Set Selection Options](ProSnippets-MapExploration#getset-selection-options)<br>
 * [Get/Set Table Options](ProSnippets-MapExploration#getset-table-options)<br>
 
-#### [Popups](ProSnippets-MapExploration#popups)
+### [Popups](ProSnippets-MapExploration#popups)
 
 * [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
 * [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
@@ -147,7 +148,7 @@
 * [Show A pop-up With Custom Commands](ProSnippets-MapExploration#show-a-pop-up-with-custom-commands)<br>
 * [Show A Dynamic Pop-up](ProSnippets-MapExploration#show-a-dynamic-pop-up)<br>
 
-#### [Tools](ProSnippets-MapExploration#tools)
+### [Tools](ProSnippets-MapExploration#tools)
 
 * [Change symbol for a sketch tool](ProSnippets-MapExploration#change-symbol-for-a-sketch-tool)<br>
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>

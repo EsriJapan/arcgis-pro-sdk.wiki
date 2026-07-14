@@ -3,14 +3,14 @@ This ProConcepts will go cover the portal API in Pro, its usage, and relevant AP
 ArcGIS.Desktop.Core.dll
 ArcGIS.Desktop.Catalog.dll
 
-```
+```text
 Language:      C#
 Subject:       Sharing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025 
-ArcGIS Pro:    3.6  
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026 
+ArcGIS Pro:    3.7  
+Visual Studio: 2026
  ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -48,11 +48,11 @@ ArcGIS Online for organizations, on the other hand, lets your organization be a 
 
 The ArcGIS Pro SDK allows developers to access and search content, folders, and groups of a general portal (on-premises instance or ArcGIS Online) or a specific organization's subscription within that portal. The collection of portals currently defined for a given session of Pro is controlled by the `ArcGIS.Desktop.Core.ArcGISPortalManager` class. The ArcGISPortalManager is a singleton and can be accessed via the `ArcGISPortalManager.Current` property.
 
-By default, a portal connection to ArcGIS online is always added to the ArcGISPortalManager (unless network connectivity, firewall configuration, etc. prevents it). Any portal connection that is defined through the API (via the ArcGISPortalManager [AddPortal](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14689.html) method) or via the Pro "Portals" backstage tab are included in the ArcGISPortalManager's collection of portals and are shown in the list of Portals on the Portals backstage tab.
+By default, a portal connection to ArcGIS online is always added to the ArcGISPortalManager (unless network connectivity, firewall configuration, etc. prevents it). Any portal connection that is defined through the API (via the ArcGISPortalManager [AddPortal](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14689.html) method) or via the Pro "Portals" backstage tab are included in the ArcGISPortalManager's collection of portals and are shown in the list of Portals on the Portals backstage tab.
 
 ### Active Portal
 
-At any given point in time there is one Active Portal (or none if there are no portals specified). Usually, the active portal is connected but it does not have to be, especially if the logged on user has chosen (through the UI) not to cache his or her credentials between sessions. Refer to [Sign in to your organization](https://pro.arcgis.com/en/pro-app/help/projects/sign-in-to-your-organization.htm) and [Manage portal connections from ArcGIS Pro](https://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm) for more information on how to interact with ArcGIS Online and Portal via the Pro UI.
+At any given point in time there is one Active Portal (or none if there are no portals specified). Usually, the active portal is connected but it does not have to be, especially if the logged on user has chosen (through the UI) not to cache his or her credentials between sessions. Refer to [Sign in to your organization](https://doc.esri.com/en/arcgis-pro/latest/help/projects/sign-in-to-your-organization.html) and [Manage portal connections from ArcGIS Pro](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.html) for more information on how to interact with ArcGIS Online and Portal via the Pro UI.
 
 Note: You can be connected to many portals during a session but only one portal can be "the" active portal. The active portal drives the Pro catalog content, base maps, and so forth. The active portal is shown on the SignOnControl pulldown accessible on the top right of the Pro application ribbon bar.
 
@@ -111,7 +111,7 @@ Services provided by portal or by ArcGIS for Server may require a login before t
 
 Once signed in, a token is assigned to the session which is managed by the underlying `EsriHttpClient` instance. All calls to portal information or content go through EsriHttpClient. To sign out, call `portal.SignOut`. 
 
-Refer to [Manage portal connections from Pro](https://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm).
+Refer to [Manage portal connections from Pro](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.html).
 
 ### Portal Info
 
@@ -140,11 +140,11 @@ There are two primary search mechanisms on the `ArcGISPortal`. Use `portal.GetUs
 
 The corollary for `portal.GetUserContentAsync` in the Pro UI is the content retrieved for the "My Content" tab in either of the catalog pane or a catalog view.
 
-The `SearchItemsAsync` method on the ArcGISPortal class can be used to find any type of portal item. The method accepts a `PortalQueryParameters` argument that holds a query expression and other preferences for the search [see topic18193.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18193.html). ArcGIS for Portal has a full-featured text search engine and the PortalQueryParameters can accept a query expression and other preferences for the search. The query expression used to set the `Query` property can further refine search criteria using specific fields as well. Consult the [ArcGIS REST API](http://resources.arcgis.com/EN/HELP/ARCGIS-REST-API/INDEX.HTML#/SEARCH_REFERENCE/02R3000000MN000000/) for details on how to format query expressions.
+The `SearchItemsAsync` method on the ArcGISPortal class can be used to find any type of portal item. The method accepts a `PortalQueryParameters` argument that holds a query expression and other preferences for the search [see topic18193.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18193.html). ArcGIS for Portal has a full-featured text search engine and the PortalQueryParameters can accept a query expression and other preferences for the search. The query expression used to set the `Query` property can further refine search criteria using specific fields as well. Consult the [ArcGIS REST API](http://resources.arcgis.com/EN/HELP/ARCGIS-REST-API/INDEX.HTML#/SEARCH_REFERENCE/02R3000000MN000000/) for details on how to format query expressions.
 
 Consult the ProSnippets Sharing for examples on how to query portal. A complete example is provided in [portal execute a portal search](ProSnippets-sharing#portal-execute-a-portal-search). 
 
-Results from a search are returned in a `PortalQueryResultSet<PortalItem>` [topic18218.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18218.html). Depending on the number of results, more than one query may need to be executed to return all the items. The `portalQueryParams.Limit` property sets the maximum number of results to be included in the result set response. The default value is 10 and the maximum allowed value is 100. The start index, along with the limit parameter can be used to paginate the search results. The actual number of returned results may be less than Limit. This happens when the number of results remaining after StartIndex is less than Limit. If multiple queries are required to retrieve all the results, the `resultSet.NextQueryParameters` property will contain a new query parameters with the correct StartIndex set for the next page of results. The previous query string and limit is maintained. If the NextQueryParameters is **null** then there are no more results to be retrieved.
+Results from a search are returned in a `PortalQueryResultSet<PortalItem>` [topic18218.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18218.html). Depending on the number of results, more than one query may need to be executed to return all the items. The `portalQueryParams.Limit` property sets the maximum number of results to be included in the result set response. The default value is 10 and the maximum allowed value is 100. The start index, along with the limit parameter can be used to paginate the search results. The actual number of returned results may be less than Limit. This happens when the number of results remaining after StartIndex is less than Limit. If multiple queries are required to retrieve all the results, the `resultSet.NextQueryParameters` property will contain a new query parameters with the correct StartIndex set for the next page of results. The previous query string and limit is maintained. If the NextQueryParameters is **null** then there are no more results to be retrieved.
 
 In this example, the results are added to a collection in a loop until there are no more results to be retrieved. The loop will exit when the NextQueryParameters is null.
 
@@ -178,4 +178,4 @@ Because results are "PortalItems" and PortalItem "is a" Item, it can be passed a
 
 ### Basemaps 
 
-Administrators of portals or organizations can configure custom basemap galleries. The list of basemaps that comprise the basemap gallery can be retrieved via the `portal.GetBasemapsAsync()` method, [topic 20332](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20332.html). Each basemap is returned as an `ArcIGS.Desktop.Core.PortalItem`. Any of the basemap items can be set as the Pro basemap on the map via `map.SetbasemapLayers(portalItem)`, [topic 20816](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20816.html).
+Administrators of portals or organizations can configure custom basemap galleries. The list of basemaps that comprise the basemap gallery can be retrieved via the `portal.GetBasemapsAsync()` method, [topic 20332](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20332.html). Each basemap is returned as an `ArcIGS.Desktop.Core.PortalItem`. Any of the basemap items can be set as the Pro basemap on the map via `map.SetbasemapLayers(portalItem)`, [topic 20816](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20816.html).

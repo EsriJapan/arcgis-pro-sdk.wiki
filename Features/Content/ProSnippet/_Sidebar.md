@@ -3,7 +3,7 @@
 ### ProSnippets: Content
 
 
-#### [Dialogs](ProSnippets-Content#dialogs)
+### [Dialogs](ProSnippets-Content#dialogs)
 
 * [OpenItemDialog](ProSnippets-Content#openitemdialog)<br>
 * [Show OpenItemDialog](ProSnippets-Content#show-openitemdialog)<br>
@@ -11,7 +11,7 @@
 * [Show SaveItemDialog](ProSnippets-Content#show-saveitemdialog)<br>
 * [BrowseDialogItems](ProSnippets-Content#browsedialogitems)<br>
 
-#### [Retrieving Project Items](ProSnippets-Content#retrieving-project-items)
+### [Retrieving Project Items](ProSnippets-Content#retrieving-project-items)
 
 * [Get MapProjectItems](ProSnippets-Content#get-mapprojectitems)<br>
 * [Get FolderConnectionProjectItems](ProSnippets-Content#get-folderconnectionprojectitems)<br>
@@ -19,7 +19,7 @@
 * [Get LocatorConnectionProjectItems](ProSnippets-Content#get-locatorconnectionprojectitems)<br>
 * [Get Project Items by ProjectItem type](ProSnippets-Content#get-project-items-by-projectitem-type)<br>
 
-#### [Working with Project Items](ProSnippets-Content#working-with-project-items)
+### [Working with Project Items](ProSnippets-Content#working-with-project-items)
 
 * [Add Folder to Project as IProjectItem](ProSnippets-Content#add-folder-to-project-as-iprojectitem)<br>
 * [Add GDBProjectItem to Project as IProjectItem](ProSnippets-Content#add-gdbprojectitem-to-project-as-iprojectitem)<br>
@@ -31,7 +31,7 @@
 * [Create A PortalFolder](ProSnippets-Content#create-a-portalfolder)<br>
 * [Get Folder Item Content from Project PortalItem](ProSnippets-Content#get-folder-item-content-from-project-portalitem)<br>
 
-#### [Catalog Window](ProSnippets-Content#catalog-window)
+### [Catalog Window](ProSnippets-Content#catalog-window)
 
 * [Set the catalog dockpane as the active window](ProSnippets-Content#set-the-catalog-dockpane-as-the-active-window)<br>
 * [Check if the Catalog Window is the active window](ProSnippets-Content#check-if-the-catalog-window-is-the-active-window)<br>
@@ -40,12 +40,12 @@
 * [Get the secondary portal catalog content](ProSnippets-Content#get-the-secondary-portal-catalog-content)<br>
 * [Set the secondary portal catalog content](ProSnippets-Content#set-the-secondary-portal-catalog-content)<br>
 
-#### [Geodatabase Content](ProSnippets-Content#geodatabase-content)
+### [Geodatabase Content](ProSnippets-Content#geodatabase-content)
 
 * [Geodatabase Content from Browse Dialog](ProSnippets-Content#geodatabase-content-from-browse-dialog)<br>
 * [Geodatabase Content from Catalog selection](ProSnippets-Content#geodatabase-content-from-catalog-selection)<br>
 
-#### [Favorites](ProSnippets-Content#favorites)
+### [Favorites](ProSnippets-Content#favorites)
 
 * [Add a Favorite - Folder](ProSnippets-Content#add-a-favorite---folder)<br>
 * [Insert a Favorite - Geodatabase path](ProSnippets-Content#insert-a-favorite---geodatabase-path)<br>
@@ -55,7 +55,7 @@
 * [Remove All Favorites](ProSnippets-Content#remove-all-favorites)<br>
 * [FavoritesChangedEvent](ProSnippets-Content#favoriteschangedevent)<br>
 
-#### [Metadata](ProSnippets-Content#metadata)
+### [Metadata](ProSnippets-Content#metadata)
 
 * [Item: Get its IMetadata interface](ProSnippets-Content#item-get-its-imetadata-interface)<br>
 * [Item: Get an item's metadata: GetXML](ProSnippets-Content#item-get-an-items-metadata-getxml)<br>
@@ -72,7 +72,7 @@
 * [Item: Save the metadata of the current item using customized XSLT: SaveMetadataAsUsingCustomXSLT](ProSnippets-Content#item-save-the-metadata-of-the-current-item-using-customized-xslt-savemetadataasusingcustomxslt)<br>
 * [Item: Upgrade the metadata of the current item: UpgradeMetadata](ProSnippets-Content#item-upgrade-the-metadata-of-the-current-item-upgrademetadata)<br>
 
-#### [Portal Projects](ProSnippets-Content#portal-projects)
+### [Portal Projects](ProSnippets-Content#portal-projects)
 
 * [Workflow to open an ArcGIS Pro project](ProSnippets-Content#workflow-to-open-an-arcgis-pro-project)<br>
 * [Determine if the project is a portal project from a project's path](ProSnippets-Content#determine-if-the-project-is-a-portal-project-from-a-projects-path)<br>
@@ -82,7 +82,7 @@
 * [Retrieve a project item from a portal and open it](ProSnippets-Content#retrieve-a-project-item-from-a-portal-and-open-it)<br>
 * [Retrieve the list of recently opened projects](ProSnippets-Content#retrieve-the-list-of-recently-opened-projects)<br>
 
-#### [Project](ProSnippets-Content#project)
+### [Project](ProSnippets-Content#project)
 
 * [Create a new project](ProSnippets-Content#create-a-new-project)<br>
 * [Create an empty project](ProSnippets-Content#create-an-empty-project)<br>
@@ -113,7 +113,7 @@
 * [Clear Pinned Project Templates](ProSnippets-Content#clear-pinned-project-templates)<br>
 * [Pin / UnPin Project Templates](ProSnippets-Content#pin--unpin-project-templates)<br>
 
-#### [Project Items](ProSnippets-Content#project-items)
+### [Project Items](ProSnippets-Content#project-items)
 
 * [Add a folder connection item to the current project](ProSnippets-Content#add-a-folder-connection-item-to-the-current-project)<br>
 * [Add a geodatabase item to the current project](ProSnippets-Content#add-a-geodatabase-item-to-the-current-project)<br>
@@ -144,7 +144,7 @@
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
 
-#### [Project Units](ProSnippets-Content#project-units)
+### [Project Units](ProSnippets-Content#project-units)
 
 * [Get The Full List of All Available Unit Formats](ProSnippets-Content#get-the-full-list-of-all-available-unit-formats)<br>
 * [Get The List of Unit Formats for the Current Project](ProSnippets-Content#get-the-list-of-unit-formats-for-the-current-project)<br>
@@ -155,7 +155,7 @@
 * [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
 * [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
 
-#### [Application Options](ProSnippets-Content#application-options)
+### [Application Options](ProSnippets-Content#application-options)
 
 * [Get GeneralOptions](ProSnippets-Content#get-generaloptions)<br>
 * [Set GeneralOptions to Use Custom Settings](ProSnippets-Content#set-generaloptions-to-use-custom-settings)<br>

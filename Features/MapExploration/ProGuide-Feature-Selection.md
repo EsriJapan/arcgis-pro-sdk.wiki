@@ -1,12 +1,12 @@
  
-```
+```text
 Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide demonstrates how to create a simple map tool for feature selection. See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
@@ -125,7 +125,7 @@ Return to the OnSketchCompleteAsync routine.  Replace the ActiveMapView.SelectFe
   }
 ```
 
-The [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) object is new at 3.0.  It replaces the generic .NET collection of `IEnumerable<KeyValuePair<MapMember,List<long>>>` which methods such as MapView.SelectFeatures returned or consumed.  You can return to this enumeration structure by referencing the [ToDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76777.html) method as shown above.  Similarly, a SelectionSet can be constructed from an enumeration by using the [FromDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76773.html) static method.  For example
+The [SelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) object is new at 3.0.  It replaces the generic .NET collection of `IEnumerable<KeyValuePair<MapMember,List<long>>>` which methods such as MapView.SelectFeatures returned or consumed.  You can return to this enumeration structure by referencing the [ToDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28476.html) method as shown above.  Similarly, a SelectionSet can be constructed from an enumeration by using the [FromDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76773.html) static method.  For example
 
 ```cs
       SelectionSet selection = SelectionSet.FromDictionary(enumFeatures);

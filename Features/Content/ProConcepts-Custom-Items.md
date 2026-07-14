@@ -1,13 +1,13 @@
-In Pro, all content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html)&#41;.  To learn more about *items* in Pro consult [ProConcepts: Project Items](ProConcepts-Content-and-Items).  In this ProConcepts we cover how to 'customize' ArcGIS Pro's Catalog to include "custom items" and "custom _project_ items". 
+In Pro, all content is represented as Items &#40;[Item topic 9110](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9110.html)&#41;.  To learn more about *items* in Pro consult [ProConcepts: Project Items](ProConcepts-Content-and-Items).  In this ProConcepts we cover how to 'customize' ArcGIS Pro's Catalog to include "custom items" and "custom _project_ items". 
 
- ```
+ ```text
 Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025  
-ArcGIS Pro:    3.6  
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026  
+ArcGIS Pro:    3.7  
+Visual Studio: 2026
  ```
 ********
 
@@ -34,9 +34,9 @@ Visual Studio: 2022
 
 In the Pro Catalog panes, all content is an "_Item_". Content that is browsed on disk or online that is external to the project are considered items. Content that is persisted into a project (aprx) are considered _project_ items. Custom items are a special type of _item_ that allows 3rd parties to add (or "include") their _proprietary file types_ into Pro and to define the custom behavior, context menu items, etc. for "that" particular content type. Without the custom item, Pro would "skip" the corresponding file content item when browsing or searching on disk and it otherwise would not be shown (in catalog panes or browse dialogs). 
 
-Custom items, however, are **not** a mechanism for extending or overriding _existing_ item types already recognized by Pro (not all of which are shown in catalog or browse). If Pro already has an Item implementation for a particular file type then attempting to replace it or override it with a custom item will be ignored. The complete list of content types already supported by Pro can be found in the [supported data types and items](https://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) document in the Pro help. None of these data types can be implemented with a custom item.
+Custom items, however, are **not** a mechanism for extending or overriding _existing_ item types already recognized by Pro (not all of which are shown in catalog or browse). If Pro already has an Item implementation for a particular file type then attempting to replace it or override it with a custom item will be ignored. The complete list of content types already supported by Pro can be found in the [supported data types and items](https://doc.esri.com/en/arcgis-pro/latest/help/projects/supported-data-types-and-items.html) document in the Pro help. None of these data types can be implemented with a custom item.
 
-In the screenshot below, a custom item has been defined for a file content type of ".quake" and as a result, "quake content" is shown in the catalog pane whenever a ".quake" file is browsed on disk &#40;".quake" is a made-up xml file format used in the [ProjectCustomItemEarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) sample to illustrate use of custom items&#41;
+In the screenshot below, a custom item has been defined for a file content type of ".quake" and as a result, "quake content" is shown in the catalog pane whenever a ".quake" file is browsed on disk &#40;".quake" is a made-up xml file format used in the [ProjectCustomItemEarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/QuakeItem) sample to illustrate use of custom items&#41;
 
 ![Sample Custom Item](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/custom-item1.png "Sample screen shot of a custom item implementation")
 
@@ -65,7 +65,7 @@ It may also be beneficial to disable Pro indexing on your development machine (i
 
 ## Custom Items
 
-Any implementation of a *Custom Item* concrete class has to derive from *CustomItemBase* &#40;[Item topic 25989](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25989.html)&#41; which in turn derives from the *Item* base class &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html)&#41;.
+Any implementation of a *Custom Item* concrete class has to derive from *CustomItemBase* &#40;[Item topic 25989](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic25989.html)&#41; which in turn derives from the *Item* base class &#40;[Item topic 9110](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9110.html)&#41;.
 
 Any *Custom Item* implementation also requires an entry in config.daml, specifically it requires a registration entry under the *esri_customItems* category.  To register a *Custom Item* class a new component needs to be added to the *esri_customItems* category.  This newly added component defines the file extension which triggers a *Custom Item* and also provides the name of the *CustomItem* code-behind class that is handling the processing of this *Custom Item*.
 
@@ -93,7 +93,7 @@ The newly added component specifies:
    * The associated file extension (optional). Files with this extension will be associated with your custom item.
    * Any keywords relevant for search.
    * An associated context menu (optional)
-   * A `<filterFlag>` child element that allows you to define default behavior for the custom item. The values of the `<type>` child element can be any one of the values of the [BrowseProjectFilter.FilterFlag Enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27529.html)  For example, if you use the `AddToMap` flag, the custom item will be displayed in Pro's Add To Map browse dialog.
+   * A `<filterFlag>` child element that allows you to define default behavior for the custom item. The values of the `<type>` child element can be any one of the values of the [BrowseProjectFilter.FilterFlag Enumeration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27529.html)  For example, if you use the `AddToMap` flag, the custom item will be displayed in Pro's Add To Map browse dialog.
 
 
 Note: The Pro SDK custom item template will add the required daml with default values and category component registration automatically for you.
@@ -325,7 +325,7 @@ Item content can be added to ArcGIS Pro using the following application workflow
 
 In addition to the above you can add your own custom entry points. For example, adding an "Add to Map" menu item to the context menu associated with your custom item. 
 
-To support the above application workflows, your custom item must implement the [IMappableItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26340.html) interface.  
+To support the above application workflows, your custom item must implement the [IMappableItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26340.html) interface.  
 
 ```cs
 internal class AddToMapCustomItem : CustomItemBase, IMappableItem, IMappableItemEx
@@ -338,7 +338,7 @@ internal class AddToMapCustomItem : CustomItemBase, IMappableItem, IMappableItem
 }
 ```
 
-Return true from [IMappableItem.CanAddToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26345.html) for the appropriate map type.  In the following code snippet, the custom item can only be added to a 2D map. 
+Return true from [IMappableItem.CanAddToMap](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26345.html) for the appropriate map type.  In the following code snippet, the custom item can only be added to a 2D map. 
 
 ```cs
   public bool CanAddToMap(MapType? mapType)
@@ -353,11 +353,9 @@ Return true from [IMappableItem.CanAddToMap](https://pro.arcgis.com/en/pro-app/l
   }
 ```
 
-Next, implement the [IMappableItem.OnAddToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26346.html) and [IMappableItemEx.OnAddToMapEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72569.html) methods. Typically you will be reading your custom item's data file, processing the data and then creating layers, group layers or standalone tables pointing to the data.
+Next, implement the [IMappableItem.OnAddToMap](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26346.html) method. Typically you will be reading your custom item's data file, processing the data and then creating layers, group layers or standalone tables pointing to the data.
 
-Note that IMappableItemEx differs from IMappableItem only in the return values of the OnAddToMapEx methods, returning an array of the mapMember Uris that you have added to the map rather than the void return value of the IMappableItem.OnAddToMap methods. 
-
-For all of the application workflows listed above, the OnAddToMap and OnAddToMapEx methods are called on the MCT, meaning you do not need to wrap any code within a QueuedTask.Run. If you add custom entry points, you are responsible for ensuring that your code is on the correct thread.
+For all of the application workflows listed above, the OnAddToMap method is called on the MCT, meaning you do not need to wrap any code within a QueuedTask.Run. If you add custom entry points, you are responsible for ensuring that your code is on the correct thread.
 
 Here's a sample implementation of the IMappableItem.OnAddToMap methods.
 
@@ -440,7 +438,7 @@ If you have problems adding your custom item content to a map double check the f
 
 ### Implementation
 
-Any implementation of a *Custom Project Item* concrete class has to derive from *CustomProjectItemBase* &#40;[Item topic 26007](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26007.html)&#41; which in turn derives from `CustomItemBase` (described previously) and, ultimately, from the *Item* base class itself &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9110.html)&#41;.
+Any implementation of a *Custom Project Item* concrete class has to derive from *CustomProjectItemBase* &#40;[Item topic 26007](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26007.html)&#41; which in turn derives from `CustomItemBase` (described previously) and, ultimately, from the *Item* base class itself &#40;[Item topic 9110](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9110.html)&#41;.
 
 *Custom Project Item*s must also be registered within the `esri_customItems` category (same as "regular" custom items) in the config.daml. Custom project items have an additional attribute on their daml component - "containerType" - which must be set to the content "type" attribute of the project item container with which the custom project item is associated. Custom project items must be associated with a container. When you run the custom project item template from the Pro SDK it will create a custom project item and an associated custom project item container for you.  
 Containers derive from `CustomProjectItemContainer<T>` where "T" must be the custom project item "type" the container contains. The container class must be registered in the "esri_core_projectContainers" category within the config.daml. All *Custom project item containers* have an associated "container type" which is an arbitrary unique string used to identify the container within the project container collection (and will be referenced by the custom project item "containerType" daml attribute).  

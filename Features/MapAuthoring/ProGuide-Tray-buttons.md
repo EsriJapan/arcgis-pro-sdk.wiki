@@ -2,13 +2,13 @@
 Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
-Tray buttons can be found at the bottom of a map view or a layout view.  There are a number of different types of tray buttons.  For more information on Map Tray Buttons, see the [Map Tray Buttons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring#map-tray-buttons) section in the Map Authoring ProConcepts.  For Layout Tray Button information see the [Layout Tray Button](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Layouts#layout-tray-buttons) section in the Layouts ProConcepts. 
+Tray buttons can be found at the bottom of a map view or a layout view.  There are a number of different types of tray buttons.  For more information on Map Tray Buttons, see the [Map Tray Buttons](ProConcepts-Map-Authoring#map-tray-buttons) section in the Map Authoring ProConcepts.  For Layout Tray Button information see the [Layout Tray Button](ProConcepts-Layouts#layout-tray-buttons) section in the Layouts ProConcepts. 
 
 This ProGuide demonstrates how to create each of the three Tray Buttons types.
 * [Map Tray Button](#map-tray-button) - will change the map extent to the visible extent of all layers in the map.
@@ -21,7 +21,7 @@ The code used to illustrate this add-in can be found at [Tray Buttons](https://g
 
 **Prerequisites**
 
-Create a new add-in, and name the project TrayButtons. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+Create a new add-in, and name the project TrayButtons. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 ## Map Tray Button
 **Step 1. Create a new map tray button.**  
@@ -70,7 +70,7 @@ Call the `ZoomToVisibleLayersAsync` method from the `DoClick()` method, which is
 ```
 
 **Step 3. Modify the config file.**  
-The default image assigned to a MapTrayButton is a generic color button. To change it, open the config.daml and from the [DAML icon reference page](https://github.com/esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons) find the zoom to extent icon. It's name is ZoomFullExtent16 or ZoomFullExtent32. These names will replace GenericButtonRed32 and GenericButtonRed16 in the config.daml entry. Additionally, in the same content line, is the tooltipHeading and tooltip. Change the heading to: “Zoom to visible layers extent”. Change the tooltip to: "This tray button will zoom to the extent of it's visible layers”.
+The default image assigned to a MapTrayButton is a generic color button. To change it, open the config.daml and from the [DAML icon reference page](DAML-ID-Reference-Icons) find the zoom to extent icon. It's name is ZoomFullExtent16 or ZoomFullExtent32. These names will replace GenericButtonRed32 and GenericButtonRed16 in the config.daml entry. Additionally, in the same content line, is the tooltipHeading and tooltip. Change the heading to: “Zoom to visible layers extent”. Change the tooltip to: "This tray button will zoom to the extent of it's visible layers”.
 
 ```xml
  <content L_name="ZoomToVisibleExtentTrayButton" 
@@ -223,7 +223,7 @@ Change the icon for the layout tray button. Use the Rulers16 and Rulers32 images
 To clean up the code, delete the region PopupToggleButton and optionally the TrayButtonType.Button region with associated `ClickCommand` line in `Initialize` all found in the LayoutGuideToggle.cs file. Optionally the LayoutGuideTogglePopupView.xaml and the LayoutGuideTogglePopupViewModel.cs can be deleted because they are not used. 
 
 **Step 7. Build and test the Add-in.**  
-Build the project and open ArcGIS Pro with a project that has a layout, or optionally create a new layout. Follow the help to [add guides to the layout](https://pro.arcgis.com/en/pro-app/latest/help/layouts/page-setup.htm), the guides are created by right clicking on the rulers. Author them any way that allows you to tell when they are on and off. Use the tray button to toggle the state of the guides.  Turn the guides on using the Pro UI (using either the Layout Contents context menu or the ruler context menu) and see the tray button toggle state update. 
+Build the project and open ArcGIS Pro with a project that has a layout, or optionally create a new layout. Follow the help to [add guides to the layout](https://doc.esri.com/en/arcgis-pro/latest/help/layouts/page-setup.html), the guides are created by right clicking on the rulers. Author them any way that allows you to tell when they are on and off. Use the tray button to toggle the state of the guides.  Turn the guides on using the Pro UI (using either the Layout Contents context menu or the ruler context menu) and see the tray button toggle state update. 
 
 Close ArcGIS Pro and return to Visual Studio.
 

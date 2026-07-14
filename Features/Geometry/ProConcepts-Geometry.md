@@ -4,14 +4,14 @@ and methods to manipulate ArcGIS.Core.Geometry geometry instances using Geometry
 ArcGIS.Core.dll
 
 
-```
+```text
 Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -26,7 +26,7 @@ Visual Studio: 2022
  * [GeometryEngine.Instance](#geometryengineinstance)
     * [Performing spatial operations](#performing-spatial-operations)
     * [Performing relational operations](#performing-relational-operations)
-      * [Dimensionality] (#dimensionality)
+      * [Dimensionality](#dimensionality)
       * [Interiors, boundaries, and exteriors](#interiors-boundaries-and-exteriors)
       * [Predefined relational operations](#predefined-relational-operations)
       * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
@@ -55,7 +55,7 @@ When building geometries, there are typically two scenarios. You know the entire
 
 The static convenience methods as well as most builder constructors and methods can run on any thread. There are a few builder methods that need to run on the MCT thread. If a method must be called on the MCT thread, it is noted in the summary of the method. 
 
-Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8402.html) and the [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27336.html). Here are some examples of using both the convenience methods and the MapPointBuilderEx class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
+Let's start by examining the simplest of geometries; the [MapPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8402.html) and the [MapPointBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27336.html). Here are some examples of using both the convenience methods and the MapPointBuilderEx class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
 
 ```c#
     // create a point with x,y 
@@ -170,9 +170,9 @@ What if you want to create a copy of a MapPoint but ensure the Z value is 10?  C
 
 Note that setting the z-value on the MapPointBuilderEx automatically sets the HasZ attribute to true. Similarly, setting the m-value or ID-value automatically sets the HasM or HasID attribute to true.
 
-Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8660.html) and the [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72941.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilderEx class, otherwise create an instance of the PolylineBuilderEx class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
+Next, lets look at the [Polyline](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8660.html) and the [PolylineBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72941.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilderEx class, otherwise create an instance of the PolylineBuilderEx class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
 
-As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods. If you want to control the attributes that are derived from the parameters in the convenience methods, there are overwritten methods which use [AttributeFlags enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72313.html). For builder classes other than the MapPointBuilderEx, the constructors also use the AttributeFlags enumeration to control how attributes are derived unless the input geometry is the same type as the builder. In that case, the attributes are inherited from the input geometry.
+As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods. If you want to control the attributes that are derived from the parameters in the convenience methods, there are overwritten methods which use [AttributeFlags enumeration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72313.html). For builder classes other than the MapPointBuilderEx, the constructors also use the AttributeFlags enumeration to control how attributes are derived unless the input geometry is the same type as the builder. In that case, the attributes are inherited from the input geometry.
 
 
 ```cs
@@ -226,12 +226,12 @@ As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the p
   // polyline2.HasID = false
 ```
 
-Builder classes exist for all the other geometry types - [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72904.html), [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30172.html), [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28984.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27372.html) and [GeometryBagBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75767.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
+Builder classes exist for all the other geometry types - [PolygonBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72904.html), [EnvelopeBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30172.html), [MultipointBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28984.html), [MultipatchBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27372.html) and [GeometryBagBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75767.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
 
-There are also additional builder classes for creating segments - [EllipticArcBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74410.html), [CubicBezierBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72805.html) and 
-[LineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72834.html). 
+There are also additional builder classes for creating segments - [EllipticArcBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74410.html), [CubicBezierBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72805.html) and 
+[LineBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72834.html). 
 
-There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8808.html) for building SpatialReference objects. 
+There is also a [SpatialReferenceBuilder](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8808.html) for building SpatialReference objects. 
 
 ### Building a polygon from points
 
@@ -349,7 +349,7 @@ See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics
 
 ## Representing geometries with curves as JSON objects
 
-For a  description of the JSON representation for points, multipoints, and linear segment based polylines and polygons, please refer to the [ArcGIS REST API](https://developers.arcgis.com/documentation/common-data-types/geometry-objects.htm) documentation. 
+For a  description of the JSON representation for points, multipoints, and linear segment based polylines and polygons, please refer to the [ArcGIS REST API](https://developers.arcgis.com/documentation/common-data-types/geometry-objects.html) documentation. 
 
 In ArcGISPro Geometry SDK , a circular arc, an elliptic arc and a Bézier curve can be represented as a JSON curve object. 
 A curve object is given in a compact “curve to” manner with the first element representing the “to” (end) point. The “from” (start) point is derived from the previous segment or curve object. 
@@ -742,7 +742,7 @@ Acceleration is only applicable to the relational operations, i.e. Contains, Cro
 If you are performing relational operations on the same geometry several times by comparing it to different geometries, you may want to accelerate the geometry. Accelerating a geometry can be time consuming, so if you are going to use the geometry in a relational operation only once or twice, then don't accelerate it. The time to accelerate versus the performance gain also depends on the number of vertices in the geometry. If the geometry has a fairly large number of vertices, say more than 10,000, then you can see a performance gain from acceleration even if you are using it only ten times. If the geometry has a small number of vertices, say less than 200, you may not see a performance gain from acceleration unless you are using it more than 100 or 200 times. 
 
 #### How do you accelerate a geometry?
-To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
+To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
 
 You can accelerate more than one geometry, but the relational operation will benefit only if the **first argument passed to the function is the accelerated geometry**. 
 
@@ -798,74 +798,74 @@ In the first set of examples, `considerTouch` can be true or false, and it won't
 
 * The cutter intersects the cuttee, creating a path that is to the left of it and another that is to to the right.
 
-| ![Cut1](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut1.jpg)  |
+| ![Cut1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut1.jpg)  |
 |:-:|
 | Basic cut decision |
 
 * No undefined parts
 
-| ![Cut2](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut2.jpg) |
+| ![Cut2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut2.jpg) |
 |:-:|
 | Two left parts and one right part |
 
 * An undefined part exists because the cutter assigns conflicting left/right labels to the same cuttee segment.
 
-| ![Cut3](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut3.jpg) |
+| ![Cut3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut3.jpg) |
 |:-:|
 | A left part, a right part, and an undefined part |
 
 * Each cuttee part is treated separately, so two parts that don’t intersect the cutter are uncut even though they share a vertex with the right part.
 
-| ![Cut4](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut4.jpg) |
+| ![Cut4](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut4.jpg) |
 |:-:|
 | Three part cuttee that has two uncut parts in addition to the left and right parts |
 
 * As a result of treating parts separately, an intersecting segment could have different classifications if it belongs to different parts.
 
-| ![Cut5](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut5.jpg) |
+| ![Cut5](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut5.jpg) |
 |:-:|
 | Intersects with conflicting edge classifications |
 
 * Cutter parts that overlap in the same direction at an intersection behave as a single cutter segment.
 
-| ![Cut7](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut7.jpg) |
+| ![Cut7](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut7.jpg) |
 |:-:|
 | Same segment duplicated |
 
 * Cutter parts that overlap in an anti-parallel way at a cuttee intersection assigns conflicting labels to cuttee and produce undefined parts.
 
-| ![Cut6](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut6.jpg) |
+| ![Cut6](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut6.jpg) |
 |:-:|
 | Same segment but start and end points are switched |
 
 * Cutters that overlap the cuttee or have an endpoint touch with the cuttee can produce different kinds of output, depending on what else happens to the cuttee. Here, an overlapping cutter is the only interaction with the cuttee and causes the adjacent cuttee segments to be classified as undefined. The overlapping segments themselves are always grouped with the right output part.
 
-| ![Cut10](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut10.jpg) |
+| ![Cut10](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut10.jpg) |
 |:-:|
 | Cutter only overlaps cuttee |
 
 * If additional information is available about what happens to a cuttee segment next to an overlap, that information is used.
 
-| ![Cut11](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut11.jpg) |
+| ![Cut11](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut11.jpg) |
 |:-:|
 | Cutter overlaps and crosses cuttee |
 
 * Overlapping segments are always put into the right part, so the conflicting classification caused by the non-overlapping parts of the cutter does not matter.
 
-| ![Cut12](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut12.jpg) |
+| ![Cut12](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut12.jpg) |
 |:-:|
 | Cutter overlaps and has non-intersecting segments |  
 
 **The following examples show the behavior when considerTouch = true and the cuttee is a polyline.**
 * A cutter that ends in the interior of a cuttee still divides the cuttee into left and right parts, based on the cutter orientation. (moving towards the cuttee or away from it). Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut8](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut8.jpg) |
+| ![Cut8](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut8.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
 * A cuttee that stays to one side of a cutter is split into parts but has the same label for both parts. Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut9](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut9.jpg) |
+| ![Cut9](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut9.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
@@ -972,11 +972,11 @@ var projectedPoint = GeometryEngine.Instance.ProjectEx(mapPointInGermany, transf
 ```
 
 ### Vertical Transformation
-Beginning with ArcGIS Pro 1.4, the Project operator will consider the height component of the coordinates in a geometry being projected. The height component is represented as a z-coordinate. The coordinate system of the height is called a vertical coordinate system (VCS), and it is part of the spatial reference object. To learn more about vertical coordinate systems, visit the ArcGIS help page [What are vertical coordinate systems?](http://desktop.arcgis.com/en/arcmap/latest/map/projections/fundamentals-of-vertical-coordinate-systems.htm)
+Beginning with ArcGIS Pro 1.4, the Project operator will consider the height component of the coordinates in a geometry being projected. The height component is represented as a z-coordinate. The coordinate system of the height is called a vertical coordinate system (VCS), and it is part of the spatial reference object. To learn more about vertical coordinate systems, visit the ArcGIS help page [What are vertical coordinate systems?](https://desktop.arcgis.com/en/arcmap/latest/map/projections/fundamentals-of-vertical-coordinate-systems.html)
 
-A vertical coordinate system can be referenced to two different types of surfaces known as datums: gravity-related (geoidal) or spheroidal (ellipsoidal). A gravity-related VCS may set its zero point through a local mean sea level or a benchmark. A spheroidal VCS defines heights that are referenced to a spheroid of a geographic coordinate system (GCS). To learn more about vertical datums, visit the ArcGIS help pages [Vertical datums](http://desktop.arcgis.com/en/arcmap/latest/map/projections/vertical-datums.htm) and [Geoid](http://desktop.arcgis.com/en/arcmap/latest/map/projections/geoid.htm).
+A vertical coordinate system can be referenced to two different types of surfaces known as datums: gravity-related (geoidal) or spheroidal (ellipsoidal). A gravity-related VCS may set its zero point through a local mean sea level or a benchmark. A spheroidal VCS defines heights that are referenced to a spheroid of a geographic coordinate system (GCS). To learn more about vertical datums, visit the ArcGIS help pages [Vertical datums](https://desktop.arcgis.com/en/arcmap/latest/map/projections/vertical-datums.html) and [Geoid](https://desktop.arcgis.com/en/arcmap/latest/map/projections/geoid.html).
 
-In order to project the z-coordinates of a geometry, the input and output spatial references must have a vertical coordinate system in addition to a horizontal coordinate system. If the input and output vertical coordinate systems used in the Project operator differ from one another, a vertical datum transformation is used to transform the z-coordinates. A list of all geographic and vertical coordinate systems can be found on the ArcGIS help page [Geographic Coordinate Systems](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_coordinate_systems.pdf), and a list of all geographic and vertical transformations can be found on the [Geographic Transformations](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_transformations.pdf) page. Another helpful list is that of all projected coordinate systems which can be found on the ArcGIS help page [Projected Coordinate Systems](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/projected_coordinate_systems.pdf).
+In order to project the z-coordinates of a geometry, the input and output spatial references must have a vertical coordinate system in addition to a horizontal coordinate system. If the input and output vertical coordinate systems used in the Project operator differ from one another, a vertical datum transformation is used to transform the z-coordinates. A list of all geographic and vertical coordinate systems can be found on the ArcGIS help page [Geographic Coordinate Systems](https://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_coordinate_systems.pdf), and a list of all geographic and vertical transformations can be found on the [Geographic Transformations](https://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_transformations.pdf) page. Another helpful list is that of all projected coordinate systems which can be found on the ArcGIS help page [Projected Coordinate Systems](https://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/projected_coordinate_systems.pdf).
 
 Some transformations require grid files that are not installed by default and require a separate installation. Download the "ArcGIS Pro Coordinate Systems Data" setup from [my.esri.com](http://my.esri.com/) and choose which grid files to install. 
 

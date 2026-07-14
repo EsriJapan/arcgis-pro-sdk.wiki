@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               TextSymbols  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,7 +15,7 @@ Visual Studio:         2022
 
 
   Creates a simple black text symbol with a size of 8.5, Font Family "Corbel" and Font Style of "Regular".
- ![lineCallOut](http://Esri.github.io/arcgis-pro-sdk/images/Labeling/SimpleText.png)
+ ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/SimpleText.png)
  
 
 ```csharp
@@ -29,7 +29,7 @@ Visual Studio:         2022
 
 
  Creates a text symbol with a red halo
- ![halo](http://Esri.github.io/arcgis-pro-sdk/images/Labeling/halo.png)
+ ![halo](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/halo.png)
  
 
 ```csharp
@@ -45,7 +45,7 @@ Visual Studio:         2022
 
 
  Creates a simple line callout text symbol.  The [CIMSimpleLineCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic2760.html) created is a dash-dot-dash line symbol with an offset of 10 from the geometry being labeled.
- ![lineCallOut](http://Esri.github.io/arcgis-pro-sdk/images/Labeling/line-callout.png)
+ ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/line-callout.png)
  
 
 ```csharp
@@ -71,7 +71,7 @@ Visual Studio:         2022
 
 
  Creates a black banner balloon callout text symbol. The [CIMBalloonCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic487.html) created is a rectangular polygon with rounded corners.
- ![lineCallOut](http://Esri.github.io/arcgis-pro-sdk/images/Labeling/banner-callout.png)
+ ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/banner-callout.png)
  
 
 ```csharp
@@ -103,7 +103,7 @@ Visual Studio:         2022
 
 
  Creates a highway shield callout text symbol. The [CIMPointSymbolCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic4116.html) created is a highway shield point symbol from the ArcGIS 2D style.
- ![lineCallOut](http://Esri.github.io/arcgis-pro-sdk/images/Labeling/highway-callout.png)
+ ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling/highway-callout.png)
  
 
 ```csharp
@@ -134,7 +134,7 @@ Visual Studio:         2022
 
 
  Creates a solid fill background text symbol with an Accent bar and leader line.  The [CIMBackgroundCallout](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic474.html) created has a solid fill aqua polygon, with a black dash-dot-dash leader line and a solid accent bar.
- ![lineCallOut](http://Esri.github.io/arcgis-pro-sdk/images/Labeling//background-callout.png)
+ ![lineCallOut](https://Esri.github.io/arcgis-pro-sdk/images/Labeling//background-callout.png)
  
 
 ```csharp

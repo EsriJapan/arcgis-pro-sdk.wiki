@@ -2,11 +2,10 @@
 Language:              cs
 Subject:               Framework
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:          Esri, http://www.esri.com
-Date:                  12/21/2022
+Organization:          Esri, https://www.esri.com
+Date:                  04/20/2026
 ArcGIS Pro:            3.0
 Visual Studio:         2022
-.NET Target Framework: .Net 6
 ```
 
 This ProGuide explains the step by step process as was described in the DevSummit 2021 [ArcGIS Pro SDK .NET: Regression Testing your ArcGIS Pro Add-in](https://www.youtube.com/watch?v=apxqfcFXYUk&list=PLaPDDLTCmy4btgVu7omfiaw6PhKUzyk0M&index=20) technical session. Use it in conjunction with the technical session to learn how to create a unit test project in Visual Studio and author tests to test ArcGIS Pro Add-Ins.
@@ -31,11 +30,11 @@ This ProGuide explains the step by step process as was described in the DevSummi
    * [Step 5. Run the tests](#step-5-run-the-tests)
 
 ## Prerequisites
-1. If ArcGIS Pro is licensed using Named User license then it must be authorized to [work offline](https://pro.arcgis.com/en/pro-app/latest/get-started/start-arcgis-pro-with-a-named-user-license.htm). This is not required if ArcGIS Pro is licensed using either Single or Concurrent Use license.
+1. If ArcGIS Pro is licensed using Named User license then it must be authorized to [work offline](https://doc.esri.com/en/arcgis-pro/latest/get-started/start-arcgis-pro-with-a-named-user-license.html). This is not required if ArcGIS Pro is licensed using either Single or Concurrent Use license.
 2. Create a blank Pro project and import the Map.mapx file that is available in the ArcGIS Pro SDK Community Samples Data. Sample data for ArcGIS Pro SDK Community Samples can be downloaded from the [repo releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) page.  If your test project already has a map named "Map" then delete the existing map before importing the attached .mapx file. For the purpose of running tests in this ProGuide it is okay to have broken layers in the map, it is important that the layer names and symbology remain unchanged.
 3. Open the Map-Authoring/GetSymbolSwatch Add-In solution in Visual Studio. Clone the repo or download zip from [Esri/arcgis-pro-sdk-community-samples](https://github.com/Esri/arcgis-pro-sdk-community-samples).
 4. Developers are encouraged to use this ProGuide in conjunction with the DevSummit 2021 (ArcGIS Pro SDK .NET: Regression Testing your ArcGIS Pro Add-in](https://www.youtube.com/watch?v=apxqfcFXYUk&list=PLaPDDLTCmy4btgVu7omfiaw6PhKUzyk0M&index=20) technical session
-5. Download the example code used in the session and referred to in this guide from our [ArcGIS Pro SDK for .NET Technical Sessions](https://github.com/Esri/arcgis-pro-sdk/wiki/tech-sessions#2021-palm-springs) page.
+5. Download the example code used in the session and referred to in this guide from our [ArcGIS Pro SDK for .NET Technical Sessions](tech-sessions#2021-palm-springs) page.
 5. There are various paths **_hardcoded_** into the example code in this ProGuide. Please change the paths, as needed, to reflect the location of the referenced resources/dlls, etc. on your individual machine.
 
 ## Part 1. Create unit test project
@@ -463,7 +462,7 @@ Rebuild the "GetSymbolSwatch" solution to make sure there are no compile errors.
 
 #### Code change for Configurations  
 
-Make the following modification to `TestEnvironment` when testing a [Configuration](ProConcepts-Configurations). Use the [ProApp constructor overload](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9180.html) that takes the _name_ of the configuration as the parameter:
+Make the following modification to `TestEnvironment` when testing a [Configuration](ProConcepts-Configurations). Use the [ProApp constructor overload](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9180.html) that takes the _name_ of the configuration as the parameter:
 
 ```cs
 

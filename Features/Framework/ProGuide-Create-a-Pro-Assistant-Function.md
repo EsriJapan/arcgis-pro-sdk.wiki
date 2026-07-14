@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
+Organization:  Esri, https://www.esri.com
 Date:          04/09/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide explains the step by step process on how to create an ArcGIS Pro Assistant Extension to extend ArcGIS Pro's Assistant. The ArcGIS Pro Assistant can enhance productivity by helping you complete GIS tasks efficiently. It is embedded in ArcGIS Pro and uses artificial intelligence to answer your questions, generate queries, and perform actions. The built-in functionality of the Pro Assistant can be extended via the SDK by creating your own custom Assistant Extension class. An Assistant Extension class can contain one or more Assistant functions that will be invoked by the Assistant using AI.
@@ -37,24 +37,24 @@ In this example, we are going to author a custom Assistant Extension containing 
 ### Prerequisites
 Ensure you have ArcGIS Pro 3.6 installed along with Pro Assistant `ProAssistant.msi` and the Pro SDK. When installing Pro, ensure that the optional install for AI models is enabled.
 
-![ProAssistantInstall](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_pro_install_36.png "Pro Assistant Enable AI Models")
+![ProAssistantInstall](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_pro_install_36.png "Pro Assistant Enable AI Models")
  
 
-![ProAssistantInstall2](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_pro_install2_36.png "Pro Assistant Enable AI Models 2")
+![ProAssistantInstall2](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_pro_install2_36.png "Pro Assistant Enable AI Models 2")
 
 #### Online Administrator Settings
 
 In your ArcGIS Organization, the following administrator settings must be enabled:
 
-![ProAssistantEnableOnline](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_online_assistant_36.png "Pro Assistant Enable in Online")
+![ProAssistantEnableOnline](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_online_assistant_36.png "Pro Assistant Enable in Online")
 
 Also, ArcGIS Pro (Beta) must not be blocked on the security settings tab. The easiest way is to disable block of Esri apps.
 
-![ProAssistantDisableOnlineBlock](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_online_block_36.png "Pro Assistant Disable Pro Beta Block in Online")
+![ProAssistantDisableOnlineBlock](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_online_block_36.png "Pro Assistant Disable Pro Beta Block in Online")
 
 However, if organization policy requires that Esri Beta apps be blocked, then use the "Manage blocked Esri apps and capabilities" button to add an exception for ArcGIS Pro.
 
-Refer to [Configure AI assistants](https://doc.arcgis.com/en/arcgis-online/administer/configure-assistants.htm) and [Blocked Esri apps](https://doc.arcgis.com/en/arcgis-online/administer/configure-security.htm#ESRI_SECTION2_CE007AFEA465444887036BD6D7038639) for more information.
+Refer to [Configure AI assistants](https://doc.arcgis.com/en/arcgis-online/administer/configure-assistants.html) and [Blocked Esri apps](https://doc.arcgis.com/en/arcgis-online/administer/configure-security.htm#ESRI_SECTION2_CE007AFEA465444887036BD6D7038639) for more information.
 
 If, when running the Pro Assistant, you get a 401 error in the chat response then there is probably an issue with your portal/organization admin permissions.
 
@@ -66,7 +66,7 @@ Create a new addin project. Call it `CreateLayoutAIExtension`. Store it in the f
 
 From the right-click visual studio project context menu, select "Add->New Item...". Click on the (newly installed) "ArcGIS Pro Assistant Extension (Beta)" item template to create a new AI Assistant extension. Call your AI Assistant extension "CreateLayoutExtensionClass".
 
-![ProSDKAIAssistantTemplate](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_item_template36.png "Pro SDK AI Assistant Item Template")
+![ProSDKAIAssistantTemplate](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_item_template36.png "Pro SDK AI Assistant Item Template")
 
 ### Step 3 Examine the Code
 
@@ -337,16 +337,16 @@ Compile and fix any errors.
 
 Run the addin in the debugger. Open any Pro project and make sure that it has an active map (otherwise your function method will be disabled). Open the AI Assistant dockpane. You will find it on the Help tab. You **must sign-in to your arcgis online account in-order to use the Pro Assistant**. Also, Pro Assistant (Beta) must have been enabled for use by your organization or you will get a 401 permission denied error. Refer to the [Online Administrator Settings](#online-administrator-settings) section above.
 
-![ProAssistantTab](https://esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_tab.png "Pro AI Assistant Item Help Tab Button")
+![ProAssistantTab](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_tab.png "Pro AI Assistant Item Help Tab Button")
 
 ### Step 11 Run the Pro Assistant
 
 Start a "Pro Assistant action session". This will switch the Pro Assistant from executing Pro _Help_ (the default) in response to your chat entries to executing Pro _actions_ (as implemented by Pro assistant extension functions). You can initiate an action session either via the burger button "ArcGIS Pro Actions" option or by clicking the "ArcGIS Pro Actions - Take action in ArcGIS Pro..." button on the assistant dockpane.
 
-![ProAssistantActionSession](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_start_action_36.png "Start a Pro AI Assistant action session")
+![ProAssistantActionSession](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_start_action_36.png "Start a Pro AI Assistant action session")
 
 ### Step 12 Invoke Your Extension via the Chat
 
 Type into the chat "Create a layout using the current map". Hit enter. You should see a new layout pane generated (via your ai assistant function). Feel free to experiment with different phrasing and specifying a title string, or not.
 
-![ProAssistantActionSession](https://arcgis.github.io/arcgis-pro-sdk/images/Common/ai_assistant_enter_prompt_36.png "Start a Pro AI Assistant action session")
+![ProAssistantActionSession](https://Esri.github.io/arcgis-pro-sdk/images/Common/ai_assistant_enter_prompt_36.png "Start a Pro AI Assistant action session")

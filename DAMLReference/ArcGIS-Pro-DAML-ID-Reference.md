@@ -11,6 +11,7 @@
 * [DataReviewer.daml](DAML-ID-Reference-DataReviewer.daml)
 * [DesktopExtensions.daml](DAML-ID-Reference-DesktopExtensions.daml)
 * [Editing.daml](DAML-ID-Reference-Editing.daml)
+* [KnowledgeGraph.daml](DAML-ID-Reference-ADKnowledgeGraph.daml)
 * [NetworkAnalysisFacility.daml](DAML-ID-Reference-NetworkAnalysisFacility.daml)
 * [TaskAssistant.daml](DAML-ID-Reference-TaskAssistant.daml)
 

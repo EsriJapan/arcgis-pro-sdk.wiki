@@ -3,7 +3,7 @@
 ### ProSnippets: MapAuthoring
 
 
-#### [Style Management](ProSnippets-MapAuthoring#style-management)
+### [Style Management](ProSnippets-MapAuthoring#style-management)
 
 * [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
 * [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
@@ -16,7 +16,7 @@
 * [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
 * [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
 
-#### [Symbols](ProSnippets-MapAuthoring#symbols)
+### [Symbols](ProSnippets-MapAuthoring#symbols)
 
 * [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
 * [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
@@ -40,7 +40,7 @@
 * [Convert Point Symbol to PNG](ProSnippets-MapAuthoring#convert-point-symbol-to-png)<br>
 * [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
 
-#### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
+### [Symbol Search](ProSnippets-MapAuthoring#symbol-search)
 
 * [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
 * [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
@@ -58,14 +58,14 @@
 * [Search for table frames in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frames-in-a-style)<br>
 * [Search for table frame fields in a style](ProSnippets-MapAuthoring#how-to-search-for-table-frame-fields-in-a-style)<br>
 
-#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
+### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
 
 * [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
 * [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
 * [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 
-#### [Maps](ProSnippets-MapAuthoring#maps)
+### [Maps](ProSnippets-MapAuthoring#maps)
 
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
 * [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
@@ -89,8 +89,17 @@
 * [Get the Available List of Map Elevation Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-elevation-units)<br>
 * [Format an Elevation Using the Current Map Elevation Unit](ProSnippets-MapAuthoring#format-an-elevation-using-the-current-map-elevation-unit)<br>
 * [Set the Elevation Unit for the Current Map](ProSnippets-MapAuthoring#set-the-elevation-unit-for-the-current-map)<br>
+* [Show A Grid On the Map - Toggle On/Off](ProSnippets-MapAuthoring#show-a-grid-on-the-map---toggle-onoff)<br>
+* [Get the Default Grid Options](ProSnippets-MapAuthoring#get-the-default-grid-options)<br>
+* [Get the Grid Options for a Map](ProSnippets-MapAuthoring#get-the-grid-options-for-a-map)<br>
+* [Get and Set Grid Options for a Map](ProSnippets-MapAuthoring#get-and-set-grid-options-for-a-map)<br>
+* [Set Grid Origin for Grid Options for a Map](ProSnippets-MapAuthoring#set-grid-origin-for-grid-options-for-a-map)<br>
+* [Set Various Grid Option parameters for GridOptions for a Map](ProSnippets-MapAuthoring#set-various-grid-option-parameters-for-gridoptions-for-a-map)<br>
+* [Reset the Grid Options for a Map back to Defaults](ProSnippets-MapAuthoring#reset-the-grid-options-for-a-map-back-to-defaults)<br>
+* [Remove the Grid Options from a Map](ProSnippets-MapAuthoring#remove-the-grid-options-from-a-map)<br>
+* [Clear the Grid Options for All Maps](ProSnippets-MapAuthoring#clear-the-grid-options-for-all-maps)<br>
 
-#### [Offline Map](ProSnippets-MapAuthoring#offline-map)
+### [Offline Map](ProSnippets-MapAuthoring#offline-map)
 
 * [Check Map Has Sync-Enabled Content](ProSnippets-MapAuthoring#check-map-has-sync-enabled-content)<br>
 * [Generate Replicas for Sync-Enabled Content](ProSnippets-MapAuthoring#generate-replicas-for-sync-enabled-content)<br>
@@ -100,7 +109,7 @@
 * [Export Map Raster Tile Cache Content](ProSnippets-MapAuthoring#export-map-raster-tile-cache-content)<br>
 * [Export Map Vector Tile Cache Content](ProSnippets-MapAuthoring#export-map-vector-tile-cache-content)<br>
 
-#### [Create Layer](ProSnippets-MapAuthoring#create-layer)
+### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
 * [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
 * [Create layer with create-params](ProSnippets-MapAuthoring#create-layer-with-create-params)<br>
@@ -134,12 +143,12 @@
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
 
-#### [Basemap Layers](ProSnippets-MapAuthoring#basemap-layers)
+### [Basemap Layers](ProSnippets-MapAuthoring#basemap-layers)
 
 * [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
 * [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
 
-#### [Working with Layers](ProSnippets-MapAuthoring#working-with-layers)
+### [Working with Layers](ProSnippets-MapAuthoring#working-with-layers)
 
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
 * [Get a layer of a certain geometry type](ProSnippets-MapAuthoring#get-a-layer-of-a-certain-geometry-type)<br>
@@ -173,13 +182,21 @@
 * [Create Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
 * [Apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
 
-#### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
+### [Symbol Layer Drawing (SLD)](ProSnippets-MapAuthoring#symbol-layer-drawing-sld)
 
 * [Add SLD](ProSnippets-MapAuthoring#add-sld)<br>
 * [Determine if a layer has SLD added](ProSnippets-MapAuthoring#determine-if-a-layer-has-sld-added)<br>
 * [Enable/Disable SLD](ProSnippets-MapAuthoring#enabledisable-sld)<br>
 
-#### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
+### [Feature Drawing Order](ProSnippets-MapAuthoring#feature-drawing-order)
+
+* [Check Whether Feature Drawing Order is Supported](ProSnippets-MapAuthoring#check-whether-feature-drawing-order-is-supported)<br>
+* [Set Feature Drawing Order](ProSnippets-MapAuthoring#set-feature-drawing-order)<br>
+* [Set Feature Drawing Order 2](ProSnippets-MapAuthoring#set-feature-drawing-order-2)<br>
+* [Get the Current Feature Drawing Order](ProSnippets-MapAuthoring#get-the-current-feature-drawing-order)<br>
+* [Clear the Current Feature Drawing Order](ProSnippets-MapAuthoring#clear-the-current-feature-drawing-order)<br>
+
+### [Elevation Surface Layers](ProSnippets-MapAuthoring#elevation-surface-layers)
 
 * [Create a scene with a ground surface layer](ProSnippets-MapAuthoring#create-a-scene-with-a-ground-surface-layer)<br>
 * [Create a New Elevation Surface](ProSnippets-MapAuthoring#create-a-new-elevation-surface)<br>
@@ -192,7 +209,7 @@
 * [Get Z values from a specific surface](ProSnippets-MapAuthoring#get-z-values-from-a-specific-surface)<br>
 * [Get Z values from a layer](ProSnippets-MapAuthoring#get-z-values-from-a-layer)<br>
 
-#### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
+### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
 
 * [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
 * [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
@@ -202,7 +219,7 @@
 * [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
 * [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
 
-#### [Mosaic Layers](ProSnippets-MapAuthoring#mosaic-layers)
+### [Mosaic Layers](ProSnippets-MapAuthoring#mosaic-layers)
 
 * [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
 * [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
@@ -214,7 +231,7 @@
 * [Update the sort order - mosaic method on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-a-mosaic-layer)<br>
 * [Update the resolve overlap - mosaic operator on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-a-mosaic-layer)<br>
 
-#### [Image Service Layers](ProSnippets-MapAuthoring#image-service-layers)
+### [Image Service Layers](ProSnippets-MapAuthoring#image-service-layers)
 
 * [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
 * [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
@@ -226,7 +243,7 @@
 * [Update the sort order - mosaic method on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order---mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap - mosaic operator on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap---mosaic-operator-on-an-image-service-layer)<br>
 
-#### [Renderers](ProSnippets-MapAuthoring#renderers)
+### [Renderers](ProSnippets-MapAuthoring#renderers)
 
 * [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
 * [Create a UniqueValueRenderer to specify symbols to values](ProSnippets-MapAuthoring#create-a-uniquevaluerenderer-to-specify-symbols-to-values)<br>
@@ -236,25 +253,25 @@
 * [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
 * [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
 
-#### [Attribute Table - ITablePane](ProSnippets-MapAuthoring#attribute-table---itablepane)
+### [Attribute Table - ITablePane](ProSnippets-MapAuthoring#attribute-table---itablepane)
 
 * [Set zoom level for Attribute Table](ProSnippets-MapAuthoring#set-zoom-level-for-attribute-table)<br>
 * [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
 * [Move to a particular row](ProSnippets-MapAuthoring#move-to-a-particular-row)<br>
 
-#### [Working with Standalone Tables](ProSnippets-MapAuthoring#working-with-standalone-tables)
+### [Working with Standalone Tables](ProSnippets-MapAuthoring#working-with-standalone-tables)
 
 * [Create a StandaloneTable](ProSnippets-MapAuthoring#create-a-standalonetable)<br>
 * [Retrieve a table from its container](ProSnippets-MapAuthoring#retrieve-a-table-from-its-container)<br>
 * [Move a Standalone table](ProSnippets-MapAuthoring#move-a-standalone-table)<br>
 * [Remove a Standalone table](ProSnippets-MapAuthoring#remove-a-standalone-table)<br>
 
-#### [Metadata](ProSnippets-MapAuthoring#metadata)
+### [Metadata](ProSnippets-MapAuthoring#metadata)
 
 * [Get and Set Map Metadata](ProSnippets-MapAuthoring#get-and-set-map-metadata)<br>
 * [Layer Metadata](ProSnippets-MapAuthoring#layer-metadata)<br>
 
-#### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
+### [SelectionSet](ProSnippets-MapAuthoring#selectionset)
 
 * [Translate From Dictionary to SelectionSet](ProSnippets-MapAuthoring#translate-from-dictionary-to-selectionset)<br>
 * [Translate from SelectionSet to Dictionary](ProSnippets-MapAuthoring#translate-from-selectionset-to-dictionary)<br>
@@ -262,11 +279,11 @@
 * [Get OIDS from a SelectionSet for a given MapMember by Name](ProSnippets-MapAuthoring#get-oids-from-a-selectionset-for-a-given-mapmember-by-name)<br>
 * [Check SelectionSet Equality](ProSnippets-MapAuthoring#check-selectionset-equality)<br>
 
-#### [Selection Options](ProSnippets-MapAuthoring#selection-options)
+### [Selection Options](ProSnippets-MapAuthoring#selection-options)
 
 * [Get/Set Selection Options](ProSnippets-MapAuthoring#getset-selection-options)<br>
 
-#### [Elevation Profile](ProSnippets-MapAuthoring#elevation-profile)
+### [Elevation Profile](ProSnippets-MapAuthoring#elevation-profile)
 
 * [Get Elevation profile from the default ground surface](ProSnippets-MapAuthoring#get-elevation-profile-from-the-default-ground-surface)<br>
 * [Get Elevation profile from a specific surface](ProSnippets-MapAuthoring#get-elevation-profile-from-a-specific-surface)<br>
@@ -280,7 +297,7 @@
 * [Export Elevation Profile Graph](ProSnippets-MapAuthoring#export-elevation-profile-graph)<br>
 * [Customize Elevation Profile Graph Display](ProSnippets-MapAuthoring#customize-elevation-profile-graph-display)<br>
 
-#### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
+### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
 
 * [Connect to a Device Location Source](ProSnippets-MapAuthoring#connect-to-a-device-location-source)<br>
 * [Get the Current Device Location Source](ProSnippets-MapAuthoring#get-the-current-device-location-source)<br>
@@ -290,7 +307,7 @@
 * [Subscribe to DeviceLocationPropertiesUpdated event](ProSnippets-MapAuthoring#subscribe-to-devicelocationpropertiesupdated-event)<br>
 * [Subscribe to DeviceLocationSourceChanged event](ProSnippets-MapAuthoring#subscribe-to-devicelocationsourcechanged-event)<br>
 
-#### [Map Device Location Options](ProSnippets-MapAuthoring#map-device-location-options)
+### [Map Device Location Options](ProSnippets-MapAuthoring#map-device-location-options)
 
 * [Enable/Disable Current Device Location Source For the Map](ProSnippets-MapAuthoring#enabledisable-current-device-location-source-for-the-map)<br>
 * [Get Current Map Device Location Options](ProSnippets-MapAuthoring#get-current-map-device-location-options)<br>
@@ -301,7 +318,7 @@
 * [Set map view to always be centered on the device location](ProSnippets-MapAuthoring#set-map-view-to-always-be-centered-on-the-device-location)<br>
 * [Subscribe to Location Snapshot event](ProSnippets-MapAuthoring#subscribe-to-location-snapshot-event)<br>
 
-#### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
+### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
 
 * [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
 

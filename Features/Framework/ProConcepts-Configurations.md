@@ -8,14 +8,14 @@ An ArcGIS Pro configuration is similar to add-ins but offers additional ways to 
 -->
 ArcGIS Pro 構成管理はアドインに似ていますが、アプリケーションを拡張するための追加の方法を提供します。これにより、組織のブランドやワークフローをより厳密に反映したバージョンの ArcGIS Pro を設計するのに役立ちます。
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6  
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7  
+Visual Studio: 2026
  ```
 
 <!--
@@ -349,9 +349,9 @@ Default value: none
 デフォルト値：none
 
 <!--
-Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10384.html) contract class.
+Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10384.html) contract class.
 -->
-ConfigurationManager クラスを指定します。ConfigurationManager クラスは、[ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) コントラクト クラスを継承する必要があります。
+ConfigurationManager クラスを指定します。ConfigurationManager クラスは、[ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10384.html) コントラクト クラスを継承する必要があります。
 
 ```xml
   <Configuration>

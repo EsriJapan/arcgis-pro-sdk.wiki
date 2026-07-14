@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProConcept document explains how to leverage GitHub Copilot within Visual Studio to develop ArcGIS Pro Add-ins, Managed Configurations or CoreHost applications.
@@ -52,9 +52,9 @@ Within Visual Studio there are two main methods to interface with GitGub Copilot
       * Type "Alt + /" to modify
 
       Code Completion:
-      ![CodeCompletion1.gif](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/CodeCompletion1.gif)
+      ![CodeCompletion1.gif](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/CodeCompletion1.gif)
 
-      ![CodeCompletion2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/CodeCompletion2.png)
+      ![CodeCompletion2.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/CodeCompletion2.png)
 
 2. **Interactive Chat with Copilot**  
     GitHub Copilot also offers a chat interface from within Visual Studio, allowing you to ask in natural language coding-related questions, debug issues, or get explanations.
@@ -65,10 +65,10 @@ Within Visual Studio there are two main methods to interface with GitGub Copilot
    In the Copilot Chat window, type your question into the Ask Copilot text box. Press Enter or select Send to ask Copilot. If Copilot Chat offers a code suggestion you want to use, select Copy code block to copy the code suggestion, Insert in new files to insert the code suggestion in a new file, or select Preview to insert the code suggestion in your current code file. Using the Preview button lets you preview the code in the target location so you can easily see what's being updated. 
 
    If you select Preview, you'll see the code suggestions in normal Visual Studio "diff view pattern. You can review and refine what is being proposed and apply the suggestion to your code by selecting Accept or discard by selecting Cancel. If you select Insert in new file, you'll see the code suggestions in a new file. The file is not saved by default.   
-        ![ChatWindow.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/ChatWindow.png)<br/>
+        ![ChatWindow.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/ChatWindow.png)<br/>
 
    In-line chat can be invoked by typing "Alt + /" in the code editor. This opens a chat interface right inside the code editor, allowing you to ask questions or request code suggestions without leaving your current context. This is particularly useful for quick queries or when you need immediate assistance while coding. The response will be displayed right in the code editor, making it easy to integrate suggestions into your code. You will be given the option to accept the suggestion and insert it into your code. <br/>
-        ![In-line-chat.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/In-line-chat.png)<br/>
+        ![In-line-chat.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/In-line-chat.png)<br/>
 
    Copilot chat provides a guided experience to help you ask better questions. It offers suggestions and prompts to refine your queries, making it easier to get the information you need. For example, if you ask a vague question, Copilot might suggest clarifying your request or provide examples of how to structure your question.
 
@@ -87,7 +87,7 @@ The GitHub MCP (Model Context Protocol) server enables seamless integration of A
 To configure GitHub MCP server for Visual Studio on your machine, perform the following setup instructions.  Note that this requires Visual Studio 2022 version 17.14.9 or later.  Also note that the remote GitHub MCP server is hosted by GitHub and provides automatic updates with no local setup required.
 
 1. Create a new file with the file name `.mcp.json` in your solution or %USERPROFILE% directory.
-2. Add this configuration to the newly create json file:
+1. Add this configuration to the newly create json file:
 ```json
 {
   "servers": {
@@ -97,14 +97,16 @@ To configure GitHub MCP server for Visual Studio on your machine, perform the fo
   }
 }
 ```
-3. Save the file. Restart Visual Studio and open the 'MCP Registries' window that is now available under Extensions > MCP Registries.  Make sure that the github/github-mcp-server extension has been installed.
-![McpRegistration.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/McpRegistration.png "MCP Registration")
-4. In the GitHub Copilot Chat window in Visual Studio, switch to Agent mode.
-![AgentMode.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/AgentMode.png "Switch to Agent Mode")
-5. Authenticate 'github' and 'github/github-mcp-server' using the settings button in the Copilot Chat prompt as shown here.  Also make sure that your check-boxes for both items are checked.
-![Authentication1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication1.png "Select Settings")
-![Authentication2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication2.png "Authenticate MCP Services")
-![Authentication3.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication3.png "GitHub Authentication Settings completed")
+1. Open Visual Studio and in Visual Studio open the '.mcp.json' file you created in step 1.  Immediately open the json file in Visual Studio 2022 or 2026.  You should now (if enabled) see the Visual Studio CodeLens control display the configuration options for the MCP server as shown here: 
+![MCP Server Configuration step 1](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig1.png "MCP Server Configuration in Visual Studio")  First you have to Authenticate the MCP server using your GitHub account that has an active Copilot subscription.  Click on the 'Sign in to GitHub' link to authenticate.  Next you 'Configure' the MCP server to use the 'github/github-mcp-server' repository as shown here: 
+![MCP Server Configuration step 2](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig2.png "MCP Server Configuration in Visual Studio")  
+1. Restart Visual Studio to ensure that the MCP server configuration changes take effect.
+1. In the GitHub Copilot Chat window in Visual Studio, switch to Agent mode.
+![AgentMode.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/AgentMode.png "Switch to Agent Mode")
+1. Authenticate 'github' and 'github/github-mcp-server' using the settings button in the Copilot Chat prompt as shown here.  Also make sure that your check-boxes for both items are checked.
+![Authentication1.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication1.png "Select Settings")
+![Authentication2.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication2.png "Authenticate MCP Services")
+![Authentication3.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication3.png "GitHub Authentication Settings completed")
 
 ### Tuning Copilot with custom instructions
 You can enable custom instructions to personalize your Copilot chat experience. Custom instructions allow you to specify your preferences, such as the programming language you are using, the type of code you want to generate, context specific details such as "I am a Pro SDK Developer" or any specific coding style you prefer. This helps Copilot tailor its responses to better suit your needs.
@@ -122,7 +124,7 @@ Here is an example of a custom instructions file that specifies that you are a P
 
 I am developing ArcGIS Pro Add-ins using the ArcGIS Pro SDK.
 
-- Use the authoritative ArcGIS Pro SDK API documentation as the primary reference: https://github.com/Esri/arcgis-pro-sdk/tree/master/References/ArcGIS%20Pro%20API
+- Use the authoritative ArcGIS Pro SDK API documentation as the primary reference: https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference and https://github.com/Esri/arcgis-pro-sdk/tree/master/References/ArcGIS%20Pro%20API
 - When providing code examples, follow the patterns and best practices from the official ArcGIS Pro SDK documentation and samples.
 - Prefer C# for all code snippets and explanations.
 - Reference and leverage the code snippets available at: https://github.com/Esri/arcgis-pro-sdk-snippets and at: https://github.com/Esri/arcgis-pro-sdk
@@ -131,7 +133,7 @@ I am developing ArcGIS Pro Add-ins using the ArcGIS Pro SDK.
 - To open ArcGIS Pro items, use the OpenItemDialog rather than the standard OpenFileDialog.
 - To display a message box, use the ArcGIS.Desktop.Framework.Dialogs.MessageBox class.
 - Use modern .NET and ArcGIS Pro SDK conventions.
-- Use the https://github.com/esri/arcgis-pro-sdk/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
+- Use the https://github.com/Esri/arcgis-pro-sdk/blob/master/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
 - For UI development, use the MVVM (Model-View-ViewModel) programming pattern as recommended by the ArcGIS Pro SDK.
 - When possible, provide concise explanations and relevant links to documentation.
 - If a task involves UI, follow the ArcGIS Pro Add-in UI guidelines.
@@ -146,7 +148,7 @@ To easily reference a file in GitHub Copilot Chat, simply add a # symbol at the 
 
 Similarly, you can reference methods, classes, or entire projects in your questions. For example, to access a function in ProSnippets.cs from the above example, you can ask  "Can you explain the `#CreateMapAsync` function in `#ProSnippets.cs`?" to get a focused explanation.
 
-![using-references.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/using-references.png))
+![using-references.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/using-references.png))
 
 Refer to [Reference: scope Copilot results to a particular file or entire solution](https://learn.microsoft.com/en-us/visualstudio/ide/copilot-chat-context?view=vs-2022#reference) on Microsoft's Learn site for a detailed explanation of how to use references in Copilot chat.
 
@@ -163,7 +165,7 @@ To use a prompt file:
 1. Type #prompt: in chat input to reference any prompt files from your .github/prompts folder, or click the ➕ icon in the chat input to add it as context.
 2. Add any extra details, or simply enter the prompt as is.
 
-![prompt-file-reference.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/prompt-file-reference.png))
+![prompt-file-reference.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/prompt-file-reference.png))
 
 ### Important Copilot Keyboard Shortcuts
 

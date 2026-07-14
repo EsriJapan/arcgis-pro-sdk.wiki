@@ -1,11 +1,11 @@
-```
+```text
 Language:      C# 7.2
 Subject:       Plugin Datasource
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin datasource to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin Datasource](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
@@ -14,7 +14,7 @@ Note: Please refer to [Pro Plugin registry key](ArcGIS-Pro-Registry-Keys#pro-plu
 
 **Prerequisite**
 
-Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin datasource sample. You will also need the entire source code from the [Simple Point Plugin Datasource sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2022** installed to compile and build the plugin datasource sample.
+Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin datasource sample. You will also need the entire source code from the [Simple Point Plugin Datasource sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio** installed to compile and build the plugin datasource sample.
 
 **Step 1**
 

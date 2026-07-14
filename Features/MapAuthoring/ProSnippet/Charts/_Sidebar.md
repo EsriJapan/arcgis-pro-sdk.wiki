@@ -3,7 +3,7 @@
 ### ProSnippets: Charts
 
 
-#### [Charts](ProSnippets-Charts#charts)
+### [Charts](ProSnippets-Charts#charts)
 
 * [Create a simple scatter plot](ProSnippets-Charts#create-a-simple-scatter-plot)<br>
 * [Create a line chart with custom time binning and style](ProSnippets-Charts#create-a-line-chart-with-custom-time-binning-and-style)<br>

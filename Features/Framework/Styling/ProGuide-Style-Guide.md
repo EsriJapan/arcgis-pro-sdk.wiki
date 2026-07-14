@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide is a reference for styling UI Components in your add-in and configuration.  ArcGIS Pro provides developers with various XAML Styles to use for styling WPF UI components. ArcGIS Pro Framework will use the correct styling for the Dark and Light themes when the built-in Pro Styles are used.  Refer to the UI Controls listed below for their available ESRI styles.
@@ -66,7 +66,7 @@ To style UI elements within the user control, refer to the [TextBlocks](#textblo
 
 Default Style: Yes
 
-Custom windows within add-ins should derive from [ArcGIS.Desktop.Framework.Controls.ProWindow](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15055.html) to inherit a correctly styled Title Bar and background (by default, in Visual Studio a custom window will be derived from `System.Windows.Window`). If you do have to set the window background, use one of these [Esri brushes](#brushes). 
+Custom windows within add-ins should derive from [ArcGIS.Desktop.Framework.Controls.ProWindow](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15055.html) to inherit a correctly styled Title Bar and background (by default, in Visual Studio a custom window will be derived from `System.Windows.Window`). If you do have to set the window background, use one of these [Esri brushes](#brushes). 
 
 Note that in the example code below the `System.Windows.Window` has been changed to a `ArcGIS.Desktop.Framework.Controls.ProWindow`:
 
@@ -582,7 +582,7 @@ A ListBox control has no default Esri style. You have to use the available List 
 
 ![TextOnlyListBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Listbox_PaneHeader.png "ListBox panel headers")
 
-The Esri_ListBoxPanelIndicator is a custom horizontal ListBox style for strings that adds a separator between the items and draws custom repeat (scroll) buttons when necessary.  The items in the List box are of type TabControl [topic20573.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic20573.html). Override the TabControl's Text property to create strings to add to the list box.  You can also override the TabControl class' ToolTip property to provide tooltip information for the items in the Listbox.
+The Esri_ListBoxPanelIndicator is a custom horizontal ListBox style for strings that adds a separator between the items and draws custom repeat (scroll) buttons when necessary.  The items in the List box are of type TabControl [topic20573.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20573.html). Override the TabControl's Text property to create strings to add to the list box.  You can also override the TabControl class' ToolTip property to provide tooltip information for the items in the Listbox.
 
 This style is often used in conjunction with the [TabIndicator](ProConcepts-Framework#tabindicator ) control. 
 
@@ -638,7 +638,7 @@ A List view control has no default Esri style. Pro will provide default styling 
 
 Default Style: Yes  
 
-Message boxes cannot be styled.  Use [ArcGIS.Desktop.Framework.Dialogs.MessageBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15146.html) to get the Pro look and feel for Message box functionality.  
+Message boxes cannot be styled.  Use [ArcGIS.Desktop.Framework.Dialogs.MessageBox](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15146.html) to get the Pro look and feel for Message box functionality.  
 
 
 ![MessageBox](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/MessageBox.png "ArcGIS Pro MessageBox")

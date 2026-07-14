@@ -1,10 +1,10 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          11/7/2025
-ArcGIS Pro:    3.6
+Organization:  Esri, https://www.esri.com
+Date:          4/30/2026
+ArcGIS Pro:    3.7
 Visual Studio: 2022
 ```
 <table class="tg table table-bordered table-striped">
@@ -173,6 +173,7 @@ Visual Studio: 2022
 <tr><td>file_json</td><td>File</td></tr>
 <tr><td>file_kml</td><td>File, KML</td></tr>
 <tr><td>file_kmz</td><td>File, KML</td></tr>
+<tr><td>file_knowledgegraph</td><td>File, AddToMap, Container</td></tr>
 <tr><td>file_las</td><td>File</td></tr>
 <tr><td>file_lasd</td><td>File</td></tr>
 <tr><td>file_laz</td><td>File</td></tr>

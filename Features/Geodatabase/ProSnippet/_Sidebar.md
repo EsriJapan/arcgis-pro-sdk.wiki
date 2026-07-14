@@ -3,7 +3,7 @@
 ### ProSnippets: GeoDatabase
 
 
-#### [Geodatabases and Datastores](ProSnippets-GeoDatabase#geodatabases-and-datastores)
+### [Geodatabases and Datastores](ProSnippets-GeoDatabase#geodatabases-and-datastores)
 
 * [Opening a File Geodatabase given the path](ProSnippets-GeoDatabase#opening-a-file-geodatabase-given-the-path)<br>
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-GeoDatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
@@ -16,7 +16,7 @@
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-GeoDatabase#obtaining-geodatabase-from-featurelayer)<br>
 * [Executing SQL Statements](ProSnippets-GeoDatabase#executing-sql-statements)<br>
 
-#### [Definitions](ProSnippets-GeoDatabase#definitions)
+### [Definitions](ProSnippets-GeoDatabase#definitions)
 
 * [Obtaining Definition from Geodatabase](ProSnippets-GeoDatabase#obtaining-definition-from-geodatabase)<br>
 * [Obtaining List of Definitions from Geodatabase](ProSnippets-GeoDatabase#obtaining-list-of-definitions-from-geodatabase)<br>
@@ -24,7 +24,7 @@
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-GeoDatabase#obtaining-related-definitions-from-geodatabase)<br>
 * [Getting a Table Definition from a Layer](ProSnippets-GeoDatabase#getting-a-table-definition-from-a-layer)<br>
 
-#### [Datasets](ProSnippets-GeoDatabase#datasets)
+### [Datasets](ProSnippets-GeoDatabase#datasets)
 
 * [Opening datasets from Geodatabase](ProSnippets-GeoDatabase#opening-datasets-from-geodatabase)<br>
 * [Opening datasets from a Feature Service by Layer ID](ProSnippets-GeoDatabase#opening-datasets-from-a-feature-service-by-layer-id)<br>
@@ -35,7 +35,7 @@
 * [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-GeoDatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
 * [Opening a CAD Datastore](ProSnippets-GeoDatabase#opening-a-cad-datastore)<br>
 
-#### [Queries](ProSnippets-GeoDatabase#queries)
+### [Queries](ProSnippets-GeoDatabase#queries)
 
 * [Searching a Table using QueryFilter](ProSnippets-GeoDatabase#searching-a-table-using-queryfilter)<br>
 * [Searching a Table for non-Latin characters](ProSnippets-GeoDatabase#searching-a-table-for-non-latin-characters)<br>
@@ -70,7 +70,7 @@
 * [Validate contingent attribute values](ProSnippets-GeoDatabase#validate-contingent-attribute-values)<br>
 * [Get possible contingent values](ProSnippets-GeoDatabase#get-possible-contingent-values)<br>
 
-#### [Editing](ProSnippets-GeoDatabase#editing)
+### [Editing](ProSnippets-GeoDatabase#editing)
 
 * [Creating a Row](ProSnippets-GeoDatabase#creating-a-row)<br>
 * [Creating a Feature](ProSnippets-GeoDatabase#creating-a-feature)<br>
@@ -90,7 +90,7 @@
 * [Using an Insert Cursor](ProSnippets-GeoDatabase#using-an-insert-cursor)<br>
 * [Creating a new Annotation Feature in an Annotation FeatureClass using a RowBuffer](ProSnippets-GeoDatabase#creating-a-new-annotation-feature-in-an-annotation-featureclass-using-a-rowbuffer)<br>
 
-#### [Versioning](ProSnippets-GeoDatabase#versioning)
+### [Versioning](ProSnippets-GeoDatabase#versioning)
 
 * [Connecting to a Version](ProSnippets-GeoDatabase#connecting-to-a-version)<br>
 * [Reconciling and Posting a Version with its Parent in separate edit sessions](ProSnippets-GeoDatabase#reconciling-and-posting-a-version-with-its-parent-in-separate-edit-sessions)<br>
@@ -105,11 +105,11 @@
 * [Get attribute rules of a dataset](ProSnippets-GeoDatabase#get-attribute-rules-of-a-dataset)<br>
 * [Creating  a row buffer from a template row](ProSnippets-GeoDatabase#creating--a-row-buffer-from-a-template-row)<br>
 
-#### [Extension Ids](ProSnippets-GeoDatabase#extension-ids)
+### [Extension Ids](ProSnippets-GeoDatabase#extension-ids)
 
 * [Table Extension Ids](ProSnippets-GeoDatabase#table-extension-ids)<br>
 
-#### [DDL](ProSnippets-GeoDatabase#ddl)
+### [DDL](ProSnippets-GeoDatabase#ddl)
 
 * [64-bit Integer field](ProSnippets-GeoDatabase#64-bit-integer-field)<br>
 * [ObjectID field](ProSnippets-GeoDatabase#objectid-field)<br>

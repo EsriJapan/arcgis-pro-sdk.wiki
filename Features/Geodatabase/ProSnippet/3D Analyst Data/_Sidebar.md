@@ -3,7 +3,7 @@
 ### ProSnippets: 3D Analyst Data
 
 
-#### [TIN](ProSnippets-3D-Analyst-Data#tin)
+### [TIN](ProSnippets-3D-Analyst-Data#tin)
 
 * [Open a TIN Dataset](ProSnippets-3D-Analyst-Data#open-a-tin-dataset)<br>
 * [Get a TIN Defintion](ProSnippets-3D-Analyst-Data#get-a-tin-defintion)<br>
@@ -40,7 +40,7 @@
 * [Create a new TIN and save edits](ProSnippets-3D-Analyst-Data#create-a-new-tin-and-save-edits)<br>
 * [Edit an existing TIN](ProSnippets-3D-Analyst-Data#edit-an-existing-tin)<br>
 
-#### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
+### [Terrain](ProSnippets-3D-Analyst-Data#terrain)
 
 * [Open a Terrain](ProSnippets-3D-Analyst-Data#open-a-terrain)<br>
 * [Get a Terrain Definition](ProSnippets-3D-Analyst-Data#get-a-terrain-definition)<br>
@@ -49,7 +49,7 @@
 * [Get Tile Information from a Terrain](ProSnippets-3D-Analyst-Data#get-tile-information-from-a-terrain)<br>
 * [Get Pyramid Information from a TerrainDefinition](ProSnippets-3D-Analyst-Data#get-pyramid-information-from-a-terraindefinition)<br>
 
-#### [LAS Dataset](ProSnippets-3D-Analyst-Data#las-dataset)
+### [LAS Dataset](ProSnippets-3D-Analyst-Data#las-dataset)
 
 * [Open a LAS Dataset](ProSnippets-3D-Analyst-Data#open-a-las-dataset)<br>
 * [Get a LAS Dataset Defintion](ProSnippets-3D-Analyst-Data#get-a-las-dataset-defintion)<br>

@@ -1,15 +1,15 @@
-```
+```text
 Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express existing relational operations.
-In this example, you're expressing the ```Overlap``` method by creating a pattern matrix string as described in the [Geometry ProConcepts](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). Imagine polygon geometries in the following configuration:
+In this example, you're expressing the ```Overlap``` method by creating a pattern matrix string as described in the [Geometry ProConcepts](ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). Imagine polygon geometries in the following configuration:
 
 ![ProGuide: Geometry - Spatial Relationship Overlap](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_Overlap.png "Polygon arrangement for investigating the overlap spatial relationship.")
 

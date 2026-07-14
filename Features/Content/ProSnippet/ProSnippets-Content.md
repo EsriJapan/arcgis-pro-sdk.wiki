@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Dialogs
+## Dialogs
 
 ### OpenItemDialog
 ```csharp
@@ -92,7 +92,7 @@ OpenItemDialog addToProjectDialog = new()
   }
 ```
 
-# Retrieving Project Items
+## Retrieving Project Items
 
 ### Get MapProjectItems
 ```csharp
@@ -136,7 +136,7 @@ OpenItemDialog addToProjectDialog = new()
   IEnumerable<Item> folderContents = folderConnection.GetItems();
 ```
 
-# Working with Project Items
+## Working with Project Items
 
 ### Add Folder to Project as IProjectItem
 ```csharp
@@ -231,7 +231,7 @@ FolderConnectionProjectItem projectfolderConnection = Project.Current.GetItems<F
   //use folderContents;
 ```
 
-# Catalog Window
+## Catalog Window
 
 ### Set the catalog dockpane as the active window
 ```csharp
@@ -320,7 +320,7 @@ var catalogWindow = Project.GetCatalogPane() as ICatalogWindow;
   }
 ```
 
-# Geodatabase Content
+## Geodatabase Content
 
 ### Geodatabase Content from Browse Dialog
 ```csharp
@@ -429,7 +429,7 @@ var openDlg = new OpenItemDialog
   });
 ```
 
-# Favorites
+## Favorites
 
 ### Add a Favorite - Folder
 ```csharp
@@ -528,7 +528,7 @@ FavoritesChangedEvent.Subscribe((args) =>
   });
 ```
 
-# Metadata
+## Metadata
 
 ### Item: Get its IMetadata interface
 ```csharp
@@ -633,7 +633,7 @@ var fgdcItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\testData.gdb")
   fgdcItem.UpgradeMetadata(MDUpgradeOption.esriUpgradeFgdcCsdgm);
 ```
 
-# Portal Projects
+## Portal Projects
 
 ### Workflow to open an ArcGIS Pro project
 ```csharp
@@ -839,7 +839,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
   }
 ```
 
-# Project
+## Project
 
 ### Create a new project
 ```csharp
@@ -1075,7 +1075,7 @@ Project.PinProjectTemplate(templatePath);
   Project.UnpinTemplateProject(newTemplatePath);
 ```
 
-# Project Items
+## Project Items
 
 ### Add a folder connection item to the current project
 ```csharp
@@ -1397,7 +1397,7 @@ var projectFolder = Path.Combine(
   projectWindow.SelectItemAsync(mapItem, true, false, null);
 ```
 
-# Project Units
+## Project Units
 
 ### Get The Full List of All Available Unit Formats
 ```csharp
@@ -1537,7 +1537,7 @@ var projectFolder = Path.Combine(
   //The project must be saved to persist the changes...
 ```
 
-# Application Options
+## Application Options
 
 ### Get GeneralOptions
 ```csharp

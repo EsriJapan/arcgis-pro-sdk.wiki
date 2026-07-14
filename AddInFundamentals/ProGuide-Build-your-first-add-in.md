@@ -3,14 +3,14 @@ This guide demonstrates how to build an ArcGIS Pro add-in.
 -->
 このガイドでは ArcGIS Pro アドイン のビルド方法を説明します。
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!--
 **Prerequisite:** Before you can build your first add-in, you have to install ArcGIS Pro and the corresponding version of the ArcGIS Pro SDK on your development machine. For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).  
@@ -128,7 +128,7 @@ Visual Studio の新しい項目の追加 ダイアログ ボックスで、使�
 
 <!--Note: If your Config.daml file is open in Visual Studio, you get the following prompt:
 
-![config-daml-warning](https://Esri.github.io/arcgis-pro-sdk/images/Common/config-daml-warning.png "DAML warning")
+![config-daml-warning](https://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/config-daml-warning.png "DAML warning")
 
 Click Yes or Yes to All. -->
 

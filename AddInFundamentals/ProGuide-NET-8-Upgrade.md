@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 <!--
@@ -32,8 +32,8 @@ Visual Studio: 2022
 At release 3.3, ArcGIS Pro moved to **.NET 8**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. 
 
 1. This is **not** a breaking change.
-2. There are no changes to Pro APIs that require re-compilation
-3. Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
+1. There are no changes to Pro APIs that require re-compilation
+1. Addins deployed on ArcGIS Pro 3.0 - 3.2 will run on 3.3 and newer 3.x releases without re-compilation.
 
 -->
 リリース 3.3 で、ArcGIS Pro は Microsoft の .NET の最新バージョン（旧称「.NET Core」）である **.NET 8** に移行し、Long Term Support（LTS）が提供されました。
@@ -54,7 +54,7 @@ For your ArcGIS Pro SDK .NET development going forward at 3.3+, to re-compile an
 Assuming that Pro 3.3+ has been installed...
 
 1. Upgrade your Visual Studio 2022 to version 17.13 or better &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;. Ensure that you install .NET 8 as part of the Visual Studio update process.
-2. Change the target framework in your existing Visual Studio 2022 project to .NET 8
+1. Change the target framework in your existing Visual Studio 2022 project to .NET 8
 -->
 ArcGIS Pro SDK .NET 開発を 3.3+ で進める場合、3.0 から 3.2 でビルドされたアドインを Pro 3.3+ に対して再コンパイルするには、次の移行手順を参照してください。これは、「アドイン」のみが特に言及されていますが、一般的にすべての .NET 6 Pro SDK 3.0 ～ 3.2 開発プロジェクトに適用されます。
 
@@ -75,10 +75,10 @@ Pro 3.3+ がインストールされていると仮定すると...
 
 <!-- 
 4. If your project is using the Pro SDK "Esri.ArcGISPro.Extensions" NuGet package, upgrade it to version 3.3 or better. If you get a `NU1202 Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0` error, it means you forgot to change your target framework to .NET 8 first.
-5. If you are using the Microsoft.Windows.Compatibility Nuget, update it to version 8.0.3 or better.
-6. If your project is using any other NuGet packages, ensure they are compatible with .NET 8.&nbsp;&nbsp;Update as needed.
-7. If needed, run the "Fix Pro References" Pro SDK tool on your addin.
-8. Recompile.
+1. If you are using the Microsoft.Windows.Compatibility Nuget, update it to version 8.0.3 or better.
+1. If your project is using any other NuGet packages, ensure they are compatible with .NET 8.&nbsp;&nbsp;Update as needed.
+1. If needed, run the "Fix Pro References" Pro SDK tool on your addin.
+1. Recompile.
 
 Note: if you see errors similar to the following:
 -->

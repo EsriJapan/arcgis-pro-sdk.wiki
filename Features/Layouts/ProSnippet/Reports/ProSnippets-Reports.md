@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Report Project Items
+## Report Project Items
 
 ### Gets all the reports in the current project
 ```csharp
@@ -95,7 +95,7 @@ if (reportView == null)
   reportView.ZoomToPageWidth();
 ```
 
-# Create Report
+## Create Report
 
 ### Create report
 ```csharp
@@ -224,7 +224,7 @@ var reportFilePath = @"c:\temp\Report.rptx";
     Project.Current.RemoveItem(reportItem);
 ```
 
-# Modify Reports
+## Modify Reports
 
 ### Rename Report
 ```csharp
@@ -282,7 +282,7 @@ var reportFilePath = @"c:\temp\Report.rptx";
   mainReport.AddSubReport(vermontReportItem, -1, true); //  If -1, the subreport is added to the end of the report.
 ```
 
-# Report Design
+## Report Design
 
 ### Get a report template
 ```csharp
@@ -306,7 +306,7 @@ var reportFilePath = @"c:\temp\Report.rptx";
   var reportStyle = reportStyles.Where(s => s == "Report style name").First();
 ```
 
-# Report Elements
+## Report Elements
 
 ### Get various Report sections
 ```csharp
@@ -429,7 +429,7 @@ var reportElementsToFind = new List<string> { "ReportText1", "ReportText2" };
   GraphicElement fieldGraphic = ReportElementFactory.Instance.CreateFieldValueTextElement(reportDetailsSection, newFieldEnvelope, newReportField);
 ```
 
-# Raster and Imagery Options
+## Raster and Imagery Options
 
 ### Get/Set Report Options
 ```csharp

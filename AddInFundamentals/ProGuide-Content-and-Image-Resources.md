@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 Often you need to include content and resources within your add-in. For example, you need to distribute a PDF or text file with your add-in, or your controls and custom UI will commonly reference image content. To include content in your ArcGIS Pro add-in, follow the steps shown in these examples:
@@ -26,7 +26,7 @@ Often you need to include content and resources within your add-in. For example,
 
 In general, follow these guidelines:
 
-* To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g. a dockpane) content.
+* To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g. a dockpane) content.
 * To use a custom image deployed in the addin:
   * use build action **Content** and the relative path to the image (i.e. Images\\_<image name\>_) 
   * use build action **Resource** and its pack uri. Set the module autoLoad attribute to **true**.
@@ -202,7 +202,7 @@ In both cases, ensure that the resource assembly is copied to the addin assembly
 
 _Embedded_ resources are really designed to use with Windows and System.Drawing.Bitmap, whereas resources are designed to use with WPF and System.Windows.Media.Imaging.BitmapImage. To use a `System.Drawing.Bitmap` with Pro 3.0 and .NET 6, you will need the [Microsoft Windows Compatibility Pack](ProConcepts-3.0-Migration-Guide#microsoft-windows-compatibility-pack) nuget added to your add-in. Consult the [Pro 3.0 Migration guide](ProConcepts-3.0-Migration-Guide) for more details.
 
-As an example, embedded resources may still be required if you are using them to embed 32 bit .cur and .ico files into your add-in assembly. In this example, given an an image called EmbeddedResource32.png in a project folder called Images that is an embedded resource:
+As an example, embedded resources may still be required if you are using them to embed 32 bit .cur and .ico files into your add-in assembly. In this example, given an image called EmbeddedResource32.png in a project folder called Images that is an embedded resource:
 
 ```C#
   //make sure the Microsoft Windows Compatibility Pack nuget has been referenced in the 
@@ -287,12 +287,12 @@ Assuming your Add-in project is open within Visual Studio:
  ![Toolboxes folder](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder.png)
 
  3. Add any required subfolders to the Toolboxes folder. For example, subfolders for a toolbox, a Python module used by the toolbox, and/or any other supported files used by the toolbox. 
-Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com/en/pro-app/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.htm) for some examples. Also, this Esri Community post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro).  
+Refer to [Extending Geoprocessing Through Python Modules](https://doc.esri.com/en/arcgis-pro/latest/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.html) for some examples. Also, this Esri Community post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro).  
 
      a. To generate the arcpy support files, run arcpy.gp.createtoolboxsupportfiles(toolbox_path) in ArcGIS Pro first.  “pycache”and “esri” folder will be generated in the same location of the toolbox. (Since the toolboxes are already under the Toolboxes folder in the project, so the generated folder should be under the Toolbox folder too.)    
 
      b. To have folder structure like below, copy the folders (“arcpy” and “help” folder) inside esri folder, paste them under “Toolboxes” folder. And delete the “pycache” and “esri” folder under toolboxes folder.  
-    <img width="386" height="192" alt="image" src="https://github.com/user-attachments/assets/ad9e07ea-fd58-4989-aec0-6afd96c8a055" />  
+    <img width="386" height="192" alt="image" src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/folder-structure.png" />  
 
  4. Right-click on the Toolboxes folder, or any of its sub-folders, select Add->Existing Item.
  5. Browse to the toolbox(es) and supporting file content you wish to embed in your add-in within the Toolboxes folder and each respective subfolder if there are any.

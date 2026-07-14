@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Edit Operation Methods
+## Edit Operation Methods
 
 ### Edit Operation - check for actions before Execute
 ```csharp
@@ -1098,7 +1098,7 @@ await QueuedTask.Run(() =>
     }
 ```
 
-# Enable Editing
+## Enable Editing
 
 ### Enable Editing
 ```csharp
@@ -1129,7 +1129,7 @@ if (Project.Current.IsEditingEnabled)
 }
 ```
 
-# Single Workspace Editing
+## Single Workspace Editing
 
 ### Start a Single workspace edit session via a MapMember
 ```csharp
@@ -1207,7 +1207,7 @@ if (Project.Current.IsEditingEnabled)
   var nv_success = await project.SetSingleEditWorkspaceAsync(nonVersionedDatastoreConfig);
 ```
 
-# Row Events
+## Row Events
 
 ### Subscribe to Row Events
 ```csharp
@@ -1437,7 +1437,7 @@ RowDeletedEvent.Subscribe(rowChangedEventArgs =>
   }, cancelDeleteTable);
 ```
 
-# EditCompletedEvent
+## EditCompletedEvent
 
 ### Subscribe to EditCompletedEvent
 ```csharp
@@ -1453,7 +1453,7 @@ var eceToken = EditCompletedEvent.Subscribe(editCompletedEventArgs =>
   });
 ```
 
-# Inspector
+## Inspector
 
 ### Load a feature from a layer into the inspector
 ```csharp
@@ -1556,7 +1556,7 @@ await QueuedTask.Run(() =>
 });
 ```
 
-# Inspector Provider Class
+## Inspector Provider Class
 
 ### How to create a custom Feature inspector provider class
 
@@ -1567,8 +1567,8 @@ await QueuedTask.Run(() =>
 ```csharp
 public class MyProvider : InspectorProvider
 {
-  private Guid guid = Guid.NewGuid();
-  internal MyProvider() {}
+  private readonly Guid guid = Guid.NewGuid();
+  internal MyProvider() { }
   public override Guid SharedFieldColumnSizeID() { return guid; }
   public override string CustomName(ArcGIS.Desktop.Editing.Attributes.Attribute attr)
   {
@@ -1640,7 +1640,7 @@ public static async void InspectorProviderExample(FeatureLayer featureLayer, lon
 }
 ```
 
-# Accessing Blob Fields
+## Accessing Blob Fields
 
 ### Read and Write blob fields with the attribute inspector
 ```csharp
@@ -1682,32 +1682,32 @@ await QueuedTask.Run(() =>
     var featLayer = activeMap.FindLayers("Hydrant").First() as FeatureLayer;
     editOp.Callback((context) =>
           {
-      using (var rc = featLayer.GetTable().Search(null, false))
-      {
-        while (rc.MoveNext())
-        {
-          using (var record = rc.Current)
-          {
+            using (var rc = featLayer.GetTable().Search(null, false))
+            {
+              while (rc.MoveNext())
+              {
+                using (var record = rc.Current)
+                {
                   //read the blob field and save to a file
-            var msw = new MemoryStream();
-            msw = record["BlobField"] as MemoryStream;
-            using (FileStream file = new(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
-            {
-              msw.WriteTo(file);
-            }
+                  var msw = new MemoryStream();
+                  msw = record["BlobField"] as MemoryStream;
+                  using (FileStream file = new(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+                  {
+                    msw.WriteTo(file);
+                  }
                   //read file into memory stream
-            var msr = new MemoryStream();
-            using (FileStream file = new(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
-            {
-              file.CopyTo(msr);
-            }
+                  var msr = new MemoryStream();
+                  using (FileStream file = new(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
+                  {
+                    file.CopyTo(msr);
+                  }
                   //put the memory stream in the blob field and save to feature
-            record["BlobField"] = msr;
-            record.Store();
-          }
-        }
-      }
-    }, featLayer.GetTable());
+                  record["BlobField"] = msr;
+                  record.Store();
+                }
+              }
+            }
+          }, featLayer.GetTable());
     if (!editOp.IsEmpty)
     {
       var result = editOp.Execute(); //Execute and ExecuteAsync will return true if the operation was successful and false if not
@@ -1716,7 +1716,7 @@ await QueuedTask.Run(() =>
     }
 ```
 
-# Accessing Raster Fields
+## Accessing Raster Fields
 
 ### Read from a raster field
 ```csharp
@@ -1786,7 +1786,7 @@ await QueuedTask.Run(() =>
 });
 ```
 
-# Working with the Sketch
+## Working with the Sketch
 
 ### Toggle sketch selection mode
 
@@ -1850,7 +1850,7 @@ private bool IsShiftKey(MapViewKeyEventArgs k)
 }
 ```
 
-# Sketch Events
+## Sketch Events
 
 ### Listen to the sketch modified event
 ```csharp
@@ -1938,7 +1938,7 @@ public class ProSnippetConstructionToolLine : MapTool
     // set FireSketchEvents property to true
     FireSketchEvents = true;
   }
-//  ...
+  //  ...
 ```
 
 ### Customizing the Sketch Symbol of a Custom Sketch Tool
@@ -1983,7 +1983,7 @@ protected override Task OnToolActivateAsync(bool active)
 }
 ```
 
-# SketchTool
+## SketchTool
 
 ### Set a MiniToolbar, ContextMenuID
 ```csharp
@@ -2109,7 +2109,7 @@ public class EmbeddableControl1ViewModel : ArcGIS.Desktop.Framework.Controls.Emb
 }
 ```
 
-# Snapping
+## Snapping
 
 ### Configure Snapping - Turn Snapping on or off
 ```csharp
@@ -2276,7 +2276,7 @@ snapOptions.SnapTipColor = ColorFactory.Instance.RedRGB;
 Snapping.SetOptions(myMap, snapOptions);
 ```
 
-# Edit Templates
+## Edit Templates
 
 ### Find edit template by name on a layer
 ```csharp
@@ -2346,7 +2346,7 @@ await QueuedTask.Run(() =>
   });
 ```
 
-### Activate template and it's last selected tool
+### Activate template and its last selected tool
 ```csharp
 await QueuedTask.Run(() =>
   {
@@ -2623,7 +2623,7 @@ ArcGIS.Desktop.Editing.Events.ActiveTemplateChangedEvent.Subscribe(async activeT
 });
 ```
 
-# Annotation
+## Annotation
 
 ### Programmatically start Edit Annotation
 ```csharp
@@ -2823,7 +2823,7 @@ public class ProSnippetAnnotationConstructionTool : MapTool
 }
 ```
 
-# Undo / Redo
+## Undo / Redo
 
 ### Undo/Redo Edit Operations
 ```csharp
@@ -2850,17 +2850,17 @@ await QueuedTask.Run(() =>
 ### Undo/Redo the Most Recent Operation
 ```csharp
 // Demonstrates how to undo and redo the most recent operation using the map's operation manager.
-  //undo
-  if (activeMap.OperationManager.CanUndo)
-    activeMap.OperationManager?.UndoAsync();//await as needed
+//undo
+if (activeMap.OperationManager.CanUndo)
+  activeMap.OperationManager?.UndoAsync();//await as needed
 
-  //redo
-  if (MapView.Active.Map.OperationManager.CanRedo)
-    activeMap.OperationManager?.RedoAsync();//await as needed
-}
+//redo
+if (MapView.Active.Map.OperationManager.CanRedo)
+  activeMap.OperationManager?.RedoAsync();//await as needed
+    }
 ```
 
-# Topology Properties
+## Topology Properties
 
 ### Get List of available topologies in the map
 ```csharp
@@ -2942,7 +2942,7 @@ if (activeMap.CanSetActiveTopology(gdbTopoProperties))
 }
 ```
 
-# Map Topology
+## Map Topology
 
 ### Build Map Topology
 ```csharp
@@ -2969,7 +2969,7 @@ await QueuedTask.Run(() =>
 });
 ```
 
-# Attributes Pane Context MenuItems
+## Attributes Pane Context MenuItems
 
 ### Retrieve SelectionSet from command added to Attribute Pane Context Menu
 ```csharp
@@ -2993,7 +2993,7 @@ await QueuedTask.Run(async () =>
 });
 ```
 
-# Ground to Grid
+## Ground to Grid
 
 ### G2G Settings
 ```csharp
@@ -3006,7 +3006,7 @@ bool usingSFactor = correction.UsingConstantScaleFactor();  //; equivalent to co
 double dSFactor = correction.GetConstantScaleFactor(); // equivalent to correctionc.UsingDistanceFactor() ? correction.ConstantScaleFactor : DefaultConstantScaleFactor;
 ```
 
-# EditingOptions
+## EditingOptions
 
 ### Get/Set Editing Options
 ```csharp
@@ -3216,7 +3216,7 @@ var options = ApplicationOptions.EditingOptions;
   });
 ```
 
-# VersioningOptions
+## VersioningOptions
 
 ### Get and Set Versioning Options
 ```csharp

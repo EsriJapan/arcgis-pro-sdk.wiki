@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               3D Analyst Layers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Layer Methods for TIN, Terrain, LasDataset
+## Layer Methods for TIN, Terrain, LasDataset
 
 ### Retrieve layers
 ```csharp
@@ -236,7 +236,7 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
   }
 ```
 
-# Renderers for TinLayer, TerrainLayer, LasDatasetLayer
+## Renderers for TinLayer, TerrainLayer, LasDatasetLayer
 
 ### Get Renderers
 ```csharp
@@ -580,7 +580,7 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   }
 ```
 
-# TIN Layer Searching
+## TIN Layer Searching
 
 ### Search for TIN Nodes, Edges, Triangles
 ```csharp
@@ -664,7 +664,7 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   }
 ```
 
-# LAS Dataset Layer Display Filter
+## LAS Dataset Layer Display Filter
 
 ### Get and Set Display Filter
 ```csharp
@@ -719,7 +719,7 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   }
 ```
 
-# LAS Dataset Layer Searching
+## LAS Dataset Layer Searching
 
 ### Search for LAS Points
 ```csharp
@@ -799,7 +799,7 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   }
 ```
 
-# LAS Dataset Layer Eye Dome Lighting
+## LAS Dataset Layer Eye Dome Lighting
 
 ### Eye Dome Lighting
 ```csharp
@@ -817,7 +817,7 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   }
 ```
 
-# LAS Dataset Layer Selection
+## LAS Dataset Layer Selection
 
 ### Selection Settings
 ```csharp
@@ -942,7 +942,47 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   lasDatasetLayer.ClearSelection();
 ```
 
-# Line of Sight
+## LAS Dataset Layer Classification
+
+### Classify LAS Points
+```csharp
+// build the LasPointClassificationDescription
+// assign a new classification code to be assigned to the selected LAS points
+// don't alter any of the classification flags
+var edits = new LasPointClassificationDescription();
+edits.ClassCode = 6;
+
+if (lasDatasetLayer.CanClassifyLasPoints(edits))
+  lasDatasetLayer.ClassifyLasPoints(edits, true);
+
+
+// alternatively set up the LasPointClassificationDescription to modify classification flags
+var edits2 = new LasPointClassificationDescription();
+edits2.KeyPoints = LasClassFlagEditType.Set;
+edits2.SyntheticPoints = LasClassFlagEditType.Clear;
+// don't change the OverlapPoints, WithheldPoints flags
+
+// apply the edit
+if (lasDatasetLayer.CanClassifyLasPoints(edits2))
+  lasDatasetLayer.ClassifyLasPoints(edits2, true);
+
+
+
+// or perform both a classification code and classification flag edit
+var edits3 = new LasPointClassificationDescription();
+edits3.ClassCode = 5;
+edits3.KeyPoints = LasClassFlagEditType.Set;
+edits3.SyntheticPoints = LasClassFlagEditType.Clear;
+// be explicit about not changing the other flags
+edits3.WithheldPoints = LasClassFlagEditType.NoChange;
+edits3.OverlapPoints = LasClassFlagEditType.NoChange;
+
+// apply the edit
+if (lasDatasetLayer.CanClassifyLasPoints(edits3))
+  lasDatasetLayer.ClassifyLasPoints(edits3, true);
+```
+
+## Line of Sight
 
 ### Get Line of Sight
 ```csharp
@@ -997,7 +1037,7 @@ tinLayer = null;
   }
 ```
 
-# TIN Layer Functionalities
+## TIN Layer Functionalities
 
 ### Get Elevation, Slope, Aspect from TIN layer at a location
 ```csharp
@@ -1043,6 +1083,7 @@ tinLayer = null;
 ### Interpolate Shape
 ```csharp
 // Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
   {
     ArcGIS.Core.Geometry.Geometry output = null;
     // interpolate z values for a geometry
@@ -1068,6 +1109,7 @@ tinLayer = null;
 ### Interpolate Shape vertices
 ```csharp
 // Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
   {
     // interpolate z values at the geometry vertices only
     Geometry output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
@@ -1084,6 +1126,7 @@ tinLayer = null;
 ### Interpolate Z at an x,y location
 ```csharp
 // Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
   {
     // interpolate values at the specified x,y location
     double z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
@@ -1105,6 +1148,90 @@ tinLayer = null;
 
     // densify the shape before interpolating
     length3d = tinLayer.GetSurfaceLength(polygon, SurfaceInterpolationMethod.NaturalNeighbor, 0.01, 0);
+  }
+```
+
+### Interpolate Polygon To Multipatch
+```csharp
+// Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
+  {
+    var multipatch = tinLayer.InterpolatePolygonToMultipatch(polygon, 1024);
+    if (multipatch != null)
+    {
+      // process the output
+    }
+  }
+```
+
+## Terrain Layer Functionalities
+
+### Interpolate Shape
+```csharp
+// Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
+  {
+    ArcGIS.Core.Geometry.Geometry output = null;
+    // interpolate z values for a geometry
+    if (terrainLayer.CanInterpolateShape(polyline))
+      output = terrainLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+
+    if (output != null)
+    {
+      // process the output
+    }
+
+    // densify the shape before interpolating
+    if (terrainLayer.CanInterpolateShape(polygon))
+      output = terrainLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.Linear, 0.01, 0);
+
+    if (output != null)
+    {
+      // process the output
+    }
+  }
+```
+
+### Interpolate Shape vertices
+```csharp
+// Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
+  {
+    // interpolate z values at the geometry vertices only
+    Geometry output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor, 0);
+    if (output != null)
+    {
+      // process the output
+    }
+
+    // or use a different interpolation method
+    output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear, 0);
+  }
+```
+
+### Interpolate Z at an x,y location
+```csharp
+// Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
+  {
+    // interpolate values at the specified x,y location
+    double z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
+
+    // or use a different interpolation method
+    z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
+  }
+```
+
+### Interpolate Polygon To Multipatch
+```csharp
+// Note: Needs QueuedTask to run
+  // Note: Needs 3d Analyst license to run
+  {
+    var multipatch = terrainLayer.InterpolatePolygonToMultipatch(polygon, 1024, 0);
+    if (multipatch != null)
+    {
+      // process the output
+    }
   }
 ```
 

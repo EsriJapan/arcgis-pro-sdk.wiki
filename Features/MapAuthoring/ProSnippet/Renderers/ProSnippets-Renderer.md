@@ -1,23 +1,23 @@
   
-```
+```text
 Language:              C#  
 Subject:               Renderer  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Chart Renderers
+## Chart Renderers
 
 ### Pie chart renderer for a feature layer
 
 
  Renders a feature layer using Pie chart symbols to represent data
- ![Pie chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ ![Pie chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
  
 
 ```csharp
@@ -67,7 +67,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using Bar chart symbols to represent data
- ![bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ ![bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
  
 
 ```csharp
@@ -116,7 +116,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using stacked bar chart symbols to represent data
- ![stacked bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ ![stacked bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
  
 
 ```csharp
@@ -162,13 +162,13 @@ Visual Studio:         2022
   featureLayer.SetRenderer(stackedBarChartChartRenderer);
 ```
 
-# ClassBreak Renderers
+## ClassBreak Renderers
 
 ### Class Breaks renderer with graduated colors.
 
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
@@ -196,7 +196,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
- ![graduatedColorOutline.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
@@ -254,7 +254,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 
 ```csharp
@@ -284,7 +284,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 
 ```csharp
@@ -318,7 +318,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
- ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
+ ![cb-colors-manual-breaks.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
  
 
 ```csharp
@@ -372,13 +372,13 @@ Visual Studio:         2022
   featureLayer?.SetRenderer(cimClassBreakRenderer);
 ```
 
-# DotDensity Renderer
+## DotDensity Renderer
 
 ### Dot Density renderer.
 
 
  Renders a polygon feature layer with Dot Density symbols to represent quantities.
- ![Dot Density renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
+ ![Dot Density renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
  
 
 ```csharp
@@ -439,13 +439,13 @@ Visual Studio:         2022
   featureLayer.SetRenderer(dotDensityRndr);
 ```
 
-# Heat Map Renderers
+## Heat Map Renderers
 
 ### Heat map renderer
 
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
- ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 
 ```csharp
@@ -471,13 +471,13 @@ Visual Studio:         2022
   featureLayer.SetRenderer(heatMapRndr);
 ```
 
-# Proportional Renderers
+## Proportional Renderers
 
 ### Proportional symbols renderer.
 
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 
 ```csharp
@@ -505,13 +505,13 @@ Visual Studio:         2022
   featureLayer.SetRenderer(propRndr);
 ```
 
-# Simple Renderers
+## Simple Renderers
 
 ### Simple Renderer for a Polygon feature layer.
 
 
  Renders a Polygon feature layer using a single symbol.
- ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 
 ```csharp
@@ -542,7 +542,7 @@ Visual Studio:         2022
 
 
  Renders a Point feature layer using a single symbol.
- ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 
 ```csharp
@@ -571,7 +571,7 @@ Visual Studio:         2022
 
 
  Renders a Line feature layer using a single symbol.
- ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 
 ```csharp
@@ -600,7 +600,7 @@ Visual Studio:         2022
 
 
  Renders a Line feature layer using a style from a StyleProjectItem.
- ![Simple Renderer Style item](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ ![Simple Renderer Style item](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 
 ```csharp
@@ -628,13 +628,13 @@ Visual Studio:         2022
   featureLayer.SetRenderer(renderer);
 ```
 
-# Unique Value Renderers
+## Unique Value Renderers
 
 ### Unique Value Renderer for a feature layer
 
 
  Renders a feature layer using unique values from one or multiple fields
- ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 
 ```csharp
@@ -645,20 +645,20 @@ Visual Studio:         2022
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
   }
-    //construct unique value renderer definition                
-    UniqueValueRendererDefinition uvr = new
-             UniqueValueRendererDefinition()
-    {
-      //Refer to the function below to get a display field of the feature layer
-      ValueFields = new List<string> { GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
-      ColorRamp = colorRamp, //Specify color ramp
-    };
+  //construct unique value renderer definition                
+  UniqueValueRendererDefinition uvr = new
+           UniqueValueRendererDefinition()
+  {
+    //Refer to the function below to get a display field of the feature layer
+    ValueFields = new List<string> { GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
+    ColorRamp = colorRamp, //Specify color ramp
+  };
 
-    //Creates a "Renderer"
-    var cimRenderer = featureLayer.CreateRenderer(uvr);
+  //Creates a "Renderer"
+  var cimRenderer = featureLayer.CreateRenderer(uvr);
 
-    //Sets the renderer to the feature layer
-    featureLayer.SetRenderer(cimRenderer);
+  //Sets the renderer to the feature layer
+  featureLayer.SetRenderer(cimRenderer);
 
   //Function to get the display field of a feature layer
   static string GetDisplayField(FeatureLayer featureLayer)

@@ -3,7 +3,7 @@
 ### ProSnippets: GeometryEngine
 
 
-#### [GeometryEngine functions](ProSnippets-GeometryEngine#geometryengine-functions)
+### [GeometryEngine functions](ProSnippets-GeometryEngine#geometryengine-functions)
 
 * [Accelerate Geometries](ProSnippets-GeometryEngine#accelerate-geometries)<br>
 * [Determine area of a polygon](ProSnippets-GeometryEngine#determine-area-of-a-polygon)<br>

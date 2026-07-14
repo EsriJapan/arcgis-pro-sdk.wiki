@@ -3,7 +3,7 @@
 ### ProSnippets: Geometry
 
 
-#### [SpatialReference](ProSnippets-Geometry#spatialreference)
+### [SpatialReference](ProSnippets-Geometry#spatialreference)
 
 * [Construct a SpatialReference - from a well-known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
 * [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
@@ -18,7 +18,7 @@
 * [Datum](ProSnippets-Geometry#datum)<br>
 * [SpatialReference Datum and datum properties](ProSnippets-Geometry#spatialreference-datum-and-datum-properties)<br>
 
-#### [Coordinate3D](ProSnippets-Geometry#coordinate3d)
+### [Coordinate3D](ProSnippets-Geometry#coordinate3d)
 
 * [Vector Polar Coordinates](ProSnippets-Geometry#vector-polar-coordinates)<br>
 * [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
@@ -26,18 +26,18 @@
 * [Vector Operations](ProSnippets-Geometry#vector-operations)<br>
 * [2D Vector Operations](ProSnippets-Geometry#2d-vector-operations)<br>
 
-#### [Builder Properties](ProSnippets-Geometry#builder-properties)
+### [Builder Properties](ProSnippets-Geometry#builder-properties)
 
 * [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
 
-#### [MapPoint](ProSnippets-Geometry#mappoint)
+### [MapPoint](ProSnippets-Geometry#mappoint)
 
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
 * [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
 * [Zoom to a specified point](ProSnippets-Geometry#zoom-to-a-specified-point)<br>
 
-#### [Polyline](ProSnippets-Geometry#polyline)
+### [Polyline](ProSnippets-Geometry#polyline)
 
 * [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline---from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
@@ -52,7 +52,7 @@
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
 * [Create 3D Polyline and set Z-values while preserving curve segments](ProSnippets-Geometry#create-3d-polyline-and-set-z-values-while-preserving-curve-segments)<br>
 
-#### [Polygon](ProSnippets-Geometry#polygon)
+### [Polygon](ProSnippets-Geometry#polygon)
 
 * [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon---from-an-enumeration-of-mappoints)<br>
 * [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon---from-an-envelope)<br>
@@ -64,7 +64,7 @@
 * [Create an N-sided regular polygon](ProSnippets-Geometry#create-an-n-sided-regular-polygon)<br>
 * [Get the exterior rings of a polygon - polygon.GetExteriorRing](ProSnippets-Geometry#get-the-exterior-rings-of-a-polygon---polygongetexteriorring)<br>
 
-#### [Envelope](ProSnippets-Geometry#envelope)
+### [Envelope](ProSnippets-Geometry#envelope)
 
 * [Construct an Envelope](ProSnippets-Geometry#construct-an-envelope)<br>
 * [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope---from-a-json-string)<br>
@@ -73,19 +73,19 @@
 * [Expand an Envelope](ProSnippets-Geometry#expand-an-envelope)<br>
 * [Update Coordinates of an Envelope](ProSnippets-Geometry#update-coordinates-of-an-envelope)<br>
 
-#### [Multipoint](ProSnippets-Geometry#multipoint)
+### [Multipoint](ProSnippets-Geometry#multipoint)
 
 * [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Construct a Multipoint - using MultipointBuilderEx](ProSnippets-Geometry#construct-a-multipoint---using-multipointbuilderex)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint](ProSnippets-Geometry#retrieve-points-2d-coordinates-3d-coordinates-from-a-multipoint)<br>
 
-#### [Line Segment](ProSnippets-Geometry#line-segment)
+### [Line Segment](ProSnippets-Geometry#line-segment)
 
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
 * [Alter LineSegment Coordinates](ProSnippets-Geometry#alter-linesegment-coordinates)<br>
 
-#### [Cubic Bezier](ProSnippets-Geometry#cubic-bezier)
+### [Cubic Bezier](ProSnippets-Geometry#cubic-bezier)
 
 * [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier---from-coordinates)<br>
 * [Construct a Cubic Bezier - from MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-mappoints)<br>
@@ -94,7 +94,7 @@
 * [Cubic Bezier Properties](ProSnippets-Geometry#cubic-bezier-properties)<br>
 * [Construct a Polyline - from a Cubic Bezier](ProSnippets-Geometry#construct-a-polyline---from-a-cubic-bezier)<br>
 
-#### [Arc](ProSnippets-Geometry#arc)
+### [Arc](ProSnippets-Geometry#arc)
 
 * [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
 * [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
@@ -107,14 +107,14 @@
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
 * [Elliptic Arc Properties](ProSnippets-Geometry#elliptic-arc-properties)<br>
 
-#### [GeometryBag](ProSnippets-Geometry#geometrybag)
+### [GeometryBag](ProSnippets-Geometry#geometrybag)
 
 * [Construct GeometryBag](ProSnippets-Geometry#construct-geometrybag)<br>
 * [Construct GeometryBag - from an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---from-an-enumeration-of-geometries)<br>
 * [Construct GeometryBag - from JSON, Xml](ProSnippets-Geometry#construct-geometrybag---from-json-xml)<br>
 * [Construct GeometryBag - adding or inserting an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---adding-or-inserting-an-enumeration-of-geometries)<br>
 
-#### [Multipatch](ProSnippets-Geometry#multipatch)
+### [Multipatch](ProSnippets-Geometry#multipatch)
 
 * [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
 * [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
@@ -131,16 +131,16 @@
 * [Get the normals of a multipatch](ProSnippets-Geometry#get-the-normals-of-a-multipatch)<br>
 * [Get the material properties of a multipatch](ProSnippets-Geometry#get-the-material-properties-of-a-multipatch)<br>
 
-#### [Multiparts](ProSnippets-Geometry#multiparts)
+### [Multiparts](ProSnippets-Geometry#multiparts)
 
 * [Get the individual parts of a multipart feature](ProSnippets-Geometry#get-the-individual-parts-of-a-multipart-feature)<br>
 * [Get the outermost rings of a polygon](ProSnippets-Geometry#get-the-outermost-rings-of-a-polygon)<br>
 
-#### [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)
+### [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)
 
 * [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)<br>
 
-#### [Import, Export Geometries](ProSnippets-Geometry#import-export-geometries)
+### [Import, Export Geometries](ProSnippets-Geometry#import-export-geometries)
 
 * [Import and Export Geometries to well-known Text](ProSnippets-Geometry#import-and-export-geometries-to-well-known-text)<br>
 * [Import and Export Geometries to well-known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
@@ -148,7 +148,7 @@
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
 * [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
 
-#### [Transformations](ProSnippets-Geometry#transformations)
+### [Transformations](ProSnippets-Geometry#transformations)
 
 * [Create Geographic Transformation](ProSnippets-Geometry#create-geographic-transformation)<br>
 * [Create Composite Geographic Transformation](ProSnippets-Geometry#create-composite-geographic-transformation)<br>
@@ -157,24 +157,24 @@
 * [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
 * [Determine Transformations](ProSnippets-Geometry#determine-transformations)<br>
 
-#### [MapPoint GeoCoordinateString](ProSnippets-Geometry#mappoint-geocoordinatestring)
+### [MapPoint GeoCoordinateString](ProSnippets-Geometry#mappoint-geocoordinatestring)
 
 * [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint---geocoordinatestring-conversion)<br>
 
-#### [AngularUnit](ProSnippets-Geometry#angularunit)
+### [AngularUnit](ProSnippets-Geometry#angularunit)
 
 * [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit---convert-between-degrees-and-radians)<br>
 * [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit---create-an-angularunit-with-a-factory-code)<br>
 * [AngularUnit - Create a Custom AngularUnit](ProSnippets-Geometry#angularunit---create-a-custom-angularunit)<br>
 
-#### [LinearUnit](ProSnippets-Geometry#linearunit)
+### [LinearUnit](ProSnippets-Geometry#linearunit)
 
 * [LinearUnit - Convert between feet and meters](ProSnippets-Geometry#linearunit---convert-between-feet-and-meters)<br>
 * [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit---convert-between-centimeters-and-millimeters)<br>
 * [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit---create-a-linearunit-with-a-factory-code)<br>
 * [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit---create-a-custom-linearunit)<br>
 
-#### [AreaUnit](ProSnippets-Geometry#areaunit)
+### [AreaUnit](ProSnippets-Geometry#areaunit)
 
 * [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit---convert-between-square-feet-and-square-meters)<br>
 * [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit---convert-between-hectares-and-acres)<br>

@@ -1,13 +1,13 @@
 Mapping functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Mapping assembly. The ArcGIS.Desktop.Mapping namespace provides classes and members to author maps. This includes creating maps, opening web maps in ArcGIS Online, adding content—such as layers—to maps, creating and editing symbols, assigning renderers to layers, and supporting map annotation and dynamic labeling. The ArcGIS.Desktop.Mapping namespace also provides the ability to manage styles and style items in an ArcGIS Pro project.
 
-```
+```text
 Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -38,6 +38,7 @@ Visual Studio: 2022
    * [Colorizers](#colorizers)
  * [Working with Elevation Surface Layers](#working-with-elevation-surface-layers)
  * [Working with Catalog Layers](#working-with-catalog-layers)
+ * [Working with ENC Layer](#working-with-enc-layers)
  * [Working with 3D Analyst Layers](#working-with-3d-analyst-layers)
  * [Working with KnowledgeGraph Layers](#working-with-knowledgegraph-layers)
  * [Working with Tables](#working-with-tables)
@@ -85,12 +86,12 @@ Visual Studio: 2022
 
 
 ## Map Class
-The [Map](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11850.html) class is the primary object used for the organization of geographic data in ArcGIS Pro. It is a container of layers and stand-alone tables. The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers and stand-alone tables. Typical tasks with the `Map` object include adding a new layer, setting a basemap, changing the spatial reference, obtaining the currently selected features and elements and managing spatio-temporal bookmarks. 
+The [Map](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11850.html) class is the primary object used for the organization of geographic data in ArcGIS Pro. It is a container of layers and stand-alone tables. The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers and stand-alone tables. Typical tasks with the `Map` object include adding a new layer, setting a basemap, changing the spatial reference, obtaining the currently selected features and elements and managing spatio-temporal bookmarks. 
 
 Within the application, existing maps appear in the Catalog pane as individual project items, or as open views. Map views are associated with a single map. You can have multiple views for a single map. For a project, only one view can be active at a time. The active view may, or may not be a map view.  
 
 ### Creating and displaying maps
-Because of the asynchronous nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. Use the [MapFactory.Instance.CreateMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11914.html) method to create and add the newly created map into the current project. .
+Because of the asynchronous nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. Use the [MapFactory.Instance.CreateMap](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11914.html) method to create and add the newly created map into the current project. .
 
 ```c#
 // create a new map with an ArcGIS Online basemap
@@ -102,7 +103,7 @@ QueuedTask.Run(( )=>
 }
 ```
 
-At the conclusion of the MapFactory.Instance.CreateMap(), a map has been created and added to the Maps folder collection in the Catalog window, however the map has not been opened. To open a map, create a [MapView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11943.html) to host the map using [`FrameworkApplication.Panes.CreateMapPaneAsync(map)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11256.html). The map view pane will open and display its associated map. The TOC will be populated with the map content. 
+At the conclusion of the MapFactory.Instance.CreateMap(), a map has been created and added to the Maps folder collection in the Catalog window, however the map has not been opened. To open a map, create a [MapView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11943.html) to host the map using [`FrameworkApplication.Panes.CreateMapPaneAsync(map)`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11256.html). The map view pane will open and display its associated map. The TOC will be populated with the map content. 
 
 ```c#
 // create and open a new map
@@ -121,7 +122,7 @@ await ProApp.Panes.CreateMapPaneAsync(world_map);
 &#42;CreateMapPaneAsync should be called on the UI thread.
 
 ### Retrieving and displaying existing maps
-To retrieve a map stored in a project (and open it) use [`Project.Current.GetItems<T>()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9198.html), where "T" is of type [MapProjectItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11937.html). Use LINQ to filter the returned collection to just the map item you are looking for. Next, call mapProjectItem.GetMap() to retrieve the map and load it. The map, once retrieved, can be passed to FrameworkApplication.Panes.CreateMapPaneAsync to open the map.
+To retrieve a map stored in a project (and open it) use [`Project.Current.GetItems<T>()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9198.html), where "T" is of type [MapProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11937.html). Use LINQ to filter the returned collection to just the map item you are looking for. Next, call mapProjectItem.GetMap() to retrieve the map and load it. The map, once retrieved, can be passed to FrameworkApplication.Panes.CreateMapPaneAsync to open the map.
 
 ```c#
 // open an existing map 
@@ -135,7 +136,7 @@ await QueuedTask.Run(async () =>
 
 ```
 
-Once a map is open and a map view is the active view, addins can use the application context via the [MapView.Active](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12030.html) static property to get a handle to the current active map view (or null if there is no active map view) and MapView.Active.Map to access the map:
+Once a map is open and a map view is the active view, addins can use the application context via the [MapView.Active](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12030.html) static property to get a handle to the current active map view (or null if there is no active map view) and MapView.Active.Map to access the map:
 
 ```c#
 // access the currently active map
@@ -178,7 +179,7 @@ Starting at Pro 3.3, a new type of map is introduced to the public API - a link 
 
 ## Map Metadata
 
-Map implements the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to its metadata&#42;. Map metadata is saved with the map in the .aprx. Metadata retrieved from the map will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
+Map implements the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to its metadata&#42;. Map metadata is saved with the map in the .aprx. Metadata retrieved from the map will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.html). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
@@ -216,19 +217,19 @@ In this example, the map metadata is retrieved and "set" without any changes if 
 
 Maps in Pro containing sync-enabled feature service content can be taken "offline". Offline content refers to content that can be accessed in the map even in the absence of a network connection. Taking a map offline requires generating a local copy, (or replica), of the feature service content and, optionally, exporting any relevant raster and/or vector tile cache content to the local machine as well. 
 
-Once on the local machine, offline feature service content can be edited and sync'd back with the service. Synchronization via the API is currently limited to bi-directional [synchronization](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-synchronization.htm) meaning that any pending changes (saved edits since the last sync) on the client are pushed to the service and any pending changes on the service (any edits and/or changes sync'd with the parent from other child replicas) are pulled to the client within a single synchronization call in the API. 
-Underlying replica(s) generated by the API are [two-way](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/replication-types.htm) replicas. When editing is finished or the client replicas are to be discarded, the replicas can be unregistered on the service. The relevant operations in the API to create, sync, and remove replicas as well as to export tile cache content are exposed via the [GenerateOfflineMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72584.html) and associated classes in the `ArcGIS.Desktop.Mapping.Offline` namespace.
+Once on the local machine, offline feature service content can be edited and sync'd back with the service. Synchronization via the API is currently limited to bi-directional [synchronization](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/what-is-synchronization.html) meaning that any pending changes (saved edits since the last sync) on the client are pushed to the service and any pending changes on the service (any edits and/or changes sync'd with the parent from other child replicas) are pulled to the client within a single synchronization call in the API. 
+Underlying replica(s) generated by the API are [two-way](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/replication-types.html) replicas. When editing is finished or the client replicas are to be discarded, the replicas can be unregistered on the service. The relevant operations in the API to create, sync, and remove replicas as well as to export tile cache content are exposed via the [GenerateOfflineMap](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72584.html) and associated classes in the `ArcGIS.Desktop.Mapping.Offline` namespace.
 
-Documentation on equivalent Pro UI functionality can be found in [Take a map offline](https://pro.arcgis.com/en/pro-app/latest/help/projects/take-a-map-offline.htm). The additional [Work with offline maps and branch versioned data](https://enterprise.arcgis.com/en/server/latest/publish-services/windows/offline-maps-and-branch-versioned-data.htm) in the ArcGIS Server documentation may also be helpful. Properties of the local replicas, created when a map is taken offline, can also be reviewed via the [Pro UI replica management capabilities](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/a-quick-tour-of-replica-management.htm). 
+Documentation on equivalent Pro UI functionality can be found in [Take a map offline](https://doc.esri.com/en/arcgis-pro/latest/help/projects/take-a-map-offline.html). The additional [Work with offline maps and branch versioned data](https://doc.esri.com/en/arcgis-enterprise/latest/administer/offline-maps-and-branch-versioned-data.html?pivots=os-windows) in the ArcGIS Server documentation may also be helpful. Properties of the local replicas, created when a map is taken offline, can also be reviewed via the [Pro UI replica management capabilities](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/a-quick-tour-of-replica-management.html). 
 
 ### Taking Map Content Offline
 
 Taking map content offline includes:  
- * Generating a [two-way](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/replication-types.htm) replica for any sync-enabled feature service content* in the map. One replica per sync-enabled feature service is created and copied to a local SQLite geodatabase. 
+ * Generating a [two-way](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/replication-types.html) replica for any sync-enabled feature service content* in the map. One replica per sync-enabled feature service is created and copied to a local SQLite geodatabase. 
  * Exporting raster tile cache content to a local tile package, one per exported service. Raster tile cache content that can be exported includes tiled map services and image services. 
  * Exporting vector tile cache content to a local tile package, one per exported service. 
 
-&#42;More information on what constitutes "sync-enabled" content can be found in [Prepare data for offline use](https://enterprise.arcgis.com/en/server/latest/publish-services/windows/prepare-data-for-offline-use.htm). 
+&#42;More information on what constitutes "sync-enabled" content can be found in [Prepare data for offline use](https://doc.esri.com/en/arcgis-enterprise/latest/administer/prepare-data-for-offline-use.html?pivots=os-windows). 
 
 The API provides three methods for determining if a map has content which can be taken offline:
 
@@ -328,7 +329,7 @@ The following code example illustrates how to take map content offline:
 
 ### Synchronizing and Removing Replicas
 
-Once map content has been taken offline, the local replica content can be [synchronized](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-synchronization.htm) back with its parent replica on the feature service. As the local replicas, created via `GenerateReplicas`, are [two-way](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/replication-types.htm) replicas, data changes between the child (local) and parent (service) replicas can be synchronized multiple times. Only changes made since the last synchronzation are applied during a sync call. Note: any unsaved edits on the client are **not** synchronized. 
+Once map content has been taken offline, the local replica content can be [synchronized](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/what-is-synchronization.html) back with its parent replica on the feature service. As the local replicas, created via `GenerateReplicas`, are [two-way](https://doc.esri.com/en/arcgis-pro/latest/help/data/geodatabases/overview/replication-types.html) replicas, data changes between the child (local) and parent (service) replicas can be synchronized multiple times. Only changes made since the last synchronzation are applied during a sync call. Note: any unsaved edits on the client are **not** synchronized. 
 
 Synchronization pushes all (saved) pending changes from the child to the parent and pulls all pending changes from the parent to the child. Changes pulled from the parent do **not** participate in an edit session. They are written directly to the child replica and are not un-doable. Addins, therefore, should save or discard all pending edits _before_ performing synchronization.
 
@@ -407,7 +408,7 @@ Any pending changes saved in the local replica will _not_ be synchronized with t
 AnnotationLayer    FeatureLayer  RasterLayer  ImageServiceLayer    GroupLayer  MosaicLayer  (etc.)
 ```
 
-To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. There is also a 'FindLayers' and 'FindStandaloneTables' method to find layers or standalone tables by name.  Because the map supports nested grouping of layers and standalone tables use the `GetLayersAsFlattenedList` and `GetStandaloneTablesAsFlattenedList` methods to recursively obtain the layers and standalone tables from the map. The [GroupLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11657.html) and [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11533.html) classes provide similar methods to find layers and standalone tables within that context. 
+To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. There is also a 'FindLayers' and 'FindStandaloneTables' method to find layers or standalone tables by name.  Because the map supports nested grouping of layers and standalone tables use the `GetLayersAsFlattenedList` and `GetStandaloneTablesAsFlattenedList` methods to recursively obtain the layers and standalone tables from the map. The [GroupLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11657.html) and [CompositeLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11533.html) classes provide similar methods to find layers and standalone tables within that context. 
 
 These functions do not support partial searches, but you can achieve that by using the .NET lambda expression.  You can also use the `OfType<T>` construct to restrict the return list to layers of a specified type.  A number of examples are below. 
 
@@ -444,9 +445,9 @@ IReadOnlyList<StandaloneTable> selectedTables = mapView.GetSelectedStandaloneTab
 
 ### MapMember metadata
 
-Layers and standalone tables implement the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to their metadata&#42;. By default, new map layers and tables created by adding a data source to the map reference will utilize the metadata associated with the underlying _data source_. For example, when a new feature layer is added to a map, the feature layer will use the feature class metadata by default. Layer and table metadata can be switched between their own (independent) full metadata and (dependent) data source metadata via the [IMetadataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30930.html) interface. MapMember metadata being accessed off the source is **read-only** and `mapMember.GetCanEditMetadata()` will return **false**.
+Layers and standalone tables implement the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to their metadata&#42;. By default, new map layers and tables created by adding a data source to the map reference will utilize the metadata associated with the underlying _data source_. For example, when a new feature layer is added to a map, the feature layer will use the feature class metadata by default. Layer and table metadata can be switched between their own (independent) full metadata and (dependent) data source metadata via the [IMetadataSource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30930.html) interface. MapMember metadata being accessed off the source is **read-only** and `mapMember.GetCanEditMetadata()` will return **false**.
 
-MapMember metadata is saved with the map member in the .aprx. Metadata will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
+MapMember metadata is saved with the map member in the .aprx. Metadata will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.html). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
@@ -711,7 +712,7 @@ CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
 
-There are more examples of Renderers in the [Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
+There are more examples of Renderers in the [Map Authoring](ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.
@@ -790,21 +791,21 @@ Adding a layer from either an AGS service or an OGC service requires two things:
 * A _service_ connection to the service to be rendered from the (connected) server
 
 ### Server Connections
-Connections can be established for both ArcGIS Server federated and non-federated (i.e. legacy) servers as well as OGC servers. The recommended workflow is to establish a connection to the server by creating a server connection file and caching the credentials in the Windows Credential Manager. This workflow is described here: https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-gis-server.htm. 
+Connections can be established for both ArcGIS Server federated and non-federated (i.e. legacy) servers as well as OGC servers. The recommended workflow is to establish a connection to the server by creating a server connection file and caching the credentials in the Windows Credential Manager. This workflow is described here: [Connect to a GIS server] https://doc.esri.com/en/arcgis-pro/latest/help/projects/connect-to-a-gis-server.html. 
 
-![ServerConnectionFile](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections1.png "Server Connection File")
+![ServerConnectionFile](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections1.png "Server Connection File")
 
 Credentials stored in the Windows Credential Manager, WCM, will always be accessed from the vault when a connection is attempted to that particular server (eg such as in the case of attempting to create a connection to a service for a new layer) and authentication is required. Credentials can also be persisted in the server connection file itself but that is not recommended. If _no_ credentials have been persisted in the WCM or file and authentication is required, the connecting user will be prompted for the credentials at the time a connection to the server is attempted. Authentication against a server connection will last for the duration of the Pro session so a user should only be prompted for credentials on the very first connection attempt.
 
-![ServerConnectionFile2](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections2.png "Server Connection File Dialog")
+![ServerConnectionFile2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections2.png "Server Connection File Dialog")
 
 (Note the "Save Login" options on the server connection dialog - for an ArcGIS Server connection in this particular case)
 
 Once created (via the UI), server connection files are persisted in the project within the "Servers" folder.
 
-![ServerConnectionFile3](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections3.png "Servers Folder")
+![ServerConnectionFile3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections3.png "Servers Folder")
 
-Within the api, server connection files are represented as `ArcGIS.Desktop.Catalog.ServerConnectionProjectItem` https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9012.html. If you have a path to a preexisting server connection file, you can create your own server connection file via `ItemFactory`:
+Within the api, server connection files are represented as `ArcGIS.Desktop.Catalog.ServerConnectionProjectItem` https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9012.html. If you have a path to a preexisting server connection file, you can create your own server connection file via `ItemFactory`:
 
 ```cs
 //path to a .ags, .wms, .wmts, .wfs, or.wcs file
@@ -832,7 +833,7 @@ QueuedTask.Run(()=> {
    ...
 ```
 
-Note: Although not specifically a component of Map Authoring, a connection to a federated and non-federated ArcGIS Server can also be established using a `ArcGIS.Core.Data.ServiceConnectionProperties` instance https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7643.html. ServiceConnectionProperties are not persisted. Both a user name and password, using clear text, can be provided. Using the password is not recommended and it is preferred that users use the WCM as previously described. A server connection authenticated via a ServiceConnectionProperties will remain authenticated for the duration of the Pro session (unless the Pro session is extremely long and the connection times out).
+Note: Although not specifically a component of Map Authoring, a connection to a federated and non-federated ArcGIS Server can also be established using a `ArcGIS.Core.Data.ServiceConnectionProperties` instance https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7643.html. ServiceConnectionProperties are not persisted. Both a user name and password, using clear text, can be provided. Using the password is not recommended and it is preferred that users use the WCM as previously described. A server connection authenticated via a ServiceConnectionProperties will remain authenticated for the duration of the Pro session (unless the Pro session is extremely long and the connection times out).
 
 ```cs
 //Establish a connection to an ags service using ArcGIS.Core.Data.ServiceConnectionProperties
@@ -1078,7 +1079,7 @@ rasterLayer.SetColorizer(rasterColorizer);
 ```
 
 ## Working with Elevation Surface Layers
-Starting at 3.0, Elevation surfaces and sources are represented by the [ElevationSurfaceLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76646.html) class. An ElevationSurfaceLayer is derived from [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11534.html) and can contain zero, one or more child elevation source layers (eg a raster, TIN, etc.).  For example, the following TOC shows 3 elevation surface layers. The first is the ground elevation surface layer ("Ground") and it contains 2 elevation source layers.  The second elevation surface layer ("Surface1") contains a single elevation source layer and the third elevation surface layer ("Surface2") contains 0 elevation source layers. 
+Starting at 3.0, Elevation surfaces and sources are represented by the [ElevationSurfaceLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76646.html) class. An ElevationSurfaceLayer is derived from [CompositeLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11534.html) and can contain zero, one or more child elevation source layers (eg a raster, TIN, etc.).  For example, the following TOC shows 3 elevation surface layers. The first is the ground elevation surface layer ("Ground") and it contains 2 elevation source layers.  The second elevation surface layer ("Surface1") contains a single elevation source layer and the third elevation surface layer ("Surface2") contains 0 elevation source layers. 
 
 ![ElevationSurfaceLayers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
 
@@ -1106,7 +1107,7 @@ You can find a particular elevation surface layer using Map.FindElevationSurface
   var surfaceLayer = map.FindElevationSurfaceLayer(layerUri);
 ```
 
-As with all the other layer types, there is an [ElevationLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76633.html) class to use with the LayerFactory.Instance.CreateLayer method to add an elevation surface layer to a map. Specify the ElevationSurfaceLayer type as the Template parameter. The surface layer will be created with an ElevationMode of ElevationMode.CustomSurface.  
+As with all the other layer types, there is an [ElevationLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76633.html) class to use with the LayerFactory.Instance.CreateLayer method to add an elevation surface layer to a map. Specify the ElevationSurfaceLayer type as the Template parameter. The surface layer will be created with an ElevationMode of ElevationMode.CustomSurface.  
 
 ```cs
   var map = MapView.Active.Map;
@@ -1165,9 +1166,9 @@ Remove the individual elevation source layers from an elevation surface layer by
 ```
 
 ## Working with Catalog Layers
-[CatalogLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14784.html) is a group or "composite" layer that manages references to multiple different data types and portal items within the single "catalog" layer. The references themselves are stored within a [catalog dataset](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic13348.html) - which is the container for the various item references. Each individual item, within the dataset, is called a catalog data item. Catalog dataset items store a polygon outline/foot print geometry for the referenced item as well as the data path.
+[CatalogLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14784.html) is a group or "composite" layer that manages references to multiple different data types and portal items within the single "catalog" layer. The references themselves are stored within a [catalog dataset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic13348.html) - which is the container for the various item references. Each individual item, within the dataset, is called a catalog data item. Catalog dataset items store a polygon outline/foot print geometry for the referenced item as well as the data path.
 
-As currently, catalog datasets can be created via the catalog pane UI or via Geoprocessing. In the catalog pane, the "New->Catalog Dataset" menu item can be used to add a catalog dataset to a geodatabase. Otherwise, via Geoprocessing, use the [Create Catalog Dataset](https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/create-catalog-dataset.htm) GP tool. Once a catalog dataset has been created, catalog dataset items can be added to it. Unrelated data items can be added to a catalog dataset. Catalog layers currently support time filtering and definition queries.
+As currently, catalog datasets can be created via the catalog pane UI or via Geoprocessing. In the catalog pane, the "New->Catalog Dataset" menu item can be used to add a catalog dataset to a geodatabase. Otherwise, via Geoprocessing, use the [Create Catalog Dataset](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/create-catalog-dataset.html) GP tool. Once a catalog dataset has been created, catalog dataset items can be added to it. Unrelated data items can be added to a catalog dataset. Catalog layers currently support time filtering and definition queries.
 
 When navigating around a map or scene in ArcGIS Pro the catalog layer only draws dataset items that fall within the extent and scale of the current map view.
 
@@ -1205,9 +1206,49 @@ Retrieve catalog layers from the map:
     ...
    
 ```
+## Working with ENC Layers
 
+An `ENCLayer` is used to visualize and interact with electronic navigational charts (ENCs). They are created from S-57 and S-101 cells (.000 files) representing navigational chart data at a particular scale. 
+
+```cs
+// Create an ENCLayer from a url to an ENC cell file on disk
+ENCLayer lyr = LayerFactory.Instance.CreateLayer(new Uri(url), map) as ENCLayer;
+```
+
+S-57 cells are symbolized with S-52 symbology, and S-101 cells are symbolized with the S-101 Portrayal Catalogue version 2.0.0. The available symbology parameters differ for each based on their respective specifications. 
+
+Make changes to the symbology by editing the layer’s CIM Definition.
+
+```cs
+// Retrieve the CIM definition.
+CIMENCLayer cimENCLayer = lyr.GetDefinition() as CIMENCLayer;
+
+// Create display settings for an S-101 ENC layer.
+var displaySettings = new CIMS101DisplaySettings();
+
+// Add the display settings to the CIM.
+cimENCLayer.DisplaySettings = displaySettings;
+
+// Update a display setting.
+displaySettings.DisplayMode = "DisplayBase";
+
+// Set the CIM definition on the layer
+layer.SetDefinition(cimENCLayer);
+```
+
+In S-101 symbology, feature visibility can be controlled with Viewing Group Layers and Viewing Groups, which set the visibility of logical groups of features by type. Viewing Group Layers are comprised of one or more Viewing Groups; any changes made to Viewing Group Layers will override conflicting changes made to Viewing Groups.
+
+```cs
+// Define ViewingGroupLayers settings
+displaySettings.ViewingGroupLayers = new Dictionary<string, object>();
+
+// Use the Viewing Group Layer ID number to toggle it off
+displaySettings.ViewingGroupLayers.Add("100", false); // Turn off Chart Text (ID 100)
+```
+
+Some Viewing Group Layers contain sub-Viewing Group Layers. For example, the Chart Text Viewing Group Layer contains Important Text and Other Text. Changes made to Chart Text visibility using the SDK may override changes that are made to the sub-Viewing Group Layers within it.
 ## Working with 3D Analyst Layers
-See the [Pro Concepts 3D Analyst Data](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Data) and [Pro Concepts 3D Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers) documents for information regarding 3D Analyst data such as TIN, Terrain and LAS dataset and their associated layers.
+See the [Pro Concepts 3D Analyst Data](ProConcepts-3D-Analyst-Data) and [Pro Concepts 3D Analyst Layers](ProConcepts-3D-Analyst-Layers) documents for information regarding 3D Analyst data such as TIN, Terrain and LAS dataset and their associated layers.
 
 ## Working with KnowledgeGraph Layers
 See the [ProConcepts Knowledge Graph](ProConcepts-Knowledge-Graph) for information regarding Knowledge Graphs and their associated Knowledge Graph layers.
@@ -1445,7 +1486,7 @@ var layers = LayerFactory.Instance.CreateLayers(uris, MapView.Active.Map);
 
 The `CreateLayers` method creates the layers it is able to per the data supplied. If invalid data sources are supplied, then there will be a mismatch in the number of layers created (and returned from the function) compared to the number of data items supplied. There is no information returned regarding the invalid data items. The only exception to this is if all data items supplied are invalid (and consequently no layers are created); in this scenario an ArgumentException will be thrown and the errors returned.
 
-There is also a `CreateLayers` method that takes a [BulkLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26104.html).  This object has constructors that allow multiple Uris, multiple CIMDataConnections or multiple Items to be used as sources for bulk layer creation.  Note that the performance improvements with bulk loading are only possible if the data sources supplied are sourced in the same way; that is all Uris, all CIMDataConnections or all Items. Once created, the `BulkLayerCreationParams` object allows you to control positioning or visibility for the set of layers as a group.  Set the layer positions via the [MapMemberPosition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32817.html) and [MapMemberIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32816.html) properties. And set the initial visibility of all the layers via the [IsVisible](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26111.html) property.  These properties are applied to the layers as a collection.   
+There is also a `CreateLayers` method that takes a [BulkLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26104.html).  This object has constructors that allow multiple Uris, multiple CIMDataConnections or multiple Items to be used as sources for bulk layer creation.  Note that the performance improvements with bulk loading are only possible if the data sources supplied are sourced in the same way; that is all Uris, all CIMDataConnections or all Items. Once created, the `BulkLayerCreationParams` object allows you to control positioning or visibility for the set of layers as a group.  Set the layer positions via the [MapMemberPosition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32817.html) and [MapMemberIndex](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32816.html) properties. And set the initial visibility of all the layers via the [IsVisible](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26111.html) property.  These properties are applied to the layers as a collection.   
 
 Here is an example.
 
@@ -1533,7 +1574,7 @@ var layers = LayerFactory.Instance.CreateLayers(blkParams, MapView.Active.Map);
 
 As previously mentioned, the CreateLayers method creates the layers it is able to per the data supplied. If invalid data sources are supplied, then there will be a mismatch in the number of layers created (and returned from the function) compared to the number of data items supplied.  When `CreateLayers` is called with a collection of layer creation parameters, the internal code applies the appropriate individual layer properties to the created layers, skipping the layer properties for any data sources that are in error.  However there may be situations where this logic cannot be correctly applied, and so the layers are still created but without the individual properties applied.
 
-Use the [RollbackBehavior](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic33074.html) property to control the behavior of the bulk layer creation in either of these scenarios. This property only applies to `BulkLayerCreationParams` objects that are sourced with a set of LayerCreationParam objects.  The default value is `LayerCreationRollbackBehavior.NoRollback`.
+Use the [RollbackBehavior](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33074.html) property to control the behavior of the bulk layer creation in either of these scenarios. This property only applies to `BulkLayerCreationParams` objects that are sourced with a set of LayerCreationParam objects.  The default value is `LayerCreationRollbackBehavior.NoRollback`.
 
 The possible values are
 - LayerCreationRollbackBehavior.NoRollback - no rollback will occur. `CreateLayers` will create the layers that it can per the data supplied. Individual layer properties are applied if possible.  If not, then the layers created do not have these properties applied.  
@@ -1620,13 +1661,13 @@ Code snippet to modify the layer's elevation mode is given below.
 
 ## SelectionSet
 
-At 2.x, operations such as [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html) on the MapView returned a set of MapMembers along with a corresponding list of objectIDs of the form Dictionary<BasicFeatureLayer, List<long>> and Dictionary<Layer, List<long>> respectively.
+At 2.x, operations such as [MapView.GetFeatures](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22717.html) on the MapView returned a set of MapMembers along with a corresponding list of objectIDs of the form Dictionary<BasicFeatureLayer, List<long>> and Dictionary<Layer, List<long>> respectively.
 
 Various methods in the public API at 2.x consumed the returned set - for example MapView.ZoomTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...), MapView.PanTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...), and many of the EditOperation methods such as EditOperation.Move(IEnumerable<KeyValuePair<MapMember,List<long>>>,...), EditOperation.Reshape(IEnumerable<KeyValuePair<MapMember,List<long>>>,...), EditOperation.Rotate(IEnumerable<KeyValuePair<MapMember,List<long>>>,...) etc. 
 
-At 3.0, this collection of MapMembers and objectIDs has been replaced with a [SelectionSet](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) class. The corresponding methods in the public API that consumed the 2.x set, have been changed to consume the new SelectionSet class. 
+At 3.0, this collection of MapMembers and objectIDs has been replaced with a [SelectionSet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) class. The corresponding methods in the public API that consumed the 2.x set, have been changed to consume the new SelectionSet class. 
 
-For those addins that were using LINQ to filter the returned set Dictionary at 2.x, the SelectionSet class provides a [ToDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76777.html) conversion method. ToDictionary() converts the SelectionSet into a LINQ Dictionary collection which can then be manipulated via LINQ the same as was possible at 2.x. There is also a [FromDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76773.html) method to create a SelectionSet from a set collection. Some examples follow:
+For those addins that were using LINQ to filter the returned set Dictionary at 2.x, the SelectionSet class provides a [ToDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28476.html) conversion method. ToDictionary() converts the SelectionSet into a LINQ Dictionary collection which can then be manipulated via LINQ the same as was possible at 2.x. There is also a [FromDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76773.html) method to create a SelectionSet from a set collection. Some examples follow:
 
 ```cs
  QueuedTask.Run(() => 
@@ -1704,7 +1745,7 @@ Display filters are scale-dependent queries that specify which features of a lay
   * Display filters affect the display of features only. Non-visible features that are excluded from the display by a display filter are still accessible by the layer for queries and selection. Filtered records will also still show up in the attribute table view. Definition queries, on the other hand, filter features _entirely from the layer_.
   * Display filters are scale dependent and are mutually exclusive. Scale ranges for display filters cannot overlap. Definition queries, meanwhile, can include or exclude the same sets of overlapping features depending on the nature of the underlying definition query filter.
 
-Note: Some general information about Display Filters can be found here: [ArcGIS Pro Use Display Filters](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/display-filters.htm)
+Note: Some general information about Display Filters can be found here: [ArcGIS Pro Use Display Filters](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/display-filters.html)
 
 ### Modifying Display Filters  
 
@@ -1799,7 +1840,7 @@ A complete "Display Filter" sample is also available: [DisplayFilters sample](ht
 
 A layer or stand-alone table can be configured to work with time by setting its temporal properties that indicate where the data exists in time. This configuration can be either based on attribute fields in the data, such as the date and time of earthquakes, or setting a fixed extent for the entire layer, such as an aerial image with an effective lifespan of three months. Layers and tables that have temporal properties are often referred to as time-aware. 
 
-Note: General information about working with time aware data can be found here: [Get started with time](https://pro.arcgis.com/en/pro-app/latest/help/mapping/time/overview-of-time.htm)
+Note: General information about working with time aware data can be found here: [Get started with time](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/time/overview-of-time.html)
 
 ### Set time properties on data
 
@@ -1814,7 +1855,7 @@ The `TimeParameters` class represents a set of properties and methods that can b
 
 #### Set time properties using attribute fields
 
-For data that contains temporal values, the time properties available for the layer vary depending on the dataset. For feature classes, stand-alone tables, [catalog datasets](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/catalog-layers.htm), mosaic datasets, and netCDF feature layers, you can specify one field (time field) or two fields (a start time field and, optionally, an end time field). If one time field is used to visualize the data,  it means each feature in the layer exists at that instant in time. Specifying the start and end time field to visualize a layer means that each feature in the layer exists for a certain duration in time. 
+For data that contains temporal values, the time properties available for the layer vary depending on the dataset. For feature classes, stand-alone tables, [catalog datasets](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/catalog-layers.html), mosaic datasets, and netCDF feature layers, you can specify one field (time field) or two fields (a start time field and, optionally, an end time field). If one time field is used to visualize the data,  it means each feature in the layer exists at that instant in time. Specifying the start and end time field to visualize a layer means that each feature in the layer exists for a certain duration in time. 
 
 To visualize the data using one time field, set the `TimeParameters` class' `StartTimeFieldName` property to the single field name.  In order to visualize the data using two time fields (start and end time field), set the `StartTimeFieldName` and the `EndTimeFieldName` properties of the `TimeParameters` class.
 
@@ -1930,11 +1971,11 @@ if (lyr.CanClearTime()){
 ```
 
 ## Elevation Profiles
-Elevation profiles can be calculated for lines within a map.  The Z values for the profile line are populated from the ground surface layer in the map or scene or from a specific elevation surface layer.  The simplest example is generating an elevation profile from an existing polyline. Use the [GetElevationProfileFromSurface](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30283.html) or [GetElevationProfileFromSurfaceAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30317.html) methods to generate an elevation profile using the ground surface layer.  If you wish to specify a different elevation surface layer use this overload of the [GetElevationProfileFromSurface](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30286.html) method (or it's async version). 
+Elevation profiles can be calculated for lines within a map.  The Z values for the profile line are populated from the ground surface layer in the map or scene or from a specific elevation surface layer.  The simplest example is generating an elevation profile from an existing polyline. Use the [GetElevationProfileFromSurface](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30283.html) or [GetElevationProfileFromSurfaceAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30317.html) methods to generate an elevation profile using the ground surface layer.  If you wish to specify a different elevation surface layer use this overload of the [GetElevationProfileFromSurface](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30286.html) method (or it's async version). 
 
 Other overloads of these methods exist, so you can specify the profile line using a set of points, or using a start point, an end point and the number of intermediate points to be generated at equal distances. 
 
-The `GetElevationProfileFromSurface` methods return an [ElevationProfileResult](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30141.html) which contains a [Status](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30149.html) value indicating the state of the calculation along with the resulting [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30148.html) with the calculated Z values if the calculation was successful.  You should always check the `Status` value before attempting to access and use the resulting `Polyline`. 
+The `GetElevationProfileFromSurface` methods return an [ElevationProfileResult](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30141.html) which contains a [Status](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30149.html) value indicating the state of the calculation along with the resulting [Polyline](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30148.html) with the calculated Z values if the calculation was successful.  You should always check the `Status` value before attempting to access and use the resulting `Polyline`. 
 
 Here are some code examples of generating elevation profiles.
 
@@ -1974,13 +2015,13 @@ Here are some code examples of generating elevation profiles.
 ### Elevation Profile Graphs
 Within a 3D scene, elevation profiles can also be displayed as a graph. The profile graph shows a two-dimensional (2D) cross-section view of the elevation profile and is displayed in an overlay window at the bottom of the active view.
 
-You should always use [CanShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32403.html) to determine if an elevation profile can be displayed in the view.  If this function returns true, use one of the `ShowElevationProfileGraph` overloads to generate and display the elevation profile. 
+You should always use [CanShowElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32403.html) to determine if an elevation profile can be displayed in the view.  If this function returns true, use one of the `ShowElevationProfileGraph` overloads to generate and display the elevation profile. 
 
-If you already have an `ElevationProfileResult` from an earlier `GetElevationProfileFromSurface` or `GetElevationProfileFromSurfaceAsync` call, use [ShowElevationProfileGraph(ElevationProfileResult)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32412.html) to display the graph. With this method, no additional Z calculations are performed as the Z values for the profile line were obtained in the previous call.   
+If you already have an `ElevationProfileResult` from an earlier `GetElevationProfileFromSurface` or `GetElevationProfileFromSurfaceAsync` call, use [ShowElevationProfileGraph(ElevationProfileResult)](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32412.html) to display the graph. With this method, no additional Z calculations are performed as the Z values for the profile line were obtained in the previous call.   
 
-Alternatively, to generate and display an elevation profile in one line of code use [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32409.html) with one or more polylines,  this version of [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32410.html) with a set of points, this [version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32411.html) with a start point and end point to interpolate values or if you have a set of line features defined by a MapMember and list of objectIds use this version of the [ShowElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32408.html) method. 
+Alternatively, to generate and display an elevation profile in one line of code use [ShowElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32409.html) with one or more polylines,  this version of [ShowElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32410.html) with a set of points, this [version](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32411.html) with a start point and end point to interpolate values or if you have a set of line features defined by a MapMember and list of objectIds use this version of the [ShowElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32408.html) method. 
 
-Each of these `ShowElevationProfileGraph` methods has an [ElevationProfileParameters](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32364.html) parameter which allows you to specify a specific elevation surface layer to use for the Z calculations (rather than using the default ground surface layer).  You can also specify if the profile line is to be densified when generated. If no `ElevationProfileParameters` is specified, then the Z calculations are performed using the ground elevation surface and the profile line is densified.
+Each of these `ShowElevationProfileGraph` methods has an [ElevationProfileParameters](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32364.html) parameter which allows you to specify a specific elevation surface layer to use for the Z calculations (rather than using the default ground surface layer).  You can also specify if the profile line is to be densified when generated. If no `ElevationProfileParameters` is specified, then the Z calculations are performed using the ground elevation surface and the profile line is densified.
 
 Here are some code snippets.  First an example of displaying an elevation profile graph using an `ElevationProfileResult`.
 
@@ -2026,11 +2067,11 @@ And an example of using the `ElevationProfileParameters` to generate the profile
 
 ```
 
-When the elevation profile graph window is added to the view an [ElevationProfileGraphAdded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32413.html) event is raised.  Use this event to gain access to the [ElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32348.html) object. The `ElevationProfileGraph` class gives you access to the profile graph window and the results of the Z calculations.  
+When the elevation profile graph window is added to the view an [ElevationProfileGraphAdded](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32413.html) event is raised.  Use this event to gain access to the [ElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32348.html) object. The `ElevationProfileGraph` class gives you access to the profile graph window and the results of the Z calculations.  
 
-To aid in the responsiveness of the application the profile graph window is added to the view while the Z value calculations are performed. Because of this it is possible to cancel the calculation processing if required using the [Cancel](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32350.html) method.  Note that cancelling the calculations does not cause the profile graph window to disappear. Use the [Close](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32351.html) method to hide the profile graph window.
+To aid in the responsiveness of the application the profile graph window is added to the view while the Z value calculations are performed. Because of this it is possible to cancel the calculation processing if required using the [Cancel](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32350.html) method.  Note that cancelling the calculations does not cause the profile graph window to disappear. Use the [Close](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32351.html) method to hide the profile graph window.
 
-If the calculation is not cancelled, then the [ElevationProfileGraph.ContentLoaded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32362.html) event will fire when the calculation is complete. At this point you can obtain the elevation profile line geometry (and hence the calculated Z values) with the [Geometry](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32357.html) property. The statistics for the generated profile line are also available at this time in the [ElevationProfileStatistics](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32356.html) property. 
+If the calculation is not cancelled, then the [ElevationProfileGraph.ContentLoaded](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32362.html) event will fire when the calculation is complete. At this point you can obtain the elevation profile line geometry (and hence the calculated Z values) with the [Geometry](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32357.html) property. The statistics for the generated profile line are also available at this time in the [ElevationProfileStatistics](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32356.html) property. 
 
 Here is an example showing the `ElevationProfileGraphAdded` and `ContentLoaded` events. 
 
@@ -2071,11 +2112,11 @@ private void Graph_ContentLoaded(object sender, EventArgs e)
 
 ```
 
-You can also use the [MapView.GetElevationProfileGraph](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32405.html) method to obtain the current elevation profile graph.  This function may return null if no elevation profile graph is visible. 
+You can also use the [MapView.GetElevationProfileGraph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32405.html) method to obtain the current elevation profile graph.  This function may return null if no elevation profile graph is visible. 
 
-At any time, you can reverse the direction of the elevation profile with the [IsReversed](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32360.html) property.  You can also expand and collapse the graph window with the [IsExpanded](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32359.html) property. 
+At any time, you can reverse the direction of the elevation profile with the [IsReversed](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32360.html) property.  You can also expand and collapse the graph window with the [IsExpanded](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32359.html) property. 
 
-The profile graph displayed in the view is temporary and is not saved with the project. If required you can export the profile graph as an image file or the elevation profile values in CSV format. Use the [CanExport](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32355.html) function before an [ExportToImage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32353.html) or [ExportToCSV](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32352.html) call.
+The profile graph displayed in the view is temporary and is not saved with the project. If required you can export the profile graph as an image file or the elevation profile values in CSV format. Use the [CanExport](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32355.html) function before an [ExportToImage](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32353.html) or [ExportToCSV](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32352.html) call.
 
 Here is a snippet showing the export functionality. 
 
@@ -2092,9 +2133,9 @@ Here is a snippet showing the export functionality.
 
 ```
 
-Finally, you can close the graph window with the [Close](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32351.html) method.  When the window is removed from the view, the [ElevationProfileGraphRemoved](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic32414.html) event will fire allowing you to perform any cleanup required. 
+Finally, you can close the graph window with the [Close](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32351.html) method.  When the window is removed from the view, the [ElevationProfileGraphRemoved](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32414.html) event will fire allowing you to perform any cleanup required. 
 
-Customize the elevation profile graph window by using the [SetElevationProfileOptionsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29642.html) method on the `ApplicationOptons.ExploratoryAnalysisOptions` object.  You can choose which statistics to display along with modifying the background, graph, highlight and line colors. 
+Customize the elevation profile graph window by using the [SetElevationProfileOptionsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29642.html) method on the `ApplicationOptons.ExploratoryAnalysisOptions` object.  You can choose which statistics to display along with modifying the background, graph, highlight and line colors. 
 
 ```cs
     // customize the elevation profile graph options
@@ -2128,11 +2169,13 @@ The `Map` class also provides the `ChangeVersion` method to switch and view data
 
 
 ## Display and Feature Cache
-ArcGIS Pro uses a cache to optimize performance when working in previously visited extents. This cache is refreshed when changes are made to a map, layer properties, or the data therein, such as when the features in a map are edited.  This is known as the display cache. In most cases, caching options can be set to invalidate the cache frequently, or to not use the cache at all. The [DisplayCacheType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11781.html) property controls this setting for each layer. 
+ArcGIS Pro uses a cache to optimize performance when working in previously visited extents. This cache is refreshed when changes are made to a map, layer properties, or the data therein, such as when the features in a map are edited.  This is known as the display cache. In most cases, caching options can be set to invalidate the cache frequently, or to not use the cache at all. The [DisplayCacheType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11781.html) property controls this setting for each layer. 
 
-For [web feature layers](https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/understanding-services-layers-and-maps.htm), a feature cache is used to improve performance and common tasks by storing features in a temporary folder. The cache is automatically managed and as features are cached, the number of queries needed to retrieve data is reduced and drawing time is improved. This can be useful when working with large or complex datasets, in a specific map extent, or when numerous users are using the same service. This also reduces strain on the server as it reduces the number of service requests.  The [FeatureCacheType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76624.html) property controls the setting for whether a layer will participate in the feature cache. Only certain types of layers (BasicFeatureLayer, SubtypeGroupLayer) support the FeatureCacheType property. 
+Note: The SDK does _not_ support selectively deleting image tile caches from the display cache. This is by design. Calling [`layer.ClearDisplayCache()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11762.html) to clear the cache will invalidate the memory being used and return it to the cache memory pool for reuse. However, the underlying cache files will not be deleted from disk. To delete the files files via the UI, go to `Project->Options (on the backstage)->Display->Clear cache now`. The local cache folder location is also available on the Display options. It is typically set to `C:\Users\my_user_name\AppData\Local\ESRI\Local Caches`. To delete the files manually, close all running instances of Pro and simply delete the relevant files. Typically, image tiles are cached in the sub-folder `BmLCacheV2`.
 
-You can update the cache options for a layer by using [SetCacheOptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76683.html). If the layer's feature class supports feature caching, then both the display cache and feature cache are set otherwise only the display cache is set. The Following table shows the mapping between the LayerCacheType and DisplayCacheType and FeatureCacheType enumerations. 
+For [web feature layers](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/understanding-services-layers-and-maps.html), a feature cache is used to improve performance and common tasks by storing features in a temporary folder. The cache is automatically managed and as features are cached, the number of queries needed to retrieve data is reduced and drawing time is improved. This can be useful when working with large or complex datasets, in a specific map extent, or when numerous users are using the same service. This also reduces strain on the server as it reduces the number of service requests.  The [FeatureCacheType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76624.html) property controls the setting for whether a layer will participate in the feature cache. Only certain types of layers (BasicFeatureLayer, SubtypeGroupLayer) support the FeatureCacheType property. 
+
+You can update the cache options for a layer by using [SetCacheOptions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76683.html). If the layer's feature class supports feature caching, then both the display cache and feature cache are set otherwise only the display cache is set. The Following table shows the mapping between the LayerCacheType and DisplayCacheType and FeatureCacheType enumerations. 
 
 <table>
 <tr><th>LayerCacheType</th><th>DisplayCacheType</th><th>FeatureCacheType</th><th>Notes</th></tr>
@@ -2140,7 +2183,7 @@ You can update the cache options for a layer by using [SetCacheOptions](https://
 <tr><td>Session</td><td>InSession</td><td>Session</td><td>Cache will be cleared when the session ends.</td></tr>
 <tr><td>MaxAge</td><td>MaxAge</td><td>N/A</td><td>
 
-Cache will be kept between sessions and cleared every [Layer.MaxDisplayCacheAge](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11786.html) minutes. Use [Layer.SetDisplayCacheMaxAge](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11770.html) to set the cache age. Not supported for layers that support feature caching (i.e. feature service layers).
+Cache will be kept between sessions and cleared every [Layer.MaxDisplayCacheAge](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11786.html) minutes. Use [Layer.SetDisplayCacheMaxAge](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11770.html) to set the cache age. Not supported for layers that support feature caching (i.e. feature service layers).
 
 </td></tr>
 <tr><td>Permanent</td><td>Permanent</td><td>N/A</td><td>Cache will be kept between sessions and invalidated when the data is updated.  Not supported for layers that support feature caching (i.e. feature service layers).</td></tr>
@@ -2160,11 +2203,11 @@ Here's a code snippet showing the `SetCacheOptions` methods.
 ```
 
 
-By default, the feature cache is filled automatically by the application. However you can manage the cache manually to take advantage of the performance benefits provided by the cache. Use the [AutoFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76714.html) and [SetAutoFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76711.html) routines to control this setting. 
+By default, the feature cache is filled automatically by the application. However you can manage the cache manually to take advantage of the performance benefits provided by the cache. Use the [AutoFillFeatureCache](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76714.html) and [SetAutoFillFeatureCache](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76711.html) routines to control this setting. 
 
-The feature cache must be filled before it can be used.  You can choose to fill the cache for the entire map (only applies to the web feature layers in the map) or for a specified set of layers. The rules for when a cache is filled for a layer are outlined [here](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/manage-feature-cache.htm). Note that the layer's FeatureCacheType must be set to FeatureCacheType.Session (along with meeting the other rules) for the feature cache to be generated for that layer. 
+The feature cache must be filled before it can be used.  You can choose to fill the cache for the entire map (only applies to the web feature layers in the map) or for a specified set of layers. The rules for when a cache is filled for a layer are outlined [here](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/manage-feature-cache.html). Note that the layer's FeatureCacheType must be set to FeatureCacheType.Session (along with meeting the other rules) for the feature cache to be generated for that layer. 
 
-Use the [CanFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76695.html) method to determine whether the application is currently fulfilling an existing fill cache request before calling one of the [FillFeatureCacheAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76700.html) methods. The FillFeatureCacheAsync methods will throw an `InvalidOperationException` if the application is fulfilling an existing fill cache request when called. For this reason it is recommended to wrap the cache methods in a try/catch. Use the `showToast` parameter to signify whether a toast notification is to be displayed in the application during execution of the operation.
+Use the [CanFillFeatureCache](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76695.html) method to determine whether the application is currently fulfilling an existing fill cache request before calling one of the [FillFeatureCacheAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76700.html) methods. The FillFeatureCacheAsync methods will throw an `InvalidOperationException` if the application is fulfilling an existing fill cache request when called. For this reason it is recommended to wrap the cache methods in a try/catch. Use the `showToast` parameter to signify whether a toast notification is to be displayed in the application during execution of the operation.
 
 ![FeatureCacheToast](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
 
@@ -2191,7 +2234,7 @@ Use the [CanFillFeatureCache](https://pro.arcgis.com/en/pro-app/latest/sdk/api-r
   }
 ```
 
-Clear the feature cache with the [ClearFeatureCacheAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76697.html) methods. As with the fill methods, you can clear the cache for the entire set of web feature layers (feature services) in the map or for a subset of layers. 
+Clear the feature cache with the [ClearFeatureCacheAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76697.html) methods. As with the fill methods, you can clear the cache for the entire set of web feature layers (feature services) in the map or for a subset of layers. 
 
 ```cs
   var msg = await QueuedTask.Run(async () =>
@@ -2211,7 +2254,7 @@ Clear the feature cache with the [ClearFeatureCacheAsync](https://pro.arcgis.com
 
 ```
 
-You can cancel any existing cache requests via the [CancelFeatureCacheRequestsAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76694.html) method.
+You can cancel any existing cache requests via the [CancelFeatureCacheRequestsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76694.html) method.
 
 ```cs
   var msg = await QueuedTask.Run(() =>
@@ -2229,7 +2272,7 @@ You can cancel any existing cache requests via the [CancelFeatureCacheRequestsAs
 ```
 
 
-The [FeatureCacheEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76947.html) provides information when feature cache operations are being executed.  Subscribe to this event if you wish to be informed. For example, the following snippet will allow you to show your own toast notification message when cache operations are started, completed, canceled etc.  Use the [FeatureCacheEventArgs.EventHint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76956.html) to determine the event hint. 
+The [FeatureCacheEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76947.html) provides information when feature cache operations are being executed.  Subscribe to this event if you wish to be informed. For example, the following snippet will allow you to show your own toast notification message when cache operations are started, completed, canceled etc.  Use the [FeatureCacheEventArgs.EventHint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76956.html) to determine the event hint. 
 
 ```cs
 FeatureCacheEvent.Subscribe(OnFeatureCacheHint);
@@ -2279,6 +2322,7 @@ internal void OnFeatureCacheHint(FeatureCacheEventArgs args)
 }
 
 ```
+
 
 
 ## Styles
@@ -2557,7 +2601,7 @@ You can connect a global navigation device, such as a GNSS receiver, to ArcGIS P
 
 ### Connect to a GNSS Device
 
-To connect a GNSS device to Pro, it must support output in the form of [National Marine Electronics Association](https://links.esri.com/nmea), NMEA, sentences. Add-ins will use the `ArcGIS.Desktop.Core.DeviceLocation.DeviceLocationService.Instance` singleton to open, close, and update connections to GNSS devices. Multiple GNSS devices can be connected to a machine, however, only one device can be set as the currently active, or "open", connection. To open a connection, add-ins must specify a DeviceLocationSource and, optionally, any associated DeviceLocationProperties. Currently, only one device location source is supported: a `SerialPortDeviceLocationSource` source object. As a minimum, the ComPort the device location source is connected to must be specified. If a spatial reference is not specified then WGS84 is assumed. If a baud rate is not specified, 4800 is assumed. The `DeviceLocationProperties` parameter can be used to set the AccuracyThreshold if necessary.
+To connect a GNSS device to Pro, it must support output in the form of [National Marine Electronics Association](https://www.nmea.org/), NMEA, sentences. Add-ins will use the `ArcGIS.Desktop.Core.DeviceLocation.DeviceLocationService.Instance` singleton to open, close, and update connections to GNSS devices. Multiple GNSS devices can be connected to a machine, however, only one device can be set as the currently active, or "open", connection. To open a connection, add-ins must specify a DeviceLocationSource and, optionally, any associated DeviceLocationProperties. Currently, only one device location source is supported: a `SerialPortDeviceLocationSource` source object. As a minimum, the ComPort the device location source is connected to must be specified. If a spatial reference is not specified then WGS84 is assumed. If a baud rate is not specified, 4800 is assumed. The `DeviceLocationProperties` parameter can be used to set the AccuracyThreshold if necessary.
 
 ```cs
 
@@ -2695,7 +2739,7 @@ To start tracking the location updates, or "snapshots", on the active view, the 
   QueuedTask.Run(() => MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true));
 ```
 
-Once the device location source has been enabled on the current map, [various options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31192.html) associated with how the snapshots can be tracked can be set on the map via `MapDeviceLocationService.Instance.SetDeviceLocationOptions(options)`. The map will automatically track the incoming location snapshots (once enabled) depending on how the [MapDeviceLocationOptions](https://pro.arcgis.com/en/pro-app/sdk/2.7/api-reference/topic31192.html) have been configured. The map can also be explicitly panned or zoomed to the most recent snapshot via `MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true | false)` to zoom or pan respectively. 
+Once the device location source has been enabled on the current map, [various options](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31192.html) associated with how the snapshots can be tracked can be set on the map via `MapDeviceLocationService.Instance.SetDeviceLocationOptions(options)`. The map will automatically track the incoming location snapshots (once enabled) depending on how the [MapDeviceLocationOptions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31192.html) have been configured. The map can also be explicitly panned or zoomed to the most recent snapshot via `MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true | false)` to zoom or pan respectively. 
 Calling either SetDeviceLocationOptions or ZoomOrPanToCurrentLocation with no device location source enabled will throw an InvalidOperationException. 
 
 Configuring the display of the current feed and then zooming to the current snapshot location is shown in the following example:
@@ -2745,7 +2789,7 @@ At 3.0, there is a Visual Studio template (ArcGIS Pro Map Tray Button) to allow 
       </insertComponent>
 ```
 
-Each Map Tray Button class inherits from [MapTrayButton](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76722.html) and has a `ButtonType` property that can be set to Button, ToggleButton or PopupToggleButton. Each button type allows for different configurable behavior. Set the `ClickCommand` property when ButtonType is Button to execute some action when the button is clicked. Override the `OnButtonChecked` method to configure behavior when the button state is changed if ButtonType is ToggleButton or PopupToggleButton. Override the `ConstructPopupContent` method to provide your own UI to be displayed when the button is hovered over and the ButtonType is PopupToggleButton. 
+Each Map Tray Button class inherits from [MapTrayButton](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76722.html) and has a `ButtonType` property that can be set to Button, ToggleButton or PopupToggleButton. Each button type allows for different configurable behavior. Set the `ClickCommand` property when ButtonType is Button to execute some action when the button is clicked. Override the `OnButtonChecked` method to configure behavior when the button state is changed if ButtonType is ToggleButton or PopupToggleButton. Override the `ConstructPopupContent` method to provide your own UI to be displayed when the button is hovered over and the ButtonType is PopupToggleButton. 
 
 Custom tray buttons can be positioned using the `placeWith` and `insert` attributes in the config.daml file. You can also add a separator before your tray button by adding the `separator` attribute and setting it to true.
 
@@ -2764,7 +2808,7 @@ This image shows the map tray area containing 2 custom map tray buttons, one ins
 
 ![maptraybutton_popup](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
 
-Override the [IsVisibleOnView](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76724.html) to customize the visibility of the tray button according to view type or other scenarios. 
+Override the [IsVisibleOnView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76724.html) to customize the visibility of the tray button according to view type or other scenarios. 
 
 ```cs
  public override bool IsVisibleOnView()
@@ -2884,14 +2928,14 @@ Now when the tray button popup is displayed and the combobox is opened, the popu
 
 
 
-A sample [TrayButtons](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons) exists to illustrate the different tray buttons available. The [ProGuide TrayButtons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons) provides additional documentation and accompanies the sample.
+A sample [TrayButtons](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons) exists to illustrate the different tray buttons available. The [ProGuide TrayButtons](ProGuide-Tray-buttons) provides additional documentation and accompanies the sample.
 
 
 ## UI controls
 
 ### Coordinate System Picker
 
-The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15092.html) object
+The [Coordinate System Picker](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15092.html) object
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -2908,7 +2952,7 @@ A sample using the Coordinate System Picker can be found at [Coordinate Systems 
 
 ### Coordinate System Details
 
-The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
+The [Coordinate System Details control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -2925,9 +2969,9 @@ A sample using the Coordinate System Picker and the Coordinate System Detail con
 
 ### Transformations control
 
-The [Transformations control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15129.html) is a UI component similar to the core transformation picker displayed on the Transformations tab in the ArcGIS Pro Map property sheet. Use this control within an Add-in to allow users to choose a transformation between two spatial references for the purposes of projecting data.  
+The [Transformations control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15129.html) is a UI component similar to the core transformation picker displayed on the Transformations tab in the ArcGIS Pro Map property sheet. Use this control within an Add-in to allow users to choose a transformation between two spatial references for the purposes of projecting data.  
 
-Here is some sample xaml for a control.  Configure the control using a [TransformationsControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15178.html) object bound to the `ConfigureControl` dependency property. 
+Here is some sample xaml for a control.  Configure the control using a [TransformationsControlProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15178.html) object bound to the `ConfigureControl` dependency property. 
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -2971,7 +3015,7 @@ A sample using the Transformations control showing other configuration options a
 
 ### Symbol Searcher Control
 
-The [Symbol Searcher Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31140.html) is used to search for StyleItems (Point/Line/Polygon symbols, colors, text symbols, etc.).  The Symbol Searcher Control can be used as a stand alone control or in conjunction with the [Symbol Picker Control](#symbol-picker-control).
+The [Symbol Searcher Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31140.html) is used to search for StyleItems (Point/Line/Polygon symbols, colors, text symbols, etc.).  The Symbol Searcher Control can be used as a stand alone control or in conjunction with the [Symbol Picker Control](#symbol-picker-control).
 
 #### Symbol Searcher Standalone Control
 
@@ -3122,7 +3166,7 @@ Samples using the Symbol Searcher and Symbol Picker control can be found at [Usi
 
 ### Symbol Picker Control
 
-The [Symbol Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
+The [Symbol Picker Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
 
 ![SymbolPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
 
@@ -3246,7 +3290,7 @@ Samples using the Symbol Searcher and Symbol Picker control can be found at [Usi
 
 ### Color Picker Control
 
-The [Color Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73877.html) is a UI component similar to the core Color Picker Control on the ArcGIS Pro Symbology dockpane under the properties tab. Use this control within an Add-in to allow users to pick a color using the ArcGIS Pro color picker control.  Configure the control using a [CIMColor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic815.html) object as the SelectedColor property:
+The [Color Picker Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73877.html) is a UI component similar to the core Color Picker Control on the ArcGIS Pro Symbology dockpane under the properties tab. Use this control within an Add-in to allow users to pick a color using the ArcGIS Pro color picker control.  Configure the control using a [CIMColor](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic815.html) object as the SelectedColor property:
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -3274,7 +3318,7 @@ A sample using the Color Picker Control can be found at [Color Picker Control](h
 
 ### Query Builder Control
 
-The [Query Builder control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18808.html) object.
+The [Query Builder control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18808.html) object.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -3290,7 +3334,7 @@ A sample using the Query Builder control can be found at [QueryBuilderControl](h
 
 ### Geocode Control
 
-The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
+The [Geocode Locator control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -3305,7 +3349,7 @@ A sample using the Geocode Locator control can be found at [GeocodingTools](http
 
 ## Mapping Options
 
-Selection options corresponding to the selection options on the Pro options UI are available in the API via the static ApplicationOptions.SelectionOptions property - refer to [ProConcepts Content - ApplicationOptions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#application-options)  for more information.  These are coordinated with the [SelectionEnvironment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14140.html) settings defined in the ArcGIS.Desktop.Mapping namespace. 
+Selection options corresponding to the selection options on the Pro options UI are available in the API via the static ApplicationOptions.SelectionOptions property - refer to [ProConcepts Content - ApplicationOptions](ProConcepts-Content-and-Items#application-options)  for more information.  These are coordinated with the [SelectionEnvironment](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14140.html) settings defined in the ArcGIS.Desktop.Mapping namespace. 
 
 The available options include:
 

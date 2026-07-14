@@ -3,14 +3,14 @@ This concepts document covers special considerations for working with multipatch
 ArcGIS.Core.dll
 
 
-```
+```text
 Language:      C#
 Subject:       Multipatches
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -32,9 +32,9 @@ Each part in a multipatch is called a patch and has a list of vertices with 3D c
 ![showPreview](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/PatchGeometryTypes.png "Patch Geometry Types")
 
 As with all other geometry builders the general process of constructing a multipatch object is as follows.
-* Create an instance of the appropriate builder object; in this instance the [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27372.html) class. 
+* Create an instance of the appropriate builder object; in this instance the [MultipatchBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27372.html) class. 
 * Build the parts. 
-  * The MultipatchBuilderEx class has a [MakePatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27388.html) method that creates a new patch of the specified patchType.  Add the new patch to the [Patches](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27402.html) collection.  
+  * The MultipatchBuilderEx class has a [MakePatch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27388.html) method that creates a new patch of the specified patchType.  Add the new patch to the [Patches](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27402.html) collection.  
   * Populate or modify patch properties. The patch has lists representing the x,y,z coordinates and M-values along with other properties to control it's visual appearance.  
 * Use the `ToGeometry` method to obtain the geometry. 
 
@@ -144,14 +144,14 @@ Multipatch multipatch = builder.ToGeometry() as Multipatch;
 
 ```
 
-Following the pattern of all other geometry builders, the MultipatchBuilderEx class also has properties for setting the attribute awareness for Ms and IDs for the resulting geometry - [HasM](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27397.html),  [HasID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27396.html).  These properties work in conjunction with the [Ms](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27425.html) and [IDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27423.html) properties on each patch.  
+Following the pattern of all other geometry builders, the MultipatchBuilderEx class also has properties for setting the attribute awareness for Ms and IDs for the resulting geometry - [HasM](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27397.html),  [HasID](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27396.html).  These properties work in conjunction with the [Ms](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27425.html) and [IDs](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27423.html) properties on each patch.  
 
-The MultipatchBuilderEx **always** recognizes Zs so the [HasZ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27400.html) property always returns true. 
+The MultipatchBuilderEx **always** recognizes Zs so the [HasZ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27400.html) property always returns true. 
 
 
 Here is a snippet illustrating how to set M values on a multipatch.  As before, The `MultipatchBuilderEx` class is created. The `HasM` flag is set.  A single patch is created using the `MakePatch` method and added to the `Patches` collection.  Coordinates and M values are assigned via the `Coords` and `Ms` properties on the patch. Finally the `SynchronizeAttributeAwareness` method is called before `ToGeometry` to retrieve the multipatch. 
 
-The [SynchronizeAttributeAwareness](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27394.html) method is important. It is used to ensure that the attribute awareness of the multipatch builder is applied to all of the patches. It also synchronizes the size of the Ms, IDs list to that of the Coords list for all patches. 
+The [SynchronizeAttributeAwareness](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27394.html) method is important. It is used to ensure that the attribute awareness of the multipatch builder is applied to all of the patches. It also synchronizes the size of the Ms, IDs list to that of the Coords list for all patches. 
 
 
 ```cs// create the builder
@@ -237,9 +237,9 @@ Multipatch multipatch = builderEx.ToGeometry();
 
 ```
 
-In addition to the 3D coordinates, M and ID values, the [Patch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27403.html) class has a number of other properties.
+In addition to the 3D coordinates, M and ID values, the [Patch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27403.html) class has a number of other properties.
 * Patch Priority.  When overlapping patches are defined within the same multipatch, priorities can be used to specify the order in which patches should be drawn.  The larger the number assigned, the higher the patch priority or precedence the patch takes when rendered.
-* Normals.  The normals of a 3D object are used for lighting. They define the direction that each face will reflect light. They are usually perpendicular to the patch but can also be defined in other directions.  Use this property together with the [HasNormals](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27398.html) property on the MultipatchBuilderEx.
+* Normals.  The normals of a 3D object are used for lighting. They define the direction that each face will reflect light. They are usually perpendicular to the patch but can also be defined in other directions.  Use this property together with the [HasNormals](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27398.html) property on the MultipatchBuilderEx.
 * Material.  The material of this patch. It controls the visual appearance. 
 * Texture Coordinates 2D. The list of 2D coordinates for mapping a 2D texture to the patch. 
 
@@ -248,7 +248,7 @@ We will look at materials next.
 
 ## Materials
 
-When defining the patches of your multipatch, you can assign graphic properties to each patch to enhance the visual appearance of the geometry. This is achieved using a Material.  The [BasicMaterial](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27293.html) class has a number of properties to support this.
+When defining the patches of your multipatch, you can assign graphic properties to each patch to enhance the visual appearance of the geometry. This is achieved using a Material.  The [BasicMaterial](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27293.html) class has a number of properties to support this.
 * Color.  Color of the material specified using RGB values.
 * Transparency Percent.  Transparency of the material. It is useful for creating materials such as glass.
 * Shininess.  Controls how the light is reflected from the surface.
@@ -312,10 +312,10 @@ if (hasMaterials)
 ## Textures
 
 In order to make the 3D geometries look more realistic you can define textures in a material and map these textures to the surface of the geometry. Textures are bitmap images stored in some file formats.  Two types of textures are currently supported
-* JPEG textures.  See https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27324.html
-* Uncompressed textures.  See https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27456.html
+* JPEG textures.  See https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27324.html
+* Uncompressed textures.  See https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27456.html
 
-The BasicMaterial class contains a reference to a texture resource via the [TextureResource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27307.html) property.  The [TextureResource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27446.html) class wraps an instance of the [Texture](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27431.html) class.  Multiple materials can point to the same texture resource, allowing the sharing of textures between materials. This extra level of indirection allows textures to be replaced or updated for all the materials that point to the same texture resource.
+The BasicMaterial class contains a reference to a texture resource via the [TextureResource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27307.html) property.  The [TextureResource](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27446.html) class wraps an instance of the [Texture](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27431.html) class.  Multiple materials can point to the same texture resource, allowing the sharing of textures between materials. This extra level of indirection allows textures to be replaced or updated for all the materials that point to the same texture resource.
 
 You can use the other BasicMaterial class properties such as Transparency combined with the TextureResource property to configure the material.
 
@@ -343,7 +343,7 @@ patch.Material = material;
 
 ```
 
-In addition to specifying the texture resource as part of the material on the patch, the [TextureCoords2D](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27429.html) property on the patch object is needed to specify the mapping of the image to the 2D face. There should be the same number of 
+In addition to specifying the texture resource as part of the material on the patch, the [TextureCoords2D](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27429.html) property on the patch object is needed to specify the mapping of the image to the 2D face. There should be the same number of 
 vertices in this list as there are in the Coords property.  Normally textures will map to a (0,0), (1,1) pattern mapping the entire image to the face,  however there may be instances where you want to map a subset of the texture to the face.  For example, the following image displays a flat image of a Rubik's cube mapped to a grid.
 ![Rubiks Cube Coordinates](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Building-Multipatches/RubiksCubeCoordinates.png "Rubiks Cube Coordinates")
 
@@ -391,7 +391,7 @@ if (hasMaterials)
 
 ## 3D Model Files
 
-As previously mentioned, multipatches are useful in exchanging data with other non-GIS 3D software packages such as Collaborative Design Activity (COLLADA) and SketchUp®.  The [MultipatchBuilderEx.From3DModelFile](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28983.html) method allows a multipatch to be imported from a supported 3D model file.  The 3D model files that are supported are .3DS, .DAE, .FLT, .OBJ, .gITF, .GLB.  If the file cannot be read or doesn't contain any geometry an empty multipatch will be returned. 
+As previously mentioned, multipatches are useful in exchanging data with other non-GIS 3D software packages such as Collaborative Design Activity (COLLADA) and SketchUp®.  The [MultipatchBuilderEx.From3DModelFile](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28983.html) method allows a multipatch to be imported from a supported 3D model file.  The 3D model files that are supported are .3DS, .DAE, .FLT, .OBJ, .gITF, .GLB.  If the file cannot be read or doesn't contain any geometry an empty multipatch will be returned. 
 
 ```cs
 string modelFileName = @"D:\Data\Multipatch\Collada\BrooksidePark\PicnicTable.dae";

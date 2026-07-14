@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Map View
+## Map View
 
 ### Get the Active Map TOC content type
 ```csharp
@@ -99,7 +99,7 @@ string mapPaneCaption = "USNationalParks";
   }
 ```
 
-# Update MapView Extent (Zoom, Pan etc)
+## Update MapView Extent (Zoom, Pan etc)
 
 ### Go To Previous Camera
 ```csharp
@@ -367,7 +367,7 @@ using var rowCursor = featureLayer.Search();
   }
 ```
 
-# Maps
+## Maps
 
 ### Get the active map's name
 ```csharp
@@ -430,7 +430,7 @@ using var rowCursor = featureLayer.Search();
   MapView.Active.RemoveOverlayControl(mapViewOverlayControl);
 ```
 
-# Layers
+## Layers
 
 ### Select all feature layers in TOC
 ```csharp
@@ -513,7 +513,7 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
   var tablePane = FrameworkApplication.Panes.OpenTablePane(mapTableView);
 ```
 
-# TableView
+## TableView
 
 ### Set Table ViewingMode
 ```csharp
@@ -884,7 +884,7 @@ if (tableView.CanResetFieldOrder)
   }
 ```
 
-# Features
+## Features
 
 ### Mask feature
 ```csharp
@@ -902,7 +902,7 @@ if (tableView.CanResetFieldOrder)
   }
 ```
 
-# Bookmarks
+## Bookmarks
 
 ### Create a new bookmark using the active map view
 ```csharp
@@ -1027,7 +1027,7 @@ oldBookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkN
   }
 ```
 
-# Time
+## Time
 
 ### Step forward in time by 1 month
 ```csharp
@@ -1042,7 +1042,7 @@ MapView.Active.Time.Start = null;
   MapView.Active.Time.End = null;
 ```
 
-# Animations
+## Animations
 
 ### Set Animation Length
 ```csharp
@@ -1170,7 +1170,7 @@ var animation = mapView.Map.Animation;
   layerTrack.CreateKeyframe(layer, atTime, true, transparency, AnimationTransition.Linear);
 ```
 
-# Graphic overlay
+## Graphic overlay
 
 ### Graphic Overlay
 ```csharp
@@ -1214,13 +1214,11 @@ var animation = mapView.Map.Animation;
   };
 
   IDisposable _graphic = mapView.AddOverlay(pictureGraphic);
-}
-// cref: ArcGIS.Desktop.Mapping.MapTool.AddOverlayAsync(ArcGIS.Core.Geometry.Geometry, ArcGIS.Core.CIM.CIMSymbolReference, System.Double, System.Double)
-// cref: ArcGIS.Desktop.Mapping.MappingExtensions.AddOverlay(ArcGIS.Desktop.Mapping.MapView, ArcGIS.Core.CIM.CIMGraphic, System.Double)
+```
 
-#region Add overlay graphic with text
-{
-  IDisposable _graphic = null;
+### Add overlay graphic with text
+```csharp
+IDisposable _graphic = null;
 
   //define the text symbol
   var textSymbol = new CIMTextSymbol();
@@ -1242,7 +1240,7 @@ var animation = mapView.Map.Animation;
   }
 ```
 
-# Mapping Options
+## Mapping Options
 
 ### Get/Set Selection Options
 ```csharp
@@ -1322,7 +1320,7 @@ var options = ApplicationOptions.TableOptions;
   options.SetHighlightColor(ColorFactory.Instance.CreateRGBColor(0, 0, 255));
 ```
 
-# Popups
+## Popups
 
 ### Show a pop-up for a feature
 ```csharp
@@ -1343,7 +1341,7 @@ mapView.ShowPopup(mapMember, objectID);
 ### Show a pop-up for a feature using pop-up window properties
 ```csharp
 if (mapView == null) return;
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1365,7 +1363,7 @@ if (mapView == null) return;
       new("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
           new(new Uri("https://www.esri.com/"), "Custom tooltip from Uri")
   ];
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1426,7 +1424,7 @@ internal class DynamicPopupContent : PopupContent
 }
 ```
 
-# Tools
+## Tools
 
 ### Change symbol for a sketch tool
 ```csharp

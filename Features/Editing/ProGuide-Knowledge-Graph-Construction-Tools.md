@@ -1,12 +1,12 @@
  
-```
+```text
 Language:      C#
 Subject:       Editing, Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide demonstrates how to create a construction tool for constructing Knowledge Graph entities and relates on a link chart. On a link chart, entities are represented by "nodes" with point geometries and relationships are represented by "links" which run between nodes and have line geometries.  
@@ -16,7 +16,7 @@ All construction tools, not just knowledge graph link chart construction tools, 
 The code used in this ProGuide can be found at [Knowledge Graph Construction Tools](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/KnowledgeGraphConstructionTools).
 
 **Prerequisites**
-* For background on construction tools, review the documentation [here](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#construction-tools)
+* For background on construction tools, review the documentation [here](ProConcepts-Editing#construction-tools)
 * Create a new ArcGIS Pro Module Add-in, and name the project KnowledgeGraphConstructionTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started. 
 
 
@@ -819,7 +819,7 @@ Return to the OnToolMouseDown method which was overridden earlier.  Add a call t
     }
 ```
 
-The final CreateRelationship method will use the standard editing pattern for create. Namely, executing an EditOperation to perform the create. We will use a new description class introduced at 3.4, [[KnowledgeGraphRelationshipDescription]](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29932.html), with our edit operation to create the new knowledge graph relationship record. The `KnowledgeGraphRelationshipDescription` object will be defined, in this case, using two [[RowHandles]](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19603.html) pointing to the origin and destination entity records respectively that are being related. We will construct the necessary rowhandles using the entity rows we previously selected and cached in our RelateToolHelper. The create of the relationship will also generate the line or link geometry for the relate record - derived from the locations of the origin and destination entities on the link chart. 
+The final CreateRelationship method will use the standard editing pattern for create. Namely, executing an EditOperation to perform the create. We will use a new description class introduced at 3.4, [[KnowledgeGraphRelationshipDescription]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29932.html), with our edit operation to create the new knowledge graph relationship record. The `KnowledgeGraphRelationshipDescription` object will be defined, in this case, using two [[RowHandles]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19603.html) pointing to the origin and destination entity records respectively that are being related. We will construct the necessary rowhandles using the entity rows we previously selected and cached in our RelateToolHelper. The create of the relationship will also generate the line or link geometry for the relate record - derived from the locations of the origin and destination entities on the link chart. 
 
 ```cs
     // create relationship with the specified entity info

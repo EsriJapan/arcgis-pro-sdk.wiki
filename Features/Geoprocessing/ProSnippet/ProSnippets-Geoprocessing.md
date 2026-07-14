@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# General
+## General
 
 ### How to execute a Model tool
 ```csharp
@@ -250,7 +250,7 @@ ArcGIS.Desktop.Core.Events.GPExecuteToolEvent.Subscribe(e =>
   Geoprocessing.ExecuteToolAsync("management.GetCount", Geoprocessing.MakeValueArray(@"c:\shape_file.shp"));
 ```
 
-# Parameter Value Array
+## Parameter Value Array
 
 ### Add Geometry via MakeValueArray to GP Tool parameter lists
 ```csharp
@@ -276,7 +276,7 @@ var tool_name = "analysis.Clip";
   null, null, null, GPExecuteToolFlags.InheritGPOptions);
 ```
 
-# Geoprocessing Options
+## Geoprocessing Options
 
 ### Get GeoprocessingOptions
 ```csharp

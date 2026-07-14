@@ -1,13 +1,13 @@
 Stream layers are feature layers with a stream service as their data source. They reference real-time datasets where the observations are live. Observations can include changes to location, attributes, or both. Stream layers can contain point, polyline, or polygon features. Even though the title of this ProConcepts is "Stream Layers", Stream layers **and** real-time datasets usage relevant to the API is discussed. The terms "events" and "observations" as relates to "events" streamed from a stream server are used interchangeably. They mean the same thing.
 
-```
+```text
 Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -38,7 +38,7 @@ Visual Studio: 2022
 
 ## Background  
 
-Stream layers are a special kind of feature-based layer designed to work with [stream services](https://enterprise.arcgis.com/en/geoevent/latest/process-event-data/stream-services.htm). Stream services, similar to other services, are hosted on portal or online and require the [GeoEvent Server](https://enterprise.arcgis.com/en/geoevent/) extension. GeoEvent Server consumes incoming "raw" event data (using a "connector") and maps it to [json](https://developers.arcgis.com/documentation/common-data-types/overview-of-common-data-types.htm) for the stream service to consume  (and also publishes the stream services). The stream service broadcasts the json data to clients such as ArcGIS web maps and ArcGIS Pro stream layers. Unlike feature services, stream services do not need to persist the incoming data before it can be visualized but broadcast it to clients directly.
+Stream layers are a special kind of feature-based layer designed to work with [stream services](https://enterprise.arcgis.com/en/server/latest/publish-services/windows/stream-services.html). Stream services, similar to other services, are hosted on portal or online and require the [GeoEvent Server](https://enterprise.arcgis.com/en/geoevent/) extension. GeoEvent Server consumes incoming "raw" event data (using a "connector") and maps it to [json](https://developers.arcgis.com/documentation/common-data-types/overview-of-common-data-types.html) for the stream service to consume  (and also publishes the stream services). The stream service broadcasts the json data to clients such as ArcGIS web maps and ArcGIS Pro stream layers. Unlike feature services, stream services do not need to persist the incoming data before it can be visualized but broadcast it to clients directly.
 
 Stream layers are connected to stream services using `LayerFactory` and the stream service URI. When the stream layer is created, it subscribes to the stream service and can immediately begin receiving (real time) data. Whereas a feature layer "pulls" features from the feature service, a stream layer _receives_ features from the stream service (without polling). Stream services can also have one or both of the following associated feature services present:  
 
@@ -57,7 +57,7 @@ For these reasons it is assumed add-in developers will be working mostly with th
 
 ## Stream Layer Types
 
-Stream layers and their underlying Realtime feature class can be one of two types &#40;consult [Stream layers](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/stream-layers.htm)&#41;:
+Stream layers and their underlying Realtime feature class can be one of two types &#40;consult [Stream layers](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/stream-layers.html)&#41;:
  * Spatial
  * Non-spatial (often referred to as "attribute only")
 
@@ -191,7 +191,7 @@ Service capabilities refers to the presence of:
  * An "archive" feature service used to record the latest observations (on the server).
  * A "related" feature service used to capture the spatial location of stationary events and/or static or non-changing event attributes such as vehicle make, manufacturer, plane type, passenger capacity, and so on.  
 
-Consult stream service json response [keepLatestArchive and relatedFeatures](https://developers.arcgis.com/rest/services-reference/stream-service.htm) properties.
+Consult stream service json response [keepLatestArchive and relatedFeatures](https://developers.arcgis.com/rest/services-reference/stream-service.html) properties.
 
 Stream layers with an associated feature service (archive and/or related) will automatically display event locations when a connection is established. Stream layers without a service capability will only display events when they are received via a broadcast from the stream service. This can be a little disconcerting in cases where the stream service velocity is slow or infrequent. It is possible that streaming can be started **but** no data initially draws on the layer because no new events have been broadcast (since the connection was established) and so the layer remains "blank". 
 
@@ -343,7 +343,7 @@ Definition queries (whether set on the layer or feature class) are applied on th
 
 If a definition query is applied to the feature class, via `realTimeFC.SetFilterWhereClause(query)`, the query is _not_ persisted in the layer and is **not** reflected in the layer UI (same as changing any setting on the feature class). Assuming the feature class was retrieved via a `GetFeatureClass()` call off a stream layer, and a query applied: when the Pro project is closed and reopened, the layer connection will be reestablished either with the _layer's_ definition query, if it had one (persisted in the project) or with no definition query. It will not be reestablished with the query that was set on its feature class.
 
-Stream layer and Realtime feature class definition queries follow the same rules as do GeoEvent Server attribute filters. For a list of the supported operators consult the [GeoEvent Server attribute filter documentation](https://enterprise.arcgis.com/en/geoevent/latest/process-event-data/attribute-filters.htm).
+Stream layer and Realtime feature class definition queries follow the same rules as do GeoEvent Server attribute filters. For a list of the supported operators consult the [GeoEvent Server attribute filter documentation](https://enterprise.arcgis.com/en/geoevent/latest/analyze/attribute-filters.html).
 
 ## Editing
 

@@ -4,12 +4,12 @@
 
 * [Create a Scene Layer](ProSnippets-SceneLayers#create-a-scene-layer)<br>
 
-#### [Building Discipline Scene Layer](ProSnippets-SceneLayers#building-discipline-scene-layer)
+### [Building Discipline Scene Layer](ProSnippets-SceneLayers#building-discipline-scene-layer)
 
 * [Get BuildingDisciplineSceneLayer Discipline](ProSnippets-SceneLayers#get-buildingdisciplinescenelayer-discipline)<br>
 * [Enumerate the Discipline Layers from a Building SceneLayer](ProSnippets-SceneLayers#enumerate-the-discipline-layers-from-a-building-scenelayer)<br>
 
-#### [Building Scene Layer](ProSnippets-SceneLayers#building-scene-layer)
+### [Building Scene Layer](ProSnippets-SceneLayers#building-scene-layer)
 
 * [Name of BuildingSceneLayer](ProSnippets-SceneLayers#name-of-buildingscenelayer)<br>
 * [Query Building Scene Layer for available Types and Values](ProSnippets-SceneLayers#query-building-scene-layer-for-available-types-and-values)<br>
@@ -22,14 +22,14 @@
 * [Modify BuildingSceneLayer Filter Block](ProSnippets-SceneLayers#modify-buildingscenelayer-filter-block)<br>
 * [Remove BuildingSceneLayer Filter](ProSnippets-SceneLayers#remove-buildingscenelayer-filter)<br>
 
-#### [FeatureSceneLayer Editing](ProSnippets-SceneLayers#featurescenelayer-editing)
+### [FeatureSceneLayer Editing](ProSnippets-SceneLayers#featurescenelayer-editing)
 
 * [Determine if a FeatureSceneLayer supports editing](ProSnippets-SceneLayers#determine-if-a-featurescenelayer-supports-editing)<br>
 * [Create a new Point feature in FeatureSceneLayer](ProSnippets-SceneLayers#create-a-new-point-feature-in-featurescenelayer)<br>
 * [Delete all the selected features in FeatureSceneLayer](ProSnippets-SceneLayers#delete-all-the-selected-features-in-featurescenelayer)<br>
 * [Edit the attributes of a FeatureSceneLayer](ProSnippets-SceneLayers#edit-the-attributes-of-a-featurescenelayer)<br>
 
-#### [FeatureSceneLayer](ProSnippets-SceneLayers#featurescenelayer)
+### [FeatureSceneLayer](ProSnippets-SceneLayers#featurescenelayer)
 
 * [Name of FeatureSceneLayer](ProSnippets-SceneLayers#name-of-featurescenelayer)<br>
 * [Get the Data Source type](ProSnippets-SceneLayers#get-the-data-source-type)<br>
@@ -43,7 +43,7 @@
 * [Use MapView Selection SelectFeaturesEx or GetFeaturesEx](ProSnippets-SceneLayers#use-mapview-selection-selectfeaturesex-or-getfeaturesex)<br>
 * [Use Select or Search with a Spatial Query](ProSnippets-SceneLayers#use-select-or-search-with-a-spatial-query)<br>
 
-#### [PointCloudSceneLayer](ProSnippets-SceneLayers#pointcloudscenelayer)
+### [PointCloudSceneLayer](ProSnippets-SceneLayers#pointcloudscenelayer)
 
 * [Name of PointCloudSceneLayer](ProSnippets-SceneLayers#name-of-pointcloudscenelayer)<br>
 * [Get Data Source type for PointCloudSceneLayer](ProSnippets-SceneLayers#get-data-source-type-for-pointcloudscenelayer)<br>
@@ -57,7 +57,7 @@
 * [Create and Set a Stretch Renderer](ProSnippets-SceneLayers#create-and-set-a-stretch-renderer)<br>
 * [Create and Set a ClassBreaks Renderer](ProSnippets-SceneLayers#create-and-set-a-classbreaks-renderer)<br>
 
-#### [PointCloudSceneLayer Extended Properties](ProSnippets-SceneLayers#pointcloudscenelayer-extended-properties)
+### [PointCloudSceneLayer Extended Properties](ProSnippets-SceneLayers#pointcloudscenelayer-extended-properties)
 
 * [Edit Color Modulation](ProSnippets-SceneLayers#edit-color-modulation)<br>
 * [Edit The Renderer to use Fixed Size](ProSnippets-SceneLayers#edit-the-renderer-to-use-fixed-size)<br>

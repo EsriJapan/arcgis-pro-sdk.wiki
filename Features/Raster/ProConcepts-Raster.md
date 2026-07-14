@@ -1,14 +1,14 @@
 Raster related functionality in ArcGIS Pro can be found in two namespaces within two separate assemblies. The ArcGIS.Core.Data.Raster namespace within ArcGIS.Core.dll provides the raster classes and members to work with raster datasets, in memory rasters, pixel blocks and cursors. The ArcGIS.Desktop.Mapping namespace within ArcGIS.Desktop.Mapping.dll provides the classes and members to work with raster layers and colorizers.
 
 
-```
+```text
 Language:      C#
 Subject:       Raster
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -267,7 +267,7 @@ The way in which raster data is visualized is controlled by a colorizer. All ras
 
 ## Raster and Imagery Options
 
-Raster and imagery options corresponding to the raster and imagery options on the Pro options UI are available in the API via the static ApplicationOptions.RasterAndImageryOptions property - refer to [ProConcepts Content - ApplicationOptions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#application-options) for more information. The available options include:
+Raster and imagery options corresponding to the raster and imagery options on the Pro options UI are available in the API via the static ApplicationOptions.RasterAndImageryOptions property - refer to [ProConcepts Content - ApplicationOptions](ProConcepts-Content-and-Items#application-options) for more information. The available options include:
 
 ```cs
   // Gets and sets the application raster and imagery options.

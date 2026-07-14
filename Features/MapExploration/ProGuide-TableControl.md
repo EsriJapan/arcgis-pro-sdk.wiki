@@ -1,15 +1,15 @@
  
-```
+```text
 Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
-This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
+This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
 
 **Prerequisites**
 
@@ -111,7 +111,7 @@ The entire xaml file should look as follows:
 
 **Step 3**
 
-The [TableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76197.html) can be used to display content from layers or tables within a map or from data within the Catalog view. It's content is determined by the **TableContent** property.  This is created using the static [TableControlContentFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76302.html) class with the **Create** method. When creating table content it is also recommended to use the **IsMapMemberSupported** or **IsItemSupported** functions prior to the `Create` method to determine if the mapMember or item can be displayed in the TableControl. 
+The [TableControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76197.html) can be used to display content from layers or tables within a map or from data within the Catalog view. It's content is determined by the **TableContent** property.  This is created using the static [TableControlContentFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76302.html) class with the **Create** method. When creating table content it is also recommended to use the **IsMapMemberSupported** or **IsItemSupported** functions prior to the `Create` method to determine if the mapMember or item can be displayed in the TableControl. 
 
 Open the TableControlDockpaneViewModel.cs file to begin customization of the ViewModel.  Remove the **Heading** property and the private variable **_heading**.
 
@@ -126,7 +126,7 @@ public TableControlContent TableContent
 }
 ```
 
-Next, we will create and assign content to the table.  In this example we will display data from the selected item in the Catalog pane, so will use the [ProjectWindowSelectedItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19249.html) to determine when a selection occurs within the Catalog window.  
+Next, we will create and assign content to the table.  In this example we will display data from the selected item in the Catalog pane, so will use the [ProjectWindowSelectedItemsChangedEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19249.html) to determine when a selection occurs within the Catalog window.  
 
 In the TableControlDockpaneViewModel constructor subscribe to the ProjectWindowSelectedItemsChangedEvent. 
 
@@ -194,7 +194,7 @@ Return to the TableControlDockpane.xaml file. We will add some buttons to the Do
 </DockPanel>
 ```
 
-There are a predefined set of [TableControlCommands](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76276.html) which are available for use with the TableControl. They can be referenced in xaml. In the above code snippet you can see we are referencing the **SwitchSelection**, **SelectAll** and **ClearSelection** commands.  Take particular note of the `CommandTarget` property.  When referencing these TableControlCommands in xaml it is important to also use the CommandTarget property to reference the TableControl's `Name` property, otherwise the command does not have the correct context and will not execute. 
+There are a predefined set of [TableControlCommands](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76276.html) which are available for use with the TableControl. They can be referenced in xaml. In the above code snippet you can see we are referencing the **SwitchSelection**, **SelectAll** and **ClearSelection** commands.  Take particular note of the `CommandTarget` property.  When referencing these TableControlCommands in xaml it is important to also use the CommandTarget property to reference the TableControl's `Name` property, otherwise the command does not have the correct context and will not execute. 
 
 **Step 5**
 
@@ -244,7 +244,7 @@ public ICommand AddToMapCommand
 }
 ```
 
-This command uses the [LayerFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11795.html) and [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) static classes to check the selected Catalog item before adding it to the active map. Use the [LayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26485.html) and [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73843.html) classes to configure the item by defining properties such as Name and position on the TOC when it is added to the Map. The resulting mapMember is stored in the `Module1.SelectedMapMember` variable that we will use in a future step. 
+This command uses the [LayerFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11795.html) and [StandaloneTableFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12275.html) static classes to check the selected Catalog item before adding it to the active map. Use the [LayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26485.html) and [StandaloneTableCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73843.html) classes to configure the item by defining properties such as Name and position on the TOC when it is added to the Map. The resulting mapMember is stored in the `Module1.SelectedMapMember` variable that we will use in a future step. 
 
 Debug the add-in and start ArcGIS Pro.  Open your previous project.  Return to the Catalog window and your data connection folder to populate the table with content. 
 

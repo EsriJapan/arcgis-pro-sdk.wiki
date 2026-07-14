@@ -2,14 +2,14 @@ The ArcGIS.Desktop.Workflow.Client namespace provides access to classes and memb
 
 ArcGIS.Desktop.Workflow.Client.dll
 
-```
+```text
 Language:      C#
 Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -33,19 +33,19 @@ Visual Studio: 2022
 A workflow connection provides access job information within Workflow Manager server.
 
 A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow connection must be set up in the project in advance. For more information on how to configure a workflow connection, see
-[Workflow connection](https://pro.arcgis.com/en/pro-app/help/workflow/manage-workflow-item-connections.htm).
+[Workflow connection](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/manage-workflow-item-connections.html).
 
 An ArcGIS Pro project only supports one workflow connection at a time. The active workflow connection item id and server url can be accessed directly using the ```ItemId``` and ```ServerUrl``` properties from the ```WorkflowClientModule``` class.
 
-For more information on Workflow Manager, see [An introduction to ArcGIS Workflow Manager](https://pro.arcgis.com/en/pro-app/help/workflow/an-introduction-to-arcgis-workflow-manager.htm).
+For more information on Workflow Manager, see [An introduction to ArcGIS Workflow Manager](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/an-introduction-to-arcgis-workflow-manager.html).
 
 ## Sample Code
 
-For an example using the Workflow Manager Pro SDK in a [Pro Add-In](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm), see [Workflow Manager ArcGIS Pro Add-In Sample](https://github.com/Esri/workflowmanager-samples/tree/master/ServiceBased/ProAddIn).
+For an example using the Workflow Manager Pro SDK in a [Pro Add-In](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.html), see [Workflow Manager ArcGIS Pro Add-In Sample](https://github.com/Esri/workflowmanager-samples/tree/master/ServiceBased/ProAddIn).
 
 ## Jobs Manager
 
-The ```JobsManager``` class provides access to the job information within Workflow Manager. A ```Job``` is an object representing a single unit of work that is carried out within an organization. For information on creating jobs, see [Create jobs](https://pro.arcgis.com/en/pro-app/help/workflow/create-jobs.htm), which uses a job template to configure a job with the desired properties and components (such as the Workflow and Maps).
+The ```JobsManager``` class provides access to the job information within Workflow Manager. A ```Job``` is an object representing a single unit of work that is carried out within an organization. For information on creating jobs, see [Create jobs](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/create-jobs.html), which uses a job template to configure a job with the desired properties and components (such as the Workflow and Maps).
 
 ```c#
 // Get the job id associated with the active map view
@@ -77,7 +77,7 @@ QueuedTask.Run(() =>
 });
 ```
 
-For more information on finding jobs, see [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).
+For more information on finding jobs, see [Find and run jobs](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/find-and-run-jobs.html).
 
 ### Job Statistics
 Get statistics for jobs in the system. Get a count of total records that match the query results. Job statistics can be run by using the ```JobsManager``` class method ```CalculateJobStatistics```.
@@ -110,7 +110,7 @@ QueuedTask.Run(() =>
 });
 ```
 
-For more information on finding and accessing job properties, see [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm) and [Manage job properties](https://pro.arcgis.com/en/pro-app/help/workflow/manage-job-properties.htm).
+For more information on finding and accessing job properties, see [Find and run jobs](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/find-and-run-jobs.html) and [Manage job properties](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/manage-job-properties.html).
 
 ### Run Jobs
 
@@ -132,7 +132,7 @@ await QueuedTask.Run(() =>
 }
 ```
 
-For more information on running jobs, refer to [Work on jobs](https://enterprise.arcgis.com/en/workflow/latest/help/work-on-jobs.htm) and [Find and run jobs](https://pro.arcgis.com/en/pro-app/help/workflow/find-and-run-jobs.htm).
+For more information on running jobs, refer to [Work on jobs](https://enterprise.arcgis.com/en/workflow/latest/help/work-on-jobs.html) and [Find and run jobs](https://doc.esri.com/en/arcgis-pro/latest/help/workflow/find-and-run-jobs.html).
 
 ## Notification Manager
 

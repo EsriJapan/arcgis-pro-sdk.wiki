@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 .NET Target Framework: .Net 8  
 ```
 
@@ -34,6 +34,44 @@ IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_Sho
 ## ArcGIS Pro status
 -->
 ## ArcGIS Pro ステータス
+
+<!--
+### Determine if the system is in airplane mode
+-->
+### システムが機内モードになっているか判定
+```csharp
+bool isInAirplaneMode = ArcGIS.Core.SystemCore.Connectivity.IsInAirplaneMode();
+```
+
+<!--
+### Determine if the system is a mobile device e.g. a laptop or tablet vs a desktop
+-->
+### システムがモバイルデバイス（ノートパソコンやタブレットなど）かデスクトップか判定
+```csharp
+bool isMobileDevice = ArcGIS.Core.SystemCore.Connectivity.IsMobileDevice();
+```
+
+<!--
+### Determine the system's internet connection status
+-->
+### システムのインターネット接続状態を確認
+```csharp
+var connectionStatus = ArcGIS.Core.SystemCore.Connectivity.GetInternetConnectionStatus();
+
+  switch (connectionStatus)
+  {
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusPublic:
+      // The system has an active public connection.
+      break;
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusPrivate:
+      // The system does have an active private connection.
+      break;
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusDisconnected:
+      // The system's internet connection status is disconnected.
+      break;
+  }
+```
+
 
 <!--
 ### Determine if the application is busy
@@ -274,9 +312,9 @@ double left = 250; //Window's left edge, in relation to the desktop
 ```
 
 <!--
-# ArcGIS Pro panes and dockpanes
+## ArcGIS Pro panes and dockpanes
 -->
-# ArcGIS Pro ドッキングペイン
+## ArcGIS Pro ドッキングペイン
 
 <!--
 ### Close a specific pane
@@ -394,6 +432,29 @@ var pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
 ```
 
 <!--
+### How to subscribe and unsubscribe to events when the dockpane is visible or hidden
+-->
+### ドッキングペインが表示または非表示のときに イベントをサブスクライブおよびサブスクライブ解除する方法
+```csharp
+// Override the OnShow method of a dockpane to subscribe and unsubscribe to events
+  if (isVisible && _eventToken == null) // Subscribe to event when dockpane is visible
+  {
+    _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
+  }
+
+  if (!isVisible && _eventToken != null) // Unsubscribe as the dockpane closes.
+  {
+    MapSelectionChangedEvent.Unsubscribe(_eventToken);
+    _eventToken = null;
+  }
+
+  void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
+  {
+    MessageBox.Show("Selection has changed");
+  }
+```
+
+<!--
 ## ArcGIS Pro addins
 -->
 ## ArcGIS Pro アドイン
@@ -431,7 +492,7 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
   MessageBox.Show(sb.ToString(), "Addin Infos");
 ```
 
-# ArcGIS Pro backstage
+## ArcGIS Pro backstage
 
   
 <!-- 
@@ -444,9 +505,9 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
 ```
 
 <!-- 
-# ArcGIS Pro theme
+## ArcGIS Pro theme
 -->
-# ArcGIS Pro スキーマ
+## ArcGIS Pro スキーマ
 
 <!--
 ### Access the current theme
@@ -474,7 +535,7 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
 ```
 
 <!--
-# ArcGIS Pro messages and notifications
+## ArcGIS Pro messages and notifications
 -->
 # ArcGIS Pro のメッセージや通知
 
@@ -502,9 +563,9 @@ Notification notification = new()
 ```
 
 <!--
-# ArcGIS Pro tooltips and tools
+## ArcGIS Pro tooltips and tools
 -->
-# ArcGIS Pro のツールやツールチップ
+## ArcGIS Pro のツールやツールチップ
 
 <!--
 ### Change a buttons caption or image
@@ -587,9 +648,9 @@ ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe((args) =>
 ```
 
 <!--
-# ArcGIS Pro progress indicators
+## ArcGIS Pro progress indicators
 -->
-# ArcGIS Pro プログレスインジケータ
+## ArcGIS Pro プログレスインジケータ
 
 <!--
 ### Progressor - Simple and non-cancelable

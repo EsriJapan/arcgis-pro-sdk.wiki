@@ -1,12 +1,12 @@
  
-```
+```text
 Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This guide demonstrates how to create a *Custom Project Item* which is used to 'customize' ArcGIS Pro's Catalog browsing to specific file types. See [ProConcepts Custom Items](ProConcepts-Custom-Items) for more information on the *Custom Item* / *Custom Project Item* patterns.  You can also see a sample implementation of a *Custom Project Item* in the 'ProjectCustomItemEarthQuake' community sample.
@@ -254,7 +254,7 @@ Build the sample and start debugging. Open your Pro project and the QuakeCustomI
 **Step 6**  
 *Add support for browsing for custom project items*  
 
-In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters. Whenever an event is picked, its location will be added to the active map (as long as its a 2D map).
+In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters. Whenever an event is picked, its location will be added to the active map (as long as its a 2D map).
 
 In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeEventItemDialog*.  QuakeEventItemDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files. Change the button caption in the Config.daml to "Add Event to Map". Add the following condition to the button definition: `esri_mapping_graphicsLayersExistCondition`.
 
@@ -301,7 +301,7 @@ protected override void OnClick() {
 }
 ```
 
-Open the module class. We will add a method to make a point symbol for the quake events as well as the logic to add an event to the map. To add an event to the map we are going to use a `GraphicsLayer`, [topic 29443](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29443.html).
+Open the module class. We will add a method to make a point symbol for the quake events as well as the logic to add an event to the map. To add an event to the map we are going to use a `GraphicsLayer`, [topic 29443](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29443.html).
 
 ```cs
 #region Symbol Helper

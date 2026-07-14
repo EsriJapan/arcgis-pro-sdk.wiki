@@ -7,7 +7,7 @@
 * [Copy Graphic elements](ProSnippets-GraphicsLayers#copy-graphic-elements)<br>
 * [Remove Graphic elements](ProSnippets-GraphicsLayers#remove-graphic-elements)<br>
 
-#### [Create Graphic Elements](ProSnippets-GraphicsLayers#create-graphic-elements)
+### [Create Graphic Elements](ProSnippets-GraphicsLayers#create-graphic-elements)
 
 * [Point Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#point-graphic-element-using-cimgraphic)<br>
 * [Line Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#line-graphic-element-using-cimgraphic)<br>
@@ -17,7 +17,7 @@
 * [Text Graphic Element](ProSnippets-GraphicsLayers#text-graphic-element)<br>
 * [Bulk Graphics creation](ProSnippets-GraphicsLayers#bulk-graphics-creation)<br>
 
-#### [Graphic Elements Selection](ProSnippets-GraphicsLayers#graphic-elements-selection)
+### [Graphic Elements Selection](ProSnippets-GraphicsLayers#graphic-elements-selection)
 
 * [Select Graphic Elements](ProSnippets-GraphicsLayers#select-graphic-elements)<br>
 * [Find Graphic elements](ProSnippets-GraphicsLayers#find-graphic-elements)<br>
@@ -26,11 +26,11 @@
 * [Select Text Graphic Elements](ProSnippets-GraphicsLayers#select-text-graphic-elements)<br>
 * [Un-Select Graphic elements](ProSnippets-GraphicsLayers#un-select-graphic-elements)<br>
 
-#### [Graphic Element Events](ProSnippets-GraphicsLayers#graphic-element-events)
+### [Graphic Element Events](ProSnippets-GraphicsLayers#graphic-element-events)
 
 * [Subscribe to ElementSelectionChangedEvent](ProSnippets-GraphicsLayers#subscribe-to-elementselectionchangedevent)<br>
 
-#### [Grouping and Ordering Graphic Elements](ProSnippets-GraphicsLayers#grouping-and-ordering-graphic-elements)
+### [Grouping and Ordering Graphic Elements](ProSnippets-GraphicsLayers#grouping-and-ordering-graphic-elements)
 
 * [Group Graphic Elements](ProSnippets-GraphicsLayers#group-graphic-elements)<br>
 * [Un-Group Graphic Elements](ProSnippets-GraphicsLayers#un-group-graphic-elements)<br>
@@ -38,7 +38,7 @@
 * [Ordering: Send backward and Bring forward](ProSnippets-GraphicsLayers#ordering-send-backward-and-bring-forward)<br>
 * [Get Z-Order](ProSnippets-GraphicsLayers#get-z-order)<br>
 
-#### [Modifying Graphic Elements](ProSnippets-GraphicsLayers#modifying-graphic-elements)
+### [Modifying Graphic Elements](ProSnippets-GraphicsLayers#modifying-graphic-elements)
 
 * [Move Graphic Elements](ProSnippets-GraphicsLayers#move-graphic-elements)<br>
 * [Modify symbology of a Graphic Element](ProSnippets-GraphicsLayers#modify-symbology-of-a-graphic-element)<br>

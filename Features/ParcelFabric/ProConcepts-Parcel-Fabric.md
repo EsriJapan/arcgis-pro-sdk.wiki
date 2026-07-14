@@ -1,13 +1,13 @@
 The parcel fabric is a comprehensive framework of functionality in ArcGIS for modeling parcels in organizations ranging from national cadastral agencies to local governments. This topic provides an introduction to the parcel fabric API. It details the classes and methods that query and edit the parcel fabric. The parcel fabric API is commonly used in conjunction with the geodatabase and editing APIs.
 
-```
+```text
 Language:      C#
 Subject:       Parcel Fabric
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022  
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -62,16 +62,18 @@ Visual Studio: 2022
   * [Get parcel features](#get-parcel-features)
   * [Get clockwise-sequenced parcel edge information](#get-clockwise-sequenced-parcel-edge-information)
 
+* [Geometry segment tangency](#geometry-segment-tangency)
+
 ## Overview
 
-* The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
+* The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 * In a multi-user environment a parcel fabric is accessed via services and not client-server. As such the parcel fabric API is designed to support a service-oriented architecture. The parcel fabric also has a single-use model that works directly on a file geodatabase.
 
->Note: This topic assumes a basic understanding of the parcel fabric information model. See the online help for more information.  See: [What is the parcel fabric?](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/whatisparcelfabric.htm)
+>Note: This topic assumes a basic understanding of the parcel fabric information model. See the online help for more information.  See: [What is the parcel fabric?](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/whatisparcelfabric.html)
 
 ## Namespaces
 The items of the parcel fabric are included in the `ArcGIS.Desktop.Editing` and `ArcGIS.Desktop.Mapping` assembly namespaces.  
@@ -92,7 +94,7 @@ if (lic < ArcGIS.Core.Licensing.LicenseLevels.Standard)
 
 ## Parcel data model
 
-The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of attribute rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and evaluating attribute rules may result in the creation of error features that report on rules that are outside their defined limits. To learn more see the help topic [Parcel fabric data model.](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/aboutparcelfabricschema.htm)
+The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of attribute rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and evaluating attribute rules may result in the creation of error features that report on rules that are outside their defined limits. To learn more see the help topic [Parcel fabric data model.](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/aboutparcelfabricschema.html)
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
@@ -248,14 +250,14 @@ bool bIsControlledByArcMapFabric =
          await myFeatureLayer.IsControlledByParcelFabricAsync(ParcelFabricType.ParcelFabricForArcMap);
 ```
 
-To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see [Upgrade an ArcMap parcel fabric](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/upgradeparcelfabric.htm).
+To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see [Upgrade an ArcMap parcel fabric](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/upgradeparcelfabric.html).
 
 ## COGO-enabled lines
-Coordinate Geometry (COGO) is a feature editing technique used primarily in the land records industry. All the line features found in the parcel fabric are automatically COGO Enabled. This means that the lines have a well known schema using predefined fields for storing dimension information like directions and distances. This is a broad topic that is important for working with the lines in the parcel fabric. For more information about how to use this area of the API see the topic called [ProConcepts COGO.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-COGO#overview)
+Coordinate Geometry (COGO) is a feature editing technique used primarily in the land records industry. All the line features found in the parcel fabric are automatically COGO Enabled. This means that the lines have a well known schema using predefined fields for storing dimension information like directions and distances. This is a broad topic that is important for working with the lines in the parcel fabric. For more information about how to use this area of the API see the topic called [ProConcepts COGO.](ProConcepts-COGO#overview)
 
 ## Extension methods
 The fabric's parcel layer has extension methods to get and set the active record. Note that nearly all the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 ## Parcel editing concepts
 
@@ -1292,7 +1294,7 @@ await QueuedTask.Run( () =>
 });
 ```
 ## Using a parcel edit token
-When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
+When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](ProConcepts-Editing#chaining-edit-operations)
 
 Using `BuildParcelsByRecord` as an example, there are two patterns for using these functions: the first without a parcel edit token, and the second with a token.
 1. No parcel edit token:
@@ -1663,11 +1665,11 @@ In addition to filtering the output based on qualitative relationships, you can 
 
 The first of these tolerances is called the `offsetTolerance` and is used to define the allowable offset when detecting edges for parcel polygon segments. An offset is measured where the segments connect and if it is less than the specified value they will be detected as tangent segments and as part of the same [parcel edge](#get-clockwise-sequenced-parcel-edge-information).
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-detection-offset-tolerance.png" height="300">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-edge-detection-offset-tolerance.png" height="300">
 
 The second tolerance, called the `lineToEdgeMatchTolerance`, allows some wiggle-room when for example, detecting a closed loop traverse for lines that are topologically connected to form the loop, but the enclosed polygon is not topologically perfect. This occurs when there is some separation between the parcel edges and the line features. A line feature that is separated from the parcel edge by less than the specified edge match tolerance will be detected and included in the results for the parcel.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-line-to-edge-match-tolerance.png" height="300">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-line-to-edge-match-tolerance.png" height="300">
 
 Here is a code snippet showing how to configure these tolerances:
 ```C#
@@ -1947,4 +1949,184 @@ internal double ClockwiseUpStreamEdgePosition(ParcelLineInfo line)
   return line.IsReversed ? line.StartPositionOnParcelEdge : line.EndPositionOnParcelEdge;
 }
 
+```
+
+### Geometry segment tangency
+Available with ArcGIS Pro .Net SDK 3.7 or higher, a new `ParcelUtilities` singleton class provides access to API for the same functionality featured in the geoprocessing tool called [Simplify By Tangent Segments](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/editing/simplify-by-tangent-segments.html), found in the Editing Tools toolbox. This functionality is strongly associated with the previous topic related to [detecting parcel edges](#get-clockwise-sequenced-parcel-edge-information), since the tangency between segments is foundational to the concepts presented there.
+
+The following short code snippet shows its general use:
+
+```C#
+int preVertexCount = featGeom.PointCount;
+var mp = featGeom as Multipart;
+featGeom = ParcelUtilities.Instance.SimplifyShapeByTangentSegments(mp, userAllowedOffsetConverted); 
+int removedVertexCount = preVertexCount - featGeom.PointCount;
+```
+
+And for complete context, the following full function used to remove vertices between tangent segments:
+```C#
+protected override async void OnClick()
+{
+  //loop through all layers and get their selections
+  CancelableProgressorSource cps = new("Simplify By Tangent Segments", "Canceled");
+  string sReportResult = "";
+  double userAllowedOffsetInMeters = 1.0;
+  double userAllowedOffsetConverted = 1.0;
+  string errorMessage = await QueuedTask.Run(() =>
+  {
+    try
+    {
+      var backstageDistanceUnit =
+        DisplayUnitFormats.Instance.GetDefaultProjectUnitFormat(UnitFormatType.Distance);
+      double metersPerBackstageUnit = backstageDistanceUnit.MeasurementUnit.ConversionFactor;
+
+      var lstFeatLayers =
+        MapView.Active?.Map?.GetLayersAsFlattenedList()?.OfType<FeatureLayer>()?.Where(l => l != null).Where(l => 
+             (l as Layer).ConnectionStatus != ConnectionStatus.Broken).ToList();
+
+      if (lstFeatLayers == null)
+        return "No valid layers found.";
+
+      Module1.GetFeatureLayerSelections(lstFeatLayers,
+        out Dictionary<FeatureLayer, List<long>> layerIds);
+
+      var mapSpatRef = MapView.Active.Map.SpatialReference;
+
+      var editOper = new EditOperation()
+      {
+        Name = "Simplify By Tangent Segments",
+        ShowModalMessageAfterFailure = true,
+        ShowProgressor = true,
+        SelectModifiedFeatures = false
+      };
+      int featureCount = 0;
+      int mapGCSWkid = mapSpatRef.GcsWkid;
+
+      //do an initial check on the layers for a datum shift
+      foreach (var layerId in layerIds)
+      {
+        var featLyr = layerId.Key;
+        if (mapGCSWkid != featLyr.GetSpatialReference().GcsWkid)
+        {
+          return "One or more layers use a different datum to the map. " +
+          "Please ensure the layers and map share a common geographic datum and try again.";
+        }
+      }
+
+      List<MapPoint> anchorPoints = new();
+
+      //get candidate anchor points
+      foreach (var layerId in layerIds)
+      {
+        var featLyr = layerId.Key;
+        bool hasDatumShift = mapGCSWkid != featLyr.GetSpatialReference().GcsWkid;
+        bool projectGeom = !hasDatumShift && (featLyr.GetSpatialReference().Wkid != mapSpatRef.Wkid);
+        if (featLyr.ShapeType == esriGeometryType.esriGeometryPoint)
+        {
+          var pntIds = new List<long>(layerId.Value);
+          if (pntIds.Count == 0)
+            continue;
+          QueryFilter quFilterAnchors = new();
+          quFilterAnchors.ObjectIDs = pntIds;
+          //anchorPoints
+          using RowCursor featCursorAnchorPoints = featLyr.Search(quFilterAnchors);
+          while (featCursorAnchorPoints.MoveNext())
+          {
+            using Feature feature = (Feature)featCursorAnchorPoints.Current;
+            var featAnchorUnprojected = feature.GetShape();
+            var featGeom = featAnchorUnprojected;
+            if (projectGeom)//project the shape to map
+              featGeom = GeometryEngine.Instance.Project(featAnchorUnprojected, mapSpatRef);
+            if (featGeom is MapPoint mapPoint)
+              anchorPoints.Add(mapPoint);
+          }
+        }
+      }
+      int totalRemovedVertexCount = 0;
+      foreach (var layerId in layerIds)
+      {
+        var featLyr = layerId.Key;
+        bool hasDatumShift = mapGCSWkid != featLyr.GetSpatialReference().GcsWkid;
+        bool projectGeom = !hasDatumShift && (featLyr.GetSpatialReference().Wkid != mapSpatRef.Wkid);
+        if (featLyr.ShapeType == esriGeometryType.esriGeometryPoint)
+          continue;
+        cps.Progressor.Message = "Simplifying " + featLyr.Name;
+        var ids = new List<long>(layerId.Value);
+        if (ids.Count == 0)
+          continue;
+
+        QueryFilter quFilter = new();
+        quFilter.ObjectIDs = ids;
+        double unitSF = 1.0;
+        var xyTol = 0.001 / 6371000.0 * Math.PI / 180.0; //default to 1mm in GCS decimal degree
+        if (featLyr.GetSpatialReference().IsProjected)
+          xyTol = featLyr.GetSpatialReference().XYTolerance;
+            
+        if (userAllowedOffsetInMeters < 0.001)
+          userAllowedOffsetInMeters = 0.001;
+
+        if (userAllowedOffsetInMeters > 2.0)
+          userAllowedOffsetInMeters = 2.0;
+
+        using RowCursor featCursor = featLyr.Search(quFilter);
+        while (featCursor.MoveNext())
+        {
+          using Feature feature = (Feature)featCursor.Current;
+          var featGeomUnprojected = feature.GetShape();
+
+          var featGeom = featGeomUnprojected;
+          if (projectGeom)//project the shape to map
+            featGeom = GeometryEngine.Instance.Project(featGeomUnprojected, mapSpatRef);
+
+          if (mapSpatRef.IsProjected)
+          {
+            unitSF = mapSpatRef.Unit.ConversionFactor; //mpu
+            userAllowedOffsetConverted = userAllowedOffsetInMeters / unitSF;
+          }
+
+          int preVertexCount = featGeom.PointCount;
+          var mp = featGeom as Multipart;
+          featGeom = ParcelUtilities.Instance.SimplifyShapeByTangentSegments(mp, 
+              userAllowedOffsetConverted); 
+
+          int removedVertexCount = preVertexCount - featGeom.PointCount;
+          totalRemovedVertexCount += removedVertexCount;
+          cps.Progressor.Value += (uint)removedVertexCount;
+          editOper.Modify(featLyr, feature.GetObjectID(), featGeom);
+          featureCount++;
+ 
+         if (cps.Progressor.CancellationToken.IsCancellationRequested)
+            break;
+        }
+        if (cps.Progressor.CancellationToken.IsCancellationRequested)
+          break;
+
+        cps.Progressor.Status = "Feature vertices removed: " + cps.Progressor.Value
+        + Environment.NewLine + "Updating " + featureCount.ToString() + " features ...";
+
+        anchorPoints.Clear();
+
+      }
+      if (cps.Progressor.CancellationToken.IsCancellationRequested)
+      {
+        editOper.Abort();
+        return "Canceled.";
+      }
+      if (!editOper.IsEmpty && cps.Progressor.Value > 0)
+        editOper.Execute();
+      layerIds.Clear();
+      sReportResult = "Number of vertices removed: " + totalRemovedVertexCount.ToString();
+    }
+    catch (Exception ex)
+    {
+      return ex.Message;
+    }
+    return "";
+  }, cps.Progressor);
+
+  if (!string.IsNullOrEmpty(errorMessage))
+    MessageBox.Show(errorMessage, "Simplify By Tangent Segments");
+  else if (!string.IsNullOrEmpty(sReportResult))
+    MessageBox.Show(sReportResult, "Simplify By Tangent Segments");
+}
 ```

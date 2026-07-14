@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               3D Analyst Data  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# TIN
+## TIN
 
 ### Open a TIN Dataset
 ```csharp
@@ -738,7 +738,7 @@ string tinPath = "C:\\Tin"; //original TIN path
   }
 ```
 
-# Terrain
+## Terrain
 
 ### Open a Terrain
 ```csharp
@@ -816,7 +816,7 @@ var pyramidType = terrainDef.GetPyramidType();
   var strategy = pyramidProps.ZThresholdStrategy;
 ```
 
-# LAS Dataset
+## LAS Dataset
 
 ### Open a LAS Dataset
 ```csharp

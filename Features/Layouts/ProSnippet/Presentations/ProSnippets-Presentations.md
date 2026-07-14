@@ -1,17 +1,17 @@
   
-```
+```text
 Language:              C#  
 Subject:               Presentations  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-# Presentations Project Items
+## Presentations Project Items
 
 ### Gets all the presentation items in the current project
 ```csharp
@@ -54,7 +54,7 @@ PresentationProjectItem presentationProjItem = Project.Current.GetItems<Presenta
   IPresentationPane iNewPresentationPane = await ProApp.Panes.CreatePresentationPaneAsync(presentationToOpen); //GUI thread
 ```
 
-# Create and export Presentation
+## Create and export Presentation
 
 ### Create presentation
 ```csharp
@@ -88,7 +88,7 @@ PresentationProjectItem presentationProjItem = Project.Current.GetItems<Presenta
   presentation.Export(mp4Format, options);
 ```
 
-# Presentation View
+## Presentation View
 
 ### Activate a presentation view
 ```csharp
@@ -124,7 +124,7 @@ PresentationProjectItem presentationProjItem = Project.Current.GetItems<Presenta
   }
 ```
 
-# Presentation Page
+## Presentation Page
 
 ### Blank page
 ```csharp
@@ -175,7 +175,7 @@ Presentation presentationActive = PresentationView.Active.Presentation;
   presentation.AddMapPage(bookmark, -1);
 ```
 
-# Map Page
+## Map Page
 
 ### Change map page camera settings
 ```csharp
@@ -247,7 +247,7 @@ Presentation presentationActive = PresentationView.Active.Presentation;
   page.SetTransition(transition);
 ```
 
-# Elements in presentations
+## Elements in presentations
 
 ### Create elements on a presentation page
 ```csharp
@@ -333,7 +333,7 @@ Presentation presentationActive = PresentationView.Active.Presentation;
   }
 ```
 
-# Presentation events
+## Presentation events
 
 ### Detect changes to the presentation
 ```csharp
