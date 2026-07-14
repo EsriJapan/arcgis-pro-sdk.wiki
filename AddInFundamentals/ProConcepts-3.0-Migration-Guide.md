@@ -79,14 +79,14 @@ Visual Studio: 2026
   * [前方互換性](#前方互換性)
   * [アドインの登録](#アドインの登録)
   * [アドインと構成が読み込まれない](#アドインと構成が読み込まれない)
-  * [ビルド サーバーでの ArcGISSignAddIn.exe の使用](#ビルド-サーバーでの-ArcGISSignAddIn.exe-の使用)
-* [Pro 3.x への移行](#Pro-3.x-への移行)
-  * [Pro と Pro SDK for 3.x のインストール](#Pro-と-Pro-SDK-for-3.x-のインストール)
+  * [ビルド サーバーでの ArcGISSignAddIn.exe の使用](#ビルド-サーバーでの-ArcGISSignAddInexe-の使用)
+* [Pro 3.x への移行](#Pro-3x-への移行)
+  * [Pro と Pro SDK for 3.x のインストール](#Pro-と-Pro-SDK-for-3x-のインストール)
   * [ステップ 1 変換](#ステップ-1-変換)
     * [変換メモ](#変換メモ)
       * [ターゲット フレームワーク](#ターゲット-フレームワーク)
-      * [Config.daml の desktopVersion と Config.xml の version 属性](#Config.daml-の-desktopVersion-と-Config.xml-の-version-属性)
-      * [Config.xml の language 属性](#Config.xml-の-language-属性)
+      * [Config.daml の desktopVersion と Config.xml の version 属性](#Configdaml-の-desktopVersion-と-Configxml-の-version-属性)
+      * [Config.xml の language 属性](#Configxml-の-language-属性)
       * [AddinContent](#addincontent)
       * [ターゲット "AfterBuild"](#ターゲット-AfterBuild)
       * [その他のカスタム コンテンツ](#その他のカスタム-コンテンツ)
@@ -177,7 +177,7 @@ The migration procedure is detailed below in the [Migrating to Pro 3.0](#migrati
 
 アドイン、構成管理、およびプラグイン データソースは、Pro の **マイナー リリース** 間でのみ前方互換性があります。メジャー リリース間での前方互換性はありません。2.9 から 3.0 への移行は **メジャー** リリースであるため、Pro の 2.x バージョンに対してコンパイルされたアドイン、構成管理、プラグイン データソース、およびコアホスト アプリケーションは、Pro 3.x に **移行** し **再コンパイル** する必要があります。
 
-移行手順については、以下の [Pro 3.0 への移行](#Pro-3.0-への移行) セクションで詳しく説明しています。
+移行手順については、以下の [Pro 3.x への移行](#Pro-3x-への移行) セクションで詳しく説明しています。
 
 <!--
 ### Registering add-ins

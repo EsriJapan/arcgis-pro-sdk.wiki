@@ -35,7 +35,6 @@ ArcGIS Pro SDK for Microsoft .NET を使用して ArcGIS Pro を拡張するこ�
 
 -->
 
-- [ArcGIS Pro 3.5 SDK for .NET](#arcgis-pro-35-sdk-for-net)
 - [ArcGIS Pro SDK の概要](#arcgis-pro-sdk-の概要)
   - [開発要件](#開発要件)
     - [ArcGIS Pro](#arcgis-pro)
