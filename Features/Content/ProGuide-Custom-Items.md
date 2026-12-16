@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a *Custom Project Item* which is used to 'customize' ArcGIS Pro's Catalog browsing to specific file types. See [ProConcepts Custom Items](ProConcepts-Custom-Items) for more information on the *Custom Item* / *Custom Project Item* patterns.  You can also see a sample implementation of a *Custom Project Item* in the 'ProjectCustomItemEarthQuake' community sample.

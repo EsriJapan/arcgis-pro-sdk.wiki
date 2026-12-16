@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -59,7 +59,7 @@ var parameters = Geoprocessing.MakeValueArray(@"C:\data\data.gdb\HighwaysUTM11",
   // the full path would be:
   // o "C:\Data\DeepThought-ProAddin\Toolboxes\toolboxes\DeepThought.tbx\Answer"
 
-  //Open the Buffer Tool GP Dialog - use either the full path or just 
+  //Open the Buffer Tool GP Dialog - use either the full path or just
   //use "ToolboxName.ToolName"
   var path = @"C:\ArcGIS\Resources\ArcToolBox\Toolboxes\Analysis Tools.tbx";
   var full_tool_name = System.IO.Path.Combine(path, "Buffer");
@@ -71,14 +71,14 @@ var parameters = Geoprocessing.MakeValueArray(@"C:\data\data.gdb\HighwaysUTM11",
   var extent = MapView.Active.Extent;
   IReadOnlyList<string> val_array = null;
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var rect = GeometryEngine.Instance.Scale(extent, extent.Center, 0.25, 0.25) as Envelope;
     var poly = PolygonBuilderEx.CreatePolygon(rect, rect.SpatialReference);
     var geom = new List<object>() { poly };
 
     val_array = Geoprocessing.MakeValueArray(geom, null, @"1000 Meters");
-  }
+  });
   //Call OpenToolDialog on the UI thread!
   Geoprocessing.OpenToolDialog(tool_name, val_array, null, false);
 ```
@@ -108,7 +108,7 @@ var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>()
   // for example, in Pro App's Options > Geoprocessing dialog, if you check 'Add output datasets to an open map'
   // then the output WILL BE added to history overriding settings in code
   var CopyfeaturesParams = Geoprocessing.MakeValueArray("C:\\data\\Input.gdb\\PlanA_Roads", "C:\\data\\Input.gdb\\Roads_copy");
-  IGPResult gpResult = Geoprocessing.ExecuteToolAsync("management.CopyFeatures", CopyfeaturesParams, null, null, null, GPExecuteToolFlags.None).Result;
+  IGPResult gpResult = await Geoprocessing.ExecuteToolAsync("management.CopyFeatures", CopyfeaturesParams, null, null, null, GPExecuteToolFlags.None);
 
   // use the result as needed
 ```
@@ -134,7 +134,7 @@ var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>()
                 new List<string> { "1000", "2000" }, "Meters", "Distance",
                 "ALL", "FULL");
 
-    IGPResult gpResult = Geoprocessing.ExecuteToolAsync("Analysis.MultipleRingBuffer", paramsArray).Result;
+    IGPResult gpResult = await Geoprocessing.ExecuteToolAsync("Analysis.MultipleRingBuffer", paramsArray);
     var messages = string.IsNullOrEmpty(gpResult.ReturnValue)
             ? $@"Error in Geoprocessing tool: {gpResult.ErrorMessages}"
             : $@"Ok: {gpResult.ReturnValue}";
@@ -155,7 +155,7 @@ var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>()
   // use the GPThread option of GPExecuteToolFlags
   //
   GPExecuteToolFlags flags = GPExecuteToolFlags.GPThread;  // instruct the tool run non-blocking GPThread
-  IGPResult bufferResult = Geoprocessing.ExecuteToolAsync("Analysis.Buffer", valueArray, null, null, null, flags).Result;
+  IGPResult bufferResult = await Geoprocessing.ExecuteToolAsync("Analysis.Buffer", valueArray, null, null, null, flags);
 ```
 
 ### How to pass parameter with multiple or complex input values
@@ -175,7 +175,7 @@ var environments = Geoprocessing.MakeEnvironmentArray(overwriteoutput: true);
 
   GPExecuteToolFlags tokens = GPExecuteToolFlags.RefreshProjectItems | GPExecuteToolFlags.GPThread | GPExecuteToolFlags.AddToHistory;
 
-  IGPResult snapResult = Geoprocessing.ExecuteToolAsync(toolName, snapParams, environments, null, null, tokens).Result;
+  IGPResult snapResult = await Geoprocessing.ExecuteToolAsync(toolName, snapParams, environments, null, null, tokens);
 
   // use the result as needed
 ```
@@ -194,8 +194,8 @@ string tool2 = "analysis.Buffer";
   Multipoint multiPoint = MultipointBuilderEx.CreateMultipoint(list);
   var spatial_ref = SpatialReferenceBuilder.CreateSpatialReference(3857);
 
-  // Note: Needs QueuedTask to run
-  var args3 = Geoprocessing.MakeValueArray(multiPoint, "memory\\Buffers", "800 meters");
+  var args3 = await QueuedTask.Run(() =>
+    Geoprocessing.MakeValueArray(multiPoint, "memory\\Buffers", "800 meters"));
 
   var env1 = Geoprocessing.MakeEnvironmentArray(outputCoordinateSystem: spatial_ref);
   var messages = new List<string>(); // list to collect all output messages
@@ -206,17 +206,19 @@ string tool2 = "analysis.Buffer";
 ### How to access Geoprocessing History
 ```csharp
 string openProjectPath = @"D\DATA\IGPHistoryItemTestProject\IGPHistoryItemTestProject.aprx";
-  Project.OpenAsync(openProjectPath);
+  await Project.OpenAsync(openProjectPath);
   MapProjectItem mapProjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map", StringComparison.CurrentCultureIgnoreCase));
 
-  // Note: Needs QueuedTask to run
-  var map = mapProjItem.GetMap();
-  var ftrLayer = map.Layers[0] as FeatureLayer;
+  var ftrLayer = await QueuedTask.Run(() =>
+  {
+    var map = mapProjItem.GetMap();
+    return map.Layers[0] as FeatureLayer;
+  });
   string tool1 = "management.GetCount";
   var args1 = Geoprocessing.MakeValueArray(ftrLayer);
   var env = Geoprocessing.MakeEnvironmentArray(overwriteoutput: true);
   GPExecuteToolFlags executeFlags = GPExecuteToolFlags.AddToHistory;
-  var t = Geoprocessing.ExecuteToolAsync(tool1, args1, env, null, null, executeFlags);
+  var t = await Geoprocessing.ExecuteToolAsync(tool1, args1, env, null, null, executeFlags);
 
   IEnumerable<IGPHistoryItem> hisItems = Project.Current.GetProjectItemContainer(Geoprocessing.HistoryContainerKey) as IEnumerable<IGPHistoryItem>;
 
@@ -244,7 +246,10 @@ ArcGIS.Desktop.Core.Events.GPExecuteToolEvent.Subscribe(e =>
           // Handle the event
           string id = e.ID;           // Same as history ID
           if (e.IsStarting == false)  // Execute completed
+          {
             _ = e.GPResult.ReturnValue;
+          }
+
           System.Windows.MessageBox.Show("event triggered.");
         });
   Geoprocessing.ExecuteToolAsync("management.GetCount", Geoprocessing.MakeValueArray(@"c:\shape_file.shp"));
@@ -258,19 +263,24 @@ var tool_name = "analysis.Clip";
   var extent = MapView.Active.Extent;
   var sel_layer = MapView.Active.Map.GetLayersAsFlattenedList()
                     .OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "GreatLakes");
-  if (sel_layer == null) return;
+  if (sel_layer == null)
+  {
+    return;
+  }
 
   var gdb = Project.Current.DefaultGeodatabasePath;
   var out_fc = System.IO.Path.Combine(gdb, "clipped_lakes_out");
 
-  // Note: Needs QueuedTask to run
-  var rect = GeometryEngine.Instance.Scale(extent, extent.Center, 0.5, 0.5) as Envelope;
-  var clip_poly = PolygonBuilderEx.CreatePolygon(rect, rect.SpatialReference);
+  var val_array = await QueuedTask.Run(() =>
+  {
+    var rect = GeometryEngine.Instance.Scale(extent, extent.Center, 0.5, 0.5) as Envelope;
+    var clip_poly = PolygonBuilderEx.CreatePolygon(rect, rect.SpatialReference);
 
-  //Add the geometry to a list before calling MakeValueArray
-  //Envelope and Geometry types are supported
-  var geom = new List<object>() { clip_poly };
-  var val_array = Geoprocessing.MakeValueArray([sel_layer, geom, out_fc]);
+    //Add the geometry to a list before calling MakeValueArray
+    //Envelope and Geometry types are supported
+    var geom = new List<object>() { clip_poly };
+    return Geoprocessing.MakeValueArray([sel_layer, geom, out_fc]);
+  });
 
   Geoprocessing.ExecuteToolAsync(tool_name, val_array,
   null, null, null, GPExecuteToolFlags.InheritGPOptions);
@@ -294,13 +304,13 @@ var tool_name = "analysis.Clip";
   //Use the ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags enum parameter
   //to modify the behavior of Geoprocessing.ExecuteToolAsync(...)
 
-  //Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     ApplicationOptions.GeoprocessingOptions.SetOverwriteExistingDatasets(true);
     ApplicationOptions.GeoprocessingOptions.SetRemoveOverwrittenLayers(false);
     ApplicationOptions.GeoprocessingOptions.SetAddOutputDatasetsToOpenMap(true);
     ApplicationOptions.GeoprocessingOptions.SetWriteGPOperationsToHistory(false);
-  }
+  });
 ```
 
 

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 Tray buttons can be found at the bottom of a map view or a layout view.  There are a number of different types of tray buttons.  For more information on Map Tray Buttons, see the [Map Tray Buttons](ProConcepts-Map-Authoring#map-tray-buttons) section in the Map Authoring ProConcepts.  For Layout Tray Button information see the [Layout Tray Button](ProConcepts-Layouts#layout-tray-buttons) section in the Layouts ProConcepts. 
@@ -13,7 +13,7 @@ Tray buttons can be found at the bottom of a map view or a layout view.  There a
 This ProGuide demonstrates how to create each of the three Tray Buttons types.
 * [Map Tray Button](#map-tray-button) - will change the map extent to the visible extent of all layers in the map.
 * [Layout Tray Toggle Button](#layout-tray-toggle-button) - toggles on and off layout guides that have been authored.
-* [Map Tray Popup Toggle Button](#map-tray-popup-button) - toggles the editing mini toolbar visibility and re-creates on the popup, UI from the Editing backstage options controlling the mini toolbar.    
+* [Map Tray Popup Toggle Button](#map-tray-popup-button) - toggles the editing mini toolbar visibility. The popup UI re-creates the UI from the backstage Editing options which controls the mini toolbar.    
  
 Note: One consideration when creating map tray buttons at 3.0 is that the visible limit is 7 buttons. So any extra that are registered will not show up. 
 
@@ -103,7 +103,9 @@ Delete the regions containing code for the TrayButtonType.ToggleButton and TrayB
  
 ## Layout Tray Toggle Button
 **Step 1. Create a new layout tray toggle button.**  
-Add a new ArcGIS Pro Add-ins | ArcGIS Pro Layout Tray Button item.  Change the name to LayoutGuideToggle.cs.  This button will toggle the layout guides on and off.  In the `Initialize` method change the button type to 'ToggleButton'. We also want to subscribe to the LayoutEvent to allow the button state to be updated when the guides are turned on or off by the user using either the Layout Contents context menu or the ruler context menu. When this changes, the tray button needs to respond by showing the correct state.
+Add a new ArcGIS Pro Add-ins | ArcGIS Pro Layout Tray Button item.  Change the name to LayoutGuideToggle.cs.  This button will toggle the layout guides on and off.  
+
+In the `Initialize` method change the button type to 'ToggleButton'. We also want to subscribe to the LayoutEvent to allow the button state to be updated when the guides are turned on or off by the user using either the Layout Contents context menu or the ruler context menu. When this changes, the tray button needs to respond by showing the correct state.
 
 ```c#
     protected override void Initialize()
@@ -121,7 +123,6 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Layout Tray Button item.  Change the n
 ```
 
 **Step 2. Set the Initial state.**
-
 In the `OnButtonLoaded` method set the initial state of the button to match the existing state of the guides.  Use the `SetCheckedNoCallback` to set the button IsChecked state without the OnButtonChecked callback being called. 
 
 ```c#
@@ -179,7 +180,6 @@ event that fires when the guide state is updated via the UI.  Add a boolean prop
 ```
 
 **Step 4. Add the OnLayoutChanged callback**
-
 Add the code which will respond to the LayoutEvent. This is the OnLayoutChanged method. Check the Hint to ensure it is the LayoutEventHint.PageChanged and use the SetCheckedNoCallback to update the button checked state with the ShowGuides property of the Layout page. 
 
 ```c#
@@ -232,7 +232,9 @@ The tray popup is a small popup window that opens when the mouse hovers over the
 ![EditingToolbarOptions.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/EditingToolbarOptions.PNG "Editing Toolbar Options")   
 
 **Step 1. Create a new map tray button.**    
-Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tray Button and name the item MiniToolbarTrayButton.cs. Change the `ButtonType` to PopupToggleButton in the `Initialize` method.
+Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tray Button and name the item MiniToolbarTrayButton.cs. This tray button will toggle the visibility of the editing mini toolbar and also display a popup window with the UI from the backstage Editing options for controlling the mini toolbar settings. 
+
+Change the `ButtonType` to PopupToggleButton in the `Initialize` method.
 
 ```c#
   protected override void Initialize()
@@ -276,7 +278,6 @@ Add the following code to the `OnButtonChecked` method. This code will update th
 ```
 
 **Step 4. Update the EditingOptions when the popup checked state changes.**   
-
 In the MiniToolbarTrayButton.cs file, the MiniToolbarTrayButtonPopupViewModel_PropertyChanged method exists to synchronize the tray button IsChecked state with the popup viewmodel IsChecked state when it changes. Add an additional line to the property changed handler to update the Show Editing Toolbar option when the IsChecked state changes. 
 
 ```c#
@@ -297,7 +298,6 @@ In the MiniToolbarTrayButton.cs file, the MiniToolbarTrayButtonPopupViewModel_Pr
 ```
 
 **Step 5. Edit the view to create the user interface.**  
-
 Open the file MiniToolbarTrayButtonPopupView.xaml to see the popup designer and template xaml code. Find the line `<!--content-->` and replace it with the code below. This is where the radio buttons to control the position and size of the mini toolbar will be defined. The new xaml creates a grid with 3 rows, the middle row is created for space. A second grid is added to row 1 of the first grid and will hold the radio buttons inside its rows. Also notice the IsChecked attribute of each control has a value with a name that describes what the control will do. We will use that name in the ViewModel to create a property to complete it's binding. 
 
 ```xml
@@ -348,7 +348,6 @@ Open the file MiniToolbarTrayButtonPopupView.xaml to see the popup designer and 
 ```
 
 **Step 6. Edit the view model to create the xaml binding properties.**   
-
 Open the MiniToolbarTrayButtonPopupViewModel.cs file to create the matching properties for each control to bind with. Each property in the view model will access the appropriate EditingOptions property. Add the following code below the IsChecked property in the view model file.
 
 ```c#
@@ -481,7 +480,6 @@ Add a tooltip and associated header for the mini toolbar tray button. Optionally
 ```
 
 **Step 9. Build and test the Add-in.** 
-
 Once the project builds successfully, open ArcGIS Pro and open a project with editable layers in the map. Verify there is a new button to the right of the zoom to full extent icon in the map view tray bar or if you didn't create the zoom to visible extent tray button it should be right next to the Corrections tray button.    
 *As noted above only 7 tray buttons will show up. So if it isn't visible make sure you have not added more tray buttons than the limit. 
 
@@ -491,5 +489,10 @@ Toggling the tray button main toggle will make the editing mini toolbar no longe
    
 With the toolbar toggled back on test out the checkboxes that control the position and size of the toolbar to verify it works. 
 
-[Controlling AutoClose Behavior](ProConcepts-Map-Authoring#controlling-autoclose-behavior)
+
+**Note**
+For tray buttons of type PopupToggleButton, the default behavior of the popup is to auto-close when the mouse travels outside the border of the window. If the popup hosts controls such as a combobox, DateTimePicker control or a ColorPicker control that launch UI not completely confined by the popup window, there can be situations where the popup closes too early. Typically this would occur when your mouse moves to interact with the child control and that mouse location is outside the confines of the popup window.
+
+Review the [Controlling AutoClose Behavior](ProConcepts-Map-Authoring#controlling-autoclose-behavior) section on how to manage these situations. 
+
    

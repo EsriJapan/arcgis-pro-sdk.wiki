@@ -4,9 +4,9 @@ Language:              C#
 Subject:               ParcelFabric  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -22,11 +22,11 @@ await QueuedTask.Run(() =>
   try
   {
     var parcelLayer = LayerFactory.Instance.CreateLayer<ParcelLayer>(
-      lyrCreateParams, MapView.Active.Map);
+      lyrCreateParams, activeMap);
   }
   catch (Exception ex)
   {
-    MessageBox.Show(ex.Message, "Add Parcel Fabric Layer");
+    System.Diagnostics.Debug.WriteLine(ex.Message);
   }
 });
 ```
@@ -37,13 +37,18 @@ string errorMessage = await QueuedTask.Run(() =>
   {
     try
     {
-      var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+      var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
       //if there is no fabric in the map then bail
       if (myParcelFabricLayer == null)
+      {
         return "There is no fabric in the map.";
+      }
+
       var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
       if (theActiveRecord == null)
+      {
         return "There is no Active Record. Please set the active record and try again.";
+      }
     }
     catch (Exception ex)
     {
@@ -52,7 +57,9 @@ string errorMessage = await QueuedTask.Run(() =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get Active Record.");
+  }
 ```
 
 ### Set the active record
@@ -62,14 +69,18 @@ string errorMessage = await QueuedTask.Run(async () =>
     try
     {
       string sExistingRecord = "MyRecordName";
-      var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+      var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
       //if there is no fabric in the map then bail
       if (myParcelFabricLayer == null)
+      {
         return "There is no fabric in the map.";
+      }
 
       bool bSuccess = await myParcelFabricLayer.SetActiveRecordAsync(sExistingRecord);
       if (!bSuccess)
+      {
         return "No record called " + sExistingRecord + " was found.";
+      }
     }
     catch (Exception ex)
     {
@@ -78,7 +89,9 @@ string errorMessage = await QueuedTask.Run(async () =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Set Active Record.");
+  }
 ```
 
 ### Create a new record
@@ -89,10 +102,13 @@ string errorMessage = await QueuedTask.Run(async () =>
   string sNewRecord = "MyRecordName";
   try
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     //if there is no fabric in the map then bail
     if (myParcelFabricLayer == null)
+    {
       return "There is no fabric in the map.";
+    }
+
     var recordsLayer = await myParcelFabricLayer.GetRecordsLayerAsync();
     var editOper = new EditOperation()
     {
@@ -105,7 +121,9 @@ string errorMessage = await QueuedTask.Run(async () =>
     RecordAttributes.Add("Name", sNewRecord);
     var editRowToken = editOper.Create(recordsLayer.FirstOrDefault(), RecordAttributes);
     if (!editOper.Execute())
+    {
       return editOper.ErrorMessage;
+    }
 
     var defOID = -1;
     var lOid = editRowToken.ObjectID ?? defOID;
@@ -118,7 +136,9 @@ string errorMessage = await QueuedTask.Run(async () =>
   return "";
 });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Create New Record.");
+  }
 ```
 
 ### Copy standard line features into a parcel type
@@ -126,43 +146,64 @@ string errorMessage = await QueuedTask.Run(async () =>
 string errorMessage = await QueuedTask.Run(async () =>
      {
  // check for selected layer
- if (MapView.Active.GetSelectedLayers().Count == 0)
+if (mapView.GetSelectedLayers().Count == 0)
+ {
    return "Please select a target parcel polygon layer in the table of contents.";
+ }
  //get the feature layer that's selected in the table of contents
- var destPolygonL = MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
+var destPolygonL = mapView.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
  try
  {
-   var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+   var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
    //if there is no fabric in the map then bail
    if (myParcelFabricLayer == null)
+   {
      return "There is no fabric in the map.";
+   }
+
    var pRec = myParcelFabricLayer.GetActiveRecord();
    if (pRec == null)
+   {
      return "There is no Active Record. Please set the active record and try again.";
+   }
+
    string ParcelTypeName = "";
    IEnumerable<string> parcelTypeNames = await myParcelFabricLayer.GetParcelTypeNamesAsync();
    foreach (string parcelTypeNm in parcelTypeNames)
    {
      var polygonLyrParcelTypeEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(parcelTypeNm);
      foreach (FeatureLayer lyr in polygonLyrParcelTypeEnum)
+     {
        if (lyr == destPolygonL)
        {
          ParcelTypeName = parcelTypeNm;
          break;
        }
+     }
    }
    if (String.IsNullOrEmpty(ParcelTypeName))
+   {
      return "Please select a target parcel polygon layer in the table of contents.";
-   var srcFeatLyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name.Contains("MySourceLines") && l.IsVisible);
+   }
+
+   var srcFeatLyr = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name.Contains("MySourceLines") && l.IsVisible);
    if (srcFeatLyr == null)
+   {
      return "Looking for a layer named 'MySourceLines' in the table of contents.";
+   }
    //now get the line layer for this parcel type
    var destLineLyrEnum = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(ParcelTypeName);
    if (destLineLyrEnum.Count == 0) //make sure there is one in the map
+   {
      return ParcelTypeName + " not found.";
+   }
+
    var destLineL = destLineLyrEnum.FirstOrDefault();
    if (destLineL == null || destPolygonL == null)
+   {
      return "";
+   }
+
    var editOper = new EditOperation()
    {
      Name = "Copy Line Features To Parcel Type",
@@ -173,10 +214,15 @@ string errorMessage = await QueuedTask.Run(async () =>
    };
    var ids = new List<long>((srcFeatLyr as FeatureLayer).GetSelection().GetObjectIDs());
    if (ids.Count == 0)
+   {
      return "No selected lines were found. Please select line features and try again.";
+   }
+
    editOper.CopyLineFeaturesToParcelType(srcFeatLyr, ids, destLineL, destPolygonL);
    if (!editOper.Execute())
+   {
      return editOper.ErrorMessage;
+   }
  }
  catch (Exception ex)
  {
@@ -185,7 +231,9 @@ string errorMessage = await QueuedTask.Run(async () =>
  return "";
      });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Copy Line Features To Parcel Type.");
+  }
 ```
 
 ### Copy parcel lines to a parcel type
@@ -193,30 +241,47 @@ string errorMessage = await QueuedTask.Run(async () =>
 string errorMessage = await QueuedTask.Run(async () =>
  {
    // check for selected layer
-   if (MapView.Active.GetSelectedLayers().Count == 0)
+   if (mapView.GetSelectedLayers().Count == 0)
+   {
      return "Please select a source parcel polygon feature layer in the table of contents.";
+   }
+
    try
    {
-     var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+     var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
      if (myParcelFabricLayer == null)
+     {
        return "No parcel layer found in the map.";
+     }
 
      //get the feature layer that's selected in the table of contents
-     var srcParcelFeatLyr = MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
+     var srcParcelFeatLyr = mapView.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
      string sTargetParcelType = "Tax";
      var destLineLEnum = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sTargetParcelType);
      if (destLineLEnum.Count == 0)
+     {
        return "";
+     }
+
      var destLineL = destLineLEnum.FirstOrDefault();
      var destPolygonLEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sTargetParcelType);
      if (destPolygonLEnum.Count == 0)
+     {
        return "";
+     }
+
      var destPolygonL = destPolygonLEnum.FirstOrDefault();
      if (destLineL == null || destPolygonL == null)
+     {
        return "";
+     }
+
      var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
      if (theActiveRecord == null)
+     {
        return "There is no Active Record. Please set the active record and try again.";
+     }
+
      var editOper = new EditOperation()
      {
        Name = "Copy Lines To Parcel Type",
@@ -227,7 +292,9 @@ string errorMessage = await QueuedTask.Run(async () =>
      };
      var ids = new List<long>(srcParcelFeatLyr.GetSelection().GetObjectIDs());
      if (ids.Count == 0)
+     {
        return "No selected parcels found. Please select parcels and try again.";
+     }
      //add the standard feature line layers source, and their feature ids to a new Dictionary
      var sourceParcelFeatures = new Dictionary<MapMember, List<long>>
      {
@@ -235,7 +302,9 @@ string errorMessage = await QueuedTask.Run(async () =>
      };
      editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcelFeatures), destLineL, destPolygonL, true, false, true);
      if (!editOper.Execute())
+     {
        return editOper.ErrorMessage;
+     }
    }
    catch (Exception ex)
    {
@@ -244,7 +313,9 @@ string errorMessage = await QueuedTask.Run(async () =>
    return "";
  });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Copy Parcel Lines To Parcel Type.");
+  }
 ```
 
 ### Assign features to active record
@@ -252,18 +323,26 @@ string errorMessage = await QueuedTask.Run(async () =>
 string errorMessage = await QueuedTask.Run(() =>
  {
    //check for selected layer
-   if (MapView.Active.GetSelectedLayers().Count == 0)
+   if (mapView.GetSelectedLayers().Count == 0)
+   {
      return "Please select a source feature layer in the table of contents.";
+   }
    //first get the feature layer that's selected in the table of contents
-   var srcFeatLyr = MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
-   var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+   var srcFeatLyr = mapView.GetSelectedLayers().OfType<FeatureLayer>().FirstOrDefault();
+   var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
    if (myParcelFabricLayer == null)
+   {
      return "No parcel layer found in the map.";
+   }
+
    try
    {
      var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
      if (theActiveRecord == null)
+     {
        return "There is no Active Record. Please set the active record and try again.";
+     }
+
      var editOper = new EditOperation()
      {
        Name = "Assign Features to Record",
@@ -281,7 +360,9 @@ string errorMessage = await QueuedTask.Run(() =>
      editOper.AssignFeaturesToRecord(myParcelFabricLayer,
        SelectionSet.FromDictionary(sourceFeatures), theActiveRecord);
      if (!editOper.Execute())
+     {
        return editOper.ErrorMessage;
+     }
    }
    catch (Exception ex)
    {
@@ -290,7 +371,9 @@ string errorMessage = await QueuedTask.Run(() =>
    return "";
  });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Assign Features To Record.");
+  }
 ```
 
 ### Create parcel seeds
@@ -299,7 +382,9 @@ try
 {
   var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
   if (theActiveRecord == null)
+  {
     return "There is no Active Record. Please set the active record and try again.";
+  }
 
   var guid = theActiveRecord.Guid;
   var editOper = new EditOperation()
@@ -310,9 +395,11 @@ try
     SelectNewFeatures = true,
     SelectModifiedFeatures = false
   };
-  editOper.CreateParcelSeedsByRecord(myParcelFabricLayer, guid, MapView.Active.Extent);
+  editOper.CreateParcelSeedsByRecord(myParcelFabricLayer, guid, mapView.Extent);
   if (!editOper.Execute())
+  {
     return editOper.ErrorMessage;
+  }
 }
 catch (Exception ex)
 {
@@ -325,9 +412,11 @@ return "";
 ```csharp
 try
 {
-  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   if (myParcelFabricLayer == null)
+  {
     return "Parcel layer not found in map.";
+  }
 
   var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
   var guid = theActiveRecord.Guid;
@@ -341,7 +430,9 @@ try
   };
   editOper.BuildParcelsByRecord(myParcelFabricLayer, guid);
   if (!editOper.Execute())
+  {
     return editOper.ErrorMessage;
+  }
 }
 catch (Exception ex)
 {
@@ -352,22 +443,32 @@ return "";
 
 ### Duplicate parcels
 ```csharp
-var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 if (myParcelFabricLayer == null)
+{
   return "Parecl layer not found in the map.";
+}
 //get the source polygon layer from the parcel fabric layer type, in this case a layer called Lot
 var srcFeatLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync("Lot");
 if (srcFeatLyrEnum.Count == 0)
+{
   return "";
+}
+
 var sourcePolygonL = srcFeatLyrEnum.FirstOrDefault();
 //get the target polygon layer from the parcel fabric layer type, in this case a layer called Tax
 var targetFeatLyrEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync("Tax");
 if (targetFeatLyrEnum.Count == 0)
+{
   return "";
+}
+
 var targetFeatLyr = targetFeatLyrEnum.FirstOrDefault();
 var ids = new List<long>(sourcePolygonL.GetSelection().GetObjectIDs());
 if (ids.Count == 0)
+{
   return "No selected parcels found. Please select parcels and try again.";
+}
 //add polygon layers and the feature ids to be duplicated to a new Dictionary
 var sourceFeatures = new Dictionary<MapMember, List<long>>
 {
@@ -377,7 +478,10 @@ try
 {
   var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
   if (theActiveRecord == null)
+  {
     return "There is no Active Record. Please set the active record and try again.";
+  }
+
   var editOper = new EditOperation()
   {
     Name = "Duplicate Parcels",
@@ -389,7 +493,9 @@ try
   editOper.DuplicateParcels(myParcelFabricLayer,
     SelectionSet.FromDictionary(sourceFeatures), theActiveRecord, targetFeatLyr);
   if (!editOper.Execute())
+  {
     return editOper.ErrorMessage;
+  }
 }
 catch (Exception ex)
 {
@@ -401,16 +507,19 @@ catch (Exception ex)
 ```csharp
 string errorMessage = await QueuedTask.Run(async () =>
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     if (myParcelFabricLayer == null)
+    {
       return "Please add a parcel fabric to the map";
+    }
+
     try
     {
       FeatureLayer destPolygonL = null;
       //find the first layer that is a parcel type, is non-historic, and has a selection
       bool bFound = false;
       var ParcelTypesEnum = await myParcelFabricLayer.GetParcelTypeNamesAsync();
-      foreach (FeatureLayer mapFeatLyr in MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>())
+      foreach (FeatureLayer mapFeatLyr in activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>())
       {
         foreach (string ParcelType in ParcelTypesEnum)
         {
@@ -424,16 +533,26 @@ string errorMessage = await QueuedTask.Run(async () =>
               break;
             }
           }
-          if (bFound) break;
+          if (bFound)
+          {
+            break;
+          }
         }
-        if (bFound) break;
+        if (bFound)
+        {
+          break;
+        }
       }
       if (!bFound)
+      {
         return "Please select parcels to set as historic.";
+      }
 
       var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
       if (theActiveRecord == null)
+      {
         return "There is no Active Record. Please set the active record and try again.";
+      }
 
       var ids = new List<long>(destPolygonL.GetSelection().GetObjectIDs());
       //can do multi layer selection but using single per code above
@@ -452,7 +571,9 @@ string errorMessage = await QueuedTask.Run(async () =>
       editOper.SetParcelHistoryRetired(myParcelFabricLayer,
         SelectionSet.FromDictionary(sourceFeatures), theActiveRecord);
       if (!editOper.Execute())
+      {
         return editOper.ErrorMessage;
+      }
     }
     catch (Exception ex)
     {
@@ -461,23 +582,28 @@ string errorMessage = await QueuedTask.Run(async () =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Set Parcels Historic.");
+  }
 ```
 
 ### Shrink parcels to seeds
 ```csharp
 string errorMessage = await QueuedTask.Run(async () =>
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     if (myParcelFabricLayer == null)
+    {
       return "Please add a parcel fabric to the map";
+    }
+
     try
     {
       FeatureLayer parcelPolygonLyr = null;
       //find the first layer that is a polygon parcel type, is non-historic, and has a selection
       bool bFound = false;
       var ParcelTypesEnum = await myParcelFabricLayer.GetParcelTypeNamesAsync();
-      foreach (FeatureLayer mapFeatLyr in MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>())
+      foreach (FeatureLayer mapFeatLyr in activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>())
       {
         foreach (string ParcelType in ParcelTypesEnum)
         {
@@ -491,12 +617,21 @@ string errorMessage = await QueuedTask.Run(async () =>
               break;
             }
           }
-          if (bFound) break;
+          if (bFound)
+          {
+            break;
+          }
         }
-        if (bFound) break;
+        if (bFound)
+        {
+          break;
+        }
       }
       if (!bFound)
+      {
         return "Please select parcels to shrink to seeds.";
+      }
+
       var editOper = new EditOperation()
       {
         Name = "Shrink Parcels To Seeds",
@@ -512,7 +647,9 @@ string errorMessage = await QueuedTask.Run(async () =>
       };
       editOper.ShrinkParcelsToSeeds(myParcelFabricLayer, SelectionSet.FromDictionary(sourceParcelFeatures));
       if (!editOper.Execute())
+      {
         return editOper.ErrorMessage;
+      }
     }
     catch (Exception ex)
     {
@@ -521,7 +658,9 @@ string errorMessage = await QueuedTask.Run(async () =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Shrink Parcels To Seeds.");
+  }
 ```
 
 ### Change parcel type
@@ -544,7 +683,9 @@ try
   };
   editOper.ChangeParcelType(myParcelFabricLayer, SelectionSet.FromDictionary(sourceFeatures), targetFeatLyr);
   if (!editOper.Execute())
+  {
     return editOper.ErrorMessage;
+  }
 }
 catch (Exception ex)
 {
@@ -560,19 +701,24 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
   string errorMessage = await QueuedTask.Run(async () =>
   {
     var myParcelFabricLayer =
-      MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+      activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     //if there is no fabric in the map then bail
     if (myParcelFabricLayer == null)
+    {
       return "There is no fabric layer in the map.";
+    }
 
     //first get the parcel type feature layer
-    var featSrcLyr = myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcelTypeName).Result.FirstOrDefault();
+    var parcelPolygonLayers = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(sParcelTypeName);
+    var featSrcLyr = parcelPolygonLayers.FirstOrDefault();
 
     if (featSrcLyr.SelectionCount == 0)
+    {
       return "There is no selection on the " + sParcelTypeName + " layer.";
+    }
 
     sReportResult += " Parcel Type: " + sParcelTypeName + Environment.NewLine;
-    sReportResult += " Poygons: " + featSrcLyr.SelectionCount + Environment.NewLine + Environment.NewLine;
+    sReportResult += " Polygons: " + featSrcLyr.SelectionCount + Environment.NewLine + Environment.NewLine;
 
     try
     {
@@ -585,18 +731,22 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
       //---------------------------------------------
       ParcelFeatures parcFeatures =
                       await myParcelFabricLayer.GetParcelFeaturesAsync(SelectionSet.FromDictionary(sourceParcels));
-      //since we know that we want to report on Tax lines only, and for this functionality 
+      //since we know that we want to report on Tax lines only, and for this functionality
       // we can use any of the Tax line layer instances (if there happens to be more than one)
       // we can get the first instance as follows
-      FeatureLayer myLineFeatureLyr =
-          myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sParcelTypeName).Result.FirstOrDefault();
+      var parcelLineLayers = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(sParcelTypeName);
+      FeatureLayer myLineFeatureLyr = parcelLineLayers.FirstOrDefault();
       if (myLineFeatureLyr == null)
+      {
         return sParcelTypeName + " line layer not found";
+      }
 
-      FeatureLayer myPointFeatureLyr =
-          myParcelFabricLayer.GetPointsLayerAsync().Result.FirstOrDefault();
+      var pointLayers = await myParcelFabricLayer.GetPointsLayerAsync();
+      FeatureLayer myPointFeatureLyr = pointLayers.FirstOrDefault();
       if (myPointFeatureLyr == null)
+      {
         return "fabric point layer not found";
+      }
 
       var LineInfo = parcFeatures.Lines; //then get the line information from the parcel features object
                                          //... and then do some work for each of the lines
@@ -606,7 +756,9 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
       foreach (KeyValuePair<string, List<long>> kvp in LineInfo)
       {
         if (!kvp.Key.Equals(sParcelTypeName, StringComparison.CurrentCultureIgnoreCase))
+        {
           continue; // ignore any other lines from different parcel types
+        }
 
         foreach (long oid in kvp.Value)
         {
@@ -615,9 +767,14 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
           var dDistance = insp["DISTANCE"];
 
           if (dRadius != DBNull.Value)
+          {
             iRadiusAttributeCnt++;
+          }
+
           if (dDistance != DBNull.Value)
+          {
             iDistanceAttributeCnt++;
+          }
           //Polyline poly = (Polyline)insp["SHAPE"];
         }
         sReportResult += Environment.NewLine + " Distance attributes: " + iDistanceAttributeCnt.ToString();
@@ -634,9 +791,13 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
         var insp = myPointFeatureLyr.Inspect(oid);
         var isFixed = insp["ISFIXED"];
         if (isFixed == DBNull.Value || (int)isFixed == 0)
+        {
           iNonFixedPointCnt++;
+        }
         else
+        {
           iFixedPointCnt++;
+        }
         // var pt = insp["SHAPE"];
 
       }
@@ -650,9 +811,13 @@ string sReportResult = "Polygon Information --" + Environment.NewLine;
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get Parcel Features");
+  }
   else
+  {
     MessageBox.Show(sReportResult, "Get Parcel Features");
+  }
 ```
 
 ### Get parcel fabric dataset controller from parcel layer
@@ -661,10 +826,13 @@ string errorMessage = await QueuedTask.Run(() =>
   {
     try
     {
-      var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+      var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
       //if there is no fabric in the map then bail
       if (myParcelFabricLayer == null)
+      {
         return "There is no fabric in the map.";
+      }
+
       var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
     }
     catch (Exception ex)
@@ -674,7 +842,9 @@ string errorMessage = await QueuedTask.Run(() =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get Parcel Fabric Dataset from layer.");
+  }
 ```
 
 ### Get parcel topology of parcel fabric dataset
@@ -683,10 +853,13 @@ string errorMessage = await QueuedTask.Run(() =>
   {
     try
     {
-      var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+      var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
       //if there is no fabric in the map then bail
       if (myParcelFabricLayer == null)
+      {
         return "There is no fabric in the map.";
+      }
+
       var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
       var myTopology = myParcelFabricDataset.GetParcelTopology();
     }
@@ -697,7 +870,9 @@ string errorMessage = await QueuedTask.Run(() =>
     return "";
   });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get Parcel Fabric Topology.");
+  }
 ```
 
 ### Get point, connection, and record feature classes from the parcel fabric dataset
@@ -706,10 +881,13 @@ string errorMessage = await QueuedTask.Run(() =>
 {
   try
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     //if there is no fabric in the map then bail
     if (myParcelFabricLayer == null)
+    {
       return "There is no fabric in the map.";
+    }
+
     var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
     FeatureClass myPointsFC = myParcelFabricDataset.GetSystemTable(SystemTableType.Points) as FeatureClass;
     FeatureClass myCoonectionsFC = myParcelFabricDataset.GetSystemTable(SystemTableType.Connections) as FeatureClass;
@@ -722,7 +900,9 @@ string errorMessage = await QueuedTask.Run(() =>
   return "";
 });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get point, connection, and record feature classes.");
+  }
 ```
 
 ### Get parcel type feature classes from the parcel fabric dataset
@@ -731,10 +911,13 @@ string errorMessage = await QueuedTask.Run(() =>
 {
   try
   {
-    var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+    var myParcelFabricLayer = activeMap.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     //if there is no fabric in the map then bail
     if (myParcelFabricLayer == null)
+    {
       return "There is no fabric in the map.";
+    }
+
     string myParcelTypeName = "Tax";
     var myParcelFabricDataset = myParcelFabricLayer.GetParcelFabric();
     var typeInfo = myParcelFabricDataset.GetParcelTypeInfo();
@@ -757,7 +940,9 @@ string errorMessage = await QueuedTask.Run(() =>
   return "";
 });
   if (!string.IsNullOrEmpty(errorMessage))
+  {
     MessageBox.Show(errorMessage, "Get Parcel Type feature classes.");
+  }
 ```
 
 ### Get parcel type name from feature layer
@@ -771,25 +956,41 @@ var theparcelTypeName = await QueuedTask.Run(async () =>
       {
         var polygonLyrParcelTypeEnum = await myParcelFabricLayer.GetParcelPolygonLayerByTypeNameAsync(parcelTypeName);
         foreach (FeatureLayer lyr in polygonLyrParcelTypeEnum)
+        {
           if (lyr == featLayer)
+          {
             return parcelTypeName;
+          }
+        }
 
         polygonLyrParcelTypeEnum = await myParcelFabricLayer.GetHistoricParcelPolygonLayerByTypeNameAsync(parcelTypeName);
         foreach (FeatureLayer lyr in polygonLyrParcelTypeEnum)
+        {
           if (lyr == featLayer)
+          {
             return parcelTypeName;
+          }
+        }
       }
       if (geomType == GeometryType.Polyline)
       {
         var lineLyrParcelTypeEnum = await myParcelFabricLayer.GetParcelLineLayerByTypeNameAsync(parcelTypeName);
         foreach (FeatureLayer lyr in lineLyrParcelTypeEnum)
+        {
           if (lyr == featLayer)
+          {
             return parcelTypeName;
+          }
+        }
 
         lineLyrParcelTypeEnum = await myParcelFabricLayer.GetHistoricParcelLineLayerByTypeNameAsync(parcelTypeName);
         foreach (FeatureLayer lyr in lineLyrParcelTypeEnum)
+        {
           if (lyr == featLayer)
+          {
             return parcelTypeName;
+          }
+        }
       }
     }
     return String.Empty;

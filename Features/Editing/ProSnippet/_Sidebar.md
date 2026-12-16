@@ -70,7 +70,7 @@
 * [Get selected feature's attribute value](ProSnippets-Editing#get-selected-features-attribute-value)<br>
 * [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Get a layers schema using Inspector](ProSnippets-Editing#get-a-layers-schema-using-inspector)<br>
-* [Inspector.AddValidate](ProSnippets-Editing#inspectoraddvalidate)<br>
+* [Adds a custom validation rule to the "Mineral" field of the specified feature layer.](ProSnippets-Editing#adds-a-custom-validation-rule-to-the-mineral-field-of-the-specified-feature-layer)<br>
 
 ### [Inspector Provider Class](ProSnippets-Editing#inspector-provider-class)
 

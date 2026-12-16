@@ -6,8 +6,8 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
 Date:         04/19/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026  
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,6 +29,7 @@ Visual Studio: 2026
     - [Trace configuration](#trace-configuration)
     - [Path Trace](#path-trace)
     - [Circuit Trace](#circuit-trace)
+    - [Wavelength Propagation](#wavelength-propagation)
     - [Export](#export)
 
 # Introduction
@@ -44,7 +45,7 @@ The telecom domain network integrates with the existing utility network as follo
 * Telecom-specific schema changes are introduced only when a telecom domain network is added to the dataset.
 * The telecom domain network requires Utility Network version 8 or later.
 
-This topic focuses on the <b>Telecom Domain Network</b> from the Pro SDK perspective and highlights the APIs used to work with telecom-specific capabilities. It assumes that readers are already familiar with the core utility network concepts described at [Pro Concepts - Utility Network](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Utility-Network). Refer to the  [Utility Network Object Model: Telecom](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf) for a visual representation of the classes and their relationships described in this topic.
+This topic focuses on the <b>Telecom Domain Network</b> from the Pro SDK perspective and highlights the APIs used to work with telecom-specific capabilities. It assumes that readers are already familiar with the core utility network concepts described at [Pro Concepts - Utility Network](ProConcepts-Utility-Network). Refer to the  [Utility Network Object Model: Telecom](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf) for a visual representation of the classes and their relationships described in this topic.
 
 # Telecom Domain Network
 
@@ -624,6 +625,27 @@ Circuits can be traced either by name or by location, such as a start or stop lo
         }
     }
     ```
+
+## Wavelength Propagation
+
+Both Circuit and Path traces support wavelength propagation in telecom domain networks. Wavelengths are like phases in an electrical network because they divide a resource to control flow. Like phases in an electrical network, wavelengths are treated as a network property in the telecom domain.
+
+```csharp
+// Get wavelength network attribute
+NetworkAttribute wavelengthAttribute = utilityNetworkDefinition.GetNetworkAttribute("Wavelength");
+
+// Create a propagator for the wavelength attribute that uses the CWDM wavelength scheme ( C27 = 1270nm)
+Propagator propagator = new Propagator(wavelengthAttribute, PropagatorFunction.BitwiseAnd, Operator.IncludesAny, "C27");
+
+// Set wavelength propagation function in a trace configuration
+TraceConfiguration traceConfiguration = new TraceConfiguration()
+{
+    DomainNetwork = telecomDomainNetwork,
+    Propagators = new List<Propagator>() { propagator }
+};
+```
+
+> The `Propagated_BITWISE_AND` function propagates wavelength network attribute values using numeric values that represent a bitset. The `Propagated_MIN` and `Propagated_MAX` functions cannot be used with the telecom domain network.
 
 ## Export
 

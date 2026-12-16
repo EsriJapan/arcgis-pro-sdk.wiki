@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 ##### In this topic
@@ -25,6 +25,7 @@ Visual Studio: 2026
   * [Rendering LAS data](#rendering-las-data)
   * [Display Filters](#display-filters)
   * [Active Surface Constraints](#active-surface-constraints)
+  * [Elevation Range Filters](#elevation-range-filters)
   * [Searching LAS data](#searching-las-data)
   * [Eye Dome Lighting](#eye-dome-lighting)
   * [Selecting LAS data](#selecting-las-data)
@@ -291,7 +292,7 @@ Line of sight is used to determine if a target is visible from a given observer'
 
 Note, that this method is not supported with `TerrainLayer` or `LasDatasetLayer` and will throw an `InvalidOperationException` if called with these layer types.  **The method also requires the use of a 3D Analyst license and a [LicenseException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75951.html) exception will be thrown if one is not available.**
 
-Create a [LineOfSightParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18770.html) instance to specify the [ObserverPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18821.html) and [TargetPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18825.html). If you use a MapTool to generate the observer and target points via a mouse click, be aware that you can, and should, control which surface is used for determining the XYZ location where you clicked. At the bottom of the Contents pane, there is a category named Elevation Surfaces, within which there is a category named Ground. The first (uppermost) item in the Ground category is the surface that will be used to determine the Z value on mouse click. There are different ways of adding a surface to this category; refer to https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/elevation-surfaces.htm for details.
+Create a [LineOfSightParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18770.html) instance to specify the [ObserverPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18821.html) and [TargetPoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18825.html). If you use a MapTool to generate the observer and target points via a mouse click, be aware that you can, and should, control which surface is used for determining the XYZ location where you clicked. At the bottom of the Contents pane, there is a category named Elevation Surfaces, within which there is a category named Ground. The first (uppermost) item in the Ground category is the surface that will be used to determine the Z value on mouse click. There are different ways of adding a surface to this category; refer to https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/elevation-surfaces.html for details.
 
 During the calculation the elevation of the observer point (let's call it "observerZ") is derived as follows: if you provide a Z-aware (3D) observer point, observerZ will be set to its Z value; if you provide a 2D observer point, then observerZ will be set to the Z value of the surface at the XY of the observer point. The target point's Z value is calculated in the same manner. If you wish to specify height offsets for the points, use the [ObserverHeightOffset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18820.html) or [TargetHeightOffset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18824.html) properties. These values are added to the Z values of the observer and target points respectively. It is recommended that you provide a positive `ObserverHeightOffset` so that the observerZ is above the surface rather than being embedded on it. 
 
@@ -860,6 +861,49 @@ Use [GetActiveSurfaceConstraints](https://doc.esri.com/en/arcgis-pro/latest/sdk/
   newActive.Add(surfaceConstraints[0].DataSourceName);
   lasDatasetLayer.SetActiveSurfaceConstraints(newActive);
 ```
+
+### Elevation Range Filters
+In addition to filtering the LAS data using a display filter or by active surface constraints, there is also the ability to filter the LAS points by elevation range.  You can specify a minimum and maximum elevation value and only the points within that elevation range will be drawn. This is especially useful with lidar data from an indoor scan where you want to remove the floors and ceilings to display the rooms more efficiently.
+
+Determine whether elevation range filtering is enabled by using the [IsElevationRangeFilterEnabled](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36980.html) method.  You can enable or disable the elevation range filter with the [SetElevationRangeFilterEnabled](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36978.html) method. 
+
+To obtain the elevation range filter data use the [GetElevationRangeFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36972.html) method.  This returns a [LasPointElevationRangeFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36981.html) class which holds the minimum and maximum elevation values along with the enabled state of the filter. 
+
+ ```cs  
+  // get the state of the current elevation range filter
+  var isEnabled = lasDatasetLayer.IsElevationRangeFilterEnabled;
+
+  // turn off the filter
+  lasDatasetLayer.SetElevationRangeFilterEnabled(false);  // or true to turn it on
+
+
+  // get the current elevation range filter and access the values
+  var elevRangeFilter = lasDatasetLayer.GetElevationRangeFilter();
+  isEnabled = elevRangeFilter.IsEnabled;
+  var minZ = elevRangeFilter.MinZ;
+  var maxZ = elevRangeFilter.MaxZ;
+```
+
+You modify the elevation range filter using the SetElevationRangeFilter overload. The first [SetElevationRangeFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36976.html) method allows you to set the minimum and maximum elevation range values only; it does not change the enabled state of the filter.   The second [SetElevationRangeFilter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36977.html) overload takes a `LasPointElevationRangeFilter` and allows you to modify both the values and the enabled state of the filter. 
+
+```cs
+  // set the elevation range filter values
+  //  note this doesn't change the enabled state of the elevation range filter
+  lasDatasetLayer.SetElevationRangeFilter(1.2, 4.5);
+
+  // or set the elevation range filter using a LasPointElevationRangeFilter
+  // which allows you to modify the filter enabled state as well
+  elevRangeFilter = new LasPointElevationRangeFilter(true, 1.2, 4.5);
+  lasDatasetLayer.SetElevationRangeFilter(elevRangeFilter);
+```
+
+Use [GetElevationRangeFromDatasetExtent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36973.html) on a LasDatasetLayer to obtain the minimum and maximum elevation values from the LAS dataset. 
+
+```cs
+   // get minimum and maximum Z values from the LAS Dataset
+  (minZ, maxZ) = lasDatasetLayer.GetElevationRangeFromDatasetExtent();
+```
+
 
 ### Searching LAS data
 You can search for points from the layer using [SearchPoints](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18598.html).  If a display filter has been set on the layer, then the filter is respected and only points that match the search filter AND display filter will be returned.   

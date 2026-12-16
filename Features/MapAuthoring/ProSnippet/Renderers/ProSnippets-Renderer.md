@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Renderer  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -17,21 +17,22 @@ Visual Studio:         2026
 
 
  Renders a feature layer using Pie chart symbols to represent data
- ![Pie chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ ![Pie chart renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
   }
-  //Note: Run within a QueuedTask
-  //Fields to use for the pie chart slices
-  var chartFields = new List<string>
+  await QueuedTask.Run(() =>
   {
+    //Fields to use for the pie chart slices
+    var chartFields = new List<string>
+    {
           "WHITE10",
            "BLACK10",
            "AMERIND10",
@@ -43,37 +44,38 @@ Visual Studio:         2026
            "HPACIFIC10",
            "HBLACK10",
             "HOTHRACE10"
-  };
+    };
 
-  PieChartRendererDefinition pieChartRendererDefn = new PieChartRendererDefinition()
-  {
-    ChartFields = chartFields,
-    ColorRamp = colorRamp,
-    SizeOption = PieChartSizeOptions.Field,
-    FieldName = "BLACK10",
-    FixedSize = 36.89,
-    DisplayIn3D = true,
-    ShowOutline = true,
-    Orientation = PieChartOrientation.CounterClockwise,
-  };
-  //Creates a "Renderer"
-  var pieChartRenderer = featureLayer.CreateRenderer(pieChartRendererDefn);
+    PieChartRendererDefinition pieChartRendererDefn = new PieChartRendererDefinition()
+    {
+      ChartFields = chartFields,
+      ColorRamp = colorRamp,
+      SizeOption = PieChartSizeOptions.Field,
+      FieldName = "BLACK10",
+      FixedSize = 36.89,
+      DisplayIn3D = true,
+      ShowOutline = true,
+      Orientation = PieChartOrientation.CounterClockwise,
+    };
+    //Creates a "Renderer"
+    var pieChartRenderer = featureLayer.CreateRenderer(pieChartRendererDefn);
 
-  //Sets the renderer to the feature layer
-  featureLayer.SetRenderer(pieChartRenderer);
+    //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(pieChartRenderer);
+  });
 ```
 
 ### Bar Chart Value renderer for a feature layer
 
 
  Renders a feature layer using Bar chart symbols to represent data
- ![bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ ![bar chart renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -92,37 +94,39 @@ Visual Studio:         2026
           "HBLACK10",
           "HOTHRACE10"
     };
-  //Note: Run within QueuedTask
-  BarChartRendererDefinition barChartRendererDefn = new BarChartRendererDefinition()
+  await QueuedTask.Run(() =>
   {
-    ChartFields = chartFields,
-    BarWidth = 12,
-    BarSpacing = 1,
-    MaximumBarLength = 65,
-    Orientation = ChartOrientation.Vertical,
-    DisplayIn3D = true,
-    ShowAxes = true,
-    ColorRamp = colorRamp
+    BarChartRendererDefinition barChartRendererDefn = new BarChartRendererDefinition()
+    {
+      ChartFields = chartFields,
+      BarWidth = 12,
+      BarSpacing = 1,
+      MaximumBarLength = 65,
+      Orientation = ChartOrientation.Vertical,
+      DisplayIn3D = true,
+      ShowAxes = true,
+      ColorRamp = colorRamp
 
-  };
-  //Creates a "Renderer"
-  var barChartChartRenderer = featureLayer.CreateRenderer(barChartRendererDefn);
+    };
+    //Creates a "Renderer"
+    var barChartChartRenderer = featureLayer.CreateRenderer(barChartRendererDefn);
 
-  //Sets the renderer to the feature layer
-  featureLayer.SetRenderer(barChartChartRenderer);
+    //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(barChartChartRenderer);
+  });
 ```
 
 ### Stacked bar chart renderer for a feature layer
 
 
  Renders a feature layer using stacked bar chart symbols to represent data
- ![stacked bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ ![stacked bar chart renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -154,12 +158,14 @@ Visual Studio:         2026
     ColorRamp = colorRamp
 
   };
-  //Note: Run within QueuedTask
-  //Creates a "Renderer"
-  var stackedBarChartChartRenderer = featureLayer.CreateRenderer(barChartpieChartRendererDefn);
+  await QueuedTask.Run(() =>
+  {
+    //Creates a "Renderer"
+    var stackedBarChartChartRenderer = featureLayer.CreateRenderer(barChartpieChartRendererDefn);
 
-  //Sets the renderer to the feature layer
-  featureLayer.SetRenderer(stackedBarChartChartRenderer);
+    //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(stackedBarChartChartRenderer);
+  });
 ```
 
 ## ClassBreak Renderers
@@ -168,13 +174,13 @@ Visual Studio:         2026
 
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -187,22 +193,24 @@ Visual Studio:         2026
     BreakCount = 5,
     ColorRamp = colorRamp,
   };
-  //Note: Run within QueuedTask
-  CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gcDef);
-  featureLayer?.SetRenderer(renderer);
+  await QueuedTask.Run(() =>
+  {
+    CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gcDef);
+    featureLayer?.SetRenderer(renderer);
+  });
 ```
 
 ### Class Breaks renderer with graduated colors and outline
 
 
  Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
- ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ ![graduatedColorOutline.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -210,7 +218,7 @@ Visual Studio:         2026
   //Gets the first numeric field of the feature layer
   var firstNumericFieldOfFeatureLayer = "NumericFieldInFeatureLayer";
   //Gets the min and max value of the field
-  var minMax = GetFieldMinMax(featureLayer, firstNumericFieldOfFeatureLayer);
+  var minMax = await GetFieldMinMaxAsync(featureLayer, firstNumericFieldOfFeatureLayer);
   GraduatedColorsRendererDefinition gcDef = new GraduatedColorsRendererDefinition()
   {
     ClassificationField = "NumericFieldInFeatureLayer",
@@ -218,7 +226,8 @@ Visual Studio:         2026
     BreakCount = 5,
     ColorRamp = colorRamp
   };
-  CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gcDef);
+  CIMClassBreaksRenderer renderer = await QueuedTask.Run(() =>
+    (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gcDef));
   //Create array of CIMVisualVariables to hold the outline information.
   var visualVariables = new CIMVisualVariable[] {
               new CIMSizeVisualVariable
@@ -246,21 +255,20 @@ Visual Studio:         2026
 
           };
   renderer.VisualVariables = visualVariables;
-  //Note: Run within QueuedTask
-  featureLayer?.SetRenderer(renderer);
+  await QueuedTask.Run(() => featureLayer?.SetRenderer(renderer));
 ```
 
 ### Class Breaks renderer with graduated symbols.
 
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -275,22 +283,24 @@ Visual Studio:         2026
     BreakCount = 5,
     ColorRamp = colorRamp, //getting a color ramp
   };
-  //Note: Run within QueuedTask
-  CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gsDef);
-  featureLayer?.SetRenderer(renderer);
+  await QueuedTask.Run(() =>
+  {
+    CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gsDef);
+    featureLayer?.SetRenderer(renderer);
+  });
 ```
 
 ### UnClassed graduated color renderer.
 
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -299,7 +309,7 @@ Visual Studio:         2026
   var firstNumericFieldOfFeatureLayer = "NumericFieldInFeatureLayer";
   //Gets the min and max value of the field
   //Refer to the GetFieldMinMax function below
-  var labels = GetFieldMinMax(featureLayer, firstNumericFieldOfFeatureLayer);
+  var labels = await GetFieldMinMaxAsync(featureLayer, firstNumericFieldOfFeatureLayer);
   UnclassedColorsRendererDefinition ucDef = new UnclassedColorsRendererDefinition()
   {
     Field = firstNumericFieldOfFeatureLayer,
@@ -309,22 +319,24 @@ Visual Studio:         2026
     UpperLabel = labels.Item2,
     LowerLabel = labels.Item1,
   };
-  //Note: Run within QueuedTask
-  CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(ucDef);
-  featureLayer?.SetRenderer(renderer);
+  await QueuedTask.Run(() =>
+  {
+    CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(ucDef);
+    featureLayer?.SetRenderer(renderer);
+  });
 ```
 
 ### Class Breaks renderer with Manual Intervals
 
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
- ![cb-colors-manual-breaks.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
+ ![cb-colors-manual-breaks.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -365,11 +377,10 @@ Visual Studio:         2026
     Field = "NumericFieldInLayer",
     //Important to add the Minimum break for your data to be classified correctly.
     //This is vital especially if you have data with negative values.
-    //MinimumBreak = 
+    //MinimumBreak =
     Breaks = listClassBreaks.ToArray()
   };
-  //Note: Run within QueuedTask
-  featureLayer?.SetRenderer(cimClassBreakRenderer);
+  await QueuedTask.Run(() => featureLayer?.SetRenderer(cimClassBreakRenderer));
 ```
 
 ## DotDensity Renderer
@@ -378,13 +389,13 @@ Visual Studio:         2026
 
 
  Renders a polygon feature layer with Dot Density symbols to represent quantities.
- ![Dot Density renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
+ ![Dot Density renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -393,27 +404,31 @@ Visual Studio:         2026
   int dotSize = 3;
   //Check if the TOTPOP10 field exists
   int idxField = -1;
-  using (var table = featureLayer.GetTable())
+  idxField = await QueuedTask.Run(() =>
   {
+    using var table = featureLayer.GetTable();
     var def = table.GetDefinition();
-    idxField = def.FindField("TOTPOP10");
-  }
+    return def.FindField("TOTPOP10");
+  });
   // "TOTPOP10" field was not found
   if (idxField == -1)
+  {
     return;
+  }
 
   //array of fields to be represented in the renderer
   var valueFields = new List<string> { "TOTPOP10" };
-  //Note: Run within QueuedTask
-  //Create the DotDensityRendererDefinition object
-  var dotDensityDef = new DotDensityRendererDefinition(valueFields, colorRamp,
+  await QueuedTask.Run(() =>
+  {
+    //Create the DotDensityRendererDefinition object
+    var dotDensityDef = new DotDensityRendererDefinition(valueFields, colorRamp,
                                                                     dotSize, 30000, "Dot", "people");
   //Create the renderer using the DotDensityRendererDefinition
   CIMDotDensityRenderer dotDensityRndr = (CIMDotDensityRenderer)featureLayer.CreateRenderer(dotDensityDef);
 
   //if you want to customize the dot symbol for the renderer, create a "DotDensitySymbol" which is an
   //Amalgamation of 3 symbol layers: CIMVectorMarker, CIMSolidFill and CIMSolidStroke
-  //Define CIMVectorMarker layer          
+  //Define CIMVectorMarker layer
   var cimMarker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, dotSize);
   var dotDensityMarker = cimMarker as CIMVectorMarker;
   //Define the placement
@@ -436,7 +451,8 @@ Visual Studio:         2026
   dotDensityRndr.DotDensitySymbol = dotDensitySymbol.MakeSymbolReference();
 
   //Apply the renderer to the polygon Feature Layer.
-  featureLayer.SetRenderer(dotDensityRndr);
+    featureLayer.SetRenderer(dotDensityRndr);
+  });
 ```
 
 ## Heat Map Renderers
@@ -445,13 +461,13 @@ Visual Studio:         2026
 
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
- ![Heat map renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the U.S. Cities feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. Cities");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. Cities");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the U.S. Cities feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -466,9 +482,11 @@ Visual Studio:         2026
     UpperLabel = "High Density",
     LowerLabel = "Low Density"
   };
-  //Note: Run within QueuedTask
-  CIMHeatMapRenderer heatMapRndr = (CIMHeatMapRenderer)featureLayer.CreateRenderer(heatMapDef);
-  featureLayer.SetRenderer(heatMapRndr);
+  await QueuedTask.Run(() =>
+  {
+    CIMHeatMapRenderer heatMapRndr = (CIMHeatMapRenderer)featureLayer.CreateRenderer(heatMapDef);
+    featureLayer.SetRenderer(heatMapRndr);
+  });
 ```
 
 ## Proportional Renderers
@@ -477,13 +495,13 @@ Visual Studio:         2026
 
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -491,7 +509,7 @@ Visual Studio:         2026
   //Gets the first numeric field of the feature layer
   var firstNumericFieldOfFeatureLayer = "NumericFieldInLayer";
   //Gets the min and max value of the field
-  var sizes = GetFieldMinMax(featureLayer, firstNumericFieldOfFeatureLayer);
+  var sizes = await GetFieldMinMaxAsync(featureLayer, firstNumericFieldOfFeatureLayer);
   ProportionalRendererDefinition prDef = new ProportionalRendererDefinition()
   {
     Field = firstNumericFieldOfFeatureLayer,
@@ -500,9 +518,11 @@ Visual Studio:         2026
     LowerSizeStop = Convert.ToDouble(sizes.Item1),
     UpperSizeStop = Convert.ToDouble(sizes.Item2)
   };
-  //Note: Run within QueuedTask
-  CIMProportionalRenderer propRndr = (CIMProportionalRenderer)featureLayer.CreateRenderer(prDef);
-  featureLayer.SetRenderer(propRndr);
+  await QueuedTask.Run(() =>
+  {
+    CIMProportionalRenderer propRndr = (CIMProportionalRenderer)featureLayer.CreateRenderer(prDef);
+    featureLayer.SetRenderer(propRndr);
+  });
 ```
 
 ## Simple Renderers
@@ -511,13 +531,13 @@ Visual Studio:         2026
 
 
  Renders a Polygon feature layer using a single symbol.
- ![Simple Renderer for Polygon features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -527,28 +547,30 @@ Visual Studio:         2026
         ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
   CIMPolygonSymbol fillWithOutline = SymbolFactory.Instance.ConstructPolygonSymbol(
         ColorFactory.Instance.CreateRGBColor(255, 190, 190), SimpleFillStyle.Solid, outline);
-  //Get the layer's current renderer
-  //Note: Run within QueuedTask
-  CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+  await QueuedTask.Run(() =>
+  {
+    //Get the layer's current renderer
+    CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
-  //Update the symbol of the current simple renderer
-  renderer.Symbol = fillWithOutline.MakeSymbolReference();
+    //Update the symbol of the current simple renderer
+    renderer.Symbol = fillWithOutline.MakeSymbolReference();
 
-  //Update the feature layer renderer
-  featureLayer.SetRenderer(renderer);
+    //Update the feature layer renderer
+    featureLayer.SetRenderer(renderer);
+  });
 ```
 
 ### Simple Renderer for a Point feature layer.
 
 
  Renders a Point feature layer using a single symbol.
- ![Simple Renderer for Point features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPoint);
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPoint);
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with a point feature layer", "Data missing");
@@ -556,28 +578,30 @@ Visual Studio:         2026
   //Create a circle marker
   var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 8, SimpleMarkerStyle.Circle);
 
-  //Get the layer's current renderer
-  //Note: Run within QueuedTask
-  CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+  await QueuedTask.Run(() =>
+  {
+    //Get the layer's current renderer
+    CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
-  //Update the symbol of the current simple renderer
-  renderer.Symbol = pointSymbol.MakeSymbolReference();
+    //Update the symbol of the current simple renderer
+    renderer.Symbol = pointSymbol.MakeSymbolReference();
 
-  //Update the feature layer renderer
-  featureLayer.SetRenderer(renderer);
+    //Update the feature layer renderer
+    featureLayer.SetRenderer(renderer);
+  });
 ```
 
 ### Simple Renderer for a Line feature layer.
 
 
  Renders a Line feature layer using a single symbol.
- ![Simple Renderer for Line features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
@@ -585,47 +609,54 @@ Visual Studio:         2026
   //Create a circle marker
   var lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.DashDotDot);
 
-  //Get the layer's current renderer
-  //Note: Run within QueuedTask
-  CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+  await QueuedTask.Run(() =>
+  {
+    //Get the layer's current renderer
+    CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
-  //Update the symbol of the current simple renderer
-  renderer.Symbol = lineSymbol.MakeSymbolReference();
+    //Update the symbol of the current simple renderer
+    renderer.Symbol = lineSymbol.MakeSymbolReference();
 
-  //Update the feature layer renderer
-  featureLayer.SetRenderer(renderer);
+    //Update the feature layer renderer
+    featureLayer.SetRenderer(renderer);
+  });
 ```
 
 ### Simple Renderer for a Line feature layer using a style from a StyleProjectItem.
 
 
  Renders a Line feature layer using a style from a StyleProjectItem.
- ![Simple Renderer Style item](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ ![Simple Renderer Style item](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "U.S. National Transportation Atlas Interstate Highways");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the U.S. National Transportation Atlas Interstate Highways feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
   }
   //Get all styles in the project
-  var styleProjectItem2D = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+  var styleProjectItem2D = project.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
 
   //Get a specific style in the project by name
   var arrowLineSymbol = styleProjectItem2D.SearchSymbols(StyleItemType.LineSymbol, "Arrow Line 2 (Mid)")[0];
-  if (arrowLineSymbol == null) return;
-  //Note: Run within QueuedTask
-  //Get the layer's current renderer
-  var renderer = featureLayer?.GetRenderer() as CIMSimpleRenderer;
+  if (arrowLineSymbol == null)
+  {
+    return;
+  }
+  await QueuedTask.Run(() =>
+  {
+    //Get the layer's current renderer
+    var renderer = featureLayer?.GetRenderer() as CIMSimpleRenderer;
 
-  //Update the symbol of the current simple renderer
-  renderer.Symbol = arrowLineSymbol.Symbol.MakeSymbolReference();
+    //Update the symbol of the current simple renderer
+    renderer.Symbol = arrowLineSymbol.Symbol.MakeSymbolReference();
 
-  //Update the feature layer renderer
-  featureLayer.SetRenderer(renderer);
+    //Update the feature layer renderer
+    featureLayer.SetRenderer(renderer);
+  });
 ```
 
 ## Unique Value Renderers
@@ -634,76 +665,90 @@ Visual Studio:         2026
 
 
  Renders a feature layer using unique values from one or multiple fields
- ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](https://ArcGIS.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 
 ```csharp
 //Check feature layer name
   //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
-  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  var featureLayer = activeMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
   if (featureLayer == null)
   {
     MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
   }
-  //construct unique value renderer definition                
+  //construct unique value renderer definition
   UniqueValueRendererDefinition uvr = new
            UniqueValueRendererDefinition()
   {
     //Refer to the function below to get a display field of the feature layer
-    ValueFields = new List<string> { GetDisplayField(featureLayer) }, //multiple fields in the array if needed.
+    ValueFields = new List<string> { await GetDisplayFieldAsync(featureLayer) }, //multiple fields in the array if needed.
     ColorRamp = colorRamp, //Specify color ramp
   };
 
   //Creates a "Renderer"
-  var cimRenderer = featureLayer.CreateRenderer(uvr);
+  await QueuedTask.Run(() =>
+  {
+    var cimRenderer = featureLayer.CreateRenderer(uvr);
 
-  //Sets the renderer to the feature layer
-  featureLayer.SetRenderer(cimRenderer);
+    //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(cimRenderer);
+  });
 
   //Function to get the display field of a feature layer
-  static string GetDisplayField(FeatureLayer featureLayer)
+  static Task<string> GetDisplayFieldAsync(FeatureLayer featureLayer)
   {
-    // get the CIM definition from the layer
-    var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
-    // get the view of the source table underlying the layer
-    var cimDisplayTable = cimFeatureDefinition.FeatureTable;
-    // this field is used as the 'label' to represent the row
-    return cimDisplayTable.DisplayField;
+    return QueuedTask.Run(() =>
+    {
+      // get the CIM definition from the layer
+      var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
+      // get the view of the source table underlying the layer
+      var cimDisplayTable = cimFeatureDefinition.FeatureTable;
+      // this field is used as the 'label' to represent the row
+      return cimDisplayTable.DisplayField;
+    });
   }
 ```
 
 ### get the min and max value of a field in a feature layer
 ```csharp
 //Function to get the min and max value of a field in a feature layer
-static Tuple<string, string> GetFieldMinMax(FeatureLayer featureLayer, string fieldName)
+static Task<Tuple<string, string>> GetFieldMinMaxAsync(FeatureLayer featureLayer, string fieldName)
 {
-  //Get the file gdb from the feature layer
-  var tableDef = featureLayer.GetTable().GetDefinition();
-  var fields = tableDef.GetFields();
-  //var fieldName = fields[2].Name;
-  //var field = tableDef.GetFields().First(f => f.Name == "FID_1");
+  return QueuedTask.Run(() =>
+  {
+    //Get the file gdb from the feature layer
+    var tableDef = featureLayer.GetTable().GetDefinition();
+    var fields = tableDef.GetFields();
+    //var fieldName = fields[2].Name;
+    //var field = tableDef.GetFields().First(f => f.Name == "FID_1");
 
-  QueryFilter queryFilter = new QueryFilter()
-  {
-    WhereClause = "1 = 1",
-  };
-  using (var rowCursor = featureLayer.Search(queryFilter))
-  {
-    long iMin = -1;
-    long iMax = -1;
-    while (rowCursor.MoveNext())
+    QueryFilter queryFilter = new QueryFilter()
     {
-      using (Row currentRow = rowCursor.Current)
+      WhereClause = "1 = 1",
+    };
+    using (var rowCursor = featureLayer.Search(queryFilter))
+    {
+      long iMin = -1;
+      long iMax = -1;
+      while (rowCursor.MoveNext())
       {
-        var iVal = Convert.ToInt64(currentRow[fieldName]);
-        if ((iMin > iVal) || (iMin == -1))
-          iMin = iVal;
-        if ((iMax < iVal) || (iMax == -1))
-          iMax = iVal;
+        using (Row currentRow = rowCursor.Current)
+        {
+          var iVal = Convert.ToInt64(currentRow[fieldName]);
+          if ((iMin > iVal) || (iMin == -1))
+          {
+            iMin = iVal;
+          }
+
+          if ((iMax < iVal) || (iMax == -1))
+          {
+            iMax = iVal;
+          }
+        }
       }
+      return new Tuple<string, string>(iMin.ToString(), iMax.ToString());
     }
-    return new Tuple<string, string>(iMin.ToString(), iMax.ToString());
-  }
+  });
 }
 ```
 

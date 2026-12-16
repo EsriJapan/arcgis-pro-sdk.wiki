@@ -4,9 +4,9 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,20 +15,22 @@ Visual Studio:         2026
 
 ### Get the Active Map TOC content type
 ```csharp
-//Get the current active TOC content type for the map view 
+//Get the current active TOC content type for the map view
   var mapTOCContentType = MapView.Active.CurrentMapTOCContent;
 ```
 
 ### Set the Active Map TOC content type
 ```csharp
-//Get the current active TOC content type for the map view 
+//Get the current active TOC content type for the map view
   var mapTOCContentType = (int)MapView.Active.CurrentMapTOCContent;
   //increment to the next tab whatever it is
   mapTOCContentType++;
   //Can we set this type on the TOC?
   if (MapView.Active.CanSetMapTOCContent((MapTOCContentType)mapTOCContentType))
+  {
     //Set it - must be on the UI! - No QueuedTask
     MapView.Active.SetMapTOCContentAsync((MapTOCContentType)mapTOCContentType);
+  }
   else
   {
     mapTOCContentType = (int)MapTOCContentType.DrawingOrder;
@@ -69,7 +71,9 @@ string mapPaneCaption = "USNationalParks";
 //Check if the view can be set to SceneLocal and if it can set it.
   var result = mapView.CanSetViewingMode(MapViewingMode.SceneLocal);
   if (result)
+  {
     mapView.SetViewingModeAsync(MapViewingMode.SceneLocal);
+  }
 ```
 
 ### Enable View Linking
@@ -105,23 +109,27 @@ string mapPaneCaption = "USNationalParks";
 ```csharp
 //Zoom to the selected layers in the TOC
   if (mapView.HasPreviousCamera())
+  {
     mapView.PreviousCameraAsync();
+  }
 ```
 
 ### Go To Next Camera
 ```csharp
 //Zoom to the selected layers in the TOC
   if (mapView.HasNextCamera())
+  {
     mapView.NextCameraAsync();
+  }
 ```
 
 ### Zoom To Full Extent
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Zoom to the map's full extent
     mapView.ZoomToFullExtent();
-  }
+  });
 ```
 
 ### Zoom To Full Extent Async
@@ -132,11 +140,11 @@ string mapPaneCaption = "USNationalParks";
 
 ### Fixed Zoom In
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Zoom in the map view by a fixed amount.
     mapView.ZoomInFixed();
-  }
+  });
 ```
 
 ### Fixed Zoom In Async
@@ -147,11 +155,11 @@ string mapPaneCaption = "USNationalParks";
 
 ### Fixed Zoom Out
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Zoom out in the map view by a fixed amount.
     mapView.ZoomOutFixed();
-  }
+  });
 ```
 
 ### Fixed Zoom Out Async
@@ -170,7 +178,7 @@ envelope = EnvelopeBuilderEx.CreateEnvelope(xMin, yMin, xMax, yMax, spatialRefer
 
 ### Zoom To a Point
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Create a point
     var pt = MapPointBuilderEx.CreateMapPoint(x, y, spatialReference);
@@ -178,24 +186,24 @@ envelope = EnvelopeBuilderEx.CreateEnvelope(xMin, yMin, xMax, yMax, spatialRefer
     var poly = GeometryEngine.Instance.Buffer(pt, buffer_size);
 
     //do we need to project the buffer polygon?
-    if (!MapView.Active.Map.SpatialReference.IsEqual(poly.SpatialReference))
+    if (!mapView.Map.SpatialReference.IsEqual(poly.SpatialReference))
     {
       //project the polygon
-      poly = GeometryEngine.Instance.Project(poly, MapView.Active.Map.SpatialReference);
+      poly = GeometryEngine.Instance.Project(poly, mapView.Map.SpatialReference);
     }
 
     //Zoom - add in a delay for animation effect
     mapView.ZoomTo(poly, new TimeSpan(0, 0, 0, 3));
-  }
+  });
 ```
 
 ### Zoom To Selected Features with a timespan
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Zoom to the map's selected features.
     mapView.ZoomToSelected(TimeSpan.FromSeconds(3));
-  }
+  });
 ```
 
 ### Zoom Async To Selected Features with a timespan
@@ -206,7 +214,7 @@ envelope = EnvelopeBuilderEx.CreateEnvelope(xMin, yMin, xMax, yMax, spatialRefer
 
 ### Zoom To Bookmark by name
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Get the first bookmark with the given name.
     var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
@@ -217,31 +225,33 @@ envelope = EnvelopeBuilderEx.CreateEnvelope(xMin, yMin, xMax, yMax, spatialRefer
 
     //Zoom the view to the bookmark.
     mapView.ZoomTo(bookmark);
-  }
+  });
 ```
 
 ### Zoom Async To Bookmark by name
 ```csharp
-// Note: Needs QueuedTask to run
-  //Get the first bookmark with the given name.
-  var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
-  if (bookmark == null)
+await QueuedTask.Run(() =>
   {
-    // Manage the error - bookmark not found
-  }
+    //Get the first bookmark with the given name.
+    var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
+    if (bookmark == null)
+    {
+      // Manage the error - bookmark not found
+    }
 
-  //Zoom the view to the bookmark.
-  mapView.ZoomToAsync(bookmark, TimeSpan.FromSeconds(2));
+    //Zoom the view to the bookmark.
+    mapView.ZoomToAsync(bookmark, TimeSpan.FromSeconds(2));
+  });
 ```
 
 ### Zoom To Visible Layers
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Zoom to all visible layers in the map.
     var visibleLayers = mapView.Map.Layers.Where(l => l.IsVisible);
     mapView.ZoomTo(visibleLayers);
-  }
+  });
 ```
 
 ### Zoom To Selected Layers
@@ -268,12 +278,12 @@ using var rowCursor = featureLayer.Search();
 
 ### Pan To an Extent
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Pan the view to a given extent.
     envelope = EnvelopeBuilderEx.CreateEnvelope(xMin, yMin, xMax, yMax, spatialReference);
     mapView.PanTo(envelope);
-  }
+  });
 ```
 
 ### Pan Async To an Extent
@@ -287,11 +297,11 @@ using var rowCursor = featureLayer.Search();
 
 ### Pan To Selected Features
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Pan to the map's selected features.
     mapView.PanToSelected();
-  }
+  });
 ```
 
 ### Pan AsyncTo Selected Features
@@ -302,7 +312,7 @@ using var rowCursor = featureLayer.Search();
 
 ### Pan To Bookmark
 ```csharp
-//Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Get the first bookmark with the given name.
     var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
@@ -313,7 +323,7 @@ using var rowCursor = featureLayer.Search();
 
     //Pan the view to the bookmark.
     mapView.PanTo(bookmark);
-  }
+  });
 ```
 
 ### Pan To Bookmark Async
@@ -331,12 +341,12 @@ using var rowCursor = featureLayer.Search();
 
 ### Pan To Visible Layers
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Pan to all visible layers in the map.
     var visibleLayers = mapView.Map.Layers.Where(l => l.IsVisible);
     mapView.PanTo(visibleLayers);
-  }
+  });
 ```
 
 ### Pan To Selected Layers Asynchronous
@@ -358,13 +368,13 @@ using var rowCursor = featureLayer.Search();
 
 ### Expand Extent
 ```csharp
-//Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Expand the current extent by the given ratio.
     var extent = mapView.Extent;
     var newExtent = GeometryEngine.Instance.Expand(extent, dx, dy, true);
     mapView.ZoomTo(newExtent);
-  }
+  });
 ```
 
 ## Maps
@@ -378,29 +388,29 @@ using var rowCursor = featureLayer.Search();
 
 ### Clear all selection in an Active map
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
-    MapView.Active.Map?.SetSelection(null);
-  }
+    mapView.Map?.SetSelection(null);
+  });
 ```
 
 ### Calculate Selection tolerance in map units
 ```csharp
 //Selection tolerance for the map in pixels
   var selectionTolerance = SelectionEnvironment.SelectionTolerance;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Get the map center
-    var mapExtent = MapView.Active.Map.GetDefaultExtent();
+    var mapExtent = mapView.Map.GetDefaultExtent();
     var mapPoint = mapExtent.Center;
     //Map center as screen point
-    var screenPoint = MapView.Active.MapToScreen(mapPoint);
+    var screenPoint = mapView.MapToScreen(mapPoint);
     //Add selection tolerance pixels to get a "radius".
     var radiusScreenPoint = new System.Windows.Point(screenPoint.X + selectionTolerance, screenPoint.Y);
-    var radiusMapPoint = MapView.Active.ScreenToMap(radiusScreenPoint);
+    var radiusMapPoint = mapView.ScreenToMap(radiusScreenPoint);
     //Calculate the selection tolerance distance in map units.
     var searchRadius = GeometryEngine.Instance.Distance(mapPoint, radiusMapPoint);
-  }
+  });
 ```
 
 ### MapView Overlay Control
@@ -417,15 +427,15 @@ using var rowCursor = featureLayer.Search();
     Height = 25,
     Visibility = System.Windows.Visibility.Visible
   };
-  //Create a MapViewOverlayControl. 
+  //Create a MapViewOverlayControl.
   var mapViewOverlayControl = new MapViewOverlayControl(progressBarControl, true, true, true, OverlayControlRelativePosition.BottomCenter, .5, .8);
   //Add to the active map
   MapView.Active.AddOverlayControl(mapViewOverlayControl);
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Wait 3 seconds to remove the progress bar from the map.
     Thread.Sleep(3000);
-  }
+  });
   //Remove from active map
   MapView.Active.RemoveOverlayControl(mapViewOverlayControl);
 ```
@@ -441,14 +451,14 @@ using var rowCursor = featureLayer.Search();
 
 ### Flash selected features
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Get the selected features from the map and filter out the standalone table selection.
     var selectedFeatures = mapView.Map.GetSelection();
 
     //Flash the collection of features.
     mapView.FlashFeature(selectedFeatures);
-  }
+  });
 ```
 
 ### Check if layer is visible in the current map view
@@ -484,17 +494,19 @@ if (layer == null)
 
   // execute the command
   if (command.CanExecute(null))
+  {
     command.Execute(null);
+  }
 ```
 
 ### Clear selection for a specific layer
 ```csharp
 if (featureLayer != null)
   {
-    // Note: Needs QueuedTask to run
+    await QueuedTask.Run(() =>
     {
       featureLayer.ClearSelection();
-    }
+    });
   }
 ```
 
@@ -525,9 +537,13 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
 ```csharp
 // change zoom level
   if (tableView.ZoomLevel > zoomLevel)
+  {
     tableView.SetZoomLevel(zoomLevel);
+  }
   else
+  {
     tableView.SetZoomLevel(zoomLevel * 2);
+  }
 ```
 
 ### Toggle Field Alias
@@ -537,7 +553,9 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
 
   // OR toggle it
   if (tableView.CanToggleFieldAlias)
+  {
     tableView.ToggleFieldAlias();
+  }
 ```
 
 ### Toggle Subtype Descriptions
@@ -547,7 +565,9 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
 
   // OR toggle it
   if (tableView.CanToggleSubtypeDomainDescriptions)
+  {
     tableView.ToggleSubtypeDomainDescriptionsAsync();
+  }
 ```
 
 ### Get the active row
@@ -579,11 +599,11 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
   // increase
   int newIndex = rowIndex + 10;
   // get the objectID
-  long newOID = tableView.GetObjectIdAsync(newIndex).Result;
+  long newOID = await tableView.GetObjectIdAsync(newIndex);
 
   // get the rowIndex for a specific objectID
   //   2nd parameter indicates if the search only occurs for the pages loaded
-  //   if pass false, then in the worst case, a full table scan will occur to 
+  //   if pass false, then in the worst case, a full table scan will occur to
   //    find the objectID.
   long OID = 100;
   var idx = tableView.GetRowIndexAsync(OID, true);
@@ -591,18 +611,18 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
 
 ### Get selected rows or row indexes
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
-    // get the set of selected objectIDs 
+    // get the set of selected objectIDs
     var selOids = tableView.GetSelectedObjectIds();
     // get the set of selected row indexes
     var selRows = tableView.GetSelectedRowIndexes();
-  }
+  });
 ```
 
 ### Change selected rows
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // set of selected OIDS
     var newoids = new List<long>();
@@ -614,59 +634,75 @@ mapMember = MapView.Active.Map.GetLayersAsFlattenedList().OfType<MapMember>().Fi
     var newRows = new List<long>(selRows);
     newRows.AddRange([21, 35]);
     tableView.Select(newRows, false);
-  }
+  });
 ```
 
 ### Select all rows
 ```csharp
 if (tableView.CanSelectAll)
+  {
     tableView.SelectAll();
+  }
 ```
 
 ### Toggle, Switch, Clear Selection
 ```csharp
 // toggle the active rows selection
   if (tableView.CanToggleRowSelection)
+  {
     tableView.ToggleRowSelection();
+  }
 
   // switch the selection
   if (tableView.CanSwitchSelection)
+  {
     tableView.SwitchSelection();
+  }
 
   // clear the selection
   if (tableView.CanClearSelection)
+  {
     tableView.ClearSelection();
+  }
 ```
 
 ### Zoom or Pan To Selected Rows
 ```csharp
 if (tableView.CanZoomToSelected)
+  {
     tableView.ZoomToSelected();
+  }
 
   if (tableView.CanPanToSelected)
+  {
     tableView.PanToSelected();
+  }
 ```
 
 ### Delete Selected Rows
 ```csharp
 if (tableView.CanDeleteSelected)
+  {
     tableView.DeleteSelected();
+  }
 ```
 
 ### Get highlighted row indexes
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     IReadOnlyList<long> highlightedOIDs = null;
     if (tableView.CanGetHighlightedObjectIds)
-      // get the set of selected objectIDs 
+    {
+      // get the set of selected objectIDs
       highlightedOIDs = tableView.GetHighlightedObjectIds();
-  }
+    }
+  });
 ```
 
 ### Change highlighted rows
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // get list of current selected objectIDs
     IReadOnlyList<long> selectedObjectIds = tableView.GetSelectedObjectIds();
@@ -681,38 +717,52 @@ if (tableView.CanDeleteSelected)
 
     // highlight
     if (tableView.CanHighlight)
+    {
       tableView.Highlight(idsToHighlight, true);
-  }
+    }
+  });
 ```
 
 ### Toggle, Switch, Clear Highlights
 ```csharp
 // toggle the active rows selection
   if (tableView.CanToggleRowHighlight)
+  {
     tableView.ToggleRowHighlight();
+  }
 
   // switch highlighted rows
   if (tableView.CanSwitchHighlight)
+  {
     tableView.SwitchHighlight();
+  }
 
   // clear the highlights
   if (tableView.CanClearHighlighted)
+  {
     tableView.ClearHighlighted();
+  }
 ```
 
 ### Zoom or Pan To Highlighted Rows
 ```csharp
 if (tableView.CanZoomToHighlighted)
+  {
     tableView.ZoomToHighlighted();
+  }
 
   if (tableView.CanPanToHighlighted)
+  {
     tableView.PanToHighlighted();
+  }
 ```
 
 ### Delete Highlighted Rows
 ```csharp
 if (tableView.CanDeleteHighlighted)
+  {
     tableView.DeleteHighlighted();
+  }
 ```
 
 ### Field Access
@@ -768,7 +818,9 @@ if (tableView.CanResetFieldOrder)
 
   // show all fields
   if (tableView.CanShowAllFields)
+  {
     tableView.ShowAllFields();
+  }
 
   // hide only "CITY_FIPS", "STATE_FIPS"
   if (tableView.CanShowAllFields)
@@ -783,7 +835,9 @@ if (tableView.CanResetFieldOrder)
 
   // hide selected fields
   if (tableView.CanHideSelectedFields)
+  {
     tableView.HideSelectedFields();
+  }
 ```
 
 ### Freeze Fields
@@ -792,7 +846,7 @@ if (tableView.CanResetFieldOrder)
   var frozenfields = tableView.GetFrozenFields();
 
   // unfreeze all fields
-  tableView.ClearAllFrozenFieldsAsync();
+  await tableView.ClearAllFrozenFieldsAsync();
 
   // freeze a set of fields
   tableView.SetFrozenFieldsAsync(["CITY_FIPS", "STATE_FIPS"]);
@@ -802,11 +856,15 @@ if (tableView.CanResetFieldOrder)
 ```csharp
 // sort the active field descending
   if (tableView.CanSortDescending)
+  {
     tableView.SortDescending();
+  }
 
   // sort the active field ascending
   if (tableView.CanSortAscending)
+  {
     tableView.SortAscending();
+  }
 
   // perform a custom sort programmatically
   if (tableView.CanCustomSort)
@@ -822,32 +880,42 @@ if (tableView.CanResetFieldOrder)
 
   // perform a custom sort via the UI
   if (tableView.CanCustomSort)
+  {
     tableView.CustomSort();
+  }
 ```
 
 ### Find and Replace
 ```csharp
 // launch the find UI
   if (tableView.CanFind)
+  {
     tableView.Find();
+  }
 
   // or launch the find and replace UI
   if (tableView.CanFindAndReplace)
+  {
     tableView.FindAndReplace();
+  }
 ```
 
 ### GoTo TableView
 ```csharp
 // launch the GoTo UI
   if (tableView.CanGoTo)
+  {
     tableView.GoTo();
+  }
 ```
 
 ### Refresh
 ```csharp
 // refresh
   if (tableView.CanRefresh)
+  {
     tableView.Refresh();
+  }
 ```
 
 ### Change table View caption
@@ -856,13 +924,17 @@ if (tableView.CanResetFieldOrder)
   var tablePanes = FrameworkApplication.Panes.OfType<ITablePane>();
   var tablePane = tablePanes.FirstOrDefault(p => p is ITablePaneEx { Caption: "oldCaption" });
   if (tablePane is ITablePaneEx tablePaneEx)
+  {
     tablePaneEx.Caption = "newCaption";
+  }
 
   // find all the external table panes (table panes hosting external data)
   var externalPanes = FrameworkApplication.Panes.OfType<IExternalTablePane>();
   var externalTablePane = externalPanes.FirstOrDefault(p => p.Caption == "oldCaption");
   if (externalTablePane != null)
+  {
     externalTablePane.Caption = "newCaption";
+  }
 ```
 
 ### Get TableView from table pane
@@ -871,7 +943,9 @@ if (tableView.CanResetFieldOrder)
   var tablePanes = FrameworkApplication.Panes.OfType<ITablePane>();
   var tablePane = tablePanes.FirstOrDefault(p => p is ITablePaneEx { Caption: "caption" });
   if (tablePane is ITablePaneEx tablePaneEx)
+  {
     tableView = tablePaneEx.TableView;
+  }
 
   // if it's not found, maybe it's an external table pane
   if (tableView == null)
@@ -880,7 +954,9 @@ if (tableView.CanResetFieldOrder)
     var externalPanes = FrameworkApplication.Panes.OfType<IExternalTablePane>();
     var externalTablePane = externalPanes.FirstOrDefault(p => p.Caption == "caption");
     if (externalTablePane != null)
+    {
       tableView = externalTablePane.TableView;
+    }
   }
 ```
 
@@ -888,10 +964,10 @@ if (tableView.CanResetFieldOrder)
 
 ### Mask feature
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Get the layer to be masked
-    var lineLyrToBeMasked = MapView.Active.Map.Layers.FirstOrDefault(lyr => lyr.Name == "TestLine") as FeatureLayer;
+    var lineLyrToBeMasked = mapView.Map.Layers.FirstOrDefault(lyr => lyr.Name == "TestLine") as FeatureLayer;
     //Get the layer's definition
     var lyrDefn = lineLyrToBeMasked.GetDefinition();
     //Create an array of Masking layers (polygon only)
@@ -899,23 +975,23 @@ if (tableView.CanResetFieldOrder)
     lyrDefn.LayerMasks = ["CIMPATH=map3/testpoly.xml"];
     //Re-set the Masked layer's definition
     lineLyrToBeMasked.SetDefinition(lyrDefn);
-  }
+  });
 ```
 
 ## Bookmarks
 
 ### Create a new bookmark using the active map view
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Adding a new bookmark using the active view.
     mapView.Map.AddBookmark(mapView, bookmarkName);
-  }
+  });
 ```
 
 ### Add New Bookmark from CIMBookmark
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Set properties for Camera
     CIMViewCamera cimCamera = new()
@@ -934,7 +1010,7 @@ if (tableView.CanResetFieldOrder)
 
     //Add a new bookmark for the active map.
     mapView.Map.AddBookmark(cimBookmark);
-  }
+  });
 ```
 
 ### Get the collection of bookmarks for the project
@@ -946,17 +1022,17 @@ if (tableView.CanResetFieldOrder)
 
 ### Get Map Bookmarks
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Return the collection of bookmarks for the map.
     var result = mapView.Map.GetBookmarks();
     // Use the bookmarks (if any)
-  }
+  });
 ```
 
 ### Move Bookmark to the Top
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     var map = mapView.Map;
     //Find the first bookmark with the name
@@ -968,7 +1044,7 @@ if (tableView.CanResetFieldOrder)
 
     //Move the bookmark to the top of the list
     map.MoveBookmark(bookmark, 0);
-  }
+  });
 ```
 
 ### Rename Bookmark
@@ -979,7 +1055,7 @@ oldBookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkN
 
 ### Remove bookmark with a given name
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Find the first bookmark with the name
     var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
@@ -990,7 +1066,7 @@ oldBookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkN
 
     //Remove the bookmark
     mapView.Map.RemoveBookmark(bookmark);
-  }
+  });
 ```
 
 ### Change the thumbnail for a bookmark
@@ -1002,16 +1078,16 @@ oldBookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkN
 
 ### Update Bookmark
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Update the bookmark using the active map view.
     oldBookmark.Update(mapView);
-  }
+  });
 ```
 
 ### Update Extent for a Bookmark
 ```csharp
-// Note : Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     //Get the bookmark's definition
     var bookmarkDef = oldBookmark.GetDefinition();
@@ -1024,7 +1100,7 @@ oldBookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkN
 
     //Set the bookmark definition
     oldBookmark.SetDefinition(bookmarkDef);
-  }
+  });
 ```
 
 ## Time
@@ -1049,7 +1125,9 @@ MapView.Active.Time.Start = null;
 var animation = mapView.Map.Animation;
   var duration = animation.Duration;
   if (duration == TimeSpan.Zero)
+  {
     return;
+  }
 
   var factor = length.TotalSeconds / duration.TotalSeconds;
   animation.ScaleDuration(factor);
@@ -1079,7 +1157,7 @@ var animation = mapView.Map.Animation;
 ### Interpolate Camera
 ```csharp
 //Return the collection representing the camera for each frame in animation.
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var animation = mapView.Map.Animation;
 
@@ -1091,17 +1169,20 @@ var animation = mapView.Map.Animation;
       var time = TimeSpan.FromTicks(i * ticksPerFrame);
       //Because of rounding for ticks the last calculated time may be greater than the duration.
       if (time > animation.Duration)
+      {
         time = animation.Duration;
+      }
+
       cameras.Add(mapView.Animation.GetCameraAtTime(time));
     }
     // Use cameras
-  }
+  });
 ```
 
 ### Interpolate Time
 ```csharp
 //Return the collection representing the map time for each frame in animation.
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var animation = mapView.Map.Animation;
 
@@ -1113,17 +1194,20 @@ var animation = mapView.Map.Animation;
       var time = TimeSpan.FromTicks(i * ticksPerFrame);
       //Because of rounding for ticks the last calculated time may be greater than the duration.
       if (time > animation.Duration)
+      {
         time = animation.Duration;
+      }
+
       timeRanges.Add(mapView.Animation.GetCurrentTimeAtTime(time));
     }
     // Use timeRanges;
-  }
+  });
 ```
 
 ### Interpolate Range
 ```csharp
 //Return the collection representing the map time for each frame in animation.
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var animation = mapView.Map.Animation;
 
@@ -1135,11 +1219,14 @@ var animation = mapView.Map.Animation;
       var time = TimeSpan.FromTicks(i * ticksPerFrame);
       //Because of rounding for ticks the last calculated time may be greeting than the duration.
       if (time > animation.Duration)
+      {
         time = animation.Duration;
+      }
+
       ranges.Add(mapView.Animation.GetCurrentRangeAtTime(time));
     }
     // Use ranges
-  }
+  });
 ```
 
 ### Create Camera Keyframe
@@ -1180,18 +1267,20 @@ var animation = mapView.Map.Animation;
   IDisposable _graphic = null;
 
   // add point graphic to the overlay at the center of the mapView
-  // Note: Needs QueuedTask to run
-  _graphic = mapView.AddOverlay(point,
+  await QueuedTask.Run(() =>
+  {
+    _graphic = mapView.AddOverlay(point,
       SymbolFactory.Instance.ConstructPointSymbol(
               ColorFactory.Instance.RedRGB, 30.0, SimpleMarkerStyle.Star).MakeSymbolReference());
+  });
 
   // update the overlay with new point graphic symbol
   MessageBox.Show("Now to update the overlay...");
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     mapView.UpdateOverlay(_graphic, point, SymbolFactory.Instance.ConstructPointSymbol(
                                   ColorFactory.Instance.BlueRGB, 20.0, SimpleMarkerStyle.Circle).MakeSymbolReference());
-  }
+  });
 
   // clear the overlay display by disposing of the graphic
   MessageBox.Show("Now to clear the overlay...");
@@ -1225,7 +1314,7 @@ IDisposable _graphic = null;
   //define the text graphic
   var textGraphic = new CIMTextGraphic();
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create a simple text symbol
     textSymbol = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.BlackRGB, 8.5, "Corbel", "Regular");
@@ -1236,8 +1325,8 @@ IDisposable _graphic = null;
     //Sets symbol to use to draw the text graphic
     textGraphic.Symbol = textSymbol.MakeSymbolReference();
     //Draw the overlay text graphic
-    _graphic = MapView.Active.AddOverlay(textGraphic);
-  }
+    _graphic = mapView.AddOverlay(textGraphic);
+  });
 ```
 
 ## Mapping Options
@@ -1246,7 +1335,7 @@ IDisposable _graphic = null;
 ```csharp
 var options = ApplicationOptions.SelectionOptions;
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var defaultColor = options.DefaultSelectionColor;
 
@@ -1258,7 +1347,9 @@ var options = ApplicationOptions.SelectionOptions;
     var isHatched = options.IsSelectionFillHatched;
     options.SetSelectionFillColor(ColorFactory.Instance.CreateRGBColor(100, 100, 0));
     if (!isHatched)
+    {
       options.SetSelectionFillIsHatched(true);
+    }
 
     var showSelectionChip = options.ShowSelectionChip;
     options.SetShowSelectionChip(!showSelectionChip);
@@ -1273,7 +1364,7 @@ var options = ApplicationOptions.SelectionOptions;
     var tol = options.SelectionTolerance;
     options.SetSelectionTolerance(2 * defaultTol);
 
-    // extension methods available 
+    // extension methods available
     var selMethod = options.SelectionMethod;
     options.SetSelectionMethod(SelectionMethod.Contains);
 
@@ -1282,7 +1373,7 @@ var options = ApplicationOptions.SelectionOptions;
 
     // note that the following SelectionCombinationMethod is not supported
     //options.SetCombinationMethod(SelectionCombinationMethod.XOR);
-  }
+  });
 ```
 
 ### Get/Set Table Options
@@ -1301,12 +1392,16 @@ var options = ApplicationOptions.TableOptions;
   var defaultFontTName = options.DefaultFontName;
   var fontName = options.FontName;
   if (options.IsValidFontName("Arial"))
+  {
     options.FontName = "Arial";
+  }
 
   var defaultFontSize = options.DefaultFontSize;
   var fontSize = options.FontSize;
   if (options.IsValidFontSize(10))
+  {
     options.FontSize = 10;
+  }
 
   var heightType = options.ColumnHeaderHeightType;
   options.ColumnHeaderHeightType = TableRowHeightType.Double;
@@ -1316,8 +1411,10 @@ var options = ApplicationOptions.TableOptions;
 
   var defaultColor = options.DefaultHighlightColor;
   var color = options.HighlightColor;
-  // Note: Needs QueuedTask to run
-  options.SetHighlightColor(ColorFactory.Instance.CreateRGBColor(0, 0, 255));
+  await QueuedTask.Run(() =>
+  {
+    options.SetHighlightColor(ColorFactory.Instance.CreateRGBColor(0, 0, 255));
+  });
 ```
 
 ## Popups
@@ -1340,7 +1437,10 @@ mapView.ShowPopup(mapMember, objectID);
 
 ### Show a pop-up for a feature using pop-up window properties
 ```csharp
-if (mapView == null) return;
+if (mapView == null)
+  {
+    return;
+  }
   // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
@@ -1355,7 +1455,10 @@ if (mapView == null) return;
 
 ### Show a custom pop-up using pop-up window properties
 ```csharp
-if (mapView == null) return;
+if (mapView == null)
+  {
+    return;
+  }
 
   //Create custom popup content
   List<PopupContent> popups =
@@ -1398,7 +1501,10 @@ if (mapView == null) return;
 public static void ShowDynamicPopup(MapMember mapMember, List<long> objectIDs)
 {
   MapView mapView = MapView.Active;
-  if (mapView == null) return;
+  if (mapView == null)
+  {
+    return;
+  }
   //Create popup whose content is created the first time the item is requested.
   var popups = new List<PopupContent>();
   foreach (var id in objectIDs)
@@ -1443,7 +1549,10 @@ internal class SketchTool_WithSymbol : MapTool
     {
       //Set the Sketch Symbol if it hasn't already been set.
       if (SketchSymbol != null)
+      {
         return;
+      }
+
       var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.CreateRGBColor(24, 69, 59),
                           SimpleFillStyle.Solid,
                         SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 1.0, SimpleLineStyle.Dash));
@@ -1460,15 +1569,21 @@ internal class GetMapCoordinates : MapTool
   protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
   {
     if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
+    {
       e.Handled = true; //Handle the event args to get the call to the corresponding async method
+    }
   }
 
   protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
   {
+    var mapView = MapView.Active;
+    if (mapView == null)
+      return Task.FromResult(0);
+
     return QueuedTask.Run(() =>
     {
       //Convert the clicked point in client coordinates to the corresponding map coordinates.
-      var mapPoint = MapView.Active.ClientToMap(e.ClientPoint);
+      var mapPoint = mapView.ClientToMap(e.ClientPoint);
       ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(string.Format("X: {0} Y: {1} Z: {2}",
                   mapPoint.X, mapPoint.Y, mapPoint.Z), "Map Coordinates");
     });
@@ -1491,13 +1606,13 @@ internal class CustomIdentify : MapTool
 
   protected override Task<bool> OnSketchCompleteAsync(ArcGIS.Core.Geometry.Geometry geometry)
   {
+    var mapView = MapView.Active;
+    if (mapView == null)
+      return Task.FromResult(true);
+
     return QueuedTask.Run(() =>
     {
-      var mapView = MapView.Active;
-      if (mapView == null)
-        return true;
-
-      //Get all the features that intersect the sketch geometry and flash them in the view. 
+      //Get all the features that intersect the sketch geometry and flash them in the view.
       var results = mapView.GetFeatures(geometry);
       mapView.FlashFeature(results);
 
@@ -1535,7 +1650,7 @@ internal class CustomMapTool : MapTool
 ```csharp
 // Using the Visual Studio SDK templates, add a MapTool and an EmbeddableControl
 // The EmbeddableControl is registered in the "esri_embeddableControls" category in the config.daml file
-// 
+//
 //  <categories>
 //    <updateCategory refID = "esri_embeddableControls" >
 //      <insertComponent id="mapTool_EmbeddableControl" className="EmbeddableControl1ViewModel">
@@ -1561,6 +1676,12 @@ internal class MapTool_WithControl : MapTool
     //Get the instance of the ViewModel
     var vm = EmbeddableControl;
     if (vm == null)
+    {
+      return Task.FromResult(0);
+    }
+
+    var mapView = MapView.Active;
+    if (mapView == null)
       return Task.FromResult(0);
 
     // cast vm to your viewModel in order to access your properties
@@ -1568,7 +1689,7 @@ internal class MapTool_WithControl : MapTool
     //Get the map coordinates from the click point and set the property on the ViewMode.
     return QueuedTask.Run(() =>
     {
-      var mapPoint = MapView.Active.ClientToMap(e.ClientPoint);
+      var mapPoint = mapView.ClientToMap(e.ClientPoint);
       string clickText = string.Format("X: {0}, Y: {1}, Z: {2}", mapPoint.X, mapPoint.Y, mapPoint.Z);
     });
   }
@@ -1579,7 +1700,7 @@ internal class MapTool_WithControl : MapTool
 ```csharp
 // Using the Visual Studio SDK templates, add a MapTool and an EmbeddableControl
 // The EmbeddableControl is registered in the "esri_embeddableControls" category in the config.daml file
-// 
+//
 //  <categories>
 //    <updateCategory refID = "esri_embeddableControls" >
 //      <insertComponent id="mapTool_EmbeddableControl" className="EmbeddableControl1ViewModel">
@@ -1606,6 +1727,12 @@ internal class MapTool_WithOverlayControl : MapTool
     //Get the instance of the ViewModel
     var vm = OverlayEmbeddableControl;
     if (vm == null)
+    {
+      return Task.FromResult(0);
+    }
+
+    var mapView = MapView.Active;
+    if (mapView == null)
       return Task.FromResult(0);
 
     // cast vm to your viewModel in order to access your properties
@@ -1613,7 +1740,7 @@ internal class MapTool_WithOverlayControl : MapTool
     //Get the map coordinates from the click point and set the property on the ViewMode.
     return QueuedTask.Run(() =>
     {
-      var mapPoint = MapView.Active.ClientToMap(e.ClientPoint);
+      var mapPoint = mapView.ClientToMap(e.ClientPoint);
       string clickText = string.Format("X: {0}, Y: {1}, Z: {2}", mapPoint.X, mapPoint.Y, mapPoint.Z);
     });
   }

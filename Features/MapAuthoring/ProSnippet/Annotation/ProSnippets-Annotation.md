@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Annotation  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -17,7 +17,7 @@ var oid = 1;
 
   // See "Change Annotation Text Graphic" for an alternative if TEXTSTRING is missing from the schema
 
-  // Note: QueuedTask is required to access the Inspector
+  await QueuedTask.Run(() =>
   {
     // use the inspector methodology
     var insp = new Inspector();
@@ -42,13 +42,13 @@ var oid = 1;
 
       op.Execute();
     }
-  }
+  });
 ```
 
 ### Rotate or Move the Annotation
 ```csharp
 var oid = 1; //ObjectID of the annotation feature to modify
-               // Note: QueuedTask is required to access the AnnotationFeature
+  await QueuedTask.Run(() =>
   {
     //Don't use 'Shape'....Shape is the bounding box of the annotation text. This is NOT what you want...
     //
@@ -87,12 +87,12 @@ var oid = 1; //ObjectID of the annotation feature to modify
         op.Execute();
       }
     }
-  }
+  });
 ```
 
 ### Get the Annotation Text Graphic
 ```csharp
-// Note: QueuedTask is required to access the AnnotationFeature
+await QueuedTask.Run(() =>
   {
     using var table = annotationLayer.GetTable();
     using var rc = table.Search();
@@ -101,15 +101,15 @@ var oid = 1; //ObjectID of the annotation feature to modify
     var graphic = af.GetGraphic();
     var textGraphic = graphic as CIMTextGraphic;
 
-    //Note: 
-    //var outline_geom = af.GetGraphicOutline(); 
+    //Note:
+    //var outline_geom = af.GetGraphicOutline();
     //gets the anno text outline geometry...
-  }
+  });
 ```
 
 ### Get the Outline Geometry for an Annotation
 ```csharp
-// Note: QueuedTask is required to access the AnnotationFeature
+await QueuedTask.Run(() =>
   {
     //get the first annotation feature...
     //...assuming at least one feature gets selected
@@ -120,17 +120,17 @@ var oid = 1; //ObjectID of the annotation feature to modify
     var outline_geom = af.GetGraphicOutline();
     //TODO - use the outline...
 
-    //Note: 
-    //var graphic = annoFeature.GetGraphic(); 
+    //Note:
+    //var graphic = annoFeature.GetGraphic();
     //gets the CIMTextGraphic...
-  }
+  });
 ```
 
 ### Get the Mask Geometry for an Annotation
 ```csharp
-var mv = MapView.Active;
+var mv = mapView;
 
-  // Note: QueuedTask is required to access the AnnotationFeature
+  await QueuedTask.Run(() =>
   {
     //get the first annotation feature...
     //...assuming at least one feature gets selected
@@ -144,7 +144,7 @@ var mv = MapView.Active;
     //mask geometry or "Box". The mask will be in the same SpatRef as the map.
     //The mask will be constructed using the anno class reference scale
     var mask_geom = annotationLayer.GetDrawingOutline(oid, mv, DrawingOutlineType.Exact);
-  }
+  });
 ```
 
 ### Create Annotation Construction Tool
@@ -169,7 +169,9 @@ public class AnnoConstructionTool : MapTool
   protected async override Task<bool> OnSketchCompleteAsync(ArcGIS.Core.Geometry.Geometry geometry)
   {
     if (CurrentTemplate == null || geometry == null)
+    {
       return false;
+    }
 
     // Create an edit operation
     var createOperation = new EditOperation();

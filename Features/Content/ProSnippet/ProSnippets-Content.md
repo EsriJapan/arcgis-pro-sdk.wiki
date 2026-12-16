@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -43,7 +43,9 @@ OpenItemDialog addToProjectDialog = new()
   {
     IEnumerable<Item> selectedItems = addToProjectDialog.Items;
     foreach (Item selectedItem in selectedItems)
+    {
       MapFactory.Instance.CreateMapFromItem(selectedItem);
+    }
   }
 ```
 
@@ -88,7 +90,9 @@ OpenItemDialog addToProjectDialog = new()
   {
     IEnumerable<Item> selectedDialogItems = addToProjectDialog.Items;
     foreach (Item selectedDialogItem in selectedDialogItems)
+    {
       MapFactory.Instance.CreateMapFromItem(selectedDialogItem);
+    }
   }
 ```
 
@@ -126,14 +130,13 @@ OpenItemDialog addToProjectDialog = new()
 
 ### Get Project Items by ProjectItem type
 ```csharp
-// Get all the items that can be accessed from a folder connection. The items immediately 
+// Get all the items that can be accessed from a folder connection. The items immediately
   // contained by a folder, that is, the folder's children, are returned including folders
-  // and individual items that can be used in ArcGIS Pro. This method does not return all 
+  // and individual items that can be used in ArcGIS Pro. This method does not return all
   // items contained by any sub-folder that can be accessed from the folder connection.
   FolderConnectionProjectItem folderConnection = Project.Current.GetItems<FolderConnectionProjectItem>()
                                                       .FirstOrDefault(folder => folder.Name.Equals("Data"));
-  //Note: Needs QueuedTask to run
-  IEnumerable<Item> folderContents = folderConnection.GetItems();
+  IEnumerable<Item> folderContents = await QueuedTask.Run(() => folderConnection.GetItems());
 ```
 
 ## Working with Project Items
@@ -143,8 +146,8 @@ OpenItemDialog addToProjectDialog = new()
 // Add a folder connection to a project
 
   Item folderToAdd = ItemFactory.Instance.Create(@"C:\Data\Oregon\Counties\Streets");
-  // Note: Needs QueuedTask to run
-  bool wasAdded = Project.Current.AddItem(folderToAdd as IProjectItem);
+  var project = Project.Current;
+  bool wasAdded = await QueuedTask.Run(() => project.AddItem(folderToAdd as IProjectItem));
   // use wasAdded;
 ```
 
@@ -152,33 +155,36 @@ OpenItemDialog addToProjectDialog = new()
 ```csharp
 // Add a file geodatabase or a SQLite or enterprise database connection to a project
   Item gdbToAdd = folderToAdd.GetItems().FirstOrDefault(folderItem => folderItem.Name.Equals("CountyData.gdb"));
-  // Note: Needs QueuedTask to run
-  var addedGeodatabase = Project.Current.AddItem(gdbToAdd as IProjectItem);
+  var project = Project.Current;
+  var addedGeodatabase = await QueuedTask.Run(() => project.AddItem(gdbToAdd as IProjectItem));
   // use addedGeodatabase;
 ```
 
 ### Remove FolderConnection From Project
 ```csharp
-// Remove a folder connection from a project; the folder stored on the local disk 
+// Remove a folder connection from a project; the folder stored on the local disk
   // or the network is not deleted
 
-  //Note: Needs QueuedTask to run
+  var project = Project.Current;
+  await QueuedTask.Run(() =>
   {
     bool result = false;
-    FolderConnectionProjectItem folderToRemove = Project.Current.GetItems<FolderConnectionProjectItem>()
+    FolderConnectionProjectItem folderToRemove = project.GetItems<FolderConnectionProjectItem>()
       .FirstOrDefault(folder => folder.Name.Equals("Data"));
     if (folderToRemove != null)
-      result = Project.Current.RemoveItem(folderToRemove as IProjectItem);
+    {
+      result = project.RemoveItem(folderToRemove as IProjectItem);
+    }
     // use result
-  }
+  });
 ```
 
 ### Remove Map From Project
 ```csharp
 // Remove a map from a project; the map is deleted
   IProjectItem mapToRemove = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(map => map.Name.Equals("OldStreetRoutes"));
-  // Note: Needs QueuedTask to run
-  var removedMapProjectItemResult = Project.Current.RemoveItem(mapToRemove);
+  var project = Project.Current;
+  var removedMapProjectItemResult = await QueuedTask.Run(() => project.RemoveItem(mapToRemove));
   // Use removedMapProjectItemResult
 ```
 
@@ -186,18 +192,16 @@ OpenItemDialog addToProjectDialog = new()
 ```csharp
 // Import a mxd
   Item mxdToImport = ItemFactory.Instance.Create(@"C:\Projects\RegionalSurvey\LatestResults.mxd");
-  // Note: Needs QueuedTask to run
-  var addedMxd = Project.Current.AddItem(mxdToImport as IProjectItem);
+  var project = Project.Current;
+  var addedMxd = await QueuedTask.Run(() => project.AddItem(mxdToImport as IProjectItem));
 
   // Add map package
   Item mapPackageToAdd = ItemFactory.Instance.Create(@"c:\Data\Map.mpkx");
-  // Note: Needs QueuedTask to run
-  var addedMapPackage = Project.Current.AddItem(mapPackageToAdd as IProjectItem);
+  var addedMapPackage = await QueuedTask.Run(() => project.AddItem(mapPackageToAdd as IProjectItem));
 
   // Add an exported Pro map
   Item proMapToAdd = ItemFactory.Instance.Create(@"C:\ExportedMaps\Election\Districts.mapx");
-  // Note: Needs QueuedTask to run
-  var addedMapProjectItem = Project.Current.AddItem(proMapToAdd as IProjectItem);
+  var addedMapProjectItem = await QueuedTask.Run(() => project.AddItem(proMapToAdd as IProjectItem));
 ```
 
 ### Create An Item
@@ -272,7 +276,9 @@ var catalogWindow = Project.GetCatalogPane() as ICatalogWindow;
   catContentType++;
 
   if (catContentType > (int)CatalogContentType.Favorites)
+  {
     catContentType = (int)CatalogContentType.Project;
+  }
 
   //Must be on the UI - no QueuedTask!
   catalogWindow.SetContentTypeAsync((CatalogContentType)catContentType);
@@ -311,7 +317,9 @@ var catalogWindow = Project.GetCatalogPane() as ICatalogWindow;
     //advance to the next tab
     portalContentType++;
     if (portalContentType > (int)CatalogSecondaryPortalContentType.LivingAtlas)
+    {
       portalContentType = (int)CatalogSecondaryPortalContentType.UserContent;
+    }
 
     //set the secondary portal content type
     //Must be on the UI - no QueuedTask!
@@ -338,93 +346,99 @@ var openDlg = new OpenItemDialog
     // nothing selected, leave
   }
 
-  // Note: Needs QueuedTask to run
-  // get the item
-  var item = openDlg.Items.First();
-  // see if the item has a dataset
-  if (ItemFactory.Instance.CanGetDataset(item))
+  var mapView = MapView.Active;
+  await QueuedTask.Run(() =>
   {
-    // get it
-    using var ds = ItemFactory.Instance.GetDataset(item);
-    // access some properties
-    var name = ds.GetName();
-    var path = ds.GetPath();
-    // if it's a featureclass
-    if (ds is FeatureClass fc)
+    // get the item
+    var item = openDlg.Items.First();
+    // see if the item has a dataset
+    if (ItemFactory.Instance.CanGetDataset(item))
     {
-      // create a layer 
-      var featureLayerParams = new FeatureLayerCreationParams(fc)
+      // get it
+      using var ds = ItemFactory.Instance.GetDataset(item);
+      // access some properties
+      var name = ds.GetName();
+      var path = ds.GetPath();
+      // if it's a featureclass
+      if (ds is FeatureClass fc)
       {
-        MapMemberIndex = 0
-      };
-      var layer = LayerFactory.Instance.CreateLayer<FeatureLayer>(featureLayerParams, MapView.Active.Map);
+        // create a layer
+        var featureLayerParams = new FeatureLayerCreationParams(fc)
+        {
+          MapMemberIndex = 0
+        };
+        var layer = LayerFactory.Instance.CreateLayer<FeatureLayer>(featureLayerParams, mapView.Map);
 
-      // continue
+        // continue
+      }
     }
-  }
+  });
 ```
 
 ### Geodatabase Content from Catalog selection
 ```csharp
 // subscribe to event
-  ProjectWindowSelectedItemsChangedEvent.Subscribe(args =>
+  ProjectWindowSelectedItemsChangedEvent.Subscribe(async args =>
   {
     if (args.IProjectWindow.SelectionCount > 0)
     {
       // get the first selected item
       var selectedItem = args.IProjectWindow.SelectedItems.First();
+      var mapView = MapView.Active;
 
-      // Note: Needs QueuedTask to run
-      // datasetType
-      var dataType = ItemFactory.Instance.GetDatasetType(selectedItem);
-      // get the dataset Definition
-      if (ItemFactory.Instance.CanGetDefinition(selectedItem))
+      await QueuedTask.Run(() =>
       {
-        using var def = ItemFactory.Instance.GetDefinition(selectedItem);
-        if (def is FeatureClassDefinition fcDef)
+        // datasetType
+        var dataType = ItemFactory.Instance.GetDatasetType(selectedItem);
+        // get the dataset Definition
+        if (ItemFactory.Instance.CanGetDefinition(selectedItem))
         {
-          var oidField = fcDef.GetObjectIDField();
-          var shapeField = fcDef.GetShapeField();
-          var shapeType = fcDef.GetShapeType();
-        }
-        else if (def is ArcGIS.Core.Data.Parcels.ParcelFabricDefinition pfDef)
-        {
-          string ver = pfDef.GetSchemaVersion();
-          bool enabled = pfDef.GetTopologyEnabled();
-        }
-      }
-      // get the dataset
-      if (ItemFactory.Instance.CanGetDataset(selectedItem))
-      {
-        using var ds = ItemFactory.Instance.GetDataset(selectedItem);
-        if (ds is FeatureDataset fds)
-        {
-          // open featureclasses within the feature dataset
-          // var fcPoint = fds.OpenDataset<FeatureClass>("Point");
-          // var fcPolyline = fds.OpenDataset<FeatureClass>("Polyline");
-        }
-        else if (ds is FeatureClass fc)
-        {
-          var name = fc.GetName() + "_copy";
-          // create
-          var featureLayerParams = new FeatureLayerCreationParams(fc)
+          using var def = ItemFactory.Instance.GetDefinition(selectedItem);
+          if (def is FeatureClassDefinition fcDef)
           {
-            Name = name,
-            MapMemberIndex = 0
-          };
-          LayerFactory.Instance.CreateLayer<FeatureLayer>(featureLayerParams, MapView.Active.Map);
-        }
-        else if (ds is Table table)
-        {
-          var name = table.GetName() + "_copy";
-          var tableParams = new StandaloneTableCreationParams(table)
+            var oidField = fcDef.GetObjectIDField();
+            var shapeField = fcDef.GetShapeField();
+            var shapeType = fcDef.GetShapeType();
+          }
+          else if (def is ArcGIS.Core.Data.Parcels.ParcelFabricDefinition pfDef)
           {
-            Name = name
-          };
-          // create
-          StandaloneTableFactory.Instance.CreateStandaloneTable(tableParams, MapView.Active.Map);
+            string ver = pfDef.GetSchemaVersion();
+            bool enabled = pfDef.GetTopologyEnabled();
+          }
         }
-      }
+        // get the dataset
+        if (ItemFactory.Instance.CanGetDataset(selectedItem))
+        {
+          using var ds = ItemFactory.Instance.GetDataset(selectedItem);
+          if (ds is FeatureDataset fds)
+          {
+            // open featureclasses within the feature dataset
+            // var fcPoint = fds.OpenDataset<FeatureClass>("Point");
+            // var fcPolyline = fds.OpenDataset<FeatureClass>("Polyline");
+          }
+          else if (ds is FeatureClass fc)
+          {
+            var name = fc.GetName() + "_copy";
+            // create
+            var featureLayerParams = new FeatureLayerCreationParams(fc)
+            {
+              Name = name,
+              MapMemberIndex = 0
+            };
+            LayerFactory.Instance.CreateLayer<FeatureLayer>(featureLayerParams, mapView.Map);
+          }
+          else if (ds is Table table)
+          {
+            var name = table.GetName() + "_copy";
+            var tableParams = new StandaloneTableCreationParams(table)
+            {
+              Name = name
+            };
+            // create
+            StandaloneTableFactory.Instance.CreateStandaloneTable(tableParams, mapView.Map);
+          }
+        }
+      });
     }
   });
 ```
@@ -457,7 +471,9 @@ gdbPath = "@C:\\myDataFolder\\myData.gdb";
   if (favorite != null)
   {
     if (FavoritesManager.Current.CanAddAsFavorite(itemGDB))
+    {
       FavoritesManager.Current.InsertFavorite(itemGDB, 1, true);
+    }
   }
 ```
 
@@ -481,9 +497,13 @@ var newItemFolder = ItemFactory.Instance.Create(@"d:\data");
   if (favorite != null)
   {
     if (favorite.IsAddedToAllNewProjects)
+    {
       FavoritesManager.Current.ClearIsAddedToAllNewProjects(favorite.Item);
+    }
     else
+    {
       FavoritesManager.Current.SetIsAddedToAllNewProjects(favorite.Item);
+    }
   }
 ```
 
@@ -508,7 +528,7 @@ var favorites = FavoritesManager.Current.GetFavorites();
     else if (item is GDBProjectItem)
     {
     }
-    // else 
+    // else
   }
 ```
 
@@ -516,7 +536,9 @@ var favorites = FavoritesManager.Current.GetFavorites();
 ```csharp
 var favorites = FavoritesManager.Current.GetFavorites();
   foreach (var favorite in favorites)
+  {
     FavoritesManager.Current.RemoveFavorite(favorite.Item);
+  }
 ```
 
 ### FavoritesChangedEvent
@@ -539,8 +561,7 @@ Item gdbItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\regionFive.gdb
 ### Item: Get an item's metadata: GetXML
 ```csharp
 string gdbXMLMetadataXmlAsString = string.Empty;
-  // Note: Needs QueuedTask to run
-  gdbXMLMetadataXmlAsString = gdbMetadataItem.GetXml();
+  gdbXMLMetadataXmlAsString = await QueuedTask.Run(() => gdbMetadataItem.GetXml());
   //check metadata was returned
   if (!string.IsNullOrEmpty(gdbXMLMetadataXmlAsString))
   {
@@ -550,34 +571,35 @@ string gdbXMLMetadataXmlAsString = string.Empty;
 
 ### Item: Set the metadata of an item: SetXML
 ```csharp
-// Note: Needs QueuedTask to run
-  var xmlMetadata = File.ReadAllText(@"E:\Data\Metadata\MetadataForFeatClass.xml");
-  //Will throw InvalidOperationException if the metadata cannot be changed
-  //so check "CanEdit" first
-  if (featureClassMetadataItem.CanEdit())
-    featureClassMetadataItem.SetXml(xmlMetadata);
+var xmlMetadata = File.ReadAllText(@"E:\Data\Metadata\MetadataForFeatClass.xml");
+  await QueuedTask.Run(() =>
+  {
+    //Will throw InvalidOperationException if the metadata cannot be changed
+    //so check "CanEdit" first
+    if (featureClassMetadataItem.CanEdit())
+    {
+      featureClassMetadataItem.SetXml(xmlMetadata);
+    }
+  });
 ```
 
 ### Item: Check the metadata can be edited: CanEdit
 ```csharp
 bool canEdit;
   //Call CanEdit before calling SetXml
-  // Note: Needs QueuedTask to run
-  canEdit = metadataItemToCheck.CanEdit();
+  canEdit = await QueuedTask.Run(() => metadataItemToCheck.CanEdit());
 ```
 
 ### Item: Updates metadata with the current properties of the item: Synchronize
 ```csharp
 string syncedMetadataXml = string.Empty;
-  // Note: Needs QueuedTask to run
-  syncedMetadataXml = metadataItemToSync.Synchronize();
+  syncedMetadataXml = await QueuedTask.Run(() => metadataItemToSync.Synchronize());
 ```
 
 ### Item: Copy metadata from the source item's metadata: CopyMetadataFromItem
 ```csharp
 Item featureClassItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\regionFive.gdb\SourceFeatureClass");
-  // Note: Needs QueuedTask to run
-  metadataCopyFrom.CopyMetadataFromItem(featureClassItem);
+  await QueuedTask.Run(() => metadataCopyFrom.CopyMetadataFromItem(featureClassItem));
 ```
 
 ### Item: Delete certain content from the metadata of the current item: DeleteMetadataContent
@@ -590,23 +612,26 @@ Item featureClassWithMetadataItem = ItemFactory.Instance.Create(@"C:\projectBeta
 ### Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata
 ```csharp
 // the input path can be the path to an item with metadata, or a URI to an XML file
-  // Note: Needs QueuedTask to run
-  metadataItemImport.ImportMetadata(@"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCurrentMetadataStyle);
+  await QueuedTask.Run(() => metadataItemImport.ImportMetadata(
+    @"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCurrentMetadataStyle));
 ```
 
 ### Item: Updates metadata with the imported metadata: ImportMetadata
 ```csharp
 // the input path can be the path to an item with metadata, or a URI to an XML file
-  // Note: Needs QueuedTask to run
-  metadataItemImport.ImportMetadata(@"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCustomizedStyleSheet, @"E:\StyleSheets\Import\MyImportStyleSheet.xslt");
+  await QueuedTask.Run(() => metadataItemImport.ImportMetadata(
+    @"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCustomizedStyleSheet,
+    @"E:\StyleSheets\Import\MyImportStyleSheet.xslt"));
 ```
 
 ### Item: export the metadata of the currently selected item: ExportMetadata
 ```csharp
-// Note: Needs QueuedTask to run
-  metadataItemExport.ExportMetadata(@"E:\Temp\OutputXML.xml", MDImportExportOption.esriCustomizedStyleSheet, MDExportRemovalOption.esriExportExactCopy, @"E:\StyleSheets\Export\MyExportStyleSheet.xslt");
-  // Or export using the current metadata style
-  metadataItemExport.ExportMetadata(@"E:\Temp\OutputXML.xml", MDImportExportOption.esriCurrentMetadataStyle, MDExportRemovalOption.esriExportExactCopy);
+await QueuedTask.Run(() =>
+  {
+    metadataItemExport.ExportMetadata(@"E:\Temp\OutputXML.xml", MDImportExportOption.esriCustomizedStyleSheet, MDExportRemovalOption.esriExportExactCopy, @"E:\StyleSheets\Export\MyExportStyleSheet.xslt");
+    // Or export using the current metadata style
+    metadataItemExport.ExportMetadata(@"E:\Temp\OutputXML.xml", MDImportExportOption.esriCurrentMetadataStyle, MDExportRemovalOption.esriExportExactCopy);
+  });
 ```
 
 ### Item: Save the metadata of the current item as XML: SaveMetadataAsXML
@@ -616,21 +641,20 @@ metadataItemToSaveAsXML.SaveMetadataAsXML(@"E:\Temp\OutputXML.xml", MDSaveAsXMLO
 
 ### Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML
 ```csharp
-// Note: Needs QueuedTask to run
-  metadataItemToSaveAsHTML.SaveMetadataAsHTML(@"E:\Temp\OutputHTML.htm", MDSaveAsHTMLOption.esriCurrentMetadataStyle);
+await QueuedTask.Run(() => metadataItemToSaveAsHTML.SaveMetadataAsHTML(
+    @"E:\Temp\OutputHTML.html", MDSaveAsHTMLOption.esriCurrentMetadataStyle));
 ```
 
 ### Item: Save the metadata of the current item using customized XSLT: SaveMetadataAsUsingCustomXSLT
 ```csharp
-// Note: Needs QueuedTask to run
-  metadataItemToSaveAsUsingCustomXSLT.SaveMetadataAsUsingCustomXSLT(@"E:\Data\Metadata\CustomXSLT.xsl", @"E:\Temp\OutputXMLCustom.xml");
+await QueuedTask.Run(() => metadataItemToSaveAsUsingCustomXSLT.SaveMetadataAsUsingCustomXSLT(
+    @"E:\Data\Metadata\CustomXSLT.xsl", @"E:\Temp\OutputXMLCustom.xml"));
 ```
 
 ### Item: Upgrade the metadata of the current item: UpgradeMetadata
 ```csharp
 var fgdcItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\testData.gdb");
-  // Note: Needs QueuedTask to run
-  fgdcItem.UpgradeMetadata(MDUpgradeOption.esriUpgradeFgdcCsdgm);
+  await QueuedTask.Run(() => fgdcItem.UpgradeMetadata(MDUpgradeOption.esriUpgradeFgdcCsdgm));
 ```
 
 ## Portal Projects
@@ -668,12 +692,12 @@ projectPath = @"https://<userName>.<domain>.com/portal/sharing/rest/content/item
       var activePortal = ArcGISPortalManager.Current.GetActivePortal();
       //Compare to see if the active Portal is the same as the portal of the project
       bool isSamePortal = activePortal != null && activePortal.PortalUri.ToString() == portalUrlOfProjectToOpen;
-      if (!isSamePortal) //not the same. 
+      if (!isSamePortal) //not the same.
       {
         //Set new active portal to be the portal of the project
         //Find the portal to sign in with using its Uri...
         var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(portalUrlOfProjectToOpen, UriKind.Absolute));
-        // Note: Needs QueuedTask to run
+        bool returnAfterSignIn = await QueuedTask.Run(() =>
         {
           if (!projectPortal.IsSignedOn())
           {
@@ -683,12 +707,15 @@ projectPath = @"https://<userName>.<domain>.com/portal/sharing/rest/content/item
             {
               //Set this portal as my active portal
               ArcGISPortalManager.Current.SetActivePortal(projectPortal);
-              return;
+              return true;
             }
           }
           //Set this portal as my active portal
           ArcGISPortalManager.Current.SetActivePortal(projectPortal);
-        }
+          return false;
+        });
+        if (returnAfterSignIn)
+          return;
         //Now try opening the project again
         if (Project.CanOpen(projectPath, out docVer))
         {
@@ -704,7 +731,7 @@ projectPath = @"https://<userName>.<domain>.com/portal/sharing/rest/content/item
         System.Diagnostics.Debug.WriteLine("The project cannot be opened.");
       }
     }
-    else //Project is on disk and cannot be opened. 
+    else //Project is on disk and cannot be opened.
     {
       System.Diagnostics.Debug.WriteLine("The project cannot be opened.");
     }
@@ -781,7 +808,10 @@ BrowseProjectFilter portalAndLocalProjectsFilter = new();
   //Check if the user clicked OK and selected an item
   bool? ok = openDlg.ShowDialog();
   if (!ok.HasValue || openDlg.Items.Count == 0)
+  {
     return; //nothing selected
+  }
+
   var selectedItem = openDlg.Items.FirstOrDefault();
   //Open the project use the OpenAsync method.
 ```
@@ -790,13 +820,10 @@ BrowseProjectFilter portalAndLocalProjectsFilter = new();
 ```csharp
 var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(@"https://<serverName>.<domain>.com/portal/", UriKind.Absolute));
   string owner = string.Empty;
-  // Note: Needs QueuedTask to run
-  {
-    //Get the signed on user name
-    owner = projectPortal.GetSignOnUsername();
-  }
+  //Get the signed on user name
+  owner = await QueuedTask.Run(() => projectPortal.GetSignOnUsername());
   //Get the user content from the portal
-  PortalUserContent userContent = projectPortal.GetUserContentAsync(owner).Result;
+  PortalUserContent userContent = await projectPortal.GetUserContentAsync(owner);
   //Get the first portal project item
   var firstPortalProject = userContent.PortalItems.FirstOrDefault(pi => pi.PortalItemType == PortalItemType.ProProject);
   var portalProjectUri = firstPortalProject.ItemUri.ToString();
@@ -806,7 +833,7 @@ var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(@"https://<ser
   {
     Project.OpenAsync(portalProjectUri);
   }
-  //Note: If Project.CanOpen returns false, the project cannot be opened. One reason could be 
+  //Note: If Project.CanOpen returns false, the project cannot be opened. One reason could be
   // the active portal is not the same as the portal of the project. Refer to the snippet: [Workflow to open an ArcGIS Pro project](ProSnippets-sharing#workflow-to-open-an-arcgis-pro-project)
 ```
 
@@ -814,7 +841,7 @@ var projectPortal = ArcGISPortalManager.Current.GetPortal(new Uri(@"https://<ser
 ```csharp
 IReadOnlyList<Tuple<string, string>> result = [];
   //A list of Tuple instances containing two strings.
-  //The first string: full path to the .aprx. In case of Portal projects, 
+  //The first string: full path to the .aprx. In case of Portal projects,
   //this is the cached location of the project on the local machine.
   //Second string:  url for portal projects
   result = Project.GetRecentProjectsEx();
@@ -845,7 +872,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
 ```csharp
 //Create a new project using Pro's default settings
   var defaultProjectSettings = Project.GetDefaultProjectSettings();
-  var project = Project.CreateAsync(defaultProjectSettings).Result;
+  var project = await Project.CreateAsync(defaultProjectSettings);
 
   // Use project
 ```
@@ -854,7 +881,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
 ```csharp
 //Create an empty project. The project will be created in the default folder
   //It will be named MyProject1, MyProject2, or similar...
-  var project = Project.CreateAsync().Result;
+  var project = await Project.CreateAsync();
 
   // Use project
 ```
@@ -869,7 +896,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
     Name = projectName
   };
   //Create the new project
-  var project = Project.CreateAsync(projectSettings).Result;
+  var project = await Project.CreateAsync(projectSettings);
 
   // Use project
 ```
@@ -879,7 +906,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
 //Get Pro's default project settings.
   var defaultProjectSettings = Project.GetDefaultProjectSettings();
   //Create a new project using the default project settings
-  var project = Project.CreateAsync(defaultProjectSettings).Result;
+  var project = await Project.CreateAsync(defaultProjectSettings);
 
   // Use project
 ```
@@ -897,7 +924,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
     TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
   };
   //Create the new project
-  var project = Project.CreateAsync(projectSettings).Result;
+  var project = await Project.CreateAsync(projectSettings);
 
   // Use project
 ```
@@ -918,7 +945,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
     //TemplateType = TemplateType.Map
   };
   //Create the new project
-  var project = Project.CreateAsync(proTemplateSettings).Result;
+  var project = await Project.CreateAsync(proTemplateSettings);
 
   // Use project
 ```
@@ -927,7 +954,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
 ```csharp
 //Opens an existing project or project package
   // example: @"C:\Data\MyProject1\MyProject1.aprx"
-  var project = Project.OpenAsync(projectPath).Result;
+  var project = await Project.OpenAsync(projectPath);
   // Use project
 ```
 
@@ -940,7 +967,7 @@ IReadOnlyList<Tuple<string, string>> result = [];
 
 ### Get location of current project
 ```csharp
-//Gets the location of the current project; that is, the path to the current project file (*.aprx)  
+//Gets the location of the current project; that is, the path to the current project file (*.aprx)
   projectPath = Project.Current.URI;
   // Use projectPath
 ```
@@ -962,7 +989,9 @@ var projGDBPath = Project.Current.DefaultGeodatabasePath;
   var success = Project.Current.AddItem(newGDBItem);
   //make the newly added GDB item the default
   if (success)
+  {
     Project.Current.SetDefaultGeoDatabasePath(newGDDItemPath);
+  }
   //Now remove the old item
   if (Project.Current.GetItems<Item>().FirstOrDefault(i => i.Path == oldGDBItemPath) is not IProjectItem oldGDBItem)
   {
@@ -975,37 +1004,34 @@ var projGDBPath = Project.Current.DefaultGeodatabasePath;
 ### Save project
 ```csharp
 //Saves the project
-  var project = Project.Current.SaveAsync().Result;
-  // Use project
+  var success = await Project.Current.SaveAsync();
 ```
 
 ### Check if project needs to be saved
 ```csharp
-//The project's dirty state indicates changes made to the project have not yet been saved. 
+//The project's dirty state indicates changes made to the project have not yet been saved.
   bool isProjectDirty = Project.Current.IsDirty;
   // Use isProjectDirty;
 ```
 
 ### SaveAs project
 ```csharp
-//Saves a copy of the current project file (*.aprx) to the specified location with the specified file name, 
+//Saves a copy of the current project file (*.aprx) to the specified location with the specified file name,
   //then opens the new project file
-  var project = Project.Current.SaveAsAsync(newProjectPath).Result;
-
-  // Use project
+  var success = await Project.Current.SaveAsAsync(newProjectPath);
 ```
 
 ### Close a project
 ```csharp
-//A project cannot be closed using the ArcGIS Pro API. 
-//A project is only closed when another project is opened, a new one is created, or the application is shutdown.
+//A project cannot be closed using the ArcGIS Pro API.
+  //A project is only closed when another project is opened, a new one is created, or the application is shutdown.
 ```
 
 ### How to add a new map to a project
 ```csharp
-// Note: Needs QueuedTask to run
-  //Note: see also MapFactory in ArcGIS.Desktop.Mapping
-  var map = MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans);
+//Note: see also MapFactory in ArcGIS.Desktop.Mapping
+  var map = await QueuedTask.Run(() =>
+    MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans));
   ArcGIS.Desktop.Framework.FrameworkApplication.Panes.CreateMapPaneAsync(map);
 ```
 
@@ -1084,17 +1110,19 @@ Project.PinProjectTemplate(templatePath);
   //Create the folder connection project item
   var item = ItemFactory.Instance.Create(folderPath) as IProjectItem;
 
-  // Note: Needs QueuedTask to run
-  var folder = Project.Current.AddItem(item) ? item as FolderConnectionProjectItem : null;
+  var folder = await QueuedTask.Run(() =>
+    Project.Current.AddItem(item) ? item as FolderConnectionProjectItem : null);
 ```
 
 ### Add a geodatabase item to the current project
 ```csharp
 //Adding a Geodatabase:
-  //Create the File GDB project item
-  // Note: Needs QueuedTask to run
-  var item = ItemFactory.Instance.Create(gdbPath) as IProjectItem;
-  var newlyAddedGDB = Project.Current.AddItem(item) ? item as GDBProjectItem : null;
+  await QueuedTask.Run(() =>
+  {
+    //Create the File GDB project item
+    var item = ItemFactory.Instance.Create(gdbPath) as IProjectItem;
+    var newlyAddedGDB = Project.Current.AddItem(item) ? item as GDBProjectItem : null;
+  });
 ```
 
 ### Get all project items
@@ -1102,7 +1130,7 @@ Project.PinProjectTemplate(templatePath);
 IEnumerable<Item> allProjectItems = Project.Current.GetItems<Item>();
   foreach (var pi in allProjectItems)
   {
-    //Do Something 
+    //Do Something
   }
 ```
 
@@ -1110,12 +1138,14 @@ IEnumerable<Item> allProjectItems = Project.Current.GetItems<Item>();
 ```csharp
 var project = Project.Current;
   IEnumerable<MapProjectItem> newMapItemsContainer = project.GetItems<MapProjectItem>();
-  // Note: Needs QueuedTask to run
-  foreach (var mp in newMapItemsContainer)
+  await QueuedTask.Run(() =>
   {
-    //Do Something with the map. For Example:
-    Map myMap = mp.GetMap();
-  }
+    foreach (var mp in newMapItemsContainer)
+    {
+      //Do Something with the map. For Example:
+      Map myMap = mp.GetMap();
+    }
+  });
 ```
 
 ### Get a specific MapProjectItem
@@ -1150,9 +1180,11 @@ var container = Project.Current.GetItems<StyleProjectItem>();
 
 ### Get the Favorite StyleProjectItem
 ```csharp
-// Note: Needs QueuedTask to run
-  var containerStyle = Project.Current.GetProjectItemContainer("Style");
-  var fav_style_item = containerStyle.GetItems().OfType<StyleProjectItem>().First(item => item.TypeID == "personal_style");
+await QueuedTask.Run(() =>
+  {
+    var containerStyle = Project.Current.GetProjectItemContainer("Style");
+    var fav_style_item = containerStyle.GetItems().OfType<StyleProjectItem>().First(item => item.TypeID == "personal_style");
+  });
 ```
 
 ### Get all GDBProjectItems
@@ -1209,7 +1241,9 @@ FolderConnectionProjectItem folderProjItem = Project.Current.GetItems<FolderConn
 // Remove a folder connection from a project; the folder stored on the local disk or the network is not deleted
   FolderConnectionProjectItem folderToRemove = Project.Current.GetItems<FolderConnectionProjectItem>().FirstOrDefault(myfolder => myfolder.Name.Equals("PlantSpecies"));
   if (folderToRemove != null)
+  {
     Project.Current.RemoveItem(folderToRemove as IProjectItem);
+  }
 ```
 
 ### Gets a specific LayoutProjectItem
@@ -1257,9 +1291,9 @@ List<Item> _mxd = [];
     foreach (var folderItem in allFoldersItem)
     {
       //Search for mxd files in that folder connection and add it to the List<T>
-      //Note:ArcGIS Pro automatically creates and dynamically updates a searchable index as you build and work with projects. 
+      //Note:ArcGIS Pro automatically creates and dynamically updates a searchable index as you build and work with projects.
       //Items are indexed when they are added to a project.
-      //The first time a folder or database is indexed, indexing may take a while if it contains a large number of items. 
+      //The first time a folder or database is indexed, indexing may take a while if it contains a large number of items.
       //While the index is being created, searches will not return any results.
       _mxd.AddRange(folderItem.GetItems());
     }
@@ -1286,8 +1320,7 @@ var contentItem = Project.Current.GetItems<FolderConnectionProjectItem>().First(
   //Check if the MCT is required for Refresh()
   if (contentItem.IsMainThreadRequired)
   {
-    // Note: Needs QueuedTask to run
-    contentItem.Refresh();
+    await QueuedTask.Run(() => contentItem.Refresh());
   }
   else
   {
@@ -1330,7 +1363,7 @@ var projectFolder = Path.Combine(
     LocationPath = projectFolder,
     TemplatePath = templatePath
   };
-  var project = Project.CreateAsync(ps).Result;
+  var project = await Project.CreateAsync(ps);
   //Use project;
 ```
 
@@ -1383,13 +1416,13 @@ var projectFolder = Path.Combine(
   string gpName = "Interacting with Maps.tbx";
   var toolbox = Project.Current.GetItems<GeoprocessingProjectItem>().FirstOrDefault(tbx => tbx.Name == gpName);
   //Select it under Toolboxes
-  projectWindow.SelectItemAsync(toolbox, true, true, null);//null selects it in the first container - optionally await
+  await projectWindow.SelectItemAsync(toolbox, true, true, null);//null selects it in the first container
                                                            //Note: Project.Current.GetProjectItemContainer("GP") would get toolbox container...
 
   //assume toolbox is also under Folders container. Select it under Folders instead of Toolboxes
   var foldersContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "FolderConnection");
   //We must specify the container because Folders comes second (after Toolboxes)
-  projectWindow.SelectItemAsync(toolbox, true, true, foldersContainer);//optionally await
+  await projectWindow.SelectItemAsync(toolbox, true, true, foldersContainer);
 
   //Find a map and select it
   var mapItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "Map");
@@ -1401,7 +1434,8 @@ var projectFolder = Path.Combine(
 
 ### Get The Full List of All Available Unit Formats
 ```csharp
-//Note: Must be on the QueuedTask.Run()
+await QueuedTask.Run(() =>
+  {
   var unit_formats = Enum.GetValues(typeof(UnitFormatType))
                 .OfType<UnitFormatType>().ToList();
   System.Diagnostics.Debug.WriteLine("All available units\r\n");
@@ -1418,11 +1452,13 @@ var projectFolder = Path.Combine(
     }
     System.Diagnostics.Debug.WriteLine("");
   }
+  });
 ```
 
 ### Get The List of Unit Formats for the Current Project
 ```csharp
-// Note: Must be on the QueuedTask.Run()
+await QueuedTask.Run(() =>
+  {
   var unit_formats = Enum.GetValues(typeof(UnitFormatType))
                   .OfType<UnitFormatType>().ToList();
   System.Diagnostics.Debug.WriteLine("Project units\r\n");
@@ -1438,22 +1474,26 @@ var projectFolder = Path.Combine(
     }
     System.Diagnostics.Debug.WriteLine("");
   }
+  });
 ```
 
 ### Get A Specific List of Unit Formats for the Current Project
 ```csharp
-//Must be on the QueuedTask.Run()
+await QueuedTask.Run(() =>
+  {
 
-  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance,
   //UnitFormatType.Direction, UnitFormatType.Location, UnitFormatType.Page
   //UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
   var units = DisplayUnitFormats.Instance.GetProjectUnitFormats(UnitFormatType.Distance);
   // Use units;
+  });
 ```
 
 ### Get The List of Default Formats for the Current Project
 ```csharp
-// Note: Must be on the QueuedTask.Run()
+await QueuedTask.Run(() =>
+  {
   var unit_formats = Enum.GetValues(typeof(UnitFormatType))
                       .OfType<UnitFormatType>().ToList();
   System.Diagnostics.Debug.WriteLine("Default project units\r\n");
@@ -1465,23 +1505,27 @@ var projectFolder = Path.Combine(
     System.Diagnostics.Debug.WriteLine(line);
   }
   System.Diagnostics.Debug.WriteLine("");
+  });
 ```
 
 ### Get A Specific Default Unit Format for the Current Project
 ```csharp
-// Note: Must be on the QueuedTask.Run()
-  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+await QueuedTask.Run(() =>
+  {
+  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance,
   //UnitFormatType.Direction, UnitFormatType.Location, UnitFormatType.Page
   //UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
   var default_unit = DisplayUnitFormats.Instance.GetDefaultProjectUnitFormat(
                                                    UnitFormatType.Distance);
   // Use default_unit;
+  });
 ```
 
 ### Set a Specific List of Unit Formats for the Current Project
 ```csharp
-// Note: Must be on the QueuedTask.Run()
-  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+await QueuedTask.Run(() =>
+  {
+  //UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance,
   //UnitFormatType.Direction, UnitFormatType.Location
 
   //Get the full list of all available location units
@@ -1499,11 +1543,13 @@ var projectFolder = Path.Combine(
 
   //Note: UnitFormatType.Page, UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
   //cannot be set.
+  });
 ```
 
 ### Set the Defaults for the Project Unit Formats
 ```csharp
-// Note: Must be on the QueuedTask.Run()
+await QueuedTask.Run(() =>
+  {
   var unit_formats = Enum.GetValues(typeof(UnitFormatType)).OfType<UnitFormatType>().ToList();
   foreach (var unit_type in unit_formats)
   {
@@ -1519,11 +1565,12 @@ var projectFolder = Path.Combine(
     System.Diagnostics.Debug.WriteLine($" Current default: {line}");
     System.Diagnostics.Debug.WriteLine($" Replacement default: {line2}");
   }
+  });
 ```
 
 ### Update Unit Formats for the Project
 ```csharp
-//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance,
   //UnitFormatType.Direction, UnitFormatType.Location
   var angle_units = DisplayUnitFormats.Instance.GetProjectUnitFormats(UnitFormatType.Angular);
 
@@ -1559,23 +1606,35 @@ var startMode = ApplicationOptions.GeneralOptions.StartupOption;
 ### Set GeneralOptions to Use Custom Settings
 ```csharp
 //Set the application to use a custom project, home folder, gdb, and toolbox
-  //In each case, the custom _path_ must be set _first_ before 
-  //setting the "option". This ensures the application remains 
+  //In each case, the custom _path_ must be set _first_ before
+  //setting the "option". This ensures the application remains
   //in a consistent state. This is the same behavior as on the Pro UI.
   if (string.IsNullOrEmpty(ApplicationOptions.GeneralOptions.StartupProjectPath))
+  {
     ApplicationOptions.GeneralOptions.StartupProjectPath = @"D:\data\usa.aprx";//custom project path first
+  }
+
   ApplicationOptions.GeneralOptions.StartupOption = StartProjectMode.WithDefaultProject;//option to use it second
 
   if (string.IsNullOrEmpty(ApplicationOptions.GeneralOptions.CustomHomeFolder))
+  {
     ApplicationOptions.GeneralOptions.CustomHomeFolder = @"D:\home_folder";//custom home folder first
+  }
+
   ApplicationOptions.GeneralOptions.HomeFolderOption = OptionSetting.UseCustom;//option to use it second
 
   if (string.IsNullOrEmpty(ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase))
+  {
     ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase = @"D:\data\usa.gdb";//custom gdb path first
+  }
+
   ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption = OptionSetting.UseCustom;//option to use it second
 
   if (string.IsNullOrEmpty(ApplicationOptions.GeneralOptions.CustomDefaultToolbox))
+  {
     ApplicationOptions.GeneralOptions.CustomDefaultToolbox = @"D:\data\usa.tbx";//custom toolbox path first
+  }
+
   ApplicationOptions.GeneralOptions.DefaultToolboxOption = OptionSetting.UseCustom;//option to use it second
 ```
 
@@ -1589,16 +1648,27 @@ var startMode = ApplicationOptions.GeneralOptions.StartupOption;
   ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption = OptionSetting.UseDefault;
   ApplicationOptions.GeneralOptions.DefaultToolboxOption = OptionSetting.UseDefault;//set default option first
 
-  //path values can (optionally) be set (back) to null if their 
+  //path values can (optionally) be set (back) to null if their
   //"companion" option setting is the default option.
   if (ApplicationOptions.GeneralOptions.StartupOption != StartProjectMode.WithDefaultProject)
+  {
     ApplicationOptions.GeneralOptions.StartupProjectPath = null;
+  }
+
   if (ApplicationOptions.GeneralOptions.HomeFolderOption == OptionSetting.UseDefault)
+  {
     ApplicationOptions.GeneralOptions.CustomHomeFolder = null;
+  }
+
   if (ApplicationOptions.GeneralOptions.DefaultGeodatabaseOption == OptionSetting.UseDefault)
+  {
     ApplicationOptions.GeneralOptions.CustomDefaultGeodatabase = null;
+  }
+
   if (ApplicationOptions.GeneralOptions.DefaultToolboxOption == OptionSetting.UseDefault)
+  {
     ApplicationOptions.GeneralOptions.CustomDefaultToolbox = null;
+  }
 ```
 
 ### Get DownloadOptions
@@ -1628,7 +1698,7 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
 
   //Setting ApplicationOptions.DownloadOptions.AskForUnpackPPKXLocation = true
   //supersedes any value in ApplicationOptions.DownloadOptions.UnpackPPKXLocation
-  //and will prompt the user on an unpack. The value of 
+  //and will prompt the user on an unpack. The value of
   //ApplicationOptions.DownloadOptions.UnpackPPKXLocation will be unaffected
   //and is ignored. This is the same behavior as on the Pro UI.
   ApplicationOptions.DownloadOptions.AskForUnpackPPKXLocation = true;//override location
@@ -1643,7 +1713,9 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
   //contains a valid path, set ApplicationOptions.DownloadOptions.AskForUnpackPPKXLocation
   //explicitly to false to use the UnpackPPKXLocation
   if (!string.IsNullOrEmpty(ApplicationOptions.DownloadOptions.UnpackPPKXLocation))
+  {
     ApplicationOptions.DownloadOptions.AskForUnpackPPKXLocation = false;
+  }
 ```
 
 ### Set DownloadOptions for UnpackOther
@@ -1659,7 +1731,7 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
   ApplicationOptions.DownloadOptions.UnpackOtherLocation = @"D:\data\for_other";
 
   //or...to use a location already stored in UnpackOtherLocation as the
-  //default without changing it, 
+  //default without changing it,
   //set ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation and
   //ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to false
   //explicitly. This is the same behavior as on the Pro UI.
@@ -1670,13 +1742,13 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
   }
 
   //Setting ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation to
-  //true overrides any UnpackOtherLocation value and sets 
+  //true overrides any UnpackOtherLocation value and sets
   //ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to false.
   //This is the same behavior as on the Pro UI.
   ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation = true;
 
   //Setting ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation to
-  //true overrides any UnpackOtherLocation value and sets 
+  //true overrides any UnpackOtherLocation value and sets
   //ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation to false.
   //This is the same behavior as on the Pro UI.
   ApplicationOptions.DownloadOptions.UnpackOtherToProjectLocation = false;
@@ -1695,7 +1767,7 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
   ApplicationOptions.DownloadOptions.OfflineMapsLocation = @"D:\data\for_offline";
 
   //or...to use a location already stored in OfflineMapsLocation as the
-  //default without changing it, 
+  //default without changing it,
   //set ApplicationOptions.DownloadOptions.AskForOfflineMapsLocation and
   //ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation to false
   //explicitly.
@@ -1706,13 +1778,13 @@ ApplicationOptions.DownloadOptions.StagingLocation = @"D:\data\staging";
   }
 
   //Setting ApplicationOptions.DownloadOptions.AskForOfflineMapsLocation to
-  //true overrides any OfflineMapsLocation value and sets 
+  //true overrides any OfflineMapsLocation value and sets
   //ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation to false.
   //This is the same behavior as on the Pro UI.
   ApplicationOptions.DownloadOptions.AskForOfflineMapsLocation = true;
 
   //Setting ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation to
-  //true overrides any OfflineMapsLocation value and sets 
+  //true overrides any OfflineMapsLocation value and sets
   //ApplicationOptions.DownloadOptions.AskForOfflineMapsLocation to false.
   //This is the same behavior as on the Pro UI.
   ApplicationOptions.DownloadOptions.OfflineMapsToProjectLocation = true;

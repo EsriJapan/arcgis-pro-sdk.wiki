@@ -4,9 +4,9 @@ Language:              C#
 Subject:               3D Analyst Layers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -16,21 +16,21 @@ Visual Studio:         2026
 ### Retrieve layers
 ```csharp
 // find the first TIN layer
-  tinLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
+  tinLayer = mapView.Map.GetLayersAsFlattenedList().OfType<TinLayer>().FirstOrDefault();
 
   // find the first Terrain layer
-  terrainLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
+  terrainLayer = mapView.Map.GetLayersAsFlattenedList().OfType<TerrainLayer>().FirstOrDefault();
 
   // find the first LAS dataset layer
-  lasDatasetLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<LasDatasetLayer>().FirstOrDefault();
+  lasDatasetLayer = mapView.Map.GetLayersAsFlattenedList().OfType<LasDatasetLayer>().FirstOrDefault();
 
   // find the first surface layer
-  surfaceLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<SurfaceLayer>().FirstOrDefault();
+  surfaceLayer = mapView.Map.GetLayersAsFlattenedList().OfType<SurfaceLayer>().FirstOrDefault();
 ```
 
 ### Retrieve dataset objects
 ```csharp
-//Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     using (var tin = tinLayer.GetTinDataset())
     {
@@ -52,7 +52,7 @@ Visual Studio:         2026
       Envelope extent = lasDatasetDef.GetExtent();
       SpatialReference sr = lasDatasetDef.GetSpatialReference();
     }
-  }
+  });
 ```
 
 ### Create a TinLayer
@@ -63,11 +63,11 @@ string tinPath = @"d:\Data\Tin\TinDataset";
   var tinCP = new TinLayerCreationParams(tinURI);
   tinCP.Name = "My TIN Layer";
   tinCP.IsVisible = false;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create the layer to the TIN
     tinLayer = LayerFactory.Instance.CreateLayer<TinLayer>(tinCP, map);
-  }
+  });
 ```
 
 ### Create a TinLayer from a dataset
@@ -77,10 +77,10 @@ var tinCP_ds = new TinLayerCreationParams(tinDataset);
   tinCP_ds.IsVisible = false;
 
   //Create the layer to the TIN
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var tinLayer_ds = LayerFactory.Instance.CreateLayer<TinLayer>(tinCP_ds, map);
-  }
+  });
 ```
 
 ### Create a TinLayer with renderers
@@ -108,16 +108,16 @@ var tinCP_renderers = new TinLayerCreationParams(tinDataset)
 
   // assign the dictionary to the creation params
   tinCP_renderers.RendererDefinitions = rendererDict;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     // create the layer
-    var tinLayer_rd = LayerFactory.Instance.CreateLayer<TinLayer>(tinCP_renderers, MapView.Active.Map);
-  }
+    var tinLayer_rd = LayerFactory.Instance.CreateLayer<TinLayer>(tinCP_renderers, mapView.Map);
+  });
 ```
 
 ### Create a TerrainLayer
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     string terrainPath = @"d:\Data\Terrain\filegdb_Containing_A_Terrain.gdb\FeatureDataset\Terrain_name";
     var terrainURI = new Uri(terrainPath);
@@ -125,12 +125,9 @@ var tinCP_renderers = new TinLayerCreationParams(tinDataset)
     var terrainCP = new TerrainLayerCreationParams(terrainURI);
     terrainCP.Name = "My Terrain Layer";
     terrainCP.IsVisible = false;
-    // Note: Needs QueuedTask to run
-    {
-      //Create the layer to the terrain
-      terrainLayer = LayerFactory.Instance.CreateLayer<TerrainLayer>(terrainCP, map);
-    }
-  }
+    //Create the layer to the terrain
+    terrainLayer = LayerFactory.Instance.CreateLayer<TerrainLayer>(terrainCP, map);
+  });
 ```
 
 ### Create a TerrainLayer from a dataset
@@ -140,10 +137,10 @@ var terrainCP_ds = new TerrainLayerCreationParams(terrain);
   terrainCP_ds.IsVisible = true;
 
   //Create the layer to the terrain
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     var terrainLayer_ds = LayerFactory.Instance.CreateLayer<TerrainLayer>(terrainCP_ds, map);
-  }
+  });
 ```
 
 ### Create a TerrainLayer with renderers
@@ -171,11 +168,11 @@ var terrainCP_renderers = new TerrainLayerCreationParams(terrain);
 
   // assign dictionary to creation params
   terrainCP_renderers.RendererDefinitions = t_dict;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create the layer to the terrain
     var terrainLayer_rd = LayerFactory.Instance.CreateLayer<TerrainLayer>(terrainCP_renderers, map);
-  }
+  });
 ```
 
 ### Create a LasDatasetLayer
@@ -186,26 +183,28 @@ string lasPath = @"d:\Data\LASDataset.lasd";
   var lasCP = new LasDatasetLayerCreationParams(lasURI);
   lasCP.Name = "My LAS Layer";
   lasCP.IsVisible = false;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create the layer to the LAS dataset
     lasDatasetLayer = LayerFactory.Instance.CreateLayer<LasDatasetLayer>(lasCP, map);
-  }
+  });
 ```
 
 ### Create a LasDatasetLayer from a LasDataset
 ```csharp
 if (lasDataset == null)
+  {
     throw new ArgumentNullException(nameof(lasDataset));
+  }
 
   var lasCP_ds = new LasDatasetLayerCreationParams(lasDataset);
   lasCP_ds.Name = "My LAS Layer";
   lasCP_ds.IsVisible = false;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create the layer to the LAS dataset
     var lasDatasetLayer_ds = LayerFactory.Instance.CreateLayer<LasDatasetLayer>(lasCP_ds, map);
-  }
+  });
 ```
 
 ### Create a LasDatasetLayer with renderers
@@ -229,25 +228,25 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
 
   // assign dictionary to creation params
   lasCP_renderers.RendererDefinitions = l_dict;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     //Create the layer to the LAS dataset
     var lasDatasetLayer_rd = LayerFactory.Instance.CreateLayer<LasDatasetLayer>(lasCP_renderers, map);
-  }
+  });
 ```
 
 ## Renderers for TinLayer, TerrainLayer, LasDatasetLayer
 
 ### Get Renderers
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // get the list of renderers
     IReadOnlyList<CIMTinRenderer> renderers = surfaceLayer.GetRenderers();
 
     // get the renderers as a dictionary
     Dictionary<SurfaceRendererTarget, CIMTinRenderer> dict = surfaceLayer.GetRenderersAsDictionary();
-  }
+  });
 ```
 
 ### Simple Node Renderer
@@ -258,15 +257,17 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
   nodeRendererDef.Label = "Nodes";
   nodeRendererDef.SymbolTemplate = nodeSymbol.MakeSymbolReference();
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (tinLayer.CanCreateRenderer(nodeRendererDef))
     {
       CIMTinRenderer renderer = tinLayer.CreateRenderer(nodeRendererDef);
       if (tinLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         tinLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### Elevation Node Renderer - Equal Breaks
@@ -274,15 +275,17 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
 // applies to TIN layers only
   var equalBreaksNodeRendererDef = new TinNodeClassBreaksRendererDefinition();
   equalBreaksNodeRendererDef.BreakCount = 7;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (tinLayer.CanCreateRenderer(equalBreaksNodeRendererDef))
     {
       CIMTinRenderer renderer = tinLayer.CreateRenderer(equalBreaksNodeRendererDef);
       if (tinLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Edges))
+      {
         tinLayer.SetRenderer(renderer, SurfaceRendererTarget.Edges);
+      }
     }
-  }
+  });
 ```
 
 ### Elevation Node Renderer - Defined Interval
@@ -292,15 +295,17 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
   defiendIntervalNodeRendererDef.ClassificationMethod = ClassificationMethod.DefinedInterval;
   defiendIntervalNodeRendererDef.IntervalSize = 4;
   defiendIntervalNodeRendererDef.SymbolTemplate = nodeSymbol.MakeSymbolReference();
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (tinLayer.CanCreateRenderer(defiendIntervalNodeRendererDef))
     {
       CIMTinRenderer renderer = tinLayer.CreateRenderer(defiendIntervalNodeRendererDef);
       if (tinLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Edges))
+      {
         tinLayer.SetRenderer(renderer, SurfaceRendererTarget.Edges);
+      }
     }
-  }
+  });
 ```
 
 ### Elevation Node Renderer - Standard Deviation
@@ -310,15 +315,17 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
   stdDevNodeRendererDef.ClassificationMethod = ClassificationMethod.StandardDeviation;
   stdDevNodeRendererDef.DeviationInterval = StandardDeviationInterval.OneHalf;
   stdDevNodeRendererDef.ColorRamp = ColorFactory.Instance.GetColorRamp("Cyan to Purple");
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (tinLayer.CanCreateRenderer(stdDevNodeRendererDef))
     {
       CIMTinRenderer renderer = tinLayer.CreateRenderer(stdDevNodeRendererDef);
       if (tinLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Edges))
+      {
         tinLayer.SetRenderer(renderer, SurfaceRendererTarget.Edges);
+      }
     }
-  }
+  });
 ```
 
 ### Simple Edge Renderer
@@ -328,15 +335,17 @@ var lasCP_renderers = new LasDatasetLayerCreationParams(lasDataset);
   edgeRendererDef.Description = "Edges";
   edgeRendererDef.Label = "Edges";
   edgeRendererDef.SymbolTemplate = lineSymbol.MakeSymbolReference();
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(edgeRendererDef))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(edgeRendererDef);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Edges))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Edges);
+      }
     }
-  }
+  });
 ```
 
 ### Edge Type Renderer
@@ -346,15 +355,17 @@ var breaklineRendererDef = new TinBreaklineRendererDefinition();
   breaklineRendererDef.HardEdgeSymbol = hardEdgeSymbol.MakeSymbolReference();
   breaklineRendererDef.SoftEdgeSymbol = softEdgeSymbol.MakeSymbolReference();
   breaklineRendererDef.OutsideEdgeSymbol = outsideEdgeSymbol.MakeSymbolReference();
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(breaklineRendererDef))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(breaklineRendererDef);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Edges))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Edges);
+      }
     }
-  }
+  });
 ```
 
 ### Contour Renderer
@@ -370,30 +381,34 @@ var contourDef = new TinContourRendererDefinition();
   contourDef.IndexSymbolTemplate = indexLineSymbol.MakeSymbolReference();
   contourDef.ContourFactor = 4;
   contourDef.ReferenceHeight = 7;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(contourDef))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(contourDef);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Contours))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Contours);
+      }
     }
-  }
+  });
 ```
 
 ### Simple Face Renderer
 ```csharp
 var simpleFaceRendererDef = new TinFaceRendererDefinition();
   simpleFaceRendererDef.SymbolTemplate = polySymbol.MakeSymbolReference();
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(simpleFaceRendererDef))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(simpleFaceRendererDef);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Surface))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Surface);
+      }
     }
-  }
+  });
 ```
 
 ### Aspect Face Renderer
@@ -402,30 +417,34 @@ var aspectFaceRendererDef = new TinFaceClassBreaksAspectRendererDefinition();
   aspectFaceRendererDef.SymbolTemplate = polySymbol.MakeSymbolReference();
   // accept default color ramp
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(aspectFaceRendererDef))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(aspectFaceRendererDef);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Surface))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Surface);
+      }
     }
-  }
+  });
 ```
 
 ### Slope Face Renderer - Equal Interval
 ```csharp
 var slopeFaceClassBreaksEqual = new TinFaceClassBreaksRendererDefinition(TerrainDrawCursorType.FaceSlope);
   // accept default breakCount, symbolTemplate, color ramp
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(slopeFaceClassBreaksEqual))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(slopeFaceClassBreaksEqual);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Surface))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Surface);
+      }
     }
-  }
+  });
 ```
 
 ### Slope Face Renderer - Quantile
@@ -433,30 +452,34 @@ var slopeFaceClassBreaksEqual = new TinFaceClassBreaksRendererDefinition(Terrain
 var slopeFaceClassBreaksQuantile = new TinFaceClassBreaksRendererDefinition(TerrainDrawCursorType.FaceSlope);
   slopeFaceClassBreaksQuantile.ClassificationMethod = ClassificationMethod.Quantile;
   // accept default breakCount, symbolTemplate, color ramp
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(slopeFaceClassBreaksQuantile))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(slopeFaceClassBreaksQuantile);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Surface))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Surface);
+      }
     }
-  }
+  });
 ```
 
 ### Elevation Face Renderer - Equal Interval
 ```csharp
 var elevFaceClassBreaksEqual = new TinFaceClassBreaksRendererDefinition();
   // accept default breakCount, symbolTemplate, color ramp
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (surfaceLayer.CanCreateRenderer(elevFaceClassBreaksEqual))
     {
       CIMTinRenderer renderer = surfaceLayer.CreateRenderer(elevFaceClassBreaksEqual);
       if (surfaceLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Surface))
+      {
         surfaceLayer.SetRenderer(renderer, SurfaceRendererTarget.Surface);
+      }
     }
-  }
+  });
 ```
 
 ### Dirty Area Renderer
@@ -465,31 +488,37 @@ var dirtyAreaRendererDef = new TerrainDirtyAreaRendererDefinition();
   // accept default labels, symbolTemplate
 
   if (terrainLayer == null)
+  {
     return;
-  // Note: Needs QueuedTask to run
+  }
+  await QueuedTask.Run(() =>
   {
     if (terrainLayer.CanCreateRenderer(dirtyAreaRendererDef))
     {
       CIMTinRenderer renderer = terrainLayer.CreateRenderer(dirtyAreaRendererDef);
       if (terrainLayer.CanSetRenderer(renderer, SurfaceRendererTarget.DirtyArea))
+      {
         terrainLayer.SetRenderer(renderer, SurfaceRendererTarget.DirtyArea);
+      }
     }
-  }
+  });
 ```
 
 ### Terrain Point Class Breaks Renderer
 ```csharp
 var terrainPointClassBreaks = new TerrainPointClassBreaksRendererDefinition();
   // accept defaults
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (terrainLayer.CanCreateRenderer(terrainPointClassBreaks))
     {
       CIMTinRenderer renderer = terrainLayer.CreateRenderer(terrainPointClassBreaks);
       if (terrainLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         terrainLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### LAS Points Classification Unique Value Renderer
@@ -498,16 +527,20 @@ var lasPointsClassificationRendererDef = new LasUniqueValueRendererDefinition(La
   // accept the defaults for color ramp, symbolTemplate, symbol scale factor
 
   if (lasDatasetLayer == null)
+  {
     return;
-  // Note: Needs QueuedTask to run
+  }
+  await QueuedTask.Run(() =>
   {
     if (lasDatasetLayer.CanCreateRenderer(lasPointsClassificationRendererDef))
     {
       CIMTinRenderer renderer = lasDatasetLayer.CreateRenderer(lasPointsClassificationRendererDef);
       if (lasDatasetLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         lasDatasetLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### LAS Points Returns Unique Value Renderer
@@ -516,15 +549,17 @@ var lasPointsReturnsRendererDef = new LasUniqueValueRendererDefinition(LasAttrib
   lasPointsReturnsRendererDef.ModulateUsingIntensity = true;
   lasPointsReturnsRendererDef.SymbolScaleFactor = 1.0;
   // accept the defaults for color ramp, symbolTemplate
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (lasDatasetLayer.CanCreateRenderer(lasPointsReturnsRendererDef))
     {
       CIMTinRenderer renderer = lasDatasetLayer.CreateRenderer(lasPointsReturnsRendererDef);
       if (lasDatasetLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         lasDatasetLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### LAS Points Elevation Stretch Renderer
@@ -536,22 +571,26 @@ var elevLasStretchRendererDef = new LasStretchRendererDefinition(ArcGIS.Core.CIM
   {
     CIMTinRenderer renderer = lasDatasetLayer.CreateRenderer(elevLasStretchRendererDef);
     if (lasDatasetLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+    {
       lasDatasetLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+    }
   }
   // OR use a stretch renderer with stretchType standard Deviations
   var elevLasStretchStdDevRendererDef = new LasStretchRendererDefinition(ArcGIS.Core.CIM.LASStretchAttribute.Elevation);
   elevLasStretchStdDevRendererDef.StretchType = LASStretchType.StandardDeviations;
   elevLasStretchStdDevRendererDef.NumberOfStandardDeviations = 2;
   // accept the defaults for color ramp,  etc
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (lasDatasetLayer.CanCreateRenderer(elevLasStretchStdDevRendererDef))
     {
       CIMTinRenderer renderer = lasDatasetLayer.CreateRenderer(elevLasStretchStdDevRendererDef);
       if (lasDatasetLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         lasDatasetLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### LAS Points Classified Elevation Renderer
@@ -561,30 +600,32 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
   lasPointsClassBreaksRendererDef.ModulateUsingIntensity = true;
   // increase the symbol size by a factor
   lasPointsClassBreaksRendererDef.SymbolScaleFactor = 1.0;
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     if (lasDatasetLayer.CanCreateRenderer(lasPointsClassBreaksRendererDef))
     {
       CIMTinRenderer renderer = lasDatasetLayer.CreateRenderer(lasPointsClassBreaksRendererDef);
       if (lasDatasetLayer.CanSetRenderer(renderer, SurfaceRendererTarget.Points))
+      {
         lasDatasetLayer.SetRenderer(renderer, SurfaceRendererTarget.Points);
+      }
     }
-  }
+  });
 ```
 
 ### Remove an edge renderer
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     surfaceLayer.RemoveRenderer(SurfaceRendererTarget.Edges);
-  }
+  });
 ```
 
 ## TIN Layer Searching
 
 ### Search for TIN Nodes, Edges, Triangles
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // search all "inside" nodes
     using (ArcGIS.Core.Data.Analyst3D.TinNodeCursor nodeCursor = tinLayer.SearchNodes(null))
@@ -661,14 +702,14 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
         //use the triangle
       }
     }
-  }
+  });
 ```
 
 ## LAS Dataset Layer Display Filter
 
 ### Get and Set Display Filter
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // get the current display filter
     LasPointDisplayFilter ptFilter = lasDatasetLayer.GetDisplayFilter();
@@ -697,12 +738,12 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
     newDisplayFilter.SyntheticPoints = false;
     newDisplayFilter.NotFlagged = false;
     lasDatasetLayer.SetDisplayFilter(returns);
-  }
+  });
 ```
 
 ### Active Surface Constraints
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     var activeSurfaceConstraints = lasDatasetLayer.GetActiveSurfaceConstraints();
 
@@ -716,14 +757,14 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
       var names = surfaceConstraints.Select(sc => sc.DataSourceName).ToList();
       lasDatasetLayer.SetActiveSurfaceConstraints(names);
     }
-  }
+  });
 ```
 
 ## LAS Dataset Layer Searching
 
 ### Search for LAS Points
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // searching on the LasDatasetLayer will honor any LasPointDisplayFilter
     // search all points
@@ -760,12 +801,12 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
         //Use the point
       }
     }
-  }
+  });
 ```
 
 ### Search using pre initialized arrays
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // search all points and process with a set size of array retrieving only coordinates
     using (ArcGIS.Core.Data.Analyst3D.LasPointCursor ptCursor = lasDatasetLayer.SearchPoints(null))
@@ -796,14 +837,14 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
         //Use the points
       }
     }
-  }
+  });
 ```
 
 ## LAS Dataset Layer Eye Dome Lighting
 
 ### Eye Dome Lighting
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // get current EDL settings
     bool isEnabled = lasDatasetLayer.IsEyeDomeLightingEnabled;
@@ -814,118 +855,124 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
     lasDatasetLayer.SetEyeDomeLightingEnabled(true);
     lasDatasetLayer.SetEyeDomeLightingStrength(65.0);
     lasDatasetLayer.SetEyeDomeLightingRadius(2.0);
-  }
+  });
 ```
 
 ## LAS Dataset Layer Selection
 
 ### Selection Settings
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(() =>
+  {
+    // configure the LAS selection settings
 
-  // configure the LAS selection settings
+    // set visible points and a specific set of classification codes selectable
+    lasDatasetLayer.SetSelectVisiblePoints(true);
+    lasDatasetLayer.SetSelectableClassCodes(new List<int>() { 3, 4, 5 });
 
-  // set visible points and a specific set of classification codes selectable
-  lasDatasetLayer.SetSelectVisiblePoints(true);
-  lasDatasetLayer.SetSelectableClassCodes(new List<int>() { 3, 4, 5 });
-
-  // this example sets all classification codes selectable
-  lasDatasetLayer.SetSelectableClassCodes(new List<int>());
+    // this example sets all classification codes selectable
+    lasDatasetLayer.SetSelectableClassCodes(new List<int>());
 
 
-  // get the current LAS selection settings
-  var canSelectVisible = lasDatasetLayer.GetSelectVisiblePoints();
-  var selectableClassCodes = lasDatasetLayer.GetSelectableClassCodes();
+    // get the current LAS selection settings
+    var canSelectVisible = lasDatasetLayer.GetSelectVisiblePoints();
+    var selectableClassCodes = lasDatasetLayer.GetSelectableClassCodes();
+  });
 ```
 
 ### Select using LasPointSelectionFilter
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(async () =>
+  {
+    // create the filter
+    var filter = new LasPointSelectionFilter();
+    // set the filter geometry
+    // don't set VisiblePoints, ClassCodes - use the existing layer values
+    filter.FilterGeometry = polygon;
 
-  // create the filter
-  var filter = new LasPointSelectionFilter();
-  // set the filter geometry
-  // don't set VisiblePoints, ClassCodes - use the existing layer values
-  filter.FilterGeometry = polygon;
+    // perform the selection
+    var selCount = await lasDatasetLayer.SelectAsync(filter, SelectionCombinationMethod.New);
 
-  // perform the selection
-  var selCount = await lasDatasetLayer.SelectAsync(filter, SelectionCombinationMethod.New);
+    // set up a second filter and configure the VisiblePoints, ClassCodes
+    // note that the ClassCodes is using only (4,5)
+    // whereas the layers setting is (3,4,5)
+    var filter2 = new LasPointSelectionFilter();
+    filter2.VisiblePoints = true;
+    filter2.ClassCodes = new List<int>() { 4, 5 };
+    filter2.FilterGeometry = polygon;
 
-  // set up a second filter and configure the VisiblePoints, ClassCodes
-  // note that the ClassCodes is using only (4,5)
-  // whereas the layers setting is (3,4,5)
-  var filter2 = new LasPointSelectionFilter();
-  filter2.VisiblePoints = true;
-  filter2.ClassCodes = new List<int>() { 4, 5 };
-  filter2.FilterGeometry = polygon;
-
-  // perform the selection
-  selCount = await lasDatasetLayer.SelectAsync(filter2, SelectionCombinationMethod.New);
+    // perform the selection
+    selCount = await lasDatasetLayer.SelectAsync(filter2, SelectionCombinationMethod.New);
+  });
 ```
 
 ### Select using LasPointClusterSelectionFilter
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(async () =>
+  {
+    var clusterFilter = new LasPointClusterSelectionFilter();
+    clusterFilter.VisiblePoints = true;
+    clusterFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+    clusterFilter.FilterGeometry = polygon;
 
-  var clusterFilter = new LasPointClusterSelectionFilter();
-  clusterFilter.VisiblePoints = true;
-  clusterFilter.ClassCodes = new List<int>();  // empty list means all classification codes
-  clusterFilter.FilterGeometry = polygon;
+    clusterFilter.SearchRadius = 0.5; // meters
+    clusterFilter.MaximumNumberOfPoints = 500;
 
-  clusterFilter.SearchRadius = 0.5; // meters
-  clusterFilter.MaximumNumberOfPoints = 500;
-
-  var clusterSelCount = await lasDatasetLayer.SelectAsync(clusterFilter, SelectionCombinationMethod.New);
+    var clusterSelCount = await lasDatasetLayer.SelectAsync(clusterFilter, SelectionCombinationMethod.New);
+  });
 ```
 
 ### Select using LasPointPlaneSelectionFilter
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(async () =>
+  {
+    var planeFilter = new LasPointPlaneSelectionFilter();
+    planeFilter.VisiblePoints = true;
+    planeFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+    planeFilter.FilterGeometry = polygon;
 
-  var planeFilter = new LasPointPlaneSelectionFilter();
-  planeFilter.VisiblePoints = true;
-  planeFilter.ClassCodes = new List<int>();  // empty list means all classification codes
-  planeFilter.FilterGeometry = polygon;
+    planeFilter.ClusteringDistance = 0.3; // meters
+    planeFilter.MaximumDistance = 500;
+    planeFilter.PlaneTolerance = 0.152; // meters
 
-  planeFilter.ClusteringDistance = 0.3; // meters
-  planeFilter.MaximumDistance = 500;
-  planeFilter.PlaneTolerance = 0.152; // meters
-
-  var planeSelCount = await lasDatasetLayer.SelectAsync(planeFilter, SelectionCombinationMethod.New);
+    var planeSelCount = await lasDatasetLayer.SelectAsync(planeFilter, SelectionCombinationMethod.New);
+  });
 ```
 
 ### Select using LasPointRailSelectionFilter
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(async () =>
+  {
+    var railFilter = new LasPointRailSelectionFilter();
+    railFilter.VisiblePoints = true;
+    railFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+    railFilter.FilterGeometry = polygon;
 
-  var railFilter = new LasPointRailSelectionFilter();
-  railFilter.VisiblePoints = true;
-  railFilter.ClassCodes = new List<int>();  // empty list means all classification codes
-  railFilter.FilterGeometry = polygon;
+    // configure a few of the properties and accept defaults for others
+    railFilter.SearchRadius = 0.5; // meters
+    railFilter.RailThickness = 0.2; // meters
+    railFilter.MaximumLength = 225; // meters
 
-  // configure a few of the properties and accept defaults for others
-  railFilter.SearchRadius = 0.5; // meters
-  railFilter.RailThickness = 0.2; // meters
-  railFilter.MaximumLength = 225; // meters
-
-  var railSelCount = await lasDatasetLayer.SelectAsync(railFilter, SelectionCombinationMethod.New);
+    var railSelCount = await lasDatasetLayer.SelectAsync(railFilter, SelectionCombinationMethod.New);
+  });
 ```
 
 ### Select using LasPointPipelineSelectionFilter
 ```csharp
-// must be on MCT 
+await QueuedTask.Run(async () =>
+  {
+    var pipelineFilter = new LasPointPipelineSelectionFilter();
 
-  var pipelineFilter = new LasPointPipelineSelectionFilter();
+    pipelineFilter.VisiblePoints = true;
+    pipelineFilter.ClassCodes = new List<int>();  // empty list means all classification codes
+    pipelineFilter.FilterGeometry = polygon;
 
-  pipelineFilter.VisiblePoints = true;
-  pipelineFilter.ClassCodes = new List<int>();  // empty list means all classification codes
-  pipelineFilter.FilterGeometry = polygon;
+    // configure a few of the properties and accept defaults for others
+    pipelineFilter.ApplyWindCorrection = true;
+    pipelineFilter.MinimumLength = 25;  // meters
 
-  // configure a few of the properties and accept defaults for others
-  pipelineFilter.ApplyWindCorrection = true;
-  pipelineFilter.MinimumLength = 25;  // meters
-
-  var pipelineSelCount = await lasDatasetLayer.SelectAsync(pipelineFilter, SelectionCombinationMethod.New);
+    var pipelineSelCount = await lasDatasetLayer.SelectAsync(pipelineFilter, SelectionCombinationMethod.New);
+  });
 ```
 
 ### Determine if Layer has selection
@@ -938,8 +985,10 @@ var lasPointsClassBreaksRendererDef = new LasPointClassBreaksRendererDefinition(
 
 ### Clear Selection
 ```csharp
-// must be on MCT
-  lasDatasetLayer.ClearSelection();
+await QueuedTask.Run(() =>
+  {
+    lasDatasetLayer.ClearSelection();
+  });
 ```
 
 ## LAS Dataset Layer Classification
@@ -953,7 +1002,9 @@ var edits = new LasPointClassificationDescription();
 edits.ClassCode = 6;
 
 if (lasDatasetLayer.CanClassifyLasPoints(edits))
+{
   lasDatasetLayer.ClassifyLasPoints(edits, true);
+}
 
 
 // alternatively set up the LasPointClassificationDescription to modify classification flags
@@ -964,7 +1015,9 @@ edits2.SyntheticPoints = LasClassFlagEditType.Clear;
 
 // apply the edit
 if (lasDatasetLayer.CanClassifyLasPoints(edits2))
+{
   lasDatasetLayer.ClassifyLasPoints(edits2, true);
+}
 
 
 
@@ -979,7 +1032,37 @@ edits3.OverlapPoints = LasClassFlagEditType.NoChange;
 
 // apply the edit
 if (lasDatasetLayer.CanClassifyLasPoints(edits3))
+{
   lasDatasetLayer.ClassifyLasPoints(edits3, true);
+}
+```
+
+## LAS Dataset Layer Elevation Range Filter
+
+### Elevation Range Filter
+```csharp
+// get the state of the current elevation range filter
+  var isEnabled = lasDatasetLayer.IsElevationRangeFilterEnabled;
+
+  // turn off the filter
+  lasDatasetLayer.SetElevationRangeFilterEnabled(false);  // or true to turn it on
+
+  // get the current elevation range filter and access the values
+  var elevRangeFilter = lasDatasetLayer.GetElevationRangeFilter();
+  isEnabled = elevRangeFilter.IsEnabled;
+  var minZ = elevRangeFilter.MinZ;
+  var maxZ = elevRangeFilter.MaxZ;
+
+  // get minimum and maximum Z values from the LAS Dataset
+  (minZ, maxZ) = lasDatasetLayer.GetElevationRangeFromDatasetExtent();
+
+  // set the elefvation range filter values
+  //  note this doesn't change the enabled state of the elevation range filter
+  lasDatasetLayer.SetElevationRangeFilter(1.2, 4.5);
+
+  // or set the elevation range filter using a LasPointElevationRangeFilter
+  elevRangeFilter = new LasPointElevationRangeFilter(true, 1.2, 4.5);
+  lasDatasetLayer.SetElevationRangeFilter(elevRangeFilter);
 ```
 
 ## Line of Sight
@@ -1005,16 +1088,18 @@ tinLayer = null;
   //losParams.ObstructionsMultipatchFeatureClass = obsFeatureClass;
 
   // set output spatial reference
-  losParams.OutputSpatialReference = MapView.Active.Map.SpatialReference;
+  losParams.OutputSpatialReference = mapView.Map.SpatialReference;
 
   LineOfSightResult results = null;
   try
   {
-    // Note: Needs QueuedTask to run
+    await QueuedTask.Run(() =>
     {
       if (tinLayer.CanGetLineOfSight(losParams))
+      {
         results = tinLayer.GetLineOfSight(losParams);
-    }
+      }
+    });
   }
   catch (Exception)
   {
@@ -1029,11 +1114,19 @@ tinLayer = null;
     // results.IsTargetVisibleFromInvisibleLine;
 
     if (results.VisibleLine != null)
-      MapView.Active.AddOverlay(results.VisibleLine, visibleLineSymbol.MakeSymbolReference());
+    {
+      mapView.AddOverlay(results.VisibleLine, visibleLineSymbol.MakeSymbolReference());
+    }
+
     if (results.InvisibleLine != null)
-      MapView.Active.AddOverlay(results.VisibleLine, invisibleLineSymbol.MakeSymbolReference());
+    {
+      mapView.AddOverlay(results.VisibleLine, invisibleLineSymbol.MakeSymbolReference());
+    }
+
     if (results.ObstructionPoint != null)
-      MapView.Active.AddOverlay(results.ObstructionPoint, obstructionPointSymbol.MakeSymbolReference());
+    {
+      mapView.AddOverlay(results.ObstructionPoint, obstructionPointSymbol.MakeSymbolReference());
+    }
   }
 ```
 
@@ -1041,7 +1134,7 @@ tinLayer = null;
 
 ### Get Elevation, Slope, Aspect from TIN layer at a location
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // get elevation, slope and aspect values
     SurfaceValues values = tinLayer.GetSurfaceValues(mapPoint);
@@ -1051,12 +1144,12 @@ tinLayer = null;
     var slopePercent = values.SlopePercent;
     var aspectRadians = values.Aspect;
     var aspectDegrees = values.AspectDegrees;
-  }
+  });
 ```
 
 ### Get Z values from a TIN Layer
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     if (tinLayer.CanGetZs())
     {
@@ -1077,18 +1170,20 @@ tinLayer = null;
         var polylineZ = zResult.Geometry as Polyline;
       }
     }
-  }
+  });
 ```
 
 ### Interpolate Shape
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     ArcGIS.Core.Geometry.Geometry output = null;
     // interpolate z values for a geometry
     if (tinLayer.CanInterpolateShape(polyline))
+    {
       output = tinLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+    }
 
     if (output != null)
     {
@@ -1097,19 +1192,21 @@ tinLayer = null;
 
     // densify the shape before interpolating
     if (tinLayer.CanInterpolateShape(polygon))
+    {
       output = tinLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.Linear, 0.01, 0);
+    }
 
     if (output != null)
     {
       // process the output
     }
-  }
+  });
 ```
 
 ### Interpolate Shape vertices
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     // interpolate z values at the geometry vertices only
     Geometry output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
@@ -1120,25 +1217,25 @@ tinLayer = null;
 
     // or use a different interpolation method
     output = tinLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear);
-  }
+  });
 ```
 
 ### Interpolate Z at an x,y location
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     // interpolate values at the specified x,y location
     double z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
 
     // or use a different interpolation method
     z = tinLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
-  }
+  });
 ```
 
 ### Get 3D length of multipart by interpolating heights
 ```csharp
-// Note: Needs QueuedTask to run
+await QueuedTask.Run(() =>
   {
     // interpolate heights and calculate the sum of 3D distances between the vertices
     double length3d = tinLayer.GetSurfaceLength(polygon, SurfaceInterpolationMethod.NaturalNeighbor);
@@ -1148,33 +1245,35 @@ tinLayer = null;
 
     // densify the shape before interpolating
     length3d = tinLayer.GetSurfaceLength(polygon, SurfaceInterpolationMethod.NaturalNeighbor, 0.01, 0);
-  }
+  });
 ```
 
 ### Interpolate Polygon To Multipatch
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     var multipatch = tinLayer.InterpolatePolygonToMultipatch(polygon, 1024);
     if (multipatch != null)
     {
       // process the output
     }
-  }
+  });
 ```
 
 ## Terrain Layer Functionalities
 
 ### Interpolate Shape
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     ArcGIS.Core.Geometry.Geometry output = null;
     // interpolate z values for a geometry
     if (terrainLayer.CanInterpolateShape(polyline))
+    {
       output = terrainLayer.InterpolateShape(polyline, SurfaceInterpolationMethod.NaturalNeighbor);
+    }
 
     if (output != null)
     {
@@ -1183,19 +1282,21 @@ tinLayer = null;
 
     // densify the shape before interpolating
     if (terrainLayer.CanInterpolateShape(polygon))
+    {
       output = terrainLayer.InterpolateShape(polygon, SurfaceInterpolationMethod.Linear, 0.01, 0);
+    }
 
     if (output != null)
     {
       // process the output
     }
-  }
+  });
 ```
 
 ### Interpolate Shape vertices
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     // interpolate z values at the geometry vertices only
     Geometry output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.NaturalNeighbor, 0);
@@ -1206,33 +1307,33 @@ tinLayer = null;
 
     // or use a different interpolation method
     output = terrainLayer.InterpolateShapeVertices(polyline, SurfaceInterpolationMethod.Linear, 0);
-  }
+  });
 ```
 
 ### Interpolate Z at an x,y location
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     // interpolate values at the specified x,y location
     double z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.NaturalNeighborZNearest);
 
     // or use a different interpolation method
     z = terrainLayer.InterpolateZ(x, y, SurfaceInterpolationMethod.Linear);
-  }
+  });
 ```
 
 ### Interpolate Polygon To Multipatch
 ```csharp
-// Note: Needs QueuedTask to run
-  // Note: Needs 3d Analyst license to run
+// Note: Needs 3d Analyst license to run
+  await QueuedTask.Run(() =>
   {
     var multipatch = terrainLayer.InterpolatePolygonToMultipatch(polygon, 1024, 0);
     if (multipatch != null)
     {
       // process the output
     }
-  }
+  });
 ```
 
 

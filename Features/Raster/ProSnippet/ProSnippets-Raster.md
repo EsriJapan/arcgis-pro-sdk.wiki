@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Raster  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -14,21 +14,21 @@ Visual Studio:         2026
 ### Open raster dataset in a folder
 ```csharp
 // Create a FileSystemConnectionPath using the folder path.
-FileSystemConnectionPath connectionPath = new(new System.Uri(@"C:\Temp"), FileSystemDatastoreType.Raster);
-// Create a new FileSystemDatastore using the FileSystemConnectionPath.
-FileSystemDatastore dataStore = new(connectionPath);
-// Open the raster dataset.
-RasterDataset fileRasterDataset = dataStore.OpenDataset<RasterDataset>("Sample.tif");
+  FileSystemConnectionPath connectionPath = new(new System.Uri(@"C:\Temp"), FileSystemDatastoreType.Raster);
+  // Create a new FileSystemDatastore using the FileSystemConnectionPath.
+  FileSystemDatastore dataStore = new(connectionPath);
+  // Open the raster dataset.
+  fileRasterDataset = dataStore.OpenDataset<RasterDataset>("Sample.tif");
 ```
 
 ### Open raster dataset in a geodatabase
 ```csharp
 // Create a FileGeodatabaseConnectionPath using the path to the gdb. Note: This can be a path to a .sde file.
-FileGeodatabaseConnectionPath geodatabaseConnectionPath = new(new Uri(@"C:\Temp\rasters.gdb"));
-// Create a new Geodatabase object using the FileGeodatabaseConnectionPath.
-Geodatabase geodatabase = new(geodatabaseConnectionPath);
-// Open the raster dataset.
-RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample");
+  FileGeodatabaseConnectionPath geodatabaseConnectionPath = new(new Uri(@"C:\Temp\rasters.gdb"));
+  // Create a new Geodatabase object using the FileGeodatabaseConnectionPath.
+  Geodatabase geodatabase = new(geodatabaseConnectionPath);
+  // Open the raster dataset.
+  RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample");
 ```
 
 ### Get the raster dataset definition from a raster dataset
@@ -177,10 +177,14 @@ await QueuedTask.Run(() =>
 ### Calculate Raster statistics
 ```csharp
 //If a raster dataset has statistics, you can create a raster layer and get these statistics by accessing the colorizer.
+var rasterStatisticsMapView = MapView.Active;
+if (rasterStatisticsMapView == null)
+  return;
+
 await QueuedTask.Run(() =>
 {
   //Accessing the raster layer
-  var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<BasicRasterLayer>().FirstOrDefault();
+  var lyr = rasterStatisticsMapView.Map.GetLayersAsFlattenedList().OfType<BasicRasterLayer>().FirstOrDefault();
   //Getting the colorizer
   var colorizer = lyr.GetColorizer() as CIMRasterStretchColorizer;
   //Accessing the statistics

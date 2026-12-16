@@ -8,9 +8,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 ********
@@ -250,7 +250,7 @@ For the remainder of this document the 4 extensibility patterns of Pro - Add-ins
 <!--
 ### Install Pro and the Pro SDK for 3.x
 
-To migrate your add-ins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK VSIXs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+To migrate your add-ins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](Home#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK VSIXs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
@@ -262,7 +262,7 @@ Some things to keep in mind: ArcGIS Pro 3.x SDKs require Visual Studio 2022. Mak
 
 ### Pro と Pro SDK for 3.0 のインストール
 
-3.0 以上のアドインを移行するには、3.x Pro SDK をインストールする必要があります。3.x の Pro SDK の最小[要件](https://github.com/EsriJapan/arcgis-pro-sdk/wiki#開発要件)は **Visual Studio 2022** と **.NET 6** です。2.x から ArcGIS Pro 3.x SDK への移行は、アップグレードではありません。2.x から ArcGIS Pro 3.x SDK をインストールするには、エクステンション > エクステンションの管理 > オンラインを使用して、Visual Studio マーケットプレイスから Pro SDK vsixs を検索する必要があります。検索文字列は「ArcGIS Pro SDK」を使用します。インストールできるエクステンションは 3 つに分かれます：
+3.0 以上のアドインを移行するには、3.x Pro SDK をインストールする必要があります。3.x の Pro SDK の最小[要件](Home#requirements)は **Visual Studio 2022** と **.NET 6** です。2.x から ArcGIS Pro 3.x SDK への移行は、アップグレードではありません。2.x から ArcGIS Pro 3.x SDK をインストールするには、エクステンション > エクステンションの管理 > オンラインを使用して、Visual Studio マーケットプレイスから Pro SDK vsixs を検索する必要があります。検索文字列は「ArcGIS Pro SDK」を使用します。インストールできるエクステンションは 3 つに分かれます：
 
 * ArcGIS Pro SDK for .NET,
 * ArcGIS Pro SDK for .NET (Utilities)
@@ -1110,9 +1110,9 @@ The threading restrictions for`ArcGISPortal` methods have changed:
 `ArcGIS.Desktop.Core.ArcGISPortal.SignIn()`, [topic 14680](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14680.html) が変更されました。呼び出し元が構成の [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) コールバック内にない限り、`SignIn()` は QueuedTask で呼び出されます。このスレッド制限は 2.x では適用されませんでした。
 
 <!--
-`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html) callback of a Configuration, `SignOut()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
+`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `SignOut()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 -->
-`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html) が変更されました。呼び出し元が構成の [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html) コールバック内にない限り、`SignOut()` は QueuedTask で呼び出されます。このスレッド制限は 2.x では適用されませんでした。
+`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html) が変更されました。呼び出し元が構成の [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) コールバック内にない限り、`SignOut()` は QueuedTask で呼び出されます。このスレッド制限は 2.x では適用されませんでした。
 
 <!--
 `ArcGIS.Desktop.Core.ArcGISPortal.GetSignOnUsername()`, [topic 14676](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14676.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetSignOnUsername()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.

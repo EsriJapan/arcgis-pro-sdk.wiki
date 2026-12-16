@@ -4,9 +4,9 @@ Language:              C#
 Subject:               3D Analyst Data  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,40 +15,44 @@ Visual Studio:         2026
 
 ### Open a TIN Dataset
 ```csharp
-//Note: This snippet requires to be run on the MCT (Main CIM Thread)
-  string path = @"d:\Data\Tin";
-  var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.Tin);
-
-  using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
+await QueuedTask.Run(() =>
   {
-    // TIN is in a folder at d:\Data\Tin\TinDataset
+    string path = @"d:\Data\Tin";
+    var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.Tin);
 
-    string dsName = "TinDataset";
-
-    using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.TinDataset>(dsName))
+    using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
     {
-      //Do something with the dataset
+      // TIN is in a folder at d:\Data\Tin\TinDataset
+
+      string dsName = "TinDataset";
+
+      using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.TinDataset>(dsName))
+      {
+        //Do something with the dataset
+      }
     }
-  }
+  });
 ```
 
 ### Get a TIN Defintion
 ```csharp
-//Note: This snippet requires to be run on the MCT (Main CIM Thread)
-  string path = @"d:\Data\Tin";
-  var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.Tin);
-
-  using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
+await QueuedTask.Run(() =>
   {
-    // TIN is in a folder at d:\Data\Tin\TinDataset
+    string path = @"d:\Data\Tin";
+    var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.Tin);
 
-    string dsName = "TinDataset";
-
-    using (var def = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.TinDatasetDefinition>(dsName))
+    using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
     {
-      //Do something with the definition
+      // TIN is in a folder at d:\Data\Tin\TinDataset
+
+      string dsName = "TinDataset";
+
+      using (var def = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.TinDatasetDefinition>(dsName))
+      {
+        //Do something with the definition
+      }
     }
-  }
+  });
 ```
 
 ### Get Super Node Extent
@@ -273,11 +277,11 @@ using (ArcGIS.Core.Data.Analyst3D.TinNode nodeFromIndex = tinDataset.GetNodeByIn
     // do something with the triangle
   }
 
-  // get the set of natural neighbors 
+  // get the set of natural neighbors
   // (set of nodes that "mapPoint" would connect with to form triangles if it was added to the TIN)
   IReadOnlyList<ArcGIS.Core.Data.Analyst3D.TinNode> naturalNeighbors = tinDataset.GetNaturalNeighbors(mapPoint);
 
-  // get the set of triangles whose circumscribed circle contains "mapPoint" 
+  // get the set of triangles whose circumscribed circle contains "mapPoint"
   IReadOnlyList<ArcGIS.Core.Data.Analyst3D.TinTriangle> triangles = tinDataset.GetTriangleNeighborhood(mapPoint);
 ```
 
@@ -286,10 +290,10 @@ using (ArcGIS.Core.Data.Analyst3D.TinNode nodeFromIndex = tinDataset.GetNodeByIn
 // is the node "inside"
   var isInsideNode = node.IsInsideDataArea;
 
-  // get all other nodes connected to "node" 
+  // get all other nodes connected to "node"
   IReadOnlyList<ArcGIS.Core.Data.Analyst3D.TinNode> adjNodes = node.GetAdjacentNodes();
 
-  // get all edges that share "node" as a from node. 
+  // get all edges that share "node" as a from node.
   IReadOnlyList<ArcGIS.Core.Data.Analyst3D.TinEdge> edges = node.GetIncidentEdges();
 
   // get all triangles that share "node"
@@ -334,7 +338,7 @@ using (ArcGIS.Core.Data.Analyst3D.TinNode nodeFromIndex = tinDataset.GetNodeByIn
   polygon = triangle.ToPolygon();
   // triangle length
   var triLength = triangle.Length;
-  // triangle area 
+  // triangle area
   var triArea = triangle.Area;
   // is the triangle "inside"
   var isInsideTriangle = triangle.IsInsideDataArea;
@@ -442,7 +446,7 @@ var fields = featureClass.GetDefinition().GetFields();
 ### Add mass points
 ```csharp
 // Add points with no tag value and height = 17.
-  // The points have the same spatial reference as the tin editor, so there is no need to provide it. 
+  // The points have the same spatial reference as the tin editor, so there is no need to provide it.
   tinEditor.AddMassPoints(points, 0, 17);
 
   Coordinate3D[] coordinate3Ds = new Coordinate3D[] //Define some coordinates
@@ -454,7 +458,7 @@ var fields = featureClass.GetDefinition().GetFields();
   // Add coordinates as nodes with tag value = 42. The height will come from the z-values of the coordinates.
   tinEditor.AddMassPointsZ(coordinate3Ds, 42);
   // Add z-aware points with tag value = 21. The height will come from the z-values of the points.
-  // The points are in a different spatial reference than the tin editor, so we provide the spatial 
+  // The points are in a different spatial reference than the tin editor, so we provide the spatial
   // reference of the points. The points will be projected to the spatial reference of the tin editor.
   tinEditor.AddMassPointsZ(pointsZ, 21, SpatialReferenceBuilder.CreateSpatialReference(54004));
 ```
@@ -467,8 +471,8 @@ var fields = featureClass.GetDefinition().GetFields();
 
 ### Add polygons
 ```csharp
-// Add polygons with tagValue = 42 and height = 12. 
-  // The polygons are in a different spatial reference than the tin editor, so we provide the spatial 
+// Add polygons with tagValue = 42 and height = 12.
+  // The polygons are in a different spatial reference than the tin editor, so we provide the spatial
   // reference of the polygons. The polygons will be projected to the spatial reference of the tin editor.
   Polygon[] polygons = new Polygon[] //Define some polygons
   {
@@ -485,7 +489,7 @@ var fields = featureClass.GetDefinition().GetFields();
   };
   tinEditor.AddPolygons(polygons, TinSurfaceType.ZLessSoftLine, 42, 12, SpatialReferenceBuilder.CreateSpatialReference(54004));
 
-  // Add z-aware polygons with no tag value. The height comes from the z-values of the vertices. 
+  // Add z-aware polygons with no tag value. The height comes from the z-values of the vertices.
   // The polygons are in the same spatial reference as the tin editor, so there is no need to provide it.
   Polygon[] polygonsZ = new Polygon[] //Define some z-aware polygons
   {
@@ -505,8 +509,8 @@ var fields = featureClass.GetDefinition().GetFields();
 
 ### Add polylines
 ```csharp
-// Add polylines with tagValue = 42 and height = 12. 
-  // The polylines are in a different spatial reference than the tin editor, so we provide the spatial 
+// Add polylines with tagValue = 42 and height = 12.
+  // The polylines are in a different spatial reference than the tin editor, so we provide the spatial
   // reference of the polylines. The polylines will be projected to the spatial reference of the tin editor.
   Polyline[] polylines = new Polyline[] //Define some polylines
   {
@@ -523,7 +527,7 @@ var fields = featureClass.GetDefinition().GetFields();
   };
   tinEditor.AddPolylines(polylines, TinSurfaceType.ZLessSoftLine, 42, 12, SpatialReferenceBuilder.CreateSpatialReference(54004));
 
-  // Add z-aware polylines with no tag value. The height comes from the z-values of the vertices. 
+  // Add z-aware polylines with no tag value. The height comes from the z-values of the vertices.
   // The polylines are in the same spatial reference as the tin editor, so there is no need to provide it.
   Polyline[] polylinesZ = new Polyline[] //Define some z-aware polylines
   {
@@ -567,7 +571,7 @@ var fields = featureClass.GetDefinition().GetFields();
 
 ### Delete node
 ```csharp
-// Delete node by index 
+// Delete node by index
   tinEditor.DeleteNode(7);
 
   // Node indices start at 1.
@@ -632,8 +636,8 @@ var fields = featureClass.GetDefinition().GetFields();
 
 ### Create a new TIN and save edits
 ```csharp
-// Create a new TIN 
-  tinEditor = new TinEditor(MapView.Active.Extent); // or use any envelope 
+// Create a new TIN
+  tinEditor = new TinEditor(mapView.Extent); // or use any envelope
   tinEditor.AddMassPoints(points, 42, 13.7);
 
   // Since the TIN doesn't exist on disk, you can't call SaveEdits.
@@ -712,7 +716,7 @@ string tinPath = "C:\\Tin"; //original TIN path
   // Adding twenty points
   tinEditor.AddMassPoints(points, 10, 112.5);
 
-  // Calling SaveAs creates a new TIN on disk, and 
+  // Calling SaveAs creates a new TIN on disk, and
   // the tin editor points to the new TIN.
   string tinPath2 = "C:\\Tin2";
   tinEditor.SaveAs(tinPath2, true);
@@ -742,35 +746,40 @@ string tinPath = "C:\\Tin"; //original TIN path
 
 ### Open a Terrain
 ```csharp
-//Note: Use QueuedTask.Run to run on the MCT
-  string path = @"d:\Data\Terrain\filegdb_Containing_A_Terrain.gdb";
-  var fileConnection = new FileGeodatabaseConnectionPath(new Uri(path));
-
-  using (Geodatabase dataStore = new Geodatabase(fileConnection))
+await QueuedTask.Run(() =>
   {
-    string dsName = "nameOfTerrain";
+    string path = @"d:\Data\Terrain\filegdb_Containing_A_Terrain.gdb";
+    var fileConnection = new FileGeodatabaseConnectionPath(new Uri(path));
 
-    using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.Terrain>(dsName))
+    using (Geodatabase dataStore = new Geodatabase(fileConnection))
     {
+      string dsName = "nameOfTerrain";
+
+      using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.Terrain>(dsName))
+      {
+      }
     }
-  }
+  });
 ```
 
 ### Get a Terrain Definition
 ```csharp
-string path = @"d:\Data\Terrain\filegdb_Containing_A_Terrain.gdb";
-  var fileConnection = new FileGeodatabaseConnectionPath(new Uri(path));
-  //Note: Use QueuedTask.Run to run on the MCT 
-  using (Geodatabase dataStore = new Geodatabase(fileConnection))
+await QueuedTask.Run(() =>
   {
-    string dsName = "nameOfTerrain";
+    string path = @"d:\Data\Terrain\filegdb_Containing_A_Terrain.gdb";
+    var fileConnection = new FileGeodatabaseConnectionPath(new Uri(path));
 
-    using (var terrainDefinition = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.TerrainDefinition>(dsName))
+    using (Geodatabase dataStore = new Geodatabase(fileConnection))
     {
-      // get the feature class names that are used in the terrain
-      var fcNames = terrainDefinition.GetFeatureClassNames();
+      string dsName = "nameOfTerrain";
+
+      using (var terrainDefinition = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.TerrainDefinition>(dsName))
+      {
+        // get the feature class names that are used in the terrain
+        var fcNames = terrainDefinition.GetFeatureClassNames();
+      }
     }
-  }
+  });
 ```
 
 ### Get datasources from a Terrain
@@ -820,36 +829,39 @@ var pyramidType = terrainDef.GetPyramidType();
 
 ### Open a LAS Dataset
 ```csharp
-//Note: Use QueuedTask.Run to run on the MCT 
-
-  string path = @"d:\Data\LASDataset";
-  var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.LasDataset);
-
-  using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
+await QueuedTask.Run(() =>
   {
-    string name = "utrecht_tile.lasd";      // can specify with or without the .lasd extension
+    string path = @"d:\Data\LASDataset";
+    var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.LasDataset);
 
-    using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.LasDataset>(name))
+    using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
     {
+      string name = "utrecht_tile.lasd";      // can specify with or without the .lasd extension
 
+      using (var dataset = dataStore.OpenDataset<ArcGIS.Core.Data.Analyst3D.LasDataset>(name))
+      {
+      }
     }
-  }
+  });
 ```
 
 ### Get a LAS Dataset Defintion
 ```csharp
-//Note: Use QueuedTask.Run to run on the MCT
-  string path = @"d:\Data\LASDataset";
-  var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.LasDataset);
-
-  using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
+await QueuedTask.Run(() =>
   {
-    string name = "utrecht_tile.lasd";      // can specify with or without the .lasd extension
+    string path = @"d:\Data\LASDataset";
+    var fileConnection = new FileSystemConnectionPath(new Uri(path), FileSystemDatastoreType.LasDataset);
 
-    using (var dataset = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.LasDatasetDefinition>(name))
+    using (FileSystemDatastore dataStore = new FileSystemDatastore(fileConnection))
     {
-      //Use the dataset
+      string name = "utrecht_tile.lasd";      // can specify with or without the .lasd extension
+
+      using (var dataset = dataStore.GetDefinition<ArcGIS.Core.Data.Analyst3D.LasDatasetDefinition>(name))
+      {
+        //Use the dataset
+      }
     }
+  });
 ```
 
 ### Get Individual File Information from a LAS Dataset

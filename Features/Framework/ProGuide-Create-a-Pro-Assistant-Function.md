@@ -4,8 +4,8 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
 Date:          04/09/2025
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide explains the step by step process on how to create an ArcGIS Pro Assistant Extension to extend ArcGIS Pro's Assistant. The ArcGIS Pro Assistant can enhance productivity by helping you complete GIS tasks efficiently. It is embedded in ArcGIS Pro and uses artificial intelligence to answer your questions, generate queries, and perform actions. The built-in functionality of the Pro Assistant can be extended via the SDK by creating your own custom Assistant Extension class. An Assistant Extension class can contain one or more Assistant functions that will be invoked by the Assistant using AI.

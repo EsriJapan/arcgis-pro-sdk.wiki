@@ -73,6 +73,10 @@
 
 * [Classify LAS Points](ProSnippets-3D-Analyst-Layers#classify-las-points)<br>
 
+### [LAS Dataset Layer Elevation Range Filter](ProSnippets-3D-Analyst-Layers#las-dataset-layer-elevation-range-filter)
+
+* [Elevation Range Filter](ProSnippets-3D-Analyst-Layers#elevation-range-filter)<br>
+
 ### [Line of Sight](ProSnippets-3D-Analyst-Layers#line-of-sight)
 
 * [Get Line of Sight](ProSnippets-3D-Analyst-Layers#get-line-of-sight)<br>

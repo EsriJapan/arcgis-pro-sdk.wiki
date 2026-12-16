@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -23,16 +23,15 @@ var templateFileName = "Layout.pagx";
   // Create an IProjectItem using a layout template pagx file
   IProjectItem pagx = ItemFactory.Instance.Create(layoutTemplateFilePath) as IProjectItem;
   // Add the IProjectItem to the current project
-  //Note: Needs QueuedTask to run
-  Project.Current.AddItem(pagx);
+  var project = Project.Current;
+  await QueuedTask.Run(() => project.AddItem(pagx));
 ```
 
 ### Get a Layout by name from the current project
 ```csharp
 LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>()
     .FirstOrDefault((lpi) => lpi.Name == "MyLayout");
-  //Note: Needs QueuedTask to run
-  Layout layoutByName = layoutItemByName.GetLayout();
+  Layout layoutByName = await QueuedTask.Run(() => layoutItemByName.GetLayout());
 ```
 
 ### Reference layout project items and their associated layout
@@ -52,15 +51,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 ### Open a layout project item in a new view
 ```csharp
 //Open a layout project item in a new view.
-  //A layout project item may exist but it may not be open in a view. 
+  //A layout project item may exist but it may not be open in a view.
 
   //Reference a layout project item by name
   LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>()
                             .FirstOrDefault(item => item.Name.Equals("MyLayoutItem"));
 
   //Get the layout associated with the layout project item
-  //Note: Needs QueuedTask to run
-  Layout layoutFromItem = layoutItemByName.GetLayout();  //Worker thread
+  Layout layoutFromItem = await QueuedTask.Run(() => layoutItemByName.GetLayout());
 
   //Create the new pane - call on UI
   ILayoutPane iNewLayoutPane = await ProApp.Panes.CreateLayoutPaneAsync(layout); //GUI thread
@@ -71,13 +69,16 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 //Activate an already open layout view.
   //A layout view may be open but it may not be active.
 
-  //Find the pane that references the layout and activate it. 
+  //Find the pane that references the layout and activate it.
   //Note - there can be multiple panes referencing the same layout.
   foreach (var pane in ProApp.Panes)
   {
     var layoutPane = pane as ILayoutPane;
     if (layoutPane == null)  //if not a layout view, continue to the next pane
+    {
       continue;
+    }
+
     if (layoutPane.LayoutView.Layout == layout) //activate the view
     {
       (layoutPane as Pane).Activate();
@@ -102,27 +103,32 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 ### Import a pagx into a project
 ```csharp
 //Create a layout project item from importing a pagx file
-  //Note: Needs QueuedTask to run
-  IProjectItem pagx = ItemFactory.Instance.Create(
-                            @"C:\Temp\Layout.pagx") as IProjectItem;
-  Project.Current.AddItem(pagx);
+  var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
+    IProjectItem pagx = ItemFactory.Instance.Create(
+                              @"C:\Temp\Layout.pagx") as IProjectItem;
+    project.AddItem(pagx);
+  });
 ```
 
 ### Remove a layout project item
 ```csharp
 //Remove a layout project item.
   //Remove the layout from the project
-  //Note: Needs QueuedTask to run
-  Project.Current.RemoveItem(layoutItem);
+  var project = Project.Current;
+  await QueuedTask.Run(() => project.RemoveItem(layoutItem));
 ```
 
 ### Create a new, basic layout and open it
 ```csharp
 //Create a new, basic layout and open it.
-  //Create layout with minimum set of parameters on the worker thread
-  //Note: Needs QueuedTask to run
-  var myNewLayout = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
-  myNewLayout.SetName("New 8.5x11 Layout");
+  var myNewLayout = await QueuedTask.Run(() =>
+  {
+    var newLayout = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
+    newLayout.SetName("New 8.5x11 Layout");
+    return newLayout;
+  });
 
   //Open new layout on the GUI thread
   await ProApp.Panes.CreateLayoutPaneAsync(myNewLayout);
@@ -132,11 +138,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 ```csharp
 //Create a new layout using a modified CIM and open it.
   //The CIM exposes additional members that may not be
-  //available through the managed API.  
+  //available through the managed API.
   //In this example, optional guides are added.
-  //Create a new CIMLayout on the worker thread
-
-  //Note: Needs QueuedTask to run
   //Set up a CIM page
   CIMPage newPage = new CIMPage
   {
@@ -183,8 +186,12 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   newPage.Guides = guideList.ToArray();
 
   //Construct the new layout using the customized cim definitions
-  var layout_local = LayoutFactory.Instance.CreateLayout(newPage);
-  layout_local.SetName("New 8.5x11 Layout");
+  var layout_local = await QueuedTask.Run(() =>
+  {
+    var newLayout = LayoutFactory.Instance.CreateLayout(newPage);
+    newLayout.SetName("New 8.5x11 Layout");
+    return newLayout;
+  });
 
   //Open new layout on the GUI thread
   await ProApp.Panes.CreateLayoutPaneAsync(layout_local);
@@ -198,19 +205,21 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                          .FirstOrDefault(item => item.Name.Equals("MyLayoutItem"));
   if (layoutItem != null)
   {
-    //Note: Needs QueuedTask to run
-    //Get the layout
-    Layout lyt = lytItem.GetLayout();
-    if (lyt != null)
+    await QueuedTask.Run(() =>
     {
-      //Change properties
-      CIMPage page = lyt.GetPage();
-      page.Width = 8.5;
-      page.Height = 11;
+      //Get the layout
+      Layout lyt = lytItem.GetLayout();
+      if (lyt != null)
+      {
+        //Change properties
+        CIMPage page = lyt.GetPage();
+        page.Width = 8.5;
+        page.Height = 11;
 
-      //Apply the changes to the layout
-      lyt.SetPage(page);
-    }
+        //Apply the changes to the layout
+        lyt.SetPage(page);
+      }
+    });
   }
 ```
 
@@ -218,7 +227,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
 ### Create Circle Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D center = new Coordinate2D(2, 4);
@@ -241,12 +251,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //Make an element to add to GraphicsLayer or Layout
   //var elemInfo = new ElementInfo() { Anchor = Anchor.CenterPoint };
   //GraphicElement cirElm = ElementFactory.Instance.CreateGraphicElement(
-  //  layout, circleGraphic, "New Circle", true, elemInfo);
+    //  layout, circleGraphic, "New Circle", true, elemInfo);
+  });
 ```
 
 ### Create Circle Text Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D center = new Coordinate2D(4.5, 4);
   var eabCir = new EllipticArcBuilderEx(center, 0.5, ArcOrientation.ArcClockwise);
@@ -265,12 +277,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   //Make an element to add to GraphicsLayer or Layout
   //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic,
-  //  "New Circle Text", true);
+    //  "New Circle Text", true);
+  });
 ```
 
 ### Create Bezier Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D pt1 = new Coordinate2D(3.5, 7.5);
@@ -289,12 +303,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     TextType.SplinedText, bezPl, sym, "Splined text");
 
   //Make an element to add to GraphicsLayer or Layout
-  //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+    //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+  });
 ```
 
 ### Create Legend Patch Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
@@ -326,12 +342,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //  Anchor = Anchor.LeftMidPoint
   //};
   //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic,
-  //  "New Legend Patch", true, elemInfo);
+    //  "New Legend Patch", true, elemInfo);
+  });
 ```
 
 ### Create Arrow Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plCoords = new List<Coordinate2D>();
@@ -354,12 +372,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   //Make an element to add to GraphicsLayer or Layout
   //var ge = ElementFactory.Instance.CreateGraphicElement(
-  //  layout, graphic, "Arrow Line", false);
+    //  layout, graphic, "Arrow Line", false);
+  });
 ```
 
 ### Create Picture Graphic
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D ll = new Coordinate2D(3.5, 1);
   Coordinate2D ur = new Coordinate2D(5.5, 2);
@@ -370,7 +390,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   var graphic = GraphicFactory.Instance.CreatePictureGraphic(env.Center, picPath);
 
   //Make an element to add to GraphicsLayer or Layout
-  //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+    //var ge = ElementFactory.Instance.CreateGraphicElement(layout, graphic);
+  });
 ```
 
 ### Get Graphic Outline
@@ -388,7 +409,9 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 //given a graphic, extract its outline geometry
   var graphic_elem = layout.GetElementsAsFlattenedList().OfType<GraphicElement>()?.FirstOrDefault();
   if (graphic_elem != null)//can be point, line, poly, or text
+  {
     return;
+  }
 
   var outline = GraphicFactory.Instance.GetGraphicOutline(layout, graphic_elem.GetGraphic());
   //create an element using the outline
@@ -400,7 +423,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
 ### Create Ellipse Graphic Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D center = new Coordinate2D(2, 2.75);
@@ -421,11 +445,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   var elpElm = ElementFactory.Instance.CreateGraphicElement(
     layout, poly, ellipseSym, "New Ellipse");
+  });
 ```
 
 ### Create Lasso Line, Freehand Graphic Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   List<Coordinate2D> plCoords = new List<Coordinate2D>();
   plCoords.Add(new Coordinate2D(1.5, 10.5));
@@ -445,11 +471,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   var ge = ElementFactory.Instance.CreateGraphicElement(
                           layout, linePl, lineSym, "New Freehand");
+  });
 ```
 
 ### Create Lasso Polygon, Freehand Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
   plyCoords.Add(new Coordinate2D(1, 1));
@@ -471,11 +499,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   ElementFactory.Instance.CreateGraphicElement(
     layout, poly, polySym, "New Lasso");
+  });
 ```
 
 ### Create Line Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plCoords = new List<Coordinate2D>();
@@ -486,7 +517,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
 
   //Reference a line symbol in a style
-  var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
+  var ProjectStyles = project.GetItems<StyleProjectItem>();
   StyleProjectItem style = ProjectStyles.First(x => x.Name == "ArcGIS 2D");
   var symStyle = style.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Markers")[0];
   CIMLineSymbol lineSym = symStyle.Symbol as CIMLineSymbol;
@@ -496,17 +527,20 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
   ElementFactory.Instance.CreateGraphicElement(
     layout, linePl, lineSym, "New Line");
+  });
 ```
 
 ### Create Point Element
 ```csharp
-//Note: Must be on QueuedTask.Run(() => { ...
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
 
   //Reference a point symbol in a style
-  StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem stylePrjItm = project.GetItems<StyleProjectItem>()
             .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   SymbolStyleItem symStyleItm = stylePrjItm.SearchSymbols(
                         StyleItemType.PointSymbol, "City Hall")[0];
@@ -528,11 +562,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   ElementFactory.Instance.CreateGraphicElement(
     layout, graphic, "New Point", true, elemInfo);
+  });
 ```
 
 ### Create Polygon Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
@@ -552,11 +588,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   ElementFactory.Instance.CreateGraphicElement(
     layout, poly, polySym, "New Polygon", false);
+  });
 ```
 
 ### Create Rectangle Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(1.0, 4.75);
@@ -579,11 +617,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   ElementFactory.Instance.CreateGraphicElement(
     layout, env, polySym, "New Rectangle", false, elemInfo);
+  });
 ```
 
 ### Create Bezier Curve Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D pt1 = new Coordinate2D(1, 7.5);
   Coordinate2D pt2 = new Coordinate2D(1.66, 8);
@@ -598,11 +638,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     ColorFactory.Instance.RedRGB, 4.0, SimpleLineStyle.DashDot);
 
   ElementFactory.Instance.CreateGraphicElement(layout, bezPl, lineSym, "New Bezier");
+  });
 ```
 
 ### Create Graphic Elements
 ```csharp
-//Note:Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
@@ -630,11 +672,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     layout, new List<CIMGraphic>() { g1, g2, g3 },
     new List<string>() { "Poly", "Envelope", "MapPoint" },
     true);
+  });
 ```
 
 ### Create Graphic Element using CIMGraphic
 ```csharp
-//Note: on the QueuedTask
+await QueuedTask.Run(() =>
+  {
   //Place symbol on the layout
   MapPoint location = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
 
@@ -642,7 +686,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                         ColorFactory.Instance.GreenRGB);
 
-  //create a CIMGraphic 
+  //create a CIMGraphic
   var graphic = new CIMPointGraphic()
   {
     Symbol = pt_symbol.MakeSymbolReference(),
@@ -653,11 +697,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   ElementFactory.Instance.CreateGraphicElement(layout, graphic);
   ElementFactory.Instance.CreateGraphicElement(layout, graphicFactory);
+  });
 ```
 
 ### Create Graphic Element using CIMSymbol
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Place symbol on the layout
   MapPoint location = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
 
@@ -666,11 +712,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                         ColorFactory.Instance.GreenRGB);
 
   ElementFactory.Instance.CreateGraphicElement(layout, location, pt_symbol);
+  });
 ```
 
 ### Bulk Element creation
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //List of Point graphics
   var listGraphics = new List<CIMPointGraphic>();
@@ -688,7 +736,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     for (int col = 0; col <= dy; ++col)
     {
       point = MapPointBuilderEx.CreateMapPoint(col, row);
-      //create a CIMGraphic 
+      //create a CIMGraphic
       var graphic = new CIMPointGraphic()
       {
         Symbol = pointSymbol.MakeSymbolReference(),
@@ -707,11 +755,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                                                      layout, listGraphics);
   var bulkgraphicsFactory = ElementFactory.Instance.CreateGraphicElements(
                                                      layout, listGraphicsFactory);
+  });
 ```
 
 ### Create Element using a CIMGraphicElement
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Place symbol on the layout
   MapPoint point = MapPointBuilderEx.CreateMapPoint(new Coordinate2D(9, 1));
@@ -720,7 +770,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                         ColorFactory.Instance.GreenRGB);
 
-  //create a CIMGraphic 
+  //create a CIMGraphic
   var graphic = new CIMGraphicElement()
   {
     Graphic = new CIMPointGraphic()
@@ -730,17 +780,20 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
     }
   };
   ElementFactory.Instance.CreateElement(layout, graphic);
+  });
 ```
 
 ### Create point graphic with symbology
 ```csharp
 //Create a simple 2D point graphic and apply an existing point style item as the symbology.
-  //Note: Must be on QueuedTask.Run
-  //Build 2D point geometry  
+  var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
+  //Build 2D point geometry
   Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
 
   //(optionally) Reference a point symbol in a style
-  StyleProjectItem ptStylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem ptStylePrjItm = project.GetItems<StyleProjectItem>()
                                 .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   SymbolStyleItem ptSymStyleItm = ptStylePrjItm.SearchSymbols(
                                          StyleItemType.PointSymbol, "City Hall")[0];
@@ -753,18 +806,21 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //This would eliminate the four optional lines of code above that
   //reference a style.
   //CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
-  //                  ColorFactory.Instance.RedRGB, 25.0, SimpleMarkerStyle.Star);  
+  //                  ColorFactory.Instance.RedRGB, 25.0, SimpleMarkerStyle.Star);
 
   GraphicElement ptElm = ElementFactory.Instance.CreateGraphicElement(
                                  layout, coord2D.ToMapPoint(), pointSym);
   ptElm.SetName("New Point");
+  });
 ```
 
 ### Create line graphic with symbology
 ```csharp
 //Create a simple 2D line graphic and apply an existing line
   //style item as the symbology.
-  //Note: Must be on QueuedTask.Run
+  var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
   //Build 2d line geometry
   List<Coordinate2D> plCoords = new List<Coordinate2D>();
   plCoords.Add(new Coordinate2D(1, 8.5));
@@ -775,7 +831,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   Polyline linePl = PolylineBuilderEx.CreatePolyline(plCoords);
 
   //(optionally) Reference a line symbol in a style
-  StyleProjectItem lnStylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem lnStylePrjItm = project.GetItems<StyleProjectItem>()
                                 .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   SymbolStyleItem lnSymStyleItm = lnStylePrjItm.SearchSymbols(
                                 StyleItemType.LineSymbol, "Line with 2 Markers")[0];
@@ -789,12 +845,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //reference a style.
   //
   //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(
-  //         ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);  
+  //         ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
 
 
   GraphicElement lineElm = ElementFactory.Instance.CreateGraphicElement(
                                               layout, linePl, lineSym);
   lineElm.SetName("New Line");
+  });
 ```
 
 ### Create rectangle graphic with simple symbology
@@ -802,7 +859,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 //Create a simple 2D rectangle graphic and apply simple fill and
   //outline symbols.
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //Build 2D envelope geometry
   Coordinate2D rec_ll = new Coordinate2D(1.0, 4.75);
@@ -823,6 +881,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   GraphicElement recElm2 = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
                             layout, PredefinedShape.Rectangle, rec_env, polySym,
                             "New Rectangle2");
+  });
 ```
 
 ## Create Text Graphic Elements
@@ -831,7 +890,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 ```csharp
 //Create a simple point text element and assign basic symbology and text settings.
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
   //Build 2D point geometry
   Coordinate2D coord2D = new Coordinate2D(3.5, 10);
 
@@ -853,12 +913,14 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   //Change additional text properties
   ptTxtElm.SetX(4.5);
   ptTxtElm.SetY(9.5);
+  });
 ```
 
 ### Create Rectangle Paragraph Text Element 1
 ```csharp
-//Note: Must be on QueuedTask.Run
-  //Create rectangle text with background and border symbology.  
+await QueuedTask.Run(() =>
+  {
+  //Create rectangle text with background and border symbology.
   //Build 2D polygon geometry
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
   plyCoords.Add(new Coordinate2D(3.5, 7));
@@ -880,7 +942,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   GraphicElement polyTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.RectangleParagraph, poly, sym, text, "Polygon Paragraph");
 
-  //(Optionally) Modify paragraph border 
+  //(Optionally) Modify paragraph border
   CIMGraphic polyTxtGra = polyTxtElm.GetGraphic();
   CIMParagraphTextGraphic cimPolyTxtGra = polyTxtGra as CIMParagraphTextGraphic;
   cimPolyTxtGra.Frame.BorderSymbol = new CIMSymbolReference();
@@ -888,6 +950,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                SymbolFactory.Instance.ConstructLineSymbol(
                           ColorFactory.Instance.GreyRGB, 1.0, SimpleLineStyle.Solid);
   polyTxtElm.SetGraphic(polyTxtGra);
+  });
 ```
 
 ### Create a Dynamic Point Text Element
@@ -898,17 +961,20 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   String title = @"<dyn type = ""page"" property = ""name"" />";
   Coordinate2D llTitle = new Coordinate2D(6, 2.5);
   //Create with default text properties
-  //Note: Must be on QueuedTask.Run
-  TextElement titleGraphics = ElementFactory.Instance.CreateTextGraphicElement(
-                  layout, TextType.PointText, llTitle.ToMapPoint(), null, title) as TextElement;
+  await QueuedTask.Run(() =>
+  {
+    TextElement titleGraphics = ElementFactory.Instance.CreateTextGraphicElement(
+                    layout, TextType.PointText, llTitle.ToMapPoint(), null, title) as TextElement;
 
-  //Modify the text properties
-  titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
+    //Modify the text properties
+    titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
+  });
 ```
 
 ### Create Point Text Element 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D coord2D = new Coordinate2D(3.5, 10);
 
@@ -921,11 +987,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   GraphicElement ptTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.PointText, coord2D.ToMapPoint(), sym, textString,
     "New Point Text", true, elemInfo);
+  });
 ```
 
 ### Create Polygon Paragraph Text Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plyCoords = new List<Coordinate2D>();
@@ -947,11 +1015,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   var ge = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.PolygonParagraph, poly, sym, text,
           "New Polygon Text", true);
+        });
 ```
 
 ### Create Rectangle Paragraph Text Element 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(3.5, 4.75);
@@ -965,7 +1035,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
                 "<BOL>wraps to other lines</BOL>" +
                 " so that we can see the effects.";
 
-  //(Optionally) Modify border and background with 50% transparency 
+  //(Optionally) Modify border and background with 50% transparency
   //CIMGraphic recTxtGra = recTxtElm.Graphic;
   //CIMParagraphTextGraphic cimRecTxtGra = recTxtGra as CIMParagraphTextGraphic;
   //CIMSymbolReference cimRecTxtBorder = cimRecTxtGra.Frame.BorderSymbol;
@@ -985,11 +1055,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   var ge = ElementFactory.Instance.CreateTextGraphicElement(layout,
               TextType.RectangleParagraph, env, sym, text, "New Rectangle Text");
+  });
 ```
 
 ### Create Circle Text Element
 ```csharp
-//Note: Must be on QueuedTask.Run(() => { ...
+await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D center = new Coordinate2D(4.5, 4);
   var eabCir = new EllipticArcBuilderEx(center, 0.5, ArcOrientation.ArcClockwise);
@@ -1005,11 +1077,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   GraphicElement cirTxtElm = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.CircleParagraph, poly, sym, text, "New Circle Text", false);
+  });
 ```
 
 ### Create Bezier Text Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D pt1 = new Coordinate2D(3.5, 7.5);
@@ -1027,11 +1101,13 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
   var ge = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.SplinedText, bezPl, sym, "this is the bezier text",
           "New Bezier Text", true, new ElementInfo() { Anchor = Anchor.CenterPoint });
+        });
 ```
 
 ### Create Ellipse Text Element
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D center = new Coordinate2D(4.5, 2.75);
@@ -1048,6 +1124,7 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 
   GraphicElement ge = ElementFactory.Instance.CreateTextGraphicElement(
     layout, TextType.PolygonParagraph, poly, sym, text, "New Ellipse Text", false);
+  });
 ```
 
 ## Create Predefined Shapes And Arrows
@@ -1055,7 +1132,8 @@ LayoutProjectItem layoutItemByName = Project.Current.GetItems<LayoutProjectItem>
 ### Create Predefined Shape Graphic Element
 ```csharp
 PredefinedShape shapeType = PredefinedShape.Circle;
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //PredefinedShape shapeType =
   //              PredefinedShape.Circle | Cloud | Cross |Circle | Triangle | ... ;
@@ -1073,11 +1151,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
                          layout, shapeType, env.Center, env.Width, env.Height,
                           poly_sym, shapeType.ToString(), true);
+  });
 ```
 
 ### Create Predefined Shape Graphic Element 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(6.5, 7);
@@ -1091,11 +1171,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
     layout, PredefinedShape.RoundedRectangle, env, poly_sym, "Rounded Rect", true);
+  });
 ```
 
 ### Create Predefined Shape Graphic Element 3
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D center = new Coordinate2D(2, 2.75);
@@ -1115,11 +1197,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   var ge = ElementFactory.Instance.CreatePredefinedShapeGraphicElement(
     layout, PredefinedShape.Ellipse, poly.Extent.Center, 0, 0, ellipseSym,
     "New Ellipse2", false, new ElementInfo() { Anchor = Anchor.TopRightCorner });
+  });
 ```
 
 ### Create Line Arrow Element
 ```csharp
-//Note: Must be on QueuedTask.Run(() => { ...
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   List<Coordinate2D> plCoords = new List<Coordinate2D>();
@@ -1142,13 +1226,15 @@ PredefinedShape shapeType = PredefinedShape.Circle;
     layout, linePl, arrowInfo, "Arrow Line", true,
                               new ElementInfo() { Rotation = 15.0 });
   //lineElm.SetName("New Line");
+  });
 ```
 
 ## Picture Elements
 
 ### Create Picture Graphic Element using CIMSymbol
 ```csharp
-//Note: Must be on QueuedTask.Run(() => { ...
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(0.5, 1);
@@ -1160,13 +1246,15 @@ PredefinedShape shapeType = PredefinedShape.Circle;
     "SamplePicture.jpg");
   var pic_gr = ElementFactory.Instance.CreatePictureGraphicElement(
     layout, env.Center, picPath, "New Picture", true, new ElementInfo() { Anchor = Anchor.CenterPoint });
+  });
 ```
 
 ### Create a new picture element with advanced symbol settings
 ```csharp
 //Create a picture element and also set background and border symbology.
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //Build 2D envelope geometry
   Coordinate2D pic_ll = new Coordinate2D(6, 1);
@@ -1179,7 +1267,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   GraphicElement picElm = ElementFactory.Instance.CreatePictureGraphicElement(
                                        layout, env, picPath, "New Picture");
 
-  //(Optionally) Modify the border and shadow 
+  //(Optionally) Modify the border and shadow
   CIMGraphic picGra = picElm.GetGraphic();
   CIMPictureGraphic cimPicGra = picGra as CIMPictureGraphic;
   cimPicGra.Frame.BorderSymbol = new CIMSymbolReference();
@@ -1194,6 +1282,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   //Update the element
   picElm.SetGraphic(picGra);
+  });
 ```
 
 ## Create MapFrame and Surrounds
@@ -1201,7 +1290,9 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 ### Create Map Frame and Set Camera
 ```csharp
 //Create a map frame and set its camera by zooming to the extent of an existing bookmark.
-  //Construct on the worker thread
+  var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
 
   //Build 2D envelope geometry
   Coordinate2D mf_ll = new Coordinate2D(6.0, 8.5);
@@ -1209,7 +1300,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   Envelope mf_env = EnvelopeBuilderEx.CreateEnvelope(mf_ll, mf_ur);
 
   //Reference map, create MF and add to layout
-  MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>()
+  MapProjectItem mapPrjItem = project.GetItems<MapProjectItem>()
                        .FirstOrDefault(item => item.Name.Equals("Map"));
   Map mfMap = mapPrjItem.GetMap();
   Bookmark bookmark = mfMap.GetBookmarks().FirstOrDefault(
@@ -1220,12 +1311,14 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   //Zoom to bookmark
   mfElm.SetCamera(bookmark);
+  });
 ```
 
 ### Create Legend
 ```csharp
 //Create a legend for an associated map frame.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //Build 2D envelope geometry
   Coordinate2D leg_ll = new Coordinate2D(6, 2.5);
@@ -1245,6 +1338,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   };
   Legend legendElm = ElementFactory.Instance.CreateMapSurroundElement(
                       layout, leg_env, legendInfo, "New Legend") as Legend;
+  });
 ```
 
 ### Create Scale Bar From StyleItem
@@ -1255,9 +1349,10 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   StyleProjectItem arcgis_2dStyle = Project.Current.GetItems<StyleProjectItem>()
                               .First(si => si.Name == "ArcGIS 2D");
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
-  //Reference the specific scale bar by name 
+  //Reference the specific scale bar by name
   ScaleBarStyleItem scaleBarItem = arcgis_2dStyle.SearchScaleBars(
                       "Double Alternating Scale Bar").FirstOrDefault();
 
@@ -1273,6 +1368,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   };
   ElementFactory.Instance.CreateMapSurroundElement(
           layout, coord2D.ToMapPoint(), sbarInfo);
+        });
 ```
 
 ### Create North Arrow From StyleItem 1
@@ -1283,7 +1379,8 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   StyleProjectItem arcgis2dStyles = Project.Current.GetItems<StyleProjectItem>()
                     .First(si => si.Name == "ArcGIS 2D");
 
-  //Construct on the worker thread
+  await QueuedTask.Run(() =>
+  {
 
   NorthArrowStyleItem naStyleItem = arcgis2dStyles.SearchNorthArrows(
                 "ArcGIS North 13").FirstOrDefault();
@@ -1301,12 +1398,14 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   };
   var newNorthArrow = ElementFactory.Instance.CreateMapSurroundElement(
                           layout, nArrow.ToMapPoint(), naInfo);
+  });
 ```
 
 ### Create Table Frame
 ```csharp
 //Create a table frame.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //Build 2D envelope geometry
   Coordinate2D rec_ll = new Coordinate2D(1.0, 3.5);
@@ -1330,11 +1429,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   };
   var tabFrame = ElementFactory.Instance.CreateMapSurroundElement(
     layout, rec_env, tableFrameInfo) as TableFrame;
+  });
 ```
 
 ### Create Map Frame 1
 ```csharp
-//Note: QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(2.0, 4.5);
@@ -1343,11 +1444,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   //Reference map, create MF and add to layout
   MapFrame mfElm = ElementFactory.Instance.CreateMapFrameElement(layout, env, map);
+  });
 ```
 
 ### Create Map Frame 2
 ```csharp
-//Note: Must be on QueuedTask.Run(() => { ...
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(4.0, 2.5);
@@ -1356,11 +1459,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   MapFrame mfElm = ElementFactory.Instance.CreateMapFrameElement(
   layout, env.Center, map);
+  });
 ```
 
 ### Create Legend 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(6, 2.5);
@@ -1377,22 +1482,25 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   var legendElm = ElementFactory.Instance.CreateMapSurroundElement(
     layout, env.Center, surroundInfo) as Legend;
   legendElm.SetName("New Legend");
+  });
 ```
 
 ### Create North Arrow From StyleItem 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D center = new Coordinate2D(7, 5.5);
 
   //Reference a North Arrow in a style
-  StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem stylePrjItm = project.GetItems<StyleProjectItem>()
                                  .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   NorthArrowStyleItem naStyleItm = stylePrjItm.SearchNorthArrows(
                                          "ArcGIS North 10")[0];
 
-  //Reference MF, create north arrow and add to layout 
+  //Reference MF, create north arrow and add to layout
 
   var mf = layout.FindElement("Map Frame") as MapFrame;
   var narrow_info = new NorthArrowInfo()
@@ -1406,11 +1514,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   arrowElm.SetHeight(1.75);
   arrowElm.SetX(7);
   arrowElm.SetY(6);
+  });
 ```
 
 ### Create Table Frame 2
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(1, 1);
@@ -1438,11 +1548,14 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   var tableFrameElem = ElementFactory.Instance.CreateMapSurroundElement(
                                 layout, env.Center, tableFrameInfo,
                                 "New Table Frame", false, elemInfo) as TableFrame;
+  });
 ```
 
 ### Create Scale Bar
 ```csharp
-//Note: Must be on QueuedTask.Run
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
 
   //Build geometry
   Coordinate2D ll = new Coordinate2D(5.0, 6);
@@ -1450,7 +1563,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   Envelope sbEnv = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
 
   //Reference a Scale Bar in a style
-  StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem stylePrjItm = project.GetItems<StyleProjectItem>()
                 .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
                "Alternating Scale Bar 1")[0];
@@ -1467,18 +1580,21 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   var sbElm = ElementFactory.Instance.CreateMapSurroundElement(
                                      layout, sbEnv, sbInfo) as ScaleBar;
+  });
 ```
 
 ### Create Scale Line
 ```csharp
-//Note: Must be on QueuedTask.Run
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
   //Build geometry
   Coordinate2D ll = new Coordinate2D(5.0, 8);
   Coordinate2D ur = new Coordinate2D(6.0, 9);
   Envelope sbEnv = EnvelopeBuilderEx.CreateEnvelope(ll, ur);
 
   //Reference a Scale Bar in a style
-  StyleProjectItem stylePrjItm = Project.Current.GetItems<StyleProjectItem>()
+  StyleProjectItem stylePrjItm = project.GetItems<StyleProjectItem>()
                                .FirstOrDefault(item => item.Name == "ArcGIS 2D");
   ScaleBarStyleItem sbStyleItm = stylePrjItm.SearchScaleBars(
                                 "Scale Line 1")[0];
@@ -1496,6 +1612,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   var sbElm = ElementFactory.Instance.CreateMapSurroundElement(
                     layout, sbEnv, sbInfo, "ScaleBar Line") as ScaleBar;
+  });
 ```
 
 ## Group Elements
@@ -1503,7 +1620,8 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 ### Creating empty group elements
 ```csharp
 //Create an empty group element at the root level of the contents pane
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //container is IElementContainer - GroupLayer or Layout
   GroupElement grp1 = ElementFactory.Instance.CreateGroupElement(
@@ -1518,6 +1636,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   //Create on worker thread
   GroupElement grp2 = ElementFactory.Instance.CreateGroupElement(
       existingGroup, null, "Group in Group");
+    });
 ```
 
 ### Create a group element with elements
@@ -1537,8 +1656,8 @@ PredefinedShape shapeType = PredefinedShape.Circle;
     elem2,
     elem3
   };
-  //Note: Must be on QueuedTask.Run
-
+  await QueuedTask.Run(() =>
+  {
   GroupElement groupWithListOfElementsAtRoot =
             ElementFactory.Instance.CreateGroupElement(
                      layout, elmList, "Group with list of elements at root");
@@ -1549,12 +1668,11 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   //List of element names
   var elmNameList = new[] { "Para Text1", "Line 3" };
 
-  //Note: Must be on QueuedTask.Run
-
   var elemToGroup = layout.FindElements(elmNameList);
   GroupElement groupWithListOfElementNamesAtRoot =
         ElementFactory.Instance.CreateGroupElement(
              layout, elemToGroup, "Group with list of element names at root");
+  });
 ```
 
 ## Layout Elements and Selection
@@ -1562,7 +1680,8 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 ### Find an element on a layout
 ```csharp
 //Find an element on a layout.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
   // Reference and load the layout associated with the layout item
   Layout mylayout = layoutItem.GetLayout();
   if (mylayout != null)
@@ -1573,11 +1692,13 @@ PredefinedShape shapeType = PredefinedShape.Circle;
     //Or use the Elements collection
     Element rect2 = mylayout.Elements.FirstOrDefault(item => item.Name.Equals("Rectangle"));
   }
+  });
 ```
 
 ### Find layout elements
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //Find elements by name
   var layoutElementsToFind = layout.FindElements(new List<string>() { "Point 1", "Line 3", "Text 1" });
   //Get the collection of elements from the page layout. Nesting within GroupElement is preserved.
@@ -1597,13 +1718,15 @@ PredefinedShape shapeType = PredefinedShape.Circle;
   var textGraphics = graphicElements.Where(elem => elem.GetGraphic() is CIMTextGraphic);
   ////Find all picture graphics in the Graphics Layer
   var pictureGraphic = graphicElements.Where(elem => elem.GetGraphic() is CIMPictureGraphic);
+  });
 ```
 
 ### Update element properties
 ```csharp
 //Update an element's properties.
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
   //Find a single specific element
   element = layout.FindElement("Rectangle") as Element;
   // update an element's name
@@ -1611,6 +1734,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   // update and element's visibility
   element.SetVisible(true);
+  });
 ```
 
 ### Get element selection count
@@ -1629,13 +1753,14 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 ```csharp
 //Set the active layout view's selection to include 2 rectangle elements.
 
-  //Reference the active view 
+  //Reference the active view
   LayoutView activeLayoutView = LayoutView.Active;
   if (activeLayoutView != null)
   {
-    //Note: Must be on QueuedTask.Run
-    //Reference the layout
-    Layout lyt = activeLayoutView.Layout;
+    await QueuedTask.Run(() =>
+    {
+      //Reference the layout
+      Layout lyt = activeLayoutView.Layout;
 
     //Reference the two rectangle elements
     Element rec = lyt.FindElement("Rectangle");
@@ -1648,7 +1773,8 @@ PredefinedShape shapeType = PredefinedShape.Circle;
       rec2
     };
     //Set the selection
-    activeLayoutView.SelectElements(elmList);
+      activeLayoutView.SelectElements(elmList);
+    });
   }
 ```
 
@@ -1687,22 +1813,27 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
 ### Copy Layout Elements
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var elems = layout.FindElements(new List<string>() { "Point 1", "Line 3", "Text 1" });
-  var copiedElements = layout.CopyElements(elems);
+await QueuedTask.Run(() =>
+  {
+    var elems = layout.FindElements(new List<string>() { "Point 1", "Line 3", "Text 1" });
+    var copiedElements = layout.CopyElements(elems);
+  });
 ```
 
 ### Delete Layout Elements
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var elementsToRemove = layout.GetSelectedElements();
-  layout.DeleteElements(elementsToRemove);
+await QueuedTask.Run(() =>
+  {
+    var elementsToRemove = layout.GetSelectedElements();
+    layout.DeleteElements(elementsToRemove);
+  });
 ```
 
 ### Delete an element or elements on a layout
 ```csharp
 //Delete an element or elements on a layout.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   //Delete a specific element on a layout
   //Find a single specific element
@@ -1714,6 +1845,7 @@ PredefinedShape shapeType = PredefinedShape.Circle;
 
   //Or delete all elements on a layout
   layout.DeleteElements(item => true);
+  });
 ```
 
 ### Zoom to elements
@@ -1734,9 +1866,10 @@ LayoutView lytView = LayoutView.Active;
   //Reference the first selected north arrow element
   var northArrow = LayoutView.Active.GetSelectedElements().OfType<NorthArrow>().First();
 
-  //Note: Must be on QueuedTask.Run
-  //Get definition of north arrow...
-  var cim = northArrow.GetDefinition() as CIMMarkerNorthArrow;
+  await QueuedTask.Run(() =>
+  {
+    //Get definition of north arrow...
+    var cim = northArrow.GetDefinition() as CIMMarkerNorthArrow;
 
   //this halo symbol is 50% transparent, no outline (i.e. 0 width)
   //First construct a polygon symbol to use in the Halo
@@ -1745,31 +1878,37 @@ LayoutView lytView = LayoutView.Active;
   var polyStroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 0);
   var haloPoly = SymbolFactory.Instance.ConstructPolygonSymbol(polyFill, polyStroke);
 
-  //Set the north arrow definition of HaloSymbol and HaloSize 
+  //Set the north arrow definition of HaloSymbol and HaloSize
   ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSymbol = haloPoly;
   ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSize = 3;//size of the halo
 
   //Apply the CIM changes back to the element
   northArrow.SetDefinition(cim);
+  });
 ```
 
 ## Grouping and Ordering Graphic Elements
 
 ### Group Graphic Elements
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var elemsToGroup = layout.GetSelectedElements();
-  //Note: run within the QueuedTask
-  //group  elements
-  var newGroupElement = layout.GroupElements(elemsToGroup);
+await QueuedTask.Run(() =>
+  {
+    var elemsToGroup = layout.GetSelectedElements();
+    //group  elements
+    var newGroupElement = layout.GroupElements(elemsToGroup);
+  });
 ```
 
 ### Un-Group Graphic Elements
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var selectedElements = layout.GetSelectedElements().ToList();
+await QueuedTask.Run(() =>
+  {
+    var selectedElements = layout.GetSelectedElements().ToList();
   if (selectedElements?.Count == 0)//must be at least 1.
+  {
     return;
+  }
+
   var elementsToUnGroup = new List<GroupElement>();
   //All selected elements should be grouped elements.
   if (selectedElements.Count() == selectedElements.OfType<GroupElement>().Count())
@@ -1778,11 +1917,14 @@ LayoutView lytView = LayoutView.Active;
     elementsToUnGroup = selectedElements.ConvertAll(x => (GroupElement)x);
   }
   if (elementsToUnGroup.Count() == 0)
+  {
     return;
+  }
   //UnGroup many grouped elements
   layout.UnGroupElements(elementsToUnGroup);
   //Ungroup one grouped element
   layout.UnGroupElement(elementsToUnGroup.FirstOrDefault());
+  });
 ```
 
 ### Parent of GroupElement
@@ -1802,7 +1944,8 @@ LayoutView lytView = LayoutView.Active;
 
 ### Ordering: Send backward and Bring forward
 ```csharp
-//Note: Must be on QueuedTask.Run
+await QueuedTask.Run(() =>
+  {
   //get the current selection set
   var sel_elems = layout.GetSelectedElements();
   //can they be brought forward? This will also check that all elements have the same parent
@@ -1820,6 +1963,7 @@ LayoutView lytView = LayoutView.Active;
     //send to the back (of parent)
     //graphicsLayer.SendToBack(sel_elems);
   }
+  });
 ```
 
 ### Get Z-Order
@@ -1827,15 +1971,19 @@ LayoutView lytView = LayoutView.Active;
 var selElementsZOrder = layout.GetSelectedElements();
   //list out the z order
   foreach (var elem in selElementsZOrder)
+  {
     System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
+  }
 ```
 
 ## Update Layout Elements
 
 ### Update text element properties
 ```csharp
-//Update text element properties for an existing text element.
-  //Note: Must be on QueuedTask.Run
+{
+  //Update text element properties for an existing text element.
+  await QueuedTask.Run(() =>
+  {
   // Reference and load the layout associated with the layout item
   if (layout != null)
   {
@@ -1855,23 +2003,27 @@ var selElementsZOrder = layout.GetSelectedElements();
                         "Hello world", "Times New Roman", 48, "Regular");
       txtElm.SetTextProperties(txtProperties);
     }
+  }
+  });
 ```
 
 ### Update a picture element
 ```csharp
 //Update a picture element.
-  //Note: Must be on QueuedTask.Run
-
-  // Reference a picture element by name
-  PictureElement picElm = layout.FindElement("MyPicture") as PictureElement;
-  // Change the path to a new source
-  picElm?.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
+  await QueuedTask.Run(() =>
+  {
+    // Reference a picture element by name
+    PictureElement picElm = layout.FindElement("MyPicture") as PictureElement;
+    // Change the path to a new source
+    picElm?.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
+  });
 ```
 
 ### Apply a Background Color to a MapFrame
 ```csharp
 //Apply a background color to the map frame element using the CIM.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
   //Get the map frame's definition in order to modify the background.
   var mapFrameDefn = mapFrame.GetDefinition() as CIMMapFrame;
 
@@ -1885,12 +2037,14 @@ var selElementsZOrder = layout.GetSelectedElements();
 
   //Set the map frame definition
   mapFrame.SetDefinition(mapFrameDefn);
+  });
 ```
 
 ### Update a map surround
 ```csharp
 //Update a map surround.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
   // Reference and load the layout associated with the layout item
 
   // Reference a scale bar element by name
@@ -1900,8 +2054,11 @@ var selElementsZOrder = layout.GetSelectedElements();
   MapFrame mf = layout.FindElement("MyMapFrame") as MapFrame;
 
   if ((scaleBar != null) && (mf != null))
+  {
     //Set the scale bar to the newly referenced map frame
     scaleBar.SetMapFrame(mf);
+  }
+  });
 ```
 
 ### Lock an element
@@ -1909,23 +2066,25 @@ var selElementsZOrder = layout.GetSelectedElements();
 // The Locked property is displayed in the TOC as a lock symbol next
   // to each element.  If locked the element can't be selected in the layout
   // using the graphic selection tools.
-  //Note: Must be on QueuedTask.Run
-
-  //Reference an element 
-  if (element != null)
+  await QueuedTask.Run(() =>
   {
-    // Modify the Locked property via the CIM
-    CIMElement CIMElement = element.GetDefinition() as CIMElement;
-    CIMElement.Locked = true;
-    element.SetDefinition(CIMElement);
-  }
+    //Reference an element
+    if (element != null)
+    {
+      // Modify the Locked property via the CIM
+      CIMElement CIMElement = element.GetDefinition() as CIMElement;
+      CIMElement.Locked = true;
+      element.SetDefinition(CIMElement);
+    }
+  });
 ```
 
 ### Update an elements transparency
 ```csharp
 //Update an element's transparency using the CIM.
 
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   // Reference a element by name
   GraphicElement graphicElement = layout.FindElement("MyElement") as GraphicElement;
@@ -1936,12 +2095,14 @@ var selElementsZOrder = layout.GetSelectedElements();
     CIMGraphic.Transparency = 50; // mark it 50% transparent
     graphicElement.SetGraphic(CIMGraphic);
   }
+  });
 ```
 
 ### Clone an element
 ```csharp
 //Clone a layout graphic element and apply an offset.
-  //Note: Must be on QueuedTask.Run
+  await QueuedTask.Run(() =>
+  {
 
   // Reference a graphic element by name
   GraphicElement graphicElement =
@@ -1956,109 +2117,142 @@ var selElementsZOrder = layout.GetSelectedElements();
     cloneElement.SetX(cloneElement.GetX() + xOffset);
     cloneElement.SetY(cloneElement.GetY() + yOffset);
   }
+  });
 ```
 
 ## Style Layout Elements
 
 ### Apply a style to a North Arrow
 ```csharp
-//Note: Must be on QueuedTask.Run
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
   //Get the Style project items in the project
-  var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
+  var styleProjectItems = project?.GetItems<StyleProjectItem>();
   //Get the ArcGIS 2D Style Project Item
   var styleProjectItem =
   styleProjectItems.FirstOrDefault(s => s.Name == "ArcGIS 2D");
-  if (styleProjectItem == null) return;
+  if (styleProjectItem == null)
+  {
+    return;
+  }
   //Get the north arrow style item you need
   var northArrowStyleItem =
   styleProjectItem.SearchSymbols(StyleItemType.NorthArrow, "ArcGIS North 18").FirstOrDefault();
-  if (northArrowStyleItem == null) return;
+  if (northArrowStyleItem == null)
+  {
+    return;
+  }
   //Select a North arrow layout element
   var northArrowElement = layout.GetSelectedElements().OfType<NorthArrow>().FirstOrDefault();
   if (northArrowElement != null)
   {
     //Check if the input style can be applied to the element
     if (northArrowElement.CanApplyStyle(northArrowStyleItem))
+    {
       //Apply the style
       northArrowElement.ApplyStyle(northArrowStyleItem);
+    }
   }
+  });
 ```
 
 ### Apply a style to Grid and Graticules
 ```csharp
-//Note: Must be on QueuedTask.Run
-  //Get the Style project items in the project
-  var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
-  //Get the ArcGIS 2D Style Project Item
-  var styleProjectItem =
-  styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
-  if (styleProjectItem == null) return;
-  //Get the grid style item you need
-  var gridStyleItem =
-  styleProjectItem.SearchSymbols(StyleItemType.Grid, "Blue Vertical Label Graticule").FirstOrDefault();
-  if (gridStyleItem == null) return;
-  var symbolItemName = gridStyleItem.Name;
-  var girdGraticuleObject = gridStyleItem.GetObject() as CIMMapGrid;
-  var cmf = mapFrame.GetDefinition() as CIMMapFrame;
-  //note, if page units are _not_ inches then grid's gridline
-  //lengths and offsets would need to be converted to the page units
-  var mapGrids = new List<CIMMapGrid>();
-  if (cmf.Grids != null)
-    mapGrids.AddRange(cmf.Grids);
-
-  switch (girdGraticuleObject)
+var project = Project.Current;
+  await QueuedTask.Run(() =>
   {
-    case CIMGraticule:
-      var gridGraticule = girdGraticuleObject as CIMGraticule;
-      gridGraticule.Name = symbolItemName;
-      gridGraticule.SetGeographicCoordinateSystem(mapFrame.Map.SpatialReference);
-      //assign grid to the frame             
-      mapGrids.Add(gridGraticule);
+    //Get the Style project items in the project
+    var styleProjectItems = project?.GetItems<StyleProjectItem>();
+    //Get the ArcGIS 2D Style Project Item
+    var styleProjectItem =
+    styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+    if (styleProjectItem == null)
+    {
+      return;
+    }
+    //Get the grid style item you need
+    var gridStyleItem =
+    styleProjectItem.SearchSymbols(StyleItemType.Grid, "Blue Vertical Label Graticule").FirstOrDefault();
+    if (gridStyleItem == null)
+    {
+      return;
+    }
 
-      break;
-    case CIMMeasuredGrid:
-      var gridMeasure = girdGraticuleObject as CIMMeasuredGrid;
-      gridMeasure.Name = symbolItemName;
-      gridMeasure.SetProjectedCoordinateSystem(mapFrame.Map.SpatialReference);
-      //assign grid to the frame
-      mapGrids.Add(gridMeasure);
+    var symbolItemName = gridStyleItem.Name;
+    var girdGraticuleObject = gridStyleItem.GetObject() as CIMMapGrid;
+    var cmf = mapFrame.GetDefinition() as CIMMapFrame;
+    //note, if page units are _not_ inches then grid's gridline
+    //lengths and offsets would need to be converted to the page units
+    var mapGrids = new List<CIMMapGrid>();
+    if (cmf.Grids != null)
+    {
+      mapGrids.AddRange(cmf.Grids);
+    }
 
-      break;
-    case CIMReferenceGrid:
-      var gridReference = girdGraticuleObject as CIMReferenceGrid;
-      gridReference.Name = symbolItemName;
-      //assign grid to the frame
-      mapGrids.Add(gridReference);
-      break;
-  }
-  cmf.Grids = mapGrids.ToArray();
-  mapFrame.SetDefinition(cmf);
+    switch (girdGraticuleObject)
+    {
+      case CIMGraticule:
+        var gridGraticule = girdGraticuleObject as CIMGraticule;
+        gridGraticule.Name = symbolItemName;
+        gridGraticule.SetGeographicCoordinateSystem(mapFrame.Map.SpatialReference);
+        //assign grid to the frame
+        mapGrids.Add(gridGraticule);
+
+        break;
+      case CIMMeasuredGrid:
+        var gridMeasure = girdGraticuleObject as CIMMeasuredGrid;
+        gridMeasure.Name = symbolItemName;
+        gridMeasure.SetProjectedCoordinateSystem(mapFrame.Map.SpatialReference);
+        //assign grid to the frame
+        mapGrids.Add(gridMeasure);
+
+        break;
+      case CIMReferenceGrid:
+        var gridReference = girdGraticuleObject as CIMReferenceGrid;
+        gridReference.Name = symbolItemName;
+        //assign grid to the frame
+        mapGrids.Add(gridReference);
+        break;
+    }
+    cmf.Grids = mapGrids.ToArray();
+    mapFrame.SetDefinition(cmf);
+  });
 ```
 
 ### Apply a style to a Graphic Element
 ```csharp
-//Note: Run within QueuedTask context.
-  //Get the Style project items in the project
-  var styleProjectItems = Project.Current?.GetItems<StyleProjectItem>();
-  //Get the ArcGIS 2D Style Project Item
-  var styleProjectItem =
-  styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
-  if (styleProjectItem == null) return;
-  //Get the north arrow style item you need
-  var pointStyleItem =
-  styleProjectItem.SearchSymbols(StyleItemType.PointSymbol, "Circle 3").FirstOrDefault();
-  if (pointStyleItem == null) return;
-  //Select a North arrow layout element
-  var layoutPointElement = layout.GetSelectedElements().FirstOrDefault();
-  if (layoutPointElement != null && layoutPointElement is GraphicElement ge)
+var project = Project.Current;
+  await QueuedTask.Run(() =>
   {
-    if (layoutPointElement.CanApplyStyle(pointStyleItem))
+    //Get the Style project items in the project
+    var styleProjectItems = project?.GetItems<StyleProjectItem>();
+    //Get the ArcGIS 2D Style Project Item
+    var styleProjectItem =
+    styleProjectItems.OfType<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+    if (styleProjectItem == null)
     {
-      //The magic happens here
-      //for Graphic Elements such as Point, Lines, Polys, text, preserve size.           
-      ge.ApplyStyle(pointStyleItem, true);
+      return;
     }
-  }
+    //Get the north arrow style item you need
+    var pointStyleItem =
+    styleProjectItem.SearchSymbols(StyleItemType.PointSymbol, "Circle 3").FirstOrDefault();
+    if (pointStyleItem == null)
+    {
+      return;
+    }
+    //Select a North arrow layout element
+    var layoutPointElement = layout.GetSelectedElements().FirstOrDefault();
+    if (layoutPointElement != null && layoutPointElement is GraphicElement ge)
+    {
+      if (layoutPointElement.CanApplyStyle(pointStyleItem))
+      {
+        //The magic happens here
+        //for Graphic Elements such as Point, Lines, Polys, text, preserve size.
+        ge.ApplyStyle(pointStyleItem, true);
+      }
+    }
+  });
 ```
 
 ## Layout Snapping
@@ -2074,7 +2268,7 @@ var selElementsZOrder = layout.GetSelectedElements();
 
 ### Configure Snapping - Application SnapModes
 ```csharp
-// sets only the Guide snapping mode 
+// sets only the Guide snapping mode
   ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapModes(new[] { LayoutSnapMode.Guide });
   // sets only Element and Page snapping modes
   ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapModes(new[] { LayoutSnapMode.Element, LayoutSnapMode.Page });
@@ -2085,7 +2279,7 @@ var selElementsZOrder = layout.GetSelectedElements();
   // set snap modes one at a time
   ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapMode(LayoutSnapMode.Margins, true);
   ArcGIS.Desktop.Layouts.LayoutSnapping.SetSnapMode(LayoutSnapMode.Guide, true);
-  /// LayoutSnapping.SetSnapModes(new[]{ LayoutSnapMode.Guide }); // sets only the Guide snapping mode 
+  /// LayoutSnapping.SetSnapModes(new[]{ LayoutSnapMode.Guide }); // sets only the Guide snapping mode
 
   // get current snap modes
   var snapModes = ArcGIS.Desktop.Layouts.LayoutSnapping.SnapModes;
@@ -2098,30 +2292,36 @@ var selElementsZOrder = layout.GetSelectedElements();
 
 ### Layout Metadata
 ```csharp
-//Note: Must be on QueuedTask.Run
-
-  //Gets the Layout metadata.
-  var layout_xml = layout.GetMetadata();
-  //Can metadata be edited?
-  if (layout.GetCanEditMetadata())
-    //Set the metadata back
-    layout.SetMetadata(layout_xml);
+await QueuedTask.Run(() =>
+  {
+    //Gets the Layout metadata.
+    var layout_xml = layout.GetMetadata();
+    //Can metadata be edited?
+    if (layout.GetCanEditMetadata())
+    {
+      //Set the metadata back
+      layout.SetMetadata(layout_xml);
+    }
+  });
 ```
 
 ## Layout MapFrame
 
 ### Change the map associated with a map frame
 ```csharp
-//Change the map associated with a map frame
-  //Find a map frame element from a layout by the map frame's element name
-  MapFrame mfrm = layout.FindElement("Map Frame") as MapFrame;
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
+    //Change the map associated with a map frame
+    //Find a map frame element from a layout by the map frame's element name
+    MapFrame mfrm = layout.FindElement("Map Frame") as MapFrame;
 
-  //Note: Must be on QueuedTask.Run
-  //Reference map from the project item 
-  Map myMap = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name.Equals("Map1")).GetMap();
+    //Reference map from the project item
+    Map myMap = project.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name.Equals("Map1")).GetMap();
 
-  //Set the map to the map frame
-  mfrm.SetMap(map);
+    //Set the map to the map frame
+    mfrm.SetMap(map);
+  });
 ```
 
 ### Change map frame camera settings
@@ -2142,67 +2342,70 @@ var selElementsZOrder = layout.GetSelectedElements();
 ### Zoom map frame to extent of a single layer
 ```csharp
 //Zoom map frame to the extent of a single layer.
+  await QueuedTask.Run(() =>
+  {
+    //Reference map and layer
+    Map m = mapFrame.Map;
+    FeatureLayer lyr = m.FindLayers("GreatLakes").First() as FeatureLayer;
 
-  //Note: Must be on QueuedTask.Run
-  //Reference map and layer
-  Map m = mapFrame.Map;
-  FeatureLayer lyr = m.FindLayers("GreatLakes").First() as FeatureLayer;
-
-  //Set the map frame extent to all features in the layer
-  mapFrame.SetCamera(lyr, false);
+    //Set the map frame extent to all features in the layer
+    mapFrame.SetCamera(lyr, false);
+  });
 ```
 
 ### Change map frame extent to selected features in multiple layers
 ```csharp
 //Change the extent of a map frame to the selected features multiple layers.
-  //Note: Must be on QueuedTask.Run
-  //Reference MapFrame
+  await QueuedTask.Run(() =>
+  {
+    //Reference MapFrame
 
-  //Reference map, layers and create layer list
-  Map m = mapFrame.Map;
-  FeatureLayer fl_1 = m.FindLayers("GreatLakes").First() as FeatureLayer;
-  FeatureLayer fl_2 = m.FindLayers("States_WithRegions").First() as FeatureLayer;
-  var layers = new[] { fl_1, fl_2 };
-  //IEnumerable<Layer> layers = m.Layers;  //This creates a list of ALL layers in map.
+    //Reference map, layers and create layer list
+    Map m = mapFrame.Map;
+    FeatureLayer fl_1 = m.FindLayers("GreatLakes").First() as FeatureLayer;
+    FeatureLayer fl_2 = m.FindLayers("States_WithRegions").First() as FeatureLayer;
+    var layers = new[] { fl_1, fl_2 };
+    //IEnumerable<Layer> layers = m.Layers;  //This creates a list of ALL layers in map.
 
-  //Set the map frame extent to the selected features in the list of layers
-  mapFrame.SetCamera(layers, true);
+    //Set the map frame extent to the selected features in the list of layers
+    mapFrame.SetCamera(layers, true);
+  });
 ```
 
 ### Change map frame extent to single feature with 15 percent buffer
 ```csharp
 //Change map frame extent to single feature with 10 percent buffer
-
-  //Note: Must be on QueuedTask.Run
-
-  //Reference the mapframe and its associated map
-  Map m = mapFrame.Map;
-
-  //Reference a feature layer and build a query (to return a single feature)
-  FeatureLayer fl = m.FindLayers("GreatLakes").First() as FeatureLayer;
-  QueryFilter qf = new QueryFilter();
-  string whereClause = "NAME = 'Lake Erie'";
-  qf.WhereClause = whereClause;
-
-  //Zoom to the feature
-  using (ArcGIS.Core.Data.RowCursor rowCursor = fl.Search(qf))
+  await QueuedTask.Run(() =>
   {
-    while (rowCursor.MoveNext())
-    {
-      //Get the shape from the row and set extent
-      using (var feature = rowCursor.Current as ArcGIS.Core.Data.Feature)
-      {
-        Polygon polygon = feature.GetShape() as Polygon;
-        Envelope env = polygon.Extent as Envelope;
-        mapFrame.SetCamera(env);
+    //Reference the mapframe and its associated map
+    Map m = mapFrame.Map;
 
-        //Zoom out 15 percent
-        Camera cam = mapFrame.Camera;
-        cam.Scale = cam.Scale * 1.15;
-        mapFrame.SetCamera(cam);
+    //Reference a feature layer and build a query (to return a single feature)
+    FeatureLayer fl = m.FindLayers("GreatLakes").First() as FeatureLayer;
+    QueryFilter qf = new QueryFilter();
+    string whereClause = "NAME = 'Lake Erie'";
+    qf.WhereClause = whereClause;
+
+    //Zoom to the feature
+    using (ArcGIS.Core.Data.RowCursor rowCursor = fl.Search(qf))
+    {
+      while (rowCursor.MoveNext())
+      {
+        //Get the shape from the row and set extent
+        using (var feature = rowCursor.Current as ArcGIS.Core.Data.Feature)
+        {
+          Polygon polygon = feature.GetShape() as Polygon;
+          Envelope env = polygon.Extent as Envelope;
+          mapFrame.SetCamera(env);
+
+          //Zoom out 15 percent
+          Camera cam = mapFrame.Camera;
+          cam.Scale = cam.Scale * 1.15;
+          mapFrame.SetCamera(cam);
+        }
       }
     }
-  }
+  });
 ```
 
 ### Activate Map Frame
@@ -2211,11 +2414,15 @@ var selElementsZOrder = layout.GetSelectedElements();
   var map_frame = layout.GetElementsAsFlattenedList()
                       .OfType<MapFrame>().FirstOrDefault(mf => mf.Name == "Map 1");
   if (map_frame == null)
+  {
     return;
+  }
   //can we activate the map frame?
   if (layoutView.CanActivateMapFrame(map_frame))
+  {
     //activate it - Note: we are on the UI thread!
     layoutView.ActivateMapFrame(map_frame);
+  }
 ```
 
 ### Deactivate Map Frame
@@ -2226,8 +2433,10 @@ var selElementsZOrder = layout.GetSelectedElements();
 
   //or - check if a  map frame is activated first...
   if (layoutView.ActivatedMapFrame != null)
+  {
     //Note: we are on the UI thread!
     layoutView.DeactivateMapFrame();
+  }
 ```
 
 ### Get the Activated Map Frame and MapView
@@ -2235,7 +2444,9 @@ var selElementsZOrder = layout.GetSelectedElements();
 //The active view must be a layout view.
   var lv = LayoutView.Active;
   if (lv == null)
+  {
     return;
+  }
 
   var map_view = lv.ActivatedMapView;
   if (map_view != null)
@@ -2252,52 +2463,58 @@ var selElementsZOrder = layout.GetSelectedElements();
 ### Translates a point in page coordinates to a point in map coordinates.
 ```csharp
 var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlackRGB, 8);
-  var graphicsLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().FirstOrDefault();
-  //Note: Must be on QueuedTask.Run
-
-  //Get a point in the center of the Map frame
-  var mapFrameCenterPoint = mapFrame.GetBounds().CenterCoordinate;
-  //Convert to MapPoint
-  var pointInMapFrame = MapPointBuilderEx.CreateMapPoint(mapFrameCenterPoint);
-
-  //Find the corresponding point in the MapView
-  var pointOnMap = mapFrame.PageToMap(pointInMapFrame);
-
-  //Create a point graphic on the MapView.
-  var cimGraphicElement = new CIMPointGraphic
+  var activeMapView = MapView.Active;
+  await QueuedTask.Run(() =>
   {
-    Location = pointOnMap,
-    Symbol = pointSymbol.MakeSymbolReference()
-  };
-  graphicsLayer.AddElement(cimGraphicElement);
+    var graphicsLayer = activeMapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().FirstOrDefault();
+
+    //Get a point in the center of the Map frame
+    var mapFrameCenterPoint = mapFrame.GetBounds().CenterCoordinate;
+    //Convert to MapPoint
+    var pointInMapFrame = MapPointBuilderEx.CreateMapPoint(mapFrameCenterPoint);
+
+    //Find the corresponding point in the MapView
+    var pointOnMap = mapFrame.PageToMap(pointInMapFrame);
+
+    //Create a point graphic on the MapView.
+    var cimGraphicElement = new CIMPointGraphic
+    {
+      Location = pointOnMap,
+      Symbol = pointSymbol.MakeSymbolReference()
+    };
+    graphicsLayer.AddElement(cimGraphicElement);
+  });
 ```
 
 ### Translates a point in map coordinates to a point in page coordinates
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlackRGB, 8);
+var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlackRGB, 8);
+  var activeMapView = MapView.Active;
   //Convert the clicked point in client coordinates to the corresponding map coordinates.
   //clicked point can be from a Map Tool's HandleMouseDownAsync callback.
   //MapViewMouseButtonEventArgs ClientPoint property.
-  Point clickedPoint;
-  var clickedMapPoint = MapView.Active.ClientToMap(clickedPoint);
+  Point clickedPoint = new Point();
+  await QueuedTask.Run(() =>
+  {
+    var clickedMapPoint = activeMapView.ClientToMap(clickedPoint);
+    //Get the corresponding layout point
+    var pointOnLayoutFrame = mapFrame.MapToPage(mapPoint);
+
+    //Create a point graphic on the Layout.
+    var cimGraphicElement = new CIMPointGraphic
+    {
+      Location = pointOnLayoutFrame,
+      Symbol = pointSymbol.MakeSymbolReference()
+    };
+    //Or use GraphicFactory
+    var cimGraphicElement2 = GraphicFactory.Instance.CreateSimpleGraphic(
+            pointOnLayoutFrame, pointSymbol);
+
+    ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement);
+    ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement2);
+  });
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(string.Format("X: {0} Y: {1} Z: {2}",
       mapPoint.X, mapPoint.Y, mapPoint.Z), "Map Coordinates");
-  //Get the corresponding layout point
-  var pointOnLayoutFrame = mapFrame.MapToPage(mapPoint);
-
-  //Create a point graphic on the Layout.
-  var cimGraphicElement = new CIMPointGraphic
-  {
-    Location = pointOnLayoutFrame,
-    Symbol = pointSymbol.MakeSymbolReference()
-  };
-  //Or use GraphicFactory
-  var cimGraphicElement2 = GraphicFactory.Instance.CreateSimpleGraphic(
-          pointOnLayoutFrame, pointSymbol);
-
-  ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement);
-  ElementFactory.Instance.CreateGraphicElement(layout, cimGraphicElement2);
 ```
 
 ## Layout MapSeries
@@ -2305,34 +2522,38 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
 ### Modify an existing map series
 ```csharp
 //Modify the currently active map series and changes its sort field and page number field.
-  //Note: Must be on QueuedTask.Run
-  SpatialMapSeries SMS = layout.MapSeries as SpatialMapSeries; //cast as spatial map series for additional members
-  SMS.SortField = "State_Name";
-  SMS.SortAscending = true;
-  SMS.PageNumberField = "PageNum";
+  await QueuedTask.Run(() =>
+  {
+    SpatialMapSeries SMS = layout.MapSeries as SpatialMapSeries; //cast as spatial map series for additional members
+    SMS.SortField = "State_Name";
+    SMS.SortAscending = true;
+    SMS.PageNumberField = "PageNum";
 
-  //Overwrite the current map series with these new settings
-  layout.SetMapSeries(SMS);
+    //Overwrite the current map series with these new settings
+    layout.SetMapSeries(SMS);
+  });
 ```
 
 ### Create a new spatial map series
 ```csharp
-// This example create a new spatial map series and then applies it to the active layout. This will automatically 
+// This example create a new spatial map series and then applies it to the active layout. This will automatically
   // overwrite an existing map series if one is already present.
-  //Note: Must be on QueuedTask.Run;
-  //SpatialMapSeries constructor - required parameters
-  BasicFeatureLayer indexLyr = map.FindLayers("Countries").FirstOrDefault() as BasicFeatureLayer;
-  SpatialMapSeries SMS = MapSeries.CreateSpatialMapSeries(layout, mapFrame, indexLyr, "Name");
+  await QueuedTask.Run(() =>
+  {
+    //SpatialMapSeries constructor - required parameters
+    BasicFeatureLayer indexLyr = map.FindLayers("Countries").FirstOrDefault() as BasicFeatureLayer;
+    SpatialMapSeries SMS = MapSeries.CreateSpatialMapSeries(layout, mapFrame, indexLyr, "Name");
 
-  //Set optional, non-default values
-  SMS.CategoryField = "Continent";
-  SMS.SortField = "Population";
-  SMS.ExtentOptions = ExtentFitType.BestFit;
-  SMS.MarginType = ArcGIS.Core.CIM.UnitType.PageUnits;
-  SMS.MarginUnits = ArcGIS.Core.Geometry.LinearUnit.Centimeters;
-  SMS.Margin = 1;
-  SMS.ScaleRounding = 1000;
-  layout.SetMapSeries(SMS);  //Overwrite existing map series.
+    //Set optional, non-default values
+    SMS.CategoryField = "Continent";
+    SMS.SortField = "Population";
+    SMS.ExtentOptions = ExtentFitType.BestFit;
+    SMS.MarginType = ArcGIS.Core.CIM.UnitType.PageUnits;
+    SMS.MarginUnits = ArcGIS.Core.Geometry.LinearUnit.Centimeters;
+    SMS.Margin = 1;
+    SMS.ScaleRounding = 1000;
+    layout.SetMapSeries(SMS);  //Overwrite existing map series.
+  });
 ```
 
 ## Layout Export
@@ -2359,8 +2580,7 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   //Check to see if the path is valid and export
   if (PDF.ValidateOutputFilePath())
   {
-    //Note: Must be on QueuedTask.Run
-    layout.Export(PDF);  //Export the layout to PDF on the worker thread
+    await QueuedTask.Run(() => layout.Export(PDF));  //Export the layout to PDF on the worker thread
   }
 ```
 
@@ -2380,16 +2600,18 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
     Width = 1200
   };
 
-  //Reference the map frame
-  MapFrame mf = layout.FindElement("MyMapFrame") as MapFrame;
-
   //Export on the worker thread
-  //Note: Must be on QueuesTask.Run
-  //Check to see if the path is valid and export
-  if (JPG.ValidateOutputFilePath())
+  await QueuedTask.Run(() =>
   {
-    mf.Export(JPG);  //Export the map frame to JPG
-  }
+    //Reference the map frame
+    MapFrame mf = layout.FindElement("MyMapFrame") as MapFrame;
+
+    //Check to see if the path is valid and export
+    if (JPG.ValidateOutputFilePath())
+    {
+      mf.Export(JPG);  //Export the map frame to JPG
+    }
+  });
 ```
 
 ### Export the map view associated with a map frame to BMP
@@ -2449,11 +2671,10 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   };
 
   //Export on the worker thread
-  //Note: Must be on QueuedTask.Run
   //Check to see if the path is valid and export
   if (MS_PDF.ValidateOutputFilePath())
   {
-    layout.Export(MS_PDF, MS_ExportOptions);  //Export to PDF
+    await QueuedTask.Run(() => layout.Export(MS_PDF, MS_ExportOptions));  //Export to PDF
   }
 ```
 
@@ -2481,12 +2702,10 @@ var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Insta
   };
 
   //Export on the worker thread
-  //Note: Must be on the QueuedTask.Run()
-
   //Check to see if the path is valid and export
   if (TIFF.ValidateOutputFilePath())
   {
-    layout.Export(TIFF, MSExportOptions_TIFF);  //Export to TIFF
+    await QueuedTask.Run(() => layout.Export(TIFF, MSExportOptions_TIFF));  //Export to TIFF
   }
 ```
 
@@ -2499,8 +2718,7 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
   //eg <Install_Path>\Resources\LayoutTemplates\en-US
   var gallery_path = ApplicationOptions.LayoutOptions.LayoutTemplatePath;
   var defaultGuideColor = ApplicationOptions.LayoutOptions.DefaultGuideColor;
-  //Note: Must be on QueuedTask.Run.
-  var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
+  var guideColor = await QueuedTask.Run(() => ApplicationOptions.LayoutOptions.GetGuideColor());
 ```
 
 ### Set LayoutOptions
@@ -2512,10 +2730,12 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
   //path to .pagx files used as templates
   ApplicationOptions.LayoutOptions.LayoutTemplatePath = @"D:\data\layout_templates";
 
-  var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
-  // set guide color
-  //Note: Must be on QueuedTask.Run
-  ApplicationOptions.LayoutOptions.SetGuideColor(ColorFactory.Instance.RedRGB);
+  await QueuedTask.Run(() =>
+  {
+    var guideColor = ApplicationOptions.LayoutOptions.GetGuideColor();
+    // set guide color
+    ApplicationOptions.LayoutOptions.SetGuideColor(ColorFactory.Instance.RedRGB);
+  });
 ```
 
 ## TextAndGraphicsElementsOptions
@@ -2526,68 +2746,78 @@ var lastToolActive = ApplicationOptions.LayoutOptions.KeepLastToolActive;
   //same list. Use for TextAndGraphicsElementsOptions.GetAvailableFonts() convenience
   //A list of tuples of Font name + associated Font Styles, one tuple per
   //font, is returned
-  //Note: Must be on QueuedTask.Run
-  var fonts = ApplicationOptions.TextAndGraphicsElementsOptions.GetAvailableFonts();
-  StringBuilder sb = new StringBuilder();
-  sb.AppendLine("Pro Fonts\r\n============================");
-  foreach (var font in fonts)
+  await QueuedTask.Run(() =>
   {
-    var styles = string.Join(",", font.fontStyles);
-    sb.AppendLine($"{font.fontName}, [{styles}]");
-  }
-  System.Diagnostics.Debug.WriteLine(sb.ToString());
+    var fonts = ApplicationOptions.TextAndGraphicsElementsOptions.GetAvailableFonts();
+    StringBuilder sb = new StringBuilder();
+    sb.AppendLine("Pro Fonts\r\n============================");
+    foreach (var font in fonts)
+    {
+      var styles = string.Join(",", font.fontStyles);
+      sb.AppendLine($"{font.fontName}, [{styles}]");
+    }
+    System.Diagnostics.Debug.WriteLine(sb.ToString());
+  });
 ```
 
 ### Get TextAndGraphicsElementsOptions
 ```csharp
-//Note: Must be on QueuedTask.Run
-  //Get the default font (see also 'SymbolFactory.Instance.DefaultFont')
-  var def_font = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultFont();
-  System.Diagnostics.Debug.WriteLine(
-    $"\r\ndefault font: {def_font.fontName}, {def_font.styleName}");
+await QueuedTask.Run(() =>
+  {
+    //Get the default font (see also 'SymbolFactory.Instance.DefaultFont')
+    var def_font = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultFont();
+    System.Diagnostics.Debug.WriteLine(
+      $"\r\ndefault font: {def_font.fontName}, {def_font.styleName}");
 
-  //Get the default graphics element symbols - point, line, poly, text
-  var ptSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPointSymbol();
-  var lineSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultLineSymbol();
-  var polySymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPolygonSymbol();
-  var textSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultTextSymbol();
+    //Get the default graphics element symbols - point, line, poly, text
+    var ptSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPointSymbol();
+    var lineSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultLineSymbol();
+    var polySymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultPolygonSymbol();
+    var textSymbol = ApplicationOptions.TextAndGraphicsElementsOptions.GetDefaultTextSymbol();
+  });
 ```
 
 ### Set TextAndGraphicsElementsOptions
 ```csharp
-//Note: Must be on QueuedTask.Run
-  //Set a default font. Use its default style
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma");
-  //or specify an explicit style
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma", "bold");
+await QueuedTask.Run(() =>
+  {
+    //Set a default font. Use its default style
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma");
+    //or specify an explicit style
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultFont("tahoma", "bold");
 
-  //Create symbols
-  var ptSymbol2 = SymbolFactory.Instance.ConstructPointSymbol(
-    ColorFactory.Instance.RedRGB, 14, SimpleMarkerStyle.Diamond);
-  var lineSymbol2 = SymbolFactory.Instance.ConstructLineSymbol(
-    ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.Dash);
-  var polySymbol2 = SymbolFactory.Instance.ConstructPolygonSymbol(
-    ColorFactory.Instance.RedRGB, SimpleFillStyle.DiagonalCross);
-  var textSymbol2 = SymbolFactory.Instance.ConstructTextSymbol(
-    ColorFactory.Instance.RedRGB, 12);
+    //Create symbols
+    var ptSymbol2 = SymbolFactory.Instance.ConstructPointSymbol(
+      ColorFactory.Instance.RedRGB, 14, SimpleMarkerStyle.Diamond);
+    var lineSymbol2 = SymbolFactory.Instance.ConstructLineSymbol(
+      ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.Dash);
+    var polySymbol2 = SymbolFactory.Instance.ConstructPolygonSymbol(
+      ColorFactory.Instance.RedRGB, SimpleFillStyle.DiagonalCross);
+    var textSymbol2 = SymbolFactory.Instance.ConstructTextSymbol(
+      ColorFactory.Instance.RedRGB, 12);
 
-  //Set default point, line, poly, text graphics element symbols
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPointSymbol(ptSymbol2);
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultLineSymbol(lineSymbol2);
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPolygonSymbol(polySymbol2);
-  ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
+    //Set default point, line, poly, text graphics element symbols
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPointSymbol(ptSymbol2);
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultLineSymbol(lineSymbol2);
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultPolygonSymbol(polySymbol2);
+    ApplicationOptions.TextAndGraphicsElementsOptions.SetDefaultTextSymbol(textSymbol2);
+  });
 ```
 
 ## MapFrame Display Constraints
 
 ### SetAutoCameraNone
 ```csharp
-//Note: Must be on QueuedTask.Run
-  var autoCamera = mapFrame.GetAutoCamera();
-  autoCamera.Source = AutoCameraSource.None;
-  if (mapFrame.ValidateAutoCamera(autoCamera) &&
-    !mapFrame.IsMapSeriesMapFrame())
-    mapFrame.SetAutoCamera(autoCamera);
+await QueuedTask.Run(() =>
+  {
+    var autoCamera = mapFrame.GetAutoCamera();
+    autoCamera.Source = AutoCameraSource.None;
+    if (mapFrame.ValidateAutoCamera(autoCamera) &&
+      !mapFrame.IsMapSeriesMapFrame())
+    {
+      mapFrame.SetAutoCamera(autoCamera);
+    }
+  });
 ```
 
 ### SetAutoCameraFixedExtent
@@ -2604,106 +2834,122 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraFixedCenter
 ```csharp
-//Note: run within the QueuedTask
-  var autoCamera = mapFrame.GetAutoCamera();
-  autoCamera.Source = AutoCameraSource.Fixed;
-  autoCamera.AutoCameraType = AutoCameraType.Center;
+var activeLayoutView = LayoutView.Active;
+  await QueuedTask.Run(() =>
+  {
+    var autoCamera = mapFrame.GetAutoCamera();
+    autoCamera.Source = AutoCameraSource.Fixed;
+    autoCamera.AutoCameraType = AutoCameraType.Center;
 
-  var camera = mapFrame.GetMapView(LayoutView.Active).Camera;
-  var center = mapFrame.GetViewCenter();
+    var camera = mapFrame.GetMapView(activeLayoutView).Camera;
+    var center = mapFrame.GetViewCenter();
 
   //var extent = EnvelopeBuilderEx.CreateEnvelope(
   //    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
   //autoCamera.Extent = extent;
 
-  var camera2 = new CIMViewCamera()
-  {
-    Heading = 0,
-    Pitch = -90,
-    Roll = 0,
-    Scale = 21169571,
-    X = 855708,
-    Y = 1112409,
-    Z = double.NaN
-  };
-  autoCamera.Camera = camera2;
-  var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
-  autoCamera.IntersectLayerPath = states.URI;
+    var camera2 = new CIMViewCamera()
+    {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 21169571,
+      X = 855708,
+      Y = 1112409,
+      Z = double.NaN
+    };
+    autoCamera.Camera = camera2;
+    var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+    autoCamera.IntersectLayerPath = states.URI;
 
-  if (mapFrame.ValidateAutoCamera(autoCamera) &&
-    !mapFrame.IsMapSeriesMapFrame())
-    mapFrame.SetAutoCamera(autoCamera);
+    if (mapFrame.ValidateAutoCamera(autoCamera) &&
+      !mapFrame.IsMapSeriesMapFrame())
+    {
+      mapFrame.SetAutoCamera(autoCamera);
+    }
+  });
 ```
 
 ### SetAutoCameraFixedCenterAndScale
 ```csharp
-//Note: run within the QueuedTask
-  var autoCamera = mapFrame.GetAutoCamera();
-  autoCamera.Source = AutoCameraSource.Fixed;
-  autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
+var activeLayoutView = LayoutView.Active;
+  await QueuedTask.Run(() =>
+  {
+    var autoCamera = mapFrame.GetAutoCamera();
+    autoCamera.Source = AutoCameraSource.Fixed;
+    autoCamera.AutoCameraType = AutoCameraType.CenterAndScale;
 
-  var camera = mapFrame.GetMapView(LayoutView.Active).Camera;
-  var center = mapFrame.GetViewCenter();
+    var camera = mapFrame.GetMapView(activeLayoutView).Camera;
+    var center = mapFrame.GetViewCenter();
 
   //var extent = EnvelopeBuilderEx.CreateEnvelope(
   //    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
   //autoCamera.Extent = extent;
 
-  var camera2 = new CIMViewCamera()
-  {
-    Heading = 0,
-    Pitch = -90,
-    Roll = 0,
-    Scale = 21169571,
-    X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
-    Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
-    Z = double.NaN
-  };
-  autoCamera.Camera = camera2;
-  var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
-  //autoCamera.IntersectLayerPath = states.URI;
-  if (mapFrame.ValidateAutoCamera(autoCamera) &&
-    !mapFrame.IsMapSeriesMapFrame())
-    mapFrame.SetAutoCamera(autoCamera);
+    var camera2 = new CIMViewCamera()
+    {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 21169571,
+      X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+      Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+      Z = double.NaN
+    };
+    autoCamera.Camera = camera2;
+    var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+    //autoCamera.IntersectLayerPath = states.URI;
+    if (mapFrame.ValidateAutoCamera(autoCamera) &&
+      !mapFrame.IsMapSeriesMapFrame())
+    {
+      mapFrame.SetAutoCamera(autoCamera);
+    }
+  });
 ```
 
 ### SetAutoCameraFixedScale
 ```csharp
-//Note: run within the QueuedTask
+var activeLayoutView = LayoutView.Active;
+  await QueuedTask.Run(() =>
+  {
+    var autoCamera = mapFrame.GetAutoCamera();
+    autoCamera.Source = AutoCameraSource.Fixed;
+    autoCamera.AutoCameraType = AutoCameraType.Scale;
 
-  var autoCamera = mapFrame.GetAutoCamera();
-  autoCamera.Source = AutoCameraSource.Fixed;
-  autoCamera.AutoCameraType = AutoCameraType.Scale;
-
-  var camera = mapFrame.GetMapView(LayoutView.Active).Camera;
-  var center = mapFrame.GetViewCenter();
+    var camera = mapFrame.GetMapView(activeLayoutView).Camera;
+    var center = mapFrame.GetViewCenter();
 
   //var extent = EnvelopeBuilderEx.CreateEnvelope(
   //    400748.62, 800296.4, 1310669.05, 1424520.74, mf.Map.SpatialReference);
   //autoCamera.Extent = extent;
 
-  var camera2 = new CIMViewCamera()
-  {
-    Heading = 0,
-    Pitch = -90,
-    Roll = 0,
-    Scale = 20000571,
-    X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
-    Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
-    Z = double.NaN
-  };
-  autoCamera.Camera = camera2;
-  var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
-  //autoCamera.IntersectLayerPath = states.URI;
+    var camera2 = new CIMViewCamera()
+    {
+      Heading = 0,
+      Pitch = -90,
+      Roll = 0,
+      Scale = 20000571,
+      X = 1310669.0 + ((400748.5 - 1310669.0) / 2.0),
+      Y = 800296.4 + ((1424520.74 - 800296.4) / 2.0),
+      Z = double.NaN
+    };
+    autoCamera.Camera = camera2;
+    var states = mapFrame.Map.GetLayersAsFlattenedList().First(l => l.Name == "State_Polygons");
+    //autoCamera.IntersectLayerPath = states.URI;
 
-  if (mapFrame.ValidateAutoCamera(autoCamera) &&
-    !mapFrame.IsMapSeriesMapFrame())
-    mapFrame.SetAutoCamera(autoCamera);
+    if (mapFrame.ValidateAutoCamera(autoCamera) &&
+      !mapFrame.IsMapSeriesMapFrame())
+    {
+      mapFrame.SetAutoCamera(autoCamera);
+    }
+  });
 ```
 
 ### SetAutoCameraLinkedExtent
@@ -2715,7 +2961,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraLinkedCenter
@@ -2729,7 +2977,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraLinkedCenterAndScale
@@ -2743,7 +2993,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraLinkedScale
@@ -2757,7 +3009,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraLinkedMapSeriesShape
@@ -2771,7 +3025,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### SetAutoCameraLinkedMapSeriesCenter
@@ -2785,7 +3041,9 @@ var autoCamera = mapFrame.GetAutoCamera();
 
   if (mapFrame.ValidateAutoCamera(autoCamera) &&
     !mapFrame.IsMapSeriesMapFrame())
+  {
     mapFrame.SetAutoCamera(autoCamera);
+  }
 ```
 
 ### ProSnippets Group: Layer visibility overrides in MapFrames
@@ -2795,10 +3053,12 @@ var autoCamera = mapFrame.GetAutoCamera();
 
 ### Set Layer Visibility Overrides in MapFrames
 ```csharp
-//Note: Run this code within a QueuedTask
-  //Get the USA States map from the project
-  //This map has both States and Cities layers
-  var usaMap = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "USA States")?.GetMap();
+var project = Project.Current;
+  await QueuedTask.Run(() =>
+  {
+    //Get the USA States map from the project
+    //This map has both States and Cities layers
+    var usaMap = project.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "USA States")?.GetMap();
 
   //The layout has two map frames - one for States and one for Cities
   //We will set layer visibility overrides on each map frame, so that only the relevant layer is visible in each map frame
@@ -2850,24 +3110,27 @@ var autoCamera = mapFrame.GetAutoCamera();
   //Assign the layer override sets to the cities map frame definition
   mapFrameDefinitionCities.LayerVisibilityOverrides = layerOverrideSetsCities.ToArray();
   //Set the modified definition back to the cities map frame
-  citiesMapFrame.SetDefinition(mapFrameDefinitionCities);
+    citiesMapFrame.SetDefinition(mapFrameDefinitionCities);
+  });
 ```
 
 ### Remove Layer Visibility Overrides in MapFrames
 ```csharp
-//Note: Run this code within a QueuedTask
-  //Get all map frames in the layout
-  var mapFrames = layout.Elements.OfType<MapFrame>();
-  //Iterate through each map frame in the layout
-  foreach (var mapFrameInLayout in mapFrames)
+await QueuedTask.Run(() =>
   {
-    //Get the map frame definition
-    var mapFrameDefinition = mapFrame.GetDefinition() as CIMMapFrame;
-    //Remove all layer visibility overrides
-    mapFrameDefinition.OverrideLayerVisibility = false;
-    mapFrameDefinition.LayerVisibilityOverrides = null;
-    mapFrame.SetDefinition(mapFrameDefinition);
-  }
+    //Get all map frames in the layout
+    var mapFrames = layout.Elements.OfType<MapFrame>();
+    //Iterate through each map frame in the layout
+    foreach (var mapFrameInLayout in mapFrames)
+    {
+      //Get the map frame definition
+      var mapFrameDefinition = mapFrame.GetDefinition() as CIMMapFrame;
+      //Remove all layer visibility overrides
+      mapFrameDefinition.OverrideLayerVisibility = false;
+      mapFrameDefinition.LayerVisibilityOverrides = null;
+      mapFrame.SetDefinition(mapFrameDefinition);
+    }
+  });
 ```
 
 

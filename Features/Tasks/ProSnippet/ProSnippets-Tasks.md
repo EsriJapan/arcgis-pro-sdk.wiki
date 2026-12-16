@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -31,7 +31,9 @@ try
   //System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
   System.Guid guid;
   if (TaskAssistantFactory.Instance.CanOpenTaskFile(taskFile))
+  {
     guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
+  }
 
   // TODO - retain the guid returned for use with CloseTaskItemAsync
 }
@@ -48,7 +50,9 @@ catch (OpenTaskException e)
   var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
   // if there isn't a project task item, return
   if (taskItem == null)
+  {
     return;
+  }
 
   try
   {
@@ -71,7 +75,9 @@ catch (OpenTaskException e)
   var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t.IsOpen == true);
   // if there isn't a project task item, return
   if (taskItem == null)
+  {
     return;
+  }
 
   if (taskItem.IsOpen)
   {
@@ -89,7 +95,9 @@ catch (OpenTaskException e)
   var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
   // if there isn't a project task item, return
   if (taskItem == null)
+  {
     return;
+  }
 
   try
   {
@@ -111,7 +119,9 @@ catch (OpenTaskException e)
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
   // if there isn't a project task item, return
   if (taskItem == null)
+  {
     return;
+  }
 
   string message = await QueuedTask.Run(async () =>
   {
@@ -135,7 +145,7 @@ var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
         string name = taskInfo.Name;
         Guid guid = taskInfo.Guid;
 
-        // do something 
+        // do something
       }
     }
     catch (OpenTaskException e)
@@ -222,7 +232,7 @@ var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
         guid = await TaskAssistantFactory.Instance.OpenTaskFileAsync(taskFile);
       }
 
-      // TODO - retain the guid returned for use with CloseTaskItemAsync 
+      // TODO - retain the guid returned for use with CloseTaskItemAsync
     }
     catch (OpenTaskException e)
     {

@@ -8,9 +8,9 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 <!-- Do not remove this sub-title -->
@@ -359,13 +359,13 @@ Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of va
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
 
 <!--
-In the ArcGIS.Core.Data API, the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
+In the `ArcGIS.Core.Data` API, the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
 File geodatabases, mobile geodatabases, enterprise geodatabases and [feature service](#feature-services) geodatabases can be opened using the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  
 
 To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14990.html) should be passed to the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14999.html) constructor as follows:
 -->
-ArcGIS.Core.Data API では、[Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) クラスは ArcGIS のネイティブデータ構造を表し、編集とデータ管理に使用される主要なデータ形式です。ArcGISは、多数の地理情報システム（GIS）ファイル形式の地理情報を処理しますが、ジオデータベースの機能を操作して活用するように設計されています。
+`ArcGIS.Core.Data` API では、[Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) クラスは ArcGIS のネイティブデータ構造を表し、編集とデータ管理に使用される主要なデータ形式です。ArcGISは、多数の地理情報システム（GIS）ファイル形式の地理情報を処理しますが、ジオデータベースの機能を操作して活用するように設計されています。
 
 ファイル ジオデータベース、モバイル ジオデータベース、エンタープライズ ジオデータベース、および [フィーチャ サービス](#フィーチャ-サービス) ジオデータベースは、[Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) クラスを使用して開くことができます。このクラスは、さまざまなタイプのジオデータベースをサポートするために、オーバーロードされたコンストラクターのリストを公開します。
 
@@ -384,6 +384,19 @@ To open a mobile geodatabase, an instance of [MobileGeodatabaseConnectionPath](h
 ```cs
 Geodatabase mobileGeodatabase = 
   new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
+```
+
+<!--
+Mobile geodatabases come in several types, and each type can be identified by its connector and connection path as shown below:
+-->
+モバイル ジオデータベースにはいくつかの種類があり、それぞれ、以下に示すコネクタおよび接続パスによって識別できます。
+
+```cs
+Connector connector = mobileGeodatabase.GetConnector();
+if (connector is MobileGeodatabaseConnectionPath mobileConnPath)
+{
+  MobileGeodatabaseType type = mobileConnPath.Type;
+}
 ```
 
 <!--
@@ -407,6 +420,15 @@ DatabaseConnectionProperties connectionProperties =
 };
 
 Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(connectionProperties);
+```
+
+<!--
+To connect to a GIS Server using an [ArcGIS Server connection file (.ags)](https://doc.esri.com/en/arcgis-pro/latest/help/projects/connect-to-a-gis-server.html), pass the [ArcGISServerConnectionFile](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36885.html) to the `Geodatabase` constructor as shown below.
+-->
+[ArcGIS Server 接続ファイル (.ags)](https://doc.esri.com/en/arcgis-pro/latest/help/projects/connect-to-a-gis-server.html) を使用して GIS サーバーに接続するには、以下に示すように、[ArcGISServerConnectionFile](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36885.html) を `Geodatabase` コンストラクターに渡します。
+
+```cs
+Geodatabase geodatabaseViaArcGISServerConnectionFile = new Geodatabase(new ArcGISServerConnectionFile(new Uri(@"path\to\the\.ags"),"Service Name"));
 ```
 
 <!--
@@ -492,6 +514,24 @@ await QueuedTask.Run(() =>
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 -->
 ジオデータベース オブジェクトを取得する別の方法は、[ArcGIS.Core.Data.Dataset.GetDatastore()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6963.html) を使用することです。これにより、[ArcGIS.Core.Data.Datastore](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6968.html) 参照が返されます。 基になるデータストアがジオデータベースである場合は、それをジオデータベースにキャストして、ジオデータベース インターフェイスにアクセスできます。
+
+<!--
+It is recommended to add error handling in the code to handle missing datasets, such as feature classes, tables, and other types as illustrated in the following example.
+-->
+以下の例に示すように、フィーチャクラスやテーブルなど、データセット（フィーチャクラス、テーブル、その他のタイプ）が存在しない場合に備えて、コード内にエラー処理を追加することをお勧めします。
+
+```cs
+// Example of handling missing datasets in a geodatabase.
+try
+{
+  FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("NonExistentFeatureClass");
+}
+catch (GeodatabaseTableException ex)
+{
+  // Handle the case where the dataset does not exist.
+  Console.WriteLine("Dataset not found: " + ex.Message);
+}
+```
 
 #### QueryDef
 
@@ -736,7 +776,7 @@ The three kinds of environments in which feature services can be hosted are as f
 * ArcGIS Server sites federated with an ArcGIS Enterprise portal
 * Stand-alone ArcGIS Server sites (not federated with a portal)
 
-For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
+For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.html#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
 -->
 [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) クラスは、フィーチャ サービス（すなわち、Web ジオデータベース）を表し、そのサービスに含まれるデータセットへのアクセスを提供することができます。Geodatabase クラスには、[ServiceConnectionProperties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7642.html) オブジェクトを引数にとるオーバーロードされたコンストラクターが用意されています。このオブジェクトは、フィーチャ サービスの URL と、接続に必要な資格情報（任意）を指定するものです。資格情報が必要かどうかは、フィーチャ サービスの配置タイプによって異なります。
 
@@ -746,7 +786,7 @@ For feature services hosted on ArcGIS Online, the feature service connection use
 * ArcGIS Enterprise ポータルとフェデレーションされた ArcGIS Server サイト
 * スタンドアロンの ArcGIS Server サイト（ポータルとフェデレーションされていない）
 
-ArcGIS Online でホストされているフィーチャ サービスの場合、フィーチャ サービス接続は、ユーザーが ArcGIS Pro にサインインしたときに使用した ArcGIS Online クレデンシャルを使用します。Enterprise ポータルとフェデレーションされた ArcGIS Server サイトのフィーチャ サービスの場合、ArcGIS Pro でポータル接続を追加するときに、ユーザーが資格情報を指定する必要があります。詳細については、 [ポータル接続の追加](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2) を参照してください。
+ArcGIS Online でホストされているフィーチャ サービスの場合、フィーチャ サービス接続は、ユーザーが ArcGIS Pro にサインインしたときに使用した ArcGIS Online クレデンシャルを使用します。Enterprise ポータルとフェデレーションされた ArcGIS Server サイトのフィーチャ サービスの場合、ArcGIS Pro でポータル接続を追加するときに、ユーザーが資格情報を指定する必要があります。詳細については、 [ポータル接続の追加](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.html#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2) を参照してください。
 
 ```cs
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("http://federated-server.com/server/rest/services/Hosted/CampusEditing/FeatureServer"));
@@ -936,13 +976,13 @@ The [OpenDataset&lt;T&gt;](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-ref
 
 CAD datasets are interpreted by default into POINTS, POLYLINES, POLYGON, MULTIPATCH and ANNOTATION feature classes based on their geometric type.  Feature attributes are assembled from select CAD entity properties into memory as a virtual table.  The source geometry may be included in more than one of the default feature classes. For example, all of the features in the POLYGONS feature class are also represented in the POLYLINES feature class.  In the case of AutoCAD files, the DWG file might contain explicit ArcGIS feature classes that were created with ArcGIS for AutoCAD or from data exported from ArcGIS Desktop.  In this case feature attributes are encoded from the original GIS feature attribute data, or GIS data added from ArcGIS for AutoCAD.
 
-Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html), which returns a [`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73165.html) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
+Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html), which returns a [`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/help/data/cad/what-is-cad-data.html#D11) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
 -->
 [OpenDataset&lt;T&gt;](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15345.html) というジェネリックなメソッドを使うことで、特定の CAD ファイルを [`CadDataset`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73155.html) として開くことができます。_T_ は _CadDataset_ でなければなりません。もし T が他のタイプであると、InvalidOperationException がスローされます。
 
 CAD データセットは、デフォルトでは、ジオメトリー的なタイプに基づいて、POINTS、POLYLINES、POLYGON、MULTIPATCH、ANNOTATION の各フィーチャ クラスに解釈されます。 フィーチャの属性は、選択された CAD エンティティーのプロパティから、仮想テーブルとしてメモリーに組み立てられます。 ソースジオメトリーは、複数のデフォルト フィーチャ クラスに含まれる場合があります。例えば、POLYGONS フィーチャ クラスに含まれる全てのフィーチャは、POLYLINES フィーチャ クラスにも表現されます。 AutoCAD ファイルの場合、DWG ファイルには、ArcGIS for AutoCAD で作成された、または ArcGIS Desktop からエクスポートされたデータから作成された明示的な ArcGIS フィーチャ クラスが含まれている場合があります。この場合、フィーチャ属性は、オリジナルの GIS フィーチャ属性データ、または ArcGIS for AutoCAD から追加された GIS データからエンコードされます。
 
-利用可能なフィーチャ クラスのリストを含む CAD データセットに関するメタデータは、[GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html) を呼び出すことで取得でき、[`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73165.html) オブジェクトが返されます。CAD ファイル内の個々のフィーチャークラスは、`CadDataset` の `OpenDataset` メソッドで開くことができます。
+利用可能なフィーチャ クラスのリストを含む CAD データセットに関するメタデータは、[GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html) を呼び出すことで取得でき、[`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/help/data/cad/what-is-cad-data.html#D11) オブジェクトが返されます。CAD ファイル内の個々のフィーチャークラスは、`CadDataset` の `OpenDataset` メソッドで開くことができます。
 
 <!--
 ## Working with feature data
@@ -3131,9 +3171,9 @@ ArcGIS.Core.Data API は、複数の編集を 1 つのトランザクション�
 ### アドイン モードでの編集
 
 <!--
-This is the normal mode of performing edits in a transaction while authoring add-ins for ArcGIS Pro. The [EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) class provides the support for editing in a transaction in ArcGIS Pro. For more details, see [Performing Edits in Pro](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-in-pro) in the ArcGIS Pro ProConcepts Editing documentation.
+This is the normal mode of performing edits in a transaction while authoring add-ins for ArcGIS Pro. The [EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) class provides the support for editing in a transaction in ArcGIS Pro. For more details, see [Performing Edits in Pro](ProConcepts-Editing#performing-edits-in-pro) in the ArcGIS Pro ProConcepts Editing documentation.
 -->
-これは、ArcGIS Pro のアドインをオーサリングする際にトランザクションで編集を実行する通常のモードです。[EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) クラスは、ArcGIS Pro でのトランザクション内の編集のサポートを提供します。詳細については、ArcGIS Pro ProConcepts Editing ドキュメントの [Proでの編集の実行](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-in-pro) を参照してください。
+これは、ArcGIS Pro のアドインをオーサリングする際にトランザクションで編集を実行する通常のモードです。[EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) クラスは、ArcGIS Pro でのトランザクション内の編集のサポートを提供します。詳細については、ArcGIS Pro ProConcepts Editing ドキュメントの [Proでの編集の実行](ProConcepts-Editing#performing-edits-in-pro) を参照してください。
 
 <!--
 ### Editing in stand-alone mode

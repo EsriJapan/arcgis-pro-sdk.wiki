@@ -18,7 +18,7 @@
 * [Reset the contents of a container in the utility network to remove gaps and make the unit space contiguous](ProSnippets-Telecom-Domain-Network#reset-the-contents-of-a-container-in-the-utility-network-to-remove-gaps-and-make-the-unit-space-contiguous)<br>
 * [Resize the content of a container in the utility network](ProSnippets-Telecom-Domain-Network#resize-the-content-of-a-container-in-the-utility-network)<br>
 * [Run a path trace in the telecom domain network](ProSnippets-Telecom-Domain-Network#run-a-path-trace-in-the-telecom-domain-network)<br>
-* [Run a circuit trace in the telecom domain network](ProSnippets-Telecom-Domain-Network#run-a-circuit-trace-in-the-telecom-domain-network)<br>
+* [Run a circuit trace in the telecom domain network with a wavelength propagator](ProSnippets-Telecom-Domain-Network#run-a-circuit-trace-in-the-telecom-domain-network-with-a-wavelength-propagator)<br>
 * [Export circuits](ProSnippets-Telecom-Domain-Network#export-circuits)<br>
 * [Add or delete an association between Telecom elements in the utility network](ProSnippets-Telecom-Domain-Network#add-or-delete-an-association-between-telecom-elements-in-the-utility-network)<br>
 

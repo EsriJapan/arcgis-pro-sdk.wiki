@@ -4,14 +4,31 @@ Language:              C#
 Subject:               GeoDatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ## Geodatabases and Datastores
+
+### Example of handling missing datasets in a geodatabase.
+```csharp
+try
+  {
+    using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb"))))
+    using (FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("NonExistentFeatureClass"))
+    {
+      // Use the feature class.
+    }
+  }
+  catch (GeodatabaseTableException ex)
+  {
+    // Handle the case where the dataset does not exist.
+    Console.WriteLine("Dataset not found: " + ex.Message);
+  }
+```
 
 ### Opening a File Geodatabase given the path
 ```csharp
@@ -21,6 +38,23 @@ await QueuedTask.Run(() =>
     using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.gdb"))))
     {
       // Use the geodatabase.
+    }
+  });
+```
+
+### Opening a Mobile Geodatabase given the path
+```csharp
+await QueuedTask.Run(() =>
+  {
+    // Opens a mobile geodatabase. This will open the geodatabase if the folder exists and contains a valid mobile geodatabase.
+    using (Geodatabase mobileGeodatabase = new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"C:\Data\LocalGovernment.geodatabase"))))
+    {
+      Connector connector = mobileGeodatabase.GetConnector();
+      if (connector is MobileGeodatabaseConnectionPath mobileConnPath)
+      {
+        // Get the type of the mobile geodatabase 
+        MobileGeodatabaseType type = mobileConnPath.Type;
+      }
     }
   });
 ```
@@ -53,12 +87,14 @@ await QueuedTask.Run(() =>
   });
 ```
 
-### Opening an Enterprise Geodatabase using sde file path
+### Connect to the ArcGISServer using a connection file
 ```csharp
 await QueuedTask.Run(() =>
   {
-    using (Geodatabase geodatabase = new Geodatabase(
-      new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+    Uri uriPath = new Uri("path\\to\\the\\ArcGISServerConnectionFile.ags");
+    ArcGISServerConnectionFile arcGISServerConnectionFile = new ArcGISServerConnectionFile(uriPath, "FeatureServiceName");
+
+    using (Geodatabase geodatabase = new Geodatabase(arcGISServerConnectionFile))
     {
       // Use the geodatabase.
     }
@@ -117,7 +153,7 @@ await QueuedTask.Run(() =>
     //"http://federated.with.portal.example.com/server/rest/services/FeatureServiceName/FeatureServer");
 
     // Note that for feature services hosted on ArcGIS Server federated with
-    // ArcGIS Portal, the username and password cannot be specified through the API. 
+    // ArcGIS Portal, the username and password cannot be specified through the API.
     // Even if the username and password were specified, they will be disregarded.
     // Instead the Portal authorization has to be configured by adding the Portal to
     // ArcGIS Pro with the user with which the connection should be established.
@@ -158,9 +194,13 @@ await QueuedTask.Run(() =>
 
 ### Get the Data Connection Properties from a Feature Service
 ```csharp
-await QueuedTask.Run(() =>
+var featureServiceMapView = MapView.Active;
+  if (featureServiceMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
-    Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
+    Layer selectedLayer = featureServiceMapView.GetSelectedLayers()[0];
 
     if (selectedLayer is FeatureLayer)
     {
@@ -172,7 +212,9 @@ await QueuedTask.Run(() =>
         ServiceConnectionProperties serviceConnectionProperties = datastore.GetConnector() as ServiceConnectionProperties;
 
         if (serviceConnectionProperties == null)
+        {
           return;
+        }
 
         Uri url = serviceConnectionProperties.URL;      // Will be the URL to the Feature Service.
         string user = serviceConnectionProperties.User;     // The username property will only be
@@ -186,9 +228,13 @@ await QueuedTask.Run(() =>
 
 ### Obtaining Geodatabase from Project Item
 ```csharp
-await QueuedTask.Run(() =>
+var currentProject = Project.Current;
+  if (currentProject == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
-    IEnumerable<GDBProjectItem> gdbProjectItems = Project.Current.GetItems<GDBProjectItem>();
+    IEnumerable<GDBProjectItem> gdbProjectItems = currentProject.GetItems<GDBProjectItem>();
 
     foreach (GDBProjectItem gdbProjectItem in gdbProjectItems)
     {
@@ -196,7 +242,9 @@ await QueuedTask.Run(() =>
       {
         //Unsupported datastores (non File GDB and non Enterprise GDB) will be of type UnknownDatastore
         if (datastore is UnknownDatastore)
+        {
           continue;
+        }
 
         Geodatabase geodatabase = datastore as Geodatabase;
         // Use the geodatabase.
@@ -217,10 +265,14 @@ DatabaseConnectionFile connectionFile =
 
 ### Obtaining Geodatabase from FeatureLayer
 ```csharp
-await QueuedTask.Run(() =>
+var featureLayerMapView = MapView.Active;
+  if (featureLayerMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     IEnumerable<Layer> layers =
-      MapView.Active.Map.Layers.Where(layer => layer is FeatureLayer);
+      featureLayerMapView.Map.Layers.Where(layer => layer is FeatureLayer);
 
     foreach (FeatureLayer featureLayer in layers)
     {
@@ -228,7 +280,9 @@ await QueuedTask.Run(() =>
       using (Datastore datastore = table.GetDatastore())
       {
         if (datastore is UnknownDatastore)
+        {
           continue;
+        }
 
         Geodatabase geodatabase = datastore as Geodatabase;
       }
@@ -240,11 +294,10 @@ await QueuedTask.Run(() =>
 ```csharp
 // Executes raw SQL on the underlying database management system.
   //  Any SQL is permitted (DDL or DML), but no results can be returned
-  void ExecuteSQLOnGeodatabase(Geodatabase geodatabase, string statement)
+  Task ExecuteSQLOnGeodatabaseAsync(Geodatabase geodatabase, string statement) => QueuedTask.Run(() =>
   {
-    //Must be on QueuedTask.Run
     DatabaseClient.ExecuteStatement(geodatabase, statement);
-  }
+  });
 ```
 
 ## Definitions
@@ -351,8 +404,7 @@ await QueuedTask.Run(() =>
 ### Getting a Table Definition from a Layer
 ```csharp
 // GetDefinitionFromLayer - This code works even if the layer has a join to another table
-  //Must be called within QueuedTask.Run()
-  TableDefinition GetDefinitionFromLayer(FeatureLayer featureLayer)
+  Task<TableDefinition> GetDefinitionFromLayerAsync(FeatureLayer featureLayer) => QueuedTask.Run(() =>
   {
     // Get feature class from the layer
     FeatureClass featureClass = featureLayer.GetFeatureClass();
@@ -370,7 +422,7 @@ await QueuedTask.Run(() =>
       return originTable.GetDefinition();
     }
     return featureClass.GetDefinition();
-  }
+  });
 ```
 
 ## Datasets
@@ -455,8 +507,7 @@ await QueuedTask.Run(() =>
 
 ### Checking for the existence of a Table
 ```csharp
-//Must be called within QueuedTask.Run().
-  bool TableExists(Geodatabase geodatabase, string tableName)
+Task<bool> TableExistsAsync(Geodatabase geodatabase, string tableName) => QueuedTask.Run(() =>
   {
     try
     {
@@ -469,13 +520,12 @@ await QueuedTask.Run(() =>
       // GetDefinition throws an exception if the definition doesn't exist
       return false;
     }
-  }
+  });
 ```
 
 ### Checking for the existence of a Feature Class
 ```csharp
-//Must be called within QueuedTask.Run().
-  bool FeatureClassExists(Geodatabase geodatabase, string featureClassName)
+Task<bool> FeatureClassExistsAsync(Geodatabase geodatabase, string featureClassName) => QueuedTask.Run(() =>
   {
     try
     {
@@ -488,19 +538,18 @@ await QueuedTask.Run(() =>
       // GetDefinition throws an exception if the definition doesn't exist
       return false;
     }
-  }
+  });
 ```
 
 ### Opening RelationshipClass between two Tables
 ```csharp
-// Must be called within QueuedTask.Run().  
-  // When used with file or enterprise geodatabases, this routine takes two table names.
+// When used with file or enterprise geodatabases, this routine takes two table names.
   // When used with feature services, this routine takes layer IDs, or the names of the tables as they are exposed through the service (e.g., "L0States")
-  IReadOnlyList<RelationshipClass> OpenRelationshipClassFeatureServices(
-    Geodatabase geodatabase, string originClass, string destinationClass)
+  Task<IReadOnlyList<RelationshipClass>> OpenRelationshipClassFeatureServicesAsync(
+    Geodatabase geodatabase, string originClass, string destinationClass) => QueuedTask.Run(() =>
   {
     return geodatabase.OpenRelationshipClasses(originClass, destinationClass);
-  }
+  });
 ```
 
 ### Obtaining related Feature Classes from a Relationship Class
@@ -553,14 +602,16 @@ await QueuedTask.Run(() =>
       //Note: Extension is required
       FeatureClass cadDataset = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg");
 
-      // Take note of the pattern for referencing a feature class. 
+      // Take note of the pattern for referencing a feature class.
       FeatureClass cadfeatureClass = cadDatastore.OpenDataset<FeatureClass>("hatchplayboundaries.dwg:Polyline");
 
       int numRows = 0;
       using (RowCursor cursor = cadfeatureClass.Search())
       {
         while (cursor.MoveNext())
+        {
           numRows++;
+        }
       }
     }
   });
@@ -633,8 +684,7 @@ await QueuedTask.Run(() =>
 
 ### Searching a Table using a set of ObjectIDs
 ```csharp
-//Must be called within QueuedTask.Run()
-  RowCursor SearchingATable(Table table, IReadOnlyList<long> objectIDs)
+Task<RowCursor> SearchingATableAsync(Table table, IReadOnlyList<long> objectIDs) => QueuedTask.Run(() =>
   {
     QueryFilter queryFilter = new QueryFilter()
     {
@@ -642,7 +692,7 @@ await QueuedTask.Run(() =>
     };
 
     return table.Search(queryFilter);
-  }
+  });
 ```
 
 ### Searching a FeatureClass using SpatialQueryFilter
@@ -742,7 +792,7 @@ await QueuedTask.Run(() =>
       {
       }
 
-      // This can be used to get one record which matches the criteria. No assumptions can be made about which record satisfying the 
+      // This can be used to get one record which matches the criteria. No assumptions can be made about which record satisfying the
       // criteria is selected.
       using (Selection onlyOneSelection = enterpriseFeatureClass.Select(spatialFilter, SelectionType.ObjectID, SelectionOption.OnlyOne))
       {
@@ -763,24 +813,29 @@ await QueuedTask.Run(() =>
 
 ### Gets the count of a Table or FeatureClass
 ```csharp
-//Must be called within QueuedTask.Run()
-  void GetCount(FeatureLayer featureLayer)
+Task GetCountAsync(FeatureLayer featureLayer)
   {
-    // Row count in a Table
-    Table table = featureLayer.GetTable();
-    long count = table.GetCount();
+    var map = MapView.Active?.Map;
+    if (map == null)
+      return Task.CompletedTask;
 
-    // Feature count in a FeatureClass
-    FeatureLayer lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-    FeatureClass featureClass = lyr.GetFeatureClass();
-    count = featureClass.GetCount();
+    return QueuedTask.Run(() =>
+    {
+      // Row count in a Table
+      Table table = featureLayer.GetTable();
+      long count = table.GetCount();
+
+      // Feature count in a FeatureClass
+      FeatureLayer lyr = map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+      FeatureClass featureClass = lyr.GetFeatureClass();
+      count = featureClass.GetCount();
+    });
   }
 ```
 
 ### Sorting a Table
 ```csharp
-//Must be called within QueuedTask.Run()
-  RowCursor SortWorldCities(FeatureClass worldCitiesTable)
+Task<RowCursor> SortWorldCitiesAsync(FeatureClass worldCitiesTable) => QueuedTask.Run(() =>
   {
     using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
     {
@@ -806,14 +861,13 @@ await QueuedTask.Run(() =>
 
       return worldCitiesTable.Sort(tableSortDescription);
     }
-  }
+  });
 ```
 
 ### Calculating Statistics on a Table
 ```csharp
-// Must be called within QueuedTask.Run
-  // Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
-  void CalculateStatistics(FeatureClass countryFeatureClass)
+// Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
+  Task CalculateStatisticsAsync(FeatureClass countryFeatureClass) => QueuedTask.Run(() =>
   {
     using (FeatureClassDefinition featureClassDefinition = countryFeatureClass.GetDefinition())
     {
@@ -874,7 +928,7 @@ await QueuedTask.Run(() =>
         // Do something with the results here...
       }
     }
-  }
+  });
 ```
 
 ### Evaluating a QueryDef on a single table
@@ -1388,8 +1442,7 @@ await QueuedTask.Run(() =>
 
 ### Checking a field value for null
 ```csharp
-// Must be called within QueuedTask.Run
-  bool CheckColumnForNull(Row row, Field field)
+Task<bool> CheckColumnForNullAsync(Row row, Field field) => QueuedTask.Run(() =>
   {
     object val = row[field.Name];
     if (val is DBNull || val == null)
@@ -1397,13 +1450,12 @@ await QueuedTask.Run(() =>
       return true;
     }
     return false;
-  }
+  });
 ```
 
 ### Get domain string from a field
 ```csharp
-// Must be called within QueuedTask.Run
-  string GetDomainStringFromField(Row row, Field field)
+Task<string> GetDomainStringFromFieldAsync(Row row, Field field) => QueuedTask.Run(() =>
   {
     // Get the table and table definition from the Row
     using (Table table = row.GetTable())
@@ -1436,13 +1488,12 @@ await QueuedTask.Run(() =>
 
       return row[field.Name].ToString();
     }
-  }
+  });
 ```
 
 ### Get datastore or workspace properties
 ```csharp
-// Must be called within QueuedTask.Run
-  void GetDatastoreProperties(Datastore geodatabase)
+Task GetDatastorePropertiesAsync(Datastore geodatabase) => QueuedTask.Run(() =>
   {
     // Check if a data store supports datastore properties
     bool areDatastorePropertiesSupported = geodatabase.AreDatastorePropertiesSupported();
@@ -1457,7 +1508,7 @@ await QueuedTask.Run(() =>
       // Supports pagination
       bool supportsQueryPagination = datastoreProperties.SupportsQueryPagination;
 
-      // Supports datastore edit 
+      // Supports datastore edit
       bool canEdit = datastoreProperties.CanEdit;
 
       // Supports 64-bit Object ID
@@ -1472,13 +1523,12 @@ await QueuedTask.Run(() =>
       // Supports TimestampOffset field
       bool supportsTimestampOffset = datastoreProperties.SupportsTimestampOffset;
     }
-  }
+  });
 ```
 
 ### Pagination in QueryFilter
 ```csharp
-// Must be called within QueuedTask.Run
-  void QueryFilterWithPagination(Table table, List<long> objectIDs)
+Task QueryFilterWithPaginationAsync(Table table, List<long> objectIDs) => QueuedTask.Run(() =>
   {
     int rowsPerBatch = 100;
     int offset = 0;
@@ -1497,7 +1547,7 @@ await QueuedTask.Run(() =>
       // Set number of rows to return from a table
       queryFilter.RowCount = rowsPerBatch;
 
-      // Set positional offset to skip number of rows from a table 
+      // Set positional offset to skip number of rows from a table
       queryFilter.Offset = index;
 
       using (RowCursor cursor = table.Search(queryFilter))
@@ -1511,15 +1561,14 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Illustrate version conflict information from a reconcile operation
 ```csharp
-// Must be called within QueuedTask.Run
-  void GetVersionConflictsInfoInUpdateDeleteType(
+Task GetVersionConflictsInfoInUpdateDeleteTypeAsync(
     ServiceConnectionProperties featureServiceConnectionProperties,
-    string featureClassName)
+    string featureClassName) => QueuedTask.Run(() =>
   {
     // To illustrate the conflict between versions,
     // the feature is updated in the child version and deleted in the parent version.
@@ -1557,7 +1606,7 @@ await QueuedTask.Run(() =>
       VersionDescription versionDescription = new VersionDescription("UpdateDeleteConflictType",
         "Update-Delete version conflict type", VersionAccessType.Public);
 
-      // Edit the feature in the branch 
+      // Edit the feature in the branch
       using (Version editVersion = versionManager.CreateVersion(versionDescription))
       using (Geodatabase branchGeodatabase = editVersion.Connect())
       using (FeatureClass featureClass = branchGeodatabase.OpenDataset<FeatureClass>(featureClassName))
@@ -1625,20 +1674,19 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Explore contingent attribute values
 ```csharp
-// Must be called within QueuedTask.Run
-  void ExploreContingentValues(Table table)
+Task ExploreContingentValuesAsync(Table table) => QueuedTask.Run(() =>
   {
     using (TableDefinition tableDefinition = table.GetDefinition())
     {
       IReadOnlyList<Contingency> contingencies = tableDefinition.GetContingencies();
       foreach (Contingency contingency in contingencies)
       {
-        // Field group 
+        // Field group
         FieldGroup filedGroup = contingency.FieldGroup;
         string fieldGroupName = filedGroup.Name;
         IReadOnlyList<string> fieldInFieldGroup = filedGroup.FieldNames;
@@ -1648,7 +1696,7 @@ await QueuedTask.Run(() =>
         Subtype subtype = contingency.Subtype;
         bool isContingencyRetired = contingency.IsRetired;
 
-        // Contingent values 
+        // Contingent values
         IReadOnlyDictionary<string, ContingentValue> contingentValuesByFieldName =
           contingency.GetContingentValues();
         foreach (KeyValuePair<string, ContingentValue> contingentValueKeyValuePair in contingentValuesByFieldName)
@@ -1678,13 +1726,12 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Validate contingent attribute values
 ```csharp
-// Must be called within QueuedTask.Run
-  void ValidateContingentValues(FeatureClass parcels, string zoningFieldName = "Zone", string taxCodeFieldName = "TaxCode")
+Task ValidateContingentValuesAsync(FeatureClass parcels, string zoningFieldName = "Zone", string taxCodeFieldName = "TaxCode") => QueuedTask.Run(() =>
   {
     using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
     {
@@ -1692,7 +1739,7 @@ await QueuedTask.Run(() =>
       rowBuffer[zoningFieldName] = "Business";
       rowBuffer[taxCodeFieldName] = "TaxB";
 
-      // Validate contingency values of the parcels' row 
+      // Validate contingency values of the parcels' row
       ContingencyValidationResult contingencyValidationResult = parcels.ValidateContingencies(rowBuffer);
 
       // Valid contingencies
@@ -1711,13 +1758,12 @@ await QueuedTask.Run(() =>
         Contingency violatedContingency = contingencyViolation.Contingency;
       }
     }
-  }
+  });
 ```
 
 ### Get possible contingent values
 ```csharp
-// Must be called within QueuedTask.Run
-  void GetPossibleContingentValues(FeatureClass parcels, string zoningFieldName = "Zone")
+Task GetPossibleContingentValuesAsync(FeatureClass parcels, string zoningFieldName = "Zone") => QueuedTask.Run(() =>
   {
     using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
     {
@@ -1749,7 +1795,7 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ## Editing
@@ -1792,7 +1838,10 @@ await QueuedTask.Run(() =>
       try
       {
         creationResult = editOperation.Execute();
-        if (!creationResult) message = editOperation.ErrorMessage;
+        if (!creationResult)
+        {
+          message = editOperation.ErrorMessage;
+        }
       }
       catch (GeodatabaseException exObj)
       {
@@ -1854,7 +1903,10 @@ await QueuedTask.Run(() =>
       try
       {
         creationResult = editOperation.Execute();
-        if (!creationResult) message = editOperation.ErrorMessage;
+        if (!creationResult)
+        {
+          message = editOperation.ErrorMessage;
+        }
       }
       catch (GeodatabaseException exObj)
       {
@@ -1863,7 +1915,9 @@ await QueuedTask.Run(() =>
     }
 
     if (!string.IsNullOrEmpty(message))
+    {
       Debug.WriteLine(message);
+    }
   });
 ```
 
@@ -1900,7 +1954,7 @@ await QueuedTask.Run(() =>
               {
                 // Abandon asset if cost is higher than 700 (if that is what you want to do).
                 row["ACTION"] = "Open Cut Abandon";
-                row[subtypeFieldIndex] = 3; //subtype value for "Abandon"   
+                row[subtypeFieldIndex] = 3; //subtype value for "Abandon"
               }
 
               //After all the changes are done, persist it.
@@ -1916,7 +1970,10 @@ await QueuedTask.Run(() =>
       try
       {
         modificationResult = editOperation.Execute();
-        if (!modificationResult) message = editOperation.ErrorMessage;
+        if (!modificationResult)
+        {
+          message = editOperation.ErrorMessage;
+        }
       }
       catch (GeodatabaseException exObj)
       {
@@ -1925,7 +1982,9 @@ await QueuedTask.Run(() =>
     }
 
     if (!string.IsNullOrEmpty(message))
+    {
       Debug.WriteLine(message);
+    }
   });
 ```
 
@@ -1948,7 +2007,9 @@ await QueuedTask.Run(() =>
       editOperation.Callback(context =>
       {
         QueryFilter queryFilter = new QueryFilter
-        { WhereClause = "FCODE = 'Hazardous Materials Facility' AND OWNTYPE = ' '" };
+        {
+          WhereClause = "FCODE = 'Hazardous Materials Facility' AND OWNTYPE = ' '"
+        };
 
         using (RowCursor rowCursor = enterpriseFeatureClass.Search(queryFilter, false))
         {
@@ -1989,7 +2050,10 @@ await QueuedTask.Run(() =>
       try
       {
         modificationResult = editOperation.Execute();
-        if (!modificationResult) message = editOperation.ErrorMessage;
+        if (!modificationResult)
+        {
+          message = editOperation.ErrorMessage;
+        }
       }
       catch (GeodatabaseException exObj)
       {
@@ -1998,17 +2062,18 @@ await QueuedTask.Run(() =>
     }
 
     if (!string.IsNullOrEmpty(message))
+    {
       Debug.WriteLine(message);
+    }
   });
 ```
 
 ### Writing a value into a Guid column
 ```csharp
-// Must be called within QueuedTask.Run
-  void WritingIntoGuidColumn(Row row, Field field, Guid guid)
+Task WritingIntoGuidColumnAsync(Row row, Field field, Guid guid) => QueuedTask.Run(() =>
   {
     row[field.Name] = "{" + guid.ToString() + "}";
-  }
+  });
 ```
 
 ### Deleting a Row/Feature
@@ -2044,7 +2109,10 @@ await QueuedTask.Run(() =>
       try
       {
         deletionResult = editOperation.Execute();
-        if (!deletionResult) message = editOperation.ErrorMessage;
+        if (!deletionResult)
+        {
+          message = editOperation.ErrorMessage;
+        }
       }
       catch (GeodatabaseException exObj)
       {
@@ -2053,14 +2121,15 @@ await QueuedTask.Run(() =>
     }
 
     if (!string.IsNullOrEmpty(message))
+    {
       Debug.WriteLine(message);
+    }
   });
 ```
 
 ### Split a feature by geometry
 ```csharp
-// Must be called within QueuedTask.Run
-  void SplitALineByPoint(FeatureClass lineFeatureClass, MapPoint xPoint)
+Task SplitALineByPointAsync(FeatureClass lineFeatureClass, MapPoint xPoint) => QueuedTask.Run(() =>
   {
     using (RowCursor rowCursor =
            lineFeatureClass.Search(new QueryFilter() { ObjectIDs = new List<long>() { 1 } }))
@@ -2074,7 +2143,7 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Adding Attachments
@@ -2185,8 +2254,7 @@ await QueuedTask.Run(() =>
 
 ### Writing a Blob field
 ```csharp
-// Must be called within QueuedTask.Run
-  void WriteBlobField(Table table, string blobFieldName, string imageFileName)
+Task WriteBlobFieldAsync(Table table, string blobFieldName, string imageFileName) => QueuedTask.Run(() =>
   {
     // Read the image file into a MemoryStream
     MemoryStream memoryStream = new MemoryStream();
@@ -2202,13 +2270,12 @@ await QueuedTask.Run(() =>
       rowBuffer[blobFieldName] = memoryStream;
       table.CreateRow(rowBuffer).Dispose();
     }
-  }
+  });
 ```
 
 ### Reading a Blob field
 ```csharp
-// Must be called within QueuedTask.Run
-  void ReadBlobField(Table table, QueryFilter queryFilter, string blobFieldName)
+Task ReadBlobFieldAsync(Table table, QueryFilter queryFilter, string blobFieldName) => QueuedTask.Run(() =>
   {
     const string imageFileBaseName = "C:\\path\\to\\image\\directory\\Image";
 
@@ -2233,7 +2300,7 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Getting Rows related by RelationshipClass
@@ -2287,7 +2354,9 @@ await QueuedTask.Run(() =>
   void Dispose(IEnumerable<Row> rows)
   {
     foreach (Row row in rows)
+    {
       row.Dispose();
+    }
   }
 ```
 
@@ -2348,7 +2417,9 @@ await QueuedTask.Run(() =>
       using (RowCursor rowCursor = violationsFeatureClass.Search(queryFilter, false))
       {
         if (!rowCursor.MoveNext())
+        {
           return;
+        }
 
         using (Row jeffersonAveViolation = rowCursor.Current)
         {
@@ -2378,7 +2449,9 @@ await QueuedTask.Run(() =>
           finally
           {
             foreach (Row row in relatedDestinationRows)
+            {
               row.Dispose();
+            }
           }
         }
       }
@@ -2421,8 +2494,7 @@ await QueuedTask.Run(() =>
 
 ### Creating a new Annotation Feature in an Annotation FeatureClass using a RowBuffer
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreatingAnAnnotationFeature(Geodatabase geodatabase)
+Task CreatingAnAnnotationFeatureAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     using (AnnotationFeatureClass annotationFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("Annotation // feature // class // name"))
     using (AnnotationFeatureClassDefinition annotationFeatureClassDefinition = annotationFeatureClass.GetDefinition())
@@ -2452,15 +2524,14 @@ await QueuedTask.Run(() =>
       annotationFeature.SetGraphic(cimTextGraphic);
       annotationFeature.Store();
     }
-  }
+  });
 ```
 
 ## Versioning
 
 ### Connecting to a Version
 ```csharp
-// Must be called within QueuedTask.Run
-  Geodatabase ConnectToVersion(Geodatabase geodatabase, string versionName)
+Task<Geodatabase> ConnectToVersionAsync(Geodatabase geodatabase, string versionName) => QueuedTask.Run(() =>
   {
     Geodatabase connectedVersion = null;
 
@@ -2474,13 +2545,12 @@ await QueuedTask.Run(() =>
     }
 
     return connectedVersion;
-  }
+  });
 ```
 
 ### Reconciling and Posting a Version with its Parent in separate edit sessions
 ```csharp
-// Must be called within QueuedTask.Run
-  void ReconcileAndPost(Geodatabase geodatabase)
+Task ReconcileAndPostAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Get a reference to our version and our parent
     if (geodatabase.IsVersioningSupported())
@@ -2511,13 +2581,12 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Reconciling and Posting a Version with its Parent in the same edit session
 ```csharp
-// Must be called within QueuedTask.Run
-  void ReconcileAndPost2(Geodatabase geodatabase)
+Task ReconcileAndPost2Async(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Get a reference to our version and our parent
     if (geodatabase.IsVersioningSupported())
@@ -2544,7 +2613,7 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Working with Versions
@@ -2573,10 +2642,12 @@ await QueuedTask.Run(() =>
 
 ### Working with the Default Version
 ```csharp
-// Must be called within QueuedTask.Run
-  Version FindDefaultVersion(Geodatabase geodatabase)
+Task<Version> FindDefaultVersionAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
-    if (!geodatabase.IsVersioningSupported()) return null;
+    if (!geodatabase.IsVersioningSupported())
+    {
+      return null;
+    }
 
     using (VersionManager versionManager = geodatabase.GetVersionManager())
     {
@@ -2622,15 +2693,17 @@ await QueuedTask.Run(() =>
 
       return ancestor;
     }
-  }
+  });
 ```
 
 ### Creating a Version
 ```csharp
-// Must be called within QueuedTask.Run
-  Version CreateVersion(Geodatabase geodatabase, string versionName, string description, VersionAccessType versionAccessType)
+Task<Version> CreateVersionAsync(Geodatabase geodatabase, string versionName, string description, VersionAccessType versionAccessType) => QueuedTask.Run(() =>
   {
-    if (!geodatabase.IsVersioningSupported()) return null;
+    if (!geodatabase.IsVersioningSupported())
+    {
+      return null;
+    }
 
     using (VersionManager versionManager = geodatabase.GetVersionManager())
     {
@@ -2638,13 +2711,12 @@ await QueuedTask.Run(() =>
         new VersionDescription(versionName, description, versionAccessType);
       return versionManager.CreateVersion(versionDescription);
     }
-  }
+  });
 ```
 
 ### Creating a Historical version
 ```csharp
-// Must be called within QueuedTask.Run
-  HistoricalVersion CreateHistoricalVersion(Geodatabase geodatabase, string versionName)
+Task<HistoricalVersion> CreateHistoricalVersionAsync(Geodatabase geodatabase, string versionName) => QueuedTask.Run(() =>
   {
     using (VersionManager versionManager = geodatabase.GetVersionManager())
     {
@@ -2655,47 +2727,52 @@ await QueuedTask.Run(() =>
 
       return historicalVersion;
     }
-  }
+  });
 ```
 
 ### Switching between versions
 ```csharp
-// Must be called within QueuedTask.Run
-  void ChangeVersions(Geodatabase geodatabase, string toVersionName)
+Task ChangeVersionsAsync(Geodatabase geodatabase, string toVersionName)
   {
-    using (VersionManager versionManager = geodatabase.GetVersionManager())
+    var map = MapView.Active?.Map;
+    if (map == null)
+      return Task.CompletedTask;
+
+    return QueuedTask.Run(() =>
     {
-      VersionBaseType versionBaseType = versionManager.GetCurrentVersionBaseType();
-
-      if (versionBaseType == VersionBaseType.Version)
+      using (VersionManager versionManager = geodatabase.GetVersionManager())
       {
-        Version fromVersion = versionManager.GetCurrentVersion();
-        Version toVersion = versionManager.GetVersion(toVersionName);
+        VersionBaseType versionBaseType = versionManager.GetCurrentVersionBaseType();
 
-        // Switch between versions
-        MapView.Active.Map.ChangeVersion(fromVersion, toVersion);
+        if (versionBaseType == VersionBaseType.Version)
+        {
+          Version fromVersion = versionManager.GetCurrentVersion();
+          Version toVersion = versionManager.GetVersion(toVersionName);
+
+          // Switch between versions
+          map.ChangeVersion(fromVersion, toVersion);
+        }
+
+        if (versionBaseType == VersionBaseType.HistoricalVersion)
+        {
+          HistoricalVersion fromHistoricalVersion = versionManager.GetCurrentHistoricalVersion();
+          HistoricalVersion toHistoricalVersion = versionManager.GetHistoricalVersion(toVersionName);
+
+          // Switch between historical versions
+          map.ChangeVersion(fromHistoricalVersion, toHistoricalVersion);
+        }
+
+        // Switch from HistoricalVersion to Version and vice-versa
+        // map.ChangeVersion(fromHistoricalVersion, toVersion);
+        // map.ChangeVersion(fromVersion, toHistoricalVersion);
       }
-
-      if (versionBaseType == VersionBaseType.HistoricalVersion)
-      {
-        HistoricalVersion fromHistoricalVersion = versionManager.GetCurrentHistoricalVersion();
-        HistoricalVersion toHistoricalVersion = versionManager.GetHistoricalVersion(toVersionName);
-
-        // Switch between historical versions
-        MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toHistoricalVersion);
-      }
-
-      // Switch from HistoricalVersion to Version and vice-versa 
-      // MapView.Active.Map.ChangeVersion(fromHistoricalVersion, toVersion);
-      // MapView.Active.Map.ChangeVersion(fromVersion, toHistoricalVersion);
-    }
+    });
   }
 ```
 
 ### Partial Posting
 ```csharp
-// Must be called within QueuedTask.Run
-  void PartialPostingSnippet(Version designVersion, FeatureClass supportStructureFeatureClass, List<long> deletedSupportStructureObjectIDs)
+Task PartialPostingSnippetAsync(Version designVersion, FeatureClass supportStructureFeatureClass, List<long> deletedSupportStructureObjectIDs) => QueuedTask.Run(() =>
   {
     // Partial posting allows developers to post a subset of changes made in a version.
     // One sample use case is an electric utility that uses a version to design the facilities in
@@ -2728,9 +2805,9 @@ await QueuedTask.Run(() =>
         reconcileOptions.ConflictResolutionType = ConflictResolutionType.FavorEditVersion;
 
         /*
-        PostOptions postOptions = new PostOptions(); 
-        
-        // PartialPostSelections - Deprecated since Pro SDK 3.7. Use PartialPostOptions instead. 
+        PostOptions postOptions = new PostOptions();
+
+        // PartialPostSelections - Deprecated since Pro SDK 3.7. Use PartialPostOptions instead.
         postOptions.PartialPostSelections = new List<Selection>()
           {
             constructedSupportStructures, deletedSupportStructures
@@ -2750,13 +2827,12 @@ await QueuedTask.Run(() =>
         // Use the reconcileResult ...
       }
     }
-  }
+  });
 ```
 
 ### Iterate datasets inside a feature dataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void IterateDatasetsFromAFeatureDataset(Geodatabase geodatabase, string featureDatasetName = "City", string featureClassInFeatureDataset = "Buildings")
+Task IterateDatasetsFromAFeatureDatasetAsync(Geodatabase geodatabase, string featureDatasetName = "City", string featureClassInFeatureDataset = "Buildings") => QueuedTask.Run(() =>
   {
     // Open a feature dataset
     using (FeatureDataset cityFeatureDataset = geodatabase.OpenDataset<FeatureDataset>(featureDatasetName))
@@ -2771,13 +2847,12 @@ await QueuedTask.Run(() =>
         // Use feature class definition ...
       }
     }
-  }
+  });
 ```
 
 ### Get attribute rules of a dataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void GetAttributeRules(Geodatabase geodatabase, string tableName)
+Task GetAttributeRulesAsync(Geodatabase geodatabase, string tableName) => QueuedTask.Run(() =>
   {
     using (TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableName))
     {
@@ -2798,13 +2873,12 @@ await QueuedTask.Run(() =>
         // More properties ...
       }
     }
-  }
+  });
 ```
 
 ### Creating  a row buffer from a template row
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateRowBufferFromARow(Table table)
+Task CreateRowBufferFromARowAsync(Table table) => QueuedTask.Run(() =>
   {
     using (RowCursor rowCursor = table.Search())
     {
@@ -2825,15 +2899,14 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ## Extension Ids
 
 ### Table Extension Ids
 ```csharp
-// Must be called within QueuedTask.Run
-  void ExtensionIds1(Table table)
+Task ExtensionIds1Async(Table table) => QueuedTask.Run(() =>
   {
     // Add an extension id to a table
     // Check documentation for restrictions on backward compatibility - backward
@@ -2842,7 +2915,6 @@ await QueuedTask.Run(() =>
     string extension_id_string = "52d8f3be-b73d-4140-beaf-23d4f9b697ea";
     Guid extension_id = Guid.Parse(extension_id_string);
 
-    // Note: Must be within the lambda of   QueuedTask.Run()
     // Register the extension id with the relevant table
     table.AddActivationExtension(extension_id);
 
@@ -2864,7 +2936,7 @@ await QueuedTask.Run(() =>
     {
       // Logic based on extension ids ...
     }
-  }
+  });
 ```
 
 ## DDL
@@ -2915,8 +2987,7 @@ FieldDescription bigIntegerFieldDescription =
 
 ### Creating a Table
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateTableSnippet(Geodatabase geodatabase, CodedValueDomain inspectionResultsDomain)
+Task CreateTableSnippetAsync(Geodatabase geodatabase, CodedValueDomain inspectionResultsDomain) => QueuedTask.Run(() =>
   {
     // Create a PoleInspection table with the following fields
     // GlobalID
@@ -2972,14 +3043,13 @@ FieldDescription bigIntegerFieldDescription =
       IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
       //etc.
     }
-  }
+  });
 ```
 
 ### Creating a feature class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateFeatureClassSnippet(Geodatabase geodatabase, FeatureClass existingFeatureClass,
-    SpatialReference spatialReference)
+Task CreateFeatureClassSnippetAsync(Geodatabase geodatabase, FeatureClass existingFeatureClass,
+    SpatialReference spatialReference) => QueuedTask.Run(() =>
   {
     // Create a Cities feature class with the following fields
     // GlobalID
@@ -3034,13 +3104,12 @@ FieldDescription bigIntegerFieldDescription =
       IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
       //etc.
     }
-  }
+  });
 ```
 
 ### Deleting a Table
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteTableSnippet(Geodatabase geodatabase, Table table)
+Task DeleteTableSnippetAsync(Geodatabase geodatabase, Table table) => QueuedTask.Run(() =>
   {
     // Create a TableDescription object
     TableDescription tableDescription = new TableDescription(table.GetDefinition());
@@ -3053,13 +3122,12 @@ FieldDescription bigIntegerFieldDescription =
 
     // Execute the DDL
     bool success = schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Deleting a Feature Class
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteFeatureClassSnippet(Geodatabase geodatabase, FeatureClass featureClass)
+Task DeleteFeatureClassSnippetAsync(Geodatabase geodatabase, FeatureClass featureClass) => QueuedTask.Run(() =>
   {
     // Create a FeatureClassDescription object
     FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClass.GetDefinition());
@@ -3072,7 +3140,7 @@ FieldDescription bigIntegerFieldDescription =
 
     // Execute the DDL
     bool success = schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Opens a memory geodatabase
@@ -3184,26 +3252,26 @@ await QueuedTask.Run(() =>
 
 ### Creating a Range domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateRangeDomainSnippet(Geodatabase geodatabase)
+Task CreateRangeDomainSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Create a range description with minimum value = 0 and maximum value = 1000
     RangeDomainDescription rangeDomainDescriptionMinMax = new RangeDomainDescription("RangeDomain_0_1000",
         FieldType.Integer, 0, 1000)
-    { Description = "Domain value ranges from 0 to 1000" };
+    {
+      Description = "Domain value ranges from 0 to 1000"
+    };
 
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-    // Create  a range domain 
+    // Create  a range domain
     schemaBuilder.Create(rangeDomainDescriptionMinMax);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating a CodedValue domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateCodedDomainSnippet(Geodatabase geodatabase)
+Task CreateCodedDomainSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Create a CodedValueDomain description for water pipes
     CodedValueDomainDescription codedValueDomainDescription = new CodedValueDomainDescription("WaterPipeTypes",
@@ -3215,16 +3283,15 @@ await QueuedTask.Run(() =>
 
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-    // Create a coded value domain 
+    // Create a coded value domain
     CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(codedValueDomainDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating a FeatureDataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateFeatureDatasetSnippet(Geodatabase geodatabase)
+Task CreateFeatureDatasetSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Creating a FeatureDataset named as 'Parcel_Information'
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
@@ -3241,13 +3308,12 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Deleting a FeatureDataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteFeatureDatasetSnippet(Geodatabase geodatabase)
+Task DeleteFeatureDatasetSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Deleting a FeatureDataset named as 'Parcel_Information'
     FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("Parcel_Information");
@@ -3258,13 +3324,12 @@ await QueuedTask.Run(() =>
     // Delete an existing feature dataset named as 'Parcel_Information'
     schemaBuilder.Delete(featureDatasetDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Renaming a FeatureDataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void RenameFeatureDatasetSnippet(Geodatabase geodatabase)
+Task RenameFeatureDatasetSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Renaming a FeatureDataset from 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
     string originalDatasetName = "Parcel_Information";
@@ -3278,13 +3343,12 @@ await QueuedTask.Run(() =>
     // Rename the existing FeatureDataset, 'Parcel_Information' to 'Parcel_Information_With_Tax_Jurisdiction'
     schemaBuilder.Rename(originalFeatureDatasetDescription, datasetRenameAs);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating a FeatureDataset with a FeatureClass in one operation
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateFeatureDatasetWithFeatureClassSnippet(Geodatabase geodatabase)
+Task CreateFeatureDatasetWithFeatureClassSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Creating a FeatureDataset named as 'Parcel_Information' and a FeatureClass with name 'Parcels' in one operation
     string featureDatasetName = "Parcel_Information";
@@ -3318,13 +3382,12 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Creating a FeatureClass in existing FeatureDataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateFeatureClassInsideFeatureDatasetSnippet(Geodatabase geodatabase)
+Task CreateFeatureClassInsideFeatureDatasetSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Creating a FeatureClass named as 'Tax_Jurisdiction' in existing FeatureDataset with name 'Parcels_Information'
     string featureDatasetName = "Parcels_Information";
@@ -3354,13 +3417,12 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Adding a FeatureClass to a FeatureDataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void AddFeatureClassToFeatureDatasetSnippet(Geodatabase geodatabase)
+Task AddFeatureClassToFeatureDatasetSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Adding a FeatureClass with name 'Tax_Jurisdiction' into a FeatureDataset named as 'Parcels_Information'
     string featureDatasetName = "Parcels_Information";
@@ -3374,7 +3436,7 @@ await QueuedTask.Run(() =>
 
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-    // Add the 'Tax_Jurisdiction' FeatureClass to the 'Parcels_Information' FeatureDataset 
+    // Add the 'Tax_Jurisdiction' FeatureClass to the 'Parcels_Information' FeatureDataset
     schemaBuilder.AddFeatureClass(featureDatasetDescription, featureClassDescription);
     bool addStatus = schemaBuilder.Build();
 
@@ -3382,13 +3444,12 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Renaming a Table
 ```csharp
-// Must be called within QueuedTask.Run
-  void RenameTableSnippet(Geodatabase geodatabase)
+Task RenameTableSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Renaming a table from 'Original_Table' to 'Renamed_Table'
     string tableToBeRenamed = "Original_Table";
@@ -3398,16 +3459,15 @@ await QueuedTask.Run(() =>
 
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-    // Table rename 
+    // Table rename
     schemaBuilder.Rename(new TableDescription(tableDefinition), tableRenameAs);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Adding fields to a FeatureClass
 ```csharp
-// Must be called within QueuedTask.Run
-  void AddFieldsInFeatureClassSnippet(Geodatabase geodatabase)
+Task AddFieldsInFeatureClassSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Adding following fields to the 'Parcels' FeatureClass
     // Global ID
@@ -3451,13 +3511,12 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Adding a Field that uses a domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void AddFieldWithDomainSnippet(Geodatabase geodatabase)
+Task AddFieldWithDomainSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     //The FeatureClass to add field
     string featureClassName = "Pipes";
@@ -3496,7 +3555,7 @@ await QueuedTask.Run(() =>
     List<FieldDescription> modifiedFieldDescriptions = new List<FieldDescription>(originalFeatureClassDescription.FieldDescriptions)
       { domainFieldDescription };
 
-    // Create a new description with updated fields for 'Pipes' FeatureClass 
+    // Create a new description with updated fields for 'Pipes' FeatureClass
     FeatureClassDescription featureClassDescription = new FeatureClassDescription(originalFeatureClassDescription.Name, modifiedFieldDescriptions,
       originalFeatureClassDescription.ShapeDescription);
 
@@ -3511,15 +3570,14 @@ await QueuedTask.Run(() =>
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
     }
-  }
+  });
 ```
 
 ### Removing fields from a Table
 ```csharp
-// Must be called within QueuedTask.Run
-  void RemoveFieldTableSnippet(Geodatabase geodatabase)
+Task RemoveFieldTableSnippetAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
-    // Removing all fields from 'Parcels' table except following 
+    // Removing all fields from 'Parcels' table except following
     // Tax_Code
     // Parcel_Address
 
@@ -3550,24 +3608,23 @@ await QueuedTask.Run(() =>
     // Remove all fields except the 'Tax_Code' and 'Parcel_Address' fields
     schemaBuilder.Modify(modifiedTableDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating an annotation feature class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateStandAloneAnnotationFeatureClass(
-    Geodatabase geodatabase, SpatialReference spatialReference)
+Task CreateStandAloneAnnotationFeatureClassAsync(
+    Geodatabase geodatabase, SpatialReference spatialReference) => QueuedTask.Run(() =>
   {
     // Creating a Cities annotation feature class
     // with following user defined fields
-    // Name 
+    // Name
     // GlobalID
 
     // Annotation feature class name
     string annotationFeatureClassName = "CitiesAnnotation";
 
-    // Create user defined attribute fields for annotation feature class 
+    // Create user defined attribute fields for annotation feature class
     FieldDescription globalIDFieldDescription = FieldDescription.CreateGlobalIDField();
     FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 255);
 
@@ -3578,7 +3635,7 @@ await QueuedTask.Run(() =>
     // Create a ShapeDescription object
     ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
 
-    // Create general placement properties for Maplex engine 
+    // Create general placement properties for Maplex engine
     CIMMaplexGeneralPlacementProperties generalPlacementProperties =
       new CIMMaplexGeneralPlacementProperties
       {
@@ -3607,7 +3664,7 @@ await QueuedTask.Run(() =>
     //    UnplacedLabelColor = new CIMRGBColor
     //    {
     //      R = 255, G = 0, B = 0, Alpha = 0.5f // Red
-    //    } 
+    //    }
     //   };
 
 
@@ -3736,18 +3793,17 @@ await QueuedTask.Run(() =>
       IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
       //etc.
     }
-  }
+  });
 ```
 
 ### Creating a feature-linked annotation feature class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateFeatureLinkedAnnotationFeatureClass(Geodatabase geodatabase,
-    SpatialReference spatialReference)
+Task CreateFeatureLinkedAnnotationFeatureClassAsync(Geodatabase geodatabase,
+    SpatialReference spatialReference) => QueuedTask.Run(() =>
   {
     // Creating a feature-linked annotation feature class between water pipe and valve in water distribution network
     // with following user defined fields
-    // PipeName 
+    // PipeName
     // GlobalID
 
     // Annotation feature class name
@@ -3764,7 +3820,7 @@ await QueuedTask.Run(() =>
     // Create a ShapeDescription object
     ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
 
-    // Create general placement properties for Maplex engine 
+    // Create general placement properties for Maplex engine
     CIMMaplexGeneralPlacementProperties generalPlacementProperties = new CIMMaplexGeneralPlacementProperties
     {
       AllowBorderOverlap = true,
@@ -3926,16 +3982,15 @@ await QueuedTask.Run(() =>
       IReadOnlyList<string> errorMessages = schemaBuilder.ErrorMessages;
       //etc.
     }
-  }
+  });
 ```
 
 ### Creating an annotation feature class inside feature dataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateAnnotationFeatureClassUsingExistingAnnotationFeatureClassInDataset(
-    Geodatabase geodatabase)
+Task CreateAnnotationFeatureClassUsingExistingAnnotationFeatureClassInDatasetAsync(
+    Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
-    // Create a Cities annotation feature class inside Places feature dataset using existing annotation feature class 
+    // Create a Cities annotation feature class inside Places feature dataset using existing annotation feature class
 
     // Feature dataset name
     string featureDatasetName = "Places";
@@ -3978,18 +4033,17 @@ await QueuedTask.Run(() =>
         //etc.
       }
     }
-  }
+  });
 ```
 
 ### Creating  a dimension feature class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateDimensionFeatureClass(Geodatabase geodatabase)
+Task CreateDimensionFeatureClassAsync(Geodatabase geodatabase) => QueuedTask.Run(() =>
   {
     // Dimension feature class name
     string dimensionFeatureClassName = "LineInfo";
 
-    // Create user defined attribute fields for dimension feature class 
+    // Create user defined attribute fields for dimension feature class
     FieldDescription nameFieldDescription = new FieldDescription("Name", FieldType.String);
     FieldDescription distanceFieldDescription = new FieldDescription("DistanceMeasure", FieldType.Double);
     FieldDescription measurementDateFieldDescription = new FieldDescription("MeasurementDate", FieldType.Date);
@@ -4103,7 +4157,10 @@ await QueuedTask.Run(() =>
     CIMPolygonSymbol GetPolygonSymbol(CIMColor fillColor, CIMColor outlineColor, double outlineWidth)
     {
       if ((outlineColor == null) || (outlineWidth <= 0))
+      {
         return new CIMPolygonSymbol() { SymbolLayers = new CIMSymbolLayer[1] { DefaultFill(fillColor) } };
+      }
+
       return new CIMPolygonSymbol()
       {
         SymbolLayers = new CIMSymbolLayer[2]
@@ -4198,7 +4255,7 @@ await QueuedTask.Run(() =>
         Height = height
       };
     }
-  }
+  });
 ```
 
 ### Creating the memory geodatabase
@@ -4219,8 +4276,7 @@ await QueuedTask.Run(() =>
 
 ### Spatial query filter with DE9-IM spatial relationships
 ```csharp
-// Must be called within QueuedTask.Run
-  void FindSpatiallyRelatedFeaturesUsingDE9IMPredicate(Geodatabase geodatabase, FeatureClass polygonFeatureClass, FeatureClass polylineFeatureClass)
+Task FindSpatiallyRelatedFeaturesUsingDE9IMPredicateAsync(Geodatabase geodatabase, FeatureClass polygonFeatureClass, FeatureClass polylineFeatureClass) => QueuedTask.Run(() =>
   {
     using (RowCursor polygonRowCursor = polygonFeatureClass.Search(new QueryFilter()))
     {
@@ -4248,13 +4304,12 @@ await QueuedTask.Run(() =>
         }
       }
     }
-  }
+  });
 ```
 
 ### Check if table is versioned
 ```csharp
-// Must be called within QueuedTask.Run
-  bool IsTableVersioned(Geodatabase geodatabase, string tableName)
+Task<bool> IsTableVersionedAsync(Geodatabase geodatabase, string tableName) => QueuedTask.Run(() =>
   {
     using (Table table = geodatabase.OpenDataset<Table>(tableName))
     {
@@ -4266,13 +4321,12 @@ await QueuedTask.Run(() =>
       }
     }
     return false;
-  }
+  });
 ```
 
 ### Creating a table with index from scratch
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreatingTableWithIndex(SchemaBuilder schemaBuilder)
+Task CreatingTableWithIndexAsync(SchemaBuilder schemaBuilder) => QueuedTask.Run(() =>
   {
     FieldDescription nameFieldDescription = FieldDescription.CreateStringField("Name", 50);
     FieldDescription addressFieldDescription = FieldDescription.CreateStringField("Address", 200);
@@ -4293,13 +4347,12 @@ await QueuedTask.Run(() =>
 
     // Execute build indexes operation
     bool isBuildSuccess = schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Adding indexes in pre-existing dataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void AddingIndexes(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+Task AddingIndexesAsync(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition) => QueuedTask.Run(() =>
   {
     // Field names to add in the attribute index
     string fieldName = featureClassDefinition.GetFields().First(f => f.AliasName.Contains("Name")).Name;
@@ -4309,10 +4362,10 @@ await QueuedTask.Run(() =>
     AttributeIndexDescription attributeIndexDescription = new AttributeIndexDescription("Idx",
       new TableDescription(featureClassDefinition), new List<string> { fieldName, fieldAddress });
 
-    // Enqueue DDL operation for an attribute index creation 
+    // Enqueue DDL operation for an attribute index creation
     schemaBuilder.Create(attributeIndexDescription);
 
-    // Creating the spatial index 
+    // Creating the spatial index
     SpatialIndexDescription spatialIndexDescription = new SpatialIndexDescription(new FeatureClassDescription(featureClassDefinition));
 
     // Enqueue DDL operation for the spatial index creation
@@ -4324,50 +4377,47 @@ await QueuedTask.Run(() =>
     if (!isBuildSuccess)
     {
       IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
-      // Iterate and handle errors 
+      // Iterate and handle errors
     }
-  }
+  });
 ```
 
 ### Removing attribute index
 ```csharp
-// Must be called within QueuedTask.Run
-  void RemoveAttributeIndex(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition, string attributeIndexName)
+Task RemoveAttributeIndexAsync(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition, string attributeIndexName) => QueuedTask.Run(() =>
   {
-    // Find a index to be removed 
+    // Find a index to be removed
     ArcGIS.Core.Data.Index indexToRemove = featureClassDefinition.GetIndexes().First(f => f.GetName().Equals(attributeIndexName));
 
-    // Index description of the index to be removed 
+    // Index description of the index to be removed
     AttributeIndexDescription indexDescriptionToRemove = new AttributeIndexDescription(indexToRemove, new TableDescription(featureClassDefinition));
 
-    // Enqueue the DDL operation to remove index 
+    // Enqueue the DDL operation to remove index
     schemaBuilder.Delete(indexDescriptionToRemove);
 
     // Execute the delete index operation
     bool isDeleteIndexSuccess = schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Removing spatial index
 ```csharp
-// Must be called within QueuedTask.Run
-  void RemoveSpatialIndex(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+Task RemoveSpatialIndexAsync(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition) => QueuedTask.Run(() =>
   {
-    // Create a spatial description  
+    // Create a spatial description
     SpatialIndexDescription spatialIndexDescription = new SpatialIndexDescription(new FeatureClassDescription(featureClassDefinition));
 
-    // Enqueue the DDL operation to remove index 
+    // Enqueue the DDL operation to remove index
     schemaBuilder.Delete(spatialIndexDescription);
 
     // Execute the delete index operation
     bool isDeleteIndexSuccess = schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Modifying domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void ModifyDomain(Geodatabase geodatabase, string codedValueDomainName = "Pipe")
+Task ModifyDomainAsync(Geodatabase geodatabase, string codedValueDomainName = "Pipe") => QueuedTask.Run(() =>
   {
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
     CodedValueDomain codedValueDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(codedValueDomainName)) as CodedValueDomain;
@@ -4385,13 +4435,12 @@ await QueuedTask.Run(() =>
     // schemaBuilder.Modify(codedValueDomainDescription,SortBy.Name,SortOrder.Ascending);
 
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Rename domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void RenameDomain(Geodatabase geodatabase, string rangeDomainOldName = "PipeDiameter", string rangeDomainNewName = "PipeDiam")
+Task RenameDomainAsync(Geodatabase geodatabase, string rangeDomainOldName = "PipeDiameter", string rangeDomainNewName = "PipeDiam") => QueuedTask.Run(() =>
   {
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
     RangeDomain rangeDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(rangeDomainOldName)) as RangeDomain;
@@ -4399,13 +4448,12 @@ await QueuedTask.Run(() =>
     // Renaming a domain
     schemaBuilder.Rename(new RangeDomainDescription(rangeDomain), rangeDomainNewName);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Delete domain
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteDomain(Geodatabase geodatabase, string domainNameToBeDeleted = "PipeMaterial")
+Task DeleteDomainAsync(Geodatabase geodatabase, string domainNameToBeDeleted = "PipeMaterial") => QueuedTask.Run(() =>
   {
     SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
     CodedValueDomain codedValueDomain = geodatabase.GetDomains().First(f => f.GetName().Equals(domainNameToBeDeleted)) as CodedValueDomain;
@@ -4414,13 +4462,12 @@ await QueuedTask.Run(() =>
     // Deleting a coded value domain
     schemaBuilder.Delete(codedValueDomainDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating table with subtypes
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateTableWithSubtypes(SchemaBuilder schemaBuilder)
+Task CreateTableWithSubtypesAsync(SchemaBuilder schemaBuilder) => QueuedTask.Run(() =>
   {
     // Creating a 'Building' table with the subtype field 'BuildingType'
     FieldDescription buildingType = new FieldDescription("BuildingType", FieldType.Integer);
@@ -4437,28 +4484,26 @@ await QueuedTask.Run(() =>
 
     schemaBuilder.Create(tableDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Removing subtype field designation
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteSubtypeField(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition)
+Task DeleteSubtypeFieldAsync(SchemaBuilder schemaBuilder, FeatureClassDefinition featureClassDefinition) => QueuedTask.Run(() =>
   {
     FeatureClassDescription featureClassDescription = new FeatureClassDescription(featureClassDefinition);
 
-    // Set subtype field to null to remove the subtype field designation 
+    // Set subtype field to null to remove the subtype field designation
     featureClassDescription.SubtypeFieldDescription = null;
 
     schemaBuilder.Modify(featureClassDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Modifying subtypes
 ```csharp
-// Must be called within QueuedTask.Run
-  void ModifySubtypes(SchemaBuilder schemaBuilder, TableDefinition tableDefinition)
+Task ModifySubtypesAsync(SchemaBuilder schemaBuilder, TableDefinition tableDefinition) => QueuedTask.Run(() =>
   {
     TableDescription tableDescription = new TableDescription(tableDefinition);
 
@@ -4474,13 +4519,12 @@ await QueuedTask.Run(() =>
 
     schemaBuilder.Modify(tableDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating relationship class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateRelationshipWithRelationshipRules(SchemaBuilder schemaBuilder)
+Task CreateRelationshipWithRelationshipRulesAsync(SchemaBuilder schemaBuilder) => QueuedTask.Run(() =>
   {
     // Creating a 'BuildingType' table with two fields - BuildingType and BuildingTypeDescription
     FieldDescription buildingType = FieldDescription.CreateIntegerField("BuildingType");
@@ -4516,13 +4560,12 @@ await QueuedTask.Run(() =>
 
     schemaBuilder.Create(relationshipClassDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Creating attributed relationship class
 ```csharp
-// Must be called within QueuedTask.Run
-  void CreateAttributedRelationship(SchemaBuilder schemaBuilder)
+Task CreateAttributedRelationshipAsync(SchemaBuilder schemaBuilder) => QueuedTask.Run(() =>
   {
     // Creating a 'BuildingType' table with two fields - BuildingType and BuildingTypeDescription
     FieldDescription buildingType = FieldDescription.CreateIntegerField("BuildingType");
@@ -4551,13 +4594,12 @@ await QueuedTask.Run(() =>
 
     schemaBuilder.Create(attributedRelationshipClassDescription);
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Add relationship rules to a relationship class
 ```csharp
-// Must be called within QueuedTask.Run
-  void ModifyRelationshipClass(SchemaBuilder schemaBuilder, AttributedRelationshipClassDefinition attributedRelationshipClassDefinition)
+Task ModifyRelationshipClassAsync(SchemaBuilder schemaBuilder, AttributedRelationshipClassDefinition attributedRelationshipClassDefinition) => QueuedTask.Run(() =>
   {
     AttributedRelationshipClassDescription attributedRelationshipClassDescription = new AttributedRelationshipClassDescription(attributedRelationshipClassDefinition);
 
@@ -4577,23 +4619,21 @@ await QueuedTask.Run(() =>
 
     // Execute modify DDL operation
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Deleting a relationship class
 ```csharp
-// Must be called within QueuedTask.Run
-  void DeleteRelationshipClass(SchemaBuilder schemaBuilder, RelationshipClassDefinition relationshipClassDefinition)
+Task DeleteRelationshipClassAsync(SchemaBuilder schemaBuilder, RelationshipClassDefinition relationshipClassDefinition) => QueuedTask.Run(() =>
   {
     schemaBuilder.Delete(new RelationshipClassDescription(relationshipClassDefinition));
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Adding/Removing Relationship class in/out of a feature dataset
 ```csharp
-// Must be called within QueuedTask.Run
-  void MoveRelationshipClass(SchemaBuilder schemaBuilder, FeatureDatasetDefinition featureDatasetDefinition, RelationshipClassDefinition relationshipClassDefinition)
+Task MoveRelationshipClassAsync(SchemaBuilder schemaBuilder, FeatureDatasetDefinition featureDatasetDefinition, RelationshipClassDefinition relationshipClassDefinition) => QueuedTask.Run(() =>
   {
     FeatureDatasetDescription featureDatasetDescription = new FeatureDatasetDescription(featureDatasetDefinition);
     RelationshipClassDescription relationshipClassDescription = new RelationshipClassDescription(relationshipClassDefinition);
@@ -4605,18 +4645,17 @@ await QueuedTask.Run(() =>
     // schemaBuilder.AddRelationshipClass(featureDatasetDescription, relationshipClassDescription);
 
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Modifying annotation labels and symbols
 ```csharp
-// Must be called within QueuedTask.Run
-  void ModifyAnnotationLabelAndSymbols(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition)
+Task ModifyAnnotationLabelAndSymbolsAsync(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition) => QueuedTask.Run(() =>
   {
     AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDefinition);
     IReadOnlyList<CIMLabelClass> labelClasses = annotationFeatureClassDescription.LabelClasses;
 
-    // Adding a new annotation label class 
+    // Adding a new annotation label class
     List<CIMLabelClass> modifiedLabelClasses = new List<CIMLabelClass>(labelClasses);
     modifiedLabelClasses.Add(new CIMLabelClass()
     {
@@ -4660,7 +4699,7 @@ await QueuedTask.Run(() =>
       }
     });
 
-    // Modify annotation feature class 
+    // Modify annotation feature class
     AnnotationFeatureClassDescription modifiedAnnotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDescription.Name,
         annotationFeatureClassDescription.FieldDescriptions, annotationFeatureClassDescription.ShapeDescription,
         annotationFeatureClassDescription.GeneralPlacementProperties, modifiedLabelClasses);
@@ -4670,13 +4709,12 @@ await QueuedTask.Run(() =>
 
     // DDL execute
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Rename annotation feature class
 ```csharp
-// Must be called within QueuedTask.Run
-  void Rename(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition, string featureClassNewName)
+Task RenameAsync(SchemaBuilder schemaBuilder, AnnotationFeatureClassDefinition annotationFeatureClassDefinition, string featureClassNewName) => QueuedTask.Run(() =>
   {
     AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClassDefinition);
 
@@ -4685,13 +4723,12 @@ await QueuedTask.Run(() =>
 
     // Execute DDL
     schemaBuilder.Build();
-  }
+  });
 ```
 
 ### Modifying an existing field
 ```csharp
-// Must be called within QueuedTask.Run
-  void ModifyExistingField(SchemaBuilder schemaBuilder, TableDefinition tableDefinition, string fieldNameToBeModified = "PropertyAddress")
+Task ModifyExistingFieldAsync(SchemaBuilder schemaBuilder, TableDefinition tableDefinition, string fieldNameToBeModified = "PropertyAddress") => QueuedTask.Run(() =>
   {
     Field field = tableDefinition.GetFields().FirstOrDefault(f => f.Name.Contains(fieldNameToBeModified));
 
@@ -4710,7 +4747,7 @@ await QueuedTask.Run(() =>
 
     // Execute DDL
     schemaBuilder.Build();
-  }
+  });
 ```
 
 

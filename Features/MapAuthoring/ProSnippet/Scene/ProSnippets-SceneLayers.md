@@ -4,16 +4,20 @@ Language:              C#
 Subject:               SceneLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ### Create a Scene Layer
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Create with initial visibility set to false. Add to current scene
     var createparams = new LayerCreationParams(new Uri(sceneLayerUrl, UriKind.Absolute))
@@ -23,13 +27,13 @@ Visual Studio:         2026
 
     //cast to specific type of scene layer being created - in this case FeatureSceneLayer
     var sceneLayer = LayerFactory.Instance.CreateLayer<Layer>(
-             createparams, MapView.Active.Map) as FeatureSceneLayer;
+             createparams, map) as FeatureSceneLayer;
     //or...specify the cast directly
     var sceneLayer2 = LayerFactory.Instance.CreateLayer<FeatureSceneLayer>(
-             createparams, MapView.Active.Map);
+             createparams, map);
     //ditto for BuildingSceneLayer, PointCloudSceneLayer, IntegratedMeshSceneLayer
     //...
-  }
+  });
 ```
 
 ## Building Discipline Scene Layer
@@ -83,7 +87,7 @@ bsl = MapView.Active.Map.GetLayersAsFlattenedList()
 
 ### Query Building Scene Layer for available Types and Values
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var dict = bsl.GetAvailableFieldsAndValues();
 
@@ -98,12 +102,12 @@ bsl = MapView.Active.Map.GetLayersAsFlattenedList()
     //get a list of existing floors or "levels"
     var floors = dict.SingleOrDefault(
              kvp => kvp.Key == "BldgLevel").Value ?? new List<string>();
-  }
+  });
 ```
 
 ### Create a Default Filter and Get Filter Count
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var filter1 = bsl.CreateDefaultFilter();
     var values = filter1.FilterBlockDefinitions[0].SelectedValues;
@@ -112,12 +116,12 @@ bsl = MapView.Active.Map.GetLayersAsFlattenedList()
 
     //There will be at least one filter after "CreateDefaultFilter()" call
     var filtersCount = bsl.GetFilters().Count;
-  }
+  });
 ```
 
 ### Get all the Filters that Contain WireFrame Blocks
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Note: wire_frame_filters can be null in this example
     var wire_frame_filters = bsl.GetFilters().Where(
@@ -128,21 +132,24 @@ bsl = MapView.Active.Map.GetLayersAsFlattenedList()
     //fb.FilterBlockMode == Object3DRenderingMode.Wireframe &&
     //fb.FilterBlockMode == Object3DRenderingMode.None
     //for blocks with both
-  }
+  });
 ```
 
 ### Set and Clear Active Filter for BuildingSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Note: Use HasFilter to check if a given filter id exists in the layer
     if (bsl.HasFilter(filter.ID))
+    {
       bsl.SetActiveFilter(filter.ID);
+    }
+
     var activeFilter = bsl.GetActiveFilter();
 
     //Clear the active filter
     bsl.ClearActiveFilter();
-  }
+  });
 ```
 
 ### Get BuildingSceneLayer Filter ID and Filter
@@ -154,18 +161,18 @@ var filterDefinition = bsl.GetFilter(filterID);
 
 ### Modify BuildingSceneLayer Filter Name and Description
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
 
     filter.Name = "Updated Filter Name";
     filter.Description = "Updated Filter description";
     bsl.UpdateFilter(filter);
-  }
+  });
 ```
 
 ### Create a Filter using Building Level and Category
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //refer to "Query Building Scene Layer for available Types and Values
     var dict = bsl.GetAvailableFieldsAndValues();
@@ -200,12 +207,12 @@ var filterDefinition = bsl.GetFilter(filterID);
     bsl.UpdateFilter(fd);
     //Set it active. The ID is auto-generated
     bsl.SetActiveFilter(fd.ID);
-  }
+  });
 ```
 
 ### Modify BuildingSceneLayer Filter Block
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var filterBlock = new FilterBlockDefinition();
     filterBlock.FilterBlockMode = Object3DRenderingMode.Wireframe;
@@ -219,19 +226,21 @@ var filterDefinition = bsl.GetFilter(filterID);
     //Overwrite
     filter.FilterBlockDefinitions = new List<FilterBlockDefinition>() { filterBlock };
     bsl.UpdateFilter(filter);
-  }
+  });
 ```
 
 ### Remove BuildingSceneLayer Filter
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Note: Use HasFilter to check if a given filter id exists in the layer
     if (bsl.HasFilter(filter.ID))
+    {
       bsl.RemoveFilter(filter.ID);
+    }
     //Or remove all filters
     bsl.RemoveAllFilters();
-  }
+  });
 ```
 
 ## FeatureSceneLayer Editing
@@ -276,8 +285,10 @@ featSceneLayer = MapView.Active.Map.GetLayersAsFlattenedList()
 ```csharp
 if (!featSceneLayer.HasAssociatedFeatureService ||
     !featSceneLayer.IsEditable)
+  {
     return;
-  // Note: call within QueuedTask.Run()
+  }
+  await QueuedTask.Run(() =>
   {
     var delOp = new EditOperation()
     {
@@ -286,7 +297,7 @@ if (!featSceneLayer.HasAssociatedFeatureService ||
     //Assuming we have a selection on the layer...
     delOp.Delete(featSceneLayer, featSceneLayer.GetSelection().GetObjectIDs());
     delOp.ExecuteAsync();
-  }
+  });
 ```
 
 ### Edit the attributes of a FeatureSceneLayer
@@ -294,9 +305,11 @@ if (!featSceneLayer.HasAssociatedFeatureService ||
 //must support editing!
   if (!featSceneLayer.HasAssociatedFeatureService ||
       !featSceneLayer.IsEditable)
+  {
     return;
+  }
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     var editOp = new EditOperation()
     {
@@ -310,7 +323,7 @@ if (!featSceneLayer.HasAssociatedFeatureService ||
     inspector["PermitNotes"] = "test";//modify
     editOp.Modify(inspector);
     editOp.Execute();//synchronous flavor
-  }
+  });
 ```
 
 ## FeatureSceneLayer
@@ -324,7 +337,7 @@ featSceneLayer = MapView.Active.Map.GetLayersAsFlattenedList()
 
 ### Get the Data Source type
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var dataSourceType = featSceneLayer?.GetDataSourceType() ??
                              SceneLayerDataSourceType.Unknown;
@@ -336,12 +349,12 @@ featSceneLayer = MapView.Active.Map.GetLayersAsFlattenedList()
     {
       //Hosted service - can have live attributes - check HasAssociatedFeatureService
     }
-  }
+  });
 ```
 
 ### Get the Associated Feature class
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (featSceneLayer.HasAssociatedFeatureService)
     {
@@ -350,17 +363,17 @@ featSceneLayer = MapView.Active.Map.GetLayersAsFlattenedList()
         //TODO query underlying feature class
       }
     }
-  }
+  });
 ```
 
 ### Get Field Definitions
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Get only the readonly fields
     var readOnlyFields = featSceneLayer.GetFieldDescriptions()
                               .Where(fdesc => fdesc.IsReadOnly);
-  }
+  });
 ```
 
 ### Set a Definition Query
@@ -370,14 +383,18 @@ featSceneLayer.SetDefinitionQuery("Name = 'Ponderosa Pine'");
 
 ### Select features via the MapView
 ```csharp
-//assume the geometry used in SelectFeaturesEx() is coming from a 
+//assume the geometry used in SelectFeaturesEx() is coming from a
   //map tool...
   //SketchType = SketchGeometryType.Rectangle;
   //SketchOutputMode = SketchOutputMode.Screen;
 
-  // Note: call within QueuedTask.Run()
+  var mapView = MapView.Active;
+  if (mapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
-    var result = MapView.Active.SelectFeaturesEx(geometry);
+    var result = mapView.SelectFeaturesEx(geometry);
     //Get scene layers with selections
     var scene_layers = result.ToDictionary<FeatureSceneLayer>();
     foreach (var kvp in scene_layers)
@@ -395,7 +412,7 @@ featSceneLayer.SetDefinitionQuery("Name = 'Ponderosa Pine'");
         }
       }
     }
-  }
+  });
 ```
 
 ### Has Associated FeatureService
@@ -409,13 +426,15 @@ if (featSceneLayer.HasAssociatedFeatureService)
 ### Search Rows on the FeatureSceneLayer
 ```csharp
 if (!featSceneLayer.HasAssociatedFeatureService)
+  {
     return;//Search and Select not supported
+  }
 
   //Multipatch (Object3D) or point?
-  //var is3dObject = ((ISceneLayerInfo)featSceneLayer).SceneServiceLayerType 
+  //var is3dObject = ((ISceneLayerInfo)featSceneLayer).SceneServiceLayerType
   //                                  == esriSceneServiceLayerType.Object3D;
   var is3dObject = featSceneLayer.FeatureSceneLayerType == FeatureSceneLayerType.Object3D;
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     var queryFilter = new QueryFilter
     {
@@ -446,15 +465,17 @@ if (!featSceneLayer.HasAssociatedFeatureService)
         }
       }
     }
-  }
+  });
 ```
 
 ### Hide Selected features and Show Hidden features
 ```csharp
 if (featSceneLayer.HasAssociatedFeatureService)
+  {
     return;//Search and Select not supported
+  }
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     QueryFilter qf = new QueryFilter()
     {
@@ -468,17 +489,20 @@ if (featSceneLayer.HasAssociatedFeatureService)
 
     featSceneLayer.ShowHiddenFeatures();
     selectionCount = featSceneLayer.SelectionCount;
-  }
+  });
 ```
 
 ### Use MapView Selection SelectFeaturesEx or GetFeaturesEx
 ```csharp
 var sname = featSceneLayer.Name;
+  var mapView = MapView.Active;
+  if (mapView == null)
+    return;
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     //Select all features within the current map view
-    var sz = MapView.Active.GetViewSize();
+    var sz = mapView.GetViewSize();
 
     var c_ll = new Coordinate2D(0, 0);
     var c_ur = new Coordinate2D(sz.Width, sz.Height);
@@ -487,67 +511,75 @@ var sname = featSceneLayer.Name;
 
     //HasAssociatedFeatureService does not matter for SelectFeaturesEx
     //or GetFeaturesEx
-    var result = MapView.Active.SelectFeaturesEx(env);
-    //var result = MapView.Active.GetFeaturesEx(env);
+    var result = mapView.SelectFeaturesEx(env);
+    //var result = mapView.GetFeaturesEx(env);
 
     //The list of object ids from SelectFeaturesEx
     var oids1 = result.ToDictionary().Where(kvp => kvp.Key.Name == sname).First().Value;
     //TODO - use the object ids
 
-    MapView.Active.Map.ClearSelection();
-  }
+    mapView.Map.ClearSelection();
+  });
 ```
 
 ### Use Select or Search with a Spatial Query
 ```csharp
-// Note: call within QueuedTask.Run()
-{
-  if (!featSceneLayer.HasAssociatedFeatureService)
-    return;//no search or select
+var mapView = MapView.Active;
+  if (mapView == null)
+    return;
 
-  //Select all features within the current map view
-  var sz = MapView.Active.GetViewSize();
-  var map_pt1 = MapView.Active.ClientToMap(new System.Windows.Point(0, sz.Height));
-  var map_pt2 = MapView.Active.ClientToMap(new System.Windows.Point(sz.Width, 0));
-
-  //Convert to an envelope
-  var temp_env = EnvelopeBuilderEx.CreateEnvelope(map_pt1, map_pt2, MapView.Active.Map.SpatialReference);
-
-  //Project if needed to the layer spatial ref
-  SpatialReference sr = null;
-  using (var fc = featSceneLayer.GetFeatureClass())
-  using (var fdef = fc.GetDefinition())
-    sr = fdef.GetSpatialReference();
-
-  var env = GeometryEngine.Instance.Project(temp_env, sr) as Envelope;
-
-  //Set up a query filter
-  var sf = new SpatialQueryFilter()
+  await QueuedTask.Run(() =>
   {
-    FilterGeometry = env,
-    SpatialRelationship = SpatialRelationship.Intersects,
-    SubFields = "*"
-  };
-
-  //Select against the feature service
-  var select = featSceneLayer.Select(sf);
-  if (select.GetCount() > 0)
-  {
-    //enumerate over the selected features
-    using (var rc = select.Search())
+    if (!featSceneLayer.HasAssociatedFeatureService)
     {
-      while (rc.MoveNext())
+      return;//no search or select
+    }
+
+    //Select all features within the current map view
+    var sz = mapView.GetViewSize();
+    var map_pt1 = mapView.ClientToMap(new System.Windows.Point(0, sz.Height));
+    var map_pt2 = mapView.ClientToMap(new System.Windows.Point(sz.Width, 0));
+
+    //Convert to an envelope
+    var temp_env = EnvelopeBuilderEx.CreateEnvelope(map_pt1, map_pt2, mapView.Map.SpatialReference);
+
+    //Project if needed to the layer spatial ref
+    SpatialReference sr = null;
+    using (var fc = featSceneLayer.GetFeatureClass())
+    using (var fdef = fc.GetDefinition())
+    {
+      sr = fdef.GetSpatialReference();
+    }
+
+    var env = GeometryEngine.Instance.Project(temp_env, sr) as Envelope;
+
+    //Set up a query filter
+    var sf = new SpatialQueryFilter()
+    {
+      FilterGeometry = env,
+      SpatialRelationship = SpatialRelationship.Intersects,
+      SubFields = "*"
+    };
+
+    //Select against the feature service
+    var select = featSceneLayer.Select(sf);
+    if (select.GetCount() > 0)
+    {
+      //enumerate over the selected features
+      using (var rc = select.Search())
       {
-        using (var feature = rc.Current as Feature)
+        while (rc.MoveNext())
         {
-          oid = feature.GetObjectID();
-          //etc.
+          using (var feature = rc.Current as Feature)
+          {
+            oid = feature.GetObjectID();
+            //etc.
+          }
         }
       }
     }
-  }
-  MapView.Active.Map.ClearSelection();
-}
+    mapView.Map.ClearSelection();
+  });
 ```
 
 ## PointCloudSceneLayer
@@ -572,22 +604,22 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
 
 ### Query all class codes and labels in the PointCloudSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     Dictionary<int, string> classCodesAndLabels =
                     pointCloudSceneLayer.GetAvailableClassCodesAndLabels();
-  }
+  });
 ```
 
 ### Set a Filter for PointCloudSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Retrieve the available classification codes
     var dict = pointCloudSceneLayer.GetAvailableClassCodesAndLabels();
 
     //Filter out low noise and unclassified (7 and 1 respectively)
-    //consult https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.htm
+    //consult https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/storing-lidar-data.html
     var filterDef = new PointCloudFilterDefinition()
     {
       ClassCodes = dict.Keys.Where(c => c != 7 && c != 1).ToList(),
@@ -596,12 +628,12 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     };
     //apply the filter
     pointCloudSceneLayer.SetFilters(filterDef.ToCIM());
-  }
+  });
 ```
 
 ### Update the ClassFlags for PointCloudSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var filters = pointCloudSceneLayer.GetFilters();
     PointCloudFilterDefinition fdef = null;
@@ -626,12 +658,12 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     }
     //apply
     pointCloudSceneLayer.SetFilters(fdef.ToCIM());
-  }
+  });
 ```
 
 ### Get the filters for PointCloudSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     IReadOnlyList<CIMPointCloudFilter> updatedFilter = pointCloudSceneLayer.GetFilters();
     foreach (var f in updatedFilter)
@@ -653,38 +685,44 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
         // do something
       }
     }
-  }
+  });
 ```
 
 ### Clear filters in PointCloudSceneLayer
 ```csharp
-// Note: call within QueuedTask.Run()
-  pointCloudSceneLayer.ClearFilters();
+await QueuedTask.Run(() =>
+  {
+    pointCloudSceneLayer.ClearFilters();
+  });
 ```
 
 ### Get PointCloudSceneLayer Renderer and RendererType
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     CIMPointCloudRenderer cimGetPCLRenderer = pointCloudSceneLayer.GetRenderer();
     //Can be one of Unknown, Stretch, ClassBreaks, UniqueValue, RGB
     PointCloudRendererType pclRendererType = pointCloudSceneLayer.RendererType;
-  }
+  });
 ```
 
 ### Query PointCloudSceneLayer Renderer fields
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     IReadOnlyList<string> flds = pointCloudSceneLayer.GetAvailablePointCloudRendererFields(
                           PointCloudRendererType.UniqueValueRenderer);
     var fldCount = flds.Count;
-  }
+  });
 ```
 
 ### Create and Set a Stretch Renderer
 ```csharp
-// Note: call within QueuedTask.Run()
+var currentProject = Project.Current;
+  if (currentProject == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     var fields = pointCloudSceneLayer.GetAvailablePointCloudRendererFields(
                             PointCloudRendererType.StretchRenderer);
@@ -698,7 +736,7 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     var stretchRenderer = pointCloudSceneLayer.CreateRenderer(stretchDef)
                                         as CIMPointCloudStretchRenderer;
     //Apply a color ramp
-    var style = Project.Current.GetItems<StyleProjectItem>()
+    var style = currentProject.GetItems<StyleProjectItem>()
                                     .First(s => s.Name == "ArcGIS Colors");
     var colorRamp = style.SearchColorRamps("").First();
     stretchRenderer.ColorRamp = colorRamp.ColorRamp;
@@ -710,12 +748,16 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     };
     //apply the renderer
     pointCloudSceneLayer.SetRenderer(stretchRenderer);
-  }
+  });
 ```
 
 ### Create and Set a ClassBreaks Renderer
 ```csharp
-// Note: call within QueuedTask.Run()
+var currentProject = Project.Current;
+  if (currentProject == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     var fields = pointCloudSceneLayer.GetAvailablePointCloudRendererFields(
                        PointCloudRendererType.ClassBreaksRenderer);
@@ -729,7 +771,7 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     var cbr = pointCloudSceneLayer.CreateRenderer(classBreakDef)
                               as CIMPointCloudClassBreaksRenderer;
     //Set up a color scheme to use
-    var style = Project.Current.GetItems<StyleProjectItem>()
+    var style = currentProject.GetItems<StyleProjectItem>()
                                .First(s => s.Name == "ArcGIS Colors");
     var rampStyle = style.LookupItem(
       StyleItemType.ColorRamp, "Spectrum By Wavelength-Full Bright_Multi-hue_2")
@@ -760,20 +802,22 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     }
     cbr.Breaks = classBreaks.ToArray();
     pointCloudSceneLayer.SetRenderer(cbr);
-  }
+  });
 ```
 
 ## PointCloudSceneLayer Extended Properties
 
 ### Edit Color Modulation
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var def = pointCloudSceneLayer.GetDefinition() as CIMPointCloudLayer;
     //Get the ColorModulation off the renderer
     var modulation = def.Renderer.ColorModulation;
     if (modulation == null)
+    {
       modulation = new CIMColorModulationInfo();
+    }
     //Set the minimum and maximum intensity as needed
     modulation.MinValue = 0;
     modulation.MaxValue = 100.0;
@@ -781,12 +825,12 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     def.Renderer.ColorModulation = modulation;
     //Commit changes back to the CIM
     pointCloudSceneLayer.SetDefinition(def);
-  }
+  });
 ```
 
 ### Edit The Renderer to use Fixed Size
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var def = pointCloudSceneLayer.GetDefinition() as CIMPointCloudLayer;
 
@@ -800,12 +844,12 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     def.Renderer.PointSizeAlgorithm = pointSize;
     //Commit changes back to the CIM
     pointCloudSceneLayer.SetDefinition(def);
-  }
+  });
 ```
 
 ### Edit the Renderer to Scale Size
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var def = pointCloudSceneLayer.GetDefinition() as CIMPointCloudLayer;
 
@@ -819,12 +863,12 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     def.Renderer.PointSizeAlgorithm = scaleSize;
     //Commit changes back to the CIM
     pointCloudSceneLayer.SetDefinition(def);
-  }
+  });
 ```
 
 ### Edit Density settings
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var def = pointCloudSceneLayer.GetDefinition() as CIMPointCloudLayer;
     //PointsBudget - corresponds to Display Limit on the UI
@@ -836,7 +880,7 @@ SceneLayerDataSourceType dataSourceType = pointCloudSceneLayer.GetDataSourceType
     def.PointsPerInch = 15;
     //Commit changes back to the CIM
     pointCloudSceneLayer.SetDefinition(def);
-  }
+  });
 ```
 
 

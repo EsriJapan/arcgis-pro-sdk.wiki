@@ -5,7 +5,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-の概要)
-* [What's New for Developers at 3.7 (_ja)](../../arcgis-pro-sdk/wiki#37-での開発者向けの新機能)
+* [What's New for Developers at 3.8 (_ja)](../../arcgis-pro-sdk/wiki#38-での開発者向けの新機能)
 * [Installing ArcGIS Pro SDK for .NET (_ja)](../../arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-のインストール)
 * [Release notes (_ja)](../../arcgis-pro-sdk/wiki#リリースノート)
 * [Resources (_ja)](../../arcgis-pro-sdk/wiki#開発リソース)
@@ -35,6 +35,7 @@
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
 * [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
+* [ProGuide: Visual Studio Code Addin Development](ProGuide-Visual-Studio-Code-Addin-Development)
 * [ProSnippets: Framework (_ja)](ProSnippets-Framework)
 * [ProSnippets: DAML (_ja)](ProSnippets-DAML)
 
@@ -57,6 +58,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Copilot**
 * [ProConcepts: Develop Add-ins with Copilot](ProConcepts-develop-addins-with-copilot)
+* [ProConcepts: Pro SDK AI Features](ProConcepts-pro-sdk-ai-features)
 * [ProGuide: Writing an Add-in with Copilot](ProGuide-writing-an-addin-with-copilot)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
@@ -69,6 +71,7 @@
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
 * [ProGuide: Context Menus](ProGuide-Context-Menus)
 * [ProGuide: Palettes and Split Buttons](ProGuide-Palettes-and-Split-Buttons)
+* [ProGuide: Split Button with Custom Control](ProGuide-Split-Button-with-Custom-Control)
 * [ProGuide: Galleries](ProGuide-Galleries)
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
@@ -287,6 +290,11 @@
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
 * [Object Model diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
+-------------------------
+
+### OCR
+* [ProConcepts: OCR](ProConcepts-OCR)
+* [ProSnippets: OCR](ProSnippets-OCR)
 --------------------------
 
 ### Parcel Fabric

@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
  ```
 
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -314,7 +314,7 @@ await QueuedTask.Run(() =>
 ```
 
 
-An investigation can also contain a set of [CIMFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23413.html) which allow users to store and retrieve frequently used filtered find paths configuration settings.  See [KnowledgeGraph Filtered Find Path or "FFP"](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph#knowledgegraph-filtered-find-path-or-ffp) for additional information on Filtered Find Paths.  When these are saved to an investigation, they are stored in the Investigations <b>Filtered Find Paths Configurations</b> folder.  
+An investigation can also contain a set of [CIMFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic23413.html) which allow users to store and retrieve frequently used filtered find paths configuration settings.  See [KnowledgeGraph Filtered Find Path or "FFP"](#knowledgegraph-filtered-find-path-or-ffp) for additional information on Filtered Find Paths.  When these are saved to an investigation, they are stored in the Investigations <b>Filtered Find Paths Configurations</b> folder.  
 
 You can retrieve the filtered find paths configurations in the investigation using [GetAllFilteredFindPathsConfigurations](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36326.html) or retrieve a specific one by name using the [GetFilteredFindPathsConfiguration](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36328.html) method. 
 

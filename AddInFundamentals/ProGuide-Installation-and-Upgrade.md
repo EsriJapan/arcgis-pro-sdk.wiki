@@ -3,15 +3,20 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 <!--
-This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET.
+This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET for Visual Studio 2026 and Visual Studio Code.
 -->
-この ProGuide では、ArcGIS Pro SDK for .NET のインストールおよびアンインストール方法について説明します。
+この ProGuide では、Visual Studio 2026 および Visual Studio Code 向けに、ArcGIS Pro SDK for .NET をインストールおよびアンインストールする方法について説明します。
+
+<!--
+Beginning with ArcGIS Pro 3.8, ArcGIS Pro SDK for .NET supports add-in development in two integrated development environments: Visual Studio 2026 and Visual Studio Code. Below are the installation, upgrade, and uninstall instructions for each development environment. Follow the section for the development environment you use.
+-->
+ArcGIS Pro 3.8 以降、ArcGIS Pro SDK for .NET では、Visual Studio 2026 および Visual Studio Code という 2 つの統合開発環境（IDE）でのアドイン開発がサポートされます。以下に、各開発環境におけるインストール、アップグレード、およびアンインストール手順を説明します。ご使用の開発環境に対応するセクションを参照してください。
 
 <!--
 ##### In this topic
@@ -19,22 +24,34 @@ This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET.
 ##### トピック
 
 <!--
-* [Install ArcGIS Pro SDK for .NET](#install-arcgis-pro-sdk-for-net)
-  * [Upgrade to .NET 10.0](#upgrade-to-net-100)
-  * [Migrating from 2.x](#migrating-from-2x)
-* [Upgrade ArcGIS Pro SDK for .NET](#upgrade-arcgis-pro-sdk-for-net)  
-* [Uninstall ArcGIS Pro SDK for .NET](#uninstall-arcgis-pro-sdk-for-net)
-* [Distribute ArcGIS Pro SDK for .NET using a private gallery](#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
+* [Visual Studio 2026](#visual-studio-2026)
+    * [Install ArcGIS Pro SDK for .NET](#install-arcgis-pro-sdk-for-net)
+    * [Upgrade ArcGIS Pro SDK for .NET](#upgrade-arcgis-pro-sdk-for-net)
+    * [Uninstall ArcGIS Pro SDK for .NET](#uninstall-arcgis-pro-sdk-for-net)
+    * [Distribute ArcGIS Pro SDK for .NET using a private gallery](#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
+* [Visual Studio Code](#visual-studio-code)
+    * [Install ArcGIS Pro SDK for .NET in Visual Studio Code](#install-arcgis-pro-sdk-for-net-in-visual-studio-code)
+    * [Upgrade ArcGIS Pro SDK for .NET in Visual Studio Code](#upgrade-arcgis-pro-sdk-for-net-in-visual-studio-code)
+    * [Uninstall ArcGIS Pro SDK for .NET from Visual Studio Code](#uninstall-arcgis-pro-sdk-for-net-from-visual-studio-code)
+* [Upgrade to .NET 10.0](#upgrade-to-net-100)
+* [Migrating from 2.x](#migrating-from-2x)
 -->
-- [概要](#概要)
-- [ArcGIS Pro SDK for .NET のインストール](#arcgis-pro-sdk-for-net-のインストール)
-  - [.NET 10.0 へのアップデート](#NET-100-へのアップデート)
-  - [2.x からの移行](#2x-からの移行)
-- [ArcGIS Pro SDK for .NET のアップグレード](#arcgis-pro-sdk-for-net-のアップグレード)
-- [ArcGIS Pro SDK for .NET のアンインストール](#arcgis-pro-sdk-for-net-のアンインストール)
-- [プライベートギャラリーを使用したArcGIS Pro SDK for .NET の配布](#プライベートギャラリーを使用したarcgis-pro-sdk-for-net-の配布)
+- [Visual Studio 2026](#visual-studio-2026)
+  - [ArcGIS Pro SDK for .NET のインストール](#arcgis-pro-sdk-for-net-のインストール)
+  - [ArcGIS Pro SDK for .NET のアップグレード](#arcgis-pro-sdk-for-net-のアップグレード)
+  - [ArcGIS Pro SDK for .NET のアンインストール](#arcgis-pro-sdk-for-net-のアンインストール)
+  - [プライベートギャラリーを使用したArcGIS Pro SDK for .NET の配布](#プライベートギャラリーを使用したarcgis-pro-sdk-for-net-の配布)
+- [Visual Studio Code](#visual-studio-code)
+  - [Visual Studio Code に ArcGIS Pro SDK for .NET をインストールする](#Visual-Studio-Code-に-ArcGIS-Pro-SDK-for-NET-をインストールする)
+  - [Upgrade ArcGIS Pro SDK for .NET in Visual Studio Code](#Visual-Studio-Code-で-ArcGIS-Pro-SDK-for-NET-をアップグレードする)
+  - [Uninstall ArcGIS Pro SDK for .NET from Visual Studio Code](#Visual-Studio-Code-から-ArcGIS-Pro-SDK-for-NET-をアンインストールする)
+- [.NET 10.0 へのアップデート](#NET-100-へのアップグレード)
+- [2.x からの移行](#2x-からの移行)
 
 *** 
+
+## Visual Studio 2026
+
 <!--
 ### Overview
 -->
@@ -56,18 +73,16 @@ ArcGIS Pro SDK for .NET は、以下の 3 つの Visual Studio 拡張機能（.v
 ArcGIS Pro SDK for .NET をインストールするには、管理者アクセス権限または昇格されたユーザ権限は必要ありません。
 
 <!--
-#### Visual Studio 2026
+Pro SDK for .NET extensions can be integrated into Visual Studio 2026 **v18.4.1 or higher** only. ArcGIS Pro 3.8 (and higher versions) SDK requires **.NET 10** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Refer to the [Requirements](Home#requirements) section of the wiki for a detailed list of requirements to work with the SDK.
+
 -->
+Pro SDK for .NET 拡張機能は、Visual Studio 2026 **v18.4.1 以降** のみに統合可能です。ArcGIS Pro 3.8 (およびそれ以降のバージョン) SDK には、**.NET 10** または [それ以降](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) が必要です。本 SDK を使用するための詳細な要件リストは、Wiki の [開発要件](Home#requirements) セクションを参照してください。
 
 <!--
-Pro SDK for .NET extensions can be integrated into Visual Studio 2026 **v18.4.1 or higher** only. ArcGIS Pro 3.7 (and higher versions) SDK requires **.NET 10** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
--->
-Pro SDK for .NET 拡張機能は、Visual Studio 2026 **v18.4.1 以降** のみに統合可能です。ArcGIS Pro 3.7 (およびそれ以降のバージョン) SDK には、**.NET 10** または [それ以降](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) が必要です。本 SDK を使用するための詳細な要件リストは、Wiki の [開発要件](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) セクションを参照してください。
+### Install ArcGIS Pro SDK for .NET
 
-<!--
-## Install ArcGIS Pro SDK for .NET
 -->
-## ArcGIS Pro SDK for .NET のインストール
+### ArcGIS Pro SDK for .NET のインストール
 
 <!--
 To install ArcGIS Pro SDK for .NET, complete the following steps:
@@ -128,33 +143,15 @@ Note: After installation, the Manage Extensions dialog box can be used to enable
 
 <!--
 See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.  
+
 -->
 ArcGIS Pro をカスタマイズして拡張するためのアドインの作成方法については [ProGuide: Build your first add-in](https://github.com/EsriJapan/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) を参照してください。  
 
-<!--
-### Upgrade to .NET 10.0
- -->
-### .NET 10.0 へのアップデート
 
 <!--
-Starting at release 3.7, ArcGIS Pro moved to .NET 10.0, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2026 to version 18.4.1+ and .NET 8 to .NET 10.0. Consult the [ProGuide: .NET 10 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade) for more information.
- -->
-ArcGIS Pro は、リリース 3.7 以降、Microsoft の最新バージョンの .NET (旧称 ".NET Core") である .NET 10.0 に移行しました。これは長期サポート (LTS) 付きです。これは互換性を損なう変更ではありませんが、Visual Studio 2026 をバージョン 18.4.1 以降に、.NET 8 を .NET 10.0 にアップデートする必要があります。詳細については、[ProGuide: .NET 10 アップグレード](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade) を参照してください。
-
-<!--
-### Migrating from 2.x
+### Upgrade ArcGIS Pro SDK for .NET
 -->
-### 2.x からの移行
-
-<!--
-If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 10.0 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade), as necessary, to re-compile on Pro 3.7+ and .NET 10.0.
--->
-バージョン 2.x と .NET Framework を使用して作成されたアドインがある場合は、まず [ProConcepts: 3.0 移行ガイド](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) の手順に従ってプロジェクトを Pro 3.0 以降および .NET 6 以降 (.NET Framework から) に変換し、必要に応じて [ProGuide: .NET 10.0 アップグレード](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade) の手順に従って Pro 3.7 以降および .NET 10.0 で再コンパイルしてください。
-
-<!--
-## Upgrade ArcGIS Pro SDK for .NET
--->
-## ArcGIS Pro SDK for .NET のアップグレード
+### ArcGIS Pro SDK for .NET のアップグレード
 
 <!--
 **Warning**: If you have the **Automatically update extensions** option checked in Visual Studio, you will already have the newer version of ArcGIS Pro SDK for .NET on your machine. 
@@ -194,9 +191,9 @@ Visual Studio で **この拡張機能を自動的に更新する** オプショ
 
 
 <!--
-## Uninstall ArcGIS Pro SDK for .NET
+### Uninstall ArcGIS Pro SDK for .NET
 -->
-## ArcGIS Pro SDK for .NET のアンインストール
+### ArcGIS Pro SDK for .NET のアンインストール
 
 <!--
 1. Start Visual Studio. On the **Extensions** menu, choose **Manage Extensions**.  This will bring up the Manage Extensions dialog. 
@@ -209,9 +206,9 @@ Visual Studio で **この拡張機能を自動的に更新する** オプショ
  ![vsix-uninstall.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-uninstall.png "Uninstall ArcGIS Pro SDK")  
 
 <!--
-## Distribute ArcGIS Pro SDK for .NET using a private gallery
+### Distribute ArcGIS Pro SDK for .NET using a private gallery
 -->
-##  プライベートギャラリーを使用したArcGIS Pro SDK for .NET の配布
+###  プライベートギャラリーを使用したArcGIS Pro SDK for .NET の配布
 
 ![private-gallery.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/private-gallery.png "Private gallery")
 
@@ -225,4 +222,154 @@ You can download ArcGIS Pro SDK for .NET from "My Esri" (https://my.esri.com) or
 -->
 ArcGIS Pro SDK for .NET は、"My Esri" (https://my.esri.com) もしくは　[Visual Studio Marketplace](https://marketplace.visualstudio.com/) からダウンロード可能です。
 
+***
+
+## Visual Studio Code
+
+
+<!--
+### Visual Studio Code overview
+-->
+### Visual Studio Code の概要
+<!--
+
+Beginning with ArcGIS Pro 3.8, ArcGIS Pro SDK for .NET supports Visual Studio Code currently at v1.140 at the time of this writing. ArcGIS Pro SDK 3.8 requires **.NET 10** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Refer to the [Requirements](Home#requirements) section of the wiki for a detailed list of requirements to work with the SDK.
+
+ArcGIS Pro SDK for .NET provides one Visual Studio Code extension (`.vsix` file):
+-->
+ArcGIS Pro 3.8 以降、ArcGIS Pro SDK for .NET は Visual Studio Code（本稿執筆時点ではv1.140）をサポートしています。ArcGIS Pro SDK 3.8 を使用するには、**.NET 10** 以上(https://dotnet.microsoft.com/en-us/download/dotnet/10.0) が必要です。SDK を利用するための要件の詳細については、Wiki の [要件](Home#開発要件) セクションを参照してください。
+
+ArcGIS Pro SDK for .NET は、1 つの Visual Studio Code 拡張機能（`.vsix` ファイル）を提供します。
+
+<!--
+* **ArcGIS Pro SDK for .NET:** A collection of all ArcGIS Pro SDK project templates, item templates, and the **Pro Fix References** command.
+
+Only this one extension is required for ArcGIS Pro SDK development in Visual Studio Code. You do not need to install separate Utilities extensions. You do not need administrative access or elevated user permissions to install the extension.
+-->
+* **ArcGIS Pro SDK for .NET:** は ArcGIS Pro SDK のすべてのプロジェクトテンプレート、アイテムテンプレート、および **Pro Fix References** コマンドをまとめたものです。
+
+Visual Studio Code で ArcGIS Pro SDK 開発を行うために必要な拡張機能は、これ 1 つだけです。別途ユーティリティ関連の拡張機能をインストールする必要はありません。また、この拡張機能のインストールに、管理者権限や昇格されたユーザー権限は必要ありません。
+
+<!--
+### Install ArcGIS Pro SDK for .NET in Visual Studio Code
+-->
+### Visual Studio Code に ArcGIS Pro SDK for .NET をインストールする
+
+<!--
+To install ArcGIS Pro SDK for .NET, complete the following steps:
+
+1. Start Visual Studio Code.
+1. Open the **Extensions** view by clicking the Extensions button on the Activity Bar or pressing **Ctrl+Shift+X**.<br/>
+   ![Extensions.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions")  
+1. Type **ArcGIS Pro SDK** in the Marketplace search box.
+1. Select **ArcGIS Pro SDK for .NET**, confirm that the publisher is Esri, and click **Install**.
+1. If prompted, restart Visual Studio Code.
+1. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio Code:
+    * Open the Command Palette by pressing **Ctrl+Shift+P**.
+    * Type **ArcGIS Pro SDK**.
+    * Confirm that the ArcGIS Pro SDK commands are listed, including **New Project**, **New Item**, and **Fix References**. <br/>
+    ![ProSDKCommands.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
+
+If your organization provides the extension as a downloaded `.vsix` file, open the **Extensions** view, click the **Views and More Actions** ellipsis button, select **Install from VSIX...**, and select the ArcGIS Pro SDK for .NET `.vsix` file.
+
+Note: After installation, the Extensions view can be used to enable, disable, update, or uninstall ArcGIS Pro SDK for .NET.
+
+See [ProGuide: Visual Studio Code](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Visual-Studio-Code) to learn how to create, build, and debug ArcGIS Pro add-ins in Visual Studio Code.
+
+-->
+ArcGIS Pro SDK for .NET をインストールするには、以下の手順を実行します:
+
+1. Visual Studio Codeを起動します。
+2. アクティビティーバーの [拡張機能] ボタンをクリックするか、**Ctrl + Shift + X** キーを押して、「拡張機能」ビューを開きます。<br/>
+   ![Extensions.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions") 
+3. マーケットプレイスの検索ボックスに **ArcGIS Pro SDK** と入力します。
+4. **ArcGIS Pro SDK for .NET** を選択し、発行元が Esri であることを確認して、**インストール** をクリックします。
+5. メッセージが表示されたら、Visual Studio Code を再起動してください。
+6. Visual Studio Codeに、ArcGIS Pro SDK for .NETのテンプレートおよびユーティリティがインストールされていることを確認します:
+    * **Ctrl + Shift + P** キーを押してコマンド パレットを開きます。
+    * **ArcGIS Pro SDK** と入力します。
+    * ArcGIS Pro SDK コマンド（ **New Project**、**New Item**、**Fix References** など）が一覧に含まれていることを確認します。<br/>
+    ![ProSDKCommands.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
+
+組織から拡張機能がダウンロード可能な（`.vsix`）ファイルとして提供されている場合は、**[拡張機能]** ビューを開き、**[ビューとその他のアクション]**（省略記号のボタン）をクリックして **[VSIX からインストール...]** を選択し、ArcGIS Pro SDK for .NET の（`.vsix`）ファイルを選択します。
+
+注: インストール後、[拡張機能]ビューを使用して、ArcGIS Pro SDK for .NET の有効化、無効化、更新、またはアンインストールを行うことができます。
+
+Visual Studio Code で ArcGIS Pro アドインを作成、ビルド、デバッグする方法については、[ProGuide: Visual Studio Code](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Visual-Studio-Code) を参照してください。
+
+<!--
+### Upgrade ArcGIS Pro SDK for .NET in Visual Studio Code
+-->
+### Visual Studio Code で ArcGIS Pro SDK for .NET をアップグレードする
+
+<!--
+**Warning**: Visual Studio Code updates extensions automatically by default. An automatic update can result in an older version of ArcGIS Pro being used with a newer version of ArcGIS Pro SDK for .NET. If this happens, you can encounter errors when you create or build an ArcGIS Pro add-in. To prevent a version mismatch, disable automatic updates for the ArcGIS Pro SDK for .NET extension.
+
+To upgrade ArcGIS Pro SDK for .NET manually, complete the following steps:
+
+1. Start Visual Studio Code.
+1. Open the **Extensions** view by pressing **Ctrl+Shift+X**.
+1. Select **ArcGIS Pro SDK for .NET** in the Installed extensions list.
+1. If an **Update** button is available, click it to install the update.
+1. If prompted, restart Visual Studio Code.
+1. Verify the updated version on the extension details page.
+
+If your organization provides the extension as a `.vsix` file, obtain the updated ArcGIS Pro SDK for .NET `.vsix` file from your administrator and use **Install from VSIX...** to install it.
+
+-->
+**警告**: Visual Studio Code では、デフォルトで拡張機能が自動的に更新されるようになっています。自動更新によって、古いバージョンの ArcGIS Pro が、新しいバージョンの ArcGIS Pro SDK for .NET で使用される場合があります。このような状況では、ArcGIS Pro アドインの作成時やビルド時にエラーが発生する恐れがあります。バージョンの不整合を防ぐため、ArcGIS Pro SDK for .NET 拡張機能の自動更新を無効にしてください。
+
+ArcGIS Pro SDK for .NET を手動でアップグレードするには、以下の手順を実行します:
+
+1. Visual Studio Code を起動します。
+2. **Ctrl + Shift + X** を押して、**拡張機能**ビューを開きます。
+3. インストール済みの拡張機能リストから **ArcGIS Pro SDK for .NET** を選択します。
+4. **更新**ボタンが表示されている場合は、それをクリックして更新をインストールします。
+5. メッセージが表示されたら、Visual Studio Code を再起動してください。
+6. 拡張機能の詳細ページで、更新されたバージョンを確認します。
+
+組織が拡張機能を `.vsix` ファイルとして提供している場合は、管理者から更新版の ArcGIS Pro SDK for .NET の `.vsix` ファイルを入手し、[VSIX からインストール...] を使用してインストールしてください。
+
+<!--
+### Uninstall ArcGIS Pro SDK for .NET from Visual Studio Code
+-->
+
+### Visual Studio Code から ArcGIS Pro SDK for .NET をアンインストールする
+
+<!--
+
+1. Start Visual Studio Code.
+1. Open the **Extensions** view by pressing **Ctrl+Shift+X**.
+1. Select **ArcGIS Pro SDK for .NET** in the Installed extensions list.
+1. Click the gear button and select **Uninstall**. <br/>
+   ![ProSDKUninstall.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKUninstall.png "Pro SDK Uninstall") 
+1. If prompted, restart Visual Studio Code.
+
+-->
+1. Visual Studio Code を起動します。
+2. **Ctrl + Shift + X** を押して、**拡張機能**ビューを開きます。
+3. インストール済みの拡張機能リストから **ArcGIS Pro SDK for .NET** を選択します。
+4. 歯車ボタンをクリックし、**アンインストール**を選択します。 <br/>
+   ![ProSDKUninstall.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKUninstall.png "Pro SDK Uninstall") 
+5. メッセージが表示されたら、Visual Studio Code を再起動してください。
+
+<!--
+## Upgrade to .NET 10.0
+-->
+## .NET 10.0 へのアップグレード
+
+<!--
+Starting at release 3.7, ArcGIS Pro moved to .NET 10.0, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2026 to version 18.4.1+ and .NET 8 to .NET 10.0. Consult the [ProGuide: .NET 10 Upgrade](ProGuide-NET-10-Upgrade) for more information.
+ -->
+ArcGIS Pro は、リリース 3.7 以降、Microsoft の最新バージョンの .NET (旧称 ".NET Core") である .NET 10.0 に移行しました。これは長期サポート (LTS) 付きです。これは互換性を損なう変更ではありませんが、Visual Studio 2026 をバージョン 18.4.1 以降に、.NET 8 を .NET 10.0 にアップグレードする必要があります。詳細については、[ProGuide: .NET 10 アップグレード](ProGuide-NET-10-Upgrade) を参照してください。
+
+<!--
+## Migrating from 2.x
+-->
+## 2.x からの移行
+
+<!--
+If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide) to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 10.0 Upgrade](ProGuide-NET-10-Upgrade), as necessary, to re-compile on Pro 3.8+ and .NET 10.0.
+-->
+バージョン 2.x と .NET Framework を使用して作成されたアドインがある場合は、まず [ProConcepts: 3.0 移行ガイド](ProConcepts-3.0-Migration-Guide) の手順に従ってプロジェクトを Pro 3.0 以降および .NET 6 以降 (.NET Framework から) に変換し、必要に応じて [ProGuide: .NET 10.0 アップグレード](ProGuide-NET-10-Upgrade) の手順に従って Pro 3.8 以降および .NET 10.0 で再コンパイルしてください。
  

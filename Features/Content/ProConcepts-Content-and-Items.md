@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026  
-ArcGIS Pro:    3.7  
-Visual Studio: 2026
+Date:          11/05/2026  
+ArcGIS Pro:    3.8  
+IDE:           Visual Studio 2026, Visual Studio Code
  ```
 
 ********
@@ -17,6 +17,7 @@ Visual Studio: 2026
  * [Overview](#overview)
  * [Project Content](#project-content)
    * [Project Units](#project-units)
+ * [Projects](#projects)
  * [Portal Projects](#portal-projects) 
    * [Create Portal Project](#create-portal-project)
    * [Open Portal Project](#open-portal-project)
@@ -84,7 +85,7 @@ A complete list of the supported data types and items for Pro can be found [here
 
 ## Project Content
 
-Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/project-package.html)&#41;
+Project content, or project "items", lives **within** the project. At some point in time, _project_ content is either added or imported into the project from an external source or is created (and saved) in a Pro session. Once in a project, content can be packaged and shared &#40;see [Project Package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/project-package.html)&#41;
 
 In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem`, [topic 15851](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15851.html), which is the required parameter type for adding and removing content to and from Pro: `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15951.html). Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
 
@@ -104,10 +105,10 @@ The public API currently provides the following project items:
 | [StatisticalDataCollectionProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20313.html) | ArcGIS.Desktop.Catalog | ArcGIS.Desktop.Catalog.dll |
 | [VariableListProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26069.html) | ArcGIS.Desktop.Catalog | ArcGIS.Desktop.Catalog.dll |
 | [GeoprocessingProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11037.html) | ArcGIS.Desktop.GeoProcessing | ArcGIS.Desktop.GeoProcessing.dll |
-| [SAModelsProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11037.html) | ArcGIS.Desktop.GeoProcessing | ArcGIS.Desktop.GeoProcessing.dll |
 | [KnowledgeGraphInvestigationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31958.html) | ArcGIS.Desktop.KnowledgeGraph | ArcGIS.Desktop.KnowledgeGraph.dll |
 | [LayoutProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11105.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
 | [ReportProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18673.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
+| [PresentationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32195.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
 | [MapProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11937.html) | ArcGIS.Desktop.Mapping | ArcGIS.Desktop.Mapping.dll |
 | [StyleProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12322.html) | ArcGIS.Desktop.Mapping | ArcGIS.Desktop.Mapping.dll |
 | [TaskProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic13019.html) | ArcGIS.Desktop.TaskAssistant | ArcGIS.Desktop.TaskAssistant.dll |
@@ -247,22 +248,124 @@ Note that the DefaultsChangedHint will _always_ contain a list of _all_ UnitForm
 
 ```
 
+## Projects
+The ArcGIS Pro project is represented in the API by the [Project](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9187.html) class.  The open project in the application is represented by the static [Project.Current](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9215.html) property.  
+
+Create a new project with the [CreateAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33194.html) method.  This uses a [CreateProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9035.html) object as a parameter.  The `CreateProjectSettings` class allows you to specify a name and path for the project, a project template type or a project template path.  You can also pass null to create a project with the default settings. 
+
+Here are some sample code snippets of creating projects.
+
+```cs
+
+// Create a new empty project. The project will be created in the default folder
+// It will be named MyProject1, MyProject2, or similar...
+var project = await Project.CreateAsync();
+```
+
+```cs
+// Create a new project using Pro's default settings
+var defaultProjectSettings = Project.GetDefaultProjectSettings();
+var project = await Project.CreateAsync(defaultProjectSettings);
+```
+
+```cs
+// Create a new project with a specific name and location
+CreateProjectSettings projectSettings = new()
+{
+  //Sets the name of the project that will be created
+  // example: projectName =  @"C:\Data\MyProject1\MyProject1.aprx"
+  Name = projectName
+};
+var project = await Project.CreateAsync(projectSettings);
+```
+
+```cs
+// Create a new project with a templateType 
+CreateProjectSettings proTemplateSettings = new()
+{
+  // Set the project's name
+  Name = projectName,
+  // Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
+  // Select which Pro template you like to use
+  TemplateType = TemplateType.Catalog
+  //TemplateType = TemplateType.LocalScene
+  //TemplateType = TemplateType.GlobalScene
+  //TemplateType = TemplateType.Map
+};
+var project = await Project.CreateAsync(proTemplateSettings);
+```
+
+```cs
+//Create a new project using a template file
+CreateProjectSettings projectSettings = new()
+{
+  // Sets the project's name
+  Name = projectName,
+  // Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
+  // Sets the project template that will be used to create the new project
+  TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
+};
+var project = await Project.CreateAsync(projectSettings);
+```
+
+To open a project, use the [CanOpen](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9195.html) and  [OpenAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9199.html) methods to open it.  
+
+```cs
+  // Check if the project can be opened
+  if (Project.CanOpen(projectPath, out docVer))
+  {
+    //Open the project
+    Project.OpenAsync(projectPath);
+  }
+  else //The project cannot be opened
+  {
+  }
+```
+
+You can determine whether a project has been modified by checking the [IsDirty](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9220.html).  If there are pending changes, then use the [SaveAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9203.html) method to save the project. Or alternatively use the [SaveAsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33197.html) method to save a copy of the current project.  Note that the `SaveAsync` method will also open the new project file. 
+
+
+```cs
+  //The project's dirty state indicates changes made to the project have not yet been saved.
+  bool isProjectDirty = Project.Current.IsDirty;
+  if (isProjectDirty)
+    await Project.Current.SaveAsync();
+}
+```
+
+```cs
+  //Saves a copy of the current project file (*.aprx) to the specified location with the specified file name,
+  //then opens the new project file
+  var success = await Project.Current.SaveAsAsync(newProjectPath);
+
+```
+
+
+
 <!--Portal Project begin-->
 
 ## Portal Projects
 Starting with ArcGIS Pro 3.5, Pro projects can be stored and updated in an ArcGIS Enterprise portal version 11.4 or newer. Projects stored in an ArcGIS Enterprise portal are referred to as "Portal Projects". Portal projects can be configured for use by one person or by many people working together. The portal project .aprx is maintained and actively updated on the portal. The components of a portal project are the same as those of a local project. The project file can contain maps, layouts, reports, presentations, tasks, link charts, and similar items. A portal project also has a home folder, default geodatabase, and default toolbox. These items are not stored on the portal, but on local or network drives or in databases. A portal project can also contain folder connections and connections to other resources.  Refer to [Portal projects in ArcGIS Pro](https://doc.esri.com/en/arcgis-pro/latest/help/projects/portal-project-overview.html) for more information.
 
+&#42;Portal projects are not yet supported on ArcGIS Online.
+
 ### Create Portal Project
 
 At 3.5, portal projects cannot be created programmatically via the API but via the UI only - either via a "Create New" or "Save As" workflow. Portal projects can only be created in the current active portal&#42; to which the logged on user must be signed in. 
 
-When a portal project item is created, a local copy of the project file is downloaded to the signed-on user's computer and opens in ArcGIS Pro. This local copy is the working copy of the portal project and is stored to the "download location" specified in the signed-on user's Pro Application general options (typically `C:\Users\<username>\Documents\ArcGIS\OnlineProjects`). A backup copy of the local project is also created in the download location in accordance with the signed-on user's Pro application portal backup settings.
+Starting at 3.8, portal projects can be created programmatically with a [CreateAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33195.html) overload. The new method uses a [CreatePortalProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33046.html) parameter.  This parameter must be non-null otherwise a NulLReferenceException is thrown by the `CreateAsync` method.  A very simple UI for obtaining the various properties required for a `CreatePortalProjectSettings` instance can be found in the [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig) sample. 
 
-&#42;Portal projects are not yet supported on ArcGIS Online.
+Future releases will contain API functionality to display the Create Portal project wizard and populate a `CreatePortalProjectSettings` instance. Additional API will also be provided to facilitate the portal project creation workflow. 
+
+When a portal project is created, a local copy of the project file is downloaded to the signed-on user's computer and opens in ArcGIS Pro. This local copy is the working copy of the portal project and is stored to the "download location" specified in the signed-on user's Pro Application general options (typically `C:\Users\<username>\Documents\ArcGIS\OnlineProjects`). A backup copy of the local project is also created in the download location in accordance with the signed-on user's Pro application portal backup settings.
+
+
 
 ### Open Portal Project
 
-Addins use the same `Portal.OpenAsnc(projectUri)` API method to open a portal project as is used to open a local project. To open a portal project, the specified `projectUri` must be a fully qualified URL to the portal project item on the portal. The portal referred to in the URI must be the **_current active portal_** and the logged on user _must be signed in_ or OpenAsync will fail. 
+Addins use the same `Project.OpenAsync(projectUri)` API method to open a portal project as is used to open a local project. To open a portal project, the specified `projectUri` must be a fully qualified URL to the portal project item on the portal. The portal referred to in the URI must be the **_current active portal_** and the logged on user _must be signed in_ or OpenAsync will fail. 
 
 The portal project item URI is comprised of the portal address (containing the portal project), the portal's [[content root]](https://developers.arcgis.com/rest/users-groups-and-items/content-root/) for items and the portal project item's unique [[item]](https://developers.arcgis.com/rest/users-groups-and-items/publish-item/) id. For example, given the following portal project item URI: `https://myportal.acme.com/portal/sharing/rest/content/items/10ba62fe50864339a8a3e0f18ca85506`, `https://myportal.acme.com/portal` is the portal address, `sharing/rest/content` is the portal's content root and `sharing/rest/content/items` refers to the "items", and `10ba62fe50864339a8a3e0f18ca85506` is the particular portal project's items unique id.
 
@@ -489,7 +592,10 @@ if (Project.Current.IsDirty) {
 ``` 
 
 **Save As Portal Project**  
-The Save As workflow for a portal project is not supported at 3.5. Calling `project.SaveAsAsync(...)` in an add-in when the current project is a **portal** project will throw a `System.NotSupported` exception - regardless of whether the portal project was opened read-only or read-write and regardless of the input URL (portal, share, or local folder). 
+The Save As workflow for a portal project is now supported at 3.8.   Use the [SaveAsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33196.html) overload with a non-null [CreatePortalProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33046.html) instance. 
+
+Prior to the 3.8 release, calling `project.SaveAsAsync(...)` in an add-in when the current project is a **portal** project will throw a `System.NotSupported` exception - regardless of whether the portal project was opened read-only or read-write and regardless of the input URL (portal, share, or local folder). 
+
 
 **Merging Strategy**  
 Portal projects can be configured via portal sharing options to allow multiple users to update the same project. In this scenario it is possible that conflicts during a save can occur. For example, if two or more users have updated the same layer within a map. At 3.5, the conflict resolution experience initiated via the Pro application UI is not accessible programmatically via the public api. Any conflicts on a portal project will automatically be resolved by `project.SaveAsync()`. The resolution direction can be set via the `ApplicationOptions.GeneralOptions.MergingStrategy` property. This property allows you to get/set how the project is synced to the server by the enumeration `PortalProjectSyncType`.

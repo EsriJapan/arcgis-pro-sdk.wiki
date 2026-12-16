@@ -4,9 +4,9 @@ Language:              C#
 Subject:               StreamLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,7 +15,7 @@ Visual Studio:         2026
 
 ### Create Stream Layer with URI
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer";
     var createParam = new FeatureLayerCreationParams(new Uri(url))
@@ -28,14 +28,13 @@ Visual Studio:         2026
     Uri uri = new Uri(url);
     streamLayer = LayerFactory.Instance.CreateLayer(uri, map) as StreamLayer;
     streamLayer.SetVisibility(false);//turn off
-  }
+  });
 ```
 
 ### Create a stream layer with a definition query
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
-    //Must be on the QueuedTask
     var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer";
     var lyrCreateParam = new FeatureLayerCreationParams(new Uri(url))
     {
@@ -44,12 +43,12 @@ Visual Studio:         2026
     };
 
     streamLayer = LayerFactory.Instance.CreateLayer<StreamLayer>(lyrCreateParam, map);
-  }
+  });
 ```
 
 ### Create a stream layer with a simple renderer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var url = @"https://geoeventsample1.esri.com:6443/arcgis/rest/services/LABus/StreamServer";
     var uri = new Uri(url, UriKind.Absolute);
@@ -65,12 +64,12 @@ Visual Studio:         2026
     };
     streamLayer = LayerFactory.Instance.CreateLayer<StreamLayer>(
                         createParams, map);
-  }
+  });
 ```
 
 ### Setting a unique value renderer for latest observations
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var url = @"https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer";
     var uri = new Uri(url, UriKind.Absolute);
@@ -124,8 +123,8 @@ Visual Studio:         2026
     uvr.Groups = groups.ToArray();
     //Apply the renderer (for current observations)
     streamLayer.SetRenderer(uvr);
-    streamLayer.SetVisibility(true);//turn on the layer        
-  }
+    streamLayer.SetVisibility(true);//turn on the layer
+  });
 ```
 
 ## Stream Layer settings and properties
@@ -152,31 +151,31 @@ var trackAwareLayers = MapView.Active.Map.GetLayersAsFlattenedList()
 ### Check the Stream Layer connection state
 ```csharp
 if (!streamLayer.IsStreamingConnectionOpen)
-  // Note: call within QueuedTask.Run()
-  {
-    streamLayer.StartStreaming();
-  }
+    await QueuedTask.Run(() =>
+    {
+      streamLayer.StartStreaming();
+    });
 ```
 
 ### Start and stop streaming
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Start...
     streamLayer.StartStreaming();
     //Stop...
     streamLayer.StopStreaming();
-  }
+  });
 ```
 
 ### Delete all current and previous observations
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Must be called on the feature class
     using var rfc = streamLayer.GetFeatureClass();
     rfc.Truncate();
-  }
+  });
 ```
 
 ### Get the Track Id Field
@@ -203,27 +202,32 @@ var trackType = streamLayer.TrackType;
 
 ### Set the Maximum Count of Previous Observations to be Stored in Memory
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Set Expiration Method and Max Expiration Count
     if (streamLayer.GetExpirationMethod() != FeatureExpirationMethod.MaximumFeatureCount)
+    {
       streamLayer.SetExpirationMethod(FeatureExpirationMethod.MaximumFeatureCount);
+    }
+
     streamLayer.SetExpirationMaxCount(15);
     //FYI
     if (streamLayer.IsTrackAware)
     {
       //MaxCount is per track! otherwise for the entire layer
     }
-  }
+  });
 ```
 
 ### Set the Maximum Age of Previous Observations to be Stored in Memory
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Set Expiration Method and Max Expiration Age
     if (streamLayer.GetExpirationMethod() != FeatureExpirationMethod.MaximumFeatureAge)
+    {
       streamLayer.SetExpirationMethod(FeatureExpirationMethod.MaximumFeatureAge);
+    }
     //set to 12 hours (max is 24 hours)
     streamLayer.SetExpirationMaxAge(new TimeSpan(12, 0, 0));
 
@@ -232,7 +236,7 @@ var trackType = streamLayer.TrackType;
     {
       //MaxAge is per track! otherwise for the entire layer
     }
-  }
+  });
 ```
 
 ### Set Stream Layer properties via the CIM
@@ -242,25 +246,25 @@ var trackType = streamLayer.TrackType;
   {
     // not track aware and spatial
   }
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     //get the CIM Definition
     var def = streamLayer.GetDefinition() as CIMFeatureLayer;
-    //set the number of previous observations, 
+    //set the number of previous observations,
     def.PreviousObservationsCount = (int)streamLayer.GetExpirationMaxCount() - 1;
     //set show previous observations and track lines to true
     def.ShowPreviousObservations = true;
     def.ShowTracks = true;
     //commit the changes
     streamLayer.SetDefinition(def);
-  }
+  });
 ```
 
 ## Rendering
 
 ### Defining a unique value renderer definition
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     streamLayer = null;
     //https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer
@@ -276,12 +280,12 @@ var trackType = streamLayer.TrackType;
     //Note: CreateRenderer can only create value classes based on
     //the current events it has received
     streamLayer.SetRenderer(streamLayer.CreateRenderer(uvrDef));
-  }
+  });
 ```
 
 ### Setting a unique value renderer for latest observations 2
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Define the classes by hand to avoid using CreateRenderer(...)
     CIMUniqueValueClass uvcB727 = new CIMUniqueValueClass()
@@ -318,7 +322,7 @@ var trackType = streamLayer.TrackType;
     //layer may or may not have events for each of the specified
     //unique value classes
     streamLayer.SetRenderer(UVrndr);
-  }
+  });
 ```
 
 ### Setting a unique value renderer for previous observations
@@ -328,7 +332,7 @@ var trackType = streamLayer.TrackType;
   {
     // not track aware and spatial
   }
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     //Define unique value classes same as we do for current observations
     //or use "CreateRenderer(...)" to assign them automatically
@@ -371,12 +375,12 @@ var trackType = streamLayer.TrackType;
     };
 
     streamLayer.SetRenderer(UVrndr, FeatureRendererTarget.PreviousObservations);
-  }
+  });
 ```
 
 ### Setting a simple renderer to draw track lines
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //The layer must be track aware and spatial
     if (streamLayer.TrackType != TrackType.Spatial)
@@ -384,7 +388,7 @@ var trackType = streamLayer.TrackType;
       // not track aware and spatial
     }
 
-    //Note: only a simple renderer with solid line symbol is supported for track 
+    //Note: only a simple renderer with solid line symbol is supported for track
     //line renderer
     var trackRenderer = new SimpleRendererDefinition()
     {
@@ -395,7 +399,7 @@ var trackType = streamLayer.TrackType;
     streamLayer.SetRenderer(
          streamLayer.CreateRenderer(trackRenderer),
            FeatureRendererTarget.TrackLines);
-  }
+  });
 ```
 
 ### Check Previous Observation and Track Line Visibility
@@ -406,13 +410,18 @@ var trackType = streamLayer.TrackType;
   {
     // not track aware and spatial
   }
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     if (!streamLayer.AreTrackLinesVisible)
+    {
       streamLayer.SetTrackLinesVisibility(true);
+    }
+
     if (!streamLayer.ArePreviousObservationsVisible)
+    {
       streamLayer.SetPreviousObservationsVisibility(true);
-  }
+    }
+  });
 ```
 
 ### Make Track Lines and Previous Observations Visible
@@ -425,24 +434,29 @@ var trackType = streamLayer.TrackType;
     // not track aware and spatial
   }
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
-    //Note: Setting PreviousObservationsCount larger than the 
+    //Note: Setting PreviousObservationsCount larger than the
     //"SetExpirationMaxCount()" has no effect
     streamLayer.SetPreviousObservationsCount(6);
     if (!streamLayer.AreTrackLinesVisible)
+    {
       streamLayer.SetTrackLinesVisibility(true);
+    }
+
     if (!streamLayer.ArePreviousObservationsVisible)
+    {
       streamLayer.SetPreviousObservationsVisibility(true);
-  }
+    }
+  });
 ```
 
 ### Retrieve the current observation renderer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var renderer = streamLayer.GetRenderer();
-  }
+  });
 ```
 
 ### Retrieve the previous observation renderer
@@ -452,11 +466,11 @@ var trackType = streamLayer.TrackType;
   {
     // not track aware and spatial
   }
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     var prev_renderer = streamLayer.GetRenderer(
     FeatureRendererTarget.PreviousObservations);
-  }
+  });
 ```
 
 ### Retrieve the track lines renderer
@@ -467,101 +481,101 @@ var trackType = streamLayer.TrackType;
 
   }
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     var track_renderer = streamLayer.GetRenderer(
       FeatureRendererTarget.TrackLines);
-  }
+  });
 ```
 
 ## Subscribe and SearchAndSubscribe
 
 ### Search And Subscribe for Streaming Data
 ```csharp
-// Note: call within QueuedTask.Run()
+//query filter can be null to search and retrieve all rows
+  //true means recycling cursor
+  using (var rc = await QueuedTask.Run(() => streamLayer.SearchAndSubscribe(qfilter, true)))
   {
-    //query filter can be null to search and retrieve all rows
-    //true means recycling cursor
-    using (var rc = streamLayer.SearchAndSubscribe(qfilter, true))
+    //waiting for new features to be streamed
+    //default is no cancellation
+    while (await rc.WaitForRowsAsync())
     {
-      //waiting for new features to be streamed
-      //default is no cancellation
-      while (rc.WaitForRowsAsync().Result)
+      while (rc.MoveNext())
       {
-        while (rc.MoveNext())
+        using (var row = rc.Current)
         {
-          using (var row = rc.Current)
+          //determine the origin of the row event
+          switch (row.GetRowSource())
           {
-            //determine the origin of the row event
-            switch (row.GetRowSource())
-            {
-              case RealtimeRowSource.PreExisting:
-                //pre-existing row at the time of subscribe
-                continue;
-              case RealtimeRowSource.EventInsert:
-                //row was inserted after subscribe
-                continue;
-              case RealtimeRowSource.EventDelete:
-                //row was deleted after subscribe
-                continue;
-            }
+            case RealtimeRowSource.PreExisting:
+              //pre-existing row at the time of subscribe
+              continue;
+            case RealtimeRowSource.EventInsert:
+              //row was inserted after subscribe
+              continue;
+            case RealtimeRowSource.EventDelete:
+              //row was deleted after subscribe
+              continue;
           }
         }
       }
-    }//row cursor is disposed. row cursor is unsubscribed
+    }
+  }//row cursor is disposed. row cursor is unsubscribed
 
-    //....or....
-    //Use the feature class instead of the layer
-    using var rfc = streamLayer.GetFeatureClass();
+  //....or....
+  //Use the feature class instead of the layer
+  RealtimeFeatureClass rfc = null;
+  RealtimeCursor realtimeCursor = null;
+  await QueuedTask.Run(() =>
+  {
+    rfc = streamLayer.GetFeatureClass();
     //non-recycling cursor - 2nd param "false"
-    using (RealtimeCursor rc = rfc.SearchAndSubscribe(qfilter, false))
+    realtimeCursor = rfc.SearchAndSubscribe(qfilter, false);
+  });
+  using (rfc)
+  using (realtimeCursor)
+  {
+    //waiting for new features to be streamed
+    //default is no cancellation
+    while (await realtimeCursor.WaitForRowsAsync())
     {
-      //waiting for new features to be streamed
-      //default is no cancellation
-      while (rc.WaitForRowsAsync().Result)
-      {
-        //etc
-      }
+      //etc
     }
   }
 ```
 
 ### Search And Subscribe With Cancellation
 ```csharp
-// Note: call within QueuedTask.Run()
+//Recycling cursor - 2nd param "true"
+  //or streamLayer.Subscribe(qfilter, true) to just subscribe
+  using (var rc = await QueuedTask.Run(() => streamLayer.SearchAndSubscribe(qfilter, true)))
   {
-    //Recycling cursor - 2nd param "true"
-    //or streamLayer.Subscribe(qfilter, true) to just subscribe
-    using (var rc = streamLayer.SearchAndSubscribe(qfilter, true))
+    //auto-cancel after 20 seconds
+    var cancel = new CancellationTokenSource(new TimeSpan(0, 0, 20));
+    //catch TaskCanceledException
+    try
     {
-      //auto-cancel after 20 seconds
-      var cancel = new CancellationTokenSource(new TimeSpan(0, 0, 20));
-      //catch TaskCanceledException
-      try
+      while (await rc.WaitForRowsAsync(cancel.Token))
       {
-        while (rc.WaitForRowsAsync(cancel.Token).Result)
+        //check for row events
+        while (rc.MoveNext())
         {
-          //check for row events
-          while (rc.MoveNext())
-          {
-            using var row = rc.Current;
-            //etc
-          }
+          using var row = rc.Current;
+          //etc
         }
       }
-      catch (TaskCanceledException)
-      {
-        //Handle cancellation as needed
-      }
-      cancel.Dispose();
     }
+    catch (TaskCanceledException)
+    {
+      //Handle cancellation as needed
+    }
+    cancel.Dispose();
   }
 ```
 
 ### Explicitly Cancel WaitForRowsAsync
 ```csharp
-RealtimeCursor rc = null;
-  bool SomeConditionForCancel = false;
+bool SomeConditionForCancel = false;
 
   //somewhere in our code we create a CancellationTokenSource
   var cancel = new CancellationTokenSource();
@@ -570,13 +584,15 @@ RealtimeCursor rc = null;
   //call cancel on the CancellationTokenSource anywhere in
   //the add-in, assuming the CancellationTokenSource is in scope
   if (SomeConditionForCancel)
+  {
     cancel.Cancel();//<-- will cancel the token
+  }
 
-  //Within QueuedTask we are subscribed! streamLayer.Subscribe() or SearchAndSubscribe()
+  using RealtimeCursor rc = await QueuedTask.Run(() => streamLayer.Subscribe(qfilter, true));
   try
   {
     //TaskCanceledException will be thrown when the token is cancelled
-    while (rc.WaitForRowsAsync(cancel.Token).Result)
+    while (await rc.WaitForRowsAsync(cancel.Token))
     {
       //check for row events
       while (rc.MoveNext())
@@ -599,7 +615,7 @@ RealtimeCursor rc = null;
 ```csharp
 var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTraffics/StreamServer";
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     var realtimeServiceConProp = new RealtimeServiceConnectionProperties(
                                    new Uri(url),
@@ -615,12 +631,12 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
       //TODO use the feature class
       //...
     }
-  }
+  });
 ```
 
 ### Check the Realtime Feature Class is Track Aware
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     using var rfc = streamLayer.GetFeatureClass();
     using var rfc_def = rfc.GetDefinition();
@@ -628,12 +644,12 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
     {
       //Track aware
     }
-  }
+  });
 ```
 
 ### Get the Track Id Field from the Realtime Feature class
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     using (var rfc = streamLayer.GetFeatureClass())
     using (var rfc_def = rfc.GetDefinition())
@@ -644,24 +660,30 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
 
       }
     }
-  }
+  });
 ```
 
 ### Subscribe to Streaming Data
 ```csharp
 //Note: with feature class we can also use a System Task to subscribe and
   //process rows
-  // Note: call within QueuedTask.Run()
+  RealtimeFeatureClass rfc = null;
+  RealtimeCursor rc = null;
+  await QueuedTask.Run(() =>
   {
     // or var rfc = realtimeDatastore.OpenTable(name) as RealtimeFeatureClass
-    using RealtimeFeatureClass rfc = streamLayer.GetFeatureClass();
+    rfc = streamLayer.GetFeatureClass();
     //non-recycling cursor - 2nd param "false"
     //subscribe, pre-existing rows are not searched
-    using RealtimeCursor rc = rfc.Subscribe(qfilter, false);
+    rc = rfc.Subscribe(qfilter, false);
+  });
+  using (rfc)
+  using (rc)
+  {
     SpatialQueryFilter spatialFilter = new SpatialQueryFilter();
     //waiting for new features to be streamed
     //default is no cancellation
-    while (rc.WaitForRowsAsync().Result)
+    while (await rc.WaitForRowsAsync())
     {
       while (rc.MoveNext())
       {
@@ -675,7 +697,7 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
 
               //using the geometry to select features from another feature layer
               spatialFilter.FilterGeometry = poly;//project poly if needed...
-              featureLayer.Select(spatialFilter);
+              await QueuedTask.Run(() => featureLayer.Select(spatialFilter));
               continue;
             default:
               continue;
@@ -692,15 +714,21 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
 //Note we can use System Task with the Realtime feature class
   //for subscribe
 
-  // Note: call within QueuedTask.Run()
+  RealtimeFeatureClass rfc = null;
+  RealtimeCursor rc = null;
+  await QueuedTask.Run(() =>
   {
-    using RealtimeFeatureClass rfc = streamLayer.GetFeatureClass();
+    rfc = streamLayer.GetFeatureClass();
     //non-recycling cursor - 2nd param "false"
-    using RealtimeCursor rc = rfc.SearchAndSubscribe(qfilter, false);
+    rc = rfc.SearchAndSubscribe(qfilter, false);
+  });
+  using (rfc)
+  using (rc)
+  {
 
     //waiting for new features to be streamed
     //default is no cancellation - use await in async method
-    while (rc.WaitForRowsAsync().Result)
+    while (await rc.WaitForRowsAsync())
     {
       //pre-existing rows will be retrieved that were searched
       while (rc.MoveNext())
@@ -727,18 +755,24 @@ var url = "https://geoeventsample1.esri.com:6443/arcgis/rest/services/AirportTra
 
 ### Search And Subscribe With Cancellation 2
 ```csharp
-// Note: call within QueuedTask.Run()
+RealtimeFeatureClass rfc = null;
+  RealtimeCursor rc = null;
+  await QueuedTask.Run(() =>
   {
-    using RealtimeFeatureClass rfc = streamLayer.GetFeatureClass();
+    rfc = streamLayer.GetFeatureClass();
     //Recycling cursor - 2nd param "true"
-    using RealtimeCursor rc = rfc.SearchAndSubscribe(qfilter, true);
+    rc = rfc.SearchAndSubscribe(qfilter, true);
+  });
+  using (rfc)
+  using (rc)
+  {
     //auto-cancel after 20 seconds
     var cancel = new CancellationTokenSource(new TimeSpan(0, 0, 20));
     //catch TaskCanceledException
     try
     {
       // Use await in async method
-      while (rc.WaitForRowsAsync(cancel.Token).Result)
+      while (await rc.WaitForRowsAsync(cancel.Token))
       {
         //check for row events
         while (rc.MoveNext())

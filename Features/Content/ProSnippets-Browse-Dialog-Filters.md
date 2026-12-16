@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          4/30/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2022
+Date:          11/18/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
 
@@ -18,7 +18,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 ```
 
 
-<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h2><a id="browse project filters">Browse Project Filters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 
 <table class="tg table table-bordered table-striped">
 
@@ -30,6 +30,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: 3D Studio File (3DS)<br/>ID: esri_browseDialogFilters_3dsFiles</td></tr>
 <tr><td>Name: Gaussian Splat Layer<br/>ID: esri_browseDialogFilters_3dTileLayers_gaussianSplat</td></tr>
 <tr><td>Name: 3D Tiles (All Types)<br/>ID: esri_browseDialogFilters_3DTiles_files</td></tr>
+<tr><td>Name: Web 3D Layers<br/>ID: esri_browseDialogFilters_3DWebLayers_all</td></tr>
 <tr><td>Name: 3D Tiles Dataset<br/>ID: esri_browseDialogFilters_3dz_files</td></tr>
 <tr><td>Name: 3D Tiles Archive Files (3TZ)<br/>ID: esri_browseDialogFilters_3tz_files</td></tr>
 <tr><td>Name: Cloud Storage Connections<br/>ID: esri_browseDialogFilters_acsFiles</td></tr>
@@ -43,6 +44,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Annotation Datasets<br/>ID: esri_browseDialogFilters_annotation</td></tr>
 <tr><td>Name: Any<br/>ID: esri_browseDialogFilters_any_addToMap</td></tr>
 <tr><td>Name: STAC Connections<br/>ID: esri_browseDialogFilters_astac_file</td></tr>
+<tr><td>Name: Calculated Variables<br/>ID: esri_browseDialogFilters_bacalcFiles</td></tr>
 <tr><td>Name: Windows Batch Files (BAT)<br/>ID: esri_browseDialogFilters_bat_file</td></tr>
 <tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_batch_geocode_tables</td></tr>
 <tr><td>Name: BDS Files<br/>ID: esri_browseDialogFilters_bdsFiles</td></tr>
@@ -74,6 +76,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>ID: esri_browseDialogFilters_composite_add3DTilesLayer</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_addToMap</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_addToStereoMap</td></tr>
+<tr><td>ID: esri_browseDialogFilters_composite_bacalc</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_createSceneLayerPackage</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_elevationSource</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_geodatabases_add</td></tr>
@@ -225,11 +228,13 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Keyhole Markup Language Files (KML)<br/>ID: esri_browseDialogFilters_kml_filesOnly</td></tr>
 <tr><td>Name: Keyhole Markup Language Zipped Files (KMZ)<br/>ID: esri_browseDialogFilters_kmz_files</td></tr>
 <tr><td>Name: Knowledge Graph<br/>ID: esri_browseDialogFilters_knowledgeGraph</td></tr>
+<tr><td>ID: esri_browseDialogFilters_knowledgeGraphDmd_import</td></tr>
 <tr><td>Name: Data model design<br/>ID: esri_browseDialogFilters_knowledgeGraphDmDesign</td></tr>
 <tr><td>Name: Filtered find paths configuration<br/>ID: esri_browseDialogFilters_knowledgeGraphFfpcfg</td></tr>
 <tr><td>Name: Saved Query<br/>ID: esri_browseDialogFilters_knowledgeGraphInvestigation</td></tr>
 <tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphItem</td></tr>
 <tr><td>Name: Data Loading Configuration<br/>ID: esri_browseDialogFilters_knowledgeGraphLdcfg</td></tr>
+<tr><td>Name: Data Loading Configuration<br/>ID: esri_browseDialogFilters_knowledgeGraphLoadDataConfiguration</td></tr>
 <tr><td>Name: Investigation<br/>ID: esri_browseDialogFilters_knowledgeGraphSelectInvestigation</td></tr>
 <tr><td>Name: Knowledge Graph Item<br/>ID: esri_browseDialogFilters_knowledgeGraphServiceItem</td></tr>
 <tr><td>Name: LAS Datasets<br/>ID: esri_browseDialogFilters_las</td></tr>
@@ -241,7 +246,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Layer Files (LYRX)<br/>ID: esri_browseDialogFilters_layers_lyrx</td></tr>
 <tr><td>Name: Layer Files (LYRX)<br/>ID: esri_browseDialogFilters_layers_lyrx_localAndOnline</td></tr>
 <tr><td>Name: Layout Files (PAGX)<br/>ID: esri_browseDialogFilters_layouts_pagx</td></tr>
-<tr><td>Name: LAZ Files (LAZ)<br/>ID: esri_browseDialogFilters_laz_file</td></tr>
+<tr><td>Name: XGRIDS Lixel CyberColor format version 1 (LCC)<br/>ID: esri_browseDialogFilters_lcc_files</td></tr>
 <tr><td>Name: Layout Files (PAGX)<br/>ID: esri_browseDialogFilters_local_layouts_pagx</td></tr>
 <tr><td>Name: Map Files (MAPX)<br/>ID: esri_browseDialogFilters_local_maps_file</td></tr>
 <tr><td>Name: Presentation Files (PRSX)<br/>ID: esri_browseDialogFilters_local_presentations_prsx</td></tr>
@@ -302,6 +307,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Vector Tile Packages (VTPK)<br/>ID: esri_browseDialogFilters_packages_vectorTile</td></tr>
 <tr><td>Name: Parquet Files (Parquet)<br/>ID: esri_browseDialogFilters_parquet_files</td></tr>
 <tr><td>Name: Adobe Portable Document Format Files (PDF)<br/>ID: esri_browseDialogFilters_pdf_files</td></tr>
+<tr><td>Name: Polygon File Format (PLY)<br/>ID: esri_browseDialogFilters_ply_files</td></tr>
 <tr><td>Name: Point Cloud Training Datasets<br/>ID: esri_browseDialogFilters_pointCloudTrainingDataset</td></tr>
 <tr><td>Name: Pop-up Configuration Files (POP)<br/>ID: esri_browseDialogFilters_popup_file</td></tr>
 <tr><td>Name: Presentation Files (PRSX)<br/>ID: esri_browseDialogFilters_presentations_prsx</td></tr>
@@ -379,7 +385,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Web Feature Layers<br/>ID: esri_browseDialogFilters_services_hosted_features_new</td></tr>
 <tr><td>Name: Web Feature Layers<br/>ID: esri_browseDialogFilters_services_hosted_features_new_exclude_view</td></tr>
 <tr><td>Name: Web Feature Layers<br/>ID: esri_browseDialogFilters_services_hosted_features_new_exclude_view_admin</td></tr>
-<tr><td>Name: Web Scene Layers<br/>ID: esri_browseDialogFilters_services_hosted_scenes_new</td></tr>
+<tr><td>Name: Web 3D Layers<br/>ID: esri_browseDialogFilters_services_hosted_scenes_new</td></tr>
 <tr><td>Name: Web Tile Layers<br/>ID: esri_browseDialogFilters_services_hosted_tiles_new</td></tr>
 <tr><td>Name: Web Vector Tile Layers<br/>ID: esri_browseDialogFilters_services_hosted_vectortiles_new</td></tr>
 <tr><td>Name: Imagery Layers and Services<br/>ID: esri_browseDialogFilters_services_image</td></tr>
@@ -391,7 +397,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Map Image Layers<br/>ID: esri_browseDialogFilters_services_mapimage</td></tr>
 <tr><td>Name: Map Image Layers<br/>ID: esri_browseDialogFilters_services_mapimage_nosublayer</td></tr>
 <tr><td>Name: Network Services<br/>ID: esri_browseDialogFilters_services_network</td></tr>
-<tr><td>Name: Web Scene Layers<br/>ID: esri_browseDialogFilters_services_scene_sublayer</td></tr>
+<tr><td>Name: Web 3D Layers<br/>ID: esri_browseDialogFilters_services_scene_sublayer</td></tr>
 <tr><td>Name: Stream Services<br/>ID: esri_browseDialogFilters_services_stream</td></tr>
 <tr><td>Name: Web Tile Layer / Image Service<br/>ID: esri_browseDialogFilters_services_tilingscheme</td></tr>
 <tr><td>Name: Web Tile Layer / Image Service / Elevation Service<br/>ID: esri_browseDialogFilters_services_tilingscheme_elevationservice</td></tr>

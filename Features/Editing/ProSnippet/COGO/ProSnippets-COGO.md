@@ -4,9 +4,9 @@ Language:              C#
 Subject:               COGO  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -14,71 +14,71 @@ Visual Studio:         2026
 ### Create a COGOLine defined by direction and distance
 ```csharp
 var nAzDirection = ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg("S7-46-51-E");
-var cogoStraightLine = COGOLineBuilder.CreateCOGOStraightLine(nAzDirection, 61.45);
+  var cogoStraightLine = COGOLineBuilder.CreateCOGOStraightLine(nAzDirection, 61.45);
 ```
 
 ### Create a COGOLine defined by deflection angle and distance
 ```csharp
 // Clockwise deflection angle 90 degrees, 50.00
-var deflectionLine = COGOLineBuilder.CreateCOGOStraightLineByClockwiseDeflectionAngle(90.0, false, 50.00);
+  var deflectionLine = COGOLineBuilder.CreateCOGOStraightLineByClockwiseDeflectionAngle(90.0, false, 50.00);
 
-//Clockwise backsight deflection angle 270 degrees, 50.00'
-var backSightDeflectionLine = COGOLineBuilder.CreateCOGOStraightLineByClockwiseDeflectionAngle(270.0, true, 50.00);
+  //Clockwise backsight deflection angle 270 degrees, 50.00'
+  var backSightDeflectionLine = COGOLineBuilder.CreateCOGOStraightLineByClockwiseDeflectionAngle(270.0, true, 50.00);
 ```
 
 ### Create a COGOLine defined by a circular arc
 ```csharp
-// define with a radius, arcLength and chord direction 
-var circularArcDef = new CircularArcDefinition
-{
-  Radius = -201.0,
-  ArcLength = 45.29,
-  ChordDirection = ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg("N21-47-57W")
-};
-var cogoCircArc = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef);
+// define with a radius, arcLength and chord direction
+  var circularArcDef = new CircularArcDefinition
+  {
+    Radius = -201.0,
+    ArcLength = 45.29,
+    ChordDirection = ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg("N21-47-57W")
+  };
+  var cogoCircArc = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef);
 
 
-// define with a radius, chordLength and tangent direction 
-var circularArcDef2 = new CircularArcDefinition
-{
-  Radius = -201.0,
-  ChordLength = 44.0,
-  TangentDirection = 340.0
-};
-var cogoCircArc2 = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef2);
+  // define with a radius, chordLength and tangent direction
+  var circularArcDef2 = new CircularArcDefinition
+  {
+    Radius = -201.0,
+    ChordLength = 44.0,
+    TangentDirection = 340.0
+  };
+  var cogoCircArc2 = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef2);
 
-// define with a radius, central angle and radial direction
-var circularArcDef3 = new CircularArcDefinition
-{
-  Radius = -201.0,
-  CentralAngle = 44.0,
-  RadialDirection = 340.0
-};
-var cogoCircArc3 = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef3);
+  // define with a radius, central angle and radial direction
+  var circularArcDef3 = new CircularArcDefinition
+  {
+    Radius = -201.0,
+    CentralAngle = 44.0,
+    RadialDirection = 340.0
+  };
+  var cogoCircArc3 = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef3);
 ```
 
 ### Create a COGOLine defined by a tangent curve
 ```csharp
 var tangentCircArcDef = new TangentCurveDefinition
-{
-  Radius = 169.0,
-  ArcLength = 52.40
-};
-var cogoTangentArc = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef);
+  {
+    Radius = 169.0,
+    ArcLength = 52.40
+  };
+  var cogoTangentArc = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef);
 
-var tangentCircArcDef2 = new TangentCurveDefinition
-{
-  Radius = -201.0,
-  ChordLength = 23.24
-};
-var cogoTangentArc2 = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef2);
+  var tangentCircArcDef2 = new TangentCurveDefinition
+  {
+    Radius = -201.0,
+    ChordLength = 23.24
+  };
+  var cogoTangentArc2 = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef2);
 
-var tangentCircArcDef3 = new TangentCurveDefinition
-{
-  Radius = 169.0,
-  CentralAngle = 44.0
-};
-var cogoTangentArc3 = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef3);
+  var tangentCircArcDef3 = new TangentCurveDefinition
+  {
+    Radius = 169.0,
+    CentralAngle = 44.0
+  };
+  var cogoTangentArc3 = COGOLineBuilder.CreateCOGOCircularArc(tangentCircArcDef3);
 ```
 
 ### Get COGOLine parameter information
@@ -94,7 +94,7 @@ else if (cogoLine.IsCircularArc)
   string s = "";
 
   //show Arc length, either entered or calculated
-  if (circArcDefinition.IsDefinedByArcLength) 
+  if (circArcDefinition.IsDefinedByArcLength)
   {
     if (circArcDefinition.ArcLength.HasValue)
     {
@@ -110,7 +110,9 @@ else if (cogoLine.IsCircularArc)
            + Environment.NewLine;
     }
     else
+    {
       s += "<calc> not able to calc arc length." + Environment.NewLine;
+    }
   }
 
   // chordLength
@@ -130,7 +132,9 @@ else if (cogoLine.IsCircularArc)
            + Environment.NewLine;
     }
     else
+    {
       s += "<calc> not able to calc chord length." + Environment.NewLine;
+    }
   }
 
   // central Angle
@@ -150,7 +154,9 @@ else if (cogoLine.IsCircularArc)
            + Environment.NewLine;
     }
     else
+    {
       s += "<calc> not able to calc Central Angle." + Environment.NewLine;
+    }
   }
 }
 ```
@@ -159,7 +165,7 @@ else if (cogoLine.IsCircularArc)
 ```csharp
 List<COGOLine> lstCOGOLines = new();
 var direction = ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg("S7-46-51-E");
-lstCOGOLines.Add(COGOLineBuilder.CreateCOGOStraightLine(nAzDirection, 61.45)); //1
+lstCOGOLines.Add(COGOLineBuilder.CreateCOGOStraightLine(direction, 61.45)); //1
 lstCOGOLines.Add(COGOLineBuilder.CreateCOGOStraightLine(166.2625, 37.22));//2
 lstCOGOLines.Add(COGOLineBuilder.CreateCOGOStraightLine(255.2833333, 71.4));//3
 var circArcDef = new CircularArcDefinition
@@ -275,9 +281,11 @@ if (g2gCorrection != null)
   travParcel.GroundToGridCorrection = g2gCorrection;
 }
 else
+{
   travParcel.UseGroundToGridCorrections = false;
+}
 
-// calculate coordinates 
+// calculate coordinates
 if (travParcel.CanCalculateCoordinates())
 {
   var coords = travParcel.CalculateCoordinates();
@@ -288,6 +296,31 @@ if (travParcel.CanCalculateCoordinates())
     sb.AppendLine($"{coord.X:F2}, {coord.Y:F2}");
   }
 }
+```
+
+### Traverse Geometries
+```csharp
+// get polyline and polygon geometries
+  IReadOnlyList<ArcGIS.Core.Geometry.Polyline> polyLines = travParcel.GetCourseGeometries();
+  ArcGIS.Core.Geometry.Polygon polygon = travParcel.GetPolygonGeometry();
+
+  // build some symbols to add the geometries to the overlay
+  var lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB);
+  var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.BlueRGB, SimpleFillStyle.Horizontal);
+
+  var lineSymbolRef = lineSymbol.MakeSymbolReference();
+  var polySymbolRef = polygonSymbol.MakeSymbolReference();
+
+  // add to overlay
+  foreach (var polyline in polyLines)
+  {
+    var disp = MapView.Active.AddOverlay(polyline, lineSymbolRef);
+  }
+
+  if (polygon != null)
+  {
+    var polyDisp = MapView.Active.AddOverlay(polygon, polySymbolRef);
+  }
 ```
 
 ### Create Features
@@ -317,7 +350,7 @@ if (!editOper.IsEmpty)
 {
   editOper.Execute();
 
-  // access the mapMember, OID for each created feature 
+  // access the mapMember, OID for each created feature
   foreach (var course in travParcel.Courses)
   {
     var mapMember = course.MapMember;
@@ -334,27 +367,54 @@ if (!editOper.IsEmpty)
 ```csharp
 var isValidTrav = travParcel.IsValid(); //confirm it's a valid traverse
 if (!isValidTrav)
+{
   return;
+}
 
 //Load the traverse into the traverse grid
 await TraverseManager.Current.LoadTraverse(travParcel, "Load my custom traverse");
 ```
 
+### Get a traverse from the Traverse UI
+```csharp
+var traverseFromUI = await TraverseManager.Current.GetTraverseAsync();
+```
+
 ### Import a traverse file
 ```csharp
 var pathAndNameOfTraverseFile = "C:\\MyTraverseFileFolder\\MyTraverseFile.txt";
-var traverse = await Traverse.ImportAsync(pathAndNameOfTraverseFile, spatialReference);
+  var traverse = await Traverse.ImportAsync(pathAndNameOfTraverseFile, spatialReference);
 ```
 
 ### Export a traverse to a file
 ```csharp
 var directionDecimalPlaces = 0;
-var distanceDecimalPlaces = 3;
-var exportOptions = new TraverseExportOptions("C:\\MyTraverseFileFolder\\MyTraverseFile.txt", 
-                              ArcGIS.Core.CIM.DirectionType.QuadrantBearing,
-                              ArcGIS.Core.CIM.DirectionUnits.DegreesMinutesSeconds, 
-                              directionDecimalPlaces, distanceDecimalPlaces);
-travParcel.Export(exportOptions);
+  var distanceDecimalPlaces = 3;
+  var exportOptions = new TraverseExportOptions("C:\\MyTraverseFileFolder\\MyTraverseFile.txt",
+                                ArcGIS.Core.CIM.DirectionType.QuadrantBearing,
+                                ArcGIS.Core.CIM.DirectionUnits.DegreesMinutesSeconds,
+                                directionDecimalPlaces, distanceDecimalPlaces);
+  travParcel.Export(exportOptions);
+```
+
+### Extract a traverse from a deed
+```csharp
+string deedFileName = "c:\\MyTraverseFileFolder\\MyTraverseDeed.pdf";
+
+  var traverseList = await OCRManager.Instance.ExtractTraverseFromDeedAsync(deedFileName, spatialReference);
+
+  // or extract from a specific page
+  //int pageIdx = 1;
+  //var traverseList = await OCRManager.Instance.ExtractTraverseFromDeedAsync(deedFileName, pageIdx, spatialReference);
+
+  foreach (var trav in traverseList)
+  {
+    // iterate thorugh the courses
+    foreach (var course in trav.Courses)
+    {
+      // ...
+    }
+  }
 ```
 
 

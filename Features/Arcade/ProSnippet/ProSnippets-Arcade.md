@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Arcade  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -18,7 +18,7 @@ Visual Studio:         2026
 //Consult https://github.com/Esri/arcade-expressions/ and
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct an expression
     var query = @"Count($layer)";//count of features in "layer"
@@ -61,7 +61,7 @@ Visual Studio:         2026
       //something wrong with the query evaluation
       //TODO...
     }
-  }
+  });
 ```
 
 ### Basic Query using Features
@@ -70,7 +70,7 @@ Visual Studio:         2026
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct an expression
     var query = @"$feature.AreaInAcres * 43560.0";//convert acres to ft 2
@@ -121,7 +121,7 @@ Visual Studio:         2026
         //TODO...
       }
     }
-  }
+  });
 ```
 
 ### Retrieve features using FeatureSetByName
@@ -130,7 +130,7 @@ Visual Studio:         2026
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct a query
     var query = new StringBuilder();
@@ -178,7 +178,7 @@ Visual Studio:         2026
       //something wrong with the query evaluation
       //TODO...
     }
-  }
+  });
 ```
 
 ### Retrieve features using Filter
@@ -187,7 +187,7 @@ Visual Studio:         2026
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct a query
     var query = new StringBuilder();
@@ -234,7 +234,7 @@ Visual Studio:         2026
       //something wrong with the query evaluation
       //TODO...
     }
-  }
+  });
 ```
 
 ### Calculate basic statistics with Math functions
@@ -243,7 +243,7 @@ Visual Studio:         2026
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct a query
     var query = new StringBuilder();
@@ -298,7 +298,7 @@ Visual Studio:         2026
       //something wrong with the query evaluation
       //TODO...
     }
-  }
+  });
 ```
 
 ### Using FeatureSet functions Filter and Intersects
@@ -307,13 +307,13 @@ Visual Studio:         2026
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //construct a query
     var query = new StringBuilder();
     //https://developers.arcgis.com/arcade/function-reference/featureset_functions/
 
-    //Assume we have two layers - a polygon and a points layer. 
+    //Assume we have two layers - a polygon and a points layer.
     //Select all points within the relevant polygon boundaries and sum the count
     query.AppendLine("var results = [];");
 
@@ -378,7 +378,7 @@ Visual Studio:         2026
       //something wrong with the query evaluation
       //TODO...
     }
-  }
+  });
 ```
 
 ## Evaluating Expressions
@@ -391,7 +391,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //Given a layer that has an arcade labeling
     //expression and we evaluate it interactively...
@@ -404,7 +404,9 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
                                 lc.ExpressionEngine == LabelExpressionEngine.Arcade;
                        });
     if (label_class == null)
+    {
       return;
+    }
 
     //evaluate the label expression against the features
     var expr_info = new CIMExpressionInfo()
@@ -428,7 +430,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
       System.Diagnostics.Debug.WriteLine(
          $"[{rc.Current.GetObjectID()}]: {result}");
     }
-  }
+  });
 ```
 
 ### Evaluating Arcade Visual Variable Expressions on a Renderer
@@ -437,7 +439,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
   //https://developers.arcgis.com/arcade/ for more examples
   //and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //Assume we have a layer that is using Visual Variable
     //expressions that we want to evaluate interactively...
@@ -448,7 +450,10 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
     List<CIMVisualVariable> vis_variables = renderer.VisualVariables?.ToList() ??
                           [];
     if (vis_variables.Count == 0)
+    {
       return;//there are none
+    }
+
     var vis_var_with_expr = new Dictionary<string, string>();
     //see if any are using expressions
     foreach (var vv in vis_variables)
@@ -456,21 +461,29 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
       if (vv is CIMColorVisualVariable cvv)
       {
         if (!string.IsNullOrEmpty(cvv.ValueExpressionInfo?.Expression))
+        {
           vis_var_with_expr.Add("Color", cvv.ValueExpressionInfo?.Expression);
+        }
       }
       else if (vv is CIMTransparencyVisualVariable tvv)
       {
         if (!string.IsNullOrEmpty(tvv.ValueExpressionInfo?.Expression))
+        {
           vis_var_with_expr.Add("Transparency", tvv.ValueExpressionInfo?.Expression);
+        }
       }
       else if (vv is CIMSizeVisualVariable svv)
       {
         if (!string.IsNullOrEmpty(svv.ValueExpressionInfo?.Expression))
+        {
           vis_var_with_expr.Add("Outline", svv.ValueExpressionInfo?.Expression);
+        }
       }
     }
     if (vis_var_with_expr.Count == 0)
+    {
       return;//there aren't any with expressions
+    }
 
     //loop through the features (outer)
     //per feature evaluate each visual variable.... (inner)
@@ -506,12 +519,12 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
            $"[{rc.Current.GetObjectID()}] '{kvp.Key}': {result}");
       }
     }
-  }
+  });
 ```
 
 ### Modify renderer using Arcade
 ```csharp
-// Note: the following should be embedded in a QueuedTask.Run() statement
+await QueuedTask.Run(() =>
   {
     // GetRenderer from Layer (assumes it is a unique value renderer)
     if (featureLayer.GetRenderer() is not CIMUniqueValueRenderer uvRenderer)
@@ -531,12 +544,12 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
 
     //SetRenderer on Layer
     featureLayer.SetRenderer(uvRenderer);
-  }
+  });
 ```
 
 ### Modify label expression using Arcade
 ```csharp
-// Note: the following should be embedded in a QueuedTask.Run() statement
+await QueuedTask.Run(() =>
   {
     //Get the layer's definition, using the community sample Data\Admin\AdminSample.aprx
     if (featureLayer.GetDefinition() is not CIMFeatureLayer lyrDefn)
@@ -551,7 +564,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
     theLabelClass.Expression = "return $feature.STATE_NAME + TextFormatting.NewLine + $feature.POP2000;";
     //Set the label definition back to the layer.
     featureLayer.SetDefinition(lyrDefn);
-  }
+  });
 ```
 
 ### Evaluate AttributeRule Expression
@@ -560,7 +573,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
   //https://developers.arcgis.com/arcade/profiles/attribute-rules/ for
   //more examples and arcade reference
 
-  // Note: the following should be embedded in a QueuedTask.Run() statement
+  await QueuedTask.Run(() =>
   {
     //Retrieve the desired feature class/table
     FeatureClassDefinition def = featureLayer.GetFeatureClass().GetDefinition();
@@ -570,7 +583,9 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
     AttributeRuleDefinition validation_rule = def.GetAttributeRules(
                                               AttributeRuleType.Validation).FirstOrDefault();
     if (validation_rule == null)
+    {
       return;
+    }
 
     //Get the expression
     var expr = validation_rule.GetScriptExpression();
@@ -621,7 +636,7 @@ string ArcadeLabelingExpressionName = "My Arcade Label Expression";
         //TODO...
       }
     }
-  }
+  });
 ```
 
 

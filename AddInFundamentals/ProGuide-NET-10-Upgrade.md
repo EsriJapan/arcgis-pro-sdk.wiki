@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 <!-- 
@@ -20,6 +20,7 @@ Visual Studio: 2026
 - [Migrating from .NET Framework to .NET 10](#migrating-from-net-framework-to-net-10)  
 - [Developing new Add-ins for 3.7 and newer releases](#developing-new-add-ins-for-37-and-newer-releases)
 - [Drag/Drop Changes for .NET 10](#dragdrop-changes-for-net-10)
+
 -->
 
 - [概要](#overview)
@@ -47,6 +48,7 @@ At release 3.7, ArcGIS Pro moved to **.NET 10**, Microsoft's latest version of .
 1. Add-ins deployed on ArcGIS Pro 3.0 - 3.6 will run on 3.7 and newer 3.x releases without re-compilation*.
 
 &#42;Please see the section on Copy/Paste in .Net 10
+
 -->
 バージョン 3.7 のリリースに伴い、ArcGIS Pro は、Microsoft の最新版であり長期サポート (LTS) が提供される .NET (旧称「.NET Core」) である **.NET 10** へ移行しました。
 
@@ -68,7 +70,7 @@ For your ArcGIS Pro SDK .NET development going forward at 3.7+, to re-compile an
 
 Assuming that Pro 3.7+ has been installed...
 
-1. Upgrade your Visual Studio 2022 to Visual Studio version 18.4.1 or better &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;. Ensure that you install .NET 10 as part of the Visual Studio update process.
+1. Upgrade your Visual Studio 2022 to Visual Studio version 18.4.1 or better &#40;please refer to [ArcGIS Pro SDK requirements](Home#requirements)&#41;. Ensure that you install .NET 10 as part of the Visual Studio update process.
 1. Change the target framework in your existing Visual Studio project to .NET 10
 
 ![ChangingTargetFramework.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
@@ -90,7 +92,7 @@ Note: if you see errors similar to the following:
 
 Pro 3.7 以降がインストールされていることを前提として
 
-1. Visual Studio 2022 を Visual Studio バージョン 18.4.1 以降にアップグレードしてください（[ArcGIS Pro SDK の要件](https://github.com/EsriJapan/arcgis-pro-sdk/wiki#開発要件)を参照してください）。Visual Studio の更新プロセスの一環として、.NET 10 を必ずインストールしてください。
+1. Visual Studio 2022 を Visual Studio バージョン 18.4.1 以降にアップグレードしてください（[ArcGIS Pro SDK の要件](Home#requirements)を参照してください）。Visual Studio の更新プロセスの一環として、.NET 10 を必ずインストールしてください。
 2. 既存の Visual Studio プロジェクトのターゲット フレームワークを .NET 10 に変更します
 ![ChangingTargetFramework.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
 3. Config.daml ファイルを開き、アドインの Info タグにある desktopVersion 属性を 3.7 に変更します
@@ -125,6 +127,7 @@ In order to migrate a CoreHost C# project that was developed for an older releas
 * ArcGIS Pro 3.3 - 3.6 require .NET 8  
 * ArcGIS Pro 3.0 - 3.2 require .NET 6  
 Note that once you rebuild under a new Target Framework you lose backward compatibility with any previous releases of ArcGIS Pro.
+
 -->
 以前のバージョンの ArcGIS Pro 向けに開発された コアホスト C# プロジェクトを移行するには、プロジェクトの「ターゲット フレームワーク」設定を、現在使用している ArcGIS Pro のバージョンで必要とされる .NET のリリースに変更するだけで済みます (前のセクションのステップ 2 を参照)。ArcGIS Pro SDK を使用して開発する場合、以下の ArcGIS Pro の各バージョンには、対応する以下の .NET のリリースが必要です：
 * ArcGIS Pro 3.7: .NET 10 が必要です
@@ -169,6 +172,7 @@ Your CoreHost application requires references to the following ArcGIS Pro assemb
 1. Do **not** add _any_ Pro dependent code into your `Main(string[] args)` method. Instead, delete the default `Host.Initialize();` line added in automatically by the CoreHost application project template and place it in a new method that your "Main" method will invoke.
 1. Add the assembly resolution code from the [CoreHostResolveAssembly](https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/CoreHost/CoreHostResolveAssembly/Program.cs) sample into your application. Specifically, the line in Main that registers the assembly resolver: `currentDomain.AssemblyResolve += new ResolveEventHandler(ResolveProAssemblyPath);` and the method/methods that contain the actual resolution code itself.
 1. To update the target framework, the target framework should be changed in the Application properties and the CoreHost application _recompiled_. 
+
 -->
 
 コアホスト アプリケーションでは、ArcGIS.Core および ArcGIS.CoreHost という 2 つの ArcGIS Pro アセンブリーへの参照が必要です。将来的な互換性を確保するため、アセンブリーの解決は実行時にアセンブリー解決ツールを使用して行う必要があります。アセンブリー解決を実装するには、以下の手順を実行してください。
@@ -295,11 +299,11 @@ If you have an add-in created using version 2.x and the .NET Framework, you will
 ## バージョン 3.7 以降のリリース向けの新しいアドインの開発
 
 <!--
-1. Upgrade Visual Studio to 18.4.1 at a minimum and make sure that .NET 10 is included &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;.
+1. Upgrade Visual Studio to 18.4.1 at a minimum and make sure that .NET 10 is included &#40;please refer to [ArcGIS Pro SDK requirements](Home#requirements)&#41;.
 1. Upgrade your Pro and Pro SDK versions to 3.7+
 1. Create a new ArcGIS Pro SDK project in Visual Studio using the appropriate Pro SDK project template.
 -->
-1. Visual Studio を 18.4.1 以上にアップグレードし、.NET 10 が含まれていることを確認してください（[ArcGIS Pro SDK の要件](https://github.com/EsriJapan/arcgis-pro-sdk/wiki#開発要件)を参照してください）。
+1. Visual Studio を 18.4.1 以上にアップグレードし、.NET 10 が含まれていることを確認してください（[ArcGIS Pro SDK の要件](Home#requirements)を参照してください）。
 2. Pro および Pro SDK のバージョンを 3.7 以降にアップグレードしてください。
 3. Visual Studio で、適切な Pro SDK プロジェクト テンプレートを使用して、新しい ArcGIS Pro SDK プロジェクトを作成してください。
 

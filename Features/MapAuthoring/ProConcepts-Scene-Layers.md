@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -56,12 +56,12 @@ Currently, within the public API, there are **six** available scene layer model 
 
 <table>
 <tr><th>Scene layer model</th><th>I3S layer type</th><th>Source content</th></tr>
-<tr><td align="middle">BuildingSceneLayer</td><td>Building Scene Layer</td><td>Building information - Autodesk <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/what-is-revit-data-.htm">revit data</a></td></tr>
-<tr><td align="middle">BuildingDisciplineSceneLayer</td><td>Building Scene Layer</td><td>BIM - <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/how-is-revit-data-organized-.htm" >Individual Revit construction disciplines</a></td></tr>
+<tr><td align="middle">BuildingSceneLayer</td><td>Building Scene Layer</td><td>Building information - Autodesk <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/what-is-bim-data-.html">revit data</a></td></tr>
+<tr><td align="middle">BuildingDisciplineSceneLayer</td><td>Building Scene Layer</td><td>BIM - <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/revit/what-is-bim-data-.html#D76" >Individual Revit construction disciplines</a></td></tr>
 <tr><td align="middle">FeatureSceneLayer</td><td>Point</td><td>Point geometries w/ attributes</td></tr>
 <tr><td align="middle">---</td><td>3D Object</td><td>Multipatch geometries w/ attributes</td></tr>
 <tr><td align="middle">IntegratedMeshSceneLayer</td><td>Integrated Mesh</td><td>Integrated mesh is often derived from imagery using photogrammetric software</td</tr>
-<tr><td align="middle">PointCloudSceneLayer</td><td>Point cloud</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-lidar-.htm" >Lidar</a> or <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-a-las-dataset-.htm">LAS</a> datasets</td></tr>
+<tr><td align="middle">PointCloudSceneLayer</td><td>Point cloud</td><td><a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/use-lidar-in-arcgis-pro.html" >Lidar</a> or <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/las-dataset/what-is-a-las-dataset-.html">LAS</a> datasets</td></tr>
 </table>
 
 Pro scene layer model objects derive either directly from `Layer` (PointCloudSceneLayer) or, more commonly, from CompositeLayer. Their individual characteristics and capabilities can vary greatly depending on the underlying I3S layer type upon which they are based. 

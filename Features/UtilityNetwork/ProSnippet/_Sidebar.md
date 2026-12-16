@@ -31,6 +31,7 @@
 * [Life cycle for a mesh subnetwork with multiple controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-mesh-subnetwork-with-multiple-controllers)<br>
 * [Life cycle for a multifeed radial subnetwork with two controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-multifeed-radial-subnetwork-with-two-controllers)<br>
 * [Export Subnetwork](ProSnippets-UtilityNetwork#export-subnetwork)<br>
+* [Force Subnetwork Update](ProSnippets-UtilityNetwork#force-subnetwork-update)<br>
 
 ### [Tracing](ProSnippets-UtilityNetwork#tracing)
 

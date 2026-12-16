@@ -4,9 +4,9 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -324,7 +324,7 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
     // ...
 
     // Update the subnetwork and refresh the map
-    subnetworkRadial1.Update();
+    subnetworkRadial1.Update(new SubnetworkUpdateOptions());
     MapView.Active.Redraw(true);
 
     // ...
@@ -335,7 +335,7 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
     subnetworkManager.DisableControllerInEditOperation(elementR1);
 
     // At this point, the subnetwork is deleted, but all of the rows that have been labeled with the subnetwork ID need to be updated
-    subnetworkRadial1.Update();
+    subnetworkRadial1.Update(new SubnetworkUpdateOptions());
     MapView.Active.Redraw(true);
 
     // The final step is to notify external systems (if any) by exporting the subnetwork
@@ -375,7 +375,7 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
     subnetworkManager.EnableController(lowVoltageMeshTier, elementM2, "Mesh1", "M2", "my description", "my notes");
     Subnetwork subnetworkMesh1 = subnetworkManager.EnableController(lowVoltageMeshTier, elementM3, "Mesh1", "M3",
       "my description", "my notes");
-    subnetworkMesh1.Update();
+    subnetworkMesh1.Update(new SubnetworkUpdateOptions());
     MapView.Active.Redraw(true);
 
     // ...
@@ -386,7 +386,7 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
     subnetworkManager.DisableControllerInEditOperation(elementM3);
 
     // After the subnetwork is deleted, all of the rows that have been labeled with the subnetwork ID need to be updated
-    subnetworkMesh1.Update();
+    subnetworkMesh1.Update(new SubnetworkUpdateOptions());
     MapView.Active.Redraw(true);
 
     // The final step is to notify external systems (if any) by exporting the subnetwork
@@ -435,8 +435,8 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
     Subnetwork subnetworkR3 = subnetworkManager.EnableControllerInEditOperation(mediumVoltageTier, elementR3, "R3",
       "R3", "my description", "my notes");
 
-    subnetworkR2.Update();
-    subnetworkR3.Update();
+    subnetworkR2.Update(new SubnetworkUpdateOptions());
+    subnetworkR3.Update(new SubnetworkUpdateOptions());
     MapView.Active.Redraw(true);
   }
 ```
@@ -475,6 +475,22 @@ static void FindATierFromDomainNetworkNameAndTierName(UtilityNetwork utilityNetw
         { { electricDevice.ID, new List<string>() { "AssetID" } } }
     };
     subnetwork.Export(exportResultJsonPath, subnetworkExportOptions);
+  }
+```
+
+### Force Subnetwork Update
+```csharp
+static void ForceSubnetworkUpdate(UtilityNetwork utilityNetwork)
+  {
+    using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager())
+    {
+      Subnetwork waterMainSubnetwork = subnetworkManager.GetSubnetwork("WaterMain");
+      // Force to udpate a clean subnetwork 
+      if (waterMainSubnetwork.GetState() == SubnetworkStates.Clean)
+      {
+        waterMainSubnetwork.Update(new SubnetworkUpdateOptions() { ForceUpdate = true });
+      }
+    }
   }
 ```
 
@@ -621,7 +637,9 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
   {
     // Query to find named trace configurations
     NamedTraceConfigurationQuery namedTraceConfigurationQuery = new NamedTraceConfigurationQuery
-    { Names = new List<string> { configurationName } };
+    {
+      Names = new List<string> { configurationName }
+    };
 
     // Get the trace manager from the utility network
     using (TraceManager traceManager = utilityNetwork.GetTraceManager())
@@ -629,8 +647,12 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
       // A set of named trace configurations specified by the named traced configuration query
       IReadOnlyList<NamedTraceConfiguration> namedTraceConfigurations =
         traceManager.GetNamedTraceConfigurations(namedTraceConfigurationQuery);
+
       NamedTraceConfiguration waterConfiguration =
         namedTraceConfigurations.First(f => f.Description.Equals(configurationName));
+
+      // Get the trace configuration from the named trace configuration
+      TraceConfiguration traceConfiguration = waterConfiguration.GetTraceConfiguration();
 
       return waterConfiguration;
     }
@@ -855,6 +877,7 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
 // This routine demonstrates how to fetch features and network attributes from a utility network during a trace
   static void FetchFeaturesAndAttributes(UtilityNetwork utilityNetwork)
   {
+    using (Geodatabase geodatabase = utilityNetwork.GetDatastore() as Geodatabase)
     using (TraceManager traceManager = utilityNetwork.GetTraceManager())
     using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDefinition())
     using (NetworkSource deviceNetworkSource = GetNetworkSource(utilityNetworkDefinition, "GasDevice") as NetworkSource)
@@ -864,6 +887,9 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
     using (AssetType deviceAssetType = deviceAssetGroup.GetAssetType("Pressure Reducing"))
     using (NetworkAttribute deviceStatusNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("DeviceStatus"))
     using (NetworkAttribute accessibleNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("Accessible"))
+    using (RelationshipClass valveInspectionRelationshipClass = geodatabase.OpenDataset<RelationshipClass>("GasDeviceToValveInspection"))
+    using (Table valveInspection = geodatabase.OpenDataset<Table>("ValveInspection"))
+    using (TableDefinition valveInspectionDefn = valveInspection.GetDefinition())
     {
       // Domain and tier information
       DomainNetwork domainNetwork = utilityNetworkDefinition.GetDomainNetwork("Gas");
@@ -914,15 +940,20 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
         networkattributeNames.Add(networkAttribute.Name);
       }
 
+      // Get the field names for the related records table (ValveInspection)
+      IReadOnlyList<Field> valveRelatedRecords = valveInspectionDefn.GetFields();
+      List<string> valveFieldNames = valveRelatedRecords.Select(f => f.Name).ToList();
+
       // Result Types
-      List<ResultType> resultTypeList = new List<ResultType>() { ResultType.Feature };
+      List<ResultType> resultTypeList = new List<ResultType>() { ResultType.Feature, ResultType.RelatedRecord };
 
       // Resutl Options
       ResultOptions resultOptions = new ResultOptions()
       {
         IncludeGeometry = true,
         NetworkAttributes = networkattributeNames,
-        ResultFields = new Dictionary<NetworkSource, List<string>>() { { deviceNetworkSource, deviceFields } }
+        ResultFields = new Dictionary<NetworkSource, List<string>>() { { deviceNetworkSource, deviceFields } },
+        RelatedRecordFields = new Dictionary<RelationshipClass, List<string>>() { { valveInspectionRelationshipClass, valveFieldNames } }
       };
 
       // Trace Arguments
@@ -947,6 +978,55 @@ static void CreateNetworkAttributeComparison(UtilityNetworkDefinition utilityNet
         if (traceResult is FeatureElementResult featureElementResult)
         {
           IReadOnlyList<FeatureElement> featureElements = featureElementResult.FeatureElements;
+
+          // Iterate through the feature elements
+          foreach (FeatureElement featureElement in featureElements)
+          {
+            // Get the field values specified in the `ResultOptions`
+            IReadOnlyList<TraceResultFieldValue> resultFieldValues = featureElement.ResultFieldValues;
+
+            foreach (TraceResultFieldValue fieldValue in resultFieldValues)
+            {
+              if (fieldValue.FieldType == FieldType.Geometry)
+              {
+                // Get the geometry of the feature
+                Geometry geometry = fieldValue.Value as Geometry;
+              }
+            }
+            // Get the Network attribute values specified in the `ResultOptions`
+            IReadOnlyList<TraceResultFieldValue> networkAttributeValues = featureElement.ResultNetworkAttributeValues;
+          }
+        }
+
+        if (traceResult is RelatedRecordResult relatedRecordResult)
+        {
+          IReadOnlyList<RelatedRecord> relatedRecords = relatedRecordResult.RelatedRecords;
+          // Iterate through the related records
+          foreach (RelatedRecord relatedRecord in relatedRecords)
+          {
+            IReadOnlyList<RelationshipClassValue> relationshipClassValues = relatedRecord.RelationshipClassValues;
+            foreach (RelationshipClassValue relationshipClassValue in relationshipClassValues)
+            {
+              // Access the IDs and name associated with this relationship class
+              var destinationId = relationshipClassValue.DestinationID;
+              var name = relationshipClassValue.Name;
+              var originId = relationshipClassValue.OriginID;
+
+              // Access the relationship values associated with this relationship class 
+              IReadOnlyList<RelationshipValue> relationshipValues = relationshipClassValue.RelationshipValues;
+              foreach (RelationshipValue relationshipValue in relationshipValues)
+              {
+                // Geometry associated with this relationship value
+                Geometry geometry = relationshipValue.Geometry;
+
+                // Out fields associated with non attributed relationship class
+                IReadOnlyList<TraceResultFieldValue> outFields = relationshipValue.OutFields;
+
+                // Out fields associated with attributed relationship class
+                // IReadOnlyList<TraceResultFieldValue> relationshipOutFields = relationshipValue.RelationshipOutFields;
+              }
+            }
+          }
         }
       }
     }
@@ -1085,13 +1165,13 @@ static List<NetworkDiagram> GetInconsistentDiagrams(UtilityNetwork utilityNetwor
 ### Open a diagram pane from a Network Diagram
 ```csharp
 // Create a diagram layer from a NetworkDiagram
-  static void CreateDiagramLayerFromNetworkDiagram(NetworkDiagram networkDiagram)
+  static async Task CreateDiagramLayerFromNetworkDiagramAsync(NetworkDiagram networkDiagram)
   {
     // Create the diagram map
     Map newMap = MapFactory.Instance.CreateMap(networkDiagram.Name, MapType.NetworkDiagram, MapViewingMode.Map);
 
     // Open the diagram map
-    Task<IMapPane> mapPane = ProApp.Panes.CreateMapPaneAsync(newMap, MapViewingMode.Map);
+    IMapPane mapPane = await ProApp.Panes.CreateMapPaneAsync(newMap, MapViewingMode.Map);
 
     //Add the diagram to the map
     DiagramLayer diagramLayer = newMap.AddDiagramLayer(networkDiagram);
@@ -1196,7 +1276,7 @@ static void GetDiagramContent(UtilityNetwork utilityNetwork)
     // Use this DiagramElementQueryByExtent as an argument to the QueryDiagramElements method
     DiagramElementQueryResult result = networkDiagram.QueryDiagramElements(elementQuery);
 
-    // Get the container, junction, edge elements. 
+    // Get the container, junction, edge elements.
 
     IReadOnlyList<DiagramContainerElement> containerElements = result.DiagramContainerElements;
 

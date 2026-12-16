@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Symbology  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -17,7 +17,7 @@ Visual Studio:         2026
 
 
  Create a line symbol with the markers placed at a 45 degree angle. <br/>
- ![LineSymbolAngleMarker](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-marker-angle.png)
+ ![LineSymbolAngleMarker](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/line-marker-angle.png)
  
 
 ```csharp
@@ -26,7 +26,7 @@ Visual Studio:         2026
   //Note: Run withing QueuedTask
   var lineMarker = SymbolFactory.Instance.ConstructMarker(124, "Agency FB", "Regular", 12);
 
-  //Default line symbol which will be modified 
+  //Default line symbol which will be modified
   CIMLineSymbol lineSymbolWithMarkersAtAngle = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid);
 
   //Modifying the marker to align with line
@@ -53,7 +53,7 @@ Visual Studio:         2026
  1. A solid stroke that has dashes.
  1. A circle marker.
  1. A square marker.
- ![LineSymbolTwoMarkers](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
+ ![LineSymbolTwoMarkers](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 
 ```csharp
@@ -132,15 +132,15 @@ Visual Studio:         2026
 
 
  Create a line symbol with a dash and two markers. <br/>
- In this pattern of creating this symbol, a [CIMVectorMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5503.html).
- The circle and square markers created by [ContructMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6188.html) property of the CIMVectorMarker.
- When using this method, the CIMVectorMarker's [Frame](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6187.html) property needs to be set to the [CIMMarker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3264.html) object's Frame.
- Similarly, the CIMVectorMarker's [Size](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3284.html) property needs to be set to the CIMMarker object's size.
+ In this pattern of creating this symbol, a [CIMVectorMarker](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](https://doc.esri.com/en/arcgis-pro/sdk/api-reference/#topic5503.html).
+ The circle and square markers created by [ContructMarker](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](https://doc.esri.com/en/arcgis-pro/sdk/api-reference/#topic6188.html) property of the CIMVectorMarker.
+ When using this method, the CIMVectorMarker's [Frame](https://doc.esri.com/en/arcgis-pro/sdk/api-reference/#topic6187.html) property needs to be set to the [CIMMarker](https://doc.esri.com/en/arcgis-pro/sdk/api-reference/#topic3264.html) object's Frame.
+ Similarly, the CIMVectorMarker's [Size](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/#topic3284.html) property needs to be set to the CIMMarker object's size.
  This line symbol comprises three symbol layers listed below:
  1. A solid stroke that has dashes.
  1. A circle marker.
  1. A square marker.
- ![LineSymbolTwoMarkers](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
+ ![LineSymbolTwoMarkers](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 
 ```csharp
@@ -188,7 +188,7 @@ Visual Studio:         2026
               {
                   MarkerGraphics = circleMarker.MarkerGraphics,
                   Frame = circleMarker.Frame, //need to match the CIMVector marker's frame to the circleMarker's frame.
-                  Size = circleMarker.Size,    //need to match the CIMVector marker's size to the circleMarker's size.                    
+                  Size = circleMarker.Size,    //need to match the CIMVector marker's size to the circleMarker's size.
                  MarkerPlacement = new CIMMarkerPlacementAlongLineSameSize()
                  {
                      AngleToLine = true,
@@ -224,7 +224,7 @@ Visual Studio:         2026
  Create a mesh symbol that can be applied to a multi-patch feature layer.
  A mesh symbol is a CIMMeshSymbol object.  Define an array of CIMSymbolLayers which contains a CIMMaterialSymbol layer with the specified properties such as Color, etc.
  Assign this array of CIMSymbolLayers to the CIMMeshSymbol.
- ![MeshSymbolOrange](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
+ ![MeshSymbolOrange](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
  
 
 ```csharp
@@ -247,7 +247,7 @@ Visual Studio:         2026
 
 
  Creates Mesh procedural symbol with various textures.
- ![MeshProceduralTexture](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-procedural-texture.png)
+ ![MeshProceduralTexture](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/mesh-procedural-texture.png)
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
  
 
@@ -275,7 +275,7 @@ Visual Studio:         2026
 
 
  Creates a point symbol with custom fill and outline
- ![PointSymbolMarker](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-fill-outline.png)
+ ![PointSymbolMarker](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/point-fill-outline.png)
  
 
 ```csharp
@@ -299,7 +299,7 @@ Visual Studio:         2026
 
 
  Create a point symbol from a character in a font file
- ![PointSymbolFont](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-marker.png)
+ ![PointSymbolFont](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/point-marker.png)
  
 
 ```csharp
@@ -319,7 +319,7 @@ Visual Studio:         2026
 
 
  Create a polygon symbol with a diagonal cross hatch fill. <br/>
- ![PolygonSymbolDiagonalCrossHatch](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-diagonal-crosshatch.png)
+ ![PolygonSymbolDiagonalCrossHatch](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygon-diagonal-crosshatch.png)
  
 
 ```csharp
@@ -364,7 +364,7 @@ var trans = 50.0;//semi transparent
 
 
  Create a polygon symbol using the ConstructHatchFill method . <br/>
- ![PolygonSymbolDiagonalCrossHatch](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructHatchFill.png)
+ ![PolygonSymbolDiagonalCrossHatch](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/ConstructHatchFill.png)
  
 
 ```csharp
@@ -388,7 +388,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Create a polygon symbol with a dash dot fill. <br/>
- ![PolygonSymbolDashDot](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-dash-dot.png)
+ ![PolygonSymbolDashDot](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygon-dash-dot.png)
  
 
 ```csharp
@@ -396,7 +396,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
   var trans = 50.0;//semi transparent
   CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
 
-  //Stroke for the fill            
+  //Stroke for the fill
   var dashDot = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 1.0, SimpleLineStyle.DashDotDot);
   //Mimic cross hatch
   CIMFill[] solidColorHatch =
@@ -428,7 +428,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Create a polygon symbol with a gradient color fill. <br/>
- ![PolygonSymbolGradientColor](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-gradient-color.png)
+ ![PolygonSymbolGradientColor](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygon-gradient-color.png)
  1. Create a solid colored stroke with 50% transparency
  1. Create a fill using gradient colors red through green
  1. Apply both the stroke and fill as a symbol layer array to the new PolygonSymbol
@@ -462,7 +462,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill between two colors passed to the method. <br/>
- ![PolygonSymbolTwoColors](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolTwoColors.png)
+ ![PolygonSymbolTwoColors](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolTwoColors.png)
  
 
 ```csharp
@@ -484,7 +484,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Create a polygon symbol using the ConstructGradientFill method. Constructs a gradient fill using the specified color ramp. <br/>
- ![PolygonSymbolColorRamp](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolColorRamp.png)
+ ![PolygonSymbolColorRamp](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/PolygonSymbolColorRamp.png)
  
 
 ```csharp
@@ -523,7 +523,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a picture fill with the specified parameters.
- ![ConstructPictureFill](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/ConstructPictureFill.png)
+ ![ConstructPictureFill](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/ConstructPictureFill.png)
  
 
 ```csharp
@@ -549,7 +549,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a water fill of specific color, waterbody size and wave strength. This fill can be used on polygon feature classes in a Scene view only.
- ![ConstructWaterFill](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/waterAnimation.gif)
+ ![ConstructWaterFill](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/waterAnimation.gif)
  
 
 ```csharp
@@ -573,7 +573,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a polygon symbol in the specified color representing a pen and ink ripple water fill. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonRipple.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonRipple.png)
+ ![polygonRipple.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygonRipple.png)
  
 
 ```csharp
@@ -591,7 +591,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a polygon symbol in the specified color representing a pen and ink stipple effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonStipple.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonStipple.png)
+ ![polygonStipple.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygonStipple.png)
  
 
 ```csharp
@@ -609,7 +609,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a polygon symbol in the specified color representing a pen and ink cross hatch effect. See https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/please-steal-this-pen-and-ink-style/
- ![polygonPNHatch.png](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygonPNHatch.png)
+ ![polygonPNHatch.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygonPNHatch.png)
  
 
 ```csharp
@@ -627,7 +627,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Create a procedural symbol that can be applied to a polygon building footprint layer
- ![ProceduralSymbol](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-procedural.png)
+ ![ProceduralSymbol](https://ArcGIS.github.io/arcgis-pro-sdk/images/Symbology/polygon-procedural.png)
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
  
 

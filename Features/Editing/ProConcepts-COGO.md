@@ -8,9 +8,9 @@ Language:      C#
 Subject:       COGO
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 ### In this topic
@@ -26,7 +26,7 @@ Visual Studio: 2026
     * [Radius parameter](#radius-parameter)
     * [Radius2 parameter](#radius2-parameter)
 * [Convert direction formats and distance units](#convert-direction-formats-and-distance-units)
-* [Ground to grid corrections](#ground-to-grid-corrections)
+* [Ground-to-grid corrections](#ground-to-grid-corrections)
 * [Create COGO features](#create-cogo-features)
     * [Create a straight line](#create-a-straight-line)
     * [Create a circular arc](#create-a-circular-arc)
@@ -34,7 +34,7 @@ Visual Studio: 2026
     * [Create a spiral curve](#create-a-spiral-curve)
 * [Calculate COGO from geometry](#calculate-cogo-from-geometry)
 * [Traverse](#traverse)
-    * [ArcGIS Pro .Net SDK 3.7 coding pattern for a traverse](#arcgis-pro-net-sdk-37-coding-pattern-for-a-traverse)
+    * [Coding pattern for a traverse](#coding-pattern-for-a-traverse)
         * [Building a list of COGO lines](#building-a-list-of-cogo-lines)
         * [Creating a traverse from COGO lines](#creating-a-traverse-from-cogo-lines)
         * [Closure and adjustment](#closure-and-adjustment)
@@ -43,8 +43,12 @@ Visual Studio: 2026
         * [Deflection angle COGO lines](#deflection-angle-cogo-lines)
         * [Courses and tangency](#courses-and-tangency)
         * [Loading the traverse into the user interface](#loading-the-traverse-into-the-user-interface)
+        * [Obtaining the traverse from the user interface](#obtaining-the-traverse-from-the-user-interface)
+        * [Returning the geometry from a traverse](#returning-the-geometry-from-a-traverse)
         * [Import a traverse file](#import-a-traverse-file)
         * [Export a traverse file](#export-a-traverse-file)
+        * [Extract a traverse from a deed document](#extract-a-traverse-from-a-deed-document)
+		* [Extract a traverse from plain text](#extract-a-traverse-from-plain-text)
     * [ArcGIS Pro .Net SDK 3.6 coding pattern for a traverse](#arcgis-pro-net-sdk-36-coding-pattern-for-a-traverse)
         * [Adjust a loop traverse using compass rule](#adjust-a-loop-traverse-using-compass-rule)
         * [COGO area from attributes](#cogo-area-from-attributes)
@@ -95,7 +99,7 @@ These rules are covered in more detail in the following section.
 
 When a COGO enabled line is added to the map in Pro, the software detects that it is COGO-enabled and assigns specialized properties to the layer that are useful for COGO lines such as symbology, labeling and a pre-configured feature template. These properties are retrieved from a file called `COGO_Lines.lyrx` in the Pro install location: `%ProgramFiles%\ArcGIS\Pro\Resources\LayerTemplates\COGO\en-US`
 
-The following code will COGO-enable the line feature class of a layer selected in the table of contents, and will then remove and re-add the layer to use the COGO layer template properties:
+The following code will COGO-enable the line feature class of a layer selected in the table of contents, and will then remove and re-add the layer so that it uses the COGO layer template properties:
 ```C#
 protected async override void OnClick()
 {
@@ -223,10 +227,10 @@ var dDistance = pLine.Length;
 In this code note that the direction variable’s value is in radians and is represented in the polar cartesian format used by the geometry engine. To learn more about how this value is converted to north azimuth see [Convert direction formats and distance units](#convert-direction-formats-and-distance-units).
 
 ### Distance parameter
-Note in the code above, the straight line distance is the uncorrected value, prior to any unit conversions or ground to grid corrections. For more information about when and how to apply corrections for ground to grid see [Ground to grid corrections](#ground-to-grid-corrections).
+Note in the code above, the straight line distance is the uncorrected value, prior to any unit conversions or ground-to-grid corrections. For more information about when and how to apply corrections for ground-to-grid see [Ground-to-grid corrections](#ground-to-grid-corrections).
 
 ### Arclength parameter
-Circular arcs and spirals use an arclength value as one of the parameters to define their shapes. The arclength is always greater than the chord length. Like the other length parameters (radius and distance) the scale factor portion of the ground to grid correction needs to be taken into account when creating tools that read or write the geometry and COGO attributes for COGO lines. For more information about when and how to apply corrections for ground to grid see [Ground to grid corrections](#ground-to-grid-corrections).
+Circular arcs and spirals use an arclength value as one of the parameters to define their shapes. The arclength is always greater than the chord length. Like the other length parameters (radius and distance) the scale factor portion of the ground-to-grid correction needs to be taken into account when creating tools that read or write the geometry and COGO attributes for COGO lines. For more information about when and how to apply corrections for ground-to-grid see [Ground-to-grid corrections](#ground-to-grid-corrections).
 
 ### Radius parameter
 Circular arcs and spirals are defined as turning to the left (counter-clockwise) or turning to the right (clockwise). For defining a circular arc that is proceeding counter-clockwise, the value stored in the `Radius` field must be negative, and conversely circular arcs to the right must store positive radius values.
@@ -238,7 +242,7 @@ var MyCircularArcRadiusAttribute = ArcGeometry.IsCounterClockwise ?
                 - ArcGeometry.SemiMajorAxis : Math.Abs(ArcGeometry.SemiMajorAxis); //radius
 ```
 
-Note that all length parameters: arclength, radius, distance, and radius2, are affected by the scale factor used in ground to grid corrections. This needs to be accounted for when creating tools that read or write the geometry and COGO attributes for COGO lines. For more information about when and how to apply corrections for ground to grid see [Ground to grid corrections](#ground-to-grid-corrections).
+Note that all length parameters: arclength, radius, distance, and radius2, are affected by the scale factor used in ground-to-grid corrections. This needs to be accounted for when creating tools that read or write the geometry and COGO attributes for COGO lines. For more information about when and how to apply corrections for ground-to-grid see [Ground-to-grid corrections](#ground-to-grid-corrections).
 
 ### Radius2 parameter
 The second radius parameter is used exclusively for clothoid spirals. It is used in combination with the first radius value and arclength to define the mathematical shape of the spiral.
@@ -349,22 +353,22 @@ if (targetSR.IsProjected)
 var storeDist = mySourceDistance * sourceMPU / targetMPU;
 ```
 
-## Ground to grid corrections
+## Ground-to-grid corrections
 
 Many land records documents define a two-dimensional planar coordinate system representing a relatively small area of land such as a subdivision for multiple parcels, or a deed for an individual parcel. These localized “ground” coordinate systems minimize the distortion that would otherwise result from projecting data into the “grid” coordinate systems that are designed to model much larger areas.
 
 These ground coordinate systems have the practical advantage of making each land record document independent of any particular projection so that the directions and distances can stand independent of grid coordinates. In fact many land records do not document coordinates at all, while others may provide grid coordinates and reference a projection but will still record distance and direction values in a ground system.
 
-In cases where coordinates are documented, they will usually also include ground to grid correction information that is specific to the coordinate system. For example, a subdivision may include wording such as in the following notes: 
+In cases where coordinates are documented, they will usually also include ground-to-grid correction information that is specific to the coordinate system. For example, a subdivision may include wording such as in the following notes: 
 1.	“The coordinates shown hereon are Texas South Central Zone No.4204 State Plane Grid Coordinates (NAD83) and may be brought to surface by dividing by the combined scale factor of 0.999880014.”
 2.	“All bearings are based on the Texas Coordinate System, South Central Zone (4204).”
 
 In note 1 the term “surface” refers to the ground coordinate system. The 0,0 origin of the Texas Coordinate System should be used as the fixed anchor point when scaling the coordinates. For this example, the resulting surface (ground) coordinates would be offset to the northeast of the coordinates in the projected grid system, and the resulting lengths between these surface coordinates would model horizontal ground distances. If a different projection were used, then the scale factor would also need to be changed to achieve the same horizontal ground distances.
 The second note indicates that the bearings have no angular offset, and so in this case there is no angle offset correction required for directions.
 
-For more information about ground to grid corrections, including what is meant by the “combined” factor, see the help topic [Ground to grid correction](https://doc.esri.com/en/arcgis-pro/latest/help/editing/introduction-to-ground-to-grid.html).
+For more information about ground-to-grid corrections, including what is meant by the “combined” factor, see the help topic [Ground-to-grid correction](https://doc.esri.com/en/arcgis-pro/latest/help/editing/introduction-to-ground-to-grid.html).
 
-In ArcGIS Pro the ground to grid corrections are stored on a per-map basis; each map has its own corrections. You get the map’s ground to grid correction object from its `CIM` definition. In the following code, the active map view is used to get the map’s ground to grid correction object:
+In ArcGIS Pro ground-to-grid corrections are stored on a per-map basis; each map has its own corrections. You get the map’s ground-to-grid correction object from its `CIM` definition. In the following code, the active map view is used to get the map’s ground-to-grid correction object:
 ```C#
 //Get the active map view.
 var mapView = MapView.Active;
@@ -381,87 +385,88 @@ if (cimG2G == null)
   cimG2G = new CIMGroundToGridCorrection();
 ```
 
-The primary properties of the ground to grid correction are the distance factor and the direction offset. These properties may be turned on or off individually, and the whole correction object may also be activated or deactivated for each map.
-In ArcGIS Pro the ground to grid corrections can be accessed in the user interface from the Edit ribbon, and also from the status bar located at the bottom of the active map.
+The primary properties of the ground-to-grid correction are the distance factor and the direction offset. These properties may be turned on or off individually, and the whole correction object may also be activated or deactivated for each map.
+In ArcGIS Pro the ground-to-grid corrections can be accessed in the user interface from the Edit ribbon, and also from the status bar located at the bottom of the active map.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground to grid corrections")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground-to-grid corrections")
 
-For more about using this correction in the user interface see [Set ground to grid correction](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/setgroundtogridcorrection.html).
+For more about using this correction in the user interface see [Set ground-to-grid correction](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/setgroundtogridcorrection.html).
 
-Reading the ground to grid properties is done through extension methods on the `GroundToGridCorrection` object. These methods automatically check if the ground to grid is active and turned on for the map, and also tests for the state of the individual corrections currently set by the user. 
+Reading the ground-to-grid properties is done through extension methods on the `GroundToGridCorrection` object. These methods automatically check if the ground-to-grid is active and turned on for the map, and also tests for the state of the individual corrections currently set by the user. 
 
 If any of these are not active or turned off then the distance factor is returned with a factor of `1.0000`, and similarly the direction offset correction will return a value of `0.000` if it is not active. This makes the use of these extension methods easy in the API since you don’t need to check the different combinations of properties.
 
 Note that the direction offset correction is always stored in decimal degrees. In the code below it is converted to radians for use in the geometry engine functions:
 
 ```C#
-//These extension methods automatically check if ground to grid is active.
+//These extension methods automatically check if ground-to-grid is active.
 double dScaleFactor = cimG2G.GetConstantScaleFactor();
 double dDirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180.0;
 ```
 
-The API for setting ground to grid does not need extension methods. You set the properties directly as shown in the code below:
+The API for setting ground-to-grid does not need extension methods. You set the properties directly as shown in the code below:
 ```C#
 cimG2G.UseScale = true; //turn on Distance Factor
 cimG2G.ScaleType = GroundToGridScaleType.ConstantFactor; //turn on Constant Scale
 cimG2G.ConstantScaleFactor = 0.999880014;
 await mapView.Map.SetGroundToGridCorrection(cimG2G);
 ```
-The preceding code turns on the constant scale factor and assigns a value. The newly updated ground to grid object must be stored on the Map using the `SetGroundToGridCorrection` method.
+The preceding code turns on the constant scale factor and assigns a value. The newly updated ground-to-grid object must be stored on the Map using the `SetGroundToGridCorrection` method.
 
 ## Create COGO features
-In standard COGO workflows, line features are created from the directions and distances provided by the user who reads them off the land record document. The API pattern for creating these features is to take the provided values, apply the appropriate unit and ground to grid conversions to create the line geometry, and then to store the incoming COGO values, uncorrected, in the COGO attribute fields. The following sections detail these steps for three of the COGO line types.
+In standard COGO workflows, line features are created from the directions and distances provided by the user who reads them off the land record document. The API pattern for creating these features is to take the provided values, apply the appropriate unit and ground-to-grid conversions to create the line geometry, and then to store the incoming COGO values, uncorrected, in the COGO attribute fields. The following sections detail these steps for three of the COGO line types.
 
 ### Create a straight line
-The most commonly used COGO feature is the single segment two point line. The following code applies the information from the preceding topics to create a straight line COGO feature. Unit conversions and ground to grid corrections are included.
+The most commonly used COGO feature is the single segment two point line. The following code applies the information from the preceding topics to create a straight line COGO feature. Unit conversions and ground-to-grid corrections are included. The example creates a straight line with a bearing of `N10°E` and a distance of `100 international feet` by constructing a polyline geometry and creating the feature using the `Create` method on the `EditOperation` class.
 
 ```C#
 protected async override void OnClick()
 {
-  await QueuedTask.Run( () =>
+  await QueuedTask.Run(() =>
   {
-    var featLyr = MapView.Active.GetSelectedLayers().FirstOrDefault() as FeatureLayer;
+    //Example scenario. Make a straight line that has N10°E bearing, and 100 international feet.
+    //=====================================================
+    //User Entry Values
+    //=====================================================
+    string QuadrantBearingDirection = "n10-00-0e";
+    double dDistance = 100.0; //in International feet, 99.9998 in us feet
+    double targetMetersPerUnit = 1.0;
+
+    #region get COGO enabled feature line layer
+    //ensure selected layers have valid sources
+    var lyrBrokenSrcLayers = MapView.Active?.GetSelectedLayers()?.
+      Where(l => l.ConnectionStatus == ConnectionStatus.Broken).FirstOrDefault();
+    if (lyrBrokenSrcLayers != null)
+    {
+      MessageBox.Show("Selected layer has a broken source.");
+      return;
+    }
+
+    var featLyr = MapView.Active?.GetSelectedLayers()?.OfType<FeatureLayer>()?.
+      Where(l => l.GetFeatureClass().GetDefinition().IsCOGOEnabled()).FirstOrDefault();
     if (featLyr == null)
     {
       MessageBox.Show("Please select a COGO line layer in the table of contents.");
       return;
     }
+    #endregion
 
+    #region  do unit conversions
     var LineFC = featLyr.GetFeatureClass();
-
     var fcDefinition = LineFC.GetDefinition();
-    if (fcDefinition.GetShapeType() != GeometryType.Polyline)
-    {
-      MessageBox.Show("Please select a COGO line layer in the table of contents.");
-      return;
-    }
-    bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
-    if (!bIsCOGOEnabled)
-    {
-      MessageBox.Show("This line layer is not COGO Enabled.");
-      return;
-    }
-    //Example scenario. Make a straight line that has N10°E bearing, and 100 feet.
-    //=====================================================
-    //User Entry Values
-    //=====================================================
-    string QuadrantBearingDirection = "n10-00-0e";
-    double dDistance = 100.0; //in International feet
-    //=====================================================
-
-    double dMetersPerUnit = 1.0;
-    if (fcDefinition.GetSpatialReference().IsProjected)
-      dMetersPerUnit = fcDefinition.GetSpatialReference().Unit.ConversionFactor;
+    var spatialReference = fcDefinition.GetSpatialReference();
+    if (spatialReference.IsProjected)
+      targetMetersPerUnit = spatialReference.Unit.ConversionFactor;
 
     //we know the incoming value is in feet, but since we don’t know what the user’s target linear
     //unit is, we first convert to metric and then use the metric converter to get the value for 
     //the target linear unit
-    dDistance *= 0.3048; //first convert to metric 
-                          //dDistance is now in meters, so divide by meters per unit
-                          //to get the base distance to be stored in the Distance field
-    dDistance /= dMetersPerUnit;
+    double sourceMetersPerUnit = 0.3048; //international foot
+    dDistance = dDistance * sourceMetersPerUnit / targetMetersPerUnit;
+    double dDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingDirection);
+    #endregion
 
-    #region get the ground to grid corrections
+    #region get and apply the ground-to-grid corrections
     //Get the active map view.
     var mapView = MapView.Active;
     if (mapView?.Map == null)
@@ -471,49 +476,41 @@ protected async override void OnClick()
     if (cimDefinition == null) return;
     var cimG2G = cimDefinition.GroundToGridCorrection;
 
-    //These extension methods automatically check if ground to grid is active, etc.
+    //These extension methods automatically check if ground-to-grid is active, etc.
     double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
     double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180.0;
     //this property is in decimal degrees. Converted to radians for use in line creation
-    #endregion
 
-    double dDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingDirection);
-    //using DirectionUnitFormatConversion class
-
-    //Now apply the ground to grid corrections
+    //Now apply the ground-to-grid corrections
     double dGridDistance = dDistance * dG2G_ScaleFactor;
     double dGridDirection = dDirection + dG2G_DirectionOffsetCorrection;
+
+    #endregion
+
     //using the center of the map as a starting point
     var lineStartPoint = MapView.Active.Extent.Center.Coordinate2D;
     if (lineStartPoint.IsEmpty)
       return;
-    
+
     //vector constructor uses NorthAzimuth radians
     double vecDirn = PolarRadiansToNorthAzimuthRadians(dGridDirection);
-
-    Coordinate3D pVec1 = new Coordinate3D(lineStartPoint.X, lineStartPoint.Y, 0.0);
-    Coordinate3D pVec2 = new Coordinate3D();
+    Coordinate3D pVec1 = new(lineStartPoint.X, lineStartPoint.Y, 0.0);
+    Coordinate3D pVec2 = new();
     pVec2.SetPolarComponents(vecDirn, 0.0, dGridDistance);
-    Coordinate2D coord2 = new Coordinate2D(pVec1.AddCoordinate3D(pVec2));
+    Coordinate2D coord2 = new(pVec1.AddCoordinate3D(pVec2));
     var pLine = LineBuilderEx.CreateLineSegment(lineStartPoint, coord2);
 
     //Create the line geometry
     var newPolyline = PolylineBuilderEx.CreatePolyline(pLine);
-
-    Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
-    MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
-
-    //check to make sure line is COGO enabled
-    if (fcDefinition.IsCOGOEnabled())
+    Dictionary<string, object> MyAttributes = new()
     {
-      //storing the entered direction in northazimuth decimal degrees
-      MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dDirection));
-      MyAttributes.Add("Distance", dDistance);
-    }
-
+      { fcDefinition.GetShapeField(), newPolyline },
+      { "Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dDirection) },
+      { "Distance", dDistance }
+    };
     var op = new EditOperation
     {
-      Name = "Construct Line",
+      Name = "Create Line",
       SelectNewFeatures = true
     };
     op.Create(featLyr, MyAttributes);
@@ -525,14 +522,13 @@ private static double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRad
   var AngConv = DirectionUnitFormatConversion.Instance;
   var ConvDef = new ConversionDefinitionEx()
   {
-      DirectionTypeIn = ArcGIS.Core.CIM.DirectionType.Polar,
-      DirectionUnitsIn = ArcGIS.Core.CIM.DirectionUnits.Radians,
-      DirectionTypeOut = ArcGIS.Core.CIM.DirectionType.NorthAzimuth,
-      DirectionUnitsOut = ArcGIS.Core.CIM.DirectionUnits.DecimalDegrees
+    DirectionTypeIn = ArcGIS.Core.CIM.DirectionType.Polar,
+    DirectionUnitsIn = ArcGIS.Core.CIM.DirectionUnits.Radians,
+    DirectionTypeOut = ArcGIS.Core.CIM.DirectionType.NorthAzimuth,
+    DirectionUnitsOut = ArcGIS.Core.CIM.DirectionUnits.DecimalDegrees
   };
   return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
 }
-
 private double PolarRadiansToNorthAzimuthRadians(double InPolarRadians)
 {
   var AngConv = DirectionUnitFormatConversion.Instance;
@@ -545,7 +541,6 @@ private double PolarRadiansToNorthAzimuthRadians(double InPolarRadians)
   };
   return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
 }
-
 private static double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
 {
   var AngConv = DirectionUnitFormatConversion.Instance;
@@ -560,6 +555,104 @@ private static double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
 }
 ```
 
+Starting with ArcGIS Pro .Net SDK 3.7, a straight line COGO feature can also be created through the `Traverse` class. Although this next example creates only one line feature, the same pattern extends to more advanced workflows involving multiple courses, closure calculations, traverse adjustments, area computation, and parcel construction. The `Traverse` class is introduced here and discussed in detail later in the [Traverse](#traverse) section.
+The following example creates the same straight line as the code above, this time by constructing a traverse containing a single `COGOLine` course, assigning a start point, and creating the feature using `EditOperation.CreateTraverse`.
+
+```C#
+await QueuedTask.Run(async () =>
+{
+  //Example scenario. Make a straight line that has N10°E bearing, and 100 international feet.
+  //=====================================================
+  //User Entry Values
+  //=====================================================
+  string QuadrantBearingDirection = "n10-00-0e";
+  double dDistance = 100.0; //in International feet, 99.9998 in us feet
+  double targetMetersPerUnit = 1.0;
+
+  #region get COGO enabled feature line layer
+  //ensure selected layers have valid sources
+  var lyrBrokenSrcLayers = MapView.Active?.GetSelectedLayers()?.
+    Where(l=>l.ConnectionStatus==ConnectionStatus.Broken).FirstOrDefault();
+  if(lyrBrokenSrcLayers != null)
+  {
+    MessageBox.Show("Selected layer has a broken source.");
+    return;
+  }
+
+  var featLyr = MapView.Active?.GetSelectedLayers()?.OfType<FeatureLayer>()?.
+    Where(l => l.GetFeatureClass().GetDefinition().IsCOGOEnabled()).FirstOrDefault();
+  if (featLyr == null)
+  {
+    MessageBox.Show("Please select a COGO line layer in the table of contents.");
+    return;
+  }
+  #endregion
+
+  #region  do unit conversions
+  var LineFC = featLyr.GetFeatureClass();
+  var fcDefinition = LineFC.GetDefinition();
+  var spatialReference = fcDefinition.GetSpatialReference();
+  if (spatialReference.IsProjected)
+    targetMetersPerUnit = spatialReference.Unit.ConversionFactor;
+
+  //we know the incoming value is in feet, but since we don’t know what the user’s target linear
+  //unit is, we first convert to metric and then use the metric converter to get the value for 
+  //the target linear unit
+  double sourceMetersPerUnit = 0.3048; //international foot
+  dDistance = dDistance * sourceMetersPerUnit / targetMetersPerUnit;
+  var dDirectionNAz =
+    ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg(QuadrantBearingDirection);
+  #endregion
+
+  //Get the active map view.
+  var mapView = MapView.Active;
+  if (mapView?.Map == null)
+    return;
+
+  List<COGOLine> lstCOGOConnectionLines = new();
+  var cogoLine = COGOLineBuilder.CreateCOGOStraightLine(dDirectionNAz, dDistance);
+  lstCOGOConnectionLines.Add(cogoLine);
+
+  var travConnectionLines = new Traverse(spatialReference);
+  await travConnectionLines.AddCoursesAsync(lstCOGOConnectionLines);
+
+  //using the center of the map as a starting point
+  var lineStartPoint = MapView.Active.Extent.Center;
+  if (lineStartPoint.IsEmpty)
+    return;
+
+  travConnectionLines.StartPoint = lineStartPoint;
+  var isValid = travConnectionLines.IsValid();
+  if (!isValid)
+    return;
+
+  var g2gCorrection = MapView.Active?.Map?.GetDefinition()?.GroundToGridCorrection;
+
+  travConnectionLines.UseGroundToGridCorrections = true;
+  if (g2gCorrection != null)
+    travConnectionLines.GroundToGridCorrection = g2gCorrection;
+  else
+    travConnectionLines.UseGroundToGridCorrections = false;
+
+  var templateConnectionLines = featLyr.GetTemplates().FirstOrDefault();
+  {
+    var editOper = new EditOperation
+    {
+      Name = "Create Line",
+      SelectNewFeatures = true
+    };
+
+    if (editOper.CanCreateTraverse(travConnectionLines, templateConnectionLines))
+    {
+      await editOper.CreateTraverse(travConnectionLines, templateConnectionLines);
+
+      if (!editOper.IsEmpty)
+        editOper.Execute();
+    }
+  }
+});
+```
+
 ### Create a circular arc
 Circular arcs can be created via the API using the `EllipticArcSegment` class and the `EllipticArcBuilderEx`. This seems strange at first, but since a circular arc is a special form of an elliptical arc the `EllipticArcBuilderEx` has overloads specifically for creating circular arcs. In the following code we're using a chord length, a chord bearing, a radius and counterclockwise curve (to the left) to create the circular arc.
 
@@ -568,29 +661,8 @@ protected async override void OnClick()
 {
   await QueuedTask.Run(() =>
   {
-    var featLyr = MapView.Active.GetSelectedLayers().FirstOrDefault() as FeatureLayer;
-    if (featLyr == null)
-    {
-      MessageBox.Show("Please select a COGO line layer in the table of contents.");
-      return;
-    }
-
-    var LineFC = featLyr.GetFeatureClass();
-
-    var fcDefinition = LineFC.GetDefinition();
-    if (fcDefinition.GetShapeType() != GeometryType.Polyline)
-    {
-      MessageBox.Show("Please select a COGO line layer in the table of contents.");
-      return;
-    }
-    bool bIsCOGOEnabled = fcDefinition.IsCOGOEnabled();
-    if (!bIsCOGOEnabled)
-    {
-      MessageBox.Show("This line layer is not COGO Enabled.");
-      return;
-    }
-
-    //Example scenario. Make a circular arc that has 30 meter radius and 30 meter chord, N10°E chord bearing
+    //Example scenario. Make a circular arc that has 30 meter radius and
+    //30 meter chord, N10°E chord bearing
     //=====================================================
     //User Entry Values
     //=====================================================
@@ -598,26 +670,46 @@ protected async override void OnClick()
     double dChord = 30.0; //in meters
     string QuadrantBearingChord = "n10-00-0e";
     bool curveLeft = true; //curve turning towards the left when traveling from start point towards end point.
-    //=====================================================
+    double targetMetersPerUnit = 1.0;
 
-    double dMetersPerUnit = 1.0;
-    var spatRef = fcDefinition.GetSpatialReference();
-    if (spatRef.IsProjected)
-      dMetersPerUnit = spatRef.Unit.ConversionFactor;
+    #region get COGO enabled feature line layer
+    //ensure selected layers have valid sources
+    var lyrBrokenSrcLayers = MapView.Active?.GetSelectedLayers()?.
+      Where(l => l.ConnectionStatus == ConnectionStatus.Broken).FirstOrDefault();
+    if (lyrBrokenSrcLayers != null)
+    {
+      MessageBox.Show("Selected layer has a broken source.");
+      return;
+    }
 
-    //We know the incoming length values are already metric, but we don’t know 
-    //what the user’s target linear unit is.
-    //We can use the metric converter to get the value for the target linear unit
+    var featLyr = MapView.Active?.GetSelectedLayers()?.OfType<FeatureLayer>()?.
+      Where(l => l.GetFeatureClass().GetDefinition().IsCOGOEnabled()).FirstOrDefault();
+    if (featLyr == null)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+    #endregion
+
+    #region  do unit conversions
+    var LineFC = featLyr.GetFeatureClass();
+    var fcDefinition = LineFC.GetDefinition();
+    var spatialReference = fcDefinition.GetSpatialReference();
+    if (spatialReference.IsProjected)
+      targetMetersPerUnit = spatialReference.Unit.ConversionFactor;
+
+    //we know the incoming value is in feet, but since we don’t know what the user’s target linear
+    //unit is, we first convert to metric and then use the metric converter to get the value for 
+    //the target linear unit
+    double sourceMetersPerUnit = 1.00; //meters
+    dRadius = dRadius * sourceMetersPerUnit / targetMetersPerUnit;
+    dChord = dChord * sourceMetersPerUnit / targetMetersPerUnit;
     //These values are the "ground" Radius and Chord values
-
-    dRadius /= dMetersPerUnit;  //30 meters divided by meters per unit
-    dChord /= dMetersPerUnit;
-
     double dChordDirection = QuadrantBearingDMSToPolarRadians(QuadrantBearingChord);
-
     ArcOrientation CCW = curveLeft ? ArcOrientation.ArcCounterClockwise : ArcOrientation.ArcClockwise;
+    #endregion
 
-    #region get the ground to grid corrections
+    #region get and apply the ground-to-grid corrections
     //Get the active map view.
     var mapView = MapView.Active;
     if (mapView?.Map == null)
@@ -627,12 +719,10 @@ protected async override void OnClick()
     if (cimDefinition == null) return;
     var cimG2G = cimDefinition.GroundToGridCorrection;
 
-    //These extension methods automatically check if ground to grid is active, etc.
+    //These extension methods automatically check if ground-to-grid is active, etc.
     double dG2G_ScaleFactor = cimG2G.GetConstantScaleFactor();
     double dG2G_DirectionOffsetCorrection = cimG2G.GetDirectionOffset() * Math.PI / 180.0;
     //this property is in decimal degrees. Converted to radians for use in circular arc creation
-
-    #endregion
 
     double dGridRadius = dRadius * dG2G_ScaleFactor;
     double dGridChord = dChord * dG2G_ScaleFactor;
@@ -640,6 +730,7 @@ protected async override void OnClick()
     var circArcStartPoint = MapView.Active.Extent.Center;
     if (circArcStartPoint == null)
       return;
+    #endregion
 
     //Create the circular arc geometry
     EllipticArcSegment pCircArc = null;
@@ -651,28 +742,21 @@ protected async override void OnClick()
     }
     catch
     {
-      System.Windows.MessageBox.Show("Circular arc parameters not valid.", "Construct Circular Arc");
+      MessageBox.Show("Circular arc parameters not valid.", "Construct Circular Arc");
       return;
     }
 
     var newPolyline = PolylineBuilderEx.CreatePolyline(pCircArc);
-
-    Dictionary<string, object> MyAttributes = new Dictionary<string, object>();
-    MyAttributes.Add(fcDefinition.GetShapeField(), newPolyline);
-
-    //check to make sure line is COGO enabled
-    if (fcDefinition.IsCOGOEnabled())
+    if (curveLeft)
+    dRadius = -dRadius; //when curving to the left store negative radius.
+    Dictionary<string, object> MyAttributes = new()
     {
-      //storing the entered direction in north azimuth decimal degrees
-      MyAttributes.Add("Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dChordDirection));
-
-      if (curveLeft)
-        dRadius = -dRadius; //when curving to the left store negative radius.
-
-      MyAttributes.Add("Radius", dRadius);
+      { fcDefinition.GetShapeField(), newPolyline },
+      { "Direction", PolarRadiansToNorthAzimuthDecimalDegrees(dChordDirection) },
+      { "Radius", dRadius },
+      {"Arclength", pCircArc.Length / dG2G_ScaleFactor }
       //the arclength on the geometry is grid, so convert to ground
-      MyAttributes.Add("Arclength", pCircArc.Length / dG2G_ScaleFactor);
-    }
+    };
 
     var op = new EditOperation
     {
@@ -688,10 +772,10 @@ private static double PolarRadiansToNorthAzimuthDecimalDegrees(double InPolarRad
   var AngConv = DirectionUnitFormatConversion.Instance;
   var ConvDef = new ConversionDefinitionEx()
   {
-      DirectionTypeIn = ArcGIS.Core.CIM.DirectionType.Polar,
-      DirectionUnitsIn = ArcGIS.Core.CIM.DirectionUnits.Radians,
-      DirectionTypeOut = ArcGIS.Core.CIM.DirectionType.NorthAzimuth,
-      DirectionUnitsOut = ArcGIS.Core.CIM.DirectionUnits.DecimalDegrees
+    DirectionTypeIn = ArcGIS.Core.CIM.DirectionType.Polar,
+    DirectionUnitsIn = ArcGIS.Core.CIM.DirectionUnits.Radians,
+    DirectionTypeOut = ArcGIS.Core.CIM.DirectionType.NorthAzimuth,
+    DirectionUnitsOut = ArcGIS.Core.CIM.DirectionUnits.DecimalDegrees
   };
   return AngConv.ConvertToDouble(InPolarRadians, ConvDef);
 }
@@ -754,6 +838,124 @@ if (CCW == esriArcOrientation.esriArcCounterClockwise)
 else
   dChordDirection = dRadialDirection + Math.PI / 2.0 - dHalfDelta;
 MinorOrMajor MinMaj = dHalfDelta > Math.PI / 2.0 ? MinorOrMajor.Major : MinorOrMajor.Minor;
+```
+
+As discussed in the previous section on creating a straight line features, starting with ArcGIS Pro .Net SDK 3.7, a circular arc COGO feature can also be created through the `Traverse` class, discussed in detail later in the [Traverse](#traverse) section. The following example creates the same circular arc as the code above, this time by constructing a traverse containing a single circular arc course, assigning a start point, and creating the feature using `EditOperation.CreateTraverse`.
+
+```C#
+protected async override void OnClick()
+{
+  await QueuedTask.Run( async() =>
+  {
+    //Example scenario. Make a circular arc that has 30 meter radius and
+    //30 meter chord, N10°E chord bearing
+    //=====================================================
+    //User Entry Values
+    //=====================================================
+    double dRadius = 30.0;  //in meters
+    double dChord = 30.0; //in meters
+    string QuadrantBearingChord = "n10-00-0e";
+    bool curveLeft = true; //curve turning towards the left when traveling from start point towards end point.
+    double targetMetersPerUnit = 1.0;
+
+    #region get COGO enabled feature line layer
+    //ensure selected layers have valid sources
+    var lyrBrokenSrcLayers = MapView.Active?.GetSelectedLayers()?.
+      Where(l => l.ConnectionStatus == ConnectionStatus.Broken).FirstOrDefault();
+    if (lyrBrokenSrcLayers != null)
+    {
+      MessageBox.Show("Selected layer has a broken source.");
+      return;
+    }
+
+    var featLyr = MapView.Active?.GetSelectedLayers()?.OfType<FeatureLayer>()?.
+      Where(l => l.GetFeatureClass().GetDefinition().IsCOGOEnabled()).FirstOrDefault();
+    if (featLyr == null)
+    {
+      MessageBox.Show("Please select a COGO line layer in the table of contents.");
+      return;
+    }
+    #endregion
+
+    #region  do unit conversions
+    var LineFC = featLyr.GetFeatureClass();
+    var fcDefinition = LineFC.GetDefinition();
+    var spatialReference = fcDefinition.GetSpatialReference();
+    if (spatialReference.IsProjected)
+      targetMetersPerUnit = spatialReference.Unit.ConversionFactor;
+
+    //we know the incoming value is in feet, but since we don’t know what the user’s target linear
+    //unit is, we first convert to metric and then use the metric converter to get the value for 
+    //the target linear unit
+    double sourceMetersPerUnit = 1.00; //meters
+    dRadius = dRadius * sourceMetersPerUnit / targetMetersPerUnit;
+    dChord = dChord * sourceMetersPerUnit / targetMetersPerUnit;
+    //These values are the "ground" Radius and Chord values
+    double dChordDirection =
+      ParcelUtilities.Instance.ConvertQuadrantBearingDMSToNorthAzimuthDecDeg(QuadrantBearingChord);
+    ArcOrientation CCW = curveLeft ? ArcOrientation.ArcCounterClockwise : ArcOrientation.ArcClockwise;
+    if (curveLeft)
+      dRadius = -dRadius; //when curving to the left store negative radius.
+    #endregion
+
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView?.Map == null)
+      return;
+
+    var circArcStartPoint = MapView.Active.Extent.Center;
+    if (circArcStartPoint == null)
+      return;
+
+    List<COGOLine> lstCOGOLines = new();
+    var circularArcDef = new CircularArcDefinition
+    {
+      Radius = dRadius,
+      ChordLength = dChord,
+      ChordDirection = dChordDirection
+    };
+    var circArcLine = COGOLineBuilder.CreateCOGOCircularArc(circularArcDef);
+
+    lstCOGOLines.Add(circArcLine);
+
+    var travLines = new Traverse(spatialReference);
+    await travLines.AddCoursesAsync(lstCOGOLines);
+
+    //using the center of the map as a starting point
+    var lineStartPoint = MapView.Active.Extent.Center;
+    if (lineStartPoint.IsEmpty)
+      return;
+
+    travLines.StartPoint = lineStartPoint;
+    var isValid = travLines.IsValid();
+    if (!isValid)
+      return;
+
+    var g2gCorrection = MapView.Active?.Map?.GetDefinition()?.GroundToGridCorrection;
+
+    travLines.UseGroundToGridCorrections = true;
+    if (g2gCorrection != null)
+      travLines.GroundToGridCorrection = g2gCorrection;
+    else
+      travLines.UseGroundToGridCorrections = false;
+
+    var templateCOGOLines = featLyr.GetTemplates().FirstOrDefault();
+
+    var editOper = new EditOperation
+    {
+      Name = "Construct Circular Arc",
+      SelectNewFeatures = true
+    };
+
+    if (editOper.CanCreateTraverse(travLines, templateCOGOLines))
+    {
+      await editOper.CreateTraverse(travLines, templateCOGOLines);
+
+      if (!editOper.IsEmpty)
+        editOper.Execute();
+    }
+  });
+}
 ```
 
 ### Circular arc parameter calculation functions
@@ -944,7 +1146,7 @@ internal class UpdateCOGO : Button
         return;
       }
 
-      //collect ground to grid correction values
+      //collect ground-to-grid correction values
       var mapView = MapView.Active;
       if (mapView?.Map == null)
         return;
@@ -1036,7 +1238,7 @@ internal class UpdateCOGO : Button
       //check if the last segment is a circular arc
       var pCircArcLast = LastSeg as EllipticArcSegment;
       if (pCircArcLast == null)
-        return true; //we already know there is no circluar arc COGO
+        return true; //we already know there is no circular arc COGO
                       //Keep a copy of the center point
       var LastCenterPoint = pCircArcLast.CenterPoint;
       COGODirectionDistanceRadiusArcLength[2] = pCircArcLast.IsCounterClockwise ?
@@ -1109,7 +1311,7 @@ The following example parcel and traverse will be used for both sections:
 
 <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
 
-### ArcGIS Pro .Net SDK 3.7 coding pattern for a traverse
+### Coding pattern for a traverse
 Each of the lines in the traverse are represented as `COGOLine` objects, and these are added to a `List<COGOLine>` in an ordered sequence.
 
 #### Building a list of COGO lines
@@ -1185,7 +1387,7 @@ else
     s += name + " calc> not able to calc arc length." + Environment.NewLine;
 ```
 
-The `COGOLine` objects can stand alone, but become promoted to a `Course` object when the list is added to a new `Traverse`. The course has extended context in relation to its immediate predecessor as required for defining tangency. See the section on [Courses and tangency](#courses-and-tangency) for more information.
+The `COGOLine` objects can stand alone, but are promoted to `Course` objects when the list is added to a `Traverse`. The course has extended context in relation to its immediate predecessor as required for defining tangency. See the section on [Courses and tangency](#courses-and-tangency) for more information.
 
 #### Creating a traverse from COGO lines
 With all COGO lines added to the list, a traverse can be created. A spatial reference is assigned to the traverse to define the linear unit. A projected coordinate system is recommended, and usually the spatial reference of the active map should be used:
@@ -1243,7 +1445,7 @@ This requires the traverse to be given a starting point coordinate.
 var startPoint = MapPointBuilderEx.CreateMapPoint(7500500.0, 445900.0, spatialReference);
 travParcel.StartPoint = startPoint;
 ```
-The geometry of the features created is affected by the ground to grid correction. This correction is also assigned to the traverse and in the following code the active map's ground to grid correction is used.
+The geometry of the features created is affected by the ground-to-grid correction. This correction is also assigned to the traverse and in the following code the active map's ground-to-grid correction is used.
 
 ```C#
 var g2gCorrection = map?.GetDefinition()?.GroundToGridCorrection;
@@ -1307,7 +1509,7 @@ if (!editOper.IsEmpty)
   editOper.Execute();
 ```
 
-`CreateTraverse` can be used with feature templates that create both polyline features and polygon features. If the line features created are in a COGO-enabled feature class, then they automatically get their COGO attributes stored. Additionally, other attribute fields can be populated as part of the same edit operation. For example, we can store the ground to grid correction for every line on fields called `Rotation`, and `Scale`. Fields with these names pre-exist on the feature classes controlled by the parcel fabric. To do this the following code can be used.
+`CreateTraverse` can be used with feature templates that create both polyline features and polygon features. If the line features created are in a COGO-enabled feature class, then they automatically get their COGO attributes stored. Additionally, other attribute fields can be populated as part of the same edit operation. For example, we can store the ground-to-grid correction for every line on fields called `Rotation`, and `Scale`. Fields with these names pre-exist on the feature classes controlled by the parcel fabric. To do this the following code can be used.
 
 ```C#
 var dirOffset = g2gCorrection.GetDirectionOffset();
@@ -1383,6 +1585,32 @@ if (editOper.CanCreateTraverse(travParcel, templateLotLines))
 }
 ```
 
+As an alternative to creating features, you may wish to display the traverse geometries as graphics on a map. Use the `GetCourseGeometries` method to obtain the set of polylines that define the courses and the `GetPolygonGeometry` method to obtain the traverse polygon. Here's a snippet showing how these geometries can be added to the overlay. For another example of using these methods see [Returning the geometry from a traverse](#returning-the-geometry-from-a-traverse).
+
+```C#
+  // get the polyline and polygon geometries
+  IReadOnlyList<ArcGIS.Core.Geometry.Polyline> polyLines = travParcel.GetCourseGeometries();
+  ArcGIS.Core.Geometry.Polygon polygon = travParcel.GetPolygonGeometry();
+
+  // build some symbols to add the geometries to the overlay
+  var lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB);
+  var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.BlueRGB, SimpleFillStyle.Horizontal);
+
+  var lineSymbolRef = lineSymbol.MakeSymbolReference();
+  var polySymbolRef = polygonSymbol.MakeSymbolReference();
+
+  // add to overlay
+  foreach (var polyline in polyLines)
+  {
+    var disp = MapView.Active.AddOverlay(polyline, lineSymbolRef);
+  }
+
+  if (polygon != null)
+  {
+    var polyDisp = MapView.Active.AddOverlay(polygon, polySymbolRef);
+  }
+```
+
 #### Deflection angle COGO lines
 In some land record documents internal angles are used at the bend locations where parcel boundaries connect. Also a traverse created from total station or theodolite measurements will require angles to be entered using the angle observed clockwise from the backsight line to the target line.
 Another application for a deflection angle is using a `0 degree` deflection from its previous course to define it as tangent. This is useful for defining a straight line exit tangent from a circular arc cogo line.
@@ -1408,7 +1636,7 @@ Since a traverse is a series of COGO lines that are chained together, each cours
 
 Tangency is a property that applies to any course, including both straight lines and circular arcs.
 
-The following code returns the entry tangent direction and exit tangent direction for each course in a traverse. For straight lines these values will always match the COGO direction value, whereas for circular arcs the directions will differ.
+The following code returns the entrance and exit tangent directions for each course in a traverse. For straight lines these values will always match the COGO direction value, whereas for circular arcs the directions will differ.
 
 This code reports if the tangency was explicitly defined using the `TangentCurveDefinition`, or using a `0 degree` deflection for straight lines:
 ```C#
@@ -1456,11 +1684,66 @@ if (!isValidTrav)
 //Load the traverse into the traverse grid
 await TraverseManager.Current.LoadTraverse(travParcel, "Load my custom traverse");
 ```
-Since the new `Traverse` is being integrated into the active map through the traverse in the user interface, any ground to grid correction defined for the `Traverse` object is overridden by the current active map’s ground to grid correction settings.
+Since the new `Traverse` is being integrated into the active map through the traverse in the user interface, any ground-to-grid correction defined for the `Traverse` object is overridden by the current active map’s ground-to-grid correction settings.
 
-When the `LoadTraverse` call is made, if the traverse in the user interface is not open, then the pane that hosts the traverse grid in Pro will be opened automatically.
+When the `LoadTraverse` call is made, if the traverse pane is not already open, it is opened automatically.
 
-Note: there is a known limit in the current implementation in that the unit used for the incoming length and distance values is the Distance unit set by the user in the ArcGIS Pro backstage. The spatial reference's linear unit assigned to the `Traverse` object is overridden by (and not converted into) the ArcGIS Pro backstage unit.
+Note: there is a known limit in the ArcGIS Pro 3.7 implementation where the unit used for the incoming length and distance values is the Distance unit set by the user in the ArcGIS Pro backstage. The spatial reference's linear unit assigned to the `Traverse` object is overridden by, and not converted into, the ArcGIS Pro backstage unit.
+This limitation does not exist in ArcGIS Pro 3.8 and higher, and the linear units defined by the spatial reference assigned to the traverse are honored; the values presented in the user interface are converted from the traverse values defined by the spatial reference into the backstage units currently set by the user for Distance. 
+
+#### Obtaining the traverse from the user interface
+Similarly you can use the `GetTraverseAsync` method to retrieve a `Traverse` API object of the COGO courses currently displayed in the ArcGIS Pro traverse user interface. Note that if any of the courses contains spiral information then an InvalidOperationException is thrown as the `Traverse` object does not support spirals. 
+
+#### Returning the geometry from a traverse
+Each traverse course represents a straight line, or a circular arc. These are each individual polyline geometries, and can be returned from the traverse using the `GetCourseGeometries` method. Since the individual courses are connected, and often form a closed loop, a single polygon geometry can also be returned from the traverse using the `GetPolygonGeometry` method. The following code returns the polyline geometries from the courses currently displayed in the ArcGIS Pro traverse user interface, and flashes them each in turn. The code then returns the polygon geometry from the traverse and also flashes this polygon geometry.
+
+```C#
+protected async override void OnClick()
+{
+  await QueuedTask.Run(async () =>
+  {
+    // get the traverse from the traverse UI grid
+    var traverse = await TraverseManager.Current.GetTraverseAsync();
+    if (traverse == null)
+      return;
+
+    var mapView = MapView.Active;
+    if (mapView == null)
+      return;
+
+    IReadOnlyList<Polyline> polyLines = traverse.GetCourseGeometries();
+    //get the polylines, and flash each one in turn
+    foreach (var polyline in polyLines)
+      await FlashLineAsync(polyline,500);// Flash this course
+
+    Polygon polygon = traverse.GetPolygonGeometry();
+    if (polygon == null)
+      return;
+
+    // Flash a blue polygon symbol for the traverse
+    var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+        ColorFactory.Instance.BlueRGB,SimpleFillStyle.ForwardDiagonal);
+    var overlay = MapView.Active.AddOverlay(polygon, 
+        polygonSymbol.MakeSymbolReference());
+    await Task.Delay(1500);
+    overlay?.Dispose();
+  });
+}
+
+private static async Task FlashLineAsync(Polyline line, int milliseconds = 1500)
+{
+  IDisposable overlay = null;
+  await QueuedTask.Run(() =>
+  {
+    var symbol = SymbolFactory.Instance.ConstructLineSymbol(
+        ColorFactory.Instance.BlueRGB, 2.0,SimpleLineStyle.Solid);
+    overlay = MapView.Active.AddOverlay(line, symbol.MakeSymbolReference());
+  });
+  await Task.Delay(milliseconds);
+  overlay?.Dispose();
+}
+
+```
 
 #### Import a traverse file
 The ArcMap traverse file is supported in ArcGIS Pro, and can be imported or exported directly through the traverse user interface. The contents of the text file for the example traverse looks like this:
@@ -1478,7 +1761,7 @@ TC A 73.68 R 281 L
 ```
 Note that the format specifies the source direction type `DT` as quadrant bearing and unit `DU` as degrees minutes seconds, but it does not specify the linear unit for distances and lengths.
 
-This traverse file format can be loaded directly into the `Traverse` object with a few lines of code, as follows:
+This traverse file format can be loaded directly into a `Traverse` object with just a few lines of code:
 ```C#
 var pathAndNameOfTraverseFile = "C:\\MyTraverseFileFolder\\MyTraverseFile.txt";
 var travParcel = await Traverse.ImportAsync(pathAndNameOfTraverseFile, spatialReference);
@@ -1491,14 +1774,134 @@ Once a `Traverse` object has been created it can be exported to the same ArcMap 
 ```C#
 var directionDecimalPlaces = 0;
 var distanceDecimalPlaces = 3;
-var exportOptions = new TraverseExportOptions("C:\\MyTraverseFileFolder\\MyTraverseFile.txt", ArcGIS.Core.CIM.DirectionType.QuadrantBearing, 
-                              ArcGIS.Core.CIM.DirectionUnits.DegreesMinutesSeconds, directionDecimalPlaces, distanceDecimalPlaces);
+var exportOptions = new TraverseExportOptions(
+    "C:\\MyTraverseFileFolder\\MyTraverseFile.txt", ArcGIS.Core.CIM.DirectionType.QuadrantBearing, 
+    ArcGIS.Core.CIM.DirectionUnits.DegreesMinutesSeconds, 
+    directionDecimalPlaces, distanceDecimalPlaces);
 travParcel.Export(exportOptions);
+```
+
+#### Extract a traverse from a deed document
+The OCR API can be used to extract COGO measurements from scanned deed documents to create `Traverse` objects from the recognized text. Supported document formats include TIFF and PDF files that contain deed descriptions.
+
+Additional information about the OCR framework and document processing capabilities can be found in the [ProConcepts OCR](ProConcepts-OCR) topic.
+
+Depending on the quality of the source data and the completeness of deed descriptions, zero, one, or multiple traverses may be returned. Once extracted, the resulting traverses can be used with the Traverse API for operations such as coordinate calculation, closure analysis, traverse adjustment, loading into the Traverse pane, and feature creation.
+
+Deed descriptions often contain language that defines one or more courses for connecting from a commencement point to the point of beginning. This means that for any single parcel represented in the description there may be two traverses returned, the first for the courses running from the commencement point to the point of beginning, and the second for the closed loop traverse that defines the parcel area.
+
+A traverse with a large misclose distance can indicate that the source text was not interpreted correctly during OCR processing.
+
+The following example validates a PDF document for OCR processing, extracts the recognized deed description into `Traverse` objects, validates them, analyzes each for misclosure, and then exports each as individual traverse files. Only the traverses with a misclose distance less than 0.3 map units are exported.
+
+```C#
+protected async override void OnClick()
+{
+  int fileCount = 0;
+  using (CancelableProgressorSource cps = new("Reading document", "Cancelled"))
+  {
+    var cancelled = await QueuedTask.Run<bool>(async () =>
+    {
+      var fileName = "C:\\MyDeedFileFolder\\MyDeedDescriptionFile.pdf";
+      // Return the root folder of the current project file (*.aprx)
+      var currentProjectFolder = System.IO.Path.GetDirectoryName(Project.Current.URI);
+      var sr = MapView.Active.Map.SpatialReference;
+      try
+      {
+        var isValid = OCRManager.Instance.IsValidDocumentForOCR(fileName);
+        if (!isValid)
+          return true;
+        var traverseList =
+          await OCRManager.Instance.ExtractTraverseFromDeedAsync(fileName, sr, cps.Progressor.CancellationToken);
+        // Get the traverse(s) from the deed description
+        foreach (var traverse in traverseList)
+        {
+          if (!traverse.IsValid())
+            continue;
+          
+          var closure = traverse.GetClosure();
+		  if (closure.MiscloseDistance >= 0.3)
+			continue;
+		  
+		  fileCount++;
+          var filePath = System.IO.Path.Combine(currentProjectFolder,
+            "traverseFile" + fileCount.ToString() + ".txt");
+          var directionDecimalPlaces = 0;
+          var distanceDecimalPlaces = 3;
+          var exportOptions = new TraverseExportOptions(filePath, 
+                          DirectionType.QuadrantBearing,
+                          DirectionUnits.DegreesMinutesSeconds,
+                          directionDecimalPlaces, distanceDecimalPlaces);
+          traverse.Export(exportOptions);
+        }
+      }
+      catch (OperationCanceledException)
+      {
+        return true;
+      }
+      catch (Exception ex)
+      {
+        MessageBox.Show(ex.Message);
+      }
+      return false;
+    }, cps.Progressor);
+    cps.Dispose();
+    if (cancelled)
+    {
+      MessageBox.Show("Cancelled");
+      return;
+    }
+    MessageBox.Show("Exported " + fileCount.ToString() + " traverse files.",
+      "Traverse files from deeds");
+  }
+}
+```
+
+The traverses returned from OCR extraction can be passed directly to `EditOperation.CreateTraverse`, enabling automated creation of COGO-enabled line and parcel features from recognized deed descriptions.
+
+#### Extract a traverse from plain text
+The plain text of a deed description is sometimes available without requiring OCR. It is possible to create traverse information from this plain text using the `TraverseFactory` singleton object and the method `ExtractTraverseFromDeedText`. This method is also useful in returning traverse information from a filtered range of pages in a pdf or tiff document. Deed descriptions often have many pages that do not include any boundary descriptions. As noted previously it is possible to extract information from a specific page, however a single traverse may start on the bottom of one page and continue over the next one or more pages. In the following code the text is extracted from pages 4 and 5, recombined into a single block of plain text, and then used to return the information to write the traverse files.
+
+```C#
+protected async override void OnClick()
+{
+  var fileName = "C:\\MyDeedFileFolder\\MyMultiPageDeedDescriptionFile.tif";
+  var currentProjectFolder = System.IO.Path.GetDirectoryName(Project.Current.URI);
+  await QueuedTask.Run(async () =>
+  {
+    var sr = MapView.Active.Map.SpatialReference;
+    var ocrManager = OCRManager.Instance;
+    var isValid = ocrManager.IsValidDocumentForOCR(fileName);
+    if (!isValid)
+      return;
+    //get text from pages four and five
+    string deedText = await ocrManager.ExtractTextFromDocumentAsync(
+                      fileName, 3);
+    deedText += await ocrManager.ExtractTextFromDocumentAsync(
+                      fileName, 4);
+    var traverseList = TraverseFactory.Instance.
+          ExtractTraverseFromDeedText(deedText, sr);
+        
+    int cnt = 1;
+    foreach (var traverse in traverseList)
+    {
+      var filePath = System.IO.Path.Combine(currentProjectFolder,
+        "traverseFile" + cnt++.ToString() + ".txt");
+      var directionDecimalPlaces = 0;
+      var distanceDecimalPlaces = 3;
+      var exportOptions = new TraverseExportOptions(filePath,
+                      DirectionType.QuadrantBearing,
+                      DirectionUnits.DegreesMinutesSeconds,
+                      directionDecimalPlaces, distanceDecimalPlaces);
+      traverse.Export(exportOptions);
+    }
+  });
+}
 ```
 
 ### ArcGIS Pro .Net SDK 3.6 coding pattern for a traverse
 
-In this section code is provided for calculating a compass rule adjustment, and for calculating the COGO area of a parcel. If using ArcGIS Pro .Net SDK 3.7 or higher, using the classes and methods documented in the [previous section](#arcgis-pro-net-sdk-37-coding-pattern-for-a-traverse) is recommended.
+In this section code is provided for calculating a compass rule adjustment, and for calculating the COGO area of a parcel. If using ArcGIS Pro .Net SDK 3.7 or higher, using the classes and methods documented in the [previous section](#coding-pattern-for-a-traverse) is recommended.
 
 #### Adjust a loop traverse using compass rule
 When entering a series of COGO lines in a traverse using successive directions and distances, starting at a known coordinate location and ending at a known coordinate location, it is possible that the coordinates of the known end point and the coordinates computed from the series of directions and distances do not match. This difference is referred to as the traverse misclosure. In some cases this is due to a mistake in the entered COGO data, and in other cases it is due to other known factors, such as rounding, and the discrepancy needs to be adjusted. The code to do a compass rule adjustment is provided below, and its output includes the COGO area for closed loop traverses.
@@ -1606,7 +2009,7 @@ private List<Coordinate2D> CompassRuleAdjust(List<Coordinate3D> TraverseCourses,
     double dXCorrection = MiscloseVector.X * dScale;
     double dYCorrection = MiscloseVector.Y * dScale;
 
-    //================== Cirular Arc Segment Area Calcs ========================
+    //================== Circular Arc Segment Area Calcs ========================
     if (RadiusList[i] != 0.0)
     {
       double dChord = vec.Magnitude;

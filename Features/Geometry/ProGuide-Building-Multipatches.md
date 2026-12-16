@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 Beginning with ArcGIS Pro 2.5, the .NET SDK added support for multipatch creation.  In this guide we will explore various features of this new API.  The code used to illustrate this guide can be found at the [RubiksCube Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/RubiksCube).

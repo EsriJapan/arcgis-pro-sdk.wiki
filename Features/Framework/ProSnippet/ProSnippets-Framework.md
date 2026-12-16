@@ -4,17 +4,15 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
-.NET Target Framework: .Net 8  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 <!--
 ## Commands
-
 -->
 ## コマンド
 
@@ -27,7 +25,9 @@ IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_Sho
   // tool and command(Button) supports this
 
   if (wrapper is ICommand command && command.CanExecute(null))
+  {
     command.Execute(null);
+  }
 ```
 
 <!--
@@ -72,18 +72,17 @@ var connectionStatus = ArcGIS.Core.SystemCore.Connectivity.GetInternetConnection
   }
 ```
 
-
 <!--
 ### Determine if the application is busy
 -->
 ### アプリケーションがビジー状態か判定
 ```csharp
-// The application is considered busy if a task is currently running on the main worker thread or any 
-  // pane or dock pane reports that it is busy or initializing.   
+// The application is considered busy if a task is currently running on the main worker thread or any
+  // pane or dock pane reports that it is busy or initializing.
 
   // Many Pro styles (such as Esri_SimpleButton) ensure that a button is disabled when FrameworkApplication.IsBusy is true
   // You would use this property to bind to the IsEnabled property of a control (such as a listbox) on a dockpane or pane in order
-  // to disable it from user interaction while the application is busy. 
+  // to disable it from user interaction while the application is busy.
 
   bool isbusy = FrameworkApplication.IsBusy;
 ```
@@ -98,18 +97,19 @@ Window window = Application.Current.MainWindow;
   Application.Current.MainWindow.Top = rect.Top + (rect.Height - Application.Current.MainWindow.ActualHeight) / 2;
 ```
 
-  
 <!--
 ### Set the current tool
 -->
 ### ツールのアクティブ化
 ```csharp
 // use SetCurrentToolAsync with await
-  FrameworkApplication.SetCurrentToolAsync("esri_mapping_selectByRectangleTool").Wait();
+  await FrameworkApplication.SetCurrentToolAsync("esri_mapping_selectByRectangleTool");
 
   // or use ICommand.Execute
   if (FrameworkApplication.GetPlugInWrapper("esri_mapping_selectByRectangleTool") is ICommand cmd && cmd.CanExecute(null))
+  {
     cmd.Execute(null);
+  }
 ```
 
 <!-- 
@@ -125,44 +125,15 @@ FrameworkApplication.ActivateTab("esri_mapping_insertTab");
 -->
 ### アクティブ/非アクティブのステートの定義
 ```csharp
-// Define the condition in the DAML file based on the state 
+// Define the condition in the DAML file based on the state
   if (activate)
+  {
     FrameworkApplication.State.Activate("someState");
+  }
   else
+  {
     FrameworkApplication.State.Deactivate("someState");
-```
-
-<!--
-# ArcGIS Pro status
--->
-# ArcGIS Pro ステータス
-
-<!--
-### Determine if the application is busy
--->
-### アプリケーションがビジー状態か判定
-```csharp
-// The application is considered busy if a task is currently running on the main worker thread or any 
-  // pane or dock pane reports that it is busy or initializing.   
-
-  // Many Pro styles (such as Esri_SimpleButton) ensure that a button is disabled when FrameworkApplication.IsBusy is true
-  // You would use this property to bind to the IsEnabled property of a control (such as a listbox) on a dockpane or pane in order
-  // to disable it from user interaction while the application is busy. 
-
-  bool isbusy = FrameworkApplication.IsBusy;
-```
-
-<!--
-### Get the Application main window
--->
-### アプリケーションのメイン ウィンドウを取得
-```csharp
-Window window = Application.Current.MainWindow;
-
-  // center it
-  Rect rect = SystemParameters.WorkArea;
-  Application.Current.MainWindow.Left = rect.Left + (rect.Width - Application.Current.MainWindow.ActualWidth) / 2;
-  Application.Current.MainWindow.Top = rect.Top + (rect.Height - Application.Current.MainWindow.ActualHeight) / 2;
+  }
 ```
 
 <!--
@@ -293,7 +264,7 @@ double left = 250; //Window's left edge, in relation to the desktop
 ```csharp
 //In the module class..
 
-  //Return the static list of daml ids you want to be the (suggested) 
+  //Return the static list of daml ids you want to be the (suggested)
   //defaults relevant to the given tab. It can be none, some, or all of the
   //commands associated with the activeTabID.
   //In this example, there are two tabs. This example arbitrarily
@@ -320,14 +291,13 @@ double left = 250; //Window's left edge, in relation to the desktop
 ### Close a specific pane
 -->
 ### ドッキングペインを閉じる
-
 ```csharp
 List<uint> myPaneInstanceIDs = [];
   foreach (Pane p in FrameworkApplication.Panes)
   {
     if (p.ContentID == paneID)
     {
-      myPaneInstanceIDs.Add(p.InstanceID); //InstanceID of your pane, could be multiple, so build the collection                    
+      myPaneInstanceIDs.Add(p.InstanceID); //InstanceID of your pane, could be multiple, so build the collection
     }
   }
   foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
@@ -340,7 +310,6 @@ List<uint> myPaneInstanceIDs = [];
 ### Activate a pane
 -->
 ### ドッキングペインのアクティブ化
-
 ```csharp
 var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>();
   foreach (Pane p in mapPanes.Cast<Pane>())
@@ -359,8 +328,7 @@ var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>();
 ### ドッキングペインの取得
 ```csharp
 // in order to find a dockpane you need to know its DAML id
-var pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
-
+  pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
 ```
 
 <!--
@@ -402,11 +370,15 @@ var pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
     // undo an operation
     // Use await with UndoAsync and RedoAsync
     if (manager.CanUndo)
-      manager.UndoAsync().Wait();
+    {
+      await manager.UndoAsync();
+    }
 
     // redo an operation
     if (manager.CanRedo)
-      manager.RedoAsync().Wait();
+    {
+      await manager.RedoAsync();
+    }
 
     // clear the undo and redo stack of operations of a particular category
     manager.ClearUndoCategory("Some category");
@@ -420,8 +392,8 @@ var pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
 ### ドッキングペインを ViewModel として取得
 ```csharp
 // Here is a DAML example with a dockpane defined. Once you have found the dockpane you can cast it
-  // to the dockpane viewModel which is defined by the className attribute. 
-  // 
+  // to the dockpane viewModel which is defined by the className attribute.
+  //
   //<dockPanes>
   //  <dockPane id="MySample_Dockpane" caption="Dockpane 1" className="Dockpane1ViewModel" dock="bottom" height="5">
   //    <content className="Dockpane1View" />
@@ -470,7 +442,9 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
   foreach (var info in addin_infos)
   {
     if (info == null)
+    {
       break;//no add-ins probed
+    }
 
     sb.AppendLine($"Addin: {info.Name}");
     sb.AppendLine($"Description {info.Description}");
@@ -494,7 +468,6 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
 
 ## ArcGIS Pro backstage
 
-  
 <!-- 
 ### Open the Backstage tab
 -->
@@ -513,8 +486,6 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
 ### Access the current theme
 -->
 ### スキーマ情報にアクセス
-```cs
-//Gets the application's theme
 ```csharp
 //Gets the application's theme
   var theme = FrameworkApplication.ApplicationTheme;
@@ -577,7 +548,7 @@ IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("MyAddin_MyCustom
   {
     wrapper.Caption = "new caption";
 
-    // ensure that T-Rex16 and T-Rex32 are included in your add-in under the images folder and have 
+    // ensure that T-Rex16 and T-Rex32 are included in your add-in under the images folder and have
     // BuildAction = Resource and Copy to OutputDirectory = Do not copy
     wrapper.SmallImage = buildImage;
     wrapper.LargeImage = buildImage2;
@@ -589,26 +560,28 @@ IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("MyAddin_MyCustom
 -->
 ### ボタンとツールの disabledText プロパティのカスタマイズ
 ```csharp
-//Set the tool's loadOnClick attribute to "false" in the config.daml. 
+//Set the tool's loadOnClick attribute to "false" in the config.daml.
   //This will allow the tool to be created when Pro launches, so that the disabledText property can display customized text at startup.
   //Remove the "condition" attribute from the tool. Use the OnUpdate method(below) to set the enable\disable state of the tool.
   //Add the OnUpdate method to the tool.
-  //Note: since OnUpdate is called very frequently, you should avoid lengthy operations in this method 
+  //Note: since OnUpdate is called very frequently, you should avoid lengthy operations in this method
   //as this would reduce the responsiveness of the application user interface.
   {
-    bool enableState = true; //TODO: Code your enabled state  
-    bool criteria = true;  //TODO: Evaluate criteria for disabledText  
+    bool enableState = true; //TODO: Code your enabled state
+    bool criteria = true;  //TODO: Evaluate criteria for disabledText
 
     if (enableState)
     {
-      Enabled = true;  //tool is enabled  
+      Enabled = true;  //tool is enabled
     }
     else
     {
-      Enabled = false;  //tool is disabled  
-                        //customize your disabledText here  
+      Enabled = false;  //tool is disabled
+                        //customize your disabledText here
       if (criteria)
+      {
         DisabledTooltip = "Missing criteria 1";
+      }
     }
   }
 ```
@@ -657,20 +630,22 @@ ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe((args) =>
 -->
 ### プログレッサ - シンプルかつキャンセルなし
 ```csharp
-ProgressorSource ps = new("Doing my thing...", false);
+//Note: delayed display disabled to ensure progress will show
+  ProgressorSource ps = new("Doing my thing...", false);
 
   int numSecondsDelay = 5;
   //If you run this in the DEBUGGER you will NOT see the dialog
+  //simulating work only
   QueuedTask.Run(() => Task.Delay(numSecondsDelay * 1000).Wait(), ps.Progressor);
 ```
-
 
 <!--
 ### Cancelable Progressor
 -->
 ### キャンセラブル プログレッサ
 ```csharp
-CancelableProgressorSource cps =
+//Note: delayed display disabled to ensure progress will show
+  CancelableProgressorSource cps =
     new("Doing my thing - cancelable", "Canceled");
 
   int numSecondsDelay = 5;
@@ -693,10 +668,15 @@ CancelableProgressorSource cps =
         System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress Loop{0}", cps.Progressor.Value));
       }
       //are we done?
-      if (cps.Progressor.Value == cps.Progressor.Max) break;
+      if (cps.Progressor.Value == cps.Progressor.Max)
+      {
+        break;
+      }
       //block the CIM for a second
+      //simulating work only
       Task.Delay(1000).Wait();
     }
+    cps.Progressor.CancellationToken.ThrowIfCancellationRequested();
     System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress: Canceled {0}",
                                         cps.Progressor.CancellationToken.IsCancellationRequested));
 
@@ -718,7 +698,9 @@ public ProSnippetMapTool()
 protected static void OnToolMouseDown(MapViewMouseButtonEventArgs e)
 {
   if (e.ChangedButton == MouseButton.Left)
+  {
     e.Handled = true;
+  }
 }
 
 // Override the MapTool base class' HandleMouseDownAsync method to set the position of the embeddable control
@@ -757,7 +739,7 @@ C:\>"C:\Program Files\ArcGIS Pro\bin\ArcGISPro.exe"
 <!--
 If your Add-in requires the use of custom command line arguments your arguments must be of the form "/argument" - note the forward slash "/". There must be no white space. If the command line contains a project to be opened (see Open project from command line) then custom arguments or switches must be placed before the project filename argument.
 -->
-アドインでカスタム コマンド ライン引数を使用する必要がある場合、引数は「/argument」の形式で入力する必要があります。スラッシュ「/」にスペースが含まれないよう注意してください。コマンド ラインからプロジェクトを開く場合、カスタム引数またはスイッチをプロジェクトファイル名の引数の前に配置する必要があります。
+アドインでカスタム コマンド ライン引数を使用する必要がある場合、引数は 「/argument」 の形式で入力する必要があります。スラッシュ「/」 にスペースが含まれないよう注意してください。コマンド ラインからプロジェクトを開く場合、カスタム引数またはスイッチをプロジェクトファイル名の引数の前に配置する必要があります。
 
 ```c#
    string[] args = System.Environment.GetCommandLineArgs();

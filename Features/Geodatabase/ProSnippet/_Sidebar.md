@@ -5,9 +5,11 @@
 
 ### [Geodatabases and Datastores](ProSnippets-GeoDatabase#geodatabases-and-datastores)
 
+* [Example of handling missing datasets in a geodatabase.](ProSnippets-GeoDatabase#example-of-handling-missing-datasets-in-a-geodatabase)<br>
 * [Opening a File Geodatabase given the path](ProSnippets-GeoDatabase#opening-a-file-geodatabase-given-the-path)<br>
+* [Opening a Mobile Geodatabase given the path](ProSnippets-GeoDatabase#opening-a-mobile-geodatabase-given-the-path)<br>
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-GeoDatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
-* [Opening an Enterprise Geodatabase using sde file path](ProSnippets-GeoDatabase#opening-an-enterprise-geodatabase-using-sde-file-path)<br>
+* [Connect to the ArcGISServer using a connection file](ProSnippets-GeoDatabase#connect-to-the-arcgisserver-using-a-connection-file)<br>
 * [Connecting to a Feature Service using a URL](ProSnippets-GeoDatabase#connecting-to-a-feature-service-using-a-url)<br>
 * [Connecting to Different Types of Feature Services](ProSnippets-GeoDatabase#connecting-to-different-types-of-feature-services)<br>
 * [Get the Data Connection Properties from a Feature Service](ProSnippets-GeoDatabase#get-the-data-connection-properties-from-a-feature-service)<br>

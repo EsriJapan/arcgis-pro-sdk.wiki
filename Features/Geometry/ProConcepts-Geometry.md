@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -34,6 +34,7 @@ Visual Studio: 2026
     * [Performing topological operations](#performing-topological-operations)
       * [Cut operation](#cut-operation)
       * [SimplifyAsFeature and IsSimpleAsFeature](#simplifyasfeature-and-issimpleasfeature)
+ * [Vertical coordinate system](#vertical-coordinate-system)
  * [Datum transformation](#datum-transformation)
     * [Geographic transformation](#geographic-transformation)
     * [Vertical transformation](#vertical-transformation)
@@ -596,7 +597,7 @@ The intersection of the interiors, I(A)∩I(B), is a polygon that has dimension 
 A pattern matrix represents all acceptable values for the DE-9IM of a spatial relationship predicate on two geometries. The possible pattern values for any cell such that x is the intersection set are {T, F, *, 0, 1, 2} where
 * T => dim(x) ϵ {0, 1, 2}, i.e., x is not empty
 * F => dim(x) = -1, i.e. x is empty
-* * => dim(x) ϵ {-1, 0, 1, 2}, i.e., don’t care
+* \* => dim(x) ϵ {-1, 0, 1, 2}, i.e., don’t care
 * 0 => dim(x) = 0
 * 1 => dim(x) = 1
 * 2 => dim(x) = 2
@@ -938,6 +939,161 @@ ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule dete
 | ![Part 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
 |:-:|:-:|:-:|:-:|
 | Odd => interior | Even => exterior | Odd => interior | Rendered polygon in ArcGIS Pro|
+
+## Vertical Coordinate System
+
+A **Vertical Coordinate System (VCS)** defines how vertical positions, such as heights or depths, are measured and interpreted.
+
+In practice, a VCS answers two core questions:
+
+1. What is the reference surface for vertical values?
+2. What unit and direction are used for those values?
+
+### Why a VCS matters
+
+Without a defined vertical coordinate system, a value like `125.4` is ambiguous.
+
+- Is it meters or feet?
+- Is it height above mean sea level, ellipsoidal height, or local benchmark height?
+- Does positive mean upward or downward?
+
+A VCS removes this ambiguity and helps ensure elevation data from different sources can be compared, transformed, and analyzed correctly.
+
+### Core components
+
+A vertical coordinate system typically includes:
+
+- **Vertical datum**
+  - The zero-reference surface for elevation or depth.
+  - Examples: geoid-based mean sea level datum, ellipsoid-based datum.
+
+- **Linear unit**
+  - The unit for vertical measurement.
+  - Common units: meters, US survey feet, international feet.
+
+- **Axis direction**
+  - Defines whether values increase upward or downward.
+  - Most elevation systems are positive upward; depth systems may be positive downward.
+
+- **Metadata and identifier**
+  - Name, authority, and numeric code used to identify the VCS consistently across systems.
+
+### Common vertical measurement types
+
+- **Orthometric height**
+  - Height above a geoid or mean sea level-related datum.
+
+- **Ellipsoidal height**
+  - Height above a reference ellipsoid, commonly used by GNSS/GPS workflows.
+
+- **Depth**
+  - Distance below a reference surface, common in marine and subsurface applications.
+
+### Examples
+
+#### Create a VCS from a WKID
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem vcs = VerticalCoordinateSystem.Create(5703);
+
+int wkid = vcs.Wkid;
+LinearUnit unit = vcs.LinearUnit;
+PositiveDirection direction = vcs.PositiveDirection;
+double verticalShift = vcs.VerticalShift;
+VcsType type = vcs.VcsType;
+```
+
+#### Reuse the WKT from an existing VCS
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem sourceVcs = VerticalCoordinateSystem.Create(5703);
+string vcsWkt = sourceVcs.Wkt;
+
+VerticalCoordinateSystem copy = VerticalCoordinateSystem.Create(vcsWkt);
+```
+
+#### Attach a VCS to a spatial reference
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+SpatialReference spatialReference = SpatialReferenceBuilder.CreateSpatialReference(4326, 5703);
+
+bool hasVcs = spatialReference.HasVcs;
+int vcsWkid = spatialReference.VcsWkid;
+string vcsWkt = spatialReference.VcsWkt;
+PositiveDirection direction = spatialReference.PositiveDirection;
+double shift = spatialReference.VerticalShift;
+```
+
+#### Inspect the datum and unit
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem vcs = VerticalCoordinateSystem.Create(5703);
+
+Datum datum = vcs.Datum;
+LinearUnit unit = vcs.LinearUnit;
+
+string datumName = datum.Name;
+string unitName = unit.Name;
+```
+
+### Relationship to horizontal coordinate systems
+
+A full 3D spatial reference combines:
+
+- a **horizontal coordinate reference** for X and Y, and
+- a **vertical coordinate reference** for Z
+
+The horizontal and vertical parts must be compatible for accurate 3D analysis, reprojection, and measurement.
+
+### Transformations
+
+Vertical transformations are often required when integrating datasets that use different vertical datums. See also [Datum Transformation](#datum-transformation).
+
+Examples:
+
+- Converting ellipsoidal heights to orthometric heights
+- Converting one geoid-based datum to another
+- Converting units, such as feet to meters
+
+These operations may require:
+
+- a defined transformation model,
+- grid files or geoid models, and
+- clear source and target VCS definitions.
+
+### Typical use cases
+
+- Terrain and elevation modeling
+- Flood and drainage analysis
+- Aviation obstacle clearance
+- Engineering design and construction
+- Marine bathymetry
+- Subsurface and utility workflows
+
+### Best practices
+
+- Always store and publish elevation data with an explicit VCS.
+- Do not mix vertical datums in one analysis without transforming first.
+- Confirm units before comparing or combining Z values.
+- Preserve VCS metadata during import/export operations.
+- Validate transformation paths for high-accuracy workflows.
+
+### Summary
+
+A vertical coordinate system is essential for meaningful elevation and depth data. It defines the vertical datum, units, and axis behavior so that Z values are interpretable, interoperable, and accurate across GIS and engineering workflows.
+
+### More information
+[ArcGIS Pro Documentation](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/properties/vertical-coordinate-systems.html)
+
+[ArcGIS Blog on Vertical Coordinate Systems](https://www.esri.com/arcgis-blog/products/3d-gis/3d-gis/vertical-coordinate-systems-in-the-arcgis-platform)
 
 ## Datum transformation
 ### Geographic transformation

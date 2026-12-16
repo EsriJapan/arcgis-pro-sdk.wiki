@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Telecom Domain Network  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -63,7 +63,7 @@ await QueuedTask.Run(() =>
           }
         }
       }
-      
+
       // Use the telecom domain network to get additional information about the network.
       IReadOnlyList<WavelengthScheme> wavelengthSchemes = telecomDomainNetwork.WavelengthSchemes;
       IReadOnlyList<DividePolicy> dividePolicies = telecomDomainNetwork.DividePolicies;
@@ -124,7 +124,7 @@ await QueuedTask.Run(() =>
 
     Subcircuit subcircuit2 = new Subcircuit(circuitManager);
     subcircuit2.SetName("Subcircuit2");
-    subcircuit2.SetProviderID(new Guid("9B587BB4-FA30-4AC8-ACAC-4CB1BB087111")); // Example GUID 
+    subcircuit2.SetProviderID(new Guid("9B587BB4-FA30-4AC8-ACAC-4CB1BB087111")); // Example GUID
 
     // Add subcircuits to the circuit
     circuit.SetSubcircuits(new List<Subcircuit> {
@@ -370,6 +370,7 @@ await QueuedTask.Run(() =>
     List<TelecomElement> startingLocations = new List<TelecomElement>() { startElement };
     List<TelecomElement> stoppingLocations = new List<TelecomElement>() { stopElement };
 
+    // Path trace configuration 
     TraceConfiguration traceConfiguration = new TraceConfiguration()
     {
       MaxHops = 100,
@@ -378,6 +379,7 @@ await QueuedTask.Run(() =>
       ValidateConsistency = true
     };
 
+    // Trace argument for the path trace with the starting and stopping locations
     TraceArgument traceArgument = new TraceArgument(startingLocations)
     {
       StoppingLocations = stoppingLocations,
@@ -386,6 +388,7 @@ await QueuedTask.Run(() =>
       ResultOptions = new ResultOptions { IncludeGeometry = true }
     };
 
+    // Run the path trace asynchronously
     PathTracer pathTracer = traceManager.GetTracer<PathTracer>();
     IReadOnlyList<Result> results = pathTracer.Trace(traceArgument, ServiceSynchronizationType.Asynchronous);
     // Iterate through the path trace results
@@ -416,23 +419,33 @@ await QueuedTask.Run(() =>
 });
 ```
 
-### Run a circuit trace in the telecom domain network
+### Run a circuit trace in the telecom domain network with a wavelength propagator
 ```csharp
 await QueuedTask.Run(() =>
 {
+  using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDefinition())
   using (TraceManager traceManager = utilityNetwork.GetTraceManager())
   using (CircuitManager circuitManager = utilityNetwork.GetCircuitManager(telecomDomainNetwork))
   {
     Circuit circuitToTrace = circuitManager.GetCircuits(new CircuitFilter(circuitNames)).FirstOrDefault();
 
+    // Get wavelength network attribute
+    NetworkAttribute wavelengthAttribute = utilityNetworkDefinition.GetNetworkAttribute("Wavelength");
+
+    // Propagator for the wavelength attribute that uses the CWDM wavelength scheme ( C27 = 1270nm)
+    Propagator propagator = new Propagator(wavelengthAttribute, PropagatorFunction.BitwiseAnd, Operator.IncludesAny, "C27");
+
+    // Trace configuration for the circuit trace with the wavelength propagator
     TraceConfiguration traceConfiguration = new TraceConfiguration()
     {
       MaxHops = 10,
       NumPaths = 5,
       DomainNetwork = telecomDomainNetwork,
-      InferConnectivity = true
+      InferConnectivity = true,
+      Propagators = new List<Propagator>() { propagator }
     };
 
+    // Trace argument for the circuit trace with the trace configuration
     TraceArgument traceArgument = new TraceArgument(circuitToTrace)
     {
       Configuration = traceConfiguration,
@@ -440,6 +453,7 @@ await QueuedTask.Run(() =>
       ResultOptions = new ResultOptions() { IncludeGeometry = true }
     };
 
+    // Execute the circuit trace
     CircuitTracer circuitTracer = traceManager.GetTracer<CircuitTracer>();
     IReadOnlyList<Result> results = circuitTracer.Trace(traceArgument);
 

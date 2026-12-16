@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide demonstrates how to create a construction tool with options which allows users to input parameter values to the tool at run-time.  The abstract class `ToolOptionsEmbeddableControl` provides all that is needed to implement this feature.  Use this in conjunction with the daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 

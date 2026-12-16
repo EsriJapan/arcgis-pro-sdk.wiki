@@ -4,9 +4,9 @@ Language:              C#
 Subject:               VoxelLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -26,7 +26,7 @@ Visual Studio:         2026
 
 ### Create Voxel Layer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Must be a .NetCDF file for voxels
     var url = @"C:\MyData\AirQuality_Redlands.nc";
@@ -55,7 +55,7 @@ Visual Studio:         2026
 
     //Create the layer - map must be a local scene
     voxelLayer = LayerFactory.Instance.CreateLayer<VoxelLayer>(createParams, map);
-  }
+  });
 ```
 
 ## Voxel Layer settings and properties
@@ -69,7 +69,9 @@ Visual Studio:         2026
     //just get the first voxel layer in the TOC
     voxelLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<VoxelLayer>().FirstOrDefault();
     if (voxelLayer == null)
+    {
       return;
+    }
   }
 ```
 
@@ -77,7 +79,7 @@ Visual Studio:         2026
 ```csharp
 //Toggle containers and visibility in the TOC
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     voxelLayer.SetExpanded(!voxelLayer.IsExpanded);
     voxelLayer.SetVisibility(!voxelLayer.IsVisible);
@@ -89,7 +91,7 @@ Visual Studio:         2026
     voxelLayer.SetSectionContainerVisibility(!voxelLayer.IsSectionContainerVisible);
     voxelLayer.SetLockedSectionContainerExpanded(!voxelLayer.IsLockedSectionContainerExpanded);
     voxelLayer.SetLockedSectionContainerVisibility(!voxelLayer.IsLockedSectionContainerVisible);
-  }
+  });
 ```
 
 ### Get/Set Selected Voxel Assets from the TOC
@@ -106,7 +108,7 @@ var surfaces = MapView.Active.GetSelectedIsosurfaces();
 
 ### Change the Voxel Visualization
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Change the visualization to Volume
     //e.g. for creating slices
@@ -115,12 +117,12 @@ var surfaces = MapView.Active.GetSelectedIsosurfaces();
     //Change the visualization to Surface
     //e.g. to create isosurfaces and sections
     voxelLayer.SetVisualization(VoxelVisualization.Surface);
-  }
+  });
 ```
 
 ### Lighting Properties, Offset, Vertical Exaggeration
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Offset
     var offset = voxelLayer.CartographicOffset;
@@ -132,7 +134,7 @@ var surfaces = MapView.Active.GetSelectedIsosurfaces();
     //apply an exaggeration
     voxelLayer.SetVerticalExaggeration(exaggeration + 100.0);
 
-    //Change the exaggeration mode to "ScaleZ" - corresponds to 'Z-coordinates' 
+    //Change the exaggeration mode to "ScaleZ" - corresponds to 'Z-coordinates'
     //on the Layer properties UI - must use the CIM
     var def = voxelLayer.GetDefinition() as CIMVoxelLayer;
     def.Layer3DProperties.ExaggerationMode = ExaggerationMode.ScaleZ;
@@ -144,18 +146,24 @@ var surfaces = MapView.Active.GetSelectedIsosurfaces();
 
     //Diffuse Lighting
     if (!voxelLayer.IsDiffuseLightingEnabled)
+    {
       voxelLayer.SetDiffuseLightingEnabled(true);
+    }
+
     var diffuse = voxelLayer.DiffuseLighting;
     //set Diffuse lighting to a value between 0 and 1
     voxelLayer.SetDiffuseLighting(0.5); //50%
 
     //Specular Lighting
     if (!voxelLayer.IsSpecularLightingEnabled)
+    {
       voxelLayer.SetSpecularLightingEnabled(true);
+    }
+
     var specular = voxelLayer.SpecularLighting;
     //set Diffuse lighting to a value between 0 and 1
     voxelLayer.SetSpecularLighting(0.5); //50%
-  }
+  });
 ```
 
 ### Get the Voxel Volume Dimensions
@@ -178,7 +186,9 @@ MapMemberPropertiesChangedEvent.Subscribe((args) =>
   {
     var voxel = args.MapMembers.OfType<VoxelLayer>().FirstOrDefault();
     if (voxel == null)
+    {
       return;
+    }
     //Anything changed on a voxel layer?
     if (args.EventHints.Any(hint => hint == MapMemberEventHint.VoxelSelectedVariable))
     {
@@ -205,7 +215,9 @@ MapMemberPropertiesChangedEvent.Subscribe((args) =>
     System.Diagnostics.Debug.WriteLine($" AssetType: {args.AssetType}, ChangeType: {args.ChangeType}");
 
     if (args.ChangeType == VoxelAssetEventArgs.VoxelAssetChangeType.Remove)
+    {
       return;
+    }
     //Get "what"changed - add or update
     //eg IsoSurface
     VoxelLayer voxelLayer = null;
@@ -236,7 +248,7 @@ var sel_profile = voxelLayer.SelectedVariableProfile;
 
 ### Change the Selected Variable Profile
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var profiles = voxelLayer.GetVariableProfiles();
     var sel_profile = voxelLayer.SelectedVariableProfile;
@@ -246,7 +258,7 @@ var sel_profile = voxelLayer.SelectedVariableProfile;
     {
       voxelLayer.SetSelectedVariableProfile(not_selected.First());
     }
-  }
+  });
 ```
 
 ### Get the Variable Profiles
@@ -299,7 +311,7 @@ var variable = voxelLayer.GetVariableProfiles().First();
   //commonly occurring voxel values. Usually, the data
   //range is much broader than the color range
 
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     //Get the variable profile whose renderer will be changed
     var variable = voxelLayer.SelectedVariableProfile;
@@ -321,9 +333,14 @@ var variable = voxelLayer.GetVariableProfiles().First();
     //make sure we do not exceed data range
 
     if (color_min < variable.Statistics.MinimumValue)
+    {
       color_min = variable.Statistics.MinimumValue;
+    }
+
     if (color_max > variable.Statistics.MaximumValue)
+    {
       color_max = variable.Statistics.MaximumValue;
+    }
 
     //variable.Statistics.MinimumValue
     renderer.ColorRangeMin = color_min;
@@ -331,19 +348,21 @@ var variable = voxelLayer.GetVariableProfiles().First();
 
     //apply changes
     variable.SetRenderer(renderer);
-  }
+  });
 ```
 
 ### Change The Visibility on a CIMVoxelColorUniqueValue class
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Get the variable profile whose renderer will be changed
     var variable = voxelLayer.SelectedVariableProfile;
 
     //Check DataType
     if (variable.DataType != VoxelVariableDataType.Discrete)
+    {
       return;//must be Discrete to have a UV Renderer...
+    }
 
     var renderer = variable.Renderer as CIMVoxelUniqueValueRenderer;
 
@@ -361,7 +380,7 @@ var variable = voxelLayer.GetVariableProfiles().First();
     renderer.Classes = classes.ToArray();
     //apply the changes
     variable.SetRenderer(renderer);
-  }
+  });
 ```
 
 ## IsoSurfaces
@@ -391,7 +410,9 @@ var variable = voxelLayer.GetVariableProfiles().First();
 //Visualization must be surface or CanCreateIsosurface will return
   //false
   if (voxelLayer.Visualization != VoxelVisualization.Surface)
+  {
     voxelLayer.SetVisualization(VoxelVisualization.Surface);
+  }
 
   //Get the variable profile on which to create the iso surface
   var variable = voxelLayer.SelectedVariableProfile;
@@ -408,11 +429,13 @@ var variable = voxelLayer.GetVariableProfiles().First();
 
 ### Create Isosurface
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Visualization must be surface
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
 
     //Get the variable profile on which to create the iso surface
     var variable = voxelLayer.SelectedVariableProfile;
@@ -456,12 +479,12 @@ var variable = voxelLayer.GetVariableProfiles().First();
         IsVisible = true
       });
     }
-  }
+  });
 ```
 
 ### How to Change Value and Color on an Isosurface
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var variable = voxelLayer.SelectedVariableProfile;
 
@@ -470,7 +493,9 @@ var variable = voxelLayer.GetVariableProfiles().First();
     if (surface != null)
     {
       if (voxelLayer.Visualization != VoxelVisualization.Surface)
+      {
         voxelLayer.SetVisualization(VoxelVisualization.Surface);
+      }
 
       //Change the iso surface voxel value
       surface.Value = surface.Value * 0.9;
@@ -490,7 +515,7 @@ var variable = voxelLayer.GetVariableProfiles().First();
       //update the surface
       variable.UpdateIsosurface(surface);
     }
-  }
+  });
 ```
 
 ### Change Isourface Color Back to Default
@@ -498,7 +523,7 @@ var variable = voxelLayer.GetVariableProfiles().First();
 var variable = voxelLayer.SelectedVariableProfile;
   //Change the color of the first surface for the given profile
   var surface = variable.GetIsosurfaces().FirstOrDefault();
-  // Note: call within QueuedTask.Run()
+  await QueuedTask.Run(() =>
   {
     if (surface.IsCustomColor)
     {
@@ -507,12 +532,12 @@ var variable = voxelLayer.SelectedVariableProfile;
       //update the surface
       variable.UpdateIsosurface(surface);
     }
-  }
+  });
 ```
 
 ### Delete Isosurfaces
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     var variable = voxelLayer.SelectedVariableProfile;
 
@@ -526,21 +551,23 @@ var variable = voxelLayer.SelectedVariableProfile;
 
     //delete all the surfaces
     foreach (var surface in variable.GetIsosurfaces())
+    {
       variable.DeleteIsosurface(surface);
+    }
 
     //Optional - set visualization back to Volume
     if (variable.GetIsosurfaces().Count() == 0)
     {
       voxelLayer.SetVisualization(VoxelVisualization.Volume);
     }
-  }
+  });
 ```
 
 ## Slices
 
 ### Get the Collection of Slices
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Use the SelectedVariableProfile to get the slices currently in the TOC
     //via its associated volume
@@ -557,7 +584,7 @@ var variable = voxelLayer.SelectedVariableProfile;
     //expand the slice container and make sure container visibility is true
     voxelLayer.SetSliceContainerExpanded(true);
     voxelLayer.SetSliceContainerVisibility(true);
-  }
+  });
 ```
 
 ### Get a Slice
@@ -571,36 +598,43 @@ var variable = voxelLayer.SelectedVariableProfile;
 
 ### Get Selected Slice in TOC
 ```csharp
-// Note: call within QueuedTask.Run()
+var mapView = MapView.Active;
+
+  await QueuedTask.Run(() =>
   {
-    var slice = MapView.Active?.GetSelectedSlices()?.FirstOrDefault();
+    var slice = mapView?.GetSelectedSlices()?.FirstOrDefault();
     if (slice != null)
     {
       //Do something with the slice
     }
-  }
+  });
 ```
 
 ### Get Voxel Layer for the Selected Slice in TOC
 ```csharp
-// Note: call within QueuedTask.Run()
+var mapView = MapView.Active;
+
+  await QueuedTask.Run(() =>
   {
     voxelLayer = null;
-    var slice = MapView.Active?.GetSelectedSlices()?.FirstOrDefault();
+    var slice = mapView?.GetSelectedSlices()?.FirstOrDefault();
     if (slice != null)
     {
       voxelLayer = slice.Layer;
       //TODO - use the layer
     }
-  }
+  });
 ```
 
 ### Create a Slice
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Volume)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Volume);
+    }
+
     voxelLayer.SetSliceContainerExpanded(true);
     voxelLayer.SetSliceContainerVisibility(true);
 
@@ -631,12 +665,12 @@ var variable = voxelLayer.SelectedVariableProfile;
 
     //reset if needed...
     voxelLayer.AutoShowExploreDockPane = true;
-  }
+  });
 ```
 
 ### Change Tilt on a Slice
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //To stop the Voxel Exploration Dockpane activating use:
     voxelLayer.AutoShowExploreDockPane = false;
@@ -644,7 +678,10 @@ var variable = voxelLayer.SelectedVariableProfile;
     //Normally, it would be set in your dockpane
 
     if (voxelLayer.Visualization != VoxelVisualization.Volume)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Volume);
+    }
+
     voxelLayer.SetSliceContainerVisibility(true);
 
     //Use the SelectedVariableProfile to get the slices currently in the TOC
@@ -661,12 +698,12 @@ var variable = voxelLayer.SelectedVariableProfile;
     //reset if needed...Normally this might be when your dockpane
     //was de-activated (ie "closed")
     voxelLayer.AutoShowExploreDockPane = true;
-  }
+  });
 ```
 
 ### Delete Slice
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Use the SelectedVariableProfile to get the slices currently in the TOC
     //via its associated volume
@@ -674,13 +711,17 @@ var variable = voxelLayer.SelectedVariableProfile;
 
     var last_slice = volume.GetSlices().LastOrDefault();
     if (last_slice != null)
+    {
       volume.DeleteSlice(last_slice);
+    }
 
     //Delete all slices
     var slices = volume.GetSlices();
     foreach (var slice in slices)
+    {
       volume.DeleteSlice(slice);
-  }
+    }
+  });
 ```
 
 ## Sections
@@ -697,10 +738,13 @@ var variable = voxelLayer.SelectedVariableProfile;
 
 ### Get the Current Collection of Sections
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -708,7 +752,7 @@ var variable = voxelLayer.SelectedVariableProfile;
     //via its associated volume
     var volume = voxelLayer.SelectedVariableProfile.Volume;
     var sections = volume.GetSections();
-  }
+  });
 ```
 
 ### Get the Selected Section in TOC
@@ -733,10 +777,13 @@ voxelLayer = null;
 
 ### Create a Section at the Voxel MidPoint
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -768,15 +815,18 @@ voxelLayer = null;
     //reset if needed...Normally this might be when your dockpane
     //was de-activated (ie "closed")
     voxelLayer.AutoShowExploreDockPane = true;
-  }
+  });
 ```
 
 ### Create a Horizontal Section
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -795,15 +845,18 @@ voxelLayer = null;
     horz_section.VoxelPosition = new Coordinate3D(volumeSize.X / 2, volumeSize.Y / 2, volumeSize.Z / 2);
 
     volume.CreateSection(horz_section);
-  }
+  });
 ```
 
 ### Create Sections in a Circle Pattern
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -830,15 +883,18 @@ voxelLayer = null;
         IsVisible = true
       });
     }
-  }
+  });
 ```
 
 ### Create Sections that Bisect the Voxel
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -865,15 +921,18 @@ voxelLayer = null;
         IsVisible = true
       });
     }
-  }
+  });
 ```
 
 ### Create Sections Diagonally across the Voxel
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -919,15 +978,18 @@ voxelLayer = null;
         IsVisible = true
       });
     }
-  }
+  });
 ```
 
 ### Update Section Orientation and Tilt
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -942,15 +1004,18 @@ voxelLayer = null;
       //apply the change
       volume.UpdateSection(section);
     }
-  }
+  });
 ```
 
 ### Update Section Visibility
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
 
@@ -966,39 +1031,46 @@ voxelLayer = null;
       //apply the change
       volume.UpdateSection(section);
     }
-  }
+  });
 ```
 
 ### Delete Sections
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Use the SelectedVariableProfile to get the sections
     //via its associated volume
     var volume = voxelLayer.SelectedVariableProfile.Volume;
 
     foreach (var section in volume.GetSections())
+    {
       volume.DeleteSection(section);
+    }
 
     //optional...
     if (voxelLayer.Visualization != VoxelVisualization.Volume)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Volume);
-  }
+    }
+  });
 ```
 
 ## Locked Sections
 
 ### Get the Current Collection of Locked Sections
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetLockedSectionContainerExpanded(true);
     voxelLayer.SetLockedSectionContainerVisibility(true);
 
     var locked_sections = voxelLayer.GetLockedSections();
-  }
+  });
 ```
 
 ### Get a Locked Section
@@ -1031,23 +1103,30 @@ var locked_section = MapView.Active?.GetSelectedLockedSections()?.FirstOrDefault
 
 ### Set the Variable Profile Active for Selected Locked Section
 ```csharp
-// Note: call within QueuedTask.Run()
+var mapView = MapView.Active;
+
+  await QueuedTask.Run(() =>
   {
-    var locked_section = MapView.Active?.GetSelectedLockedSections()?.FirstOrDefault();
+    var locked_section = mapView?.GetSelectedLockedSections()?.FirstOrDefault();
     if (locked_section != null)
     {
       var variable = locked_section.Layer.GetVariableProfile(locked_section.VariableName);
       locked_section.Layer.SetSelectedVariableProfile(variable);
     }
-  }
+  });
 ```
 
 ### Lock a Section/Create a Locked Section
 ```csharp
-// Note: call within QueuedTask.Run()
+var mapView = MapView.Active;
+
+  await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetLockedSectionContainerExpanded(true);
     voxelLayer.SetLockedSectionContainerVisibility(true);
@@ -1057,30 +1136,37 @@ var locked_section = MapView.Active?.GetSelectedLockedSections()?.FirstOrDefault
     var volume = voxelLayer.SelectedVariableProfile.Volume;
 
     //get the selected section
-    var section = MapView.Active.GetSelectedSections().FirstOrDefault();
+    var section = mapView.GetSelectedSections().FirstOrDefault();
     if (section == null)
     {
       section = volume.GetSections().FirstOrDefault();
     }
 
     if (section == null)
+    {
       return;
+    }
 
     //Lock the section (Creates a locked section, deletes
     //the section)
     //if (voxelLayer.CanLockSection(section))
     //    voxelLayer.LockSection(section);
     if (volume.CanLockSection(section))
+    {
       volume.LockSection(section);
-  }
+    }
+  });
 ```
 
 ### Update Locked Section Visibility
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetLockedSectionContainerExpanded(true);
     voxelLayer.SetLockedSectionContainerVisibility(true);
 
@@ -1093,44 +1179,58 @@ var locked_section = MapView.Active?.GetSelectedLockedSections()?.FirstOrDefault
       //apply change
       voxelLayer.UpdateSection(locked_section);
     }
-  }
+  });
 ```
 
 ### Unlock a Locked Section
 ```csharp
-// Note: call within QueuedTask.Run()
+var mapView = MapView.Active;
+
+  await QueuedTask.Run(() =>
   {
     if (voxelLayer.Visualization != VoxelVisualization.Surface)
+    {
       voxelLayer.SetVisualization(VoxelVisualization.Surface);
+    }
+
     voxelLayer.SetSectionContainerExpanded(true);
     voxelLayer.SetSectionContainerVisibility(true);
     voxelLayer.SetLockedSectionContainerExpanded(true);
 
     //get the selected locked section
-    var locked_section = MapView.Active.GetSelectedLockedSections().FirstOrDefault();
+    var locked_section = mapView.GetSelectedLockedSections().FirstOrDefault();
     if (locked_section == null)
+    {
       locked_section = voxelLayer.GetLockedSections().FirstOrDefault();
+    }
+
     if (locked_section == null)
+    {
       return;
+    }
 
     //Unlock the locked section (Deletes the locked section, creates
     //a section)
     if (voxelLayer.CanUnlockSection(locked_section))
+    {
       voxelLayer.UnlockSection(locked_section);
-  }
+    }
+  });
 ```
 
 ### Delete a Locked Section
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (voxelLayer.GetLockedSections().Count() == 0)
+    {
       return;
+    }
 
     //Delete the last locked section from the collection of
     //locked sections
     voxelLayer.DeleteSection(voxelLayer.GetLockedSections().Last());
-  }
+  });
 ```
 
 

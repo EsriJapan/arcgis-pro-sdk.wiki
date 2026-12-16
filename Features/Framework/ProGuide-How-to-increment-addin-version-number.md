@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide will discuss 2 approaches for implementing a tool to auto-increment the build number component of your add-in or configuration version attribute within the Config.daml. Both approaches achieve the same result and your choice will mostly depend on preferences. For convenience, this guide will only refer to add-ins but could equally be applied to configurations.

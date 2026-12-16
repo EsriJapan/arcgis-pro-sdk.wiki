@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Charts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,7 +15,7 @@ Visual Studio:         2026
 
 ### Create a simple scatter plot
 ```csharp
-//Note: QueuedTask is required to access the feature layer
+await QueuedTask.Run(() =>
   {
     // For more information on the chart CIM specification:
     // https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
@@ -47,10 +47,10 @@ Visual Studio:         2026
     // Add new chart to layer's existing list of charts (if any exist)
     var newChartsScatter = new CIMChart[] { scatterPlot };
     var allChartsScatter = (lyrDefScatter == null) ? newChartsScatter : lyrDefScatter.Charts.Concat(newChartsScatter);
-    // Add CIM chart to layer definition 
+    // Add CIM chart to layer definition
     lyrDefScatter.Charts = allChartsScatter.ToArray();
     featureLayer.SetDefinition(lyrDefScatter);
-  }
+  });
 ```
 
 ### Create a line chart with custom time binning and style
@@ -58,7 +58,7 @@ Visual Studio:         2026
 // For more information on the chart CIM specification:
   // https://github.com/Esri/cim-spec/blob/main/docs/v3/CIMCharts.md
 
-  // Note: QueuedTask is required to access the feature layer
+  await QueuedTask.Run(() =>
   {
     var lyrDefLine = featureLayer.GetDefinition();
 
@@ -106,12 +106,12 @@ Visual Studio:         2026
     // Add CIM chart to layer definition
     lyrDefLine.Charts = allChartsLine.ToArray();
     featureLayer.SetDefinition(lyrDefLine);
-  }
+  });
 ```
 
 ### Create a bar chart
 ```csharp
-// Note: QueuedTask is required to access the feature layer
+await QueuedTask.Run(() =>
   {
     var layerDefinition = featureLayer.GetDefinition();
     string fieldXAxis = "textField";
@@ -143,10 +143,10 @@ Visual Studio:         2026
     // Add new chart to layer's existing list of charts (if any exist)
     var newBarCharts = new CIMChart[] { myBarChart };
     var allChartsBar = (layerDefinition.Charts == null) ? newBarCharts : layerDefinition.Charts.Concat(newBarCharts);
-    // Add CIM chart to layer definition 
+    // Add CIM chart to layer definition
     layerDefinition.Charts = allChartsBar.ToArray();
     featureLayer.SetDefinition(layerDefinition);
-  }
+  });
 ```
 
 ### Create a histogram for every field of type Double
@@ -193,7 +193,7 @@ Visual Studio:         2026
 
   // Add new chart to layer's existing list of charts (if any exist)
   var allChartsHistogram = (lyrDefHistogram == null) ? histograms : lyrDefHistogram.Charts.Concat(histograms);
-  // Add CIM chart to layer definition 
+  // Add CIM chart to layer definition
   lyrDefHistogram.Charts = allChartsHistogram.ToArray();
   featureLayer.SetDefinition(lyrDefHistogram);
 ```
@@ -256,7 +256,7 @@ Visual Studio:         2026
   // Add new chart to layer's existing list of charts (if any exist)
   var newChartsBar = new CIMChart[] { barChart };
   var allBarCharts = (lyrDefBar == null) ? newChartsBar : lyrDefBar.Charts.Concat(newChartsBar);
-  // Add CIM chart to layer definition 
+  // Add CIM chart to layer definition
   lyrDefBar.Charts = allBarCharts.ToArray();
   featureLayer.SetDefinition(lyrDefBar);
 ```
@@ -298,7 +298,7 @@ Visual Studio:         2026
   // Add new chart to layer's existing list of charts (if any exist)
   var newCharts = new CIMChart[] { pieChart };
   var allCharts = (lyrDef?.Charts == null) ? newCharts : lyrDef.Charts.Concat(newCharts);
-  // Add CIM chart to layer definition 
+  // Add CIM chart to layer definition
   lyrDef.Charts = allCharts.ToArray();
   featureLayer.SetDefinition(lyrDef);
 ```

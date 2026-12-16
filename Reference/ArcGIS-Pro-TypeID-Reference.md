@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          4/30/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2022
+Date:          11/18/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <table class="tg table table-bordered table-striped">
 <tr>
@@ -42,6 +42,8 @@ Visual Studio: 2022
 <tr><td>cad_fc_point</td><td>CAD, Point, FeatureClass</td></tr>
 <tr><td>cad_fc_polygon</td><td>CAD, Polygon, FeatureClass</td></tr>
 <tr><td>cad_fc_polyline</td><td>CAD, Line, FeatureClass</td></tr>
+<tr><td>CalculatedVariable</td><td></td></tr>
+<tr><td>calculatedVariable_bacalc</td><td>File</td></tr>
 <tr><td>cim_layer</td><td>Layer, CIM, Container</td></tr>
 <tr><td>cim_layout</td><td>CIM</td></tr>
 <tr><td>cim_map_basemap</td><td>Map, CIM, Container</td></tr>
@@ -176,7 +178,7 @@ Visual Studio: 2022
 <tr><td>file_knowledgegraph</td><td>File, AddToMap, Container</td></tr>
 <tr><td>file_las</td><td>File</td></tr>
 <tr><td>file_lasd</td><td>File</td></tr>
-<tr><td>file_laz</td><td>File</td></tr>
+<tr><td>file_lcc</td><td>File</td></tr>
 <tr><td>file_ldcfg</td><td>File</td></tr>
 <tr><td>file_lpk</td><td>File, Layer, Package, AddToMap</td></tr>
 <tr><td>file_lpk_schema</td><td>File, Layer, Package</td></tr>
@@ -206,6 +208,7 @@ Visual Studio: 2022
 <tr><td>file_pcotd</td><td>File</td></tr>
 <tr><td>file_pctd</td><td>File</td></tr>
 <tr><td>file_pdf</td><td>File, AddToMap</td></tr>
+<tr><td>file_ply</td><td>File</td></tr>
 <tr><td>file_popup</td><td>File</td></tr>
 <tr><td>file_ppkx</td><td>File, Package</td></tr>
 <tr><td>file_ps</td><td>File, Video</td></tr>
@@ -253,6 +256,7 @@ Visual Studio: 2022
 <tr><td>layer_raster</td><td>Layer, Raster</td></tr>
 <tr><td>layer_service</td><td>Layer, Service</td></tr>
 <tr><td>layer_tin</td><td>Layer</td></tr>
+<tr><td>locator_batch_geocode</td><td>Portal, Locator, Container</td></tr>
 <tr><td>locator_eagle</td><td>Locator</td></tr>
 <tr><td>locator_egdb</td><td>Locator, EGDB</td></tr>
 <tr><td>locator_fgdb</td><td>Locator, FGDB</td></tr>

@@ -1,9 +1,9 @@
 
-```
+```text
 Language:      c#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  esri, http://www.esri.com
+Organization:  esri, https://www.esri.com
 Date:          9/28/2021  
 ArcGIS Pro:    2.9 
 Visual Studio: 2017, 2019
@@ -13231,7 +13231,7 @@ public void ShowCustomPopup()
     //Create custom popup content
     var popups = new List<PopupContent>();
     popups.Add(new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"));
-    popups.Add(new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri"));
+    popups.Add(new PopupContent(new Uri("https://www.esri.com/"), "Custom tooltip from Uri"));
 
     mapView.ShowCustomPopup(popups);
 }
@@ -13252,7 +13252,7 @@ public void ShowCustomPopup()
   var popups = new List<PopupContent>
         {
             new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
-            new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
+            new PopupContent(new Uri("https://www.esri.com/"), "Custom tooltip from Uri")
         };
   mapView.ShowCustomPopup(popups);
 }

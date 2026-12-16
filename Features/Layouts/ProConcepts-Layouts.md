@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -1181,7 +1181,7 @@ A display constraint can **_not_** be applied to any empty map frame, a map fram
 
 ## Layout Metadata
 
-Layout implements the `ArcGIS.Desktop.Core.IMetadataInfo` interface to provide read and write access to its metadata&#42;. Layout metadata is saved with the layout in the .aprx. Metadata retrieved from the layout will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
+Layout implements the `ArcGIS.Desktop.Core.IMetadataInfo` interface to provide read and write access to its metadata&#42;. Layout metadata is saved with the layout in the .aprx. Metadata retrieved from the layout will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.html#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
@@ -1694,17 +1694,18 @@ Here is an illustration of a LayoutTrayButton whose popup contains a combobox.
 The xaml for the view has the comboboxes DropDownOpened and DropDownClosed events hooked into the provided PopupOpened and PopupClosed handlers. 
 
 ```xaml
- <Border BorderThickness="1" BorderBrush="{DynamicResource Esri_Blue}">
+ <Border BorderThickness="0" BorderBrush="{DynamicResource Esri_Blue}" CornerRadius="5">
     <StackPanel
             Margin="1"
             Width="Auto" Height="Auto"
             Background="Transparent">
       <!--this is the header-->
-      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"        
+      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"
+                    VerticalAlignment="Center" Height="30"
                     Foreground="{DynamicResource Esri_Blue}"
                     Background="{DynamicResource Esri_Gray105}"
                     IsChecked="{Binding IsChecked, Mode=TwoWay}" >
-        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}"
+        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}" Margin="5,0,0,0"
               Text="{Binding Heading, Mode=OneWay}"/>
       </CheckBox>
       
@@ -1720,7 +1721,7 @@ The xaml for the view has the comboboxes DropDownOpened and DropDownClosed event
                                                           DropDownClosed="PopupClosed" >
           <ComboBoxItem>red</ComboBoxItem>
           <ComboBoxItem>green</ComboBoxItem>
-          <ComboBoxItem>b;ie</ComboBoxItem>
+          <ComboBoxItem>blue</ComboBoxItem>
           <ComboBoxItem>black</ComboBoxItem>
           <ComboBoxItem>white</ComboBoxItem>
         </ComboBox>

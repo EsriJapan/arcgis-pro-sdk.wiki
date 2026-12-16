@@ -4,9 +4,9 @@ Language:              C#
 Subject:               GeometryEngine  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -15,9 +15,9 @@ Visual Studio:         2026
 
 ### Accelerate Geometries
 ```csharp
-// Use acceleration to speed up relational operations.  Accelerate your source geometry only if you are going to test many other geometries against it. 
+// Use acceleration to speed up relational operations.  Accelerate your source geometry only if you are going to test many other geometries against it.
   // Acceleration is applicable for polylines and polygons only. Note that accelerated geometries take more memory so if you aren't going to get any
-  // benefit from accelerating it, don't do it. 
+  // benefit from accelerating it, don't do it.
 
   // The performance of the following GeometryEngine functions are the only ones which can be improved with an accelerated geometry.
   //    GeometryEngine.Instance.Contains
@@ -31,7 +31,7 @@ Visual Studio:         2026
   //    GeometryEngine.Instance.Within
 
 
-  // Note: Needs QueuedTask to run
+  await QueuedTask.Run(() =>
   {
     // accelerate the geometry to test
     var acceleratedPoly = GeometryEngine.Instance.AccelerateForRelationalOperations(polygon);
@@ -45,7 +45,7 @@ Visual Studio:         2026
 
       // do something with the results...
     }
-  }
+  });
 ```
 
 ### Determine area of a polygon
@@ -86,7 +86,7 @@ var g1 = PolygonBuilderEx.FromJson("{\"rings\": [ [ [0, 0], [10, 0], [10, 10], [
   // get the polygon
   donut = pb.ToGeometry();
 
-  // get the boundary 
+  // get the boundary
   Geometry g = GeometryEngine.Instance.Boundary(donut);
   Polyline boundary = g as Polyline;
 
@@ -170,9 +170,9 @@ List<Coordinate3D> coords2 =
 
   // polyline.HasZ = true
   // polyline.Points[1].HasZ = true
-  // polyline.Points[1].Z  = NaN   
+  // polyline.Points[1].Z  = NaN
   // polyline.Points[4].HasZ = true
-  // polyline.Points[4].Z  = NaN   
+  // polyline.Points[4].Z  = NaN
 
   Polyline polylineNoNaNZs = GeometryEngine.Instance.CalculateNonSimpleZs(polyline, 0) as Polyline;
 
@@ -371,7 +371,7 @@ PolylineBuilderEx.CreatePolyline(fourthLinePts),
 
 ### Polygon contains MapPoints, Polylines, Polygons
 ```csharp
-// build a polygon      
+// build a polygon
   List<MapPoint> pts =
   [
     MapPointBuilderEx.CreateMapPoint(1.0, 1.0),
@@ -442,9 +442,9 @@ MapPointBuilderEx.CreateMapPoint(2.0, 1.0),
   // hullPoly.Area = 1
   // hullPoly.PointCount = 5
 
-  // 
+  //
   // convex hull around a line - returns a polyline or polygon
-  // 
+  //
 
   List<MapPoint> polylineList = [MapPointBuilderEx.CreateMapPoint(1.0, 1.0), MapPointBuilderEx.CreateMapPoint(2.0, 2.0)];
 
@@ -514,9 +514,9 @@ MapPointBuilderEx.CreateMapPoint(1.0, 1.0),
   bool crosses = GeometryEngine.Instance.Crosses(pt, pt2);         // crosses = false
   crosses = GeometryEngine.Instance.Crosses(pt, pt);               // crosses = false
 
-  // 
+  //
   // pt and line
-  // 
+  //
 
   List<MapPoint> list =
   [
@@ -546,7 +546,7 @@ MapPointBuilderEx.CreateMapPoint(6.0, 2.0),
   crosses = GeometryEngine.Instance.Crosses(poly1, pt);              // crosses = false
   crosses = GeometryEngine.Instance.Crosses(pt, poly1);              // crosses = false
 
-  // 
+  //
   // line and line
   //
   List<MapPoint> list2 =
@@ -615,7 +615,7 @@ MapPointBuilderEx.CreateMapPoint(4.0, 1.0, sr),
   // segments1[1].StartCoordinate = 4, 4
   // segments1[1].EndCoordinate = 4, 1
 
-  // polygon 
+  // polygon
   polygon = PolygonBuilderEx.CreatePolygon(list);
   isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
   cutGeometries = GeometryEngine.Instance.Cut(polygon, cutter) as List<Geometry>;
@@ -686,9 +686,9 @@ MapPointBuilderEx.CreateMapPoint(6.0, 2.0),
 
   disjoint = GeometryEngine.Instance.Disjoint(multiPoint, pt);     // result is false
 
-  // 
+  //
   // pt and line
-  // 
+  //
 
   List<MapPoint> list =
   [
@@ -720,7 +720,7 @@ MapPointBuilderEx.CreateMapPoint(6.0, 2.0),
   disjoint = GeometryEngine.Instance.Disjoint(poly1, pt);          // result is true
   disjoint = GeometryEngine.Instance.Disjoint(pt, poly1);          // result is true
 
-  // 
+  //
   // line and line
   //
 
@@ -774,7 +774,7 @@ MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1.0, 1.0);
   MapPoint pt3 = MapPointBuilderEx.CreateMapPoint(4.0, 2.0);
 
   //
-  // pt and pt 
+  // pt and pt
   //
   double d = GeometryEngine.Instance.Distance(pt1, pt2);         // d = Math.Sqrt(2)
 
@@ -829,7 +829,7 @@ MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1.0, 1.0);
 
 ### Determine 3D distance between two Geometries
 ```csharp
-// between points 
+// between points
   MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1, 1, 1);
   MapPoint pt2 = MapPointBuilderEx.CreateMapPoint(2, 2, 2);
   MapPoint pt3 = MapPointBuilderEx.CreateMapPoint(10, 2, 1);
@@ -957,7 +957,7 @@ Envelope env = EnvelopeBuilderEx.CreateEnvelope(100.0, 100.0, 500.0, 500.0);
   // result.Parts[0].Points[2] = 0, 0, 10, 20
   // result.Parts[0].Points[3] = 1, -1, 10, 20
 
-  // extend with no intersection 
+  // extend with no intersection
 
   polyline = PolylineBuilderEx.CreatePolyline(
   [
@@ -1462,7 +1462,7 @@ string json = "{\"hasM\":true,\"rings\":[[[-3000,-2000,10],[-2000,-2000,15],[-10
   polygon = PolygonBuilderEx.FromJson(json);
 
   GeometryEngine.Instance.GetMinMaxM(polygon, out double minM, out double maxM);
-  // minM = -30 
+  // minM = -30
   // maxM = 20
 
   json = "{\"hasM\":true,\"paths\":[[[-3000,-2000,10],[-2000,-2000,null],[-1000,-2000,null]]]}";
@@ -1648,7 +1648,7 @@ string json = "{\"hasM\":true,\"paths\":[[[-3000,-2000,-3],[-2000,-2000,-2],[-10
 string json = "{\"hasM\":true,\"paths\":[[[0,0,-1],[1,0,0],[1,1,1],[1,2,2],[3,1,3],[5,3,4],[9,5,5],[7,6,6]]],\"spatialReference\":{\"wkid\":4326}}";
   polyline = PolylineBuilderEx.FromJson(json);
 
-  // Interpolate using points (0, 0, 17), (1, 0, 42), (7, 6, 18) 
+  // Interpolate using points (0, 0, 17), (1, 0, 42), (7, 6, 18)
   List<MapPoint> updatePoints = new(3);
   MapPointBuilderEx builder = new(0, 0)
   {
@@ -1823,7 +1823,7 @@ string json = "{\"hasM\":true,\"paths\":[[[-4,1,1],[-4,3,2],[-2,3,3],[-2,5,1]],[
   // distances.Count = 4
   // distances[0] = 2 measured to the point (-4, 3, 2)
   // distances[1] = 5 measured to the point (-2, 4, 2). Its M-value is interpolated from the segment (-2, 3, 3) -> (-2, 5, 1)
-  // distances[2] = 9 measured to the point (3, 2, 2) 
+  // distances[2] = 9 measured to the point (3, 2, 2)
   // distances[3] = 16 measured to the point (6, -2, 2)
 
   // Get the distances as a ratio of the distance measured from the start of the multipart and the total length of the multipart
@@ -1943,7 +1943,8 @@ new Coordinate2D(-8, 2), new Coordinate2D(5, -3), new Coordinate2D(7, 2), new Co
   pointBuilder.M = 3;
   MapPoint point2 = pointBuilder.ToGeometry();
 
-  polyline = PolylineBuilderEx.CreatePolyline([point1, point2], AttributeFlags.HasM); ;
+  polyline = PolylineBuilderEx.CreatePolyline([point1, point2], AttributeFlags.HasM);
+  ;
 
   Polyline outPolyline = GeometryEngine.Instance.OffsetMs(polyline, 2) as Polyline;
   // The xy-values of the points in outPolyline are the same as the points in the input polyline.
@@ -2015,7 +2016,7 @@ string json = "{\"hasM\":true,\"paths\":[[[5,4,6],[6,4,5],[8,6,7]],[[0,0,1],[0,1
 string json = "{\"hasM\":true,\"paths\":[[[5,4,6],[6,4,5],[8,6,7]]],\"spatialReference\":{\"wkid\":4326}}";
   polyline = PolylineBuilderEx.FromJson(json);
   Polyline outputPolyline = GeometryEngine.Instance.ReverseMs(polyline) as Polyline;
-  // The xy-coordinates in outputPolyline are not changed. 
+  // The xy-coordinates in outputPolyline are not changed.
   // The M-values in outputPolyline are: { 7, 5, 6 }
 ```
 
@@ -2035,8 +2036,8 @@ string json = "{\"hasM\":true,\"paths\":[[[-3000,-2000,1],[-2000,-2000,2],[-1000
   polyline = PolylineBuilderEx.FromJson(json);
 
   Polyline outPolyline = GeometryEngine.Instance.SetMsAsDistance(polyline, AsRatioOrLength.AsLength) as Polyline;
-  // The xy-coordinates don't change. 
-  // The M-values of the vertices in outPolyline are (x, y, m): 
+  // The xy-coordinates don't change.
+  // The M-values of the vertices in outPolyline are (x, y, m):
   // { 0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000 }
 
   json = "{\"hasM\":true,\"rings\":[[[0,0],[0,3000],[4000,3000],[4000,0],[0,0]]],\"spatialReference\":{\"wkid\":3857}}";
@@ -2054,14 +2055,14 @@ string json = "{\"hasM\":true,\"paths\":[[[0,0,1],[3,0,2],[3,6,3],[7,6,4]]],\"sp
 
   Polyline outputPolyline = GeometryEngine.Instance.SetMsAsDistance(polyline, origin, 0.5, 1, true) as Polyline;
   // The xy-coordinates of the polyline don't change.
-  // The points of outputPolyline are (x, y, m): 
+  // The points of outputPolyline are (x, y, m):
   // (0, 0, 1), (3, 0, 2.5), (3, 6, 5.5), (7, 6, 7.5)
 
   // Measurements will start at the end of the polyline, point (7, 6)
   origin = new Coordinate2D(4, 6);
 
   outputPolyline = GeometryEngine.Instance.SetMsAsDistance(polyline, origin, 0.5, 1, true) as Polyline;
-  // The points of outputPolyline are (x, y, m): 
+  // The points of outputPolyline are (x, y, m):
   // (0, 0, 7.5), (3, 0, 6), (3, 6, 3), (7, 6, 1)
 ```
 
@@ -2103,7 +2104,7 @@ string json = "{\"hasM\":true,\"paths\":[[[-8,2,1],[-8,5,8],[-5,5,0],[-5,7,12]],
   Coordinate2D origin = new(-5, 6);
 
   Polyline outputPolyline = GeometryEngine.Instance.UpdateAllMsByMs(polyline, origin, 1, 0, true);
-  // The xy-coordinates don't change. 
+  // The xy-coordinates don't change.
   // The M-values of the vertices in part 0 of outputPolyline are { 27, 20, 12, 0 }
   // The M-values of the vertices in part 1 of outputPolyline are { 27, 37, 57, 62 }
 
@@ -2296,7 +2297,7 @@ List<Coordinate2D> coords2D =
   Multipoint multipoint = MultipointBuilderEx.CreateMultipoint(coords2D, SpatialReferences.WGS84);
 
   IReadOnlyList<Geometry> result = GeometryEngine.Instance.MultipartToSinglePart(multipoint);
-  // result.Count = 4, 
+  // result.Count = 4,
 
   // 'explode' a multipart polygon
   result = GeometryEngine.Instance.MultipartToSinglePart(multipartPolygon);
@@ -2364,9 +2365,9 @@ MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1, 1, 1);
   // result.PointIndex = 0
   // result.RightSide = false
 
-  // 
+  //
   // multipoint built from pt1, pt2.   should be closer to pt2
-  // 
+  //
   Multipoint multipoint = MultipointBuilderEx.CreateMultipoint([pt1, pt2]);
   result = GeometryEngine.Instance.NearestPoint3D(multipoint, pt3);
   // result.Point = 2, 2, 2
@@ -2450,8 +2451,8 @@ MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1.5, 1.5);
   //
   bool overlaps = GeometryEngine.Instance.Overlaps(pt1, pt2);        // overlaps = false
   overlaps = GeometryEngine.Instance.Overlaps(pt1, pt1);             // overlaps = false
-                                                                     // Two geometries overlap if the region of their intersection is of the same dimension as the geometries involved and 
-                                                                     // is not equivalent to either of the geometries.  
+                                                                     // Two geometries overlap if the region of their intersection is of the same dimension as the geometries involved and
+                                                                     // is not equivalent to either of the geometries.
 
   List<MapPoint> pts = [pt1, pt2, pt3];
 
@@ -2495,7 +2496,7 @@ MapPoint pt = MapPointBuilderEx.CreateMapPoint(1.0, 3.0, SpatialReferences.WGS84
   bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
 
   // create the spatial reference to project to
-  SpatialReference northPole = SpatialReferenceBuilder.CreateSpatialReference(102018);   // north pole stereographic 
+  SpatialReference northPole = SpatialReferenceBuilder.CreateSpatialReference(102018);   // north pole stereographic
 
   // project
   Geometry geometry = GeometryEngine.Instance.Project(polygon, northPole);
@@ -2655,7 +2656,7 @@ SpatialReference sr = SpatialReferences.WGS84;
   // reflect a polygon about the line
   Polygon reflectedPolygon = GeometryEngine.Instance.ReflectAboutLine(polygon, line) as Polygon;
 
-  // reflectedPolygon points are 
+  // reflectedPolygon points are
   //    (2, -1), (4, -1), (4, 1), (2, -1)
 ```
 
@@ -2672,7 +2673,7 @@ SpatialReference sr = SpatialReferences.WGS84;
   List<MapPoint> points = [point0, point1, point2];
   Multipoint multipoint = MultipointBuilderEx.CreateMultipoint(points, SpatialReferences.WGS84);
 
-  // polygon 
+  // polygon
   List<Coordinate2D> polygonCoords =
   [
       new Coordinate2D(-10, 0),
@@ -3127,7 +3128,7 @@ List<Coordinate2D> coords =
   // simpleSegments.Count = 5
 
   // simplify it (with force = true)
-  // detection of intersections, overlaps occur 
+  // detection of intersections, overlaps occur
   simplePolyline = GeometryEngine.Instance.SimplifyPolyline(polyline, SimplifyType.Planar, true);
   // simplePolyline.PartCount = 3
   simpleParts = simplePolyline.Parts;
@@ -3190,7 +3191,7 @@ var slices = GeometryEngine.Instance.SlicePolygonIntoEqualParts(polygon, 3, 0, S
   Polygon p = PolygonBuilderEx.CreatePolygon(list2D);
   slices = GeometryEngine.Instance.SlicePolygonIntoEqualParts(p, 2, 0, SliceType.Strips);
 
-  // slice[0] coordinates - (1.0, 1.0), (1.0, 1.5), (2.0, 1.5), (2.0, 1.0), (1.0, 1.0) 
+  // slice[0] coordinates - (1.0, 1.0), (1.0, 1.5), (2.0, 1.5), (2.0, 1.0), (1.0, 1.0)
   // slice[1] coordinates - (1.0, 1.5), (1.0, 2.0), (2.0, 2.0), (2.0, 1.5), (1.0, 1.5)
 
   slices = GeometryEngine.Instance.SlicePolygonIntoEqualParts(p, 2, Math.PI / 4, SliceType.Strips);
@@ -3524,7 +3525,7 @@ MapPoint pt1 = MapPointBuilderEx.CreateMapPoint(1.0, 1.0);
 
 ### MapPoints, Polylines, Polygons within Polygon
 ```csharp
-// build a polygon      
+// build a polygon
   List<MapPoint> pts =
   [
     MapPointBuilderEx.CreateMapPoint(1.0, 1.0),

@@ -4,9 +4,9 @@ Language:              C#
 Subject:               GraphicsLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -14,10 +14,12 @@ Visual Studio:         2026
 ### Create GraphicsLayer
 ```csharp
 if (map.MapType != MapType.Map)
+  {
     return;// not 2D
+  }
 
   var gl_param = new GraphicsLayerCreationParams { Name = "Graphics Layer" };
-  // Note: must be called on the QueuedTask
+  await QueuedTask.Run(() =>
   {
     //By default will be added to the top of the TOC
     graphicsLayer = LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map);
@@ -35,7 +37,7 @@ if (map.MapType != MapType.Map)
 
     // or use the specific CreateGroupLayer method
     LayerFactory.Instance.CreateGroupLayer(map, -1, "Graphics Layer");
-  }
+  });
 ```
 
 ### Accessing GraphicsLayer
@@ -49,61 +51,60 @@ if (map.MapType != MapType.Map)
   graphicsLayer = map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().FirstOrDefault();
   if (graphicsLayer != null)
   {
-    //TODO...use the graphics layer      
+    //TODO...use the graphics layer
   }
-  //Or, Get and set the graphic layer that acts as the target for interactive drawing tools. 
+  //Or, Get and set the graphic layer that acts as the target for interactive drawing tools.
   targetGraphicsLayer = map.TargetGraphicsLayer; // get the target graphics layer
   map.TargetGraphicsLayer = graphicsLayer; // set the target graphics layer
 ```
 
 ### Copy Graphic elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     var elems = sourceGraphicsLayer.FindElements(new List<string>() { "Point 1", "Line 3", "Text 1" });
     var copiedElements = targetGraphicsLayer.CopyElements(elems);
-  }
+  });
 ```
 
 ### Remove Graphic elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     graphicsLayer.RemoveElements(graphicsLayer.GetSelectedElements());
-  }
+  });
 ```
 
 ## Create Graphic Elements
 
 ### Point Graphic Element using CIMGraphic
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Place symbol in the center of the map
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     var location = extent.Center;
 
     //specify a symbol
     var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                           ColorFactory.Instance.GreenRGB);
 
-    //create a CIMGraphic 
+    //create a CIMGraphic
     var graphic = new CIMPointGraphic()
     {
       Symbol = pt_symbol.MakeSymbolReference(),
       Location = location //center of map
     };
     graphicsLayer.AddElement(graphic);
-  }
+  });
 ```
 
 ### Line Graphic Element using CIMGraphic
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
-    //On the QueuedTask
     //Place a line symbol using the extent's lower left and upper right corner.
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     //get the lower left corner of the extent
     var pointFromCoordinates = new Coordinate2D(extent.XMin, extent.YMin);
     //get the upper right corner of the extent
@@ -115,23 +116,22 @@ if (map.MapType != MapType.Map)
     //specify a symbol
     var line_symbol = SymbolFactory.Instance.ConstructLineSymbol(
                           ColorFactory.Instance.GreenRGB);
-    //create a CIMGraphic 
+    //create a CIMGraphic
     var graphic = new CIMLineGraphic()
     {
       Symbol = line_symbol.MakeSymbolReference(),
       Line = lineSegment,
     };
     graphicsLayer.AddElement(graphic);
-  }
+  });
 ```
 
 ### Polygon Graphic Element using CIMGraphic
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
-    //On the QueuedTask
     //Place a polygon symbol using the mapview extent geometry
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     //Contract the extent
     var polygonEnv = extent.Expand(-100000, -90000, false);
     //create a polygon using the envelope
@@ -141,22 +141,22 @@ if (map.MapType != MapType.Map)
     var poly_symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
                           ColorFactory.Instance.GreenRGB);
 
-    //create a CIMGraphic 
+    //create a CIMGraphic
     var graphic = new CIMPolygonGraphic()
     {
       Symbol = poly_symbol.MakeSymbolReference(),
       Polygon = polygon,
     };
     graphicsLayer.AddElement(graphic);
-  }
+  });
 ```
 
 ### Multi-point Graphic Element using CIMGraphic
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Place a multipoint graphic using the mapview extent geometry
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     //Contract the extent
     var polygonEnv = extent.Expand(-100000, -90000, false);
     //create a polygon using the envelope
@@ -166,37 +166,37 @@ if (map.MapType != MapType.Map)
     //specify a symbol
     var point_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                           ColorFactory.Instance.GreenRGB);
-    //create a CIMGraphic 
+    //create a CIMGraphic
     var graphic = new CIMMultipointGraphic
     {
       Symbol = point_symbol.MakeSymbolReference(),
       Multipoint = multiPoints
     };
     graphicsLayer.AddElement(graphic);
-  }
+  });
 ```
 
 ### Graphic Element using CIMSymbol
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Place symbol in the center of the map
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     var location = extent.Center;
 
     //specify a symbol
     var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
                           ColorFactory.Instance.GreenRGB);
     graphicsLayer.AddElement(location, pt_symbol);
-  }
+  });
 ```
 
 ### Text Graphic Element
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Place symbol in the center of the map
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     var location = extent.Center;
 
     //specify a text symbol
@@ -204,15 +204,18 @@ if (map.MapType != MapType.Map)
     (ColorFactory.Instance.BlackRGB, 8.5, "Corbel", "Regular");
 
     graphicsLayer.AddElement(location, text_symbol, "Text Example");
-  }
+  });
 ```
 
 ### Bulk Graphics creation
 ```csharp
 //Point Feature layer to convert into graphics
-  var lyr = MapView.Active?.Map?.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(s => s.ShapeType == esriGeometryType.esriGeometryPoint);
-  if (lyr == null) return;
-  // Note: must be called on the QueuedTask
+  var lyr = mapView?.Map?.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(s => s.ShapeType == esriGeometryType.esriGeometryPoint);
+  if (lyr == null)
+  {
+    return;
+  }
+  await QueuedTask.Run(() =>
   {
     //Point symbol for graphics
     var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(CIMColor.CreateRGBColor(100, 255, 40), 10, SimpleMarkerStyle.Circle);
@@ -240,28 +243,28 @@ if (map.MapType != MapType.Map)
         }
       }
     }
-    //Magic happens...Add all the features to the Graphics layer 
+    //Magic happens...Add all the features to the Graphics layer
     graphicsLayer.AddElements(listGraphicElements);
-  }
+  });
 ```
 
 ## Graphic Elements Selection
 
 ### Select Graphic Elements
 ```csharp
-var elements = graphicsLayer.GetElementsAsFlattenedList()
-                      .Where(e => e.Name.StartsWith("Text"));
-  // Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
+    var elements = graphicsLayer.GetElementsAsFlattenedList()
+                        .Where(e => e.Name.StartsWith("Text"));
     graphicsLayer.SelectElements(elements);
     //or select one element
     graphicsLayer.SelectElement(elements.FirstOrDefault());
-  }
+  });
 ```
 
 ### Find Graphic elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Find elements by name
     var elems = graphicsLayer.FindElements(new List<string>() { "Point 1", "Line 3", "Text 1" });
@@ -276,35 +279,35 @@ var elements = graphicsLayer.GetElementsAsFlattenedList()
     var textGraphics = graphicsLayer.GetElementsAsFlattenedList().Where(elem => elem.GetGraphic() is CIMTextGraphic);
     //Find all picture graphics in the Graphics Layer
     var pictureGraphic = graphicsLayer.GetElementsAsFlattenedList().Where(elem => elem.GetGraphic() is CIMPictureGraphic);
-  }
+  });
 ```
 
 ### Spatial selection of elements in all Graphics Layers
 ```csharp
 //Map Tool is used to perform Spatial selection.
-//Graphic selection uses the selection geometry 
-//to intersect the geometries of those elements (graphic or group) 
-//that will be selected and then highlights them. 
+//Graphic selection uses the selection geometry
+//to intersect the geometries of those elements (graphic or group)
+//that will be selected and then highlights them.
 {
   var selPoly = geometry as Polygon;
-  // Note: must be called on the QueuedTask
+  await QueuedTask.Run(() =>
   {
     //note: the selected elements may belong to more than one layer...
-    var elems = MapView.Active.SelectElements(selPoly, SelectionCombinationMethod.New);
-  }
+    var elems = mapView.SelectElements(selPoly, SelectionCombinationMethod.New);
+  });
 }
 ```
 
 ### Spatial selection of elements in one graphics layer
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Create an extent to use for the spatial selection
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     var selectionExtent = extent.Expand(0.5, 0.5, true);
     //Select elements in specified graphics layer using the selection extent.
-    var selectedElements = MapView.Active.SelectElements(graphicsLayer, selectionExtent, SelectionCombinationMethod.Add);
-  }
+    var selectedElements = mapView.SelectElements(graphicsLayer, selectionExtent, SelectionCombinationMethod.Add);
+  });
 ```
 
 ### Select Text Graphic Elements
@@ -315,19 +318,21 @@ var all_text = graphicsLayer.GetElementsAsFlattenedList()
 
 ### Un-Select Graphic elements
 ```csharp
-//unselect the first element in the currently selected elements
-  var elem = graphicsLayer.GetSelectedElements().FirstOrDefault();
-  // Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
+    //unselect the first element in the currently selected elements
+    var elem = graphicsLayer.GetSelectedElements().FirstOrDefault();
     if (elem != null)
+    {
       //Unselect one element
       graphicsLayer.UnSelectElement(elem);
+    }
 
     //unselect all elements
     graphicsLayer.UnSelectElements();
     //equivalent to
     graphicsLayer.ClearSelection();
-  }
+  });
 ```
 
 ## Graphic Element Events
@@ -361,21 +366,25 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
 
 ### Group Graphic Elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     var elemsToGroup = graphicsLayer.GetSelectedElements();
     //group  elements
     groupElement = graphicsLayer.GroupElements(elemsToGroup);
-  }
+  });
 ```
 
 ### Un-Group Graphic Elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
-    var selectedElements = graphicsLayer.GetSelectedElements().ToList(); ;
+    var selectedElements = graphicsLayer.GetSelectedElements().ToList();
+    ;
     if (selectedElements?.Count == 0)//must be at least 1.
+    {
       return;
+    }
+
     var elementsToUnGroup = new List<GroupElement>();
     //All selected elements should be grouped.
     if (selectedElements.Count() == selectedElements.OfType<GroupElement>().Count())
@@ -384,10 +393,12 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
       elementsToUnGroup = selectedElements.ConvertAll(x => (GroupElement)x);
     }
     if (elementsToUnGroup.Count() == 0)
+    {
       return;
+    }
     //UnGroup
     graphicsLayer.UnGroupElements(elementsToUnGroup);
-  }
+  });
 ```
 
 ### Parent of GroupElement
@@ -400,7 +411,7 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
 
 ### Ordering: Send backward and Bring forward
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //get the current selection set
     var sel_elems = graphicsLayer.GetSelectedElements();
@@ -419,29 +430,34 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
       //send to the back (of parent)
       //graphicsLayer.SendToBack(sel_elems);
     }
-  }
+  });
 ```
 
 ### Get Z-Order
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     var selElementsZOrder = graphicsLayer.GetSelectedElements();
     //list out the z order
     foreach (var elem in selElementsZOrder)
+    {
       System.Diagnostics.Debug.WriteLine($"{elem.Name}: z-order {elem.ZOrder}");
-  }
+    }
+  });
 ```
 
 ## Modifying Graphic Elements
 
 ### Move Graphic Elements
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
     //Each selected element will move to a set distance to the upper right.
     var selElements = graphicsLayer.GetSelectedElements();
-    if (selElements.Count == 0) return;
+    if (selElements.Count == 0)
+    {
+      return;
+    }
     //Move the element up
     foreach (var selElement in selElements)
     {
@@ -452,14 +468,13 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
       //Move the element's Anchor point to the upper right.
       selElement.SetAnchorPoint(pointsList[1]);
     }
-  }
+  });
 ```
 
 ### Modify symbology of a Graphic Element
 ```csharp
-// Note: must be called on the QueuedTask
+await QueuedTask.Run(() =>
   {
-    //within a queued Task
     //get the first line element in the layer
     var ge = graphicsLayer.FindElement("Line 10") as GraphicElement;
     var graphic = ge.GetGraphic();
@@ -473,7 +488,7 @@ ArcGIS.Desktop.Layouts.Events.ElementEvent.Subscribe((args) =>
       //apply the change
       ge.SetGraphic(lineGraphic);
     }
-  }
+  });
 ```
 
 

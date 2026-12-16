@@ -1,10 +1,10 @@
 ## ProSnippets: Migrating to 2.0 
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
+Organization:  Esri, https://www.esri.com
 Date:          9/28/2021  
 ArcGIS Pro:    2.9 
 Visual Studio: 2017, 2019

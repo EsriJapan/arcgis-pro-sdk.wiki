@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026 
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026 
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -72,6 +72,8 @@ Visual Studio: 2026
    * [Map Topology Graph](#map-topology-graph)
  * [UI controls](#ui-controls)
    * [Geometry Vertices](#geometry-vertices)
+   * [Selection Tools](#selection-tools)
+   * [Selection control](#selection-control)
    * [Inspector Grid](#inspector-grid)
      * [Inspector Provider](#inspector-provider)
  * [Editing Options](#editing-options)
@@ -2690,7 +2692,7 @@ These classes represent the topological editing options shown in the Topology dr
 
 Extension methods on the Map class can be used to interact with these topology property classes. Use [GetAvailableTopologiesAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14668.html) to retrieve the set of topologies present in the current map or [GetTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14669.html) to retrieve a specific topology by name. 
 
-The active topology properties can be retrieved using [GetActiveTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api/reference/topic14665.html).  Set the map topology as active using the combination of [CanSetMapTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14658.html) and [SetMapTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14698.html) or set a specific geodatabase topology as active by [CanSetActiveTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14655.html) and [SetActiveTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14675.html).  Set the active topology to "No topology" using the [CanClearTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14654.html) and [ClearTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14661.html) methods. 
+The active topology properties can be retrieved using [GetActiveTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14665.html).  Set the map topology as active using the combination of [CanSetMapTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14658.html) and [SetMapTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14698.html) or set a specific geodatabase topology as active by [CanSetActiveTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14655.html) and [SetActiveTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14675.html).  Set the active topology to "No topology" using the [CanClearTopology](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14654.html) and [ClearTopologyAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14661.html) methods. 
 
 Here are some snippets illustrating the methods referenced above. 
 
@@ -2908,6 +2910,59 @@ The Geometry control displaying the Selected Vertices tab and the associated sel
 
 
 A sample using the Geometry control can be found at [GeometryControl](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
+
+### Selection Tools
+The [SelectionToolPickerControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic37627.html) provides a UI for displaying the group of selection tools in a single control.  It consists of a command link button which displays the current selection tool along with guiding text depending upon whether a selection exists in the current map or not.  The button has a dropdown which displays the standard set of selection tools. This set of tools is defined by the toolpalette `esri_mapping_selectToolPalette`.  Use the command link button to activate the current select tool or the dropdown to change the current select tool.  This control is used at the top of the ArcGIS Pro attributes pane. 
+
+![Selection Tool](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SelectionToolPicker.png)
+
+![Selection Tool Open](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SelectionToolPickerOpen.png)
+
+
+To use the control, bind the current Map to the `Map` dependency property of the control.  This allows the control to monitor whether a selection exists or not, allowing the guiding text to update accordingly. 
+
+```xml
+ <UserControl x:Class="Example.MapSelectionDockpaneView"
+    ... xmlns:editControls="clr-namespace:ArcGIS.Desktop.Editing.Controls;assembly=ArcGIS.Desktop.Editing"
+    ...>
+
+ <Grid Background="Transparent">
+   <editControls:SelectionToolPickerControl Map="{Binding Map}"/>
+ </Grid>
+```
+  
+An example of this control being used with the [SelectionControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic37618.html) can be found at [SelectionControls](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SelectionControls).
+
+### Selection control
+
+The [Selection control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic37618.html) provides a UI for viewing the selection of a map. This control acts the same as the tree view in the top half of the Attributes pane.  Bind the current Map to the `Map` dependency property of the control. The control listens to the MapSelectionChangedEvent to always display the current selection. 
+
+```xml
+ <UserControl x:Class="Example.MapSelectionDockpaneView"
+    ... xmlns:editControls="clr-namespace:ArcGIS.Desktop.Editing.Controls;assembly=ArcGIS.Desktop.Editing"
+    ...>
+
+ <Grid Background="Transparent">
+    <editControls:SelectionControl Map="{Binding Map}" />
+ </Grid>
+```
+
+The Map property in the associated (dockpane) view model is defined as:
+
+```cs
+    private Map _map;
+    public Map Map
+    {
+      get => _map;
+      set => SetProperty(ref _map, value);
+    }
+```
+
+![Selection Control](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SelectionControl.png)
+
+A sample using the Selection control can be found at [SelectionControls](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SelectionControls).
+
+You can use the [SelectionToolPickerControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic37627.html) and [Selection control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic37618.html) along with the [Inspector Grid](ProConcepts-Editing#inspector-grid) to build a basic version of the Attributes pane.   See the sample at [AttributesCustomDockpane](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AttributesCustomDockpane).
 
 
 ### Inspector Grid

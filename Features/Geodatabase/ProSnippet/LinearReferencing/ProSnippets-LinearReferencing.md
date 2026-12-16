@@ -4,9 +4,9 @@ Language:              C#
 Subject:               LinearReferencing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -18,12 +18,15 @@ static void CreateRoutes(SchemaBuilder schemaBuilder)
     FieldDescription routeIdDescription = FieldDescription.CreateIntegerField("RouteID");
     FieldDescription routeNameDescription = FieldDescription.CreateStringField("RouteName", 100);
     ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polyline, SpatialReferences.WGS84)
-    { HasM = true, HasZ = false };
+    {
+      HasM = true,
+      HasZ = false
+    };
 
     FeatureClassDescription routeFeatureClassDescription = new FeatureClassDescription("Routes",
       new List<FieldDescription>() { routeIdDescription, routeNameDescription }, shapeDescription);
 
-    //Create an M-enabled poly-line feature class 
+    //Create an M-enabled poly-line feature class
     schemaBuilder.Create(routeFeatureClassDescription);
     schemaBuilder.Build();
   }
@@ -86,15 +89,17 @@ static void CreatePointEventSource(Geodatabase geodatabase, string routeFeatureC
       RouteInfo routeInfo = new RouteInfo(routesFeatureClass, routeIdFieldName);
       EventInfo eventInfo = new PointEventInfo(eventsTable, routeIdFieldName, measureFieldName);
       RouteEventSourceOptions routeEventSourceOptions = new PointEventSourceOptions(AngleType.Tangent)
-      { ComplementAngle = true };
+      {
+        ComplementAngle = true
+      };
 
       using (RouteEventSource routeEventSource = new RouteEventSource(routeInfo, eventInfo, routeEventSourceOptions))
       using (RouteEventSourceDefinition routeEventSourceDefinition = routeEventSource.GetDefinition())
       {
-        // Locating errors 
+        // Locating errors
         IReadOnlyList<RouteEventSourceError> errors = routeEventSource.GetErrors();
 
-        // Route event source fields 
+        // Route event source fields
         IReadOnlyList<Field> routeEventSourceFields = routeEventSourceDefinition.GetFields();
 
         // Add RouteEventSource to the ArcGIS Pro map
@@ -123,10 +128,10 @@ static void CreateLineEventSource(Geodatabase geodatabase, string routeFeatureCl
       using (RouteEventSource routeEventSource = new RouteEventSource(routeInfo, eventInfo, routeEventSourceOptions))
       using (RouteEventSourceDefinition routeEventSourceDefinition = routeEventSource.GetDefinition())
       {
-        // Locating errors 
+        // Locating errors
         IReadOnlyList<RouteEventSourceError> errors = routeEventSource.GetErrors();
 
-        // Route event source fields 
+        // Route event source fields
         IReadOnlyList<Field> routeEventSourceFields = routeEventSourceDefinition.GetFields();
 
         // Add RouteEventSource to the ArcGIS Pro map

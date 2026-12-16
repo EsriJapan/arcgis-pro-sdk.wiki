@@ -4,30 +4,38 @@ Language:              C#
 Subject:               Labeling  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ### Get the active map's labeling engine - Maplex or Standard labeling engine
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Get the active map's definition - CIMMap.
-    var cimMap = MapView.Active.Map.GetDefinition();
+    var cimMap = map.GetDefinition();
     //Get the labeling engine from the map definition
     CIMGeneralPlacementProperties labelEngine = cimMap.GeneralPlacementProperties;
-  }
+  });
 ```
 
 ### Change the active map's labeling engine from Standard to Maplex or vice versa
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Get the active map's definition - CIMMap.
-    var cimMap = MapView.Active.Map.GetDefinition();
+    var cimMap = map.GetDefinition();
     //Get the labeling engine from the map definition
     var cimGeneralPlacement = cimMap.GeneralPlacementProperties;
 
@@ -48,13 +56,13 @@ Visual Studio:         2026
       cimMap.GeneralPlacementProperties = cimMaplexGeneralPlacementProperties;
     }
     //Set the map's definition
-    MapView.Active.Map.SetDefinition(cimMap);
-  }
+    map.SetDefinition(cimMap);
+  });
 ```
 
 ### Apply text symbol to a feature layer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -69,22 +77,28 @@ Visual Studio:         2026
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
                                          //set the label's visibility
     featureLayer.SetLabelVisibility(true);
-  }
+  });
 ```
 
 ### Enable labeling of a layer
 ```csharp
-// Note: call within QueuedTask.Run()
+await QueuedTask.Run(() =>
   {
     if (!featureLayer.IsLabelVisible)
+    {
       //set the label's visibility
       featureLayer.SetLabelVisibility(true);
-  }
+    }
+  });
 ```
 
 ### Modify the Placement/Position of labels - Point geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -92,35 +106,43 @@ Visual Studio:         2026
     var listLabelClasses = lyrDefn.LabelClasses.ToList();
     var theLabelClass = listLabelClasses.FirstOrDefault();
 
-    //Modify label Placement 
+    //Modify label Placement
     //Check if the label engine is Maplex or standard.
     CIMGeneralPlacementProperties labelEngine =
-       MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
-    if (labelEngine is CIMStandardGeneralPlacementProperties) //Current labeling engine is Standard labeling engine               
+       map.GetDefinition().GeneralPlacementProperties;
+    if (labelEngine is CIMStandardGeneralPlacementProperties) //Current labeling engine is Standard labeling engine
+    {
       theLabelClass.StandardLabelPlacementProperties.PointPlacementMethod =
                StandardPointPlacementMethod.OnTopPoint;
-    else    //Current labeling engine is Maplex labeling engine            
+    }
+    else    //Current labeling engine is Maplex labeling engine
+    {
       theLabelClass.MaplexLabelPlacementProperties.PointPlacementMethod =
               MaplexPointPlacementMethod.CenteredOnPoint;
+    }
 
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 ### Modify the Placement/Position of labels - Line geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
     //Get the label classes - we need the first one
     var listLabelClasses = lyrDefn.LabelClasses.ToList();
     var theLabelClass = listLabelClasses.FirstOrDefault();
-    //Modify label Placement 
+    //Modify label Placement
     //Check if the label engine is Maplex or standard.
     CIMGeneralPlacementProperties labelEngine =
-        MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+        map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
     {
       //Current labeling engine is Standard labeling engine
@@ -145,21 +167,25 @@ Visual Studio:         2026
     //theLabelClass.MaplexLabelPlacementProperties.LinePlacementMethod = MaplexLinePlacementMethod.CenteredPerpendicularOnLine;
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 ### Modify the Placement/Position of labels - Polygon geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
     //Get the label classes - we need the first one
     var listLabelClasses = lyrDefn.LabelClasses.ToList();
     var theLabelClass = listLabelClasses.FirstOrDefault();
-    //Modify label Placement 
+    //Modify label Placement
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
     {
       //Current labeling engine is Standard Labeling engine
@@ -182,40 +208,52 @@ Visual Studio:         2026
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
                                          //set the label's visiblity
     featureLayer.SetLabelVisibility(true);
-  }
+  });
 ```
 
 ### Modify Orientation of a label using the MaplexEngine - Points and Polygon geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
+    {
       return;
+    }
 
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
     //Get the label classes - we need the first one
     var listLabelClasses = lyrDefn.LabelClasses.ToList();
     var theLabelClass = listLabelClasses.FirstOrDefault();
-    //Modify label Orientation                 
+    //Modify label Orientation
     theLabelClass.MaplexLabelPlacementProperties.GraticuleAlignment = true;
     theLabelClass.MaplexLabelPlacementProperties.GraticuleAlignmentType = MaplexGraticuleAlignmentType.Curved;
 
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
-    featureLayer.SetDefinition(lyrDefn); //set the layer's definition       
-  }
+    featureLayer.SetDefinition(lyrDefn); //set the layer's definition
+  });
 ```
 
 ### Modify Orientation of a label using the MaplexEngine - Line geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
+    {
       return;
+    }
 
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -227,17 +265,23 @@ Visual Studio:         2026
 
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 ### Modify label Rotation - Point geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
+    {
       return;
+    }
 
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -249,7 +293,7 @@ Visual Studio:         2026
     {
       Enable = true, //Enable rotation
       RotationField = "ELEVATION", //Field that is used to define rotation angle
-      AdditionalAngle = 15, //Additional rotation 
+      AdditionalAngle = 15, //Additional rotation
       RotationType = MaplexLabelRotationType.Arithmetic,
       AlignmentType = MaplexRotationAlignmentType.Perpendicular,
       AlignLabelToAngle = true
@@ -257,17 +301,23 @@ Visual Studio:         2026
     theLabelClass.MaplexLabelPlacementProperties.RotationProperties = rotationProperties;
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 ### Spread labels across Polygon geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
+    {
       return;
+    }
 
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -282,17 +332,23 @@ Visual Studio:         2026
     theLabelClass.MaplexLabelPlacementProperties.MaximumCharacterSpacing = 50.0;
     lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 ### Modify label's Leader Line Anchor point properties - Polygon geometry
 ```csharp
-// Note: call within QueuedTask.Run()
+var map = MapView.Active?.Map;
+  if (map == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Check if the label engine is Maplex or standard.
-    CIMGeneralPlacementProperties labelEngine = MapView.Active.Map.GetDefinition().GeneralPlacementProperties;
+    CIMGeneralPlacementProperties labelEngine = map.GetDefinition().GeneralPlacementProperties;
     if (labelEngine is CIMStandardGeneralPlacementProperties)
+    {
       return;
+    }
 
     //Get the layer's definition
     var lyrDefn = featureLayer.GetDefinition() as CIMFeatureLayer;
@@ -303,7 +359,7 @@ Visual Studio:         2026
     theLabelClass.MaplexLabelPlacementProperties.PolygonAnchorPointType = MaplexAnchorPointType.Perimeter;
     lyrDefn.LabelClasses = [.. listLabelClasses]; //Set the labelClasses back
     featureLayer.SetDefinition(lyrDefn); //set the layer's definition
-  }
+  });
 ```
 
 

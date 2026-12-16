@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -203,7 +203,10 @@ var owner = portal.GetSignOnUsername();
   // if the response doesn't contain the user information then it is essentially
   // an anonymous request against the portal
   if (portalSelf.user == null)
+  {
     return;
+  }
+
   string userName = portalSelf.user.username;
 ```
 
@@ -270,7 +273,9 @@ var owner = portal.GetSignOnUsername();
 
   // Manage the result of the operation appropriately
   if (result.Item1 == false)
+  {
     return;
+  }
 ```
 
 ### EsriHttpClient: Get a Web Map for the Current User and Add it to Pro
@@ -287,7 +292,10 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   // if the response doesn't contain the user information then it is essentially
   // an anonymous request against the portal
   if (portalSelf.user == null)
+  {
     return;
+  }
+
   string userName = portalSelf.user.username;
 
   searchURL.Path = "sharing/rest/search";
@@ -299,7 +307,9 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
 
   long numberOfTotalItems = resultItems.total.Value;
   if (numberOfTotalItems == 0)
+  {
     return;
+  }
 
   List<dynamic> resultItemList = new List<dynamic>();
   resultItemList.AddRange(resultItems.results);
@@ -333,7 +343,9 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
 
   long numberOfTotalItems = resultItems.total.Value;
   if (numberOfTotalItems == 0)
+  {
     return;
+  }
 
   List<dynamic> resultItemList = new List<dynamic>();
   resultItemList.AddRange(resultItems.results);
@@ -343,6 +355,10 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
   string itemID = item.id;
   Item currentItem = ItemFactory.Instance.Create(itemID, ItemFactory.ItemType.PortalItem);
 
+  var mapView = MapView.Active;
+  if (mapView == null)
+    return;
+
   await QueuedTask.Run(() =>
   {
     //Create a LayerCreationParam
@@ -350,7 +366,9 @@ UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePorta
     // if we have an item that can be turned into a layer
     // add it to the map
     if (LayerFactory.Instance.CanCreateLayerFrom(currentItem))
-      LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParam, MapView.Active.Map);
+    {
+      LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParam, mapView.Map);
+    }
   });
 ```
 

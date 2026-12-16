@@ -4,9 +4,9 @@ Language:              C#
 Subject:               Topology  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -33,7 +33,7 @@ static void OpenTopologyAndProcessDefinition()
 
     static void ProcessDefinition(Geodatabase geodatabase, ArcGIS.Core.Data.Topology.Topology topology)
     {
-      // Similar to the rest of the Definition objects in the Core.Data API, there are two ways to open a dataset's 
+      // Similar to the rest of the Definition objects in the Core.Data API, there are two ways to open a dataset's
       // definition -- via the Topology dataset itself or via the Geodatabase.
       using (TopologyDefinition definitionViaTopology = topology.GetDefinition())
       {
@@ -130,7 +130,7 @@ static void ValidateTopology()
           }
         }
 
-        // After creating a new feature in the 'Campsites' participating feature class, the topology's state should be 
+        // After creating a new feature in the 'Campsites' participating feature class, the topology's state should be
         // "Unanalyzed" because it has not been validated.
         Console.WriteLine($"The topology state after an edit has been applied => {topology.GetState()}");
 

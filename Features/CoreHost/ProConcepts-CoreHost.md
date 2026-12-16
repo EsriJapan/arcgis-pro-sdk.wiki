@@ -8,9 +8,9 @@ Language:      C#
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 #### In this topic 
@@ -26,6 +26,7 @@ Visual Studio: 2026
     - [Deployment Mode](#deployment-mode)
     - [Assembly Resolving](#assembly-resolving)
     - [Dotnet exec](#dotnet-exec)
+  - [CET Mode and Host.Initialize startup issues](#cet-mode-and-hostinitialize-startup-issues)
 - [Deployment](#deployment)
 
 ## ArcGIS.Core.dll
@@ -179,6 +180,27 @@ Here are some command line examples. The CoreHost application is called `MyCoreH
  
 **Note:**
 The community samples repository contains a command line app that allows you to automate the process of finding the correct release of .NET in order to ensure forward compatibility of your CoreHost application.  You can find the sample here: [RunCoreHostApp](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/CoreHost/RunCoreHostApp)
+
+### CET Mode and Host.Initialize startup issues
+
+Starting with .NET 9, Microsoft changed the default CET mode (Control-flow Enforcement Technology mode) to "compatibility mode" by default (whereas in .NET8 and prior it was disabled by default). This can cause issues with your CoreHost exe startup time, noticeably delaying performance of `Host.Initialize(productCode)`, with CET set to compatibility mode due to Shadow Stack validation (a hardware-enforced read-only memory region that helps keep record of the intended control-flow of the program found on newer Intel processors). More information on CET mode can be found here [https://learn.microsoft.com/en-us/dotnet/core/compatibility/interop/9.0/cet-support] and here [Developer Guidance for Hardware-enforced Stack Protection](https://techcommunity.microsoft.com/blog/windowsosplatform/developer-guidance-for-hardware-enforced-stack-protection/2163340).
+
+If you are experiencing a noticeable difference in startup time, specifically with Host.Initialize, going from .NET 8 (3.6) to .NET 10 (3.7, 3.8), set the CET compatibility mode to false to opt out of CET via `<CETCompat>false</CETCompat>`. Add this tag to the .csproj of your .exe in the very first or "top most" `<PropertyGroup>`:
+
+```xml
+<PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <NoWarn>1591;CA1416</NoWarn>
+    <OutputType>Exe</OutputType>
+    <CETCompat>false</CETCompat>  <!-- added in the first property group -->
+  </PropertyGroup>
+```
+
+When making this change, be sure to do it to the main project itself which will disable CET for the whole .NET process. Modules loaded after the initial execution .NET exe will inherit the disabled CET mode.
 
 ## Deployment
 

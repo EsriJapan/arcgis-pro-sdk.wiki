@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026  
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -648,24 +648,31 @@ The following code sample shows how to create a simple radial subnetwork. Note t
 Subnetwork R1 = subnetworkManager.EnableControllerinEditOperation(mediumVoltageTier, elementR1, "R1", "R1", "my description", "my notes");
  ```
 
-Updating the subnetwork with the `Subnetwork.Update()` method changes the state of the subnetwork to Clean. It also creates a corresponding SubnetLine feature (assuming that the subnetwork contains features with one of the asset types defined in the tier definition) and updates subnetwork IDs and other propagated attributes on each network row.
+Updating the subnetwork with the `Subnetwork.Update(subnetworkUpdateOptions)` method changes the state of the subnetwork to `Clean`. It also creates a corresponding `SubnetLine` feature (assuming that the subnetwork contains features with one of the asset types defined in the tier definition) and updates subnetwork IDs and other propagated attributes on each network row.
 
-```
-R1.Update();
+The `SubnetworkUpdateOptions` class lets you set trace configuration  and select between synchronous and asynchronous execution modes for subnetwork updates. If the `ForceUpdate` property is set to `true`, a subnetwork will update even if the subnetwork is clean.
+
+```csharp
+SubnetworkUpdateOptions subnetworkUpdateOptions = new SubnetworkUpdateOptions()
+{
+   ForceUpdate = true 
+};
+
+R1.Update(subnetworkUpdateOptions);
 mapView.Redraw(true);
 ```
 
-Editing rows in a subnetwork has no impact on the subnetwork state. However, once the topology is validated, the appropriate subnetworks are moved to the `Dirty` state. Again, the `Subnetwork.Update()` method is used to return the subnetwork to the `Clean` state.
+Editing rows in a subnetwork has no impact on the subnetwork state. However, once the topology is validated, the appropriate subnetworks are moved to the `Dirty` state. Again, the `Subnetwork.Update(subnetworkUpdateOptions)` method is used to return the subnetwork to the `Clean` state.
 
 At some point, a subnetwork will need to be deleted. This is accomplished through a multistep process that starts by calling the `DisableControllerInEditOperation()` extension method on the `SubnetworkManager` class. This moves the subnetwork to the `DirtyAndDeleted` state and marks the subnetwork controller as deleted.
 
-```
+```csharp
 subnetworkManager.DisableControllerInEditOperation(elementR1);
 ```
 
-At this point, the subnetwork is deleted, but all of the rows that have been labeled with the subnetwork ID need to be updated. Once again, `Subnetwork.Update()` is called. This moves the subnetwork to the `CleanAndDeleted` state.
+At this point, the subnetwork is deleted, but all of the rows that have been labeled with the subnetwork ID need to be updated. Once again, `Subnetwork.Update(subnetworkUpdateOptions)` is called. This moves the subnetwork to the `CleanAndDeleted` state.
 
-```
+```csharp
 subnetworkR1.Update();
 mapView.Redraw(true);
 ```
@@ -734,7 +741,7 @@ The life cycle generally works as described above. The main exception is that di
 
 Many utilities prefer to name their multifeed subnetworks by concatenating the names of the control devices that feed it. This must be done manually by passing in  “R2, R3” as an input argument as shown below.
 
-```
+```csharp
 subnetworkManager.EnableControllerInEditOperation(mediumVoltageMultifeedTier, elementR2, "R2, R3", "R2", "my description", "my notes");
 subnetworkManager.EnableControllerInEditOperation(mediumVoltageMultifeedTier, elementR3, "R2, R3", "R3", "my description", "my notes");
 ```
@@ -743,7 +750,7 @@ If a multifeed network is split into two, the original subnetwork controllers mu
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/splitting-multi-feed-radial-network.png "Splitting 'R2, R3' into 'R2' and 'R3''")
 
-```
+```csharp
 subnetworkManager.DisableControllerInEditOperation(elementR2);
 subnetworkManager.DisableControllerInEditOperation(elementR3);
 
@@ -787,7 +794,7 @@ In addition to updating subnetworks individually with `Subnetwork.Update()`, the
 
 The following code example shows how to update all of the dirty subnetworks in a tier:
 
-```
+```csharp
 using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager())
 {
   subnetworkManager.UpdateAllSubnetworks(tier, true);
@@ -836,7 +843,7 @@ Tracer objects are created using `TraceManager`. The `TraceManager` class is a c
 
 The `GetTracer<T>()` method on the `TraceManager` class returns a tracer of a specific type as shown in the following code:
 
-```
+```csharp
 using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 {
   DownstreamTracer downstreamTracer = traceManager.GetTracer<DownstreamTracer>();
@@ -845,7 +852,7 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 
 Likewise, the `GetTracer(NamedTraceConfiguration)` method on the `TraceManager` class returns a tracer based on the [NamedTraceConfiguration](#named-trace-configuration) as shown below.
 
-```
+```csharp
 using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 {
 	NamedTraceConfigurationQuery namedTraceConfigurationQuery = new NamedTraceConfigurationQuery { Names = new List<string> { "Upstream"} };
@@ -890,7 +897,7 @@ The `ResultTypes` property allows you to specify one or more result formats to r
 
 The following snippet shows how to create a `TraceArgument` object:
 
-```
+```csharp
 IReadOnlyList<Element> startingPointList = new List<Element>();
 
 // Code to fill in list of starting points goes here...
@@ -906,7 +913,7 @@ traceArgument.Configuration = traceConfiguration;
 
 `TraceArgument` objects can also be created with a [NamedTraceConfiguration](#named-trace-configuration).
 
-```c#
+```csharp
 using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 {
   IReadOnlyList<Element> startingPoints = new List<Element>();
@@ -1097,6 +1104,8 @@ The following code shows how to sum the values of a Load network attribute and i
  {
    // Create a function to sum the Load
    Add sumLoadFunction = new Add(loadNetworkAttribute);
+   // Set the alias-name for the function in the trace results
+   sumLoadFunction.FunctionName = "SumLoad";
 
    // Add this function to our trace configuration
    traceConfiguration.Functions = new List<Function>() { sumLoadFunction };
@@ -1223,9 +1232,21 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 
 The `NamedTraceConfigurationQuery` class defines a filter to find named trace configurations based on creators, GlobalIDs, names, or tags.
 
+To access the trace configuration associated with a named trace configuration, use the `GetTraceConfiguration()` method on the `NamedTraceConfiguration` object.
+
+```csharp
+// Get the trace configuration associated with the first named trace configuration
+TraceConfiguration traceConfiguration = namedTraceConfigurations.First().GetTraceConfiguration();
+```
+
 ### Trace results
 
 The `Trace()` method on `Tracer` classes returns a set of `Result` objects. One `Result` object is returned for each `ResultType` specified in `TraceArgument.ResultTypes`.
+
+```cs
+// Perform a trace 
+IReadOnlyList<Result> traceResults = tracer.Trace(traceArguments);
+```
 
 `Result` is an abstract class. One distinct subclass exists for each member of the `ResultTypes` enum.
 
@@ -1235,23 +1256,105 @@ The `Result` base class has a single property. If the `TraceConfiguration.Filter
 
 The current release supports the following subclasses of `Result`:  
 
-* `ElementResult` contains a list of `Element` objects that meet the tracing criteria.
-* `FeatureElementResult` contains a list of `FeatureElement` objects that meet the tracing criteria. These objects are used to include network attribute and other field values with the trace result.
-* `FunctionOutputResult` contains a list of FunctionOutput objects. One `FunctionObject` is returned for each [function](#functions) assigned to `TraceConfiguration.Functions`. The `FunctionOutput` class is a set of function-value pairs.
-* `AggregatedGeometryResult` contains a list of geometries. The `Line` property contains the union of all of the linear features included in the result set. Likewise, the `Point` property contains the union of all of the point features, and the `Polygon` property contains the union of all of the polygonal features included in the result set. Returning geometries requires ArcGIS Enterprise 10.8.1 or later.
+1. `ElementResult` contains a list of `Element` objects that meet the tracing criteria. Add `ResultType.Element` in `TraceArgument.ResultTypes` to generate trace results.
 
-This code shows how to get the result of the function that was created earlier in this topic to sum the Load attribute.
+    ```csharp
+    // Get the first element result from the trace results
+    ElementResult elementResult = traceResults.OfType<ElementResult>().First();
+    
+    ```
 
-```C#
-// Get the FunctionOutcomeResult from the trace results
-FunctionOutputResult functionOutputResult = traceResults.OfType<FunctionOutputResult>().First();
+1. `FeatureElementResult` contains a list of `FeatureElement` objects that meet the tracing criteria. These objects are used to include network attribute and other attribute field values with the trace result. Add `ResultType.FeatureElement` in `TraceArgument.ResultTypes` to generate trace results. Also, the `ResultOptions` set in the trace configuration decide which field, network attribute values, and geometry (set `IncludeGeometry=true`) are included in the result.
 
-// First() can be used here because only one Function was included in the TraceConfiguration.Functions collection
-FunctionOutput functionOutput = functionOutputResult.FunctionOutputs.First();
+    ```csharp
+    // Get the first feature element result from the trace results
+    FeatureElementResult featureElementResult = traceResults.OfType<FeatureElementResult>().First();
 
-// Extract the total load from the GlobalValue property
-double totalLoad = (double)functionOutput.Value;
-```
+    IReadOnlyList<FeatureElement> featureElements = featureElementResult.FeatureElements;
+
+    // Iterate through the feature elements
+    foreach (FeatureElement featureElement in featureElements)
+    {
+      // Get the field values specified in the `ResultOptions`
+      IReadOnlyList<TraceResultFieldValue> resultFieldValues =   featureElement.ResultFieldValues;
+      foreach (TraceResultFieldValue fieldValue in resultFieldValues)
+      {
+        if (fieldValue.FieldType == FieldType.Geometry)
+        {
+          // Geometry field
+        }
+      }
+      // Get the Network attribute values specified in the `ResultOptions`
+      IReadOnlyList<TraceResultFieldValue> networkAttributes =  featureElement.ResultNetworkAttributeValues;
+    }
+    ```
+
+1. `FunctionOutputResult` contains a list of FunctionOutput objects. One `FunctionObject` is returned for each [function](#functions) assigned to `TraceConfiguration.Functions`. The `FunctionOutput` class is a set of function-value pairs. Add `ResultType.FunctionOutput` in `TraceArgument.ResultTypes` to generate trace results. The following code shows how to get the result of the function that was created earlier in this topic to sum the Load attribute.
+
+      ```C#
+      // Get the FunctionOutcomeResult from the trace results
+      FunctionOutputResult functionOutputResult = traceResults.OfType<FunctionOutputResult>().First();
+
+      // First() can be used here because only one Function was included in the TraceConfiguration.Functions collection
+      FunctionOutput functionOutput = functionOutputResult.FunctionOutputs.First();
+
+      // Extract the total load from the GlobalValue property
+      double totalLoad = (double)functionOutput.Value;
+      ```
+
+1. `RelatedRecordsResult` contains a list of `RelatedRecord` objects that meet the tracing criteria. Add `ResultType.RelatedRecords` in `TraceArgument.ResultTypes` to generate trace results. The 
+
+    ```csharp
+    // Get the first related record result from the trace results
+    RelatedRecordResult relatedRecordResult = traceResults.OfType<RelatedRecordResult>().First();
+
+    // Access the list of related records
+    IReadOnlyList<RelatedRecord> relatedRecords = relatedRecordResult.RelatedRecords;
+    
+    // Iterate through the related records
+    foreach (RelatedRecord relatedRecord in relatedRecords)
+    {
+      IReadOnlyList<RelationshipClassValue> relationshipClassValues = relatedRecord.RelationshipClassValues;
+      foreach (RelationshipClassValue relationshipClassValue in relationshipClassValues)
+      {
+        // Access the IDs and name associated with this relationship class
+        var destinationId = relationshipClassValue.DestinationID;
+        var name = relationshipClassValue.Name;
+        var originId = relationshipClassValue.OriginID;
+        
+        // Access the relationship values associated with this relationship class 
+        IReadOnlyList<RelationshipValue> relationshipValues = relationshipClassValue.RelationshipValues;
+        foreach (RelationshipValue relationshipValue in relationshipValues)
+        {
+          // Geometry associated with this relationship value
+          Geometry geometry = relationshipValue.Geometry;
+          
+          // Out fields associated with non attributed relationship class
+          IReadOnlyList<TraceResultFieldValue> outFields = relationshipValue.OutFields;
+          
+          //Out fields associated with attributed relationship class
+          IReadOnlyList<TraceResultFieldValue> relationshipOutFields = relationshipValue.RelationshipOutFields;
+        }
+      }
+    }
+    ```
+
+1. `AggregatedGeometryResult` contains a list of geometries. The `Line` property contains the union of all of the linear features included in the result set. Likewise, the `Point` property contains the union of all of the point features, and the `Polygon` property contains the union of all of the polygonal features included in the result set. Add `ResultType.AggregatedGeometry` in `TraceArgument.ResultTypes` to generate trace results. Returning geometries requires ArcGIS Enterprise 10.8.1 or later.
+
+    ```cs 
+      // Get the aggregated geometry result from the trace results
+      AggregatedGeometryResult aggregatedGeometryResult = traceResults.OfType<AggregatedGeometryResult>().First();
+
+      // Access the union of all linear features
+      Geometry lineGeometry = aggregatedGeometryResult.Line;
+
+      // Access the union of all point features
+      Geometry pointGeometry = aggregatedGeometryResult.Point;
+
+      // Access the union of all polygonal features
+      Geometry polygonGeometry = aggregatedGeometryResult.Polygon;
+    ```
+
 
 ### Export trace
 

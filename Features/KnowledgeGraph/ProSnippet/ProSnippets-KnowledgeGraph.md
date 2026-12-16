@@ -4,9 +4,9 @@ Language:              C#
 Subject:               KnowledgeGraph  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  4/30/2026  
-ArcGIS Pro:            3.7  
-Visual Studio:         2026  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
+IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -58,7 +58,7 @@ await QueuedTask.Run(() =>
         //Get the featureclass definitions from the KG datastore
         var fc_defs = kg.GetDefinitions<FeatureClassDefinition>();
         //For each feature class definition, get the corresponding
-        //feature class. Note: The name of the feature class will match 
+        //feature class. Note: The name of the feature class will match
         //the name of its corresponding KnowledgeGraph named object type
         //in the KnowledgeGraph graph data model
         foreach (var fc_def in fc_defs)
@@ -86,7 +86,7 @@ await QueuedTask.Run(() =>
     KnowledgeGraph datastore = kgLayer.GetDatastore();
 
     // or you can use any of the sub items since
-    //KnowledgeGraphLayer is a composite layer - get the first 
+    //KnowledgeGraphLayer is a composite layer - get the first
     // child feature layer or standalone table
     var featlayer = kgLayer?.GetLayersAsFlattenedList()?
                     .OfType<FeatureLayer>()?.FirstOrDefault();
@@ -94,7 +94,9 @@ await QueuedTask.Run(() =>
     if (featlayer != null)
     {
       using (var fc = featlayer.GetFeatureClass())
+      {
         kg = fc.GetDatastore() as KnowledgeGraph;
+      }
       //TODO use KnowledgeGraph
     }
     else
@@ -105,7 +107,9 @@ await QueuedTask.Run(() =>
       if (stbl != null)
       {
         using (var tbl = stbl.GetTable())
+        {
           kg = tbl.GetDatastore() as KnowledgeGraph;
+        }
         //TODO use KnowledgeGraph
       }
     }
@@ -126,7 +130,7 @@ await QueuedTask.Run(() =>
       //Get the featureclass definitions from the KG datastore
       var fc_defs = kg.GetDefinitions<FeatureClassDefinition>();
       //For each feature class definition, get the corresponding
-      //feature class. Note: The name of the feature class will match 
+      //feature class. Note: The name of the feature class will match
       //the name of its corresponding KnowledgeGraph named object type
       //in the KnowledgeGraph graph data model
       foreach (var fc_def in fc_defs)
@@ -311,7 +315,7 @@ await QueuedTask.Run(() =>
 
 ### Get Data Model MetaEntityTypes/Provenance
 ```csharp
-//Provenance entity type is stored as a MetaEntityType 
+//Provenance entity type is stored as a MetaEntityType
   QueuedTask.Run(() =>
   {
     //Create a connection properties
@@ -400,7 +404,9 @@ string GetProvenanceEntityTypeName(KnowledgeGraphDataModel kg_dm)
   foreach (var entity_type in entity_types)
   {
     if (entity_type.Value.GetRole() == KnowledgeGraphNamedObjectTypeRole.Provenance)
+    {
       return entity_type.Value.GetName();
+    }
   }
   return "";
 }
@@ -445,7 +451,9 @@ string GetDocumentEntityTypeName(KnowledgeGraphDataModel kg_dm)
   {
     var role = entity_type.Value.GetRole();
     if (role == KnowledgeGraphNamedObjectTypeRole.Document)
+    {
       return entity_type.Value.GetName();
+    }
   }
   return "";//Unusual - probably Neo4j user-managed
 }
@@ -471,7 +479,10 @@ bool GetEntityIsDocument(KnowledgeGraphEntityValue entity,
   string documentNameType = "")
 {
   if (string.IsNullOrEmpty(documentNameType))
+  {
     return false;
+  }
+
   return entity.GetTypeName() == documentNameType;
 }
 ```
@@ -582,12 +593,10 @@ await QueuedTask.Run(() =>
 
 ### Create and open an investigation pane
 ```csharp
-await QueuedTask.Run(() =>
-  {
-    var investigation = KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation(url, "myInvestigation");
+var investigation = await QueuedTask.Run(() =>
+    KnowledgeGraphInvestigationFactory.Instance.CreateInvestigation(url, "myInvestigation"));
 
-    ProApp.Panes.CreateInvestigationPaneAsync(investigation);
-  });
+  await ProApp.Panes.CreateInvestigationPaneAsync(investigation);
 ```
 
 ### Open an existing investigation
@@ -595,18 +604,15 @@ await QueuedTask.Run(() =>
 // open an existing investigation
   var investigationProjectItems = Project.Current.GetItems<KnowledgeGraphInvestigationProjectItem>();
   var investigationProjectItem = investigationProjectItems.FirstOrDefault(ipi => ipi.Name.Equals("myInvestigation"));
-  await QueuedTask.Run(() =>
-  {
-    KnowledgeGraphInvestigation investigation = investigationProjectItem.GetInvestigation();
-    ProApp.Panes.CreateInvestigationPaneAsync(investigation);
+  KnowledgeGraphInvestigation investigation = await QueuedTask.Run(() =>
+    investigationProjectItem.GetInvestigation());
+  await ProApp.Panes.CreateInvestigationPaneAsync(investigation);
 
+  // or
+  await investigation.OpenViewAsync();
 
-    // or 
-    investigation.OpenViewAsync();
-  });
-
-  // or 
-  investigationProjectItem.OpenInvestigationPaneAsync();
+  // or
+  await investigationProjectItem.OpenInvestigationPaneAsync();
 ```
 
 ### Get the Knowlege Graph Investigation container
@@ -973,7 +979,7 @@ var newFFPConfig = new CIMFilteredFindPathsConfiguration();
 
 ### Select records in an investigation view
 ```csharp
-// get the active investigation view 
+// get the active investigation view
   var iv = KnowledgeGraphInvestigationView.Active;
   var serviceUri = iv.Investigation.ServiceUri;
 
@@ -992,7 +998,7 @@ var newFFPConfig = new CIMFilteredFindPathsConfiguration();
 
 ### Clear selected records in an investigation view
 ```csharp
-// get the active investigation view 
+// get the active investigation view
   var iv = KnowledgeGraphInvestigationView.Active;
 
   // clear the selected records
@@ -1004,7 +1010,7 @@ var newFFPConfig = new CIMFilteredFindPathsConfiguration();
 // get the active investigation view
   var iv = KnowledgeGraphInvestigationView.Active;
 
-  await QueuedTask.Run(() =>
+  var linkChartMap = await QueuedTask.Run(() =>
   {
     // get the investigation
     var inv = iv.Investigation;
@@ -1013,9 +1019,9 @@ var newFFPConfig = new CIMFilteredFindPathsConfiguration();
     var idSet = iv.GetSelectedRecords();
 
     // view these records in a link chart
-    var map = MapFactory.Instance.CreateLinkChart("myLinkChart", new Uri(inv.ServiceUri), idSet);
-    ProApp.Panes.CreateMapPaneAsync(map);
+    return MapFactory.Instance.CreateLinkChart("myLinkChart", new Uri(inv.ServiceUri), idSet);
   });
+  await ProApp.Panes.CreateMapPaneAsync(linkChartMap);
 ```
 
 ## KnowledgeGraphLayer Creation with Maps
@@ -1037,7 +1043,7 @@ await QueuedTask.Run(() =>
       Name = "KG_With_All_Types",
       IsVisible = false
     };
-    //Call layer factory with map or group layer container. 
+    //Call layer factory with map or group layer container.
     //A KG layer containing a feature layer and/or standalone table per
     //entity and relate type (except provenance) is created
     var kg_layer = LayerFactory.Instance.CreateLayer<KnowledgeGraphLayer>(
@@ -1145,7 +1151,9 @@ await QueuedTask.Run(() =>
 var kg_layer = MapView.Active.Map.GetLayersAsFlattenedList()
                   .OfType<KnowledgeGraphLayer>().FirstOrDefault();
   if (kg_layer == null)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
@@ -1174,7 +1182,9 @@ var kg_layer = MapView.Active.Map.GetLayersAsFlattenedList()
 var featureLyer = MapView.Active.Map.GetLayersAsFlattenedList()
                   .OfType<FeatureLayer>().FirstOrDefault();
   if (featureLyer == null)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
@@ -1192,7 +1202,9 @@ var featureLyer = MapView.Active.Map.GetLayersAsFlattenedList()
 var kg_layer = MapView.Active.Map.GetLayersAsFlattenedList()
                   .OfType<KnowledgeGraphLayer>().FirstOrDefault();
   if (kg_layer == null)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
@@ -1215,7 +1227,9 @@ var kg_layer = MapView.Active.Map.GetLayersAsFlattenedList()
 ```csharp
 var kg_layer = map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>().FirstOrDefault();
   if (kg_layer == null)
+  {
     return;
+  }
 
   if (map.MapType == MapType.LinkChart)
   {
@@ -1256,7 +1270,9 @@ var kg_layer = map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>().Firs
 ```csharp
 //var map = ...
   if (map.MapType != MapType.LinkChart)
+  {
     return;
+  }
 
   // find the KG layer
   //var kgLayer = map.GetLayersAsFlattenedList()
@@ -1265,7 +1281,9 @@ var kg_layer = map.GetLayersAsFlattenedList().OfType<KnowledgeGraphLayer>().Firs
   // find the first LinkChartFeatureLayer in the KG layer
   var lcFeatureLayer = kgLayer.GetLayersAsFlattenedList().OfType<LinkChartFeatureLayer>().FirstOrDefault();
   if (lcFeatureLayer != null)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
@@ -1516,7 +1534,10 @@ await QueuedTask.Run(async () =>
 
 ### Use Bind Parameters with an Open Cypher Query2
 ```csharp
-{
+var mapView = MapView.Active;
+  if (mapView == null)
+    return;
+
   await QueuedTask.Run(async () =>
   {
     //assume we have, in this case, a list of ids (perhaps retrieved
@@ -1547,7 +1568,7 @@ await QueuedTask.Run(async () =>
     kg_qry_filter.BindParameters["object_ids"] = kg_oid_array;
 
     //Create a polygon based on current map extent
-    var extent = MapView.Active.Extent;
+    var extent = mapView.Extent;
     var poly = PolygonBuilder.CreatePolygon(extent.Expand(0.25, 0.25, true));
     kg_qry_filter.BindParameters["sel_geom"] = poly;
     oids.Clear();
@@ -1564,15 +1585,17 @@ await QueuedTask.Run(async () =>
           //current row is accessible via ".Current" prop of the cursor
           using (var graphRow = kgRowCursor.Current)
           {
+            // cref: ArcGIS.Core.Data.Knowledge.KnowledgeGraphNamedObjectValue.GetObjectID()
             #region Process Row
+            {
 
-            var cell_phone = graphRow[0] as KnowledgeGraphEntityValue;
-            var oid = cell_phone.GetObjectID();
+              var cell_phone = graphRow[0] as KnowledgeGraphEntityValue;
+              var oid = cell_phone.GetObjectID();
 
-            var name = (string)cell_phone["FULL_NAME"];
-            var ph_number = (string)cell_phone["PHONE_NUMBER"];
-            System.Diagnostics.Debug.WriteLine(
-              $"[{oid}] {name}, {ph_number}");
+              var name = (string)cell_phone["FULL_NAME"];
+              var ph_number = (string)cell_phone["PHONE_NUMBER"];
+              System.Diagnostics.Debug.WriteLine(
+                $"[{oid}] {name}, {ph_number}");
 ```
 
 ### Call WaitForRowsAsync With Cancellation
@@ -1666,7 +1689,9 @@ void ProcessGraphObjectValue(KnowledgeGraphObjectValue kg_obj_val)
   //to a collection of key/value pairs)
   var keys = kg_obj_val.GetKeys();
   foreach (var key in keys)
+  {
     ProcessKnowledgeGraphRowValue(kg_obj_val[key]);//Recurse
+  }
 }
 
 //Process a KnowledgeGraphValue from a query or search
@@ -1676,26 +1701,34 @@ void ProcessGraphValue(KnowledgeGraphValue kg_val)
   {
     case KnowledgeGraphPrimitiveValue kg_prim:
       //KnowledgeGraphPrimitiveValue not currently used in
-      //query and search 
+      //query and search
       ProcessKnowledgeGraphRowValue(kg_prim.GetValue());//Recurse
       return;
     case KnowledgeGraphArrayValue kg_array:
       var count = kg_array.GetSize();
       //Recursively process each value in the array
       for (ulong i = 0; i < count; i++)
+      {
         ProcessKnowledgeGraphRowValue(kg_array[i]);//Recurse
+      }
+
       return;
     case KnowledgeGraphPathValue kg_path:
       //Entities
       var entity_count = kg_path.GetEntityCount();
       //Recursively process each entity value in the path
       for (ulong i = 0; i < entity_count; i++)
+      {
         ProcessGraphObjectValue(kg_path.GetEntity(i));//Recurse
+      }
 
       //Recursively process each relationship value in the path
       var relate_count = kg_path.GetRelationshipCount();
       for (ulong i = 0; i < relate_count; i++)
+      {
         ProcessGraphObjectValue(kg_path.GetRelationship(i));//Recurse
+      }
+
       return;
     case KnowledgeGraphObjectValue kg_object:
       ProcessGraphObjectValue(kg_object);//Recurse
@@ -1851,9 +1884,13 @@ var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>().ToList();
 
       // toggle the value
       if (layoutAlgorithm == KnowledgeLinkChartLayoutAlgorithm.Geographic_Organic_Standard)
+      {
         layoutAlgorithm = KnowledgeLinkChartLayoutAlgorithm.Organic_Standard;
+      }
       else
+      {
         layoutAlgorithm = KnowledgeLinkChartLayoutAlgorithm.Geographic_Organic_Standard;
+      }
 
       // set it
       mv.SetLinkChartLayoutAsync(layoutAlgorithm);
@@ -1868,29 +1905,29 @@ var mapPanes = FrameworkApplication.Panes.OfType<IMapPane>().ToList();
 
 ### Create a Link Chart Containing All Records for a KG
 ```csharp
-await QueuedTask.Run(() =>
+var allRecordsLinkChart = await QueuedTask.Run(() =>
   {
     //Create the link chart and show it
     //build the IDSet using KnowledgeGraphFilterType.AllNamedObjects
     var idSet = KnowledgeGraphLayerIDSet.FromKnowledgeGraph(
       kg, KnowledgeGraphFilterType.AllNamedObjects);
-    var linkChart = MapFactory.Instance.CreateLinkChart(
-                      "KG Link Chart", kg, idSet);
-    FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+    return MapFactory.Instance.CreateLinkChart(
+             "KG Link Chart", kg, idSet);
   });
+  await FrameworkApplication.Panes.CreateMapPaneAsync(allRecordsLinkChart);
 ```
 
 ### Create a Link Chart With an Empty KG Layer
 ```csharp
-await QueuedTask.Run(() =>
+var emptyLayerLinkChart = await QueuedTask.Run(() =>
   {
     //Create the link chart with a -null- id set
     //This will create a KG Layer with empty sub-layers
     //(Note: you cannot create an empty KG layer on a map - only on a link chart)
-    var linkChart = MapFactory.Instance.CreateLinkChart(
-                      "KG Link Chart", kg, null);
-    FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+    return MapFactory.Instance.CreateLinkChart(
+             "KG Link Chart", kg, null);
   });
+  await FrameworkApplication.Panes.CreateMapPaneAsync(emptyLayerLinkChart);
 ```
 
 ### Create a link chart with all the entities of the Knowledge Graph
@@ -1924,7 +1961,7 @@ await QueuedTask.Run(() =>
 
   var dict = new Dictionary<string, List<long>>();
 
-  await QueuedTask.Run(async () =>
+  var queryLinkChart = await QueuedTask.Run(async () =>
   {
     using (var kg_for_lc = kgLayer.GetDatastore())
     {
@@ -1953,7 +1990,9 @@ await QueuedTask.Run(() =>
                   dict[type_name] = new List<long>();
                 }
                 if (!dict[type_name].Contains(oid))
+                {
                   dict[type_name].Add(oid);
+                }
               }
             }
           }
@@ -1963,25 +2002,31 @@ await QueuedTask.Run(() =>
       var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg_for_lc, dict);
 
       //Create the link chart and show it
-      var linkChart = MapFactory.Instance.CreateLinkChart(
-                        "KG With ID Set", kg_for_lc, idSet);
-      FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
+      return MapFactory.Instance.CreateLinkChart(
+               "KG With ID Set", kg_for_lc, idSet);
     }
   });
+  await FrameworkApplication.Panes.CreateMapPaneAsync(queryLinkChart);
 ```
 
 ### Create a link chart based on a template link chart
 ```csharp
 // note that the template link chart MUST use the same KG server
 
-  await QueuedTask.Run(() =>
+  var currentProject = Project.Current;
+  if (currentProject == null)
+    return;
+
+  Map templateLinkChart = await QueuedTask.Run(() =>
   {
     // find the existing link chart by name
-    var projectItem = Project.Current.GetItems<MapProjectItem>()
+    var projectItem = currentProject.GetItems<MapProjectItem>()
     .FirstOrDefault(pi => pi.Name == "Acme Link Chart");
     var linkChartMap = projectItem?.GetMap();
     if (linkChartMap == null)
-      return;
+    {
+      return null;
+    }
 
     //Create a connection properties
     var kg_props2 =
@@ -1995,48 +2040,53 @@ await QueuedTask.Run(() =>
         var idSet = KnowledgeGraphLayerIDSet.FromKnowledgeGraph(
               kg_for_lc, KnowledgeGraphFilterType.AllEntities);
         //Create the new link chart and show it
-        var newLinkChart = MapFactory.Instance.CreateLinkChart(
-                          "KG from Template", kg_for_lc, idSet, linkChartMap.URI);
-        FrameworkApplication.Panes.CreateMapPaneAsync(newLinkChart);
+        return MapFactory.Instance.CreateLinkChart(
+                 "KG from Template", kg_for_lc, idSet, linkChartMap.URI);
       }
     }
     catch (Exception ex)
     {
       System.Diagnostics.Debug.WriteLine(ex.ToString());
+      return null;
     }
   });
+  if (templateLinkChart != null)
+    await FrameworkApplication.Panes.CreateMapPaneAsync(templateLinkChart);
 ```
 
 ### Checking KnowledgeGraphLayerException
 ```csharp
-// running on QueuedTask
-
-  var dict = new Dictionary<string, List<long>>();
-  dict.Add("person", new List<long>());  //Empty list means all records
-  dict.Add("made_call", null);  //null list means all records
-
-  // or specific records - however the ids are obtained
-  dict.Add("phone_call", new List<long>() { 1, 5, 18, 36, 78 });
-
-  // make the id set
-  var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
-
-  try
+Map validatedLinkChart = await QueuedTask.Run(() =>
   {
-    //Create the link chart and show it
-    var linkChart = MapFactory.Instance.CreateLinkChart(
-                      "KG With ID Set", kg, idSet);
-    FrameworkApplication.Panes.CreateMapPaneAsync(linkChart);
-  }
-  catch (KnowledgeGraphLayerException e)
-  {
-    // get the invalid named types
-    //   remember that the named types are case-sensitive
-    var invalidNamedTypes = e.InvalidNamedTypes;
+    var dict = new Dictionary<string, List<long>>();
+    dict.Add("person", new List<long>());  //Empty list means all records
+    dict.Add("made_call", null);  //null list means all records
 
-    // do something with the invalid named types 
-    // for example - log or return to caller to show message to user
-  }
+    // or specific records - however the ids are obtained
+    dict.Add("phone_call", new List<long>() { 1, 5, 18, 36, 78 });
+
+    // make the id set
+    var idSet = KnowledgeGraphLayerIDSet.FromDictionary(kg, dict);
+
+    try
+    {
+      //Create the link chart and show it
+      return MapFactory.Instance.CreateLinkChart(
+               "KG With ID Set", kg, idSet);
+    }
+    catch (KnowledgeGraphLayerException e)
+    {
+      // get the invalid named types
+      //   remember that the named types are case-sensitive
+      var invalidNamedTypes = e.InvalidNamedTypes;
+
+      // do something with the invalid named types
+      // for example - log or return to caller to show message to user
+      return null;
+    }
+  });
+  if (validatedLinkChart != null)
+    await FrameworkApplication.Panes.CreateMapPaneAsync(validatedLinkChart);
 ```
 
 ### Append to Link Chart
@@ -2091,7 +2141,9 @@ await QueuedTask.Run(() =>
 
       //Call AppendToLinkChart with the id set
       if (linkChartMap.CanAppendToLinkChart(idSet))
+      {
         linkChartMap.AppendToLinkChart(idSet);
+      }
     }
   });
 ```
@@ -2108,18 +2160,23 @@ await QueuedTask.Run(() =>
     var linkChartMap = mapPane.MapView.Map;
     //Clear all content from the link chart
     if (linkChartMap.CanClearLinkChartContent())
+    {
       linkChartMap.ClearLinkChartContent();
+    }
   });
 ```
 
 ### Set only the Selected Features as the Link Chart content
 ```csharp
-if (!MapView.Active?.Map?.IsLinkChart == true)
+var linkChartMapView = MapView.Active;
+  if (!linkChartMapView?.Map?.IsLinkChart == true)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
-    var map = MapView.Active.Map;
+    var map = linkChartMapView.Map;
     var sel_set = map.GetSelection();
     if (sel_set.Count > 0)
     {
@@ -2135,8 +2192,11 @@ if (!MapView.Active?.Map?.IsLinkChart == true)
 
 ### Append a set of records to a link chart
 ```csharp
-if (!MapView.Active?.Map?.IsLinkChart == true)
+var appendLinkChartMapView = MapView.Active;
+  if (!appendLinkChartMapView?.Map?.IsLinkChart == true)
+  {
     return;
+  }
 
   //Assume we have a set of features in an entity type 'Species' and an entity
   //type 'Observation' that we want to append to an existing link chart...
@@ -2152,10 +2212,10 @@ if (!MapView.Active?.Map?.IsLinkChart == true)
 
   await QueuedTask.Run(() =>
   {
-    var map = MapView.Active.Map;
+    var map = appendLinkChartMapView.Map;
 
     //Get the knowledge graph layer from the link chart
-    var kg_layer = MapView.Active?.Map?.GetLayersAsFlattenedList()?
+    var kg_layer = appendLinkChartMapView.Map.GetLayersAsFlattenedList()?
                               .OfType<ArcGIS.Desktop.Mapping.KnowledgeGraphLayer>()?
                               .First();
 
@@ -2184,12 +2244,15 @@ if (!MapView.Active?.Map?.IsLinkChart == true)
 
 ### Remove the selected features from the link chart's content
 ```csharp
-if (!MapView.Active?.Map?.IsLinkChart == true)
+var removeLinkChartMapView = MapView.Active;
+  if (!removeLinkChartMapView?.Map?.IsLinkChart == true)
+  {
     return;
+  }
 
   await QueuedTask.Run(() =>
   {
-    var map = MapView.Active.Map;
+    var map = removeLinkChartMapView.Map;
     var sel_set = map.GetSelection();
     if (sel_set.Count > 0)
     {
@@ -2222,7 +2285,7 @@ await QueuedTask.Run(() =>
   var oidDict = idSet.ToOIDDictionary();
   var speciesOIDs = oidDict["Species"];
 
-  // alternatively get the idSet as a dictionary of 
+  // alternatively get the idSet as a dictionary of
   // namedObjectTypes and uuids
   var uuidDict = idSet.ToUIDDictionary();
   var speciesUuids = uuidDict["Species"];
@@ -2239,10 +2302,12 @@ await QueuedTask.Run(() =>
 
     // translate to an KnowledgeGraphLayerIDSet
     //  if the selectionset does not contain any KG entity or relationship records
-    //    then idSet will be null  
+    //    then idSet will be null
     var idSet = KnowledgeGraphLayerIDSet.FromSelectionSet(sSet);
     if (idSet == null)
+    {
       return;
+    }
 
     // you can use the idSet to create a new linkChart
     //   (using MapFactory.Instance.CreateLinkChart)
@@ -2253,19 +2318,27 @@ await QueuedTask.Run(() =>
 
 ### Toggle Root Node Display
 ```csharp
-var val = MapView.Active.GetShowRootNodes();
+var toggleRootNodesMapView = MapView.Active;
+  if (toggleRootNodesMapView == null)
+    return;
+
+  var val = toggleRootNodesMapView.GetShowRootNodes();
 
   await QueuedTask.Run(() =>
   {
-    MapView.Active.SetShowRootNodes(!val);
+    toggleRootNodesMapView.SetShowRootNodes(!val);
   });
 ```
 
 ### Get records that are set as Root Nodes
 ```csharp
-await QueuedTask.Run(() =>
+var rootNodesMapView = MapView.Active;
+  if (rootNodesMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
-    MapMemberIDSet rootNodes = MapView.Active.GetRootNodes();
+    MapMemberIDSet rootNodes = rootNodesMapView.GetRootNodes();
     var rootNodeDict = rootNodes.ToDictionary();
 
     // rootNodeDict is a Dictionary<MapMember, List<long>>
@@ -2286,58 +2359,78 @@ await QueuedTask.Run(() =>
 
 ### Assign a set of records as Root Nodes
 ```csharp
-await QueuedTask.Run(() =>
+var assignRootNodesMapView = MapView.Active;
+  if (assignRootNodesMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     var dict = new Dictionary<MapMember, List<long>>();
     dict.Add(entityLayer, oids);
     MapMemberIDSet mmIDSet = MapMemberIDSet.FromDictionary(dict);
 
-    MapView.Active.SetRootNodes(mmIDSet);
+    assignRootNodesMapView.SetRootNodes(mmIDSet);
   });
 ```
 
 ### Assign a selection as Root Nodes
 ```csharp
-await QueuedTask.Run(() =>
-  {
-    var mapSel = MapView.Active.Map.GetSelection();
+var selectionRootNodesMapView = MapView.Active;
+  if (selectionRootNodesMapView == null)
+    return;
 
-    MapView.Active.SetRootNodes(mapSel);
+  await QueuedTask.Run(() =>
+  {
+    var mapSel = selectionRootNodesMapView.Map.GetSelection();
+
+    selectionRootNodesMapView.SetRootNodes(mapSel);
   });
 ```
 
 ### Select the records that are Root Node
 ```csharp
-await QueuedTask.Run(() =>
-  {
-    var mapSel = MapView.Active.SelectAllRootNodes();
+var selectAllRootNodesMapView = MapView.Active;
+  if (selectAllRootNodesMapView == null)
+    return;
 
-    // this is the same as 
-    MapMemberIDSet rootNodes = MapView.Active.GetRootNodes();
+  await QueuedTask.Run(() =>
+  {
+    var mapSel = selectAllRootNodesMapView.SelectAllRootNodes();
+
+    // this is the same as
+    MapMemberIDSet rootNodes = selectAllRootNodesMapView.GetRootNodes();
     SelectionSet selSet = SelectionSet.FromMapMemberIDSet(rootNodes);
-    MapView.Active.Map.SetSelection(selSet);
+    selectAllRootNodesMapView.Map.SetSelection(selSet);
   });
 ```
 
 ### Define and select a set of records as Root Nodes
 ```csharp
-await QueuedTask.Run(() =>
+var selectRootNodesMapView = MapView.Active;
+  if (selectRootNodesMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     var dict = new Dictionary<MapMember, List<long>>();
     dict.Add(entityLayer, oids);
     dict.Add(entityLayer2, oids2);
     MapMemberIDSet mmIDSet = MapMemberIDSet.FromDictionary(dict);
 
-    MapView.Active.SelectRootNodes(mmIDSet);
+    selectRootNodesMapView.SelectRootNodes(mmIDSet);
   });
 ```
 
 ### Clear Root Nodes
 ```csharp
-await QueuedTask.Run(() =>
+var clearRootNodesMapView = MapView.Active;
+  if (clearRootNodesMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     //Assuming mapview is a link chart view
-    MapView.Active.ClearRootNodes();
+    clearRootNodesMapView.ClearRootNodes();
   });
 ```
 
@@ -2348,18 +2441,22 @@ await QueuedTask.Run(() =>
 
 ### Non spatial data
 ```csharp
-await QueuedTask.Run(() =>
+var nonSpatialDataMapView = MapView.Active;
+  if (nonSpatialDataMapView == null)
+    return;
+
+  await QueuedTask.Run(() =>
   {
     // display non spatial data
-    MapView.Active.SetShowNonSpatialData(true);
+    nonSpatialDataMapView.SetShowNonSpatialData(true);
 
     // select the current set of non spatial data
-    var selNonSpatial = MapView.Active.SelectNonSpatialData();
+    var selNonSpatial = nonSpatialDataMapView.SelectNonSpatialData();
 
     // perform some action
 
     // select the current set of spatial data
-    var selSpatial = MapView.Active.SelectSpatialData();
+    var selSpatial = nonSpatialDataMapView.SelectSpatialData();
 
     // perform some other action
   });
@@ -2381,7 +2478,7 @@ var mv = MapView.Active;
 
     //Use datasets or feature layer(s) or standalone table(s)
     //Get a reference to the KnowledgeGraph
-    //var kg = ... ; 
+    //var kg = ... ;
 
     //Open the feature class or Table to be edited
     var org_fc = kg.OpenDataset<FeatureClass>("Organization");
@@ -2426,7 +2523,7 @@ var create_rel = await QueuedTask.Run(() =>
 
     //Use datasets or feature layer(s) or standalone table(s)
     //Get a reference to the KnowledgeGraph
-    //var kg = ... ; 
+    //var kg = ... ;
 
     //We will use a relate called 'HasEmployee' to relate an Organization w/ a Person
     //Use either tables or map members to get the rows to be related...
@@ -2450,14 +2547,18 @@ var create_rel = await QueuedTask.Run(() =>
     using (var rc = org_fc.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         attribs[kg_prop_info.OriginIDPropertyName] = rc.Current.GetGlobalID();
+      }
     }
     using (var rc = person_tbl.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         attribs[kg_prop_info.DestinationIDPropertyName] = rc.Current.GetGlobalID();
+      }
     }
 
     //Add any extra attribute information for the relation as needed
@@ -2484,7 +2585,7 @@ var create_rel2 = await QueuedTask.Run(() =>
 
     //Use datasets or feature layer(s) or standalone table(s)
     //Get a reference to the KnowledgeGraph
-    //var kg = ... ; 
+    //var kg = ... ;
 
     //We will use a relate called 'HasEmployee' to relate an Organization w/ a Person
     //Use either tables or map members to get the rows to be related...
@@ -2501,14 +2602,18 @@ var create_rel2 = await QueuedTask.Run(() =>
     using (var rc = org_fc.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         guidOrigin = rc.Current.GetGlobalID();
+      }
     }
     using (var rc = person_tbl.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         guidDestination = rc.Current.GetGlobalID();
+      }
     }
 
     //Add any extra attribute information for the relation as needed
@@ -2678,7 +2783,9 @@ await QueuedTask.Run(() =>
     //map TOC)
     var provenance_tbl = kg.OpenDataset<Table>("Provenance");
     if (provenance_tbl == null)
+    {
       return;
+    }
     //we will add a row to the provenance for person entity
     var person_tbl = kg.OpenDataset<Table>("Person");
 
@@ -2687,7 +2794,10 @@ await QueuedTask.Run(() =>
     using (var rc = person_tbl.Search())
     {
       if (!rc.MoveNext())
+      {
         return;
+      }
+
       instance_id = rc.Current.GetGlobalID();//Get the global id
     }
 
@@ -2730,7 +2840,9 @@ await QueuedTask.Run(() =>
     // check if provenance supported
     var propInfo = kg.GetPropertyNameInfo();
     if (!propInfo.SupportsProvenance)
+    {
       return;
+    }
 
     //Instantiate an operation for the Create
     var edit_op = new EditOperation()
@@ -2749,7 +2861,10 @@ await QueuedTask.Run(() =>
     using (var rc = person_tbl.Search())
     {
       if (!rc.MoveNext())
+      {
         return;
+      }
+
       instance_id = rc.Current.GetGlobalID();//Get the global id
     }
 
@@ -2796,7 +2911,7 @@ await QueuedTask.Run(() =>
     edit_op.Create(docLayer, rd);
 
     // create the provenance record for the person entity using the document entity
-    // provenance record is on the "name" field 
+    // provenance record is on the "name" field
     var pd = new KnowledgeGraphProvenanceDescription(
       personHandle, "name", docHandle, "", "comments");
     edit_op.Create(pd);
@@ -2820,10 +2935,15 @@ var ok = await QueuedTask.Run(() =>
 
       var doc_entity_name = GetDocumentTypeName(kg_for_doc.GetDataModel());
       if (string.IsNullOrEmpty(doc_entity_name))
+      {
         return false;
+      }
+
       var hasdoc_rel_name = GetHasDocumentTypeName(kg_for_doc.GetDataModel());
       if (string.IsNullOrEmpty(hasdoc_rel_name))
+      {
         return false;
+      }
 
       //Document can also be FeatureClass
       var doc_tbl = kg_for_doc.OpenDataset<Table>(doc_entity_name);
@@ -2866,7 +2986,10 @@ var ok = await QueuedTask.Run(() =>
       using (var rc = org_fc.Search(qf))
       {
         if (!rc.MoveNext())
+        {
           return false;
+        }
+
         origin_org_id = rc.Current.GetGlobalID();//For the relate
       }
 
@@ -2907,7 +3030,9 @@ string GetDocumentTypeName(KnowledgeGraphDataModel kg_dm)
   {
     var role = entity_type.Value.GetRole();
     if (role == KnowledgeGraphNamedObjectTypeRole.Document)
+    {
       return entity_type.Value.GetName();
+    }
   }
   return "";
 }
@@ -2919,7 +3044,9 @@ string GetHasDocumentTypeName(KnowledgeGraphDataModel kg_dm)
   {
     var role = rel_type.Value.GetRole();
     if (role == KnowledgeGraphNamedObjectTypeRole.Document)
+    {
       return rel_type.Value.GetName();
+    }
   }
   return "";
 ```
@@ -2932,7 +3059,9 @@ await QueuedTask.Run(() =>
     {
       var propInfo = kg_for_doc.GetPropertyNameInfo();
       if (!propInfo.SupportsDocuments)
+      {
         return false;
+      }
 
       var edit_op = new EditOperation()
       {
@@ -2956,7 +3085,7 @@ await QueuedTask.Run(() =>
       // if there is a geometry use the following ctor
       // var kgDocDesc = new KnowledgeGraphDocumentDescription(doc_url, doc_location);
 
-      // if you have additional custom attributes 
+      // if you have additional custom attributes
       //var customDocAtts = new Dictionary<string, object>();
       //customDocAtts.Add("custom_attrib", "Foo");
       //customDocAtts.Add("custom_attrib2", "Bar");
@@ -2966,7 +3095,7 @@ await QueuedTask.Run(() =>
       kgDocDesc.Keywords = @"text,file,example";
 
       // The Create method will auto-populate the Url, Name, FileExtension and contentType fields of the document row
-      // from the path supplied.  
+      // from the path supplied.
       var rowToken = edit_op.Create(doc_tbl, kgDocDesc);
 
       //Get the entity whose document this is...
@@ -2980,7 +3109,10 @@ await QueuedTask.Run(() =>
       using (var rc = org_fc.Search(qf))
       {
         if (!rc.MoveNext())
+        {
           return false;
+        }
+
         origin_org_id = rc.Current.GetGlobalID();//For the relate
       }
 
@@ -3039,12 +3171,17 @@ var mv = MapView.Active;
     using (var rc = org_fl.Search(qf))
     {
       if (!rc.MoveNext())
+      {
         return;
+      }
+
       org_oid = rc.Current.GetObjectID();
       org_gid = rc.Current.GetGlobalID();
     }
     if (org_oid == -1)
+    {
       return; //nothing to modify
+    }
 
     var attribs = new Dictionary<string, object>();
 
@@ -3071,7 +3208,10 @@ var mv = MapView.Active;
     using (var rc = rel_stbl.Search(qf))
     {
       if (!rc.MoveNext())
+      {
         return;
+      }
+
       rel_oid = rc.Current.GetObjectID();
     }
     if (rel_oid > -1)
@@ -3121,7 +3261,10 @@ var mv = MapView.Active;
     using (var rc = org_fl.Search(qf))
     {
       if (!rc.MoveNext())
+      {
         return;//nothing to delete
+      }
+
       org_oid = rc.Current.GetObjectID();
     }
 
@@ -3153,7 +3296,9 @@ var mv = MapView.Active;
     using (var rc = rel_stbl.Search())
     {
       if (!rc.MoveNext())
+      {
         return;
+      }
       //arbitrarily, in this example, get the first row
       rel_oid = rc.Current.GetObjectID();
     }
@@ -3195,14 +3340,18 @@ var mv = MapView.Active;
     using (var rc = entityOrg.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         guidOrigin = rc.Current.GetGlobalID();
+      }
     }
     using (var rc = entityPerson.Search())
     {
       if (rc.MoveNext())
+      {
         //Use the KnowledgeGraphPropertyInfo to avoid hardcoding...
         guidDestination = rc.Current.GetGlobalID();
+      }
     }
 
     var rd = new KnowledgeGraphRelationshipDescription(guidOrigin, guidDestination);
@@ -3495,7 +3644,9 @@ await QueuedTask.Run(() =>
         if (fld.FieldType == FieldType.String && attr_index1 == null)
         {
           if (fld.Name == "ESRI__ID")//special case
+          {
             continue;
+          }
           //Index _must_ be ascending for KG
           attr_index1 = new AttributeIndexDescription(
             "Index1", entity_table_desc, new List<string> { fld.Name })
@@ -3517,20 +3668,31 @@ await QueuedTask.Run(() =>
             IsUnique = true //optional - unique if all values are to be unique in the index
           };
         }
-        if (attr_index1 != null && attr_index2 != null) break;
+        if (attr_index1 != null && attr_index2 != null)
+        {
+          break;
+        }
       }
 
       if (attr_index1 == null && attr_index2 == null)
+      {
         return; //nothing to index
+      }
 
       //Run the schema builder
       try
       {
         SchemaBuilder sb = new(kg);
         if (attr_index1 != null)
+        {
           sb.Create(attr_index1);
+        }
+
         if (attr_index2 != null)
+        {
           sb.Create(attr_index2);
+        }
+
         if (!kg.ApplySchemaEdits(sb))
         {
           var err_msg = string.Join(",", sb.ErrorMessages.ToArray());
@@ -3568,7 +3730,9 @@ await QueuedTask.Run(() =>
         idx => idx.GetName().ToLower() == "Index2".ToLower());
 
       if (idx1 == null && idx2 == null)
+      {
         return;
+      }
 
       //Run the schema builder
       try
@@ -3701,13 +3865,19 @@ await QueuedTask.Run(() =>
         //skip the special provenance domain
         var name = domain.GetName();
         if (string.Compare(name, "esri__provenanceSourceType", true) == 0)
+        {
           continue;//skip this one
+        }
 
         //Delete all other domains
         if (domain is ArcGIS.Core.Data.RangeDomain rd)
+        {
           sb.Delete(new RangeDomainDescription(rd));
+        }
         else if (domain is ArcGIS.Core.Data.CodedValueDomain cvd)
+        {
           sb.Delete(new CodedValueDomainDescription(cvd));
+        }
       }
 
       try
@@ -4298,7 +4468,7 @@ CentralityMeasure.PageRank
     kgSubgraph.EntityFilters = entity_filters1.ToArray();
     kgSubgraph.RelationshipFilters = relate_filters1.ToArray();
 
-    //Example 2 - 
+    //Example 2 -
     //Include a subset of Entities from A using a predicate,
     //and all of B, C, D and all of R1 and R3 (but not R2)
 
@@ -4572,7 +4742,9 @@ CentralityMeasure.PageRank
 
     //get up to the top or bottom N scores
     if (n > kg_score_vals.Length)
+    {
       n = kg_score_vals.Length;
+    }
 
     //get the top N scores and uids - largest first
     var top_n = kg_score_vals.Take(n).ToList();
@@ -5043,7 +5215,9 @@ CentralityMeasure.PageRank
     var map = linkChartView.Map;
 
     if (!map.CanAppendToLinkChart(kgLayerIdSet))
+    {
       return;//not compatible
+    }
 
     map.AppendToLinkChart(kgLayerIdSet);
     //switch layout algo
@@ -5095,11 +5269,18 @@ CentralityMeasure.PageRank
     path_by_max_cost})
     {
       if (x == 0)
+      {
         sb.AppendLine($"Paths by length: {path_by_len_indices.Count()}");
+      }
       else if (x == 1)
+      {
         sb.AppendLine($"Paths by min cost: {path_by_min_cost.Count()}");
+      }
       else if (x == 2)
+      {
         sb.AppendLine($"Paths by max cost: {path_by_max_cost.Count()}");
+      }
+
       x++;
       foreach (var path_idx in path_indeces)
       {
@@ -5132,9 +5313,15 @@ string FormatUID(string id)
 {
   id = id.ToUpperInvariant();
   if (!id.StartsWith('{'))
+  {
     id = '{' + id;
+  }
+
   if (!id.EndsWith('}'))
+  {
     id += '}';
+  }
+
   return id;
 ```
 
@@ -5174,11 +5361,18 @@ string FormatUID(string id)
     path_by_max_cost})
     {
       if (x == 0)
+      {
         sb.AppendLine($"Entities by length: {path_by_len_indices.Count()}");
+      }
       else if (x == 1)
+      {
         sb.AppendLine($"Entities by min cost: {path_by_min_cost.Count()}");
+      }
       else if (x == 2)
+      {
         sb.AppendLine($"Entities by max cost: {path_by_max_cost.Count()}");
+      }
+
       x++;
       foreach (var path_idx in path_indeces)
       {
@@ -5240,7 +5434,9 @@ string FormatUID(string id)
           idx2++;
         }
         if (!wereAnyOthers)
+        {
           sb.Append(" <<none>>");
+        }
 
         //sb.AppendLine("");
 
@@ -5291,11 +5487,18 @@ string FormatUID(string id)
     path_by_max_cost})
     {
       if (x == 0)
+      {
         sb.AppendLine($"Relationships by length: {path_by_len_indices.Count()}");
+      }
       else if (x == 1)
+      {
         sb.AppendLine($"Relationships by min cost: {path_by_min_cost.Count()}");
+      }
       else if (x == 2)
+      {
         sb.AppendLine($"Relationships by max cost: {path_by_max_cost.Count()}");
+      }
+
       x++;
       foreach (var path_idx in path_indeces)
       {
@@ -5342,9 +5545,15 @@ string FormatID(string id)
 {
   id = id.ToUpperInvariant();
   if (!id.StartsWith('{'))
+  {
     id = '{' + id;
+  }
+
   if (!id.EndsWith('}'))
+  {
     id += '}';
+  }
+
   return id;
 ```
 

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 ArcGIS Pro addin, configurations, and plug-in archive files can be digitally signed to improve security in cases where they are published and shared among users. With digitally signed add-in/configuration/plug-in files, you can confirm the source of the file and verify that the original file contents were not modified after the signature was applied. However, the presence of a digital signature does not signify that the archive is free of program errors.
@@ -53,7 +53,7 @@ To keep an enterprise network secure from unauthorized use, system administrator
 
 Organizations will sometimes need to deploy policies within their network to load only certain type of addins. This can be done by executing the ArcGIS Pro installation program with a command line switch.  Note: You need admin rights to perform this task.
 
-Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.htm" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
+Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.html" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
 
 ## Configure security policies for addins using ArcGIS Pro
 

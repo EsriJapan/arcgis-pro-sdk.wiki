@@ -120,8 +120,10 @@
 * [Create multiple layers](ProSnippets-MapAuthoring#create-multiple-layers)<br>
 * [Create multiple layers in bulk - simple](ProSnippets-MapAuthoring#create-multiple-layers-in-bulk---simple)<br>
 * [Create multiple layers with BulkLayerCreationParams 1](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-1)<br>
+* [Create multiple layers with BulkLayerCreationParams 1 - No AutoGroup](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-1---no-autogroup)<br>
 * [Create multiple layers with BulkLayerCreationParams 2 - invalid](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-2---invalid)<br>
 * [Create multiple layers with BulkLayerCreationParams 2 - Valid](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-2---valid)<br>
+* [Create multiple layers with BulkLayerCreationParams 3 - Valid](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams-3---valid)<br>
 * [Create multiple layers with BulkLayerCreationParams - Using RollbackBehavior](ProSnippets-MapAuthoring#create-multiple-layers-with-bulklayercreationparams---using-rollbackbehavior)<br>
 * [Add a GeoPackage to the Map](ProSnippets-MapAuthoring#add-a-geopackage-to-the-map)<br>
 * [Create TopologyLayer with an Uri pointing to a Topology dataset](ProSnippets-MapAuthoring#create-topologylayer-with-an-uri-pointing-to-a-topology-dataset)<br>
@@ -156,7 +158,9 @@
 * [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
 * [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
 * [Change layer visibility, editability, snappability](ProSnippets-MapAuthoring#change-layer-visibility-editability-snappability)<br>
+* [Group and ungroup layers](ProSnippets-MapAuthoring#group-and-ungroup-layers)<br>
 * [Create a Lyrx file](ProSnippets-MapAuthoring#create-a-lyrx-file)<br>
+* [Create a Lyrx file from mulltiple mapMembers](ProSnippets-MapAuthoring#create-a-lyrx-file-from-mulltiple-mapmembers)<br>
 * [Count the features selected on a layer](ProSnippets-MapAuthoring#count-the-features-selected-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
@@ -167,16 +171,17 @@
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
 * [Querying a feature layer with a spatial filter](ProSnippets-MapAuthoring#querying-a-feature-layer-with-a-spatial-filter)<br>
-* [Apply A Definition Query Filter to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer)<br>
-* [Apply A Definition Query Filter With a Filter Geometry to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-with-a-filter-geometry-to-a-feature-layer)<br>
-* [Apply A Definition Query Filter to a Feature Layer Option 2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer-option-2)<br>
+* [Apply a Definition Query Filter to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer)<br>
+* [Apply a Definition Query Filter With a Filter Geometry to a Feature Layer](ProSnippets-MapAuthoring#apply-a-definition-query-filter-with-a-filter-geometry-to-a-feature-layer)<br>
+* [Apply a Definition Query Filter to a Feature Layer Option 2](ProSnippets-MapAuthoring#apply-a-definition-query-filter-to-a-feature-layer-option-2)<br>
 * [Retrieve the Definition Query Filters for a Feature Layer](ProSnippets-MapAuthoring#retrieve-the-definition-query-filters-for-a-feature-layer)<br>
 * [Get Feature Outlines from a Feature Layer](ProSnippets-MapAuthoring#get-feature-outlines-from-a-feature-layer)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
 * [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
 * [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
 * [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
-* [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
+* [Change the layer selection color - using CIM](ProSnippets-MapAuthoring#change-the-layer-selection-color---using-cim)<br>
+* [Change the layer selection color - using Layer methods](ProSnippets-MapAuthoring#change-the-layer-selection-color---using-layer-methods)<br>
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Create Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>

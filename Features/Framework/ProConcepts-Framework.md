@@ -14,9 +14,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026  
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026  
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
  ```
 
 ********
@@ -1836,9 +1836,9 @@ The first tool listed in the palette is the initial tool displayed in the panel.
 
 <!--
 #### Split button
-
 -->
 #### 分割ボタン
+
 <!--
 Split buttons group related buttons together. The associated group is displayed when the arrow portion of the split button is clicked. The first button listed should be the most commonly used button in the collection, and it is presented directly on the ribbon. The remaining buttons are used less frequently and are added to a drop-down menu. Split buttons are purely declarative, they have no associated action portion. Each button participating in the control has an active portion but not the split button itself.  
 
@@ -3489,7 +3489,6 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ![SearchTextBox-Auto](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
-
 ### TabIndicator
 
 <!--
@@ -4172,11 +4171,11 @@ In this example, a custom DropHandler is registered in the config.daml for excel
 <!--
 The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
-Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
+Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](Home#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
 -->
 Excel データのカスタム ハンドラーの完全な実装は、Pro SDK の [ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler) サンプルにあります。
 
-注：Pro SDK は、Config.daml エントリを自動的に生成し、関連する DropHandlerBase 実装をスタブ化するアイテム テンプレート [ArcGIS Pro ドロップ ハンドラー](https://github.com/Esrijapan/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88)を提供します。
+注：Pro SDK は、Config.daml エントリを自動的に生成し、関連する DropHandlerBase 実装をスタブ化するアイテム テンプレート [ArcGIS Pro ドロップ ハンドラー](Home#arcgis-pro-sdk-for-net-templates)を提供します。
 
 <!--
 #### Drag support
